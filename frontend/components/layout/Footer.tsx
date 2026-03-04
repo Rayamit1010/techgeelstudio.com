@@ -1,0 +1,220 @@
+import Link from "next/link";
+
+const services = [
+  { href: "/services/seo", label: "SEO Services" },
+  { href: "/services/ppc", label: "PPC / Google Ads" },
+  { href: "/services/social-media", label: "Social Media Marketing" },
+  { href: "/services/web-design", label: "Web Design & Dev" },
+  { href: "/services/content-marketing", label: "Content Marketing" },
+];
+
+const quickLinks = [
+  { href: "/about", label: "About Us" },
+  { href: "/portfolio", label: "Our Work" },
+  { href: "/blog", label: "Blog" },
+  { href: "/pricing", label: "Pricing" },
+  { href: "/contact", label: "Contact" },
+];
+
+const social = [
+  {
+    href: "https://linkedin.com/company/techgeekstudio",
+    label: "LinkedIn",
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+      </svg>
+    ),
+  },
+  {
+    href: "https://twitter.com/techgeekstudio",
+    label: "Twitter / X",
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+      </svg>
+    ),
+  },
+  {
+    href: "https://instagram.com/techgeekstudio",
+    label: "Instagram",
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" />
+      </svg>
+    ),
+  },
+];
+
+export default function Footer() {
+  return (
+    <footer className="footer">
+      <div className="container">
+        <div className="footer__grid">
+          {/* Column 1: Brand */}
+          <div className="footer__col footer__col--brand">
+            <Link href="/" className="footer__logo">
+              <span className="mono" style={{ color: "#7B2FFF" }}>&lt;</span>
+              <span style={{ fontFamily: "'Syne', sans-serif", fontWeight: 800 }}>TechGeek</span>
+              <span className="mono" style={{ color: "#7B2FFF" }}>/&gt;</span>
+              <span style={{ fontFamily: "'JetBrains Mono', monospace", color: "#0AFF9D", fontSize: "0.85rem", marginLeft: 4 }}>Studio</span>
+            </Link>
+            <p className="footer__desc">
+              India&apos;s smartest AI-powered digital marketing studio. We engineer results — from SEO dominance to full-funnel growth.
+            </p>
+            <div className="footer__social">
+              {social.map((s) => (
+                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="footer__social-link">
+                  {s.icon}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Column 2: Services */}
+          <div className="footer__col">
+            <h4 className="footer__heading">Services</h4>
+            <ul className="footer__links">
+              {services.map((s) => (
+                <li key={s.href}><Link href={s.href} className="footer__link">{s.label}</Link></li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 3: Quick Links */}
+          <div className="footer__col">
+            <h4 className="footer__heading">Quick Links</h4>
+            <ul className="footer__links">
+              {quickLinks.map((l) => (
+                <li key={l.href}><Link href={l.href} className="footer__link">{l.label}</Link></li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 4: Contact */}
+          <div className="footer__col">
+            <h4 className="footer__heading">Contact</h4>
+            <ul className="footer__contact-list">
+              <li>
+                <span className="footer__contact-icon">📍</span>
+                <span>Mumbai, India (Serving Globally)</span>
+              </li>
+              <li>
+                <span className="footer__contact-icon">✉️</span>
+                <a href="mailto:hello@techgeekstudio.com" className="footer__link">hello@techgeekstudio.com</a>
+              </li>
+              <li>
+                <span className="footer__contact-icon">📞</span>
+                <a href="tel:+919354223369" className="footer__link">+91 93542 23369</a>
+              </li>
+            </ul>
+            <div className="footer__badge" style={{ marginTop: "1.5rem" }}>
+              <span className="badge badge-mint">⚡ 2-Hour Response</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="footer__bottom">
+          <p className="footer__copy">
+            © {new Date().getFullYear()} TechGeekStudio. All rights reserved.
+          </p>
+          <div className="footer__legal">
+            <Link href="/privacy-policy" className="footer__link">Privacy Policy</Link>
+            <Link href="/terms" className="footer__link">Terms of Service</Link>
+          </div>
+        </div>
+      </div>
+
+      <style>{`
+        .footer {
+          background: #0D0D1F;
+          border-top: 1px solid rgba(123,47,255,0.2);
+          padding: 80px 0 0;
+          position: relative;
+          overflow: hidden;
+        }
+        .footer::before {
+          content: '';
+          position: absolute;
+          bottom: 0; left: -20%;
+          width: 600px; height: 400px;
+          background: radial-gradient(circle, rgba(123,47,255,0.08), transparent 70%);
+          pointer-events: none;
+        }
+        .footer__grid {
+          display: grid;
+          grid-template-columns: 1.5fr 1fr 1fr 1fr;
+          gap: 3rem;
+          padding-bottom: 3rem;
+        }
+        .footer__logo {
+          display: flex;
+          align-items: center;
+          gap: 2px;
+          text-decoration: none;
+          font-size: 1.15rem;
+          margin-bottom: 1rem;
+        }
+        .footer__desc {
+          font-size: 0.875rem;
+          line-height: 1.7;
+          color: #8B8BAE;
+          margin-bottom: 1.5rem;
+        }
+        .footer__social { display: flex; gap: 12px; }
+        .footer__social-link {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 36px; height: 36px;
+          border-radius: 8px;
+          background: rgba(255,255,255,0.04);
+          border: 1px solid rgba(123,47,255,0.2);
+          color: #8B8BAE;
+          transition: all 0.2s;
+          text-decoration: none;
+        }
+        .footer__social-link:hover { color: #0AFF9D; border-color: #0AFF9D; background: rgba(10,255,157,0.05); }
+        .footer__heading {
+          font-size: 0.75rem;
+          font-weight: 700;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: #F0F0FF;
+          margin-bottom: 1.25rem;
+          font-family: 'JetBrains Mono', monospace;
+        }
+        .footer__links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+        .footer__link {
+          color: #8B8BAE;
+          text-decoration: none;
+          font-size: 0.875rem;
+          transition: color 0.2s;
+        }
+        .footer__link:hover { color: #0AFF9D; }
+        .footer__contact-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+        .footer__contact-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 0.875rem; color: #8B8BAE; }
+        .footer__contact-icon { flex-shrink: 0; }
+        .footer__bottom {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          border-top: 1px solid rgba(123,47,255,0.1);
+          padding: 1.5rem 0;
+          gap: 1rem;
+          flex-wrap: wrap;
+        }
+        .footer__copy { font-size: 0.8rem; color: #8B8BAE; }
+        .footer__legal { display: flex; gap: 1.5rem; }
+        @media (max-width: 900px) {
+          .footer__grid { grid-template-columns: 1fr 1fr; }
+          .footer__col--brand { grid-column: 1 / -1; }
+        }
+        @media (max-width: 600px) {
+          .footer__grid { grid-template-columns: 1fr; }
+          .footer__bottom { flex-direction: column; text-align: center; }
+        }
+      `}</style>
+    </footer>
+  );
+}

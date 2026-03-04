@@ -1,0 +1,14 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Lead extends Model
+{
+    protected $fillable = [
+        'name', 'email', 'phone', 'company', 'service_interest',
+        'budget_range', 'message', 'source_page', 'source_type',
+        'status', 'notes',
+    ];
+}

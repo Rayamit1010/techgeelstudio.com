@@ -1,0 +1,325 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import CtaBanner from "@/components/sections/CtaBanner";
+
+export const metadata: Metadata = {
+  title: "Digital Marketing & AI Services | TechGeekStudio",
+  description: "AI-powered SEO, PPC, Social Media, Web Design, AI Automation & AI Agents. Full-funnel digital marketing + AI services for growing businesses.",
+};
+
+const services = [
+  {
+    slug: "seo",
+    color: "#0AFF9D",
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
+      </svg>
+    ),
+    title: "Search Engine Optimization",
+    headline: "Rank #1. Own Your Market.",
+    desc: "AI-driven SEO strategies that put you on page 1 for keywords that actually convert. Technical excellence, authority-building content, and link strategies that last.",
+    results: ["+340% avg. organic traffic increase", "127+ #1 rankings delivered", "90-day results guarantee"],
+  },
+  {
+    slug: "ppc",
+    color: "#7B2FFF",
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>
+      </svg>
+    ),
+    title: "Pay-Per-Click Advertising",
+    headline: "Every Rupee Working Harder.",
+    desc: "Google Ads, Meta Ads, and programmatic advertising managed by certified experts. We don't just spend your budget — we engineer ROAS you can take to your board.",
+    results: ["12.4x peak ROAS achieved", "-61% avg. CPA reduction", "₹15Cr+ ad spend managed"],
+  },
+  {
+    slug: "social-media",
+    color: "#FF3CAC",
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M17 2H7C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5z"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+      </svg>
+    ),
+    title: "Social Media Marketing",
+    headline: "Turn Followers Into Revenue.",
+    desc: "Organic + paid social strategy that builds community, drives engagement, and converts. From content creation to influencer partnerships and paid social amplification.",
+    results: ["190x follower growth achieved", "8.7% average engagement rate", "$4.2M social-attributed revenue"],
+  },
+  {
+    slug: "web-design",
+    color: "#0AFF9D",
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/>
+      </svg>
+    ),
+    title: "Web Design & Development",
+    headline: "Websites That Convert, Not Just Impress.",
+    desc: "Conversion-optimized websites and landing pages built for speed, SEO, and user experience. Every design decision is backed by data and tested for results.",
+    results: ["+180% avg. conversion rate lift", "Core Web Vitals 95+ score", "48-hour landing page delivery"],
+  },
+  {
+    slug: "content-marketing",
+    color: "#7B2FFF",
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
+      </svg>
+    ),
+    title: "Content Marketing",
+    headline: "Content That Ranks. Content That Sells.",
+    desc: "AI-assisted, human-perfected content strategy. Long-form blogs, video scripts, whitepapers, case studies — all designed to drive organic traffic and nurture leads.",
+    results: ["+280% organic traffic from content", "4.2x avg. content ROI", "Human-tone quality guarantee"],
+  },
+  {
+    slug: "graphic-design",
+    color: "#FF3CAC",
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
+      </svg>
+    ),
+    title: "Graphic Design",
+    headline: "Design That Speaks Before You Do.",
+    desc: "Logos, brand identities, social media graphics, ad creatives, and motion graphics — crafted to make your brand unforgettable and stop the scroll on every platform.",
+    results: ["500+ designs delivered", "2-day avg. turnaround", "100% revision flexibility"],
+  },
+  {
+    slug: "shopify",
+    color: "#0AFF9D",
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+      </svg>
+    ),
+    title: "Shopify Development",
+    headline: "Shopify Stores That Sell While You Sleep.",
+    desc: "Custom themes, app integrations, Shopify Plus, migrations & SEO optimization — blazing-fast stores engineered for conversion and revenue growth.",
+    results: ["80+ Shopify stores built", "4.2x avg. conversion lift", "95+ PageSpeed score"],
+  },
+  {
+    slug: "app-development",
+    color: "#7B2FFF",
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>
+      </svg>
+    ),
+    title: "Mobile App Development",
+    headline: "Mobile Apps Users Actually Love.",
+    desc: "iOS, Android, React Native, and Flutter apps — from startup MVPs to enterprise-grade applications — delivered with exceptional UX and scalable architecture.",
+    results: ["40+ apps launched", "4.8★ avg. App Store rating", "60-day MVP delivery"],
+  },
+  {
+    slug: "ui-ux",
+    color: "#FF3CAC",
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+      </svg>
+    ),
+    title: "UI / UX Design",
+    headline: "Interfaces People Actually Want to Use.",
+    desc: "User research, wireframing, prototyping, usability testing, and pixel-perfect UI design. We build design systems developers love and users never want to leave.",
+    results: ["+180% avg. conversion rate lift", "70% drop in abandonment", "4.9★ usability scores"],
+  },
+  {
+    slug: "crm",
+    color: "#0AFF9D",
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+      </svg>
+    ),
+    title: "CRM Development",
+    headline: "CRM Systems That Close More Deals.",
+    desc: "Custom CRM development, Salesforce, HubSpot, Zoho customization, and sales automation — built to match your unique sales process and scale your revenue.",
+    results: ["35+ CRM systems built", "3.8x sales efficiency gain", "90-day full delivery"],
+  },
+  {
+    slug: "cms-development",
+    color: "#7B2FFF",
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+      </svg>
+    ),
+    title: "CMS Development",
+    headline: "Content Systems That Scale With You.",
+    desc: "WordPress, headless CMS (Sanity, Contentful, Strapi), and custom CMS — giving your team full content control without ever needing a developer for everyday updates.",
+    results: ["60+ CMS projects delivered", "99.9% uptime guarantee", "5x content publishing speed"],
+  },
+];
+
+const aiServices = [
+  {
+    slug: "ai-automation",
+    color: "#0AFF9D",
+    badge: "NEW",
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 2a10 10 0 1 0 10 10"/><path d="M22 12 12 2"/><circle cx="12" cy="12" r="3"/><path d="m8 16 1.5-1.5"/><path d="m14.5 9.5 1.5-1.5"/><path d="M16 8h2v2"/>
+      </svg>
+    ),
+    title: "AI Workflow Automation",
+    headline: "Automate Everything. Scale Without Limits.",
+    desc: "Replace manual work with intelligent AI workflows. We automate lead nurturing, data processing, invoice handling, email sequences, and any repetitive process — saving 40+ hours/week.",
+    results: ["80% manual work eliminated", "10× process speed increase", "40+ hours saved weekly"],
+  },
+  {
+    slug: "ai-agents",
+    color: "#7B2FFF",
+    badge: "NEW",
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+      </svg>
+    ),
+    title: "AI Agent Development",
+    headline: "Build AI That Works For You 24/7.",
+    desc: "Custom AI agents for customer support, sales outreach, research, and any multi-step task. LLM-powered agents that think, decide, and act — without human intervention.",
+    results: ["95% query resolution rate", "24/7 always-on operation", "3× ROI vs human equivalent"],
+  },
+  {
+    slug: "ai-marketing",
+    color: "#FF3CAC",
+    badge: "NEW",
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M2 20h.01M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 4v16"/><path d="M2 14c1.5-2 3-4 6-4s4.5 2 6 2 4.5-4 6-4"/>
+      </svg>
+    ),
+    title: "AI-Powered Marketing",
+    headline: "Marketing That Thinks & Learns.",
+    desc: "Predictive audience targeting, AI ad creative optimization, dynamic email personalization, and churn prevention — marketing that gets smarter with every campaign.",
+    results: ["4.8× ROAS improvement", "-52% cost per acquisition", "300% personalization scale"],
+  },
+];
+
+export default function ServicesPage() {
+  return (
+    <>
+      <section className="section-padding" style={{ background: "var(--color-bg-dark)" }}>
+        <div className="container">
+          <div style={{ maxWidth: 700 }}>
+            <span className="section-label">Our Services</span>
+            <h1 style={{ fontSize: "clamp(2rem,4vw,3rem)", fontWeight: 800, margin: "1rem 0" }}>
+              Digital Marketing + AI Services. <span className="gradient-text-mint">All Under One Roof.</span>
+            </h1>
+            <p style={{ fontSize: "1.1rem", color: "var(--color-text-secondary)", lineHeight: 1.7 }}>
+              From SEO dominance to AI agent development — we have the team and technology to make it happen.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* AI Services — Featured Section */}
+      <section className="section-padding" style={{ background: "linear-gradient(135deg, rgba(123,47,255,0.08) 0%, rgba(10,255,157,0.04) 100%)", borderBottom: "1px solid rgba(123,47,255,0.15)" }}>
+        <div className="container">
+          <div style={{ textAlign: "center", marginBottom: "3rem" }}>
+            <span className="section-label" style={{ color: "#7B2FFF" }}>🤖 New AI Services</span>
+            <h2 style={{ fontSize: "clamp(1.5rem,3vw,2.25rem)", fontWeight: 800, margin: "0.75rem 0 0.5rem" }}>
+              The Future Is <span className="gradient-text-violet">AI-Powered</span>
+            </h2>
+            <p style={{ color: "var(--color-text-secondary)", maxWidth: 560, margin: "0 auto" }}>
+              We&apos;re not just a marketing agency — we build intelligent AI systems that automate work, accelerate growth, and create unfair competitive advantages.
+            </p>
+          </div>
+          <div className="ai-services-grid">
+            {aiServices.map((svc) => (
+              <Link key={svc.slug} href={`/services/${svc.slug}`} className="ai-svc-card" style={{ borderColor: `${svc.color}30`, "--ai-color": svc.color } as React.CSSProperties}>
+                <div className="ai-svc-card__header">
+                  <div className="ai-svc-icon" style={{ background: `${svc.color}15`, color: svc.color }}>{svc.icon}</div>
+                  <span className="ai-svc-badge" style={{ background: `${svc.color}20`, color: svc.color }}>{svc.badge}</span>
+                </div>
+                <h3 className="ai-svc-title">{svc.title}</h3>
+                <p className="ai-svc-headline" style={{ color: svc.color }}>{svc.headline}</p>
+                <p className="ai-svc-desc">{svc.desc}</p>
+                <div className="ai-svc-results">
+                  {svc.results.map((r) => (
+                    <div key={r} className="ai-result-item">
+                      <span style={{ color: svc.color }}>✓</span>
+                      <span>{r}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="ai-svc-cta" style={{ color: svc.color }}>Explore Service →</div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section-padding" style={{ background: "var(--color-bg)" }}>
+        <div className="container">
+          <div style={{ marginBottom: "3rem" }}>
+            <span className="section-label">Digital Marketing</span>
+            <h2 style={{ fontSize: "clamp(1.5rem,3vw,2.25rem)", fontWeight: 800, margin: "0.75rem 0 0.5rem" }}>
+              Full-Funnel <span className="gradient-text-mint">Marketing Services</span>
+            </h2>
+          </div>
+          <div className="services-full-list">
+            {services.map((svc, i) => (
+              <div key={svc.slug} className={`service-row ${i % 2 !== 0 ? "reverse" : ""}`}>
+                <div className="service-row__icon-block" style={{ background: `${svc.color}10`, borderColor: `${svc.color}30` }}>
+                  <div style={{ color: svc.color }}>{svc.icon}</div>
+                </div>
+                <div className="service-row__content">
+                  <div className="service-row__tag" style={{ color: svc.color }}>Service 0{i + 1}</div>
+                  <h2 className="service-row__title">{svc.title}</h2>
+                  <h3 className="service-row__headline" style={{ color: svc.color }}>{svc.headline}</h3>
+                  <p className="service-row__desc">{svc.desc}</p>
+                  <div className="service-row__results">
+                    {svc.results.map((r) => (
+                      <div key={r} className="result-item">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={svc.color} strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        <span>{r}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <Link href={`/services/${svc.slug}`} className="btn btn-outline" style={{ marginTop: "1.5rem", display: "inline-flex" }}>
+                    Learn More About {svc.title} →
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <CtaBanner />
+
+      <style>{`
+        /* AI Services Grid */
+        .ai-services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .ai-svc-card { background: var(--color-bg-card); border: 1px solid; border-radius: var(--radius-xl); padding: 2rem; text-decoration: none; display: flex; flex-direction: column; gap: 0.75rem; transition: transform 0.2s, box-shadow 0.2s; }
+        .ai-svc-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.3), 0 0 20px var(--ai-color, rgba(10,255,157,0.1)); }
+        .ai-svc-card__header { display: flex; align-items: flex-start; justify-content: space-between; }
+        .ai-svc-icon { width: 60px; height: 60px; border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .ai-svc-badge { font-size: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.2rem 0.6rem; border-radius: 100px; }
+        .ai-svc-title { font-size: 1.2rem; font-weight: 800; color: var(--color-text-primary); }
+        .ai-svc-headline { font-size: 0.875rem; font-weight: 600; }
+        .ai-svc-desc { font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.65; flex: 1; }
+        .ai-svc-results { display: flex; flex-direction: column; gap: 0.35rem; }
+        .ai-result-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: var(--color-text-secondary); }
+        .ai-svc-cta { font-size: 0.85rem; font-weight: 600; margin-top: 0.5rem; }
+        /* Main Services List */
+        .services-full-list { display: flex; flex-direction: column; gap: 5rem; }
+        .service-row { display: grid; grid-template-columns: 200px 1fr; gap: 4rem; align-items: center; }
+        .service-row.reverse { grid-template-columns: 1fr 200px; }
+        .service-row.reverse .service-row__icon-block { order: 2; }
+        .service-row__icon-block { width: 200px; height: 200px; border-radius: var(--radius-xl); border: 1px solid; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .service-row__tag { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.75rem; }
+        .service-row__title { font-size: 1.75rem; font-weight: 800; color: var(--color-text-primary); }
+        .service-row__headline { font-size: 1.1rem; font-weight: 600; margin: 0.5rem 0 1rem; }
+        .service-row__desc { color: var(--color-text-secondary); line-height: 1.7; max-width: 540px; }
+        .service-row__results { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1.25rem; }
+        .result-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; color: var(--color-text-secondary); }
+        @media(max-width: 1100px) { .ai-services-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media(max-width: 900px) { .ai-services-grid { grid-template-columns: 1fr; } .service-row, .service-row.reverse { grid-template-columns: 1fr; } .service-row.reverse .service-row__icon-block { order: 0; } .service-row__icon-block { width: 100px; height: 100px; } }
+      `}</style>
+    </>
+  );
+}

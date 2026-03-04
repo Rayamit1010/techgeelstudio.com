@@ -1,0 +1,303 @@
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState, useEffect } from "react";
+import { useNavbarScroll } from "@/hooks/useScrollAnimation";
+
+const digitalServices = [
+  { href: "/services/seo",               label: "SEO Services",         icon: "🔍", desc: "Rank #1 on Google" },
+  { href: "/services/ppc",               label: "PPC / Google Ads",     icon: "📣", desc: "Maximise ad ROI" },
+  { href: "/services/social-media",      label: "Social Media",         icon: "📱", desc: "Grow your audience" },
+  { href: "/services/web-design",        label: "Web Design & Dev",     icon: "🌐", desc: "Convert-optimised sites" },
+  { href: "/services/content-marketing", label: "Content Marketing",    icon: "✍️", desc: "Authority content at scale" },
+  { href: "/services/graphic-design",    label: "Graphic Design",       icon: "🎨", desc: "Brand-first visuals" },
+  { href: "/services/shopify",           label: "Shopify Development",  icon: "🛍️", desc: "E-commerce that sells" },
+  { href: "/services/app-development",   label: "App Development",      icon: "📲", desc: "iOS & Android apps" },
+  { href: "/services/ui-ux",             label: "UI / UX Design",       icon: "🎯", desc: "Delightful experiences" },
+  { href: "/services/crm",               label: "CRM Development",      icon: "🤝", desc: "Custom CRM systems" },
+  { href: "/services/cms-development",   label: "CMS Development",      icon: "📋", desc: "Headless & WordPress" },
+];
+
+const aiServices = [
+  { href: "/services/ai-agents",     label: "AI Agents",      icon: "🤖", desc: "Autonomous AI workers" },
+  { href: "/services/ai-automation", label: "AI Automation",  icon: "⚡", desc: "Automate your workflows" },
+  { href: "/services/ai-marketing",  label: "AI Marketing",   icon: "🧠", desc: "AI-driven campaigns" },
+];
+
+const navLinks = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/services", label: "Services", hasDropdown: true },
+  { href: "/portfolio", label: "Portfolio" },
+  { href: "/blog", label: "Blog" },
+  { href: "/pricing", label: "Pricing" },
+];
+
+export default function Navbar() {
+  const scrolled = useNavbarScroll(80);
+  const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+
+  useEffect(() => { setMenuOpen(false); setServicesOpen(false); }, [pathname]);
+
+  // Prevent body scroll when mobile menu open
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [menuOpen]);
+
+  return (
+    <>
+      <nav
+        className={`navbar ${scrolled ? "navbar--scrolled" : ""}`}
+        role="navigation"
+        aria-label="Main navigation"
+      >
+        <div className="navbar__inner">
+          {/* Logo */}
+          <Link href="/" className="navbar__logo" aria-label="TechGeekStudio Home">
+            <span className="navbar__logo-bracket">&lt;</span>
+            <span className="navbar__logo-name">TechGeek</span>
+            <span className="navbar__logo-bracket">/&gt;</span>
+            <span className="navbar__logo-studio">Studio</span>
+          </Link>
+
+          {/* Desktop Nav */}
+          <ul className="navbar__links" role="list">
+            {navLinks.map((link) =>
+              link.hasDropdown ? (
+                <li key={link.href} className="navbar__item navbar__item--dropdown"
+                  onMouseEnter={() => setServicesOpen(true)}
+                  onMouseLeave={() => setServicesOpen(false)}
+                >
+                  <button
+                    className={`navbar__link navbar__link--btn ${pathname.startsWith("/services") ? "navbar__link--active" : ""}`}
+                    aria-expanded={servicesOpen}
+                    aria-haspopup="true"
+                  >
+                    {link.label}
+                    <svg className={`nav-chevron ${servicesOpen ? "nav-chevron--up" : ""}`} width="11" height="11" viewBox="0 0 12 12" fill="currentColor">
+                      <path d="M6 8L1 3h10L6 8z" />
+                    </svg>
+                  </button>
+
+                  {servicesOpen && (
+                    <div className="navbar__mega" role="menu">
+                      {/* Digital Marketing */}
+                      <div className="navbar__mega-col">
+                        <div className="navbar__mega-heading">
+                          <span className="mega-dot" style={{ background: "#0AFF9D" }} />
+                          Digital Marketing
+                        </div>
+                        <div className="navbar__mega-grid">
+                          {digitalServices.map((s) => (
+                            <Link key={s.href} href={s.href} className="mega-item" role="menuitem">
+                              <span className="mega-icon">{s.icon}</span>
+                              <div>
+                                <div className="mega-label">{s.label}</div>
+                                <div className="mega-desc">{s.desc}</div>
+                              </div>
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                      {/* Divider */}
+                      <div className="navbar__mega-div" />
+                      {/* AI Services */}
+                      <div className="navbar__mega-col navbar__mega-col--ai">
+                        <div className="navbar__mega-heading">
+                          <span className="mega-dot" style={{ background: "#7B2FFF" }} />
+                          AI Services
+                          <span className="mega-new">NEW</span>
+                        </div>
+                        <div className="navbar__mega-grid">
+                          {aiServices.map((s) => (
+                            <Link key={s.href} href={s.href} className="mega-item mega-item--ai" role="menuitem">
+                              <span className="mega-icon">{s.icon}</span>
+                              <div>
+                                <div className="mega-label">{s.label}</div>
+                                <div className="mega-desc">{s.desc}</div>
+                              </div>
+                            </Link>
+                          ))}
+                        </div>
+                        <Link href="/services" className="mega-view-all">View all services →</Link>
+                      </div>
+                    </div>
+                  )}
+                </li>
+              ) : (
+                <li key={link.href} className="navbar__item">
+                  <Link
+                    href={link.href}
+                    className={`navbar__link ${pathname === link.href ? "navbar__link--active" : ""}`}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              )
+            )}
+          </ul>
+
+          {/* CTA */}
+          <div className="navbar__cta">
+            <Link href="/contact" className="btn btn-primary" style={{ fontSize: "0.875rem", padding: "0.55rem 1.1rem" }}>
+              Get Free Audit
+            </Link>
+          </div>
+
+          {/* Hamburger */}
+          <button
+            className={`navbar__hamburger ${menuOpen ? "navbar__hamburger--open" : ""}`}
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+          >
+            <span /><span /><span />
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile Menu */}
+      <div className={`mobile-menu ${menuOpen ? "mobile-menu--open" : ""}`} aria-hidden={!menuOpen} role="dialog">
+        <div className="mobile-menu__inner">
+          <ul className="mobile-menu__links" role="list">
+            {navLinks.map((link, i) => (
+              <li key={link.href} className="mm-item" style={{ transitionDelay: `${i * 0.06}s` }}>
+                {link.hasDropdown ? (
+                  <>
+                    <button
+                      className={`mm-link mm-link--toggle ${mobileServicesOpen ? "mm-link--open" : ""}`}
+                      onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
+                    >
+                      {link.label}
+                      <svg className={`mm-chevron ${mobileServicesOpen ? "mm-chevron--up" : ""}`} width="16" height="16" viewBox="0 0 12 12" fill="currentColor">
+                        <path d="M6 8L1 3h10L6 8z" />
+                      </svg>
+                    </button>
+                    {mobileServicesOpen && (
+                      <div className="mm-sub-panel">
+                        <div className="mm-sub-group">
+                          <div className="mm-sub-heading">Digital Marketing</div>
+                          {digitalServices.map((s) => (
+                            <Link key={s.href} href={s.href} className="mm-sub-link" onClick={() => setMenuOpen(false)}>
+                              {s.icon} {s.label}
+                            </Link>
+                          ))}
+                        </div>
+                        <div className="mm-sub-group">
+                          <div className="mm-sub-heading mm-sub-heading--ai">
+                            AI Services <span className="mega-new">NEW</span>
+                          </div>
+                          {aiServices.map((s) => (
+                            <Link key={s.href} href={s.href} className="mm-sub-link mm-sub-link--ai" onClick={() => setMenuOpen(false)}>
+                              {s.icon} {s.label}
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <Link href={link.href} className={`mm-link ${pathname === link.href ? "mm-link--active" : ""}`} onClick={() => setMenuOpen(false)}>
+                    {link.label}
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
+          <div className="mm-footer">
+            <Link href="/contact" className="btn btn-primary mm-cta" onClick={() => setMenuOpen(false)}>
+              Get Free Audit →
+            </Link>
+            <a href="mailto:hello@techgeekstudio.com" className="mm-email">hello@techgeekstudio.com</a>
+          </div>
+        </div>
+      </div>
+
+      <style>{`
+        /* ── Core ── */
+        .navbar { position:fixed; top:0; left:0; right:0; z-index:1000; padding:18px 0; transition:all 0.35s ease; }
+        .navbar--scrolled { background:rgba(5,5,16,0.95); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); border-bottom:1px solid rgba(123,47,255,0.18); padding:10px 0; box-shadow:0 4px 30px rgba(0,0,0,0.3); }
+        .navbar__inner { display:flex; align-items:center; gap:1.25rem; max-width:1280px; margin:0 auto; padding:0 clamp(1rem,4vw,2.5rem); width:100%; }
+        /* Logo */
+        .navbar__logo { display:flex; align-items:center; gap:2px; text-decoration:none; flex-shrink:0; }
+        .navbar__logo-bracket { color:#7B2FFF; font-size:1.15rem; font-family:'JetBrains Mono',monospace; }
+        .navbar__logo-name { font-family:'Syne',sans-serif; font-weight:800; color:#F0F0FF; font-size:1.05rem; }
+        .navbar__logo-studio { font-family:'JetBrains Mono',monospace; color:#0AFF9D; font-size:0.8rem; margin-left:4px; }
+        /* Desktop links */
+        .navbar__links { display:flex; align-items:center; gap:0.1rem; list-style:none; margin:0 auto; flex:1; justify-content:center; }
+        .navbar__item { position:relative; }
+        .navbar__link,.navbar__link--btn { display:flex; align-items:center; gap:4px; padding:7px 12px; color:#8B8BAE; font-size:0.875rem; font-weight:500; text-decoration:none; border-radius:8px; transition:color 0.2s,background 0.2s; background:none; border:none; cursor:pointer; font-family:inherit; white-space:nowrap; }
+        .navbar__link:hover,.navbar__link--btn:hover { color:#F0F0FF; background:rgba(255,255,255,0.06); }
+        .navbar__link--active { color:#0AFF9D !important; }
+        .nav-chevron { transition:transform 0.25s; flex-shrink:0; }
+        .nav-chevron--up { transform:rotate(180deg); }
+        .navbar__cta { flex-shrink:0; }
+        /* Mega dropdown */
+        .navbar__mega { position:absolute; top:calc(100% + 10px); left:50%; transform:translateX(-50%); background:#0D0D1F; border:1px solid rgba(123,47,255,0.25); border-radius:16px; padding:1.25rem; min-width:700px; box-shadow:0 24px 80px rgba(0,0,0,0.6); display:flex; gap:0; z-index:200; }
+        .navbar__mega-col { flex:1; min-width:0; }
+        .navbar__mega-col--ai { flex:0 0 195px; }
+        .navbar__mega-div { width:1px; background:rgba(123,47,255,0.2); margin:0 1rem; flex-shrink:0; }
+        .navbar__mega-heading { display:flex; align-items:center; gap:6px; font-size:0.63rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:#6B6B8E; margin-bottom:0.7rem; padding-bottom:0.5rem; border-bottom:1px solid rgba(255,255,255,0.05); }
+        .mega-dot { width:6px; height:6px; border-radius:50%; flex-shrink:0; }
+        .mega-new { font-size:0.55rem; background:linear-gradient(90deg,#7B2FFF,#FF3CAC); color:#fff; padding:1px 5px; border-radius:100px; font-weight:800; letter-spacing:0.06em; }
+        .navbar__mega-grid { display:grid; grid-template-columns:1fr 1fr; gap:2px; }
+        .navbar__mega-col--ai .navbar__mega-grid { grid-template-columns:1fr; }
+        .mega-item { display:flex; align-items:flex-start; gap:9px; padding:7px 9px; border-radius:8px; text-decoration:none; transition:all 0.18s; }
+        .mega-item:hover { background:rgba(10,255,157,0.06); }
+        .mega-item:hover .mega-label { color:#0AFF9D; }
+        .mega-item--ai:hover { background:rgba(123,47,255,0.08); }
+        .mega-item--ai:hover .mega-label { color:#9B6FFF; }
+        .mega-icon { font-size:0.95rem; flex-shrink:0; line-height:1.5; }
+        .mega-label { font-size:0.8rem; font-weight:600; color:#C8C8E8; transition:color 0.18s; }
+        .mega-desc { font-size:0.68rem; color:#55556A; margin-top:1px; }
+        .mega-view-all { display:block; margin-top:0.75rem; padding:0.4rem 0.7rem; background:rgba(123,47,255,0.1); border:1px solid rgba(123,47,255,0.25); border-radius:8px; color:#9B6FFF; font-size:0.75rem; font-weight:600; text-align:center; text-decoration:none; transition:all 0.2s; }
+        .mega-view-all:hover { background:rgba(123,47,255,0.2); color:#B890FF; }
+        /* Hamburger */
+        .navbar__hamburger { display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:10px; margin-left:auto; flex-shrink:0; }
+        .navbar__hamburger span { display:block; width:22px; height:2px; background:#F0F0FF; border-radius:2px; transition:all 0.3s; }
+        .navbar__hamburger--open span:nth-child(1) { transform:rotate(45deg) translate(5px,5px); }
+        .navbar__hamburger--open span:nth-child(2) { opacity:0; transform:scaleX(0); }
+        .navbar__hamburger--open span:nth-child(3) { transform:rotate(-45deg) translate(5px,-5px); }
+        /* Mobile menu */
+        .mobile-menu { position:fixed; inset:0; background:rgba(5,5,16,0.99); z-index:999; opacity:0; pointer-events:none; transition:opacity 0.35s ease; overflow-y:auto; -webkit-overflow-scrolling:touch; }
+        .mobile-menu--open { opacity:1; pointer-events:all; }
+        .mobile-menu__inner { display:flex; flex-direction:column; min-height:100%; padding:80px 1.5rem 2rem; }
+        .mobile-menu__links { list-style:none; }
+        .mm-item { border-bottom:1px solid rgba(123,47,255,0.1); opacity:0; transform:translateY(14px); transition:opacity 0.4s,transform 0.4s; }
+        .mobile-menu--open .mm-item { opacity:1; transform:none; }
+        .mm-link { display:flex; align-items:center; justify-content:space-between; padding:0.9rem 0; color:#C8C8E8; font-size:1.25rem; font-family:'Syne',sans-serif; font-weight:700; text-decoration:none; transition:color 0.2s; background:none; border:none; cursor:pointer; width:100%; }
+        .mm-link:hover,.mm-link--open { color:#0AFF9D; }
+        .mm-link--active { color:#0AFF9D; }
+        .mm-chevron { transition:transform 0.3s; flex-shrink:0; }
+        .mm-chevron--up { transform:rotate(180deg); }
+        .mm-sub-panel { padding-bottom:0.75rem; display:flex; flex-direction:column; gap:1.25rem; }
+        .mm-sub-group { display:flex; flex-direction:column; gap:2px; }
+        .mm-sub-heading { font-size:0.62rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:#0AFF9D; padding:4px 0 6px; }
+        .mm-sub-heading--ai { color:#9B6FFF; }
+        .mm-sub-link { display:block; padding:7px 10px; color:#8B8BAE; font-size:0.9rem; text-decoration:none; border-radius:8px; transition:all 0.15s; }
+        .mm-sub-link:hover { color:#F0F0FF; background:rgba(255,255,255,0.04); }
+        .mm-sub-link--ai:hover { color:#9B6FFF; background:rgba(123,47,255,0.08); }
+        .mm-footer { margin-top:auto; padding-top:2rem; display:flex; flex-direction:column; align-items:center; gap:0.875rem; }
+        .mm-cta { width:100%; text-align:center; justify-content:center; font-size:1rem; padding:0.875rem; }
+        .mm-email { color:#4A4A6A; font-size:0.78rem; text-decoration:none; transition:color 0.2s; }
+        .mm-email:hover { color:#0AFF9D; }
+        /* Responsive breakpoints */
+        @media (max-width: 960px) {
+          .navbar__links, .navbar__cta { display:none; }
+          .navbar__hamburger { display:flex; }
+        }
+        @media (min-width: 961px) {
+          .mobile-menu { display:none !important; }
+        }
+        @media (max-width: 480px) {
+          .navbar__logo-studio { display:none; }
+          .navbar__logo-name { font-size:1rem; }
+        }
+      `}</style>
+    </>
+  );
+}

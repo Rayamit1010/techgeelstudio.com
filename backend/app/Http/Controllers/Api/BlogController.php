@@ -1,0 +1,194 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Models\Blog;
+use App\Services\HumanToneContentService;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+
+class BlogController extends Controller
+{
+    public function __construct(private HumanToneContentService $contentService) {}
+
+    /** Public: List published blogs */
+    public function index(Request $request): JsonResponse
+    {
+        $query = Blog::with(['author:id,name', 'category:id,name,slug'])
+            ->where('status', 'published')
+            ->latest('published_at');
+
+        if ($request->category) {
+            $query->whereHas('category', fn($q) => $q->where('slug', $request->category));
+        }
+
+        if ($request->search) {
+            $query->where(fn($q) => $q
+                ->where('title', 'like', "%{$request->search}%")
+                ->orWhere('excerpt', 'like', "%{$request->search}%")
+            );
+        }
+
+        $perPage = min($request->integer('limit', 9), 50);
+        return response()->json($query->paginate($perPage));
+    }
+
+    /** Public: Featured posts */
+    public function featured(): JsonResponse
+    {
+        $posts = Blog::with(['author:id,name', 'category:id,name,slug'])
+            ->where('status', 'published')
+            ->latest('published_at')
+            ->limit(3)
+            ->get();
+
+        return response()->json($posts);
+    }
+
+    /** Public: Single blog post */
+    public function show(string $slug): JsonResponse
+    {
+        $blog = Blog::with(['author', 'category'])
+            ->where('slug', $slug)
+            ->where('status', 'published')
+            ->firstOrFail();
+
+        return response()->json($blog);
+    }
+
+    /** Public: Blog categories */
+    public function categories(): JsonResponse
+    {
+        $cats = \App\Models\BlogCategory::withCount(['blogs' => fn($q) => $q->where('status', 'published')])->get();
+        return response()->json($cats);
+    }
+
+    /** Dashboard: Single blog by ID */
+    public function dashboardShow(Blog $blog): JsonResponse
+    {
+        return response()->json(['data' => $blog->load(['author:id,name', 'category:id,name,slug'])]);
+    }
+
+    /** Dashboard: List all blogs (all statuses) */
+    public function dashboardIndex(Request $request): JsonResponse
+    {
+        $query = Blog::with(['author:id,name', 'category:id,name,slug'])->latest();
+
+        if ($request->status) {
+            $query->where('status', $request->status);
+        }
+
+        if ($request->search) {
+            $query->where('title', 'like', "%{$request->search}%");
+        }
+
+        return response()->json($query->paginate(20));
+    }
+
+    /** Dashboard: Create blog */
+    public function store(Request $request): JsonResponse
+    {
+        $data = $this->validateBlogData($request);
+        $data['slug'] = $data['slug'] ?? Str::slug($data['title']) . '-' . Str::random(6);
+        $data['author_id'] = $request->user()->id;
+
+        $blog = Blog::create($data);
+        return response()->json($blog, 201);
+    }
+
+    /** Dashboard: Update blog */
+    public function update(Request $request, Blog $blog): JsonResponse
+    {
+        $data = $this->validateBlogData($request, $blog->id);
+        $blog->update($data);
+        return response()->json($blog->fresh());
+    }
+
+    /** Dashboard: Delete blog */
+    public function destroy(Blog $blog): JsonResponse
+    {
+        $blog->delete();
+        return response()->json(['message' => 'Blog deleted']);
+    }
+
+    /** Dashboard: AI Generate */
+    public function aiGenerate(Request $request): JsonResponse
+    {
+        $request->validate([
+            'keyword' => 'nullable|string|max:255',
+            'topic'   => 'nullable|string|max:500',
+        ]);
+
+        $keyword = $request->keyword ?? $request->topic ?? 'digital marketing';
+        $result  = $this->contentService->generateArticle($keyword);
+
+        // Create a draft blog
+        $blog = Blog::create([
+            'slug'             => Str::slug($result['title']) . '-' . Str::random(4),
+            'title'            => $result['title'],
+            'excerpt'          => Str::limit(strip_tags($result['content']), 200),
+            'content'          => $result['content'],
+            'target_keyword'   => $result['target_keyword'],
+            'seo_title'        => $result['meta_title'],
+            'seo_description'  => $result['meta_description'],
+            'schema_markup'    => $result['schema_markup'],
+            'reading_time'     => $result['reading_time'],
+            'word_count'       => $result['word_count'],
+            'ai_generated'     => true,
+            'ai_tone_score'    => $result['ai_tone_score'],
+            'status'           => 'ai_review',
+            'author_id'        => $request->user()->id,
+        ]);
+
+        return response()->json(['blog' => $blog, 'generated' => $result]);
+    }
+
+    /** Dashboard: Publish */
+    public function publish(Blog $blog): JsonResponse
+    {
+        $blog->update(['status' => 'published', 'published_at' => now()]);
+        $this->triggerRevalidation($blog->slug);
+        return response()->json($blog);
+    }
+
+    /** Dashboard: Schedule */
+    public function schedule(Request $request, Blog $blog): JsonResponse
+    {
+        $request->validate(['scheduled_at' => 'required|date|after:now']);
+        $blog->update(['status' => 'scheduled', 'scheduled_at' => $request->scheduled_at]);
+        return response()->json($blog);
+    }
+
+    private function validateBlogData(Request $request, ?int $ignoreId = null): array
+    {
+        return $request->validate([
+            'title'           => 'required|string|max:500',
+            'slug'            => "nullable|string|max:500|unique:blogs,slug,{$ignoreId}",
+            'excerpt'         => 'nullable|string',
+            'content'         => 'required|string',
+            'featured_image'  => 'nullable|string',
+            'category_id'     => 'nullable|exists:blog_categories,id',
+            'target_keyword'  => 'nullable|string|max:255',
+            'seo_title'       => 'nullable|string|max:60',
+            'seo_description' => 'nullable|string|max:160',
+            'tags'            => 'nullable|array',
+            'status'          => 'nullable|in:draft,published,scheduled,ai_review',
+        ]);
+    }
+
+    private function triggerRevalidation(string $slug): void
+    {
+        try {
+            $secret   = config('services.frontend.revalidate_secret');
+            $frontUrl = config('services.frontend.url');
+            \Illuminate\Support\Facades\Http::post("{$frontUrl}/api/revalidate", [
+                'secret' => $secret,
+                'tags'   => ["blog-{$slug}", 'blogs', 'blogs-featured'],
+            ]);
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::warning('ISR revalidation failed: ' . $e->getMessage());
+        }
+    }
+}

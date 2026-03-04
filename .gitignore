@@ -1,0 +1,39 @@
+# ── Upload archives (deployment only) ──────────────────
+*.zip
+*.tar.gz
+*.tar
+
+# ── Composer standalone ─────────────────────────────────
+composer.phar
+
+# ── OS files ────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ── Editor / IDE ────────────────────────────────────────
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ── Claude Code workspace files ─────────────────────────
+.claude/
+
+# ── Logs ────────────────────────────────────────────────
+*.log
+logs/
+
+# ── Environment files (never commit real secrets) ───────
+.env
+.env.*
+!.env.example
+
+# ── Node (root level) ───────────────────────────────────
+node_modules/
