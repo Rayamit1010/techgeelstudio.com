@@ -70,7 +70,8 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/{blog}',          [BlogController::class, 'dashboardShow']);
         Route::put('/{blog}',          [BlogController::class, 'update']);
         Route::delete('/{blog}',       [BlogController::class, 'destroy']);
-        Route::post('/{blog}/publish', [BlogController::class, 'publish']);
+        Route::post('/{blog}/publish',        [BlogController::class, 'publish']);
+        Route::post('/{blog}/generate-image', [BlogController::class, 'generateImage']);
     });
 
     // Dashboard — Portfolio

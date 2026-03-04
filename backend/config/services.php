@@ -49,6 +49,15 @@ return [
 
     'admin_email' => env('ADMIN_EMAIL', 'admin@techgeekstudio.com'),
 
+    // =============================================
+    // IMAGE GENERATION — For blog featured images
+    // Priority: DALL-E 3 → Unsplash → Pexels
+    // =============================================
+    'images' => [
+        'unsplash_key' => env('UNSPLASH_ACCESS_KEY'),   // Free: unsplash.com/developers
+        'pexels_key'   => env('PEXELS_API_KEY'),         // Free: pexels.com/api
+    ],
+
     'pagespeed' => [
         'key' => env('PAGESPEED_API_KEY'),
     ],

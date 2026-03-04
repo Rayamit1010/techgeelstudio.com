@@ -5,13 +5,17 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Blog;
 use App\Services\HumanToneContentService;
+use App\Services\ImageGenerationService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
 class BlogController extends Controller
 {
-    public function __construct(private HumanToneContentService $contentService) {}
+    public function __construct(
+        private HumanToneContentService $contentService,
+        private ImageGenerationService  $imageService,
+    ) {}
 
     /** Public: List published blogs */
     public function index(Request $request): JsonResponse
@@ -124,12 +128,20 @@ class BlogController extends Controller
         $keyword = $request->keyword ?? $request->topic ?? 'digital marketing';
         $result  = $this->contentService->generateArticle($keyword);
 
+        // Auto-generate featured image in background
+        $imageUrl = $this->imageService->generateForBlog(
+            $result['title'],
+            $result['target_keyword'] ?? $keyword,
+            Str::limit(strip_tags($result['content']), 200)
+        );
+
         // Create a draft blog
         $blog = Blog::create([
             'slug'             => Str::slug($result['title']) . '-' . Str::random(4),
             'title'            => $result['title'],
             'excerpt'          => Str::limit(strip_tags($result['content']), 200),
             'content'          => $result['content'],
+            'featured_image'   => $imageUrl,
             'target_keyword'   => $result['target_keyword'],
             'seo_title'        => $result['meta_title'],
             'seo_description'  => $result['meta_description'],
@@ -145,12 +157,50 @@ class BlogController extends Controller
         return response()->json(['blog' => $blog, 'generated' => $result]);
     }
 
-    /** Dashboard: Publish */
+    /** Dashboard: Publish — auto-generates featured image if missing */
     public function publish(Blog $blog): JsonResponse
     {
-        $blog->update(['status' => 'published', 'published_at' => now()]);
+        $updates = ['status' => 'published', 'published_at' => now()];
+
+        // Auto-generate featured image if not already set
+        if (empty($blog->featured_image)) {
+            $imageUrl = $this->imageService->generateForBlog(
+                $blog->title,
+                $blog->target_keyword ?? '',
+                $blog->excerpt ?? ''
+            );
+            if ($imageUrl) {
+                $updates['featured_image'] = $imageUrl;
+            }
+        }
+
+        $blog->update($updates);
         $this->triggerRevalidation($blog->slug);
-        return response()->json($blog);
+        return response()->json($blog->fresh());
+    }
+
+    /** Dashboard: Manually regenerate featured image */
+    public function generateImage(Blog $blog): JsonResponse
+    {
+        $imageUrl = $this->imageService->generateForBlog(
+            $blog->title,
+            $blog->target_keyword ?? '',
+            $blog->excerpt ?? ''
+        );
+
+        if (!$imageUrl) {
+            return response()->json([
+                'message' => 'Image generation failed. Please add OPENAI_API_KEY, UNSPLASH_ACCESS_KEY or PEXELS_API_KEY to your .env file.',
+            ], 422);
+        }
+
+        $blog->update(['featured_image' => $imageUrl]);
+
+        return response()->json([
+            'message'        => 'Featured image generated successfully!',
+            'featured_image' => $imageUrl,
+            'blog'           => $blog->fresh(),
+        ]);
     }
 
     /** Dashboard: Schedule */

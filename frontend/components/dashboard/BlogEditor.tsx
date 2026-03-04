@@ -30,17 +30,20 @@ interface Category {
 
 // ── Featured Image Upload Component ──
 function FeaturedImageUpload({
-  value, onChange, token, BACKEND
+  value, onChange, token, BACKEND, blogId
 }: {
   value: string;
   onChange: (url: string) => void;
   token: string | null;
   BACKEND: string;
+  blogId?: number | null;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
   const [dragOver, setDragOver] = useState(false);
   const [error, setError] = useState("");
+  const [generatingImage, setGeneratingImage] = useState(false);
+  const [imageGenStatus, setImageGenStatus] = useState("");
 
   const uploadFile = async (file: File) => {
     if (!file.type.startsWith("image/")) { setError("Please upload an image file."); return; }
@@ -76,6 +79,34 @@ function FeaturedImageUpload({
     if (file) uploadFile(file);
   };
 
+  const handleGenerateImage = async (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    if (!blogId) {
+      setImageGenStatus("⚠️ Save as draft first, then generate image.");
+      return;
+    }
+    setGeneratingImage(true);
+    setImageGenStatus("🤖 Generating AI image… this may take 15–30s");
+    setError("");
+    try {
+      const res = await fetch(`${BACKEND}/api/dashboard/blogs/${blogId}/generate-image`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const data = await res.json();
+      if (res.ok && data.featured_image) {
+        onChange(data.featured_image);
+        setImageGenStatus("✅ Image generated successfully!");
+      } else {
+        setImageGenStatus(data.message || "❌ Generation failed. Add OPENAI, UNSPLASH or PEXELS key in Settings.");
+      }
+    } catch {
+      setImageGenStatus("❌ Network error. Please try again.");
+    } finally {
+      setGeneratingImage(false);
+    }
+  };
+
   return (
     <div className="fi-wrap">
       {value ? (
@@ -84,6 +115,14 @@ function FeaturedImageUpload({
           <div className="fi-preview-overlay">
             <button className="fi-change-btn" onClick={() => inputRef.current?.click()}>
               {uploading ? "Uploading…" : "Change Image"}
+            </button>
+            <button
+              className="fi-ai-btn fi-ai-btn--overlay"
+              onClick={(e) => handleGenerateImage(e)}
+              disabled={generatingImage}
+              type="button"
+            >
+              {generatingImage ? "Generating…" : "🤖 AI Regenerate"}
             </button>
             <button className="fi-remove-btn" onClick={() => onChange("")}>Remove</button>
           </div>
@@ -103,6 +142,14 @@ function FeaturedImageUpload({
               <div className="fi-upload-icon">🖼️</div>
               <p className="fi-upload-text">Drop image here or <span>click to upload</span></p>
               <p className="fi-upload-hint">PNG, JPG, WebP · Max 5MB · Recommended: 1200×630</p>
+              <button
+                className="fi-ai-btn"
+                onClick={(e) => handleGenerateImage(e)}
+                disabled={generatingImage}
+                type="button"
+              >
+                {generatingImage ? <><span className="fi-spinner fi-spinner--sm" />  Generating…</> : "🤖 Generate with AI"}
+              </button>
             </>
           )}
         </div>
@@ -123,6 +170,7 @@ function FeaturedImageUpload({
           className="fi-url-input"
         />
       </div>
+      {imageGenStatus && <p className="fi-gen-status">{imageGenStatus}</p>}
       {error && <p className="fi-error">{error}</p>}
     </div>
   );
@@ -170,6 +218,12 @@ export default function BlogEditor({ mode, initialData, onSuccess }: BlogEditorP
   const [aiKeyword, setAiKeyword] = useState("");
   const [aiStatus, setAiStatus] = useState("");
   const [saveStatus, setSaveStatus] = useState<"" | "saved" | "error">("");
+  const [savedBlogId, setSavedBlogId] = useState<number | null>(null);
+
+  // Blog ID: from initialData in edit mode, or from AI-generated blog in create mode
+  const blogId = mode === "edit"
+    ? (Number((initialData as Record<string, unknown>)?.id) || null)
+    : savedBlogId;
 
   const wordCount = form.content.replace(/<[^>]*>/g, "").split(/\s+/).filter(Boolean).length;
   const readingTime = Math.max(1, Math.ceil(wordCount / 200));
@@ -213,7 +267,7 @@ export default function BlogEditor({ mode, initialData, onSuccess }: BlogEditorP
   const handleAiGenerate = async () => {
     if (!aiTopic.trim()) { alert("Enter a topic for AI to write about."); return; }
     setGenerating(true);
-    setAiStatus("🤖 Generating content…");
+    setAiStatus("🤖 Generating content + featured image…");
     try {
       const res = await fetch(`${BACKEND}/api/dashboard/blogs/generate`, {
         method: "POST",
@@ -221,19 +275,25 @@ export default function BlogEditor({ mode, initialData, onSuccess }: BlogEditorP
         body: JSON.stringify({ topic: aiTopic, keyword: aiKeyword }),
       });
       const data = await res.json();
-      if (data.title) {
+      // Response: { blog: { id, title, featured_image, ... }, generated: { title, content, ... } }
+      const gen = data.generated || data;  // graceful fallback if old format
+      const blog = data.blog || {};
+      if (gen.title || blog.title) {
+        const title = gen.title || blog.title || "";
         setForm((prev) => ({
           ...prev,
-          title: data.title || prev.title,
-          slug: data.title ? data.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") : prev.slug,
-          excerpt: data.excerpt || data.meta_description || prev.excerpt,
-          content: data.content || prev.content,
-          meta_title: data.meta_title || prev.meta_title,
-          meta_description: data.meta_description || prev.meta_description,
-          tags: Array.isArray(data.tags) ? data.tags.join(", ") : (data.tags || prev.tags),
-          target_keyword: data.target_keyword || aiKeyword || prev.target_keyword,
+          title,
+          slug: title ? title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") : prev.slug,
+          excerpt: gen.meta_description || blog.excerpt || prev.excerpt,
+          content: gen.content || blog.content || prev.content,
+          meta_title: gen.meta_title || blog.seo_title || prev.meta_title,
+          meta_description: gen.meta_description || blog.seo_description || prev.meta_description,
+          tags: Array.isArray(gen.tags) ? gen.tags.join(", ") : (gen.tags || prev.tags),
+          target_keyword: gen.target_keyword || blog.target_keyword || aiKeyword || prev.target_keyword,
+          featured_image: blog.featured_image || prev.featured_image,
         }));
-        setAiStatus(`✅ Generated! AI Tone Score: ${data.ai_tone_score || "N/A"}%`);
+        if (blog.id) setSavedBlogId(blog.id);
+        setAiStatus(`✅ Generated! AI Tone Score: ${gen.ai_tone_score || "N/A"}%${blog.featured_image ? " · Image auto-generated ✨" : ""}`);
       } else {
         setAiStatus("❌ Generation failed. Please try again.");
       }
@@ -381,6 +441,7 @@ export default function BlogEditor({ mode, initialData, onSuccess }: BlogEditorP
                 onChange={(url) => setForm((p) => ({ ...p, featured_image: url }))}
                 token={token}
                 BACKEND={BACKEND}
+                blogId={blogId}
               />
             </div>
 
@@ -594,6 +655,17 @@ export default function BlogEditor({ mode, initialData, onSuccess }: BlogEditorP
         .fi-change-btn, .fi-remove-btn { padding:0.4rem 0.875rem; border-radius:var(--radius-md); font-size:0.8rem; font-weight:600; cursor:pointer; border:none; transition:opacity 0.2s; }
         .fi-change-btn { background:var(--color-mint); color:#000; }
         .fi-remove-btn { background:rgba(255,60,172,0.8); color:#fff; }
+        .fi-ai-btn {
+          display:inline-flex; align-items:center; gap:0.375rem;
+          padding:0.4rem 0.875rem; border-radius:var(--radius-md); font-size:0.8rem; font-weight:600;
+          cursor:pointer; border:1px solid rgba(10,255,157,0.5); background:rgba(10,255,157,0.12);
+          color:var(--color-mint); transition:all 0.2s; margin-top:0.625rem;
+        }
+        .fi-ai-btn:hover:not(:disabled) { background:rgba(10,255,157,0.22); border-color:var(--color-mint); }
+        .fi-ai-btn:disabled { opacity:0.5; cursor:not-allowed; }
+        .fi-ai-btn--overlay { margin-top:0; }
+        .fi-spinner--sm { width:14px; height:14px; border-width:2px; display:inline-block; }
+        .fi-gen-status { font-size:0.75rem; color:var(--color-text-secondary); margin:0; padding:0.375rem 0.5rem; background:var(--color-bg); border-radius:var(--radius-sm); border:1px solid var(--color-border); }
         .fi-url-row { display:flex; gap:0.5rem; }
         .fi-url-input { flex:1; padding:0.5rem 0.75rem; background:var(--color-bg-card); border:1px solid var(--color-border); border-radius:var(--radius-md); color:var(--color-text-secondary); font-size:0.8rem; outline:none; }
         .fi-url-input:focus { border-color:var(--color-mint); }
