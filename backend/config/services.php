@@ -47,7 +47,9 @@ return [
         'openai_model'  => env('OPENAI_MODEL', 'gpt-4o'),
     ],
 
-    'admin_email' => env('ADMIN_EMAIL', 'admin@techgeekstudio.com'),
+    'admin' => [
+        'email' => env('ADMIN_EMAIL', 'admin@techgeekstudio.com'),
+    ],
 
     // =============================================
     // IMAGE GENERATION — For blog featured images

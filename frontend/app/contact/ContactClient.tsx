@@ -11,14 +11,14 @@ interface FormData {
   email: string;
   phone: string;
   company: string;
-  service: string;
-  budget: string;
+  service_interest: string;
+  budget_range: string;
   message: string;
 }
 
 export default function ContactClient() {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.05 });
-  const [form, setForm] = useState<FormData>({ name: "", email: "", phone: "", company: "", service: "", budget: "", message: "" });
+  const [form, setForm] = useState<FormData>({ name: "", email: "", phone: "", company: "", service_interest: "", budget_range: "", message: "" });
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [error, setError] = useState("");
 
@@ -107,14 +107,14 @@ export default function ContactClient() {
                   <div className="form-row">
                     <div className="form-group">
                       <label>Service Interested In</label>
-                      <select name="service" value={form.service} onChange={handleChange}>
+                      <select name="service_interest" value={form.service_interest} onChange={handleChange}>
                         <option value="">Select a service</option>
                         {services.map((s) => <option key={s}>{s}</option>)}
                       </select>
                     </div>
                     <div className="form-group">
                       <label>Monthly Budget</label>
-                      <select name="budget" value={form.budget} onChange={handleChange}>
+                      <select name="budget_range" value={form.budget_range} onChange={handleChange}>
                         <option value="">Select budget range</option>
                         {budgets.map((b) => <option key={b}>{b}</option>)}
                       </select>
