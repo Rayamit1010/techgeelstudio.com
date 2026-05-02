@@ -3,8 +3,9 @@ import Link from "next/link";
 import CtaBanner from "@/components/sections/CtaBanner";
 
 export const metadata: Metadata = {
-  title: "Digital Marketing & AI Services | TechGeekStudio",
+  title: "Digital Marketing & AI Services", // template adds brand
   description: "AI-powered SEO, PPC, Social Media, Web Design, AI Automation & AI Agents. Full-funnel digital marketing + AI services for growing businesses.",
+  alternates: { canonical: "https://techgeekstudio.com/services" },
 };
 
 const services = [

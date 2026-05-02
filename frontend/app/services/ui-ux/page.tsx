@@ -3,9 +3,31 @@ import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate"
 import FAQSection from "@/components/sections/FAQSection";
 
 export const metadata: Metadata = {
-  title: "UI/UX Design Services India | User Experience Design Agency | TechGeekStudio",
+  title: "UI/UX Design Services India | User Experience Design Agency", // template adds brand
   description: "Professional UI/UX design services — user research, wireframing, prototyping, usability testing & high-fidelity design. Build products people love to use.",
   keywords: ["UI UX design India", "user experience design agency", "UX design services", "UI design company India", "product design agency"],
+  alternates: { canonical: "https://techgeekstudio.com/services/ui-ux" },
+};
+
+const serviceJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "UI/UX Design Services",
+  description: "User research, wireframing, prototyping, design systems, and usability testing to create digital products that convert and delight users.",
+  url: "https://techgeekstudio.com/services/ui-ux",
+  provider: { "@type": "Organization", "@id": "https://techgeekstudio.com/#organization", name: "TechGeekStudio" },
+  areaServed: { "@type": "Country", name: "India" },
+  offers: { "@type": "Offer", price: "30000", priceCurrency: "INR", availability: "https://schema.org/InStock" },
+};
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://techgeekstudio.com" },
+    { "@type": "ListItem", position: 2, name: "Services", item: "https://techgeekstudio.com/services" },
+    { "@type": "ListItem", position: 3, name: "UI/UX Design", item: "https://techgeekstudio.com/services/ui-ux" },
+  ],
 };
 
 const data = {
@@ -66,6 +88,8 @@ const data = {
 export default function UiUxPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <ServiceDetailTemplate {...data} />
       <FAQSection
         pageSlug="services/ui-ux"

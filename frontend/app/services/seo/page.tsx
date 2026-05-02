@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate";
 import FAQSection from "@/components/sections/FAQSection";
+import { serviceProofContent } from "@/lib/proof-data";
 
 export const metadata: Metadata = {
-  title: "SEO Services India | Rank #1 on Google | TechGeekStudio",
+  title: "SEO Services India | Rank #1 on Google", // template adds brand
   description: "AI-powered SEO services that guarantee 40% organic traffic growth in 90 days. Technical SEO, content strategy, link building & local SEO.",
+  alternates: { canonical: "https://techgeekstudio.com/services/seo" },
 };
 
 const seoData = {
@@ -36,6 +38,8 @@ const seoData = {
     { step: "05", title: "Track & Scale", desc: "Weekly rank tracking, monthly reporting, continuous optimization and expansion." },
   ],
   faq: [],
+  slug: "seo",
+  ...serviceProofContent.seo,
 };
 
 export default function SeoServicePage() {

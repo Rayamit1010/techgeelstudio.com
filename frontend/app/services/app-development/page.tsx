@@ -3,9 +3,31 @@ import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate"
 import FAQSection from "@/components/sections/FAQSection";
 
 export const metadata: Metadata = {
-  title: "Mobile App Development India | iOS & Android App Agency | TechGeekStudio",
+  title: "Mobile App Development India | iOS & Android App Agency", // template adds brand
   description: "Custom mobile app development for iOS and Android. React Native, Flutter, native apps — from concept to App Store. We build apps users love and businesses scale with.",
   keywords: ["mobile app development India", "iOS app development", "Android app development", "React Native agency India", "Flutter development"],
+  alternates: { canonical: "https://techgeekstudio.com/services/app-development" },
+};
+
+const serviceJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Mobile App Development Services",
+  description: "Custom iOS and Android app development using React Native and Flutter. From concept to App Store in 60 days for startups and enterprises.",
+  url: "https://techgeekstudio.com/services/app-development",
+  provider: { "@type": "Organization", "@id": "https://techgeekstudio.com/#organization", name: "TechGeekStudio" },
+  areaServed: { "@type": "Country", name: "India" },
+  offers: { "@type": "Offer", price: "150000", priceCurrency: "INR", availability: "https://schema.org/InStock" },
+};
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://techgeekstudio.com" },
+    { "@type": "ListItem", position: 2, name: "Services", item: "https://techgeekstudio.com/services" },
+    { "@type": "ListItem", position: 3, name: "App Development", item: "https://techgeekstudio.com/services/app-development" },
+  ],
 };
 
 const data = {
@@ -66,6 +88,8 @@ const data = {
 export default function AppDevelopmentPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <ServiceDetailTemplate {...data} />
       <FAQSection
         pageSlug="services/app-development"

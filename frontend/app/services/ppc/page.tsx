@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate";
 import FAQSection from "@/components/sections/FAQSection";
+import { serviceProofContent } from "@/lib/proof-data";
 
 export const metadata: Metadata = {
-  title: "PPC & Google Ads Management | TechGeekStudio",
+  title: "PPC & Google Ads Management", // template adds brand
   description: "Expert PPC management for Google Ads, Meta Ads & more. Average 12.4x ROAS. Certified experts managing ₹15Cr+ in ad spend.",
+  alternates: { canonical: "https://techgeekstudio.com/services/ppc" },
 };
 
 export default function PpcServicePage() {
@@ -39,6 +41,8 @@ export default function PpcServicePage() {
           { step: "05", title: "Report & Expand", desc: "Bi-weekly performance reviews with new opportunities identified each cycle." },
         ]}
         faq={[]}
+        slug="ppc"
+        {...serviceProofContent.ppc}
       />
       <FAQSection pageSlug="services/ppc" title="PPC & Google Ads FAQs" subtitle="Everything you need to know about our PPC management, ROAS expectations, and ad platforms." />
     </>

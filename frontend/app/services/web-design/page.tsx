@@ -3,13 +3,37 @@ import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate"
 import FAQSection from "@/components/sections/FAQSection";
 
 export const metadata: Metadata = {
-  title: "Web Design & Development Services | TechGeekStudio",
+  title: "Web Design & Development Services", // template adds brand
   description: "Conversion-focused websites and landing pages. Fast, SEO-optimised, mobile-first. 95+ Core Web Vitals, 48-hour landing page delivery.",
+  alternates: { canonical: "https://techgeekstudio.com/services/web-design" },
+};
+
+const serviceJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Web Design & Development Services",
+  description: "Conversion-focused websites and landing pages built on Next.js and WordPress. Fast, SEO-optimised, mobile-first with 95+ Core Web Vitals.",
+  url: "https://techgeekstudio.com/services/web-design",
+  provider: { "@type": "Organization", "@id": "https://techgeekstudio.com/#organization", name: "TechGeekStudio" },
+  areaServed: { "@type": "Country", name: "India" },
+  offers: { "@type": "Offer", price: "25000", priceCurrency: "INR", availability: "https://schema.org/InStock" },
+};
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://techgeekstudio.com" },
+    { "@type": "ListItem", position: 2, name: "Services", item: "https://techgeekstudio.com/services" },
+    { "@type": "ListItem", position: 3, name: "Web Design & Development", item: "https://techgeekstudio.com/services/web-design" },
+  ],
 };
 
 export default function WebDesignServicePage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <ServiceDetailTemplate
         color="#0AFF9D"
         badge="Web Design & Development"

@@ -3,8 +3,30 @@ import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate"
 import FAQSection from "@/components/sections/FAQSection";
 
 export const metadata: Metadata = {
-  title: "AI Agent Development India | Custom AI Assistants | TechGeekStudio",
+  title: "AI Agent Development India | Custom AI Assistants", // template adds brand
   description: "Build intelligent AI agents that handle customer support, sales outreach, research, and complex multi-step tasks autonomously. Custom LLM-powered agents for any business function.",
+  alternates: { canonical: "https://techgeekstudio.com/services/ai-agents" },
+};
+
+const serviceJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "AI Agent Development Services",
+  description: "Custom LLM-powered AI agents for customer support, sales outreach, research, and complex multi-step business workflows. Built on Claude, GPT-4o, and Gemini.",
+  url: "https://techgeekstudio.com/services/ai-agents",
+  provider: { "@type": "Organization", "@id": "https://techgeekstudio.com/#organization", name: "TechGeekStudio" },
+  areaServed: { "@type": "Country", name: "India" },
+  offers: { "@type": "Offer", price: "30000", priceCurrency: "INR", availability: "https://schema.org/InStock" },
+};
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://techgeekstudio.com" },
+    { "@type": "ListItem", position: 2, name: "Services", item: "https://techgeekstudio.com/services" },
+    { "@type": "ListItem", position: 3, name: "AI Agents", item: "https://techgeekstudio.com/services/ai-agents" },
+  ],
 };
 
 const data = {
@@ -41,6 +63,8 @@ const data = {
 export default function AiAgentsPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <ServiceDetailTemplate {...data} />
       <FAQSection pageSlug="services/ai-agents" title="AI Agents FAQs" subtitle="Common questions about building custom AI agents, LLMs, and intelligent automation." />
     </>

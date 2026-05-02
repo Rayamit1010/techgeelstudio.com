@@ -3,13 +3,37 @@ import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate"
 import FAQSection from "@/components/sections/FAQSection";
 
 export const metadata: Metadata = {
-  title: "Content Marketing Services | TechGeekStudio",
+  title: "Content Marketing Services", // template adds brand
   description: "AI-assisted, human-perfected content that ranks on Google and converts visitors into customers. Blogs, case studies, whitepapers & more.",
+  alternates: { canonical: "https://techgeekstudio.com/services/content-marketing" },
+};
+
+const serviceJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Content Marketing Services",
+  description: "AI-assisted, human-perfected content strategy including SEO blogs, pillar pages, case studies, and email sequences that rank and convert.",
+  url: "https://techgeekstudio.com/services/content-marketing",
+  provider: { "@type": "Organization", "@id": "https://techgeekstudio.com/#organization", name: "TechGeekStudio" },
+  areaServed: { "@type": "Country", name: "India" },
+  offers: { "@type": "Offer", price: "12000", priceCurrency: "INR", availability: "https://schema.org/InStock" },
+};
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://techgeekstudio.com" },
+    { "@type": "ListItem", position: 2, name: "Services", item: "https://techgeekstudio.com/services" },
+    { "@type": "ListItem", position: 3, name: "Content Marketing", item: "https://techgeekstudio.com/services/content-marketing" },
+  ],
 };
 
 export default function ContentMarketingServicePage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <ServiceDetailTemplate
         color="#7B2FFF"
         badge="Content Marketing"

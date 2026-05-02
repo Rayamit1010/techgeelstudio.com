@@ -3,8 +3,30 @@ import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate"
 import FAQSection from "@/components/sections/FAQSection";
 
 export const metadata: Metadata = {
-  title: "AI Marketing Services India | Predictive & Personalized Marketing | TechGeekStudio",
+  title: "AI Marketing Services India | Predictive & Personalized Marketing", // template adds brand
   description: "AI-powered marketing that predicts customer behavior, personalizes campaigns at scale, and optimizes spend in real time. Smarter targeting, higher ROAS, less waste.",
+  alternates: { canonical: "https://techgeekstudio.com/services/ai-marketing" },
+};
+
+const serviceJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "AI Marketing Services",
+  description: "Predictive audience targeting, AI ad creative optimization, dynamic email personalization, and cross-channel attribution for maximum marketing ROAS.",
+  url: "https://techgeekstudio.com/services/ai-marketing",
+  provider: { "@type": "Organization", "@id": "https://techgeekstudio.com/#organization", name: "TechGeekStudio" },
+  areaServed: { "@type": "Country", name: "India" },
+  offers: { "@type": "Offer", price: "30000", priceCurrency: "INR", availability: "https://schema.org/InStock" },
+};
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://techgeekstudio.com" },
+    { "@type": "ListItem", position: 2, name: "Services", item: "https://techgeekstudio.com/services" },
+    { "@type": "ListItem", position: 3, name: "AI Marketing", item: "https://techgeekstudio.com/services/ai-marketing" },
+  ],
 };
 
 const data = {
@@ -41,6 +63,8 @@ const data = {
 export default function AiMarketingPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <ServiceDetailTemplate {...data} />
       <FAQSection pageSlug="services/ai-marketing" title="AI Marketing FAQs" subtitle="Questions about AI-powered marketing, predictive targeting, and campaign optimization." />
     </>

@@ -3,9 +3,31 @@ import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate"
 import FAQSection from "@/components/sections/FAQSection";
 
 export const metadata: Metadata = {
-  title: "Graphic Design Services India | Brand Identity & Visual Design | TechGeekStudio",
+  title: "Graphic Design Services India | Brand Identity & Visual Design", // template adds brand
   description: "Professional graphic design services — logos, brand identity, social media graphics, UI mockups, print design & more. AI-assisted creative design for businesses.",
   keywords: ["graphic design India", "logo design agency", "brand identity design", "social media graphic design", "creative design agency India"],
+  alternates: { canonical: "https://techgeekstudio.com/services/graphic-design" },
+};
+
+const serviceJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Graphic Design & Branding Services",
+  description: "Professional graphic design including logos, brand identity, social media graphics, marketing collateral, and motion graphics for businesses across India.",
+  url: "https://techgeekstudio.com/services/graphic-design",
+  provider: { "@type": "Organization", "@id": "https://techgeekstudio.com/#organization", name: "TechGeekStudio" },
+  areaServed: { "@type": "Country", name: "India" },
+  offers: { "@type": "Offer", price: "8000", priceCurrency: "INR", availability: "https://schema.org/InStock" },
+};
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://techgeekstudio.com" },
+    { "@type": "ListItem", position: 2, name: "Services", item: "https://techgeekstudio.com/services" },
+    { "@type": "ListItem", position: 3, name: "Graphic Design", item: "https://techgeekstudio.com/services/graphic-design" },
+  ],
 };
 
 const data = {
@@ -66,6 +88,8 @@ const data = {
 export default function GraphicDesignPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <ServiceDetailTemplate {...data} />
       <FAQSection
         pageSlug="services/graphic-design"

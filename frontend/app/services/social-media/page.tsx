@@ -3,13 +3,37 @@ import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate"
 import FAQSection from "@/components/sections/FAQSection";
 
 export const metadata: Metadata = {
-  title: "Social Media Marketing Services | TechGeekStudio",
+  title: "Social Media Marketing Services", // template adds brand
   description: "Turn followers into revenue. Social media strategy, content creation, community management & paid social for growing brands.",
+  alternates: { canonical: "https://techgeekstudio.com/services/social-media" },
+};
+
+const serviceJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Social Media Marketing Services",
+  description: "Social media strategy, content creation, community management, and paid social advertising for growing brands across India.",
+  url: "https://techgeekstudio.com/services/social-media",
+  provider: { "@type": "Organization", "@id": "https://techgeekstudio.com/#organization", name: "TechGeekStudio" },
+  areaServed: { "@type": "Country", name: "India" },
+  offers: { "@type": "Offer", price: "15000", priceCurrency: "INR", availability: "https://schema.org/InStock" },
+};
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://techgeekstudio.com" },
+    { "@type": "ListItem", position: 2, name: "Services", item: "https://techgeekstudio.com/services" },
+    { "@type": "ListItem", position: 3, name: "Social Media Marketing", item: "https://techgeekstudio.com/services/social-media" },
+  ],
 };
 
 export default function SocialMediaServicePage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <ServiceDetailTemplate
         color="#FF3CAC"
         badge="Social Media Marketing"

@@ -3,8 +3,9 @@ import PricingClient from "./PricingClient";
 import FAQSection from "@/components/sections/FAQSection";
 
 export const metadata: Metadata = {
-  title: "Pricing | TechGeekStudio Digital Marketing Packages",
+  title: "Pricing | Digital Marketing Packages",
   description: "Transparent, results-driven pricing. No hidden fees, no lock-in contracts. Choose the plan that fits your growth goals.",
+  alternates: { canonical: "https://techgeekstudio.com/pricing" },
 };
 
 export default function PricingPage() {

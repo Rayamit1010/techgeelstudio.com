@@ -3,7 +3,7 @@ import PortfolioDetailClient from "./PortfolioDetailClient";
 
 const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:8000";
 
-// Required for static export
+// Allow dynamic rendering for slugs not pre-generated at build time.
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
@@ -20,7 +20,7 @@ export async function generateStaticParams() {
 }
 
 export const metadata: Metadata = {
-  title: "Case Study | TechGeekStudio",
+  title: "Case Study",
   description: "Detailed case study showing real results delivered by TechGeekStudio.",
 };
 

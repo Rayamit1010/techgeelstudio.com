@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate";
 import FAQSection from "@/components/sections/FAQSection";
+import { serviceProofContent } from "@/lib/proof-data";
 
 export const metadata: Metadata = {
-  title: "Shopify Development Agency India | Custom Shopify Stores | TechGeekStudio",
+  title: "Shopify Development Agency India | Custom Shopify Stores", // template adds brand
   description: "Expert Shopify development services — theme customization, app integration, Shopify Plus, speed optimization & Shopify SEO. Build your dream online store.",
   keywords: ["Shopify development India", "Shopify agency India", "custom Shopify store", "Shopify Plus development", "Shopify SEO"],
+  alternates: { canonical: "https://techgeekstudio.com/services/shopify" },
 };
 
 const data = {
@@ -61,6 +63,8 @@ const data = {
     { step: "04", title: "Launch & Optimize", desc: "Go-live support, post-launch monitoring, and ongoing CRO improvements to keep growing." },
   ],
   faq: [],
+  slug: "shopify",
+  ...serviceProofContent.shopify,
 };
 
 export default function ShopifyPage() {

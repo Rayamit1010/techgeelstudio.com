@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate";
 import FAQSection from "@/components/sections/FAQSection";
+import { serviceProofContent } from "@/lib/proof-data";
 
 export const metadata: Metadata = {
-  title: "CRM Development & Integration Services India | Custom CRM Solutions | TechGeekStudio",
+  title: "CRM Development & Integration Services India | Custom CRM Solutions", // template adds brand
   description: "Custom CRM development and CRM integration services. Salesforce, HubSpot, Zoho, or fully custom CRM systems to automate your sales pipeline and customer management.",
   keywords: ["CRM development India", "custom CRM solutions", "Salesforce integration", "HubSpot development", "CRM automation India"],
+  alternates: { canonical: "https://techgeekstudio.com/services/crm" },
 };
 
 const data = {
@@ -61,6 +63,8 @@ const data = {
     { step: "04", title: "Training & Handover", desc: "Full team training, documentation, and ongoing support to ensure adoption." },
   ],
   faq: [],
+  slug: "crm",
+  ...serviceProofContent.crm,
 };
 
 export default function CrmPage() {
