@@ -4,6 +4,12 @@ on:
   push:
     branches: [main]   # Auto-deploy on every push to main
 
+env:
+  SSH_HOST: us-bos-web1626.main-hosting.eu
+  SSH_PORT: 65002
+  DEPLOY_PATH: ~/domains/techgeekstudio.com/public_html
+  PHP_BIN: /opt/alt/php82/usr/bin/php
+
 jobs:
   # ─────────────────────────────────────────────────────────
   # 1. Build static frontend
@@ -43,7 +49,7 @@ jobs:
           retention-days: 1
 
   # ─────────────────────────────────────────────────────────
-  # 2. Deploy frontend to Hostinger public_html/
+  # 2. Deploy frontend to Hostinger
   # ─────────────────────────────────────────────────────────
   deploy-frontend:
     name: Deploy Frontend to Hostinger
@@ -62,24 +68,26 @@ jobs:
           mkdir -p ~/.ssh
           echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
           chmod 600 ~/.ssh/id_rsa
-          # Trust the Hostinger server (hardcoded public key — safe to commit)
-          echo "us-bos-web1626.main-hosting.eu ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCdZ3V0IHcoVHsWn8ft9hJCO41J4J8XLngBxS30v8Fcx90tKcCk7uUDODU929dA0WHTZwcSHXKermx10PzY0WLjKHMirSseN8PwVQIw28UmYNDOvc8RfYAX5+6S6CS+rGbvmdrCmNzn9HPcwqnlqIQibRPOXcRModBK6cDWHtTFrtATUb4T010YVuScfIs/ylZkNG0DUswumvUOIUxKsJ/3DVTJocbWBuNcogt+aa+rh+iy29GgO5l655lMn+1LerbhslwObIhG2gmshcCGTSCnbhXkctDv1sDYu3dNrD/fDdbnnvZql4/c6Ddt7m/e71ETG6pTBhGJc7+7cFgBDRz23jw7iQUGVBNLxLau5WRBMF+r2onhR1S0Egrqk3hdoTiVZ80khmGII3AxxIUyNprhXA4KO1/+9cC2ydn5IQ+vkt/zFwVctYh//bXXaYhwthKrEGq5sE92POy5zrrkynjksTEz0cge2qukMPXfIgUo2ryktaGBb/VjHe6XmSAapWM=" >> ~/.ssh/known_hosts
+          # Server host key — ed25519 fingerprint (port 65002)
+          echo "[us-bos-web1626.main-hosting.eu]:65002 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKgOJk+mHn18W6L1Y+++zPQ8eNkEXeIYYiAoDtHBJd0u" >> ~/.ssh/known_hosts
+          echo "[92.112.189.51]:65002 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKgOJk+mHn18W6L1Y+++zPQ8eNkEXeIYYiAoDtHBJd0u" >> ~/.ssh/known_hosts
           chmod 644 ~/.ssh/known_hosts
 
       - name: Deploy via rsync
         run: |
           rsync -avz --delete \
+            -e "ssh -p ${{ env.SSH_PORT }}" \
             --exclude='.htaccess' \
             ./out/ \
-            ${{ secrets.SSH_USER }}@us-bos-web1626.main-hosting.eu:~/public_html/
+            ${{ secrets.SSH_USER }}@${{ env.SSH_HOST }}:${{ env.DEPLOY_PATH }}/
 
-      - name: Upload .htaccess separately (preserve Apache rules)
+      - name: Preserve .htaccess
         run: |
-          scp ./out/.htaccess \
-            ${{ secrets.SSH_USER }}@us-bos-web1626.main-hosting.eu:~/public_html/.htaccess
+          scp -P ${{ env.SSH_PORT }} ./out/.htaccess \
+            ${{ secrets.SSH_USER }}@${{ env.SSH_HOST }}:${{ env.DEPLOY_PATH }}/.htaccess
 
   # ─────────────────────────────────────────────────────────
-  # 3. Deploy backend to Hostinger public_html/api/
+  # 3. Deploy backend to Hostinger /api/
   # ─────────────────────────────────────────────────────────
   deploy-backend:
     name: Deploy Backend (Laravel) to Hostinger
@@ -95,31 +103,30 @@ jobs:
           mkdir -p ~/.ssh
           echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
           chmod 600 ~/.ssh/id_rsa
-          echo "us-bos-web1626.main-hosting.eu ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCdZ3V0IHcoVHsWn8ft9hJCO41J4J8XLngBxS30v8Fcx90tKcCk7uUDODU929dA0WHTZwcSHXKermx10PzY0WLjKHMirSseN8PwVQIw28UmYNDOvc8RfYAX5+6S6CS+rGbvmdrCmNzn9HPcwqnlqIQibRPOXcRModBK6cDWHtTFrtATUb4T010YVuScfIs/ylZkNG0DUswumvUOIUxKsJ/3DVTJocbWBuNcogt+aa+rh+iy29GgO5l655lMn+1LerbhslwObIhG2gmshcCGTSCnbhXkctDv1sDYu3dNrD/fDdbnnvZql4/c6Ddt7m/e71ETG6pTBhGJc7+7cFgBDRz23jw7iQUGVBNLxLau5WRBMF+r2onhR1S0Egrqk3hdoTiVZ80khmGII3AxxIUyNprhXA4KO1/+9cC2ydn5IQ+vkt/zFwVctYh//bXXaYhwthKrEGq5sE92POy5zrrkynjksTEz0cge2qukMPXfIgUo2ryktaGBb/VjHe6XmSAapWM=" >> ~/.ssh/known_hosts
+          echo "[us-bos-web1626.main-hosting.eu]:65002 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKgOJk+mHn18W6L1Y+++zPQ8eNkEXeIYYiAoDtHBJd0u" >> ~/.ssh/known_hosts
+          echo "[92.112.189.51]:65002 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKgOJk+mHn18W6L1Y+++zPQ8eNkEXeIYYiAoDtHBJd0u" >> ~/.ssh/known_hosts
           chmod 644 ~/.ssh/known_hosts
 
-      - name: Sync backend files (excluding vendor + .env)
+      - name: Sync backend files
         run: |
           rsync -avz --delete \
+            -e "ssh -p ${{ env.SSH_PORT }}" \
             --exclude='vendor/' \
             --exclude='.env' \
             --exclude='.env.*' \
             --exclude='storage/logs/*' \
             --exclude='storage/framework/cache/*' \
             ./backend/ \
-            ${{ secrets.SSH_USER }}@us-bos-web1626.main-hosting.eu:~/public_html/api/
+            ${{ secrets.SSH_USER }}@${{ env.SSH_HOST }}:${{ env.DEPLOY_PATH }}/api/
 
-      - name: Run post-deploy commands on server
+      - name: Run post-deploy commands
         run: |
-          ssh ${{ secrets.SSH_USER }}@us-bos-web1626.main-hosting.eu << 'ENDSSH'
-            cd ~/public_html/api
-            # Install PHP dependencies
-            composer install --optimize-autoloader --no-dev --no-interaction
-            # Cache config and routes for performance
-            php artisan config:cache
-            php artisan route:cache
-            php artisan view:cache
-            # Run any pending migrations
-            php artisan migrate --force
+          ssh -p ${{ env.SSH_PORT }} ${{ secrets.SSH_USER }}@${{ env.SSH_HOST }} << 'ENDSSH'
+            cd ~/domains/techgeekstudio.com/public_html/api
+            /opt/alt/php82/usr/bin/php /usr/local/bin/composer install --optimize-autoloader --no-dev --no-interaction
+            /opt/alt/php82/usr/bin/php artisan config:cache
+            /opt/alt/php82/usr/bin/php artisan route:cache
+            /opt/alt/php82/usr/bin/php artisan view:cache
+            /opt/alt/php82/usr/bin/php artisan migrate --force
             echo "Backend deployment complete!"
           ENDSSH
