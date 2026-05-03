@@ -13,17 +13,25 @@ use App\Http\Controllers\Api\AnalyticsController;
 use App\Http\Controllers\Api\UploadController;
 use App\Http\Controllers\Api\SettingsController;
 use App\Http\Controllers\Api\WhatsappController;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
 // =============================================
 // PUBLIC ROUTES (no auth required)
 // =============================================
 
-// Health check
-Route::get('/ping', fn() => response()->json(['status' => 'ok', 'timestamp' => now()->toISOString()]));
+// Health check — minimal response only (avoids leaking internal state to attackers)
+Route::get('/ping', function () {
+    try {
+        DB::connection()->getPdo();
+        return response()->json(['status' => 'ok']);
+    } catch (\Exception $e) {
+        return response()->json(['status' => 'error'], 503);
+    }
+});
 
-// Auth
-Route::post('/auth/login', [AuthController::class, 'login']);
+// Auth — rate-limited to 5 attempts/minute per IP
+Route::post('/auth/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
 
 // Public content
 Route::get('/pages/{slug}',       [PageContentController::class, 'show']);
@@ -34,11 +42,11 @@ Route::get('/blogs/{slug}',       [BlogController::class, 'show']);
 Route::get('/portfolio',          [PortfolioController::class, 'index']);
 Route::get('/portfolio/{slug}',   [PortfolioController::class, 'show']);
 
-// Contact form lead submission
-Route::post('/leads', [LeadController::class, 'store']);
+// Contact form lead submission — rate-limited to 10/minute per IP
+Route::post('/leads', [LeadController::class, 'store'])->middleware('throttle:10,1');
 
-// Chatbot
-Route::post('/chatbot/message', [ChatbotController::class, 'message']);
+// Chatbot — rate-limited to 10/minute per IP
+Route::post('/chatbot/message', [ChatbotController::class, 'message'])->middleware('throttle:10,1');
 
 // WhatsApp webhook (public — verified by token)
 Route::get('/whatsapp/webhook',  [WhatsappController::class, 'verify']);
@@ -53,7 +61,7 @@ Route::middleware('auth:sanctum')->group(function () {
     // Auth
     Route::post('/auth/logout', [AuthController::class, 'logout']);
     Route::get('/auth/me',      [AuthController::class, 'me']);
-    Route::put('/auth/me',      [AuthController::class, 'updateProfile']);
+    Route::put('/auth/me',      [AuthController::class, 'updateProfile'])->middleware('throttle:10,1');
 
     // Dashboard — Page Content
     Route::prefix('dashboard/pages')->group(function () {
@@ -71,6 +79,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::put('/{blog}',          [BlogController::class, 'update']);
         Route::delete('/{blog}',       [BlogController::class, 'destroy']);
         Route::post('/{blog}/publish',        [BlogController::class, 'publish']);
+        Route::post('/{blog}/schedule',       [BlogController::class, 'schedule']);
         Route::post('/{blog}/generate-image', [BlogController::class, 'generateImage']);
     });
 
@@ -85,7 +94,9 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // Dashboard — Leads & CRM
     Route::prefix('dashboard/leads')->group(function () {
+        // Specific routes BEFORE the /{lead} wildcard so they don't get swallowed
         Route::get('/export',    [LeadController::class, 'export']);
+        Route::get('/stats',     [LeadController::class, 'stats']);
         Route::get('/',          [LeadController::class, 'index']);
         Route::put('/{lead}',    [LeadController::class, 'update']);
         Route::delete('/{lead}', [LeadController::class, 'destroy']);
@@ -113,21 +124,42 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/keywords',          [SeoController::class, 'addKeyword']);
         Route::delete('/keywords/{id}',   [SeoController::class, 'deleteKeyword']);
         Route::post('/keywords/research', [SeoController::class, 'keywordResearch']);
+        Route::get('/rankings',           [SeoController::class, 'getRankings']);
+        Route::get('/quick-wins',         [SeoController::class, 'getQuickWins']);
         Route::get('/strategy',           [SeoController::class, 'getStrategy']);
         Route::post('/strategy/generate', [SeoController::class, 'generateStrategy']);
+        Route::post('/strategy/approve',  [SeoController::class, 'approveStrategy']);
         Route::post('/content-plan',      [SeoController::class, 'generateContentPlan']);
+        Route::get('/content-queue',      [SeoController::class, 'getContentQueue']);
         Route::post('/auto-publish',      [SeoController::class, 'autoPublish']);
         Route::get('/on-page',            [SeoController::class, 'getOnPageAnalysis']);
+        Route::get('/pagespeed',          [SeoController::class, 'getPagespeed']);
         Route::get('/audit',              [SeoController::class, 'getAudit']);
         Route::get('/alerts',             [SeoController::class, 'getAlerts']);
+        Route::post('/alerts/{id}/resolve', [SeoController::class, 'resolveAlert']);
+        // SEO Agent — 15-step workflow
+        Route::post('/analyze-website',     [SeoController::class, 'analyzeWebsite']);
+        Route::post('/market-keywords',     [SeoController::class, 'marketKeywordResearch']);
+        Route::post('/keyword-clusters',    [SeoController::class, 'generateKeywordClusters']);
+        Route::post('/competitor-analysis', [SeoController::class, 'competitorAnalysis']);
+        Route::post('/local-seo',           [SeoController::class, 'generateLocalSeoStrategy']);
+        Route::post('/offpage-strategy',    [SeoController::class, 'generateOffPageStrategy']);
+        Route::post('/growth-roadmap',      [SeoController::class, 'generateGrowthRoadmap']);
+        // Autopilot
+        Route::post('/autopilot/run',       [SeoController::class, 'autopilotRun']);
+        Route::get('/autopilot/status',     [SeoController::class, 'autopilotStatus']);
+        Route::put('/autopilot/config',     [SeoController::class, 'updateAutopilotConfig']);
+        Route::get('/autopilot/logs',       [SeoController::class, 'autopilotLogs']);
     });
 
     // Dashboard — Analytics
     Route::prefix('dashboard/analytics')->group(function () {
-        Route::get('/overview', [AnalyticsController::class, 'overview']);
-        Route::get('/leads',    [AnalyticsController::class, 'leadAnalytics']);
-        Route::get('/content',  [AnalyticsController::class, 'contentAnalytics']);
-        Route::get('/chatbot',  [AnalyticsController::class, 'chatbotAnalytics']);
+        Route::get('/overview',   [AnalyticsController::class, 'overview']);
+        Route::get('/leads',      [AnalyticsController::class, 'leadAnalytics']);
+        Route::get('/content',    [AnalyticsController::class, 'contentAnalytics']);
+        Route::get('/chatbot',    [AnalyticsController::class, 'chatbotAnalytics']);
+        Route::get('/gsc',        [AnalyticsController::class, 'gscData']);
+        Route::get('/top-pages',  [AnalyticsController::class, 'topPages']);
     });
 
     // Dashboard — Invoices
@@ -139,6 +171,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::put('/{invoice}',          [InvoiceController::class, 'update']);
         Route::delete('/{invoice}',       [InvoiceController::class, 'destroy']);
         Route::post('/{invoice}/send',    [InvoiceController::class, 'send']);
+        Route::get('/{invoice}/pdf',      [InvoiceController::class, 'downloadPdf']);
     });
 
     // Dashboard — Email Automation

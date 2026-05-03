@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Lead;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 
 class LeadController extends Controller
@@ -21,9 +22,37 @@ class LeadController extends Controller
             'service_interest' => 'nullable|string|max:255',
             'budget_range'     => 'nullable|string|max:100',
             'message'          => 'nullable|string|max:5000',
+            'turnstile_token'  => 'nullable|string',
         ]);
 
-        $data['source_page'] = $request->header('Referer', '');
+        // Verify Cloudflare Turnstile if configured
+        $turnstileSecret = config('services.turnstile.secret');
+        if ($turnstileSecret) {
+            // Require the token when Turnstile is configured — omitting it must not bypass CAPTCHA
+            if (empty($data['turnstile_token'])) {
+                return response()->json(['message' => 'CAPTCHA verification required.'], 422);
+            }
+            try {
+                $response = Http::asForm()->post('https://challenges.cloudflare.com/turnstile/v0/siteverify', [
+                    'secret'   => $turnstileSecret,
+                    'response' => $data['turnstile_token'],
+                    'remoteip' => $request->ip(),
+                ]);
+                if (!$response->json('success')) {
+                    return response()->json(['message' => 'CAPTCHA verification failed. Please try again.'], 422);
+                }
+            } catch (\Throwable $e) {
+                \Illuminate\Support\Facades\Log::warning('Turnstile verification failed', ['error' => $e->getMessage()]);
+                // Don't block submission if Turnstile service is temporarily down
+            }
+        }
+
+        unset($data['turnstile_token']);
+
+        // Sanitize the Referer header — it is client-controlled and stored in the DB
+        $referer = $request->header('Referer', '');
+        $referer = filter_var($referer, FILTER_SANITIZE_URL) ?: '';
+        $data['source_page'] = substr($referer, 0, 500);
         $data['source_type'] = in_array($request->input('source_type'), ['contact_form','chatbot','audit_form','whatsapp','referral'])
             ? $request->input('source_type')
             : 'contact_form';
@@ -46,6 +75,51 @@ class LeadController extends Controller
             'message' => 'Thank you! We will reach out within 2 hours.',
             'lead_id' => $lead->id,
         ], 201);
+    }
+
+    /** Dashboard: Aggregated stats for the dashboard overview */
+    public function stats(): JsonResponse
+    {
+        $now = now();
+        $byStatus = Lead::selectRaw('status, COUNT(*) as count')
+            ->groupBy('status')
+            ->pluck('count', 'status')
+            ->toArray();
+
+        $total      = array_sum($byStatus);
+        $new        = $byStatus['new']        ?? 0;
+        $contacted  = $byStatus['contacted']  ?? 0;
+        $qualified  = $byStatus['qualified']  ?? 0;
+        $converted  = $byStatus['converted']  ?? 0;
+        $lost       = $byStatus['lost']       ?? 0;
+
+        $today    = Lead::whereDate('created_at', $now->toDateString())->count();
+        $thisWeek = Lead::whereBetween('created_at', [$now->copy()->startOfWeek(), $now->copy()->endOfWeek()])->count();
+
+        // 7-day trend (date → count)
+        $trend = [];
+        for ($i = 6; $i >= 0; $i--) {
+            $date  = $now->copy()->subDays($i)->toDateString();
+            $count = Lead::whereDate('created_at', $date)->count();
+            $trend[] = ['date' => $date, 'total' => $count];
+        }
+
+        $conversionRate = $total > 0 ? round(($converted / $total) * 100, 1) : 0;
+
+        return response()->json([
+            'total'           => $total,
+            'by_status'       => [
+                'new'        => $new,
+                'contacted'  => $contacted,
+                'qualified'  => $qualified,
+                'converted'  => $converted,
+                'lost'       => $lost,
+            ],
+            'today'           => $today,
+            'this_week'       => $thisWeek,
+            'conversion_rate' => $conversionRate,
+            'trend'           => $trend,
+        ]);
     }
 
     /** Dashboard: List all leads */
@@ -91,23 +165,44 @@ class LeadController extends Controller
     /** Dashboard: Export leads as CSV */
     public function export(): \Symfony\Component\HttpFoundation\StreamedResponse
     {
-        $leads = Lead::latest()->get();
         $headers = [
             'Content-Type'        => 'text/csv',
             'Content-Disposition' => 'attachment; filename="leads-' . now()->format('Y-m-d') . '.csv"',
         ];
 
-        return response()->stream(function () use ($leads) {
+        return response()->stream(function () {
             $fp = fopen('php://output', 'w');
             fputcsv($fp, ['ID', 'Name', 'Email', 'Phone', 'Company', 'Service', 'Budget', 'Status', 'Date']);
-            foreach ($leads as $lead) {
+
+            Lead::query()
+                ->latest('id')
+                ->limit(10000) // Cap at 10K rows to prevent memory exhaustion
+                ->cursor()
+                ->each(function (Lead $lead) use ($fp) {
                 fputcsv($fp, [
-                    $lead->id, $lead->name, $lead->email, $lead->phone,
-                    $lead->company, $lead->service_interest, $lead->budget_range,
-                    $lead->status, $lead->created_at->format('Y-m-d H:i'),
+                    $lead->id,
+                    $this->csvSafe($lead->name),
+                    $this->csvSafe($lead->email),
+                    $this->csvSafe($lead->phone),
+                    $this->csvSafe($lead->company),
+                    $this->csvSafe($lead->service_interest),
+                    $this->csvSafe($lead->budget_range),
+                    $lead->status,
+                    $lead->created_at->format('Y-m-d H:i'),
                 ]);
-            }
+                });
+
             fclose($fp);
         }, 200, $headers);
+    }
+
+    /** Escape values that could trigger formula injection in spreadsheet apps */
+    private function csvSafe(?string $value): string
+    {
+        if ($value === null || $value === '') return '';
+        if (in_array($value[0], ['=', '+', '-', '@', "\t", "\r"], true)) {
+            return "'" . $value;
+        }
+        return $value;
     }
 }
