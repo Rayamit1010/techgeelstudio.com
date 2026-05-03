@@ -152,6 +152,24 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/autopilot/logs',       [SeoController::class, 'autopilotLogs']);
     });
 
+    // Dashboard — Social Media AI Manager
+    Route::prefix('dashboard/social')->group(function () {
+        // AI generation (rate-limited to prevent runaway AI bills)
+        Route::post('/generate',                       [\App\Http\Controllers\Api\SocialMediaController::class, 'generate'])->middleware('throttle:10,1');
+        Route::get('/trends',                          [\App\Http\Controllers\Api\SocialMediaController::class, 'trends'])->middleware('throttle:20,1');
+        Route::post('/reply',                          [\App\Http\Controllers\Api\SocialMediaController::class, 'reply'])->middleware('throttle:20,1');
+        // Stats overview
+        Route::get('/stats',                           [\App\Http\Controllers\Api\SocialMediaController::class, 'stats']);
+        // CRUD on saved posts
+        Route::get('/posts',                           [\App\Http\Controllers\Api\SocialMediaController::class, 'index']);
+        Route::get('/posts/{post}',                    [\App\Http\Controllers\Api\SocialMediaController::class, 'show']);
+        Route::put('/posts/{post}',                    [\App\Http\Controllers\Api\SocialMediaController::class, 'update']);
+        Route::delete('/posts/{post}',                 [\App\Http\Controllers\Api\SocialMediaController::class, 'destroy']);
+        Route::post('/posts/{post}/schedule',          [\App\Http\Controllers\Api\SocialMediaController::class, 'schedule']);
+        Route::post('/posts/{post}/mark-posted',       [\App\Http\Controllers\Api\SocialMediaController::class, 'markPosted']);
+        Route::patch('/posts/{post}/engagement',       [\App\Http\Controllers\Api\SocialMediaController::class, 'updateEngagement']);
+    });
+
     // Dashboard — Analytics
     Route::prefix('dashboard/analytics')->group(function () {
         Route::get('/overview',   [AnalyticsController::class, 'overview']);
