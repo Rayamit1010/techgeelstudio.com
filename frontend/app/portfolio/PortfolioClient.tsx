@@ -37,6 +37,47 @@ const CATEGORY_CONFIG: Record<string, { color: string; icon: string }> = {
   "AI & Automation":   { color: "#7B2FFF", icon: "🤖" },
 };
 
+/* ── Map API service_type slug → display category ── */
+const SERVICE_TYPE_MAP: Record<string, string> = {
+  "seo":               "SEO",
+  "ppc":               "PPC",
+  "social-media":      "Social Media",
+  "web-design":        "Web Design",
+  "content-marketing": "Content Marketing",
+  "graphic-design":    "Web Design",
+  "shopify":           "Shopify",
+  "app-development":   "App Development",
+  "crm":               "AI & Automation",
+  "cms-development":   "Web Design",
+  "ui-ux":             "Web Design",
+  "ai-agents":         "AI & Automation",
+  "ai-automation":     "AI & Automation",
+  "ai-marketing":      "SEO",
+};
+
+/* ── Format results_metrics array → short summary string ── */
+function formatMetrics(metrics: Array<{ label: string; value: string }> | null | string): string {
+  if (!metrics) return "";
+  if (typeof metrics === "string") return metrics;
+  return metrics.slice(0, 3).map((m) => `${m.value} ${m.label}`).join(" · ");
+}
+
+/* ── Normalize raw API item to PortfolioItem interface ── */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function normalizeItem(raw: any): PortfolioItem {
+  const serviceType = raw.service_type || raw.category || "";
+  return {
+    id:                raw.id,
+    slug:              raw.slug,
+    title:             raw.title,
+    short_description: raw.short_description || raw.challenge?.slice(0, 130) || "",
+    category:          SERVICE_TYPE_MAP[serviceType] || raw.category || "SEO",
+    featured_image:    raw.featured_image || raw.thumbnail || raw.hero_image || null,
+    results_summary:   raw.results_summary || formatMetrics(raw.results_metrics),
+    tags:              raw.tags || [],
+  };
+}
+
 /* ── Fallback case studies ── */
 const FALLBACK_CASES: PortfolioItem[] = [
   { id: 1, slug: "healthcare-seo", title: "Healthcare Brand: #1 Rankings in 90 Days", short_description: "Complete SEO overhaul — page 5 to dominating SERPs nationwide.", category: "SEO", featured_image: null, results_summary: "+340% traffic · 127 #1 rankings · ₹2.1Cr revenue", tags: ["Healthcare", "SEO", "Content"] },
@@ -59,7 +100,7 @@ const DEMO_WEBSITES: WebsiteShowcase[] = [
   { id: 8, name: "Buffer",         url: "https://buffer.com",      description: "Simple, powerful social media scheduling and analytics.", category: "Social Media",    tags: ["Social", "Analytics"],    color: "#FF3CAC" },
 ];
 
-const CASE_FILTERS  = ["All", "SEO", "PPC", "Social Media", "Web Design", "Content Marketing"];
+const CASE_FILTERS  = ["All", "SEO", "PPC", "Social Media", "Web Design", "Content Marketing", "Shopify", "AI & Automation"];
 const SITE_FILTERS  = ["All", ...Object.keys(CATEGORY_CONFIG)];
 
 /* ── Component ── */
@@ -79,7 +120,11 @@ export default function PortfolioClient() {
       .then((r) => r.json())
       .then((data) => {
         const list = data?.data || data;
-        setCases(Array.isArray(list) && list.length ? list : FALLBACK_CASES);
+        if (Array.isArray(list) && list.length) {
+          setCases(list.map(normalizeItem));
+        } else {
+          setCases(FALLBACK_CASES);
+        }
       })
       .catch(() => setCases(FALLBACK_CASES));
   }, []);
