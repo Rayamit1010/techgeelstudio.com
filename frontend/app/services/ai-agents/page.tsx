@@ -5,6 +5,7 @@ import FAQSection from "@/components/sections/FAQSection";
 export const metadata: Metadata = {
   title: "AI Agent Development India | Custom AI Assistants | TechGeekStudio",
   description: "Build intelligent AI agents that handle customer support, sales outreach, research, and complex multi-step tasks autonomously. Custom LLM-powered agents for any business function.",
+  alternates: { canonical: "https://techgeekstudio.com/services/ai-agents" },
 };
 
 const data = {

@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Graphic Design Services India | Brand Identity & Visual Design | TechGeekStudio",
   description: "Professional graphic design services — logos, brand identity, social media graphics, UI mockups, print design & more. AI-assisted creative design for businesses.",
   keywords: ["graphic design India", "logo design agency", "brand identity design", "social media graphic design", "creative design agency India"],
+  alternates: { canonical: "https://techgeekstudio.com/services/graphic-design" },
 };
 
 const data = {

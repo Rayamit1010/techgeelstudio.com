@@ -5,6 +5,7 @@ import FAQSection from "@/components/sections/FAQSection";
 export const metadata: Metadata = {
   title: "Contact TechGeekStudio | Book Free Strategy Session",
   description: "Book a free 30-minute strategy call and get a custom growth roadmap. No obligation, no pushy sales tactics — just real insights.",
+  alternates: { canonical: "https://techgeekstudio.com/contact" },
 };
 
 export default function ContactPage() {

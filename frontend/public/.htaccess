@@ -1,29 +1,57 @@
 # TechGeekStudio Frontend — Hostinger Static Hosting .htaccess
-# Used when Next.js is built with `npm run build:static` and /out folder is uploaded
 
 Options -Indexes
 
-# Security Headers
 <IfModule mod_headers.c>
+    # Hide server fingerprinting
+    Header unset X-Powered-By
+    Header unset Server
+
+    # HSTS — force HTTPS for 1 year, include subdomains
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+
+    # Clickjacking protection
     Header always set X-Frame-Options "SAMEORIGIN"
+
+    # MIME-type sniffing protection
     Header always set X-Content-Type-Options "nosniff"
+
+    # Legacy XSS filter (belt-and-suspenders)
     Header always set X-XSS-Protection "1; mode=block"
+
+    # Referrer policy
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
 
-    # Cache static assets aggressively
+    # Permissions policy — disable unused browser features
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+
+    # Content Security Policy
+    # 'unsafe-inline' is required for Next.js static export (inline hydration scripts + JSX inline styles)
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://api.techgeekstudio.com; connect-src 'self' https://api.techgeekstudio.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';"
+
+    # Cache _next/static/ hashed assets permanently (they get new hashes on each build)
+    <FilesMatch "^\.(js|css)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+    <If "%{REQUEST_URI} =~ m|/_next/static/|">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </If>
+
+    # Cache all static assets aggressively
     <FilesMatch "\.(js|css|woff2?|ttf|eot|svg|png|jpg|jpeg|gif|webp|ico)$">
         Header set Cache-Control "public, max-age=31536000, immutable"
     </FilesMatch>
 
-    # Don't cache HTML
+    # Don't cache HTML (pages may be redeployed)
     <FilesMatch "\.html$">
-        Header set Cache-Control "no-cache, no-store, must-revalidate"
+        Header set Cache-Control "no-cache, must-revalidate"
+        Header set Pragma "no-cache"
     </FilesMatch>
 </IfModule>
 
-# Enable Gzip compression
+# Enable Gzip compression (fallback for servers without Brotli)
 <IfModule mod_deflate.c>
-    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json application/xml image/svg+xml
 </IfModule>
 
 <IfModule mod_rewrite.c>
@@ -34,9 +62,9 @@ Options -Indexes
     RewriteCond %{HTTPS} off
     RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-    # Remove www (optional — comment out if you want www)
-    # RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
-    # RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+    # Remove www — redirect to non-www canonical
+    RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+    RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
 
     # Next.js static export routing
     # If request is for a file that exists, serve it directly

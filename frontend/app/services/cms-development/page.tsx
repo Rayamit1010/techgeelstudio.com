@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "CMS Development Services India | WordPress, Headless CMS | TechGeekStudio",
   description: "Expert CMS development — WordPress, headless CMS, Sanity, Contentful, and custom content management systems. Build scalable content operations that grow with you.",
   keywords: ["CMS development India", "WordPress development agency", "headless CMS development", "Contentful development", "custom CMS India"],
+  alternates: { canonical: "https://techgeekstudio.com/services/cms-development" },
 };
 
 const data = {

@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Shopify Development Agency India | Custom Shopify Stores | TechGeekStudio",
   description: "Expert Shopify development services — theme customization, app integration, Shopify Plus, speed optimization & Shopify SEO. Build your dream online store.",
   keywords: ["Shopify development India", "Shopify agency India", "custom Shopify store", "Shopify Plus development", "Shopify SEO"],
+  alternates: { canonical: "https://techgeekstudio.com/services/shopify" },
 };
 
 const data = {

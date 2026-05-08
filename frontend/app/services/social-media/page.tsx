@@ -5,6 +5,7 @@ import FAQSection from "@/components/sections/FAQSection";
 export const metadata: Metadata = {
   title: "Social Media Marketing Services | TechGeekStudio",
   description: "Turn followers into revenue. Social media strategy, content creation, community management & paid social for growing brands.",
+  alternates: { canonical: "https://techgeekstudio.com/services/social-media" },
 };
 
 export default function SocialMediaServicePage() {

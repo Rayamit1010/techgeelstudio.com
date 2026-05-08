@@ -4,6 +4,7 @@ import FAQSection from "@/components/sections/FAQSection";
 
 export const metadata: Metadata = {
   title: "AI Marketing Services India | Predictive & Personalized Marketing | TechGeekStudio",
+  alternates: { canonical: "https://techgeekstudio.com/services/ai-marketing" },
   description: "AI-powered marketing that predicts customer behavior, personalizes campaigns at scale, and optimizes spend in real time. Smarter targeting, higher ROAS, less waste.",
 };
 

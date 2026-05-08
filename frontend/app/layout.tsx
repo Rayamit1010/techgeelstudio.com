@@ -12,7 +12,6 @@ import { AuthProvider } from "@/contexts/AuthContext";
 export const metadata: Metadata = {
   title: {
     default: "TechGeekStudio — AI-Powered Digital Marketing Agency India",
-    template: "%s | TechGeekStudio",
   },
   description:
     "India's smartest AI-powered digital marketing studio. From SEO dominance to full-funnel growth — we engineer results for 500+ brands.",
@@ -52,6 +51,9 @@ export const metadata: Metadata = {
     description: "India's smartest AI-powered digital marketing studio.",
     creator: "@techgeekstudio",
     images: ["/og-image.jpg"],
+  },
+  alternates: {
+    canonical: "https://techgeekstudio.com",
   },
   robots: {
     index: true,

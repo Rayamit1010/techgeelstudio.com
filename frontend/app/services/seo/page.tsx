@@ -5,6 +5,7 @@ import FAQSection from "@/components/sections/FAQSection";
 export const metadata: Metadata = {
   title: "SEO Services India | Rank #1 on Google | TechGeekStudio",
   description: "AI-powered SEO services that guarantee 40% organic traffic growth in 90 days. Technical SEO, content strategy, link building & local SEO.",
+  alternates: { canonical: "https://techgeekstudio.com/services/seo" },
 };
 
 const seoData = {

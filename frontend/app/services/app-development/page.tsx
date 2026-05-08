@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Mobile App Development India | iOS & Android App Agency | TechGeekStudio",
   description: "Custom mobile app development for iOS and Android. React Native, Flutter, native apps — from concept to App Store. We build apps users love and businesses scale with.",
   keywords: ["mobile app development India", "iOS app development", "Android app development", "React Native agency India", "Flutter development"],
+  alternates: { canonical: "https://techgeekstudio.com/services/app-development" },
 };
 
 const data = {

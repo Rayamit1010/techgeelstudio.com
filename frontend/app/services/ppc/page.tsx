@@ -5,6 +5,7 @@ import FAQSection from "@/components/sections/FAQSection";
 export const metadata: Metadata = {
   title: "PPC & Google Ads Management | TechGeekStudio",
   description: "Expert PPC management for Google Ads, Meta Ads & more. Average 12.4x ROAS. Certified experts managing ₹15Cr+ in ad spend.",
+  alternates: { canonical: "https://techgeekstudio.com/services/ppc" },
 };
 
 export default function PpcServicePage() {

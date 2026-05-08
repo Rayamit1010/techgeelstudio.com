@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "UI/UX Design Services India | User Experience Design Agency | TechGeekStudio",
   description: "Professional UI/UX design services — user research, wireframing, prototyping, usability testing & high-fidelity design. Build products people love to use.",
   keywords: ["UI UX design India", "user experience design agency", "UX design services", "UI design company India", "product design agency"],
+  alternates: { canonical: "https://techgeekstudio.com/services/ui-ux" },
 };
 
 const data = {

@@ -5,6 +5,7 @@ import FAQSection from "@/components/sections/FAQSection";
 export const metadata: Metadata = {
   title: "Portfolio & Case Studies | TechGeekStudio",
   description: "Real results from real businesses. Browse our case studies across SEO, PPC, social media, and web design.",
+  alternates: { canonical: "https://techgeekstudio.com/portfolio" },
 };
 
 export default function PortfolioPage() {

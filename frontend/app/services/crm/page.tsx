@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "CRM Development & Integration Services India | Custom CRM Solutions | TechGeekStudio",
   description: "Custom CRM development and CRM integration services. Salesforce, HubSpot, Zoho, or fully custom CRM systems to automate your sales pipeline and customer management.",
   keywords: ["CRM development India", "custom CRM solutions", "Salesforce integration", "HubSpot development", "CRM automation India"],
+  alternates: { canonical: "https://techgeekstudio.com/services/crm" },
 };
 
 const data = {

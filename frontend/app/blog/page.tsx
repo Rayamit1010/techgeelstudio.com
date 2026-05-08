@@ -5,6 +5,7 @@ import FAQSection from "@/components/sections/FAQSection";
 export const metadata: Metadata = {
   title: "Digital Marketing Blog | TechGeekStudio",
   description: "Expert insights on SEO, PPC, social media, and digital marketing strategy. Real tactics from practitioners managing millions in ad spend.",
+  alternates: { canonical: "https://techgeekstudio.com/blog" },
 };
 
 export default function BlogPage() {

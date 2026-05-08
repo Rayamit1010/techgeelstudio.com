@@ -4,6 +4,7 @@ import FAQSection from "@/components/sections/FAQSection";
 
 export const metadata: Metadata = {
   title: "AI Automation Services India | Workflow Automation | TechGeekStudio",
+  alternates: { canonical: "https://techgeekstudio.com/services/ai-automation" },
   description: "Cut manual work by 80% with AI-powered business automation. Workflow automation, RPA, AI data processing, intelligent document handling â all tailored for your business.",
 };
 

@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Digital Marketing Agency Locations | India, Dubai, London, NYC | TechGeekStudio",
   description: "TechGeekStudio serves businesses in 15+ cities worldwide — Mumbai, Delhi, Bangalore, Dubai, London, New York, Singapore & more. AI-powered digital marketing globally.",
   keywords: ["digital marketing agency locations", "digital marketing India", "digital marketing Dubai", "digital marketing London", "digital marketing New York"],
+  alternates: { canonical: "https://techgeekstudio.com/locations" },
 };
 
 const locationGroups = [

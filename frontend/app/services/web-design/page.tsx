@@ -5,6 +5,7 @@ import FAQSection from "@/components/sections/FAQSection";
 export const metadata: Metadata = {
   title: "Web Design & Development Services | TechGeekStudio",
   description: "Conversion-focused websites and landing pages. Fast, SEO-optimised, mobile-first. 95+ Core Web Vitals, 48-hour landing page delivery.",
+  alternates: { canonical: "https://techgeekstudio.com/services/web-design" },
 };
 
 export default function WebDesignServicePage() {
