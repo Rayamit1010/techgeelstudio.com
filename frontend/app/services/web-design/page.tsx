@@ -5,6 +5,11 @@ import FAQSection from "@/components/sections/FAQSection";
 export const metadata: Metadata = {
   title: "Web Design & Development Services | TechGeekStudio",
   description: "Conversion-focused websites and landing pages. Fast, SEO-optimised, mobile-first. 95+ Core Web Vitals, 48-hour landing page delivery.",
+  openGraph: {
+    title: "Web Design & Development Services | TechGeekStudio",
+    description: "Conversion-focused websites and landing pages. Fast, SEO-optimised, mobile-first. 95+ Core Web Vitals, 48-hour landing page delivery.",
+    images: [{ url: "https://techgeekstudio.com/og-image.jpg", width: 1200, height: 630, alt: "Web Design & Development Services | TechGeekStudio" }],
+  },
   alternates: { canonical: "https://techgeekstudio.com/services/web-design" },
 };
 

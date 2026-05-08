@@ -5,6 +5,11 @@ import FAQSection from "@/components/sections/FAQSection";
 export const metadata: Metadata = {
   title: "Social Media Marketing Services | TechGeekStudio",
   description: "Turn followers into revenue. Social media strategy, content creation, community management & paid social for growing brands.",
+  openGraph: {
+    title: "Social Media Marketing Services | TechGeekStudio",
+    description: "Turn followers into revenue. Social media strategy, content creation, community management & paid social for growing brands.",
+    images: [{ url: "https://techgeekstudio.com/og-image.jpg", width: 1200, height: 630, alt: "Social Media Marketing Services | TechGeekStudio" }],
+  },
   alternates: { canonical: "https://techgeekstudio.com/services/social-media" },
 };
 

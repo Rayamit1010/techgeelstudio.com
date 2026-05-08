@@ -6,6 +6,11 @@ export const metadata: Metadata = {
   title: "Shopify Development Agency India | Custom Shopify Stores | TechGeekStudio",
   description: "Expert Shopify development services — theme customization, app integration, Shopify Plus, speed optimization & Shopify SEO. Build your dream online store.",
   keywords: ["Shopify development India", "Shopify agency India", "custom Shopify store", "Shopify Plus development", "Shopify SEO"],
+  openGraph: {
+    title: "Shopify Development Agency India | Custom Shopify Stores | TechGeekStudio",
+    description: "Expert Shopify development services — theme customization, app integration, Shopify Plus, speed optimization & Shopify SEO. Build your dream online store.",
+    images: [{ url: "https://techgeekstudio.com/og-image.jpg", width: 1200, height: 630, alt: "Shopify Development Agency India | Custom Shopify Stores | TechGeekStudio" }],
+  },
   alternates: { canonical: "https://techgeekstudio.com/services/shopify" },
 };
 

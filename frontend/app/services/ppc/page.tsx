@@ -5,6 +5,11 @@ import FAQSection from "@/components/sections/FAQSection";
 export const metadata: Metadata = {
   title: "PPC & Google Ads Management | TechGeekStudio",
   description: "Expert PPC management for Google Ads, Meta Ads & more. Average 12.4x ROAS. Certified experts managing ₹15Cr+ in ad spend.",
+  openGraph: {
+    title: "PPC & Google Ads Management | TechGeekStudio",
+    description: "Expert PPC management for Google Ads, Meta Ads & more. Average 12.4x ROAS. Certified experts managing ₹15Cr+ in ad spend.",
+    images: [{ url: "https://techgeekstudio.com/og-image.jpg", width: 1200, height: 630, alt: "PPC & Google Ads Management | TechGeekStudio" }],
+  },
   alternates: { canonical: "https://techgeekstudio.com/services/ppc" },
 };
 

@@ -31,10 +31,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       `web design ${data.name}`,
       `best digital marketing ${data.name} ${data.country}`,
     ],
+    alternates: { canonical: `https://techgeekstudio.com/locations/${city}` },
     openGraph: {
       title: `Digital Marketing Agency in ${data.name} | TechGeekStudio`,
       description: data.heroSubline,
       type: "website",
+      images: [{ url: "https://techgeekstudio.com/og-image.jpg", width: 1200, height: 630, alt: `Digital Marketing Agency in ${data.name}` }],
     },
   };
 }

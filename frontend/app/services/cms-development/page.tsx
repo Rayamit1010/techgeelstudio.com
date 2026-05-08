@@ -6,6 +6,11 @@ export const metadata: Metadata = {
   title: "CMS Development Services India | WordPress, Headless CMS | TechGeekStudio",
   description: "Expert CMS development — WordPress, headless CMS, Sanity, Contentful, and custom content management systems. Build scalable content operations that grow with you.",
   keywords: ["CMS development India", "WordPress development agency", "headless CMS development", "Contentful development", "custom CMS India"],
+  openGraph: {
+    title: "CMS Development Services India | WordPress, Headless CMS | TechGeekStudio",
+    description: "Expert CMS development — WordPress, headless CMS, Sanity, Contentful, and custom content management systems. Build scalable content operations that grow with you.",
+    images: [{ url: "https://techgeekstudio.com/og-image.jpg", width: 1200, height: 630, alt: "CMS Development Services India | WordPress, Headless CMS | TechGeekStudio" }],
+  },
   alternates: { canonical: "https://techgeekstudio.com/services/cms-development" },
 };
 

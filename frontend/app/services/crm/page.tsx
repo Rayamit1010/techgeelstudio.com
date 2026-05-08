@@ -6,6 +6,11 @@ export const metadata: Metadata = {
   title: "CRM Development & Integration Services India | Custom CRM Solutions | TechGeekStudio",
   description: "Custom CRM development and CRM integration services. Salesforce, HubSpot, Zoho, or fully custom CRM systems to automate your sales pipeline and customer management.",
   keywords: ["CRM development India", "custom CRM solutions", "Salesforce integration", "HubSpot development", "CRM automation India"],
+  openGraph: {
+    title: "CRM Development & Integration Services India | Custom CRM Solutions | TechGeekStudio",
+    description: "Custom CRM development and CRM integration services. Salesforce, HubSpot, Zoho, or fully custom CRM systems to automate your sales pipeline and customer management.",
+    images: [{ url: "https://techgeekstudio.com/og-image.jpg", width: 1200, height: 630, alt: "CRM Development & Integration Services India | Custom CRM Solutions | TechGeekStudio" }],
+  },
   alternates: { canonical: "https://techgeekstudio.com/services/crm" },
 };
 

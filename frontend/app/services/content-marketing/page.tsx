@@ -5,6 +5,11 @@ import FAQSection from "@/components/sections/FAQSection";
 export const metadata: Metadata = {
   title: "Content Marketing Services | TechGeekStudio",
   description: "AI-assisted, human-perfected content that ranks on Google and converts visitors into customers. Blogs, case studies, whitepapers & more.",
+  openGraph: {
+    title: "Content Marketing Services | TechGeekStudio",
+    description: "AI-assisted, human-perfected content that ranks on Google and converts visitors into customers. Blogs, case studies, whitepapers & more.",
+    images: [{ url: "https://techgeekstudio.com/og-image.jpg", width: 1200, height: 630, alt: "Content Marketing Services | TechGeekStudio" }],
+  },
   alternates: { canonical: "https://techgeekstudio.com/services/content-marketing" },
 };
 

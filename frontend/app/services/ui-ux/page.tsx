@@ -6,6 +6,11 @@ export const metadata: Metadata = {
   title: "UI/UX Design Services India | User Experience Design Agency | TechGeekStudio",
   description: "Professional UI/UX design services — user research, wireframing, prototyping, usability testing & high-fidelity design. Build products people love to use.",
   keywords: ["UI UX design India", "user experience design agency", "UX design services", "UI design company India", "product design agency"],
+  openGraph: {
+    title: "UI/UX Design Services India | User Experience Design Agency | TechGeekStudio",
+    description: "Professional UI/UX design services — user research, wireframing, prototyping, usability testing & high-fidelity design. Build products people love to use.",
+    images: [{ url: "https://techgeekstudio.com/og-image.jpg", width: 1200, height: 630, alt: "UI/UX Design Services India | User Experience Design Agency | TechGeekStudio" }],
+  },
   alternates: { canonical: "https://techgeekstudio.com/services/ui-ux" },
 };
 

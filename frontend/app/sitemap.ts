@@ -1,0 +1,161 @@
+export const dynamic = "force-static";
+
+import type { MetadataRoute } from "next";
+import { getAllCitySlugs } from "@/lib/location-data";
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://techgeekstudio.com";
+const API_BASE_URL = process.env.NEXT_PUBLIC_BACKEND_URL || SITE_URL;
+
+// Static page last-modified dates (update when content changes)
+const STATIC_DATES = {
+  home:      new Date("2026-03-01"),
+  services:  new Date("2026-02-15"),
+  about:     new Date("2026-01-20"),
+  blog:      new Date("2026-03-14"),
+  portfolio: new Date("2026-02-10"),
+  pricing:   new Date("2026-02-01"),
+  contact:   new Date("2026-01-15"),
+  locations: new Date("2026-02-01"),
+};
+
+// All 11 core services + 3 AI sub-services
+const SERVICE_SLUGS = [
+  "seo",
+  "ppc",
+  "social-media",
+  "web-design",
+  "content-marketing",
+  "graphic-design",
+  "shopify",
+  "app-development",
+  "crm",
+  "cms-development",
+  "ui-ux",
+  "ai-agents",
+  "ai-automation",
+  "ai-marketing",
+] as const;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  // ── Static core pages ────────────────────────────────────────────────────
+  const staticPages: MetadataRoute.Sitemap = [
+    {
+      url: SITE_URL,
+      lastModified: STATIC_DATES.home,
+      changeFrequency: "weekly",
+      priority: 1.0,
+    },
+    {
+      url: `${SITE_URL}/services`,
+      lastModified: STATIC_DATES.services,
+      changeFrequency: "monthly",
+      priority: 0.95,
+    },
+    {
+      url: `${SITE_URL}/blog`,
+      lastModified: STATIC_DATES.blog,
+      changeFrequency: "daily",
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/about`,
+      lastModified: STATIC_DATES.about,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/portfolio`,
+      lastModified: STATIC_DATES.portfolio,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/pricing`,
+      lastModified: STATIC_DATES.pricing,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/contact`,
+      lastModified: STATIC_DATES.contact,
+      changeFrequency: "monthly",
+      priority: 0.75,
+    },
+    {
+      url: `${SITE_URL}/locations`,
+      lastModified: STATIC_DATES.locations,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+  ];
+
+  // ── Service pages ────────────────────────────────────────────────────────
+  const servicePages: MetadataRoute.Sitemap = SERVICE_SLUGS.map((slug) => ({
+    url: `${SITE_URL}/services/${slug}`,
+    lastModified: STATIC_DATES.services,
+    changeFrequency: "monthly" as const,
+    priority: 0.85,
+  }));
+
+  // ── Location pages ───────────────────────────────────────────────────────
+  const locationPages: MetadataRoute.Sitemap = getAllCitySlugs().map((city) => ({
+    url: `${SITE_URL}/locations/${city}`,
+    lastModified: STATIC_DATES.locations,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
+  // ── Blog posts (dynamic, from API) ───────────────────────────────────────
+  let blogPages: MetadataRoute.Sitemap = [];
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/blogs?limit=200&status=published`, {
+      next: { revalidate: 3600 },
+    });
+    if (res.ok) {
+      const data = await res.json();
+      const posts = Array.isArray(data) ? data : (data?.data ?? []);
+      blogPages = posts
+        .filter((p: { slug?: string }) => !!p.slug)
+        .map((post: { slug: string; updated_at?: string; published_at?: string }) => ({
+          url: `${SITE_URL}/blog/${post.slug}`,
+          lastModified: post.updated_at
+            ? new Date(post.updated_at)
+            : new Date(post.published_at || Date.now()),
+          changeFrequency: "weekly" as const,
+          priority: 0.75,
+        }));
+    }
+  } catch {
+    // Backend unavailable — blog posts excluded from sitemap
+  }
+
+  // ── Portfolio items (dynamic, from API) ──────────────────────────────────
+  let portfolioPages: MetadataRoute.Sitemap = [];
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/portfolio?limit=100`, {
+      next: { revalidate: 3600 },
+    });
+    if (res.ok) {
+      const data = await res.json();
+      const items = Array.isArray(data) ? data : (data?.data ?? []);
+      portfolioPages = items
+        .filter((i: { slug?: string }) => !!i.slug)
+        .map((item: { slug: string; updated_at?: string }) => ({
+          url: `${SITE_URL}/portfolio/${item.slug}`,
+          lastModified: item.updated_at ? new Date(item.updated_at) : STATIC_DATES.portfolio,
+          changeFrequency: "monthly" as const,
+          priority: 0.65,
+        }));
+    }
+  } catch {
+    // Backend unavailable — portfolio pages excluded from sitemap
+  }
+
+  return [
+    ...staticPages,
+    ...servicePages,
+    ...locationPages,
+    ...blogPages,
+    ...portfolioPages,
+  ];
+}

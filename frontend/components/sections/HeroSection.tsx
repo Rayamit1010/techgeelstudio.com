@@ -101,6 +101,10 @@ export default function HeroSection() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    // Respect prefers-reduced-motion and skip on low-end devices
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isLowEnd = typeof navigator !== "undefined" && (navigator as Navigator & { hardwareConcurrency?: number }).hardwareConcurrency !== undefined && ((navigator as Navigator & { hardwareConcurrency: number }).hardwareConcurrency < 4);
+    if (prefersReduced || isLowEnd) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
