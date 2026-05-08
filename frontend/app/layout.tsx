@@ -10,9 +10,7 @@ import ExitIntentPopup from "@/components/common/ExitIntentPopup";
 import { AuthProvider } from "@/contexts/AuthContext";
 
 export const metadata: Metadata = {
-  title: {
-    default: "TechGeekStudio — AI-Powered Digital Marketing Agency India",
-  },
+  title: "TechGeekStudio — AI-Powered Digital Marketing Agency India",
   description:
     "India's smartest AI-powered digital marketing studio. From SEO dominance to full-funnel growth — we engineer results for 500+ brands.",
   keywords: [
