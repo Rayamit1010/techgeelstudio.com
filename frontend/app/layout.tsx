@@ -6,6 +6,7 @@ import QuickLinksSection from "@/components/sections/QuickLinksSection";
 import CustomCursor from "@/components/common/CustomCursor";
 import SmoothScroll from "@/components/common/SmoothScroll";
 import ChatWidget from "@/components/chatbot/ChatWidget";
+import ExitIntentPopup from "@/components/common/ExitIntentPopup";
 import { AuthProvider } from "@/contexts/AuthContext";
 
 export const metadata: Metadata = {
@@ -85,6 +86,7 @@ export default function RootLayout({
             <QuickLinksSection />
             <Footer />
             <ChatWidget />
+            <ExitIntentPopup />
           </SmoothScroll>
         </AuthProvider>
       </body>
