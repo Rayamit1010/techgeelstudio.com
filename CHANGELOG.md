@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.4.0] — 2026-05-14
+
+### Agent Config Editor
+
+#### Frontend
+- **`/dashboard/agents`** — added inline config editor in the right panel (`app/dashboard/agents/page.tsx`):
+  - `AGENT_CONFIG_SCHEMA` constant maps each agent key to a typed field definition list (`FieldDef[]`) — label, input type (number / email / tel), min/max constraints, placeholder, and optional hint text
+  - When an agent card is clicked and the agent has configurable fields, a **Configure** section renders above the live logs in the right panel, pre-filled from the agent's current `config` object
+  - **Field definitions per agent**:
+    - `lead_nurture`: `delay_hours_min`, `delay_hours_max`, `max_per_run`
+    - `stale_lead_reactivation`: `stale_days_min`, `stale_days_max`, `max_per_run`
+    - `weekly_analytics`: `report_email`
+    - `seo_content_gap`: `report_email`
+    - `lead_scoring_refresh`: `alert_phone` (with country-code hint)
+    - `social_auto_publish`: `max_per_run`
+    - `content_scheduler`: `max_per_run`
+    - `invoice_collection`: no user-configurable fields (thresholds are hardcoded)
+  - **Save Config** button calls `PUT /api/dashboard/agents/{key}/config` with the edited values; updates local state on success to keep draft in sync with server
+  - Draft is re-initialized from `agent.config` whenever the selected agent changes
+  - A subtle "Click to configure ⚙" hint appears on hover/selection on any agent card that has configurable fields
+
+---
+
 ## [3.3.0] — 2026-05-14
 
 ### Analytics Dashboard Redesign

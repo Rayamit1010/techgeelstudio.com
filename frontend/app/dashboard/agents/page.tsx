@@ -65,6 +65,41 @@ const CATEGORY_ICON: Record<string, string> = {
   social: "📱",
 };
 
+// ─── Agent Config Schema ──────────────────────────────────────────────────────
+// Defines which fields are configurable per agent key, their labels, types, and constraints.
+
+type FieldType = "number" | "email" | "tel" | "text";
+interface FieldDef { key: string; label: string; type: FieldType; min?: number; max?: number; hint?: string; placeholder?: string }
+
+const AGENT_CONFIG_SCHEMA: Record<string, FieldDef[]> = {
+  lead_nurture: [
+    { key: "delay_hours_min", label: "Min delay before first nurture email (hours)", type: "number", min: 0, max: 72, placeholder: "2" },
+    { key: "delay_hours_max", label: "Max delay before first nurture email (hours)", type: "number", min: 1, max: 168, placeholder: "12" },
+    { key: "max_per_run",     label: "Max leads to nurture per run",                 type: "number", min: 1, max: 100, placeholder: "20" },
+  ],
+  stale_lead_reactivation: [
+    { key: "stale_days_min", label: "Min days of inactivity before reactivation", type: "number", min: 1, max: 90, placeholder: "7" },
+    { key: "stale_days_max", label: "Max days of inactivity before reactivation", type: "number", min: 7, max: 365, placeholder: "30" },
+    { key: "max_per_run",    label: "Max leads to reactivate per run",             type: "number", min: 1, max: 50, placeholder: "15" },
+  ],
+  weekly_analytics: [
+    { key: "report_email", label: "Weekly analytics report recipient", type: "email", placeholder: "you@techgeekstudio.com" },
+  ],
+  seo_content_gap: [
+    { key: "report_email", label: "SEO content gap report recipient", type: "email", placeholder: "you@techgeekstudio.com" },
+  ],
+  lead_scoring_refresh: [
+    { key: "alert_phone", label: "WhatsApp alert phone (hot lead notifications)", type: "tel", hint: "Include country code — e.g. 919354223369", placeholder: "919354223369" },
+  ],
+  social_auto_publish: [
+    { key: "max_per_run", label: "Max posts to auto-publish per run", type: "number", min: 1, max: 20, placeholder: "10" },
+  ],
+  content_scheduler: [
+    { key: "max_per_run", label: "Max posts to schedule per run", type: "number", min: 1, max: 50, placeholder: "10" },
+  ],
+  invoice_collection: [], // day thresholds are hardcoded — no user-configurable fields
+};
+
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export default function AgentsPage() {
@@ -81,6 +116,8 @@ export default function AgentsPage() {
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const [logsFilter, setLogsFilter] = useState<string>("all");
   const [toast, setToast] = useState<{ msg: string; type: "success" | "error" } | null>(null);
+  const [configDraft, setConfigDraft] = useState<Record<string, string | number>>({});
+  const [configSaving, setConfigSaving] = useState(false);
   const logsEndRef = useRef<HTMLDivElement>(null);
   const pollRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -195,6 +232,43 @@ export default function AgentsPage() {
     }
   };
 
+  const saveConfig = async () => {
+    if (!selectedKey) return;
+    setConfigSaving(true);
+    try {
+      const res = await fetch(`${B}/api/dashboard/agents/${selectedKey}/config`, {
+        method: "PUT",
+        headers: authHeaders,
+        body: JSON.stringify({ config: configDraft }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.message || "Save failed");
+      // Update local agent config so the draft stays in sync
+      setAgents((prev) =>
+        prev.map((a) => a.agent_key === selectedKey ? { ...a, config: json.config ?? configDraft } : a)
+      );
+      showToast("Config saved ✓");
+    } catch (e: unknown) {
+      showToast((e as Error).message || "Save failed", "error");
+    } finally {
+      setConfigSaving(false);
+    }
+  };
+
+  // Populate config draft when selection changes
+  useEffect(() => {
+    if (!selectedKey) return;
+    const agent = agents.find((a) => a.agent_key === selectedKey);
+    if (!agent) return;
+    const fields = AGENT_CONFIG_SCHEMA[selectedKey] ?? [];
+    const draft: Record<string, string | number> = {};
+    for (const f of fields) {
+      const current = (agent.config ?? {})[f.key];
+      draft[f.key] = current !== undefined ? (current as string | number) : (f.type === "number" ? Number(f.placeholder ?? 0) : (f.placeholder ?? ""));
+    }
+    setConfigDraft(draft);
+  }, [selectedKey, agents]); // eslint-disable-line
+
   // ── Derived ──────────────────────────────────────────────────────────────────
 
   const grouped = agents.reduce((acc, agent) => {
@@ -283,6 +357,16 @@ export default function AgentsPage() {
         {agent.last_summary && (
           <div className="agent-card__summary">
             {agent.last_summary}
+          </div>
+        )}
+
+        {/* Show config hint if agent has configurable fields */}
+        {(AGENT_CONFIG_SCHEMA[agent.agent_key] ?? []).length > 0 && (
+          <div className="agent-card__cfg-hint">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+            Click to configure
           </div>
         )}
       </div>
@@ -377,8 +461,62 @@ export default function AgentsPage() {
           ))}
         </div>
 
-        {/* Right: live logs panel */}
+        {/* Right: config editor + live logs panel */}
         <div className="agents-logs-panel">
+          {/* ── Config editor (shown when agent is selected and has configurable fields) ── */}
+          {(() => {
+            if (!selectedKey) return null;
+            const selectedAgent = agents.find((a) => a.agent_key === selectedKey);
+            const fields = AGENT_CONFIG_SCHEMA[selectedKey] ?? [];
+            if (!selectedAgent || fields.length === 0) return null;
+            return (
+              <div className="cfg-section">
+                <div className="cfg-header">
+                  <span>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ verticalAlign: "middle", marginRight: "0.35rem" }}>
+                      <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                    </svg>
+                    Configure
+                  </span>
+                  <span className="cfg-agent-name">{selectedAgent.name}</span>
+                </div>
+                <div className="cfg-fields">
+                  {fields.map((field) => (
+                    <div key={field.key} className="cfg-field">
+                      <label className="cfg-label">{field.label}</label>
+                      <input
+                        type={field.type}
+                        className="cfg-input"
+                        value={configDraft[field.key] ?? ""}
+                        placeholder={field.placeholder}
+                        min={field.min}
+                        max={field.max}
+                        onChange={(e) =>
+                          setConfigDraft((prev) => ({
+                            ...prev,
+                            [field.key]: field.type === "number" ? Number(e.target.value) : e.target.value,
+                          }))
+                        }
+                      />
+                      {field.hint && <span className="cfg-hint">{field.hint}</span>}
+                    </div>
+                  ))}
+                  <button
+                    className={`cfg-save-btn${configSaving ? " saving" : ""}`}
+                    onClick={saveConfig}
+                    disabled={configSaving}
+                  >
+                    {configSaving ? (
+                      <><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{ animation: "spin 0.6s linear infinite" }}><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg> Saving…</>
+                    ) : (
+                      <><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg> Save Config</>
+                    )}
+                  </button>
+                </div>
+              </div>
+            );
+          })()}
+
           <div className="logs-panel__header">
             <div className="logs-panel__title">
               {selectedKey ? (
@@ -479,6 +617,14 @@ export default function AgentsPage() {
           border-radius: 6px; padding: 0.4rem 0.6rem; line-height: 1.4;
           white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
+        .agent-card__cfg-hint {
+          display: flex; align-items: center; gap: 0.3rem; margin-top: 0.5rem;
+          font-size: 0.63rem; color: var(--color-text-muted); opacity: 0;
+          transition: opacity 0.15s;
+        }
+        .agent-card:hover .agent-card__cfg-hint,
+        .agent-card.selected .agent-card__cfg-hint { opacity: 1; }
+        .agent-card.selected .agent-card__cfg-hint { color: var(--color-mint); }
 
         /* Run button */
         .agent-run-btn {
@@ -509,6 +655,53 @@ export default function AgentsPage() {
           transform: translateX(16px); background: #0AFF9D;
         }
         .toggle-switch.toggling { opacity: 0.6; pointer-events: none; }
+
+        /* Config editor panel */
+        .cfg-section {
+          border-bottom: 1px solid var(--color-border);
+          background: rgba(10,255,157,0.02);
+          flex-shrink: 0;
+        }
+        .cfg-header {
+          display: flex; align-items: center; justify-content: space-between;
+          padding: 0.75rem 1rem;
+          font-size: 0.75rem; font-weight: 700; color: var(--color-mint);
+          border-bottom: 1px solid rgba(10,255,157,0.1);
+        }
+        .cfg-agent-name {
+          font-size: 0.68rem; font-weight: 600; color: var(--color-text-muted);
+          background: var(--color-bg); padding: 0.15rem 0.6rem; border-radius: 100px;
+          border: 1px solid var(--color-border);
+        }
+        .cfg-fields {
+          display: flex; flex-direction: column; gap: 0.625rem; padding: 0.875rem 1rem 1rem;
+        }
+        .cfg-field { display: flex; flex-direction: column; gap: 0.3rem; }
+        .cfg-label {
+          font-size: 0.68rem; font-weight: 600; color: var(--color-text-secondary);
+          line-height: 1.3;
+        }
+        .cfg-input {
+          background: var(--color-bg); border: 1px solid var(--color-border);
+          border-radius: 7px; padding: 0.45rem 0.7rem;
+          font-size: 0.8rem; color: var(--color-text-primary);
+          transition: border-color 0.15s;
+          width: 100%; box-sizing: border-box;
+        }
+        .cfg-input:focus { outline: none; border-color: rgba(10,255,157,0.5); box-shadow: 0 0 0 3px rgba(10,255,157,0.08); }
+        .cfg-hint {
+          font-size: 0.64rem; color: var(--color-text-muted); line-height: 1.4;
+        }
+        .cfg-save-btn {
+          display: flex; align-items: center; justify-content: center; gap: 0.4rem;
+          margin-top: 0.25rem; padding: 0.55rem 1rem;
+          background: rgba(10,255,157,0.12); border: 1px solid rgba(10,255,157,0.3);
+          border-radius: 8px; color: #0AFF9D; font-size: 0.78rem; font-weight: 700;
+          cursor: pointer; transition: all 0.15s; width: 100%;
+        }
+        .cfg-save-btn:hover:not(:disabled) { background: rgba(10,255,157,0.2); border-color: rgba(10,255,157,0.6); }
+        .cfg-save-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .cfg-save-btn.saving { opacity: 0.7; }
 
         /* Logs panel */
         .agents-logs-panel {
