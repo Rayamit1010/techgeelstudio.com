@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.8.0] — 2026-05-15
+
+### Content Calendar
+
+#### Frontend
+- **`app/dashboard/calendar/page.tsx`** — new full-featured content calendar (378 lines):
+  - **Month / Week view toggle**: month renders a 6-row × 7-col grid with day numbers; week renders 7 day columns across the selected ISO week
+  - **4 event types** with distinct accent colours: `blog` (#0AFF9D mint), `email` (#7B2FFF violet), `social` (#FF3CAC pink), `lead` (#FFB800 gold)
+  - **Parallel data fetch**: `Promise.all` against 4 backend endpoints simultaneously — blogs, emails, leads, social — with graceful individual error recovery; events normalised to a common `CalEvent` interface (`id`, `title`, `type`, `status`, `date`, `href?`, `meta?`)
+  - **`eventMap`** computed via `useMemo`, keyed by `YYYY-MM-DD` string for O(1) day lookups; filter chips update the visible subset without re-fetching
+  - **Stats strip**: 4 summary cards (total events, blogs, emails, social) derived from current-month events via `useMemo`; updates on navigation
+  - **Filter chips**: per-type toggle pills in the toolbar; active/inactive state with matching accent colour; "all" toggling handled correctly
+  - **Event detail panel (`EventPanel`)**: slide-in modal overlay on event click — shows icon, type badge, title, status badge, date, meta field, and a "Visit →" link when `href` is present; dismiss via Escape or backdrop click
+  - **Navigation**: Prev / Next chevron buttons + **Today** shortcut button; month label updates immediately
+  - **"New Post" quick-action** link to `/dashboard/blogs/new` in toolbar
+  - **Legend bar** at bottom of calendar showing all 4 type colours
+  - Responsive down to 540 px — event dots collapse to compact dot-only view, day cells shrink gracefully
+- **`app/dashboard/layout.tsx`** — wired calendar into dashboard:
+  - Added **Content Calendar** entry to the Content nav group (after AI Studio) with a calendar icon
+  - Added `"/dashboard/calendar": "Content Calendar"` to `PAGE_TITLES`
+
+---
+
 ## [3.7.0] — 2026-05-14
 
 ### Lead CSV Import + Confirm Dialogs
