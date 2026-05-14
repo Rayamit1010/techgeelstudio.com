@@ -3,6 +3,7 @@ import { useEffect, useState, useRef } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/contexts/AuthContext";
+import { CommandPalette } from "@/components/dashboard/CommandPalette";
 
 const navItems = [
   {
@@ -90,6 +91,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const notifsRef = useRef<HTMLDivElement>(null);
   const [notifications, setNotifications] = useState<{ id: number; text: string; time: string; unread: boolean }[]>([]);
   const [notifsLoaded, setNotifsLoaded] = useState(false);
+  const [cmdOpen, setCmdOpen] = useState(false);
 
   const unreadCount = notifications.filter((n) => n.unread).length;
 
@@ -168,6 +170,18 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       setNotifsLoaded(true);
     }).catch(() => setNotifsLoaded(true));
   }, [isAuthenticated, token, notifsLoaded]);
+
+  // ── Global Cmd+K / Ctrl+K shortcut ───────────────────────────────────────
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+        e.preventDefault();
+        setCmdOpen((v) => !v);
+      }
+    };
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
+  }, []);
 
   const toggleCollapsed = () => {
     setCollapsed((v) => {
@@ -303,6 +317,20 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           </div>
 
           <div className="dash-topbar__right">
+            {/* Command palette trigger */}
+            <button
+              className="dash-search-btn"
+              onClick={() => setCmdOpen(true)}
+              title="Search (⌘K)"
+              aria-label="Open command palette"
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <span className="dash-search-label">Search</span>
+              <kbd className="dash-search-kbd">⌘K</kbd>
+            </button>
+
             {/* Notifications */}
             <div className="dash-notifs-wrap" ref={notifsRef}>
               <button
@@ -657,7 +685,34 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         [data-dash-theme="light"] .tte-toolbar-btn--active { background: rgba(5,150,105,0.1); border-color: #059669; color: #059669; }
         [data-dash-theme="light"] .btn-primary { background: linear-gradient(135deg, #059669, #7B2FFF); }
         [data-dash-theme="light"] .spinner { border-color: rgba(5,150,105,0.2); border-top-color: #059669; }
+
+        /* Search button */
+        .dash-search-btn {
+          display: flex; align-items: center; gap: 0.5rem;
+          background: var(--color-bg-card); border: 1px solid var(--color-border);
+          border-radius: 8px; padding: 0.35rem 0.75rem;
+          color: var(--color-text-muted); cursor: pointer;
+          transition: all 0.15s; white-space: nowrap;
+          font-size: 0.78rem;
+        }
+        .dash-search-btn:hover {
+          border-color: rgba(10,255,157,0.4); color: var(--color-text-primary);
+          background: rgba(10,255,157,0.04);
+        }
+        .dash-search-label { font-size: 0.78rem; }
+        .dash-search-kbd {
+          font-family: monospace; font-size: 0.62rem;
+          background: var(--color-bg); border: 1px solid var(--color-border);
+          border-radius: 4px; padding: 0.1rem 0.35rem;
+          color: var(--color-text-muted);
+        }
+        @media (max-width: 640px) { .dash-search-label, .dash-search-kbd { display: none; } .dash-search-btn { padding: 0.4rem; } }
+        [data-dash-theme="light"] .dash-search-btn { background: #F5F5F7; border-color: rgba(0,0,0,0.1); }
+        [data-dash-theme="light"] .dash-search-btn:hover { border-color: #059669; color: #059669; background: rgba(5,150,105,0.05); }
       `}</style>
+
+      {/* Command Palette — global, renders at root of layout */}
+      <CommandPalette open={cmdOpen} onClose={() => setCmdOpen(false)} token={token} />
     </div>
   );
 }

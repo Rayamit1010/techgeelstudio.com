@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.5.0] — 2026-05-14
+
+### Global Cmd+K Command Palette
+
+#### Frontend
+- **`components/dashboard/CommandPalette.tsx`** — new standalone component (373 lines):
+  - Opens on `Cmd+K` / `Ctrl+K` from anywhere in the dashboard, or via the **Search** button added to the topbar
+  - **Navigation section** (no query): shows top 7 quick-jump destinations — Dashboard, Leads, Analytics, AI Studio, Agents, Invoices, Email Campaigns, Chatbot, Social, SEO, WhatsApp, Portfolio, Blog Manager, Page Content, API Keys, Settings
+  - **Quick Actions section** (when typing): all 16 navigation destinations filtered by label, description, and keyword tags — so typing "email" surfaces both "Email Campaigns" and "chatbot", typing "seo" surfaces SEO Autopilot, etc.
+  - **Live search — Leads** (query ≥ 2 chars): debounced 280ms `GET /api/dashboard/leads?search={q}&limit=5` — results show name + email + status, click navigates to `/dashboard/leads/{id}` (lead detail page)
+  - **Live search — Blogs** (query ≥ 2 chars): `GET /api/dashboard/blogs?search={q}&limit=5` — results show title + status (Published / Draft), click navigates to edit page
+  - **Keyboard navigation**: `↑↓` arrows move selection, `Enter` navigates, `Esc` closes; selected item always scrolls into view
+  - `onMouseEnter` also moves selection (mouse + keyboard work simultaneously)
+  - Loading spinner appears while search is in-flight
+  - Empty state shown when query ≥ 2 chars returns no results
+  - Spring-curve entry animation (`cubic-bezier(0.16, 1, 0.3, 1)`)
+  - Full light theme support (`[data-dash-theme="light"]` overrides)
+  - Mobile-responsive: sub-labels hidden on narrow screens, panel shrinks to screen width
+- **`app/dashboard/layout.tsx`** — integrated the palette:
+  - Added `cmdOpen` state + global `keydown` listener for `⌘K` / `Ctrl+K`
+  - Added **Search button** to topbar (left of the bell icon): shows search icon + "Search" label + `⌘K` keyboard shortcut hint; collapses to icon-only on mobile
+  - Renders `<CommandPalette>` at root of the layout so it overlays the entire dashboard
+
+---
+
 ## [3.4.0] — 2026-05-14
 
 ### Agent Config Editor
