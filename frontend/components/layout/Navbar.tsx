@@ -1,11 +1,11 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, useEffect } from "react";
+import { startTransition, useEffect, useState } from "react";
 import { useNavbarScroll } from "@/hooks/useScrollAnimation";
 
 const digitalServices = [
-  { href: "/services/seo",               label: "SEO Services",         icon: "🔍", desc: "Rank #1 on Google" },
+  { href: "/services/seo",               label: "SEO Services",         icon: "🔍", desc: "Improve search visibility" },
   { href: "/services/ppc",               label: "PPC / Google Ads",     icon: "📣", desc: "Maximise ad ROI" },
   { href: "/services/social-media",      label: "Social Media",         icon: "📱", desc: "Grow your audience" },
   { href: "/services/web-design",        label: "Web Design & Dev",     icon: "🌐", desc: "Convert-optimised sites" },
@@ -33,6 +33,9 @@ const navLinks = [
   { href: "/pricing", label: "Pricing" },
 ];
 
+// Routes where the public Navbar should be hidden
+const HIDDEN_ON = ["/dashboard", "/login", "/forgot-password", "/reset-password"];
+
 export default function Navbar() {
   const scrolled = useNavbarScroll(80);
   const pathname = usePathname();
@@ -40,13 +43,22 @@ export default function Navbar() {
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
 
-  useEffect(() => { setMenuOpen(false); setServicesOpen(false); }, [pathname]);
+  useEffect(() => {
+    startTransition(() => {
+      setMenuOpen(false);
+      setServicesOpen(false);
+      setMobileServicesOpen(false);
+    });
+  }, [pathname]);
 
   // Prevent body scroll when mobile menu open
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
   }, [menuOpen]);
+
+  // Hide on dashboard and auth routes — AFTER all hooks
+  if (HIDDEN_ON.some((p) => pathname === p || pathname.startsWith(p + "/"))) return null;
 
   return (
     <>
@@ -143,10 +155,22 @@ export default function Navbar() {
 
           {/* CTA */}
           <div className="navbar__cta">
-            <Link href="/contact" className="btn btn-primary" style={{ fontSize: "0.875rem", padding: "0.55rem 1.1rem" }}>
+            <button
+              className="btn btn-primary"
+              style={{ fontSize: "0.875rem", padding: "0.55rem 1.1rem", cursor: "pointer" }}
+              onClick={() => window.dispatchEvent(new CustomEvent("open-audit-popup"))}
+            >
               Get Free Audit
-            </Link>
+            </button>
           </div>
+
+          {/* Mobile-only compact CTA — hidden on desktop */}
+          <button
+            className="navbar__mobile-cta"
+            onClick={() => window.dispatchEvent(new CustomEvent("open-audit-popup"))}
+          >
+            Free Audit
+          </button>
 
           {/* Hamburger */}
           <button
@@ -209,9 +233,13 @@ export default function Navbar() {
             ))}
           </ul>
           <div className="mm-footer">
-            <Link href="/contact" className="btn btn-primary mm-cta" onClick={() => setMenuOpen(false)}>
+            <button
+              className="btn btn-primary mm-cta"
+              style={{ cursor: "pointer", width: "100%" }}
+              onClick={() => { setMenuOpen(false); window.dispatchEvent(new CustomEvent("open-audit-popup")); }}
+            >
               Get Free Audit →
-            </Link>
+            </button>
             <a href="mailto:hello@techgeekstudio.com" className="mm-email">hello@techgeekstudio.com</a>
           </div>
         </div>
@@ -236,6 +264,9 @@ export default function Navbar() {
         .nav-chevron { transition:transform 0.25s; flex-shrink:0; }
         .nav-chevron--up { transform:rotate(180deg); }
         .navbar__cta { flex-shrink:0; }
+        /* Mobile CTA pill — hidden on desktop, shown on mobile */
+        .navbar__mobile-cta { display:none; font-size:0.75rem; font-weight:700; color:#0AFF9D; background:rgba(10,255,157,0.1); border:1px solid rgba(10,255,157,0.3); border-radius:100px; padding:7px 14px; cursor:pointer; white-space:nowrap; flex-shrink:0; font-family:inherit; letter-spacing:0.01em; transition:all 0.2s; }
+        .navbar__mobile-cta:hover { background:rgba(10,255,157,0.18); border-color:rgba(10,255,157,0.5); }
         /* Mega dropdown */
         .navbar__mega { position:absolute; top:calc(100% + 10px); left:50%; transform:translateX(-50%); background:#0D0D1F; border:1px solid rgba(123,47,255,0.25); border-radius:16px; padding:1.25rem; min-width:700px; box-shadow:0 24px 80px rgba(0,0,0,0.6); display:flex; gap:0; z-index:200; }
         .navbar__mega-col { flex:1; min-width:0; }
@@ -257,7 +288,7 @@ export default function Navbar() {
         .mega-view-all { display:block; margin-top:0.75rem; padding:0.4rem 0.7rem; background:rgba(123,47,255,0.1); border:1px solid rgba(123,47,255,0.25); border-radius:8px; color:#9B6FFF; font-size:0.75rem; font-weight:600; text-align:center; text-decoration:none; transition:all 0.2s; }
         .mega-view-all:hover { background:rgba(123,47,255,0.2); color:#B890FF; }
         /* Hamburger */
-        .navbar__hamburger { display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:10px; margin-left:auto; flex-shrink:0; }
+        .navbar__hamburger { display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:10px 12px; margin-left:8px; flex-shrink:0; min-width:44px; min-height:44px; align-items:center; justify-content:center; }
         .navbar__hamburger span { display:block; width:22px; height:2px; background:#F0F0FF; border-radius:2px; transition:all 0.3s; }
         .navbar__hamburger--open span:nth-child(1) { transform:rotate(45deg) translate(5px,5px); }
         .navbar__hamburger--open span:nth-child(2) { opacity:0; transform:scaleX(0); }
@@ -289,6 +320,7 @@ export default function Navbar() {
         @media (max-width: 960px) {
           .navbar__links, .navbar__cta { display:none; }
           .navbar__hamburger { display:flex; }
+          .navbar__mobile-cta { display:block; margin-left:auto; }
         }
         @media (min-width: 961px) {
           .mobile-menu { display:none !important; }
@@ -296,6 +328,10 @@ export default function Navbar() {
         @media (max-width: 480px) {
           .navbar__logo-studio { display:none; }
           .navbar__logo-name { font-size:1rem; }
+        }
+        @media (max-width: 380px) {
+          .navbar__mobile-cta { display:none; }
+          .navbar__hamburger { margin-left:auto; }
         }
       `}</style>
     </>
