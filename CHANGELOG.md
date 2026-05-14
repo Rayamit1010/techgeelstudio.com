@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.6.0] — 2026-05-14
+
+### Toast Notifications + Audit Log Viewer
+
+#### Frontend
+- **Toast-ified all remaining `alert()` dialogs** — replaced every browser `alert()` call across 4 pages with the consistent in-page toast pattern (`useState<{msg,ok}|null>` + `showToast(msg, ok=true)` + 3500ms auto-dismiss):
+  - **`/dashboard/ai-studio`**: "Save to Blog" success and error states
+  - **`/dashboard/blogs`**: toggle-status failure
+  - **`/dashboard/invoices`**: create-invoice failure, network error, invoice-created success, send-invoice action result, action-failed fallback — 5 call-sites replaced
+  - **`/dashboard/portfolio`**: save-success (create vs. update) and save-failure — already had toast structure; wired remaining branches
+- **`app/dashboard/audit-logs/page.tsx`** — new full-featured audit log viewer:
+  - Fetches paginated audit entries from `GET /api/dashboard/audit-logs` with `module`, `action`, `per_page`, and `page` query params
+  - **Stats strip**: 5 cards — entries on this page, total records, today's entry count, unique users active, modules touched — all derived from current response
+  - **Filters bar**: Module dropdown (14 options incl. All), Action dropdown (14 options incl. All), Per-page selector (25 / 50 / 100 / 200)
+  - **Table columns**: When (relative + tooltip datetime), Who (avatar + name / email), Action (color-coded pill — `create`→mint, `update`→violet, `delete`→pink, `login`→blue, etc.), Module (gray pill), Subject (`shortModel()` strips App\Models\ namespace + `#id`), Route (monospace), IP address, expand toggle
+  - **Expandable diff rows**: clicking the chevron toggle opens a `colspan=8` row containing `<DiffViewer>` — a side-by-side old / new JSON comparison that highlights changed keys in amber; keys present in only one side shown in the appropriate column
+  - **Pagination**: Previous / Next buttons with "Page N of M" and total-count display; resets to page 1 when filters change
+  - **Responsive**: Route + IP columns hidden at < 900 px; Subject + email hidden at < 600 px
+- **`app/dashboard/layout.tsx`** — wired Audit Log into the sidebar:
+  - Added **Audit Log** entry to the System nav group (between API Keys and Settings) with a document-list icon
+  - Added `"/dashboard/audit-logs": "Audit Log"` and `"/dashboard/api-keys": "API Keys"` to `PAGE_TITLES`
+
+---
+
 ## [3.5.0] — 2026-05-14
 
 ### Global Cmd+K Command Palette

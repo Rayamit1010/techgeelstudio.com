@@ -42,6 +42,8 @@ export default function PortfolioManagerPage() {
   const [editingId, setEditingId] = useState<number | null>(null);
   const [form, setForm] = useState<PortfolioForm>(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
+  const [toast, setToast] = useState<{ msg: string; ok: boolean } | null>(null);
+  const showToast = (msg: string, ok = true) => { setToast({ msg, ok }); setTimeout(() => setToast(null), 3500); };
 
   const fetchItems = useCallback(async () => {
     if (!token) return;
@@ -81,8 +83,8 @@ export default function PortfolioManagerPage() {
         method, headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
         body: JSON.stringify({ ...form, tags: form.tags.split(",").map((t) => t.trim()).filter(Boolean) }),
       });
-      if (res.ok) { setShowForm(false); fetchItems(); }
-      else alert("Save failed. Please try again.");
+      if (res.ok) { setShowForm(false); fetchItems(); showToast(editingId ? "Portfolio item updated" : "Portfolio item created"); }
+      else showToast("Save failed — please try again", false);
     } finally { setSaving(false); }
   };
 
@@ -96,6 +98,11 @@ export default function PortfolioManagerPage() {
 
   return (
     <div className="dash-page">
+      {toast && (
+        <div style={{ position:"fixed",bottom:"1.5rem",right:"1.5rem",zIndex:9000,padding:"0.75rem 1.25rem",borderRadius:10,fontSize:"0.82rem",fontWeight:600,backdropFilter:"blur(8px)",border:`1px solid ${toast.ok?"rgba(10,255,157,0.4)":"rgba(255,60,172,0.4)"}`,background:toast.ok?"rgba(10,255,157,0.15)":"rgba(255,60,172,0.15)",color:toast.ok?"#0AFF9D":"#FF3CAC",animation:"fadeUp .2s ease" }}>
+          {toast.msg}
+        </div>
+      )}
       <div className="dash-page__header">
         <div>
           <h1 className="dash-page__title">Portfolio Manager</h1>
