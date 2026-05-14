@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.7.0] — 2026-05-14
+
+### Lead CSV Import + Confirm Dialogs
+
+#### Frontend
+- **`components/dashboard/LeadImportModal.tsx`** — new 3-step CSV import modal component:
+  - **Step 1 – Upload**: drag-and-drop file zone (`.csv`/`.txt`) OR paste raw CSV text directly; file is read client-side via `FileReader`
+  - **Step 2 – Map Columns**: auto-maps common column names (name, email, phone, company, service, budget, message/notes) with manual override selects; preview table shows first 5 rows with mapped field labels; blocks import unless Name + Email are mapped
+  - **Step 3 – Importing**: live progress bar (`current / total`) as leads are created sequentially via `POST /api/dashboard/leads`; `source_type: "csv_import"` set automatically; rows missing name or email are skipped (counted as failed)
+  - **Step 4 – Done**: success/failure count display with "Import more" / "Done" actions; triggers `onSuccess(count)` callback to refresh the leads table and show a toast
+  - Full CSV parser handles quoted fields, CRLF line endings, and mixed delimiters
+- **`app/dashboard/leads/page.tsx`** — integrated the import feature:
+  - Imports `LeadImportModal` and renders it at the page root with `importOpen` state
+  - Added **Import CSV** button to the header (left of Export CSV)
+  - Added `toast` state + `showToast()` function — leads page now uses in-page toasts instead of browser alerts
+  - Replaced `confirm()` in `handleDelete` with a proper **inline confirmation dialog**: shows lead name + email, Cancel / Delete buttons, styled with the danger (pink) accent
+  - Added `confirmDeleteLead()` async function that actually performs the DELETE and shows a toast on completion
+
+---
+
 ## [3.6.0] — 2026-05-14
 
 ### Toast Notifications + Audit Log Viewer

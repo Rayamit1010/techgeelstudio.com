@@ -2,6 +2,7 @@
 import { useEffect, useState, useCallback, useRef } from "react";
 import Link from "next/link";
 import { useAuth } from "@/contexts/AuthContext";
+import { LeadImportModal } from "@/components/dashboard/LeadImportModal";
 
 interface Lead {
   id: number;
@@ -49,7 +50,11 @@ export default function LeadsPage() {
   const [savingNotes, setSavingNotes] = useState(false);
   const [notesSaved, setNotesSaved] = useState(false);
   const [deletingId, setDeletingId] = useState<number | null>(null);
+  const [toast, setToast] = useState<{ msg: string; ok: boolean } | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState<Lead | null>(null);
+  const [importOpen, setImportOpen] = useState(false);
   const searchTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const showToast = (msg: string, ok = true) => { setToast({ msg, ok }); setTimeout(() => setToast(null), 3500); };
 
   const fetchLeads = useCallback(async () => {
     if (!token) return;
@@ -104,8 +109,12 @@ export default function LeadsPage() {
     }
   };
 
-  const handleDelete = async (lead: Lead) => {
-    if (!confirm(`Delete lead from ${lead.name}? This cannot be undone.`)) return;
+  const handleDelete = (lead: Lead) => { setConfirmDelete(lead); };
+
+  const confirmDeleteLead = async () => {
+    if (!confirmDelete) return;
+    const lead = confirmDelete;
+    setConfirmDelete(null);
     setDeletingId(lead.id);
     try {
       await fetch(`${BACKEND}/api/dashboard/leads/${lead.id}`, {
@@ -113,6 +122,7 @@ export default function LeadsPage() {
       });
       setLeads(prev => prev.filter(l => l.id !== lead.id));
       if (selected?.id === lead.id) setSelected(null);
+      showToast(`${lead.name} deleted`);
     } finally {
       setDeletingId(null);
     }
@@ -147,15 +157,58 @@ export default function LeadsPage() {
 
   return (
     <div className="dash-page">
+      {/* Toast */}
+      {toast && (
+        <div style={{ position:"fixed",bottom:"1.5rem",right:"1.5rem",zIndex:9000,padding:"0.75rem 1.25rem",borderRadius:10,fontSize:"0.82rem",fontWeight:600,backdropFilter:"blur(8px)",border:`1px solid ${toast.ok?"rgba(10,255,157,0.4)":"rgba(255,60,172,0.4)"}`,background:toast.ok?"rgba(10,255,157,0.15)":"rgba(255,60,172,0.15)",color:toast.ok?"#0AFF9D":"#FF3CAC",animation:"lcFadeUp .2s ease" }}>
+          {toast.msg}
+        </div>
+      )}
+
+      {/* Confirm delete dialog */}
+      {confirmDelete && (
+        <div style={{ position:"fixed",inset:0,background:"rgba(0,0,0,0.7)",zIndex:2000,display:"flex",alignItems:"center",justifyContent:"center",padding:"1rem" }} onClick={() => setConfirmDelete(null)}>
+          <div style={{ background:"var(--color-bg-card)",border:"1px solid rgba(255,60,172,0.3)",borderRadius:"var(--radius-xl)",padding:"2rem",maxWidth:420,width:"100%",textAlign:"center",display:"flex",flexDirection:"column",gap:"1rem" }} onClick={e => e.stopPropagation()}>
+            <div style={{ width:48,height:48,borderRadius:"50%",background:"rgba(255,60,172,0.1)",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto" }}>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF3CAC" strokeWidth="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6M9 6V4h6v2"/></svg>
+            </div>
+            <div>
+              <div style={{ fontWeight:700,fontSize:"1rem",marginBottom:"0.4rem" }}>Delete this lead?</div>
+              <div style={{ fontSize:"0.82rem",color:"var(--color-text-muted)",lineHeight:1.5 }}>
+                <strong style={{ color:"var(--color-text-primary)" }}>{confirmDelete.name}</strong> ({confirmDelete.email}) will be permanently removed. This cannot be undone.
+              </div>
+            </div>
+            <div style={{ display:"flex",gap:"0.6rem",justifyContent:"center" }}>
+              <button className="btn btn-outline" style={{ fontSize:"0.85rem" }} onClick={() => setConfirmDelete(null)}>Cancel</button>
+              <button style={{ padding:"0.5rem 1.25rem",borderRadius:"var(--radius-md)",border:"none",background:"#FF3CAC",color:"#fff",fontWeight:700,fontSize:"0.85rem",cursor:"pointer" }} onClick={confirmDeleteLead}>Delete</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Lead Import Modal */}
+      <LeadImportModal
+        open={importOpen}
+        onClose={() => setImportOpen(false)}
+        token={token}
+        backendUrl={BACKEND}
+        onSuccess={(count) => { showToast(`${count} lead${count !== 1 ? "s" : ""} imported successfully`); fetchLeads(); }}
+      />
+
       <div className="lcrm-header">
         <div>
           <h1 className="page-title">Leads &amp; CRM</h1>
           <p className="page-subtitle">{stats.total} total leads &mdash; {stats.convRate}% conversion rate</p>
         </div>
-        <button className="btn btn-outline" onClick={handleExportCsv} style={{ display: "flex", alignItems: "center", gap: "0.4rem", fontSize: "0.85rem" }}>
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Export CSV
-        </button>
+        <div style={{ display: "flex", gap: "0.5rem" }}>
+          <button className="btn btn-outline" onClick={() => setImportOpen(true)} style={{ display: "flex", alignItems: "center", gap: "0.4rem", fontSize: "0.85rem" }}>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Import CSV
+          </button>
+          <button className="btn btn-outline" onClick={handleExportCsv} style={{ display: "flex", alignItems: "center", gap: "0.4rem", fontSize: "0.85rem" }}>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 14 12 9 7 14"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Export CSV
+          </button>
+        </div>
       </div>
 
       {/* Stat Cards */}
@@ -441,6 +494,7 @@ export default function LeadsPage() {
         .leads-empty{display:flex;flex-direction:column;align-items:center;gap:0.25rem;padding:4rem 2rem;color:var(--color-text-secondary);text-align:center}
         @keyframes shimmer{0%,100%{opacity:.4}50%{opacity:.8}}
         @keyframes spin{to{transform:rotate(360deg)}}
+        @keyframes lcFadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
         .lead-panel{width:310px;min-width:310px;padding:0;position:sticky;top:80px;max-height:calc(100vh - 120px);overflow:hidden;display:flex;flex-direction:column}
         .panel-header{display:flex;justify-content:space-between;align-items:flex-start;padding:1.25rem 1.25rem 1rem;border-bottom:1px solid var(--color-border)}
         .panel-name{font-weight:700;font-size:1rem;margin-bottom:0.4rem;color:var(--color-text-primary)}
