@@ -36,15 +36,23 @@ return [
     ],
 
     // =============================================
-    // AI PROVIDER — Switch between Claude & OpenAI
-    // Change AI_PROVIDER in .env: "claude" or "openai"
+    // AI PROVIDER — Default: Groq, auto-falls back
+    // Fallback order: groq → openai → claude → gemini → grok
     // =============================================
     'ai' => [
-        'provider'      => env('AI_PROVIDER', 'claude'),   // "claude" or "openai"
-        'claude_key'    => env('CLAUDE_API_KEY'),
-        'claude_model'  => env('CLAUDE_MODEL', 'claude-sonnet-4-6'),
-        'openai_key'    => env('OPENAI_API_KEY'),
-        'openai_model'  => env('OPENAI_MODEL', 'gpt-4o'),
+        'provider'           => env('AI_PROVIDER', 'groq'),     // "groq", "claude", "openai", "gemini", "grok", "openrouter"
+        'groq_key'           => env('GROQ_API_KEY'),             // Groq (fast Llama inference) — groq.com
+        'groq_model'         => env('GROQ_MODEL', 'llama-3.3-70b-versatile'),
+        'claude_key'         => env('CLAUDE_API_KEY'),
+        'claude_model'       => env('CLAUDE_MODEL', 'claude-sonnet-4-6'),
+        'openai_key'         => env('OPENAI_API_KEY'),
+        'openai_model'       => env('OPENAI_MODEL', 'gpt-4o'),
+        'gemini_key'         => env('GEMINI_API_KEY'),
+        'gemini_model'       => env('GEMINI_MODEL', 'gemini-2.0-flash'),
+        'grok_key'           => env('GROK_API_KEY'),             // xAI Grok — x.ai
+        'grok_model'         => env('GROK_MODEL', 'grok-3'),
+        'openrouter_key'     => env('OPENROUTER_API_KEY'),       // OpenRouter — openrouter.ai
+        'openrouter_model'   => env('OPENROUTER_MODEL', 'openai/gpt-4o'),
     ],
 
     'admin' => [
@@ -74,14 +82,30 @@ return [
     ],
 
     'google' => [
-        'client_id'     => env('GOOGLE_CLIENT_ID'),
-        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
-        'gsc_refresh'   => env('GSC_REFRESH_TOKEN'),
+        'client_id'          => env('GOOGLE_CLIENT_ID'),
+        'client_secret'      => env('GOOGLE_CLIENT_SECRET'),
+        'gsc_refresh'        => env('GSC_REFRESH_TOKEN'),
+        'gsc_site'           => env('GOOGLE_SEARCH_CONSOLE_SITE'),
+        'gsc_refresh_token'  => env('GSC_REFRESH_TOKEN'), // alias used by config map
     ],
 
     'frontend' => [
-        'url'              => env('FRONTEND_URL', 'http://localhost:3000'),
+        'url'              => env('FRONTEND_URL', 'http://localhost:3001'),
         'revalidate_secret' => env('ISR_REVALIDATE_SECRET'),
+    ],
+
+    // =============================================
+    // CAPTCHA — Cloudflare Turnstile (free)
+    // =============================================
+    'turnstile' => [
+        'secret' => env('TURNSTILE_SECRET_KEY'),
+    ],
+
+    // =============================================
+    // GOOGLE ANALYTICS
+    // =============================================
+    'analytics' => [
+        'ga_id' => env('GOOGLE_ANALYTICS_ID'),
     ],
 
 ];

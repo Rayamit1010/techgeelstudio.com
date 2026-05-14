@@ -3,130 +3,198 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Services\EnvironmentManager;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Config;
 
 class SettingsController extends Controller
 {
-    /** Allowed API key names that can be managed via dashboard */
+    public function __construct(
+        private EnvironmentManager $environmentManager
+    ) {}
+
+    /**
+     * Every API key that the dashboard is allowed to read/write/delete.
+     * Framework-critical keys (APP_KEY, DB_*, SESSION_*) are intentionally excluded.
+     */
     private const ALLOWED_KEYS = [
+        // ── AI Providers ──────────────────────────────────────────────────────
         'CLAUDE_API_KEY',
-        'OPENAI_API_KEY',
-        'AI_PROVIDER',
         'CLAUDE_MODEL',
+        'OPENAI_API_KEY',
         'OPENAI_MODEL',
+        'GEMINI_API_KEY',
+        'GEMINI_MODEL',
+        'GROK_API_KEY',
+        'GROK_MODEL',
+        'GROQ_API_KEY',
+        'GROQ_MODEL',
+        'OPENROUTER_API_KEY',
+        'AI_PROVIDER',
+
+        // ── Social Media ──────────────────────────────────────────────────────
+        'INSTAGRAM_ACCESS_TOKEN',
+        'INSTAGRAM_BUSINESS_ID',
+        'FACEBOOK_PAGE_ACCESS_TOKEN',
+        'FACEBOOK_PAGE_ID',
+        'TWITTER_API_KEY',
+        'TWITTER_API_SECRET',
+        'TWITTER_ACCESS_TOKEN',
+        'TWITTER_ACCESS_SECRET',
+        'LINKEDIN_ACCESS_TOKEN',
+        'LINKEDIN_ORG_ID',
+        'REDDIT_CLIENT_ID',
+        'REDDIT_CLIENT_SECRET',
+        'REDDIT_USERNAME',
+        'REDDIT_PASSWORD',
+        'GMB_LOCATION_ID',
+
+        // ── WhatsApp ──────────────────────────────────────────────────────────
+        'WHATSAPP_TOKEN',
+        'WHATSAPP_PHONE_ID',
+        'WHATSAPP_VERIFY_TOKEN',
+
+        // ── Analytics & SEO ───────────────────────────────────────────────────
+        'GOOGLE_SEARCH_CONSOLE_SITE',
         'GOOGLE_CLIENT_ID',
         'GOOGLE_CLIENT_SECRET',
         'GSC_REFRESH_TOKEN',
         'PAGESPEED_API_KEY',
+        'GOOGLE_ANALYTICS_ID',
+        'SEMRUSH_API_KEY',
+
+        // ── SERP / Rank Tracking ──────────────────────────────────────────────
+        'SERP_API_KEY',
+        'DATAFORSEO_LOGIN',
+        'DATAFORSEO_PASSWORD',
+
+        // ── Email / SMTP ──────────────────────────────────────────────────────
         'MAIL_HOST',
         'MAIL_PORT',
         'MAIL_USERNAME',
         'MAIL_PASSWORD',
         'MAIL_ENCRYPTION',
         'MAIL_FROM_ADDRESS',
-        'WHATSAPP_TOKEN',
-        'WHATSAPP_PHONE_ID',
-        'UNSPLASH_ACCESS_KEY',
-        'PEXELS_API_KEY',
+        'ADMIN_EMAIL',
+
+        // ── Payments ──────────────────────────────────────────────────────────
+        'RAZORPAY_KEY_ID',
+        'RAZORPAY_KEY_SECRET',
+        'STRIPE_SECRET_KEY',
+        'STRIPE_WEBHOOK_SECRET',
+
+        // ── Security / CAPTCHA ────────────────────────────────────────────────
+        'CLOUDFLARE_TURNSTILE_SITE_KEY',
+        'CLOUDFLARE_TURNSTILE_SECRET_KEY',
         'RECAPTCHA_SITE_KEY',
         'RECAPTCHA_SECRET_KEY',
-        'GOOGLE_ANALYTICS_ID',
+
+        // ── Image Generation ──────────────────────────────────────────────────
+        'UNSPLASH_ACCESS_KEY',
+        'PEXELS_API_KEY',
+        'STABILITY_AI_KEY',
+        'IDEOGRAM_API_KEY',
+
+        // ── Cloud Storage (AWS S3 / Cloudflare R2 compatible) ────────────────
+        'AWS_ACCESS_KEY_ID',
+        'AWS_SECRET_ACCESS_KEY',
+        'AWS_DEFAULT_REGION',
+        'AWS_BUCKET',
+        'AWS_URL',
+        'AWS_ENDPOINT',
+        'AWS_USE_PATH_STYLE_ENDPOINT',
+        'FILESYSTEM_DISK',              // "local", "s3", or "r2" — controls active driver
+
+        // ── App / Admin config ────────────────────────────────────────────────
+        'APP_URL',
+        'FRONTEND_URL',
     ];
 
-    /** Map env keys to config paths that need live updates */
+    /** Config paths that need live runtime updates when env values change */
     private const CONFIG_MAP = [
-        'AI_PROVIDER'   => 'services.ai.provider',
+        'AI_PROVIDER'    => 'services.ai.provider',
         'CLAUDE_API_KEY' => 'services.ai.claude_key',
         'OPENAI_API_KEY' => 'services.ai.openai_key',
-        'CLAUDE_MODEL'  => 'services.ai.claude_model',
-        'OPENAI_MODEL'  => 'services.ai.openai_model',
+        'GEMINI_API_KEY' => 'services.ai.gemini_key',
+        'GROK_API_KEY'   => 'services.ai.grok_key',
+        'GROQ_API_KEY'   => 'services.ai.groq_key',
+        'CLAUDE_MODEL'       => 'services.ai.claude_model',
+        'OPENAI_MODEL'       => 'services.ai.openai_model',
+        'GEMINI_MODEL'       => 'services.ai.gemini_model',
+        'GROK_MODEL'         => 'services.ai.grok_model',
+        'GROQ_MODEL'         => 'services.ai.groq_model',
+        'SERP_API_KEY'            => 'services.serp.key',
+        'DATAFORSEO_LOGIN'        => 'services.dataforseo.login',
+        'DATAFORSEO_PASSWORD'     => 'services.dataforseo.password',
+        'PAGESPEED_API_KEY'       => 'services.pagespeed.key',
+        'GSC_REFRESH_TOKEN'       => 'services.google.gsc_refresh_token',
+        'FILESYSTEM_DISK'         => 'filesystems.default',
     ];
 
     /** GET /api/dashboard/settings/api-keys */
     public function getApiKeys(): JsonResponse
     {
-        $keys = [];
-        foreach (self::ALLOWED_KEYS as $k) {
-            $val = env($k, '');
-            $isSet = !empty($val) && !str_contains($val, 'your-') && !str_contains($val, '-here');
-            $keys[$k] = [
-                'is_set' => $isSet,
-                'value'  => $isSet ? $val : '',
-            ];
-        }
-        return response()->json(['keys' => $keys]);
+        return response()->json([
+            'keys' => $this->environmentManager->snapshot(self::ALLOWED_KEYS),
+        ]);
     }
 
-    /** PUT /api/dashboard/settings/api-keys */
+    /** PUT /api/dashboard/settings/api-keys — update one or many keys */
     public function updateApiKeys(Request $request): JsonResponse
     {
         $data = $request->validate([
             'keys' => 'required|array',
         ]);
 
-        $envPath = base_path('.env');
-        if (!file_exists($envPath)) {
-            return response()->json(['error' => '.env file not found'], 500);
+        // Reject any key not in the allowlist
+        $disallowed = array_diff(array_keys($data['keys']), self::ALLOWED_KEYS);
+        if (!empty($disallowed)) {
+            return response()->json([
+                'message' => 'Some keys are not allowed: ' . implode(', ', $disallowed),
+            ], 403);
         }
 
-        $envContent = file_get_contents($envPath);
-        $updated    = [];
+        // Filter out empty-string values — an empty string means "don't change this key"
+        $toUpdate = array_filter($data['keys'], fn($v) => $v !== '' && $v !== null);
 
-        foreach ($data['keys'] as $key => $value) {
-            if (!in_array($key, self::ALLOWED_KEYS, true)) {
-                continue;
-            }
-            $value = trim((string) $value);
-            if (empty($value)) continue;
-
-            // Quote value if it contains spaces or special characters
-            $quotedValue = $this->quoteEnvValue($value);
-
-            // Update or append in .env file
-            if (preg_match("/^{$key}=.*/m", $envContent)) {
-                $envContent = preg_replace(
-                    "/^{$key}=.*/m",
-                    "{$key}={$quotedValue}",
-                    $envContent
-                );
-            } else {
-                $envContent .= "\n{$key}={$quotedValue}";
-            }
-
-            // Update current process environment immediately
-            putenv("{$key}={$value}");
-            $_ENV[$key] = $value;
-
-            // Update Laravel config cache for this request
-            if (isset(self::CONFIG_MAP[$key])) {
-                Config::set(self::CONFIG_MAP[$key], $value);
-            }
-
-            $updated[] = $key;
+        if (empty($toUpdate)) {
+            return response()->json(['message' => 'No changes to save.']);
         }
 
-        file_put_contents($envPath, $envContent);
+        $updated = $this->environmentManager->update(
+            $toUpdate,
+            self::ALLOWED_KEYS,
+            self::CONFIG_MAP
+        );
 
         return response()->json([
-            'message' => 'API keys saved successfully. Changes take effect immediately.',
+            'message' => 'Saved successfully. Changes are live.',
             'updated' => $updated,
         ]);
     }
 
-    /** Quote a .env value if it contains special characters */
-    private function quoteEnvValue(string $value): string
+    /** DELETE /api/dashboard/settings/api-keys/{key} — clear a single key */
+    public function deleteApiKey(string $key): JsonResponse
     {
-        // If already quoted, return as-is
-        if ((str_starts_with($value, '"') && str_ends_with($value, '"')) ||
-            (str_starts_with($value, "'") && str_ends_with($value, "'"))) {
-            return $value;
+        $key = strtoupper(trim($key));
+
+        if (!in_array($key, self::ALLOWED_KEYS)) {
+            return response()->json(['message' => 'Key not in allowlist.'], 403);
         }
-        // Quote if contains spaces, #, or = (after the key)
-        if (preg_match('/[\s#]/', $value)) {
-            return '"' . addslashes($value) . '"';
-        }
-        return $value;
+
+        // Set to empty string — EnvironmentManager will write KEY="" to .env
+        $this->environmentManager->update(
+            [$key => ''],
+            self::ALLOWED_KEYS,
+            []
+        );
+
+        return response()->json(['message' => "Key {$key} cleared."]);
+    }
+
+    /** GET /api/dashboard/settings/api-keys/list — list all allowed key names (no values) */
+    public function listAllowedKeys(): JsonResponse
+    {
+        return response()->json(['allowed' => self::ALLOWED_KEYS]);
     }
 }

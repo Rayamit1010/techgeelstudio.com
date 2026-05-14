@@ -23,6 +23,9 @@ class User extends Authenticatable
         'email',
         'password',
         'role',
+        'two_factor_secret',
+        'two_factor_recovery_codes',
+        'two_factor_enabled',
     ];
 
     /**
@@ -33,6 +36,8 @@ class User extends Authenticatable
     protected $hidden = [
         'password',
         'remember_token',
+        'two_factor_secret',
+        'two_factor_recovery_codes',
     ];
 
     /**
@@ -43,8 +48,15 @@ class User extends Authenticatable
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
+            'email_verified_at'          => 'datetime',
+            'password'                   => 'hashed',
+            'two_factor_enabled'         => 'boolean',
+            'two_factor_recovery_codes'  => 'array',
         ];
+    }
+
+    public function seoAutopilotConfig()
+    {
+        return $this->hasOne(SeoAutopilotConfig::class);
     }
 }

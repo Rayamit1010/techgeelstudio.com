@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Lead;
+use App\Services\LeadScoringService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
@@ -24,6 +25,13 @@ class LeadController extends Controller
             'message'          => 'nullable|string|max:5000',
             'turnstile_token'  => 'nullable|string',
         ]);
+
+        // Strip HTML/script tags from free-text fields to prevent stored XSS
+        foreach (['name', 'company', 'message'] as $field) {
+            if (isset($data[$field])) {
+                $data[$field] = strip_tags($data[$field]);
+            }
+        }
 
         // Verify Cloudflare Turnstile if configured
         $turnstileSecret = config('services.turnstile.secret');
@@ -59,6 +67,16 @@ class LeadController extends Controller
         $data['status']      = 'new';
 
         $lead = Lead::create($data);
+
+        // Auto-score the lead immediately so the dashboard always shows priority/score
+        try {
+            app(LeadScoringService::class)->scoreAndSave($lead);
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::warning('Lead scoring failed', [
+                'lead_id' => $lead->id,
+                'error'   => $e->getMessage(),
+            ]);
+        }
 
         // Notify admin
         try {

@@ -7,9 +7,10 @@ return [
     | Default Filesystem Disk
     |--------------------------------------------------------------------------
     |
-    | Here you may specify the default filesystem disk that should be used
-    | by the framework. The "local" disk, as well as a variety of cloud
-    | based disks are available to your application for file storage.
+    | Supported values: "local", "public", "s3", "r2"
+    |
+    | To switch to S3/R2 without redeploying code, set FILESYSTEM_DISK=s3
+    | (or "r2") in Settings → API Keys along with the corresponding credentials.
     |
     */
 
@@ -47,17 +48,34 @@ return [
             'report' => false,
         ],
 
+        // ── AWS S3 ──────────────────────────────────────────────────────────
         's3' => [
-            'driver' => 's3',
-            'key' => env('AWS_ACCESS_KEY_ID'),
-            'secret' => env('AWS_SECRET_ACCESS_KEY'),
-            'region' => env('AWS_DEFAULT_REGION'),
-            'bucket' => env('AWS_BUCKET'),
-            'url' => env('AWS_URL'),
-            'endpoint' => env('AWS_ENDPOINT'),
+            'driver'                  => 's3',
+            'key'                     => env('AWS_ACCESS_KEY_ID'),
+            'secret'                  => env('AWS_SECRET_ACCESS_KEY'),
+            'region'                  => env('AWS_DEFAULT_REGION', 'ap-south-1'),
+            'bucket'                  => env('AWS_BUCKET'),
+            'url'                     => env('AWS_URL'),
+            'endpoint'                => env('AWS_ENDPOINT'),
             'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', false),
-            'throw' => false,
-            'report' => false,
+            'throw'                   => false,
+            'report'                  => false,
+        ],
+
+        // ── Cloudflare R2 (S3-compatible) ───────────────────────────────────
+        // Set FILESYSTEM_DISK=r2 to activate. Uses the same AWS_* credentials
+        // but with an R2-specific endpoint (no region needed).
+        'r2' => [
+            'driver'                  => 's3',
+            'key'                     => env('AWS_ACCESS_KEY_ID'),
+            'secret'                  => env('AWS_SECRET_ACCESS_KEY'),
+            'region'                  => 'auto',
+            'bucket'                  => env('AWS_BUCKET'),
+            'url'                     => env('AWS_URL'),          // Your R2 public domain
+            'endpoint'                => env('AWS_ENDPOINT'),     // https://<id>.r2.cloudflarestorage.com
+            'use_path_style_endpoint' => false,
+            'throw'                   => false,
+            'report'                  => false,
         ],
 
     ],

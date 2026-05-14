@@ -61,15 +61,23 @@ class EmailAutomationController extends Controller
         return response()->json(['message' => 'Campaign deleted']);
     }
 
-    /** Send a campaign to all matching leads */
+    /**
+     * Enqueue a campaign for batch sending.
+     *
+     * The actual sending happens via the `email:process-campaigns` Artisan command
+     * which runs every minute via cron (shared-hosting safe — no queue worker needed).
+     * This endpoint returns immediately (HTTP 202) so the HTTP request never times out.
+     */
     public function dispatch(EmailCampaign $campaign): JsonResponse
     {
-        if ($campaign->status === 'sending') {
-            return response()->json(['message' => 'Campaign is already sending'], 409);
+        if (in_array($campaign->status, ['sending', 'queued', 'sent'])) {
+            return response()->json([
+                'message' => "Campaign is already {$campaign->status}.",
+                'status'  => $campaign->status,
+            ], 409);
         }
 
-        $campaign->update(['status' => 'sending']);
-
+        // Count recipients so the caller gets an estimate up-front
         $q = Lead::whereNotNull('email');
 
         switch ($campaign->segment) {
@@ -83,40 +91,22 @@ class EmailAutomationController extends Controller
                 break;
         }
 
-        $leads = $q->get();
-        $sent  = 0;
+        $total = $q->count();
 
-        foreach ($leads as $lead) {
-            try {
-                $html = str_replace(
-                    ['{{name}}', '{{email}}', '{{company}}'],
-                    [$lead->name, $lead->email, $lead->company ?? ''],
-                    $campaign->html_body
-                );
-
-                Mail::html($html, function ($mail) use ($lead, $campaign) {
-                    $mail->to($lead->email, $lead->name)
-                         ->subject($campaign->subject)
-                         ->from(config('mail.from.address', 'hello@techgeekstudio.com'), 'TechGeekStudio');
-                });
-
-                $sent++;
-            } catch (\Throwable $e) {
-                Log::warning("[EmailAuto] Failed to send to {$lead->email}: " . $e->getMessage());
-            }
-        }
-
+        // Reset progress counter and mark as queued — cron will pick it up within 60 s
         $campaign->update([
-            'status'     => 'sent',
-            'sent_at'    => now(),
-            'sent_count' => $sent,
+            'status'     => 'queued',
+            'sent_count' => 0,
+            'sent_at'    => null,
         ]);
+
+        Log::info("[EmailAuto] Campaign #{$campaign->id} '{$campaign->name}' queued for {$total} recipients.");
 
         return response()->json([
-            'message' => "Campaign sent to {$sent} recipients",
-            'sent'    => $sent,
-            'total'   => $leads->count(),
-        ]);
+            'message'   => "Campaign queued for {$total} recipients. Sending will begin within 60 seconds.",
+            'status'    => 'queued',
+            'estimated' => $total,
+        ], 202);
     }
 
     /** Quick: send welcome email to a single lead */

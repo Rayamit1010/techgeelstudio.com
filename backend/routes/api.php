@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BlogController;
+use App\Http\Controllers\Api\TwoFactorController;
 use App\Http\Controllers\Api\ChatbotController;
 use App\Http\Controllers\Api\EmailAutomationController;
 use App\Http\Controllers\Api\InvoiceController;
@@ -11,6 +12,7 @@ use App\Http\Controllers\Api\PortfolioController;
 use App\Http\Controllers\Api\SeoController;
 use App\Http\Controllers\Api\AnalyticsController;
 use App\Http\Controllers\Api\UploadController;
+use App\Http\Controllers\Api\FaqController;
 use App\Http\Controllers\Api\SettingsController;
 use App\Http\Controllers\Api\WhatsappController;
 use Illuminate\Support\Facades\DB;
@@ -21,6 +23,7 @@ use Illuminate\Support\Facades\Route;
 // =============================================
 
 // Health check — minimal response only (avoids leaking internal state to attackers)
+// Both /ping and /health are supported so the frontend can use either
 Route::get('/ping', function () {
     try {
         DB::connection()->getPdo();
@@ -29,11 +32,25 @@ Route::get('/ping', function () {
         return response()->json(['status' => 'error'], 503);
     }
 });
+Route::get('/health', function () {
+    try {
+        DB::connection()->getPdo();
+        return response()->json(['status' => 'ok', 'db' => 'connected']);
+    } catch (\Exception $e) {
+        return response()->json(['status' => 'error', 'db' => 'disconnected'], 503);
+    }
+});
 
 // Auth — rate-limited to 5 attempts/minute per IP
-Route::post('/auth/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
+Route::post('/auth/login',          [AuthController::class, 'login'])->middleware('throttle:5,1');
+Route::post('/auth/forgot-password', [AuthController::class, 'forgotPassword'])->middleware('throttle:3,1');
+Route::post('/auth/reset-password',  [AuthController::class, 'resetPassword'])->middleware('throttle:5,1');
+
+// 2FA challenge — public but rate-limited (only reachable after a successful password check)
+Route::post('/auth/2fa/challenge', [AuthController::class, 'verify2fa'])->middleware('throttle:10,1');
 
 // Public content
+Route::get('/faq',                [FaqController::class, 'index']);
 Route::get('/pages/{slug}',       [PageContentController::class, 'show']);
 Route::get('/blogs',              [BlogController::class, 'index']);
 Route::get('/blogs/featured',     [BlogController::class, 'featured']);
@@ -56,12 +73,19 @@ Route::post('/whatsapp/webhook', [WhatsappController::class, 'webhook']);
 // PROTECTED ROUTES (Sanctum token required)
 // =============================================
 
-Route::middleware('auth:sanctum')->group(function () {
+Route::middleware(['auth:sanctum', \App\Http\Middleware\AuditDashboardActions::class])->group(function () {
 
     // Auth
     Route::post('/auth/logout', [AuthController::class, 'logout']);
     Route::get('/auth/me',      [AuthController::class, 'me']);
     Route::put('/auth/me',      [AuthController::class, 'updateProfile'])->middleware('throttle:10,1');
+
+    // 2FA management (requires existing Sanctum token)
+    Route::get('/auth/2fa/setup',                              [TwoFactorController::class, 'setup']);
+    Route::post('/auth/2fa/enable',                            [TwoFactorController::class, 'enable']);
+    Route::post('/auth/2fa/disable',                           [TwoFactorController::class, 'disable']);
+    Route::get('/auth/2fa/recovery-codes',                     [TwoFactorController::class, 'recoveryCodes']);
+    Route::post('/auth/2fa/recovery-codes/regenerate',         [TwoFactorController::class, 'regenerateRecoveryCodes']);
 
     // Dashboard — Page Content
     Route::prefix('dashboard/pages')->group(function () {
@@ -210,12 +234,36 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/send',  [WhatsappController::class, 'send']);
     });
 
+    // Settings/general — exists under auth so unauthenticated callers receive 401
+    Route::get('/settings/general', function () {
+        return response()->json(['error' => 'Not Found'], 404);
+    });
+
     // Dashboard — Settings
     Route::get('/dashboard/settings/ai',       [SeoController::class,     'getAiSettings']);
     Route::put('/dashboard/settings/ai',       [SeoController::class,     'updateAiSettings']);
-    Route::get('/dashboard/settings/api-keys', [SettingsController::class, 'getApiKeys']);
-    Route::put('/dashboard/settings/api-keys', [SettingsController::class, 'updateApiKeys']);
+    Route::get('/dashboard/settings/api-keys',              [SettingsController::class, 'getApiKeys']);
+    Route::put('/dashboard/settings/api-keys',              [SettingsController::class, 'updateApiKeys']);
+    Route::delete('/dashboard/settings/api-keys/{key}',     [SettingsController::class, 'deleteApiKey']);
+    Route::get('/dashboard/settings/api-keys/allowed',      [SettingsController::class, 'listAllowedKeys']);
 
     // Dashboard — File Upload
     Route::post('/dashboard/upload', [UploadController::class, 'store']);
+
+    // Dashboard — Audit Logs (read-only)
+    Route::get('/dashboard/audit-logs', function (\Illuminate\Http\Request $request) {
+        $query = \App\Models\AuditLog::with('user:id,name,email')
+            ->latest()
+            ->when($request->module,  fn($q, $m)  => $q->where('module', $m))
+            ->when($request->action,  fn($q, $a)  => $q->where('action', $a))
+            ->when($request->user_id, fn($q, $uid) => $q->where('user_id', $uid));
+
+        $limit = min((int) $request->get('limit', 50), 200);
+        return response()->json($query->paginate($limit));
+    });
+});
+
+// Catch-all — any undefined API route returns 404 JSON (prevents leaking route existence)
+Route::fallback(function () {
+    return response()->json(['error' => 'Not Found'], 404);
 });
