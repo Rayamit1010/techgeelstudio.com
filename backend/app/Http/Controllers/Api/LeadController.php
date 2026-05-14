@@ -161,12 +161,53 @@ class LeadController extends Controller
         return response()->json($query->paginate($limit));
     }
 
-    /** Dashboard: Update lead status/notes */
+    /** Dashboard: Show single lead with timeline */
+    public function show(Lead $lead): JsonResponse
+    {
+        $data             = $lead->toArray();
+        $data['score']    = $lead->score    ?? 0;
+        $data['priority'] = $lead->priority ?? 'normal';
+        $data['timeline'] = $this->parseTimeline($lead->notes ?? '');
+
+        return response()->json(['data' => $data]);
+    }
+
+    /** Parse agent activity tags embedded in the notes field into a timeline array */
+    private function parseTimeline(string $notes): array
+    {
+        if (empty($notes)) return [];
+
+        $events = [];
+
+        $patterns = [
+            '/\[auto-nurtured:([^\]]+)\]/'    => ['type' => 'nurture',            'label' => 'AI Follow-up Sent'],
+            '/\[auto-reactivated:([^\]]+)\]/' => ['type' => 'reactivation',       'label' => 'AI Re-engagement Sent'],
+            '/\[reminder_sent:([^\]]+)\]/'    => ['type' => 'invoice_reminder',   'label' => 'Invoice Reminder Sent'],
+            '/\[firm_sent:[^:]+:([^\]]+)\]/'  => ['type' => 'invoice_firm',       'label' => 'Firm Invoice Reminder Sent'],
+            '/\[escalated:([^\]]+)\]/'        => ['type' => 'invoice_escalation', 'label' => 'Invoice Escalated'],
+        ];
+
+        foreach ($patterns as $regex => $meta) {
+            preg_match_all($regex, $notes, $matches, PREG_SET_ORDER);
+            foreach ($matches as $match) {
+                $events[] = ['type' => $meta['type'], 'label' => $meta['label'], 'at' => $match[1]];
+            }
+        }
+
+        usort($events, fn($a, $b) => strcmp($a['at'], $b['at']));
+
+        return $events;
+    }
+
+    /** Dashboard: Update lead — status, notes, priority, follow_up_at */
     public function update(Request $request, Lead $lead): JsonResponse
     {
         $data = $request->validate([
-            'status' => 'sometimes|in:new,contacted,qualified,converted,lost',
-            'notes'  => 'sometimes|nullable|string',
+            'status'      => 'sometimes|in:new,contacted,qualified,converted,lost',
+            'notes'       => 'sometimes|nullable|string',
+            'priority'    => 'sometimes|in:urgent,high,normal,low',
+            'follow_up_at'=> 'sometimes|nullable|date',
+            'assigned_to' => 'sometimes|nullable|string|max:255',
         ]);
 
         $lead->update($data);

@@ -123,6 +123,7 @@ Route::middleware(['auth:sanctum', \App\Http\Middleware\AuditDashboardActions::c
         Route::get('/export',    [LeadController::class, 'export']);
         Route::get('/stats',     [LeadController::class, 'stats']);
         Route::get('/',          [LeadController::class, 'index']);
+        Route::get('/{lead}',    [LeadController::class, 'show']);
         Route::put('/{lead}',    [LeadController::class, 'update']);
         Route::delete('/{lead}', [LeadController::class, 'destroy']);
     });

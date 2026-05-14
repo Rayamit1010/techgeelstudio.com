@@ -9,6 +9,6 @@ class Lead extends Model
     protected $fillable = [
         'name', 'email', 'phone', 'company', 'service_interest',
         'budget_range', 'message', 'source_page', 'source_type',
-        'status', 'notes',
+        'status', 'notes', 'score', 'priority', 'assigned_to', 'follow_up_at',
     ];
 }

@@ -7,6 +7,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.1.0] — 2026-05-14
+
+### Lead Detail / CRM View
+
+#### Backend
+- **`GET /api/dashboard/leads/{lead}`** — new endpoint returning full lead data including `score`, `priority`, and a parsed `timeline[]` array derived from agent-activity tags embedded in the notes field
+- **`LeadController::show()`** — returns complete lead detail; `parseTimeline()` private helper regex-extracts `[auto-nurtured:*]`, `[auto-reactivated:*]`, `[reminder_sent:*]`, `[firm_sent:*]`, `[escalated:*]` tags and returns a sorted chronological event list
+- **`LeadController::update()`** — expanded to accept `priority`, `follow_up_at`, `assigned_to` fields in addition to `status` and `notes`
+- **`Lead` model** — added `score`, `priority`, `assigned_to`, `follow_up_at` to `$fillable` so `update()` can mass-assign them
+
+#### Frontend
+- **`/dashboard/leads/[id]`** — new full CRM detail page (`app/dashboard/leads/[id]/page.tsx`):
+  - Hero section: avatar initials circle, lead name, priority badge, status pill, source, timeAgo, quick-action buttons (Email / Call / WhatsApp)
+  - **Contact Information** card: all fields in a clean info-grid with email as a clickable mailto link
+  - **Pipeline Status**: horizontal step buttons (new → contacted → qualified → converted) with connectors that fill as the lead progresses, plus a "Mark Lost" side button
+  - **Lead Score Ring**: SVG circular gauge coloured by priority tier (urgent/high/normal/low) with a score breakdown showing which signals contributed
+  - **Priority Override**: 2×2 grid of priority buttons + save; overrides AI scoring
+  - **Follow-up Date**: date picker input with backend save
+  - **Internal Notes**: textarea that strips and re-presents only the human-written notes (agent activity tags are shown separately in the timeline)
+  - **Agent Activity Timeline**: chronological list of every automated agent touchpoint parsed from the notes field (nurture emails, re-engagement, invoice reminders, escalations) with coloured dots and event type icons; falls back to an empty-state message
+  - **Danger Zone**: delete button with confirm dialog, redirects to `/dashboard/leads` after deletion
+- **`/dashboard/leads`** list page updates:
+  - Added **Score** column showing numeric score coloured by priority tier
+  - Added **👁 view button** on each row linking to `/dashboard/leads/[id]`
+  - Added **"Full CRM →" link** in the existing side panel header for quick navigation
+  - `Lead` interface updated to include `score` and `priority` fields
+
+---
+
 ## [3.0.0] — 2026-05-14 🤖
 
 ### Autonomous AI Agent System — v3.0.0
