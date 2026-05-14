@@ -7,6 +7,51 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.3.0] — 2026-05-14
+
+### Analytics Dashboard Redesign
+
+#### Frontend
+- **`/dashboard/analytics`** — full rebuild of the analytics page (`app/dashboard/analytics/page.tsx`):
+  - Replaced all raw inline styles (`style={{ background: "rgba(...)" }}`, `fontSize: 28`) with CSS class + design system variable-based approach, consistent with every other dashboard page
+  - **KPI grid**: 6 stat cards (Total Leads, This Month, Conversion Rate, Chat Sessions, Published Posts, Portfolio Items) with icons and a month-over-month delta badge on Total Leads
+  - **Lead Trend chart**: 30-day SVG bar chart with hover tooltips showing date and lead count per day
+  - **Conversion Funnel**: SVG funnel showing New → Contacted → Qualified → Converted pipeline with percentage labels
+  - **Leads by Source**: horizontal bar chart for all source types (Contact Form, Chatbot, Audit Form, etc.)
+  - **Chatbot Performance**: score meter gauge (SVG), sessions/leads captured, capture rate
+  - **Content Overview**: 2×2 grid with Total Posts, Published, Drafts, Portfolio count
+  - **Leads by Service Interest** and **Leads by Budget Range**: dual horizontal bar charts
+  - **Google Search Console section**: full 4-state handling — `not_configured` (prompt to add key + link to API Keys settings), `error` (shows message), `cache` (fallback data warning), `gsc` (live clicks/impressions bars + CTR/position callouts)
+  - **Top Pages table**: URL, clicks, impressions, CTR, position
+  - **Recent Published Posts**: list of latest blog posts with reading time and AI tone score
+  - Two-phase loading: core data (overview, leads, chatbot, content, pipeline) fetched in parallel with `Promise.allSettled`; GSC data loaded separately to avoid blocking the main render
+
+---
+
+## [3.2.0] — 2026-05-14
+
+### Chatbot Inbox, Email Campaigns, Analytics Navigation
+
+#### Frontend
+- **Analytics** added to the Overview group in the dashboard sidebar (`/dashboard/analytics`)
+- **Email Campaigns** added to the Marketing group in the dashboard sidebar (`/dashboard/email`)
+- **Chatbot Inbox** added to the Marketing group in the dashboard sidebar (`/dashboard/chatbot`)
+- **`/dashboard/chatbot`** — new Chatbot Inbox page (`app/dashboard/chatbot/page.tsx`):
+  - Stats row: total sessions, leads captured, capture rate (current page), avg messages/session
+  - Conversation list with session ID, visitor lead status badge, message count, and relative timestamp
+  - `TranscriptPanel` sticky side panel showing full chat bubble transcript with role-coloured messages (visitor vs. AI)
+  - Conversations that arrive paginated (without full `messages`) are lazily fetched when opened
+  - Pagination with prev/next controls and page counter
+- **`/dashboard/email`** — new Email Campaigns page (`app/dashboard/email/page.tsx`):
+  - Campaign list with status pill, recipient count, subject, and relative timestamps
+  - Status pill colours: draft=gray, scheduled=violet, queued=amber, sending/sent=mint, cancelled=pink
+  - `CampaignModal` compose/preview tabs: textarea for editing HTML body + live preview via `dangerouslySetInnerHTML`
+  - `CampaignPanel` detail view with recipient count, send/dispatch button (enabled for draft and scheduled campaigns), and status badge
+  - Create campaign form with subject, body, and optional scheduled send time
+  - `handleDispatch` reads confirmed recipient count from backend 202 response
+
+---
+
 ## [3.1.0] — 2026-05-14
 
 ### Lead Detail / CRM View
