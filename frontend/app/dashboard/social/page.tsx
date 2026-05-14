@@ -63,7 +63,7 @@ interface Stats {
 // ─── Component ────────────────────────────────────────────────────────────────
 export default function SocialMediaAiPage() {
   const { token } = useAuth() as { token: string };
-  const [tab, setTab] = useState<"generate" | "library" | "schedule" | "engage" | "trends">("generate");
+  const [tab, setTab] = useState<"generate" | "library" | "schedule" | "engage" | "trends" | "agent_drafts">("generate");
 
   // Generation form state
   const [topic, setTopic] = useState("");
@@ -71,6 +71,7 @@ export default function SocialMediaAiPage() {
   const [audience, setAudience] = useState("Indian SMBs and startups");
   const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>(["instagram", "linkedin", "twitter", "whatsapp"]);
   const [variations, setVariations] = useState(3);
+  const [tone, setTone] = useState("");
   const [generating, setGenerating] = useState(false);
   const [generated, setGenerated] = useState<Record<string, GeneratedVariation[]>>({});
   const [campaignId, setCampaignId] = useState<string | null>(null);
@@ -87,10 +88,18 @@ export default function SocialMediaAiPage() {
   const [trends, setTrends] = useState<string[]>([]);
   const [trendsLoading, setTrendsLoading] = useState(false);
 
+  // Agent Drafts state
+  type AgentDraft = { id: number; title: string; slug: string; featured_image: string | null; published_at: string | null; target_keyword: string | null; drafts: Record<string, unknown>; generated_at: string | null };
+  const [agentDrafts, setAgentDrafts] = useState<AgentDraft[]>([]);
+  const [draftsLoading, setDraftsLoading] = useState(false);
+  const [draftsToast, setDraftsToast] = useState<string | null>(null);
+  const [expandedDraft, setExpandedDraft] = useState<number | null>(null);
+
   // Reply state
   const [replyPlatform, setReplyPlatform] = useState("instagram");
   const [replyMessage, setReplyMessage] = useState("");
   const [replyIntent, setReplyIntent] = useState("engage");
+  const [replyTone, setReplyTone] = useState("");
   const [generatedReply, setGeneratedReply] = useState("");
   const [replyLoading, setReplyLoading] = useState(false);
 
@@ -120,6 +129,7 @@ export default function SocialMediaAiPage() {
           topic, niche, audience,
           platforms: selectedPlatforms,
           variations,
+          tone: tone.trim() || undefined,
           save: true,
         }),
       });
@@ -188,7 +198,7 @@ export default function SocialMediaAiPage() {
       const res = await fetch(`${BACKEND}/api/dashboard/social/reply`, {
         method: "POST",
         headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ platform: replyPlatform, message: replyMessage, intent: replyIntent }),
+        body: JSON.stringify({ platform: replyPlatform, message: replyMessage, intent: replyIntent, tone: replyTone.trim() || undefined }),
       });
       if (res.ok) {
         const data = await res.json();
@@ -236,6 +246,45 @@ export default function SocialMediaAiPage() {
   useEffect(() => { if (tab === "library" || tab === "schedule") loadPosts(); }, [tab, loadPosts]);
   useEffect(() => { if (tab === "library") loadStats(); }, [tab, loadStats]);
 
+  // Load agent-generated drafts when their tab opens
+  useEffect(() => {
+    if (tab !== "agent_drafts") return;
+    setDraftsLoading(true);
+    fetch(`${BACKEND}/api/dashboard/agents/social-drafts`, {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then(r => r.ok ? r.json() : { data: [] })
+      .then(j => setAgentDrafts(j.data || []))
+      .catch(() => setAgentDrafts([]))
+      .finally(() => setDraftsLoading(false));
+  }, [tab, token]); // eslint-disable-line
+
+  const approveDraft = async (blogId: number) => {
+    try {
+      const res = await fetch(`${BACKEND}/api/dashboard/agents/social-drafts/${blogId}/approve`, {
+        method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      });
+      if (res.ok) {
+        setAgentDrafts(prev => prev.filter(d => d.id !== blogId));
+        setDraftsToast("Approved! Drafts ready to post.");
+        setTimeout(() => setDraftsToast(null), 3000);
+      }
+    } catch { /* silent */ }
+  };
+
+  const dismissDraft = async (blogId: number) => {
+    try {
+      const res = await fetch(`${BACKEND}/api/dashboard/agents/social-drafts/${blogId}`, {
+        method: "DELETE", headers: { Authorization: `Bearer ${token}` },
+      });
+      if (res.ok) {
+        setAgentDrafts(prev => prev.filter(d => d.id !== blogId));
+        setDraftsToast("Dismissed.");
+        setTimeout(() => setDraftsToast(null), 2000);
+      }
+    } catch { /* silent */ }
+  };
+
   // ─── Render ─────────────────────────────────────────────────────────────────
   return (
     <div style={{ padding: "1.5rem", maxWidth: 1400, margin: "0 auto" }}>
@@ -253,11 +302,12 @@ export default function SocialMediaAiPage() {
       {/* Tabs */}
       <div style={{ display: "flex", gap: ".5rem", borderBottom: "1px solid var(--color-border, #2a2a3e)", marginBottom: "1.5rem", flexWrap: "wrap" }}>
         {[
-          { key: "generate", label: "✨ Generate" },
-          { key: "library",  label: "📚 Library" },
-          { key: "schedule", label: "📅 Schedule" },
-          { key: "engage",   label: "💬 Engage" },
-          { key: "trends",   label: "🔥 Trends" },
+          { key: "generate",     label: "✨ Generate" },
+          { key: "library",      label: "📚 Library" },
+          { key: "schedule",     label: "📅 Schedule" },
+          { key: "engage",       label: "💬 Engage" },
+          { key: "trends",       label: "🔥 Trends" },
+          { key: "agent_drafts", label: `🤖 Agent Drafts${agentDrafts.length > 0 && tab !== "agent_drafts" ? ` (${agentDrafts.length})` : ""}` },
         ].map(t => (
           <button
             key={t.key}
@@ -299,6 +349,18 @@ export default function SocialMediaAiPage() {
 
             <label style={labelStyle}>Target Audience</label>
             <input value={audience} onChange={e => setAudience(e.target.value)} placeholder="Indian SMBs and startups" style={inputStyle} />
+
+            <label style={labelStyle}>Tone Override <span style={{ fontWeight: 400, opacity: .6 }}>(optional)</span></label>
+            <select value={tone} onChange={e => setTone(e.target.value)} style={inputStyle}>
+              <option value="">Platform default</option>
+              <option value="professional">Professional</option>
+              <option value="casual">Casual / Friendly</option>
+              <option value="humorous">Humorous</option>
+              <option value="inspirational">Inspirational</option>
+              <option value="urgent">Urgent / FOMO</option>
+              <option value="educational">Educational</option>
+              <option value="storytelling">Storytelling</option>
+            </select>
 
             <label style={labelStyle}>Variations (A/B testing)</label>
             <select value={variations} onChange={e => setVariations(parseInt(e.target.value))} style={inputStyle}>
@@ -490,6 +552,16 @@ export default function SocialMediaAiPage() {
             <option value="redirect">Redirect to another resource</option>
           </select>
 
+          <label style={labelStyle}>Tone <span style={{ fontWeight: 400, opacity: .6 }}>(optional)</span></label>
+          <select value={replyTone} onChange={e => setReplyTone(e.target.value)} style={inputStyle}>
+            <option value="">Platform default</option>
+            <option value="professional">Professional</option>
+            <option value="casual">Casual / Friendly</option>
+            <option value="empathetic">Empathetic</option>
+            <option value="humorous">Humorous / Light</option>
+            <option value="urgent">Urgent / Direct</option>
+          </select>
+
           <button onClick={generateReply} disabled={replyLoading || !replyMessage.trim()} style={{ ...buttonStyle, marginTop: ".75rem" }}>
             {replyLoading ? "Generating..." : "✨ Generate Reply"}
           </button>
@@ -552,6 +624,120 @@ export default function SocialMediaAiPage() {
         </div>
       )}
 
+      {/* ─── AGENT DRAFTS TAB ───────────────────────────────────────────── */}
+      {tab === "agent_drafts" && (
+        <div>
+          {draftsToast && (
+            <div style={{ position: "fixed", bottom: "1.5rem", right: "1.5rem", background: "rgba(10,255,157,0.15)", border: "1px solid rgba(10,255,157,0.4)", borderRadius: 10, padding: ".75rem 1.25rem", fontSize: ".82rem", fontWeight: 600, color: "#0AFF9D", zIndex: 1000 }}>
+              {draftsToast}
+            </div>
+          )}
+
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "1.25rem", flexWrap: "wrap", gap: ".5rem" }}>
+            <div>
+              <h3 style={{ fontSize: "1.1rem", fontWeight: 700, margin: "0 0 .3rem" }}>🤖 AI-Generated Social Drafts</h3>
+              <p style={{ fontSize: ".82rem", color: "var(--color-text-muted, #888)", margin: 0 }}>
+                Auto-generated by <strong>SocialAutoPublishAgent</strong> for newly published blogs. Review, edit and approve.
+              </p>
+            </div>
+            <button onClick={() => { setDraftsLoading(true); fetch(`${BACKEND}/api/dashboard/agents/social-drafts`, { headers: { Authorization: `Bearer ${token}` } }).then(r => r.json()).then(j => setAgentDrafts(j.data || [])).finally(() => setDraftsLoading(false)); }} style={{ background: "transparent", border: "1px solid var(--color-border, #2a2a3e)", borderRadius: 8, padding: ".5rem 1rem", color: "var(--color-text-secondary, #aaa)", fontSize: ".8rem", cursor: "pointer" }}>
+              ↻ Refresh
+            </button>
+          </div>
+
+          {draftsLoading ? (
+            <div style={{ textAlign: "center", padding: "3rem", color: "var(--color-text-muted, #888)" }}>Loading drafts…</div>
+          ) : agentDrafts.length === 0 ? (
+            <div className="card" style={{ padding: "3rem", textAlign: "center" }}>
+              <div style={{ fontSize: "2.5rem", marginBottom: ".75rem" }}>🤖</div>
+              <p style={{ color: "var(--color-text-muted, #888)", fontSize: ".88rem", marginBottom: ".5rem" }}>No pending social drafts.</p>
+              <p style={{ color: "var(--color-text-muted, #888)", fontSize: ".78rem" }}>
+                <strong>SocialAutoPublishAgent</strong> generates copy for every new published blog. Check back after publishing.
+              </p>
+            </div>
+          ) : (
+            <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+              {agentDrafts.map(draft => {
+                const isExpanded = expandedDraft === draft.id;
+                const draftsObj = draft.drafts as Record<string, unknown>;
+                return (
+                  <div key={draft.id} className="card" style={{ padding: "1.25rem", border: "1px solid rgba(123,47,255,0.3)" }}>
+                    {/* Header */}
+                    <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "1rem", marginBottom: ".875rem" }}>
+                      <div style={{ display: "flex", gap: ".875rem", alignItems: "flex-start", flex: 1, minWidth: 0 }}>
+                        {draft.featured_image && (
+                          <img src={draft.featured_image} alt="" style={{ width: 52, height: 52, objectFit: "cover", borderRadius: 8, flexShrink: 0 }} />
+                        )}
+                        <div style={{ minWidth: 0 }}>
+                          <div style={{ fontSize: ".9rem", fontWeight: 700, color: "var(--color-text-primary, #fff)", marginBottom: ".2rem", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                            {draft.title}
+                          </div>
+                          <div style={{ display: "flex", gap: ".5rem", flexWrap: "wrap", alignItems: "center" }}>
+                            {draft.target_keyword && <span style={{ fontSize: ".65rem", background: "rgba(10,255,157,0.1)", color: "#0AFF9D", padding: "1px 8px", borderRadius: 100 }}>{draft.target_keyword}</span>}
+                            {draft.generated_at && <span style={{ fontSize: ".65rem", color: "var(--color-text-muted, #888)" }}>Generated {new Date(draft.generated_at).toLocaleDateString()}</span>}
+                          </div>
+                        </div>
+                      </div>
+                      <div style={{ display: "flex", gap: ".5rem", flexShrink: 0 }}>
+                        <button onClick={() => approveDraft(draft.id)} style={{ padding: ".4rem 1rem", background: "rgba(10,255,157,0.15)", border: "1px solid rgba(10,255,157,0.4)", borderRadius: 7, color: "#0AFF9D", fontSize: ".78rem", fontWeight: 700, cursor: "pointer" }}>
+                          ✓ Approve
+                        </button>
+                        <button onClick={() => setExpandedDraft(isExpanded ? null : draft.id)} style={{ padding: ".4rem .75rem", background: "transparent", border: "1px solid var(--color-border, #2a2a3e)", borderRadius: 7, color: "var(--color-text-secondary, #aaa)", fontSize: ".78rem", cursor: "pointer" }}>
+                          {isExpanded ? "▲ Hide" : "▼ View"}
+                        </button>
+                        <button onClick={() => dismissDraft(draft.id)} style={{ padding: ".4rem .75rem", background: "transparent", border: "none", borderRadius: 7, color: "var(--color-text-muted, #888)", fontSize: ".75rem", cursor: "pointer" }} title="Dismiss">
+                          ✕
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Platform preview pills */}
+                    <div style={{ display: "flex", gap: ".4rem", flexWrap: "wrap", marginBottom: isExpanded ? "1rem" : 0 }}>
+                      {Object.keys(draftsObj).filter(k => k !== "raw").map(platform => (
+                        <span key={platform} style={{ fontSize: ".65rem", fontWeight: 700, padding: "2px 10px", borderRadius: 100, background: platform === "linkedin" ? "rgba(10,102,194,0.15)" : platform === "twitter" ? "rgba(0,0,0,0.2)" : "rgba(225,48,108,0.15)", color: platform === "linkedin" ? "#0A66C2" : platform === "twitter" ? "#aaa" : "#E1306C", textTransform: "capitalize" }}>
+                          {platform === "twitter" ? "𝕏 Twitter" : platform === "linkedin" ? "💼 LinkedIn" : "📸 Instagram"}
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* Expanded draft content */}
+                    {isExpanded && (
+                      <div style={{ display: "flex", flexDirection: "column", gap: ".875rem" }}>
+                        {Object.entries(draftsObj).filter(([k]) => k !== "raw").map(([platform, copy]) => (
+                          <div key={platform} style={{ background: "rgba(255,255,255,0.03)", border: "1px solid var(--color-border, #2a2a3e)", borderRadius: 10, padding: "1rem" }}>
+                            <div style={{ fontSize: ".7rem", fontWeight: 700, color: "var(--color-text-muted, #888)", textTransform: "uppercase", letterSpacing: ".08em", marginBottom: ".625rem" }}>
+                              {platform}
+                            </div>
+                            {Array.isArray(copy) ? (
+                              // Twitter thread
+                              <ol style={{ margin: 0, paddingLeft: "1.2rem" }}>
+                                {(copy as string[]).map((tweet, i) => (
+                                  <li key={i} style={{ fontSize: ".82rem", color: "var(--color-text-secondary, #ccc)", lineHeight: 1.6, marginBottom: ".5rem" }}>{tweet}</li>
+                                ))}
+                              </ol>
+                            ) : (
+                              <p style={{ fontSize: ".82rem", color: "var(--color-text-secondary, #ccc)", lineHeight: 1.7, margin: 0, whiteSpace: "pre-wrap" }}>{String(copy)}</p>
+                            )}
+                          </div>
+                        ))}
+                        <div style={{ display: "flex", gap: ".75rem", justifyContent: "flex-end" }}>
+                          <button onClick={() => approveDraft(draft.id)} style={{ padding: ".5rem 1.5rem", background: "linear-gradient(135deg, #7B2FFF, #0AFF9D)", border: "none", borderRadius: 8, color: "#fff", fontSize: ".85rem", fontWeight: 700, cursor: "pointer" }}>
+                            ✓ Approve All Drafts
+                          </button>
+                          <button onClick={() => dismissDraft(draft.id)} style={{ padding: ".5rem 1rem", background: "transparent", border: "1px solid var(--color-border, #2a2a3e)", borderRadius: 8, color: "var(--color-text-muted, #888)", fontSize: ".82rem", cursor: "pointer" }}>
+                            Dismiss
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
+
       {/* ─── SCHEDULE MODAL ─────────────────────────────────────────────── */}
       {scheduleFor && (
         <div onClick={() => setScheduleFor(null)} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.7)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 9999 }}>
@@ -583,7 +769,7 @@ export default function SocialMediaAiPage() {
 function VariationCard({ platform, platformColor, variation, onCopy }: { platform: string; platformColor: string; variation: GeneratedVariation; onCopy: (t: string) => void }) {
   const [showFull, setShowFull] = useState(false);
   return (
-    <div className="card" style={{ padding: "1.25rem", borderLeft: `3px solid ${platformColor}` }}>
+    <div className="card" title={`${platform} variation ${variation.variation + 1}`} style={{ padding: "1.25rem", borderLeft: `3px solid ${platformColor}` }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: ".75rem" }}>
         <span style={{ fontSize: ".7rem", color: platformColor, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".05em" }}>
           Variation {variation.variation + 1}

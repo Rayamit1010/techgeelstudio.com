@@ -31,6 +31,12 @@ const navItems = [
     ],
   },
   {
+    group: "Automation",
+    items: [
+      { href: "/dashboard/agents", label: "AI Agents", exact: false, icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="12" y1="16" x2="12" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg> },
+    ],
+  },
+  {
     group: "System",
     items: [
       { href: "/dashboard/api-keys", label: "API Keys", exact: false, icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg> },
@@ -52,6 +58,7 @@ const PAGE_TITLES: Record<string, string> = {
   "/dashboard/invoices": "Invoices",
   "/dashboard/seo": "SEO Autopilot",
   "/dashboard/api-keys": "API Keys",
+  "/dashboard/agents": "AI Agents",
   "/dashboard/settings": "Settings",
 };
 

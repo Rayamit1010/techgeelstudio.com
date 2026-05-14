@@ -7,6 +7,64 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.0.0] — 2026-05-14 🤖
+
+### Autonomous AI Agent System — v3.0.0
+
+This release introduces a full autonomous agent runtime that operates 24/7 via the existing cron infrastructure, requiring zero queue workers or additional dependencies.
+
+#### 🤖 Agent Infrastructure
+- **`BaseAgent`** abstract class — full execution lifecycle: `isDue()` check → mark running → `run()` → persist result → log
+  - `AgentResult` immutable value object: `::success()`, `::failure()`, `::skipped()`
+  - `cfg(key, default)` for per-agent config stored in `agent_runs.config` JSON column
+  - `info/warning/error/success` structured log helpers writing to `agent_logs` table
+  - `BaseAgent::all()` agent registry returns all 8 agents in execution-priority order
+  - `BaseAgent::only(keys[])` for filtered execution
+- **`agent_runs` table** — state, schedule, counters, last status per agent, seeded with all 8 agents on migrate
+- **`agent_logs` table** — structured log stream: agent_key, run_id (UUID), level, message, JSON context
+
+#### 8 Autonomous Agents
+1. **`ContentSchedulerAgent`** (every 5 min) — publishes blog posts when `scheduled_at` passes; flags newly published posts for social copy generation
+2. **`LeadNurtureAgent`** (every 30 min) — detects new leads in the 2–12h window without follow-up; generates a fully personalised AI email (name, service, budget) and sends it; marks `[auto-nurtured:timestamp]` to prevent re-targeting
+3. **`LeadScoringRefreshAgent`** (hourly) — rescores all active pipeline leads; fires a WhatsApp alert to the sales phone when any lead first enters the "urgent" tier (score ≥ 75)
+4. **`StaleLeadReactivationAgent`** (daily) — re-engages "contacted" leads silent for 7–30 days with an AI-written warm re-engagement email offering a free audit
+5. **`InvoiceCollectionAgent`** (daily) — tiered invoice reminders: Day 1–3 → gentle email; Day 4–7 → email + WhatsApp; Day 8+ → urgent escalation (weekly max); tracks state in invoice notes to avoid duplicate sends
+6. **`SocialAutoPublishAgent`** (daily) — generates LinkedIn/Twitter/Instagram copy for newly published blogs using AI; stores drafts in `schema_markup._social_drafts` for review before publish
+7. **`WeeklyAnalyticsAgent`** (weekly) — computes full KPI snapshot (leads, revenue, content, overdue invoices) and emails an AI-written executive summary with data-rich HTML report
+8. **`SeoContentGapAgent`** (weekly) — audits all published blogs and pages for 8 gap categories (missing meta, thin content, no keyword, low tone score, etc.); emails a prioritised fix list with AI summary
+
+#### 🛠 Agent Management API
+- `GET /api/dashboard/agents` — list all agents with status, counters, next-run countdown
+- `GET /api/dashboard/agents/{key}` — single agent detail
+- `PATCH /api/dashboard/agents/{key}/toggle` — enable/disable
+- `PUT /api/dashboard/agents/{key}/config` — update config (e.g., delay_hours_min, report_email)
+- `POST /api/dashboard/agents/{key}/run` — manual trigger (bypasses cooldown)
+- `GET /api/dashboard/agents/{key}/logs` — agent-specific log stream
+- `DELETE /api/dashboard/agents/{key}/logs` — clear agent logs
+- `GET /api/dashboard/agents/logs/all` — global log stream across all agents, filterable by level
+
+#### 🖥 Artisan Command
+- `php artisan agents:run` — run all enabled + due agents
+- `php artisan agents:run --key=lead_nurture,invoice_collection` — targeted execution
+- `php artisan agents:run --force` — bypass cooldown (useful for manual testing)
+- `php artisan agents:run --list` — tabular status overview
+
+#### ⏱ Scheduling
+- `agents:run` added to `routes/console.php` on `->everyFiveMinutes()->withoutOverlapping(4)`
+- Single cron line replaces per-agent scheduling; each agent self-regulates via `isDue()`
+
+#### 🖥 Frontend: `/dashboard/agents`
+- Live agent status cards grouped by category (leads, content, finance, analytics, seo, social)
+- Per-agent stats: status, next run, total runs, success rate
+- Enable/disable toggle per agent
+- One-click manual run button with loading state
+- Sticky live log panel with level filter (all/error/warning/success/info)
+- Click-to-filter logs by agent; per-agent log clear
+- Auto-polls every 20 seconds to reflect running status
+- "AI Agents" nav item added to dashboard sidebar under "Automation" group
+
+---
+
 ## [2.4.0] — 2026-05-14 🔐
 
 ### Security & Platform Reliability Release

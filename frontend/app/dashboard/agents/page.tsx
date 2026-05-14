@@ -1,0 +1,581 @@
+"use client";
+
+import { useEffect, useState, useCallback, useRef } from "react";
+import { useAuth } from "@/contexts/AuthContext";
+
+// ─── Types ────────────────────────────────────────────────────────────────────
+
+interface Agent {
+  agent_key: string;
+  name: string;
+  description: string;
+  category: string;
+  schedule: string;
+  enabled: boolean;
+  last_run_at: string | null;
+  last_status: "success" | "failed" | "running" | "skipped" | null;
+  last_summary: string | null;
+  next_run_in: string;
+  run_count: number;
+  success_count: number;
+  fail_count: number;
+  config: Record<string, unknown>;
+}
+
+interface LogEntry {
+  agent_key: string;
+  level: "info" | "warning" | "error" | "success";
+  message: string;
+  context: Record<string, unknown> | null;
+  run_id: string;
+  created_at: string;
+}
+
+// ─── Constants ────────────────────────────────────────────────────────────────
+
+const SCHEDULE_LABELS: Record<string, string> = {
+  every_5min: "Every 5 min",
+  every_30min: "Every 30 min",
+  hourly: "Hourly",
+  every_6h: "Every 6h",
+  daily: "Daily",
+  weekly: "Weekly",
+};
+
+const STATUS_COLOR: Record<string, string> = {
+  success: "#0AFF9D",
+  failed: "#FF3CAC",
+  running: "#7B2FFF",
+  skipped: "#8888AA",
+};
+
+const LEVEL_COLOR: Record<string, string> = {
+  info: "#8888AA",
+  success: "#0AFF9D",
+  warning: "#FF9D00",
+  error: "#FF3CAC",
+};
+
+const CATEGORY_ICON: Record<string, string> = {
+  leads: "🎯",
+  content: "📝",
+  finance: "💰",
+  analytics: "📊",
+  seo: "🔍",
+  social: "📱",
+};
+
+// ─── Component ────────────────────────────────────────────────────────────────
+
+export default function AgentsPage() {
+  const { token } = useAuth() as { token: string | null };
+  const B = process.env.NEXT_PUBLIC_BACKEND_URL || "";
+
+  const [agents, setAgents] = useState<Agent[]>([]);
+  const [logs, setLogs] = useState<LogEntry[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [logsLoading, setLogsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [runningKeys, setRunningKeys] = useState<Set<string>>(new Set());
+  const [togglingKeys, setTogglingKeys] = useState<Set<string>>(new Set());
+  const [selectedKey, setSelectedKey] = useState<string | null>(null);
+  const [logsFilter, setLogsFilter] = useState<string>("all");
+  const [toast, setToast] = useState<{ msg: string; type: "success" | "error" } | null>(null);
+  const logsEndRef = useRef<HTMLDivElement>(null);
+  const pollRef = useRef<NodeJS.Timeout | null>(null);
+
+  // ── API helpers ──────────────────────────────────────────────────────────────
+
+  const authHeaders = { Authorization: `Bearer ${token}`, "Content-Type": "application/json" };
+
+  const showToast = (msg: string, type: "success" | "error" = "success") => {
+    setToast({ msg, type });
+    setTimeout(() => setToast(null), 3500);
+  };
+
+  const fetchAgents = useCallback(async () => {
+    try {
+      const res = await fetch(`${B}/api/dashboard/agents`, { headers: authHeaders });
+      if (!res.ok) throw new Error("Failed to fetch agents");
+      const json = await res.json();
+      setAgents(json.data || []);
+      setError(null);
+    } catch (e: unknown) {
+      setError((e as Error).message);
+    } finally {
+      setLoading(false);
+    }
+  }, [B, token]);
+
+  const fetchLogs = useCallback(async (key?: string) => {
+    setLogsLoading(true);
+    try {
+      const endpoint = key
+        ? `${B}/api/dashboard/agents/${key}/logs?limit=80`
+        : `${B}/api/dashboard/agents/logs/all?limit=80${logsFilter !== "all" ? `&level=${logsFilter}` : ""}`;
+      const res = await fetch(endpoint, { headers: authHeaders });
+      if (!res.ok) throw new Error("Failed to fetch logs");
+      const json = await res.json();
+      setLogs(json.data || []);
+    } catch {
+      // silent — logs are non-critical
+    } finally {
+      setLogsLoading(false);
+    }
+  }, [B, token, logsFilter]);
+
+  // ── Lifecycle ────────────────────────────────────────────────────────────────
+
+  useEffect(() => {
+    fetchAgents();
+    fetchLogs();
+
+    // Poll every 20s so running status reflects reality
+    pollRef.current = setInterval(() => {
+      fetchAgents();
+      fetchLogs(selectedKey ?? undefined);
+    }, 20000);
+
+    return () => { if (pollRef.current) clearInterval(pollRef.current); };
+  }, []); // eslint-disable-line
+
+  useEffect(() => {
+    fetchLogs(selectedKey ?? undefined);
+  }, [selectedKey, logsFilter]); // eslint-disable-line
+
+  useEffect(() => {
+    logsEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [logs]);
+
+  // ── Actions ──────────────────────────────────────────────────────────────────
+
+  const toggleAgent = async (key: string) => {
+    setTogglingKeys((s) => new Set(s).add(key));
+    try {
+      const res = await fetch(`${B}/api/dashboard/agents/${key}/toggle`, {
+        method: "PATCH",
+        headers: authHeaders,
+      });
+      const json = await res.json();
+      setAgents((prev) => prev.map((a) => a.agent_key === key ? { ...a, enabled: json.enabled } : a));
+      showToast(json.message);
+    } catch {
+      showToast("Toggle failed", "error");
+    } finally {
+      setTogglingKeys((s) => { const n = new Set(s); n.delete(key); return n; });
+    }
+  };
+
+  const runAgent = async (key: string) => {
+    setRunningKeys((s) => new Set(s).add(key));
+    try {
+      const res = await fetch(`${B}/api/dashboard/agents/${key}/run`, {
+        method: "POST",
+        headers: authHeaders,
+      });
+      const json = await res.json();
+      showToast(json.summary || "Agent triggered", json.success ? "success" : "error");
+      // Refresh after a moment to pick up the new status
+      setTimeout(() => { fetchAgents(); fetchLogs(selectedKey ?? undefined); }, 1500);
+    } catch {
+      showToast("Run failed", "error");
+    } finally {
+      setRunningKeys((s) => { const n = new Set(s); n.delete(key); return n; });
+    }
+  };
+
+  const clearLogs = async (key: string) => {
+    if (!confirm(`Clear all logs for ${key}?`)) return;
+    try {
+      await fetch(`${B}/api/dashboard/agents/${key}/logs`, { method: "DELETE", headers: authHeaders });
+      showToast("Logs cleared");
+      fetchLogs(selectedKey ?? undefined);
+    } catch {
+      showToast("Clear failed", "error");
+    }
+  };
+
+  // ── Derived ──────────────────────────────────────────────────────────────────
+
+  const grouped = agents.reduce((acc, agent) => {
+    const cat = agent.category || "other";
+    if (!acc[cat]) acc[cat] = [];
+    acc[cat].push(agent);
+    return acc;
+  }, {} as Record<string, Agent[]>);
+
+  const stats = {
+    total: agents.length,
+    enabled: agents.filter((a) => a.enabled).length,
+    running: agents.filter((a) => a.last_status === "running").length,
+    failed: agents.filter((a) => a.last_status === "failed").length,
+  };
+
+  // ── Render helpers ────────────────────────────────────────────────────────────
+
+  const AgentCard = ({ agent }: { agent: Agent }) => {
+    const isRunning = runningKeys.has(agent.agent_key);
+    const isToggling = togglingKeys.has(agent.agent_key);
+    const isSelected = selectedKey === agent.agent_key;
+    const statusColor = STATUS_COLOR[agent.last_status ?? ""] || "#8888AA";
+    const successRate = agent.run_count > 0
+      ? Math.round((agent.success_count / agent.run_count) * 100)
+      : 0;
+
+    return (
+      <div
+        className={`agent-card${isSelected ? " selected" : ""}${!agent.enabled ? " disabled" : ""}`}
+        onClick={() => setSelectedKey(isSelected ? null : agent.agent_key)}
+      >
+        <div className="agent-card__header">
+          <div className="agent-card__title-row">
+            <span className="agent-category-icon">{CATEGORY_ICON[agent.category] || "🤖"}</span>
+            <div>
+              <div className="agent-name">{agent.name}</div>
+              <div className="agent-schedule">{SCHEDULE_LABELS[agent.schedule] || agent.schedule}</div>
+            </div>
+          </div>
+          <div className="agent-card__controls" onClick={(e) => e.stopPropagation()}>
+            <button
+              className={`agent-run-btn${isRunning ? " spinning" : ""}`}
+              onClick={() => runAgent(agent.agent_key)}
+              disabled={isRunning}
+              title="Run now"
+            >
+              {isRunning ? (
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+              ) : (
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+              )}
+            </button>
+            <label className={`toggle-switch${isToggling ? " toggling" : ""}`} title={agent.enabled ? "Disable agent" : "Enable agent"}>
+              <input type="checkbox" checked={agent.enabled} onChange={() => toggleAgent(agent.agent_key)} disabled={isToggling} />
+              <span className="toggle-track"><span className="toggle-thumb" /></span>
+            </label>
+          </div>
+        </div>
+
+        <div className="agent-card__desc">{agent.description}</div>
+
+        <div className="agent-card__stats">
+          <div className="agent-stat">
+            <span className="agent-stat__val" style={{ color: statusColor }}>
+              {agent.last_status ?? "Never run"}
+            </span>
+            <span className="agent-stat__label">Status</span>
+          </div>
+          <div className="agent-stat">
+            <span className="agent-stat__val">{agent.next_run_in}</span>
+            <span className="agent-stat__label">Next run</span>
+          </div>
+          <div className="agent-stat">
+            <span className="agent-stat__val">{agent.run_count}</span>
+            <span className="agent-stat__label">Total runs</span>
+          </div>
+          <div className="agent-stat">
+            <span className="agent-stat__val" style={{ color: successRate >= 80 ? "#0AFF9D" : successRate >= 50 ? "#FF9D00" : "#FF3CAC" }}>
+              {successRate}%
+            </span>
+            <span className="agent-stat__label">Success rate</span>
+          </div>
+        </div>
+
+        {agent.last_summary && (
+          <div className="agent-card__summary">
+            {agent.last_summary}
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  const LogRow = ({ log }: { log: LogEntry }) => (
+    <div className="log-row">
+      <span className="log-level" style={{ color: LEVEL_COLOR[log.level] || "#8888AA" }}>
+        {log.level.toUpperCase()}
+      </span>
+      <span className="log-body">
+        {!selectedKey && <span className="log-key">{log.agent_key} · </span>}
+        <span className="log-msg">{log.message}</span>
+      </span>
+      <span className="log-time">{new Date(log.created_at).toLocaleTimeString()}</span>
+    </div>
+  );
+
+  // ── Main render ───────────────────────────────────────────────────────────────
+
+  if (loading) {
+    return (
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: "40vh" }}>
+        <div className="spinner" />
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="card" style={{ padding: "2rem", textAlign: "center" }}>
+        <p style={{ color: "#FF3CAC" }}>⚠️ {error}</p>
+        <button className="btn-primary" onClick={fetchAgents} style={{ marginTop: "1rem" }}>Retry</button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="agents-page">
+      {/* Toast */}
+      {toast && (
+        <div className="agents-toast" style={{ background: toast.type === "success" ? "rgba(10,255,157,0.15)" : "rgba(255,60,172,0.15)", borderColor: toast.type === "success" ? "rgba(10,255,157,0.4)" : "rgba(255,60,172,0.4)" }}>
+          <span style={{ color: toast.type === "success" ? "#0AFF9D" : "#FF3CAC" }}>{toast.msg}</span>
+        </div>
+      )}
+
+      {/* Page header */}
+      <div className="agents-header">
+        <div>
+          <h1 className="agents-title">
+            <span style={{ color: "#0AFF9D" }}>AI</span> Agents
+          </h1>
+          <p className="agents-subtitle">Autonomous agents running 24/7 — nurturing leads, collecting invoices, publishing content</p>
+        </div>
+        <button className="btn-secondary" onClick={() => { fetchAgents(); fetchLogs(selectedKey ?? undefined); }} style={{ gap: "0.5rem", display: "flex", alignItems: "center" }}>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          Refresh
+        </button>
+      </div>
+
+      {/* Stats row */}
+      <div className="agents-stats">
+        {[
+          { label: "Total Agents", val: stats.total, color: "#F0F0FF" },
+          { label: "Enabled", val: stats.enabled, color: "#0AFF9D" },
+          { label: "Currently Running", val: stats.running, color: "#7B2FFF" },
+          { label: "Last Run Failed", val: stats.failed, color: stats.failed > 0 ? "#FF3CAC" : "#8888AA" },
+        ].map(({ label, val, color }) => (
+          <div key={label} className="agents-stat-card">
+            <div className="agents-stat-val" style={{ color }}>{val}</div>
+            <div className="agents-stat-label">{label}</div>
+          </div>
+        ))}
+      </div>
+
+      {/* Main content */}
+      <div className="agents-body">
+        {/* Left: agent cards grouped by category */}
+        <div className="agents-cards-col">
+          {Object.entries(grouped).map(([category, categoryAgents]) => (
+            <div key={category} className="agents-group">
+              <div className="agents-group__label">
+                {CATEGORY_ICON[category] || "🤖"} {category.charAt(0).toUpperCase() + category.slice(1)}
+              </div>
+              <div className="agents-grid">
+                {categoryAgents.map((agent) => (
+                  <AgentCard key={agent.agent_key} agent={agent} />
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Right: live logs panel */}
+        <div className="agents-logs-panel">
+          <div className="logs-panel__header">
+            <div className="logs-panel__title">
+              {selectedKey ? (
+                <><span style={{ color: "#0AFF9D" }}>●</span> {selectedKey}</>
+              ) : (
+                <><span style={{ color: "#7B2FFF" }}>●</span> Live Log Stream</>
+              )}
+            </div>
+            <div style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
+              <select
+                value={logsFilter}
+                onChange={(e) => setLogsFilter(e.target.value)}
+                className="logs-filter-select"
+              >
+                <option value="all">All levels</option>
+                <option value="error">Errors</option>
+                <option value="warning">Warnings</option>
+                <option value="success">Success</option>
+                <option value="info">Info</option>
+              </select>
+              {selectedKey && (
+                <>
+                  <button className="btn-ghost-sm" onClick={() => clearLogs(selectedKey)} title="Clear logs">
+                    🗑
+                  </button>
+                  <button className="btn-ghost-sm" onClick={() => setSelectedKey(null)} title="Show all">✕</button>
+                </>
+              )}
+            </div>
+          </div>
+
+          <div className="logs-panel__body">
+            {logsLoading ? (
+              <div style={{ padding: "2rem", textAlign: "center", color: "#8888AA", fontSize: "0.8rem" }}>Loading…</div>
+            ) : logs.length === 0 ? (
+              <div style={{ padding: "2rem", textAlign: "center", color: "#8888AA", fontSize: "0.8rem" }}>No logs yet. Run an agent to see output here.</div>
+            ) : (
+              logs.map((log, i) => <LogRow key={i} log={log} />)
+            )}
+            <div ref={logsEndRef} />
+          </div>
+        </div>
+      </div>
+
+      <style>{`
+        .agents-page { display: flex; flex-direction: column; gap: 1.5rem; }
+
+        /* Header */
+        .agents-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+        .agents-title { font-size: 1.75rem; font-weight: 800; color: var(--color-text-primary); margin: 0 0 0.35rem; }
+        .agents-subtitle { color: var(--color-text-muted); font-size: 0.85rem; margin: 0; }
+
+        /* Stats */
+        .agents-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+        .agents-stat-card {
+          background: var(--color-bg-card); border: 1px solid var(--color-border);
+          border-radius: 12px; padding: 1.1rem 1.25rem;
+        }
+        .agents-stat-val { font-size: 1.8rem; font-weight: 800; line-height: 1; }
+        .agents-stat-label { font-size: 0.72rem; color: var(--color-text-muted); margin-top: 0.35rem; text-transform: uppercase; letter-spacing: 0.06em; }
+
+        /* Body */
+        .agents-body { display: grid; grid-template-columns: 1fr 380px; gap: 1.5rem; align-items: start; }
+
+        /* Groups */
+        .agents-group { margin-bottom: 1.5rem; }
+        .agents-group__label {
+          font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+          color: var(--color-text-muted); margin-bottom: 0.75rem; padding-left: 0.25rem;
+        }
+        .agents-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+
+        /* Agent card */
+        .agent-card {
+          background: var(--color-bg-card); border: 1px solid var(--color-border);
+          border-radius: 14px; padding: 1.1rem 1.2rem;
+          cursor: pointer; transition: border-color 0.2s, transform 0.15s;
+          position: relative;
+        }
+        .agent-card:hover { border-color: rgba(123,47,255,0.4); transform: translateY(-1px); }
+        .agent-card.selected { border-color: rgba(10,255,157,0.5); background: rgba(10,255,157,0.03); }
+        .agent-card.disabled { opacity: 0.55; }
+        .agent-card__header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 0.65rem; gap: 0.5rem; }
+        .agent-card__title-row { display: flex; align-items: flex-start; gap: 0.65rem; }
+        .agent-category-icon { font-size: 1.4rem; line-height: 1; flex-shrink: 0; margin-top: 1px; }
+        .agent-name { font-size: 0.88rem; font-weight: 700; color: var(--color-text-primary); line-height: 1.2; }
+        .agent-schedule { font-size: 0.7rem; color: var(--color-text-muted); margin-top: 0.2rem; }
+        .agent-card__controls { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
+        .agent-card__desc { font-size: 0.78rem; color: var(--color-text-muted); line-height: 1.5; margin-bottom: 0.9rem; }
+
+        /* Stats row inside card */
+        .agent-card__stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin-bottom: 0.75rem; }
+        .agent-stat { display: flex; flex-direction: column; align-items: center; }
+        .agent-stat__val { font-size: 0.82rem; font-weight: 700; color: var(--color-text-primary); white-space: nowrap; }
+        .agent-stat__label { font-size: 0.6rem; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 0.15rem; text-align: center; }
+        .agent-card__summary {
+          font-size: 0.73rem; color: var(--color-text-muted); background: rgba(255,255,255,0.03);
+          border-radius: 6px; padding: 0.4rem 0.6rem; line-height: 1.4;
+          white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+
+        /* Run button */
+        .agent-run-btn {
+          width: 28px; height: 28px; border-radius: 50%;
+          background: rgba(123,47,255,0.15); border: 1px solid rgba(123,47,255,0.3);
+          cursor: pointer; color: #7B2FFF; display: flex; align-items: center; justify-content: center;
+          transition: all 0.15s; flex-shrink: 0;
+        }
+        .agent-run-btn:hover:not(:disabled) { background: rgba(10,255,157,0.15); border-color: rgba(10,255,157,0.5); color: #0AFF9D; }
+        .agent-run-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .agent-run-btn.spinning svg { animation: spin 0.6s linear infinite; }
+
+        /* Toggle switch */
+        .toggle-switch { position: relative; display: inline-flex; align-items: center; cursor: pointer; }
+        .toggle-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+        .toggle-track {
+          width: 34px; height: 18px; background: rgba(255,255,255,0.1); border-radius: 9px;
+          transition: background 0.2s; position: relative;
+          border: 1px solid rgba(255,255,255,0.1);
+        }
+        .toggle-switch input:checked + .toggle-track { background: rgba(10,255,157,0.3); border-color: rgba(10,255,157,0.5); }
+        .toggle-thumb {
+          position: absolute; top: 2px; left: 2px;
+          width: 12px; height: 12px; border-radius: 50%;
+          background: rgba(255,255,255,0.5); transition: transform 0.2s, background 0.2s;
+        }
+        .toggle-switch input:checked + .toggle-track .toggle-thumb {
+          transform: translateX(16px); background: #0AFF9D;
+        }
+        .toggle-switch.toggling { opacity: 0.6; pointer-events: none; }
+
+        /* Logs panel */
+        .agents-logs-panel {
+          background: var(--color-bg-card); border: 1px solid var(--color-border);
+          border-radius: 14px; overflow: hidden; position: sticky; top: 80px;
+          max-height: calc(100vh - 140px); display: flex; flex-direction: column;
+        }
+        .logs-panel__header {
+          display: flex; align-items: center; justify-content: space-between;
+          padding: 0.875rem 1rem; border-bottom: 1px solid var(--color-border);
+          flex-shrink: 0;
+        }
+        .logs-panel__title { font-size: 0.78rem; font-weight: 700; color: var(--color-text-primary); display: flex; align-items: center; gap: 0.4rem; }
+        .logs-panel__body { flex: 1; overflow-y: auto; padding: 0.5rem; font-family: 'Consolas', 'Monaco', monospace; }
+        .logs-panel__body::-webkit-scrollbar { width: 3px; }
+        .logs-panel__body::-webkit-scrollbar-thumb { background: var(--color-border); }
+
+        .log-row {
+          display: flex; align-items: baseline; gap: 0.5rem;
+          padding: 0.3rem 0.5rem; border-radius: 4px;
+          font-size: 0.7rem; line-height: 1.4; transition: background 0.1s;
+        }
+        .log-row:hover { background: rgba(255,255,255,0.03); }
+        .log-level { font-weight: 700; font-size: 0.62rem; letter-spacing: 0.04em; flex-shrink: 0; width: 52px; }
+        .log-body { flex: 1; min-width: 0; color: var(--color-text-secondary); word-break: break-word; }
+        .log-key { color: #7B2FFF; font-size: 0.65rem; }
+        .log-msg { }
+        .log-time { color: var(--color-text-muted); white-space: nowrap; font-size: 0.62rem; flex-shrink: 0; }
+
+        .logs-filter-select {
+          font-size: 0.72rem; background: var(--color-bg); border: 1px solid var(--color-border);
+          color: var(--color-text-secondary); padding: 0.25rem 0.5rem; border-radius: 6px;
+          cursor: pointer;
+        }
+
+        .btn-ghost-sm {
+          background: transparent; border: none; cursor: pointer; color: var(--color-text-muted);
+          font-size: 0.85rem; padding: 0.25rem; border-radius: 4px; transition: color 0.15s;
+        }
+        .btn-ghost-sm:hover { color: var(--color-text-primary); }
+
+        /* Toast */
+        .agents-toast {
+          position: fixed; bottom: 1.5rem; right: 1.5rem;
+          background: rgba(10,255,157,0.15); border: 1px solid rgba(10,255,157,0.4);
+          border-radius: 10px; padding: 0.75rem 1.25rem;
+          font-size: 0.82rem; font-weight: 600;
+          z-index: 1000; animation: fadeUp 0.2s ease;
+          backdrop-filter: blur(8px);
+        }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+          .agents-body { grid-template-columns: 1fr; }
+          .agents-logs-panel { position: static; max-height: 420px; }
+        }
+        @media (max-width: 768px) {
+          .agents-stats { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 480px) {
+          .agents-stats { grid-template-columns: 1fr 1fr; }
+          .agents-grid { grid-template-columns: 1fr; }
+          .agent-card__stats { grid-template-columns: repeat(2, 1fr); }
+        }
+      `}</style>
+    </div>
+  );
+}

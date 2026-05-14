@@ -44,6 +44,14 @@ interface RecentBlog {
   slug?: string;
 }
 
+interface AgentSummary {
+  total: number;
+  enabled: number;
+  failed: number;
+  running: number;
+  recentRuns: { key: string; name: string; status: string | null; summary: string | null; last_run_at: string | null }[];
+}
+
 // ─── Animated Counter ────────────────────────────────────────────────────────
 function AnimatedNumber({ value, duration = 900 }: { value: number; duration?: number }) {
   const [display, setDisplay] = useState(0);
@@ -51,7 +59,10 @@ function AnimatedNumber({ value, duration = 900 }: { value: number; duration?: n
   const raf = useRef<number>(0);
 
   useEffect(() => {
-    if (!value) { setDisplay(0); return; }
+    if (!value) {
+      raf.current = requestAnimationFrame(() => setDisplay(0));
+      return () => cancelAnimationFrame(raf.current);
+    }
     start.current = null;
     const from = display;
     const tick = (ts: number) => {
@@ -135,10 +146,11 @@ function StatCard({
 const quickActions = [
   { label: "Write Blog Post", desc: "AI-assisted SEO content", href: "/dashboard/blogs/new", color: "#0AFF9D", icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> },
   { label: "View Leads", desc: "Manage & convert prospects", href: "/dashboard/leads", color: "#FF3CAC", icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> },
+  { label: "Social Media AI", desc: "Generate & schedule posts", href: "/dashboard/social", color: "#E1306C", icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> },
   { label: "AI Studio", desc: "Generate copy & ads", href: "/dashboard/ai-studio", color: "#7B2FFF", icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg> },
   { label: "SEO Autopilot", desc: "Keyword tracking", href: "/dashboard/seo", color: "#0AFF9D", icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> },
   { label: "Invoices", desc: "Billing & payments", href: "/dashboard/invoices", color: "#FFB800", icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg> },
-  { label: "Page Content", desc: "Edit copy & SEO meta", href: "/dashboard/pages", color: "#7B2FFF", icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> },
+  { label: "AI Agents", desc: "Autonomous background agents", href: "/dashboard/agents", color: "#0AFF9D", icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="12" y1="16" x2="12" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg> },
 ];
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -230,6 +242,7 @@ export default function DashboardPage() {
   const [systemStatus, setSystemStatus] = useState<SystemStatus | null>(null);
   const [pipeline, setPipeline] = useState<PipelineStage[]>([]);
   const [weeklyData, setWeeklyData] = useState<number[]>([0, 0, 0, 0, 0, 0, 0]);
+  const [agentSummary, setAgentSummary] = useState<AgentSummary | null>(null);
   const [now] = useState(new Date());
 
   const h = now.getHours();
@@ -240,7 +253,7 @@ export default function DashboardPage() {
     const B = process.env.NEXT_PUBLIC_BACKEND_URL || "";
     const headers = { Authorization: `Bearer ${token}` };
 
-    setStatsLoading(true);
+    queueMicrotask(() => setStatsLoading(true));
 
     Promise.allSettled([
       // [0] Recent leads (5)
@@ -290,8 +303,8 @@ export default function DashboardPage() {
       if (Array.isArray(blogsData?.data))   setRecentBlogs(blogsData.data.slice(0, 4));
 
       // ── System Status ─────────────────────────────────────────────────────
-      const dbOk  = healthData?.db === "connected" || healthData?.status === "online";
-      const apiOk = !!healthData;
+      const dbOk  = healthData?.db === "connected" || healthData?.status === "ok" || healthData?.status === "online";
+      const apiOk = !!healthData && (healthData.status === "ok" || healthData.status === "online");
       const aiOk  = true; // If this request resolved, API is alive; AI key status from settings
       const seoEnabled = seoData?.data?.enabled === true || seoData?.enabled === true;
 
@@ -320,6 +333,30 @@ export default function DashboardPage() {
 
     }).finally(() => setStatsLoading(false));
   }, [token]);
+
+  // ── Agents summary (separate fetch — non-blocking) ────────────────────────
+  useEffect(() => {
+    if (!token) return;
+    const B = process.env.NEXT_PUBLIC_BACKEND_URL || "";
+    fetch(`${B}/api/dashboard/agents`, { headers: { Authorization: `Bearer ${token}` } })
+      .then(r => r.ok ? r.json() : null)
+      .then(json => {
+        if (!json?.data) return;
+        const agents: { agent_key: string; name: string; last_status: string | null; last_summary: string | null; last_run_at: string | null; enabled: boolean }[] = json.data;
+        setAgentSummary({
+          total:   agents.length,
+          enabled: agents.filter(a => a.enabled).length,
+          failed:  agents.filter(a => a.last_status === "failed").length,
+          running: agents.filter(a => a.last_status === "running").length,
+          recentRuns: agents
+            .filter(a => a.last_run_at)
+            .sort((a, b) => new Date(b.last_run_at!).getTime() - new Date(a.last_run_at!).getTime())
+            .slice(0, 5)
+            .map(a => ({ key: a.agent_key, name: a.name, status: a.last_status, summary: a.last_summary, last_run_at: a.last_run_at })),
+        });
+      })
+      .catch(() => { /* agents are non-critical */ });
+  }, [token]); // eslint-disable-line
 
   // Default pipeline (shown while loading)
   const displayPipeline: PipelineStage[] = pipeline.length > 0 ? pipeline : [
@@ -524,6 +561,46 @@ export default function DashboardPage() {
         </div>
       </div>
 
+      {/* Agent Activity Strip */}
+      {agentSummary && (
+        <div className="card dp-agents-strip">
+          <div className="dp-section-header" style={{ marginBottom: "0.875rem" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
+              <h2 className="dp-section-title" style={{ margin: 0 }}>AI Agents</h2>
+              <span className="dp-agents-badge">
+                {agentSummary.enabled}/{agentSummary.total} active
+              </span>
+              {agentSummary.failed > 0 && (
+                <span className="dp-agents-badge err">{agentSummary.failed} failed</span>
+              )}
+              {agentSummary.running > 0 && (
+                <span className="dp-agents-badge run">{agentSummary.running} running</span>
+              )}
+            </div>
+            <Link href="/dashboard/agents" className="dp-view-all">Manage agents →</Link>
+          </div>
+
+          <div className="dp-agents-runs">
+            {agentSummary.recentRuns.length === 0 ? (
+              <div className="dp-agents-empty">No agent runs yet — agents will fire automatically via cron.</div>
+            ) : agentSummary.recentRuns.map((run) => {
+              const sc = run.status === "success" ? "#0AFF9D" : run.status === "failed" ? "#FF3CAC" : run.status === "running" ? "#7B2FFF" : "#8888AA";
+              return (
+                <div key={run.key} className="dp-agent-run-row">
+                  <div className="dp-agent-dot" style={{ background: sc, boxShadow: `0 0 6px ${sc}66` }} />
+                  <div className="dp-agent-run-info">
+                    <span className="dp-agent-run-name">{run.name}</span>
+                    {run.summary && <span className="dp-agent-run-summary">{run.summary}</span>}
+                  </div>
+                  <span className="dp-agent-run-time">{run.last_run_at ? timeAgo(run.last_run_at) : "—"}</span>
+                  <span className="dp-agent-run-status" style={{ color: sc }}>{run.status ?? "pending"}</span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       {/* Bottom: Pipeline + Status */}
       <div className="dp-bottom-grid">
         {/* Lead Pipeline — real data */}
@@ -701,9 +778,25 @@ export default function DashboardPage() {
         .dp-status-badge.err{background:rgba(255,96,96,0.12);color:#ff6060}
         .dp-status-skeleton{height:48px;background:var(--color-bg);border-radius:var(--radius-md);margin-bottom:0.5rem;animation:shimmer 1.5s ease-in-out infinite}
 
+        /* ─── Agent Activity Strip ─── */
+        .dp-agents-strip{padding:1.25rem 1.5rem;margin-bottom:1.75rem}
+        .dp-agents-badge{font-size:0.65rem;font-weight:700;padding:0.15rem 0.55rem;border-radius:100px;background:rgba(10,255,157,0.12);color:#0AFF9D;white-space:nowrap}
+        .dp-agents-badge.err{background:rgba(255,60,172,0.12);color:#FF3CAC}
+        .dp-agents-badge.run{background:rgba(123,47,255,0.12);color:#7B2FFF}
+        .dp-agents-runs{display:flex;flex-direction:column;gap:0}
+        .dp-agents-empty{font-size:0.78rem;color:var(--color-text-muted);padding:0.75rem 0;text-align:center}
+        .dp-agent-run-row{display:flex;align-items:center;gap:0.75rem;padding:0.55rem 0;border-bottom:1px solid var(--color-border)}
+        .dp-agent-run-row:last-child{border-bottom:none}
+        .dp-agent-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+        .dp-agent-run-info{flex:1;min-width:0;display:flex;align-items:baseline;gap:0.6rem;flex-wrap:wrap}
+        .dp-agent-run-name{font-size:0.8rem;font-weight:600;color:var(--color-text-primary);white-space:nowrap}
+        .dp-agent-run-summary{font-size:0.7rem;color:var(--color-text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:320px}
+        .dp-agent-run-time{font-size:0.65rem;color:var(--color-text-muted);flex-shrink:0;white-space:nowrap}
+        .dp-agent-run-status{font-size:0.65rem;font-weight:700;flex-shrink:0;text-transform:capitalize;width:52px;text-align:right}
+
         @media(max-width:1200px){.dp-stats-grid{grid-template-columns:repeat(2,1fr)}}
         @media(max-width:1000px){.dp-mid-grid{grid-template-columns:1fr}.dp-bottom-grid{grid-template-columns:1fr}.dp-recent-grid{grid-template-columns:1fr}}
-        @media(max-width:600px){.dp-stats-grid{grid-template-columns:1fr 1fr}}
+        @media(max-width:600px){.dp-stats-grid{grid-template-columns:1fr 1fr}.dp-agent-run-summary{display:none}}
       `}</style>
     </div>
   );

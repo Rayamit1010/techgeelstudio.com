@@ -1,0 +1,129 @@
+<?php
+
+namespace App\Agents;
+
+use App\Models\Blog;
+use App\Services\AiProviderService;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
+
+/**
+ * SocialAutoPublishAgent
+ *
+ * Runs daily — finds recently published blogs flagged with _needs_social,
+ * generates platform-optimised social copy for each, logs the output, and
+ * clears the flag.
+ *
+ * Platforms: LinkedIn caption · Twitter/X thread (3 tweets) · Instagram caption
+ *
+ * NOTE: This agent generates the copy and stores it in the blog's schema_markup
+ * under the key _social_drafts. A human can then review and publish — or you can
+ * wire a platform API here directly when credentials are available.
+ */
+class SocialAutoPublishAgent extends BaseAgent
+{
+    protected function key(): string { return 'social_auto_publish'; }
+
+    protected function run(): AgentResult
+    {
+        $maxRun = (int) $this->cfg('max_per_run', 10);
+
+        // Blogs flagged by ContentSchedulerAgent + any manually published in last 48h
+        $posts = Blog::where('status', 'published')
+            ->where(function ($q) {
+                $q->whereJsonContains('schema_markup->_needs_social', true)
+                  ->orWhere('published_at', '>=', now()->subHours(48));
+            })
+            ->limit($maxRun)
+            ->get();
+
+        // De-duplicate — skip posts that already have social drafts
+        $posts = $posts->filter(function ($post) {
+            $meta = is_array($post->schema_markup) ? $post->schema_markup : [];
+            return empty($meta['_social_drafts']);
+        });
+
+        if ($posts->isEmpty()) {
+            return AgentResult::skipped('no new posts need social copy');
+        }
+
+        $ai        = app(AiProviderService::class);
+        $generated = $failed = 0;
+
+        foreach ($posts as $post) {
+            try {
+                $drafts = $this->generateSocialDrafts($ai, $post);
+
+                $meta = is_array($post->schema_markup) ? $post->schema_markup : [];
+                $meta['_social_drafts']     = $drafts;
+                $meta['_social_generated_at'] = now()->toDateTimeString();
+                unset($meta['_needs_social'], $meta['_published_by_agent']);
+
+                $post->update(['schema_markup' => $meta]);
+
+                $this->info('Social drafts generated', [
+                    'blog_id'   => $post->id,
+                    'slug'      => $post->slug,
+                    'platforms' => array_keys($drafts),
+                ]);
+                $generated++;
+
+            } catch (\Throwable $e) {
+                $this->warning("Social copy failed #{$post->id}: " . $e->getMessage());
+                $failed++;
+            }
+        }
+
+        $summary = "Generated social copy for {$generated} post(s)" . ($failed ? ", {$failed} failed" : '');
+        return $generated > 0
+            ? AgentResult::success($summary, compact('generated', 'failed'))
+            : AgentResult::failure($summary, ['failed' => $failed]);
+    }
+
+    private function generateSocialDrafts(AiProviderService $ai, Blog $post): array
+    {
+        $title   = $post->title;
+        $excerpt = $post->excerpt ?? '';
+        $keyword = $post->target_keyword ?? '';
+        $url     = 'https://techgeekstudio.com/blog/' . $post->slug;
+
+        $prompt = <<<PROMPT
+You are a social media strategist for TechGeekStudio — an AI-powered digital marketing agency.
+
+Blog post details:
+- Title: {$title}
+- Excerpt: {$excerpt}
+- Target keyword: {$keyword}
+- URL: {$url}
+
+Generate social media copy for THREE platforms. Output STRICT JSON with these exact keys:
+{
+  "linkedin": "<150-200 word professional post with 3-5 relevant hashtags at the end>",
+  "twitter": ["tweet 1 (max 240 chars, hook)", "tweet 2 (insight)", "tweet 3 (CTA with URL)"],
+  "instagram": "<120-150 word engaging caption with 10-15 hashtags on a new line>"
+}
+
+Guidelines:
+- LinkedIn: Professional, data-driven, starts with a bold insight or stat
+- Twitter: Thread format, first tweet is scroll-stopping, last tweet has the link
+- Instagram: Energetic, ends with a question to drive comments, hashtags include #TechGeekStudio #DigitalMarketing #AIMarketing and niche-specific tags
+- All copy should feel human, not AI-generated
+- Do NOT wrap in markdown fences, return pure JSON only
+PROMPT;
+
+        $raw = $ai->generate($prompt, 'You are an expert social media content strategist.', 800);
+
+        // Parse JSON — if AI wraps in markdown fences, strip them
+        $raw = preg_replace('/^```(?:json)?\s*/m', '', $raw);
+        $raw = preg_replace('/\s*```$/m', '', $raw);
+
+        $drafts = json_decode(trim($raw), true);
+
+        if (!is_array($drafts)) {
+            // Fallback: store raw text if JSON parse fails
+            $drafts = ['raw' => $raw];
+        }
+
+        return $drafts;
+    }
+}

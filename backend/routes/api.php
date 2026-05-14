@@ -14,6 +14,7 @@ use App\Http\Controllers\Api\AnalyticsController;
 use App\Http\Controllers\Api\UploadController;
 use App\Http\Controllers\Api\FaqController;
 use App\Http\Controllers\Api\SettingsController;
+use App\Http\Controllers\Api\AgentController;
 use App\Http\Controllers\Api\WhatsappController;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
@@ -249,6 +250,23 @@ Route::middleware(['auth:sanctum', \App\Http\Middleware\AuditDashboardActions::c
 
     // Dashboard — File Upload
     Route::post('/dashboard/upload', [UploadController::class, 'store']);
+
+    // Dashboard — Autonomous Agents
+    Route::prefix('dashboard/agents')->group(function () {
+        Route::get('/',                                       [AgentController::class, 'index']);
+        Route::get('/logs/all',                               [AgentController::class, 'allLogs']);
+        // Social drafts (specific routes before /{key} wildcard)
+        Route::get('/social-drafts',                          [AgentController::class, 'socialDrafts']);
+        Route::post('/social-drafts/{blog}/approve',          [AgentController::class, 'approveSocialDraft']);
+        Route::delete('/social-drafts/{blog}',                [AgentController::class, 'dismissSocialDraft']);
+        // Per-agent CRUD
+        Route::get('/{key}',                                  [AgentController::class, 'show']);
+        Route::patch('/{key}/toggle',                         [AgentController::class, 'toggle']);
+        Route::put('/{key}/config',                           [AgentController::class, 'updateConfig']);
+        Route::post('/{key}/run',                             [AgentController::class, 'run']);
+        Route::get('/{key}/logs',                             [AgentController::class, 'logs']);
+        Route::delete('/{key}/logs',                          [AgentController::class, 'clearLogs']);
+    });
 
     // Dashboard — Audit Logs (read-only)
     Route::get('/dashboard/audit-logs', function (\Illuminate\Http\Request $request) {
