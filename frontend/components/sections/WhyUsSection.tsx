@@ -1,6 +1,6 @@
 "use client";
-import { motion } from "framer-motion";
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { motion, useScroll, useTransform, useInView } from "framer-motion";
+import { useRef } from "react";
 
 const advantages = [
   {
@@ -20,8 +20,8 @@ const advantages = [
       </svg>
     ),
     color: "#7B2FFF",
-    title: "48-Hour Onboarding",
-    desc: "From signed contract to active campaigns in 48 hours. Our streamlined process means zero wasted time. You brief us, we execute — no 3-week onboarding marathons.",
+    title: "Fast, Structured Onboarding",
+    desc: "We start with access, measurement, and priority mapping so the first sprint focuses on the work most likely to move pipeline.",
   },
   {
     icon: (
@@ -51,7 +51,7 @@ const advantages = [
     ),
     color: "#7B2FFF",
     title: "No Lock-in Contracts",
-    desc: "Month-to-month agreements. We earn your business every single month. If we're not hitting targets, you're free to walk — though in 5 years, only 3 clients ever have.",
+    desc: "Flexible engagement models. We earn your business through clarity, useful delivery, and transparent reporting instead of long lock-ins.",
   },
   {
     icon: (
@@ -60,49 +60,82 @@ const advantages = [
       </svg>
     ),
     color: "#FF3CAC",
-    title: "Performance Guarantees",
-    desc: "We guarantee minimum 40% improvement in organic traffic within 90 days of SEO engagement, or you get a free month. Accountability is built into our contracts.",
+    title: "Measurable Growth Roadmaps",
+    desc: "Every engagement is tied to a 90-day roadmap, baseline metrics, experiments, and clear next actions so progress is visible early.",
   },
 ];
 
 export default function WhyUsSection() {
-  const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
+  const sectionRef = useRef<HTMLElement>(null);
+  const isVisible = useInView(sectionRef, { once: true, amount: 0.1 });
+
+  // Scroll-driven parallax for header elements
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start end", "end start"] });
+  const headerY = useTransform(scrollYProgress, [0, 1], [60, -60]);
+  const statY = useTransform(scrollYProgress, [0, 1], [30, -90]);
+  const bgOrb1Y = useTransform(scrollYProgress, [0, 1], [-40, 80]);
+  const bgOrb2Y = useTransform(scrollYProgress, [0, 1], [60, -40]);
 
   return (
     <section
       className="section-padding why-us-section"
-      ref={ref as React.RefObject<HTMLElement>}
-      style={{ background: "linear-gradient(180deg, var(--color-bg-dark) 0%, var(--color-bg) 100%)" }}
+      ref={sectionRef}
+      style={{ background: "linear-gradient(180deg, var(--color-bg-dark) 0%, var(--color-bg) 100%)", overflow: "hidden" }}
     >
-      <div className="container">
-        <div className="why-us-inner">
-          {/* Left sticky header */}
-          <motion.div
-            className="why-us-header"
-            initial={{ opacity: 0, x: -40 }}
-            animate={isVisible ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
-          >
-            <span className="section-label">Why TechGeekStudio</span>
-            <h2>We Don&apos;t Just Manage<br /><span className="gradient-text-violet">Campaigns. We Build</span><br />Growth Engines.</h2>
-            <p style={{ color: "var(--color-text-secondary)", marginTop: "1.5rem", lineHeight: 1.7 }}>
-              Most agencies sell you a package. We build you a system — one that compounds over time, learns from data, and outperforms the competition month after month.
-            </p>
-            <div className="why-us-stat">
-              <div className="stat-number">97%</div>
-              <div className="stat-label">Client Retention Rate</div>
-            </div>
-          </motion.div>
+      {/* Parallax background orbs */}
+      <motion.div className="why-orb why-orb--1" style={{ y: bgOrb1Y }} />
+      <motion.div className="why-orb why-orb--2" style={{ y: bgOrb2Y }} />
 
-          {/* Right grid */}
+      <div className="container" style={{ position: "relative", zIndex: 1 }}>
+        <div className="why-us-inner">
+          {/* Left sticky header — with parallax layers */}
+          <div className="why-us-header">
+            <motion.div
+              initial={{ opacity: 0, x: -40 }}
+              animate={isVisible ? { opacity: 1, x: 0 } : {}}
+              transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
+              style={{ y: headerY }}
+            >
+              <span className="section-label">Why TechGeekStudio</span>
+              <h2>We Don&apos;t Just Manage<br /><span className="gradient-text-violet">Campaigns. We Build</span><br />Growth Engines.</h2>
+              <p style={{ color: "var(--color-text-secondary)", marginTop: "1.5rem", lineHeight: 1.7 }}>
+                Most agencies sell you a package. We build a system around your search demand, paid-media waste, landing-page friction, and follow-up gaps.
+              </p>
+            </motion.div>
+
+            {/* Stat card with separate slower parallax */}
+            <motion.div
+              className="why-us-stat"
+              initial={{ opacity: 0, y: 30, rotateX: 20 }}
+              animate={isVisible ? { opacity: 1, y: 0, rotateX: 0 } : {}}
+              transition={{ delay: 0.3, duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
+              style={{ y: statY, transformPerspective: 800 }}
+              whileHover={{ scale: 1.04, rotateY: 4 }}
+            >
+              <div className="stat-number">90</div>
+              <div className="stat-label">Day Growth Roadmap</div>
+              {/* Pulsing glow behind stat */}
+              <div className="stat-glow" />
+            </motion.div>
+          </div>
+
+          {/* Right grid — 3D entrance per card */}
           <div className="why-us-grid">
             {advantages.map((adv, i) => (
               <motion.div
                 key={adv.title}
                 className="advantage-card"
-                initial={{ opacity: 0, y: 40 }}
-                animate={isVisible ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: 0.1 + i * 0.08, duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
+                initial={{ opacity: 0, y: 50, rotateX: 25, scale: 0.95 }}
+                animate={isVisible ? { opacity: 1, y: 0, rotateX: 0, scale: 1 } : {}}
+                transition={{ delay: 0.1 + i * 0.08, duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
+                whileHover={{
+                  y: -6,
+                  rotateY: 3,
+                  rotateX: -3,
+                  scale: 1.02,
+                  transition: { duration: 0.2 },
+                }}
+                style={{ transformPerspective: 800 }}
               >
                 <div className="advantage-icon" style={{ color: adv.color, background: `${adv.color}18` }}>
                   {adv.icon}
@@ -111,6 +144,8 @@ export default function WhyUsSection() {
                   <h4 className="advantage-title">{adv.title}</h4>
                   <p className="advantage-desc">{adv.desc}</p>
                 </div>
+                {/* Colored left border that appears on hover */}
+                <div className="advantage-accent" style={{ background: adv.color }} />
               </motion.div>
             ))}
           </div>
@@ -118,6 +153,23 @@ export default function WhyUsSection() {
       </div>
 
       <style>{`
+        .why-us-section { position: relative; }
+
+        /* Parallax background orbs */
+        .why-orb {
+          position: absolute; border-radius: 50%; pointer-events: none; filter: blur(80px);
+        }
+        .why-orb--1 {
+          width: 500px; height: 500px;
+          top: -100px; left: -150px;
+          background: radial-gradient(circle, rgba(123,47,255,0.12), transparent 70%);
+        }
+        .why-orb--2 {
+          width: 400px; height: 400px;
+          bottom: 0; right: -100px;
+          background: radial-gradient(circle, rgba(10,255,157,0.08), transparent 70%);
+        }
+
         .why-us-inner {
           display: grid;
           grid-template-columns: 1fr 1.4fr;
@@ -130,11 +182,24 @@ export default function WhyUsSection() {
         }
         .why-us-stat {
           margin-top: 2.5rem;
-          padding: 1.5rem;
+          padding: 1.5rem 2rem;
           background: var(--color-bg-card);
           border: 1px solid var(--color-border);
           border-radius: var(--radius-lg);
           display: inline-block;
+          position: relative;
+          overflow: hidden;
+          cursor: default;
+          transform-style: preserve-3d;
+        }
+        .stat-glow {
+          position: absolute; inset: 0;
+          background: radial-gradient(ellipse at center, rgba(10,255,157,0.06), transparent 70%);
+          animation: stat-pulse 3s ease-in-out infinite;
+        }
+        @keyframes stat-pulse {
+          0%, 100% { opacity: 0.5; transform: scale(1); }
+          50% { opacity: 1; transform: scale(1.1); }
         }
         .stat-number {
           font-family: var(--font-display);
@@ -145,11 +210,15 @@ export default function WhyUsSection() {
           -webkit-text-fill-color: transparent;
           background-clip: text;
           line-height: 1;
+          position: relative;
+          z-index: 1;
         }
         .stat-label {
           font-size: 0.875rem;
           color: var(--color-text-secondary);
           margin-top: 0.25rem;
+          position: relative;
+          z-index: 1;
         }
         .why-us-grid {
           display: grid;
@@ -163,31 +232,33 @@ export default function WhyUsSection() {
           background: var(--color-bg-card);
           border: 1px solid var(--color-border);
           border-radius: var(--radius-lg);
-          transition: border-color 0.3s, transform 0.3s;
+          position: relative;
+          overflow: hidden;
+          transform-style: preserve-3d;
+          cursor: default;
         }
-        .advantage-card:hover {
-          border-color: var(--color-border-glow);
-          transform: translateY(-3px);
+        .advantage-card:hover { border-color: var(--color-border-glow); }
+        .advantage-accent {
+          position: absolute;
+          left: 0; top: 20%; bottom: 20%;
+          width: 2px;
+          border-radius: 2px;
+          opacity: 0;
+          transition: opacity 0.3s;
         }
+        .advantage-card:hover .advantage-accent { opacity: 1; }
         .advantage-icon {
-          width: 52px;
-          height: 52px;
-          min-width: 52px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
+          width: 52px; height: 52px; min-width: 52px;
+          display: flex; align-items: center; justify-content: center;
           border-radius: var(--radius-md);
+          transform: translateZ(10px);
         }
         .advantage-title {
-          font-size: 0.95rem;
-          font-weight: 700;
-          color: var(--color-text-primary);
-          margin-bottom: 0.5rem;
+          font-size: 0.95rem; font-weight: 700;
+          color: var(--color-text-primary); margin-bottom: 0.5rem;
         }
         .advantage-desc {
-          font-size: 0.8rem;
-          color: var(--color-text-secondary);
-          line-height: 1.6;
+          font-size: 0.8rem; color: var(--color-text-secondary); line-height: 1.6;
         }
         @media(max-width: 1024px) {
           .why-us-inner { grid-template-columns: 1fr; gap: 3rem; }
@@ -195,6 +266,12 @@ export default function WhyUsSection() {
         }
         @media(max-width: 600px) {
           .why-us-grid { grid-template-columns: 1fr; }
+          .advantage-card { padding: 1.25rem; }
+        }
+        @media(max-width: 480px) {
+          .advantage-card { gap: 0.75rem; }
+          .advantage-icon { width: 44px; height: 44px; min-width: 44px; }
+          .why-us-stat { padding: 1.25rem 1.5rem; }
         }
       `}</style>
     </section>

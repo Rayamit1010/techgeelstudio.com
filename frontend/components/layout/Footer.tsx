@@ -1,4 +1,6 @@
+"use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const services = [
   { href: "/services/seo", label: "SEO Services" },
@@ -46,7 +48,12 @@ const social = [
   },
 ];
 
+const HIDDEN_ON = ["/dashboard", "/login", "/forgot-password", "/reset-password"];
+
 export default function Footer() {
+  const pathname = usePathname();
+  if (HIDDEN_ON.some((p) => pathname === p || pathname.startsWith(p + "/"))) return null;
+
   return (
     <footer className="footer">
       <div className="container">
@@ -60,7 +67,7 @@ export default function Footer() {
               <span style={{ fontFamily: "'JetBrains Mono', monospace", color: "#0AFF9D", fontSize: "0.85rem", marginLeft: 4 }}>Studio</span>
             </Link>
             <p className="footer__desc">
-              India&apos;s smartest AI-powered digital marketing studio. We engineer results — from SEO dominance to full-funnel growth.
+              AI-assisted SEO, PPC, content, and conversion support for Indian brands that need cleaner pipeline and sharper reporting.
             </p>
             <div className="footer__social">
               {social.map((s) => (
@@ -97,7 +104,7 @@ export default function Footer() {
             <ul className="footer__contact-list">
               <li>
                 <span className="footer__contact-icon">📍</span>
-                <span>Mumbai, India (Serving Globally)</span>
+                <span>Bengaluru, India (Remote-first)</span>
               </li>
               <li>
                 <span className="footer__contact-icon">✉️</span>
@@ -109,7 +116,7 @@ export default function Footer() {
               </li>
             </ul>
             <div className="footer__badge" style={{ marginTop: "1.5rem" }}>
-              <span className="badge badge-mint">⚡ 2-Hour Response</span>
+              <span className="badge badge-mint">Strategy response within 1 business day</span>
             </div>
           </div>
         </div>
@@ -211,8 +218,14 @@ export default function Footer() {
           .footer__col--brand { grid-column: 1 / -1; }
         }
         @media (max-width: 600px) {
-          .footer__grid { grid-template-columns: 1fr; }
+          .footer { padding: 3rem 0 0; }
+          .footer__grid { grid-template-columns: 1fr; gap: 2rem; }
           .footer__bottom { flex-direction: column; text-align: center; }
+          .footer__legal { justify-content: center; }
+        }
+        @media (max-width: 480px) {
+          .footer { padding: 2.5rem 0 0; }
+          .footer__grid { gap: 1.75rem; }
         }
       `}</style>
     </footer>

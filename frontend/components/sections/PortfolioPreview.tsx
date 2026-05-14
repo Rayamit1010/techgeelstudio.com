@@ -2,48 +2,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-
-const caseStudies = [
-  {
-    slug: "healthcare-seo-domination",
-    tag: "SEO",
-    tagColor: "#0AFF9D",
-    industry: "Healthcare",
-    title: "How We Took a Healthcare Brand from Page 5 to #1 in 90 Days",
-    metrics: [
-      { label: "Organic Traffic", value: "+340%", color: "#0AFF9D" },
-      { label: "Keyword Rankings", value: "127 #1s", color: "#0AFF9D" },
-      { label: "Revenue", value: "+$2.1M", color: "#0AFF9D" },
-    ],
-    gradient: "linear-gradient(135deg, #0AFF9D20 0%, transparent 60%)",
-  },
-  {
-    slug: "ecommerce-ppc-roas",
-    tag: "PPC",
-    tagColor: "#7B2FFF",
-    industry: "E-Commerce",
-    title: "12.4x ROAS on Google Shopping for a 7-Figure E-Commerce Brand",
-    metrics: [
-      { label: "ROAS", value: "12.4x", color: "#7B2FFF" },
-      { label: "CPA Reduction", value: "-61%", color: "#7B2FFF" },
-      { label: "Ad Spend", value: "$180K/mo", color: "#7B2FFF" },
-    ],
-    gradient: "linear-gradient(135deg, #7B2FFF20 0%, transparent 60%)",
-  },
-  {
-    slug: "d2c-social-growth",
-    tag: "Social Media",
-    tagColor: "#FF3CAC",
-    industry: "D2C Beauty",
-    title: "From 2K to 380K Followers — and $4.2M in Social-Attributed Revenue",
-    metrics: [
-      { label: "Follower Growth", value: "190x", color: "#FF3CAC" },
-      { label: "Engagement Rate", value: "8.7%", color: "#FF3CAC" },
-      { label: "Social Revenue", value: "$4.2M", color: "#FF3CAC" },
-    ],
-    gradient: "linear-gradient(135deg, #FF3CAC20 0%, transparent 60%)",
-  },
-];
+import { homeSelectedWork } from "@/lib/proof-data";
 
 export default function PortfolioPreview() {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
@@ -62,42 +21,47 @@ export default function PortfolioPreview() {
           transition={{ duration: 0.6 }}
         >
           <div>
-            <span className="section-label">Case Studies</span>
-            <h2>Results That <span className="gradient-text-pink">Speak Loudest</span></h2>
+            <span className="section-label">Selected Work</span>
+            <h2>Live Delivery That <span className="gradient-text-pink">Builds Trust</span></h2>
             <p style={{ color: "var(--color-text-secondary)", marginTop: "0.75rem", maxWidth: 500 }}>
-              Real clients, real numbers, real growth. No manufactured case studies.
+              A few real websites from sectors we actively work in, shown without inflated metrics or manufactured claims.
             </p>
           </div>
           <Link href="/portfolio" className="btn btn-outline">
-            View All Case Studies →
+            Explore Portfolio →
           </Link>
         </motion.div>
 
         <div className="portfolio-grid">
-          {caseStudies.map((cs, i) => (
+          {homeSelectedWork.map((item, i) => (
             <motion.div
-              key={cs.slug}
+              key={item.name}
               initial={{ opacity: 0, y: 50 }}
               animate={isVisible ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: i * 0.12, duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
             >
-              <Link href={`/portfolio/${cs.slug}`} className="case-study-card">
-                <div className="case-study-bg" style={{ background: cs.gradient }} />
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noreferrer"
+                className="case-study-card"
+              >
+                <div
+                  className="case-study-bg"
+                  style={{ background: `linear-gradient(135deg, ${item.accent}20 0%, transparent 60%)` }}
+                />
                 <div className="case-study-top">
-                  <span className="case-tag" style={{ color: cs.tagColor, background: `${cs.tagColor}18` }}>{cs.tag}</span>
-                  <span className="case-industry">{cs.industry}</span>
+                  <span className="case-tag" style={{ color: item.accent, background: `${item.accent}18` }}>{item.service}</span>
+                  <span className="case-industry">{item.sector}</span>
                 </div>
-                <h3 className="case-title">{cs.title}</h3>
-                <div className="case-metrics">
-                  {cs.metrics.map((m) => (
-                    <div key={m.label} className="case-metric">
-                      <div className="case-metric__value" style={{ color: m.color }}>{m.value}</div>
-                      <div className="case-metric__label">{m.label}</div>
-                    </div>
-                  ))}
+                <h3 className="case-title">{item.name}</h3>
+                <p className="case-summary">{item.summary}</p>
+                <div className="case-proof">
+                  <div className="case-proof__stack" style={{ color: item.accent }}>{item.stack}</div>
+                  <div className="case-proof__text">{item.proof}</div>
                 </div>
-                <span className="case-cta" style={{ color: cs.tagColor }}>Read Case Study →</span>
-              </Link>
+                <span className="case-cta" style={{ color: item.accent }}>Visit Live Site →</span>
+              </a>
             </motion.div>
           ))}
         </div>
@@ -165,21 +129,28 @@ export default function PortfolioPreview() {
           line-height: 1.4;
           position: relative;
         }
-        .case-metrics {
-          display: flex;
-          gap: 1.5rem;
+        .case-summary {
+          font-size: 0.85rem;
+          line-height: 1.65;
+          color: var(--color-text-secondary);
           position: relative;
         }
-        .case-metric__value {
-          font-family: var(--font-display);
-          font-size: 1.4rem;
-          font-weight: 800;
-          line-height: 1;
+        .case-proof {
+          position: relative;
+          padding-top: 1rem;
+          border-top: 1px solid var(--color-border);
         }
-        .case-metric__label {
-          font-size: 0.7rem;
+        .case-proof__stack {
+          font-size: 0.74rem;
+          font-weight: 700;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          margin-bottom: 0.5rem;
+        }
+        .case-proof__text {
+          font-size: 0.8rem;
           color: var(--color-text-muted);
-          margin-top: 0.2rem;
+          line-height: 1.6;
         }
         .case-cta {
           font-size: 0.8rem;
@@ -187,7 +158,13 @@ export default function PortfolioPreview() {
           position: relative;
         }
         @media(max-width: 900px) { .portfolio-grid { grid-template-columns: 1fr; } }
-        @media(max-width: 600px) { .portfolio-header { flex-direction: column; align-items: flex-start; } }
+        @media(max-width: 600px) {
+          .portfolio-header { flex-direction: column; align-items: flex-start; }
+          .case-study-card { padding: 1.5rem; }
+        }
+        @media(max-width: 480px) {
+          .case-study-card { padding: 1.25rem; gap: 1rem; }
+        }
       `}</style>
     </section>
   );
