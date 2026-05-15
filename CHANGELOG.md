@@ -7,6 +7,43 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.9.0] — 2026-05-15
+
+### Proposals & Quotes Builder
+
+#### Frontend
+- **`app/dashboard/proposals/page.tsx`** — new full-featured proposal management page (550+ lines):
+  - **Stats strip**: 5 cards — Total Proposals, Pending (Sent + Viewed), Accepted, Acceptance Rate %, Pipeline Value (sum of all pending proposal totals)
+  - **Filter tabs**: All / Draft / Sent / Viewed / Accepted / Declined with per-status counts
+  - **Proposals list**: two-panel layout (list left, detail panel right); click any row to open the detail panel with a mint left-border active state
+    - Columns: Client (name + email), Services (up to 2 chips + overflow count), Value (₹, mint), Status (colour-coded pill), Date (relative)
+    - Responsive: services column hidden at ≤900px, date column hidden at ≤640px
+  - **ProposalPanel** (sticky detail panel / full-screen on mobile):
+    - Header: client name, email, status badge, close button
+    - Meta row: Created, Valid Until, Total Value
+    - Services table: name + description, price, period (one-time / monthly), total row
+    - Notes block (if present)
+    - **Status change actions**: single-click buttons to Mark Sent / Viewed / Accepted / Declined / Revert to Draft — optimistic update + backend `PUT /api/dashboard/proposals/{id}`
+    - **Convert to Invoice** CTA (visible only when status = accepted) — links to `/dashboard/invoices`
+    - **Print / PDF** button (`window.print()`) with `@media print` CSS that hides all chrome and shows only the proposal detail
+    - Inline delete confirmation (no `confirm()` dialog) — shows "Delete? / Yes / Cancel" inline row
+  - **Create Proposal modal** (760px max-width, scrollable):
+    - **Lead picker**: `<select>` populated from `GET /api/dashboard/leads` — selecting a lead auto-fills client name + email
+    - **Client fields**: Name (required) + Email (optional) — can be filled manually without picking a lead
+    - **Service picker grid**: 12 TechGeekStudio service cards in a 3-column grid — click to toggle; each shows service name + default price + period; checkmark badge appears when selected
+    - **Price override section**: appears after selecting services; individual `<input type="number">` for each selected service with live total calculation
+    - **Valid Until** date picker + **Notes** textarea
+    - Footer actions: Cancel | Save as Draft | **Create & Mark Sent**
+  - **Optimistic create**: if backend returns 500 or is unreachable, proposal is saved to local state with `id: Date.now()` so the workflow continues unblocked
+  - **12 service templates** with real TechGeekStudio pricing: SEO (₹15k/mo), PPC (₹20k/mo), Social (₹12k/mo), Web Design (₹45k), Content (₹10k/mo), Graphic Design (₹8k/mo), Shopify (₹35k), App Dev (₹1.2L), CRM Setup (₹25k), CMS Dev (₹40k), UI/UX (₹30k), AI Agent Dev (₹75k)
+  - **5 proposal statuses** with distinct colour scheme: Draft (gray), Sent (violet), Viewed (gold), Accepted (mint), Declined (pink)
+  - Responsive: 3-col service grid → 2-col → 1-col; stats 5-col → 2-col; side panel slides in as fixed overlay on mobile
+- **`app/dashboard/layout.tsx`**:
+  - Added **Proposals** entry to Marketing nav group (between Invoices and SEO Autopilot) with a checklist/tick icon
+  - Added `"/dashboard/proposals": "Proposals & Quotes"` to `PAGE_TITLES`
+
+---
+
 ## [3.8.0] — 2026-05-15
 
 ### Content Calendar
