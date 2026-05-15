@@ -7,6 +7,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.10.0] — 2026-05-15
+
+### Tasks & Project Board
+
+#### Frontend
+- **`app/dashboard/tasks/page.tsx`** — new Kanban + list task management page (~570 lines):
+  - **Board view** (default): 4 Kanban columns — To Do (gray), In Progress (violet), Review (gold), Done (mint) — each column has a coloured top border, task count badge, scrollable card area, and a per-column "+ Add task" shortcut that pre-fills the status in the create modal
+  - **List view**: sortable table with columns Priority pill, Title, Client, Status pill, Due Date, Assignee; hidden columns collapse gracefully at ≤768px
+  - **View toggle** button group (Board / List) in the header toolbar
+  - **Stats strip**: 6 cards — Total Tasks, To Do, In Progress, Due Today (gold), Overdue (pink), Done This Week (mint)
+  - **Toolbar**: live search (title + client name) and priority filter chips (All / Urgent / High / Normal / Low)
+  - **`TaskCard` sub-component**: priority dot (colour-coded), title, client name (if linked), due date with overdue (⚠ red) / today (gold) indicators, ← → arrow buttons to move to adjacent columns without opening the panel
+  - **`TaskPanel` detail panel** (sticky sidebar / full-screen on mobile):
+    - Header: priority dot + title + edit toggle + close button
+    - Status + priority + overdue badges
+    - Meta grid: Due date, Client, Assignee, Created
+    - Description notes box (when present)
+    - **Inline edit mode**: title, description, priority, due date, assignee — Save / Cancel without page reload
+    - **"Move to" buttons**: single-click to jump to any status (current status excluded)
+    - Inline delete confirmation (no browser `confirm()`)
+  - **Create modal** (640px): title (required), description, status dropdown (pre-filled from column shortcut), priority dropdown, due date, lead picker (populates client_name from selected lead), assignee text input
+  - **Optimistic UI**: status changes, updates, and deletes apply immediately to local state; API calls fire in background — unblocked even if backend endpoint doesn't exist yet
+  - **4 task statuses**: `todo` | `in_progress` | `review` | `done` with `next`/`prev` pointers for arrow navigation
+  - **4 priority levels**: urgent (pink) | high (violet) | normal (gold) | low (gray)
+  - Responsive: board 4→2→1 columns; list columns collapse at ≤768px; panel goes full-screen on mobile
+- **`app/dashboard/layout.tsx`**:
+  - Added **Tasks & Projects** entry to the Automation nav group (above AI Agents) with a checklist icon
+  - Added `"/dashboard/tasks": "Tasks & Projects"` to `PAGE_TITLES`
+
+---
+
 ## [3.9.0] — 2026-05-15
 
 ### Proposals & Quotes Builder
