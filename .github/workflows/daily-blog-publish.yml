@@ -56,6 +56,7 @@ jobs:
         working-directory: frontend
         run: npm run build
         env:
+          NEXT_EXPORT: "true"
           NEXT_PUBLIC_BACKEND_URL: ${{ secrets.NEXT_PUBLIC_BACKEND_URL }}
           NEXT_PUBLIC_SITE_URL: https://techgeekstudio.com
           REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
