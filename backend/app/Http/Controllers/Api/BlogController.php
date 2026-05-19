@@ -22,7 +22,11 @@ class BlogController extends Controller
     {
         $query = Blog::with(['author:id,name', 'category:id,name,slug'])
             ->where('status', 'published')
-            ->latest('published_at');
+            ->latest('published_at')
+            // Include truncated content for API consumers; full content on single-post endpoint
+            ->select(['id','title','slug','excerpt','content','featured_image','seo_title','seo_description',
+                      'published_at','reading_time','word_count','author_id','category_id','status',
+                      'tags','target_keyword','ai_generated','created_at','updated_at']);
 
         if ($request->category) {
             $query->whereHas('category', fn($q) => $q->where('slug', $request->category));
@@ -35,7 +39,9 @@ class BlogController extends Controller
             );
         }
 
-        $perPage = min($request->integer('limit', 9), 50);
+        // Accept both 'per_page' (Next.js static build) and 'limit' (default)
+        $perPage = $request->integer('per_page') ?: $request->integer('limit', 9);
+        $perPage = min($perPage, 200); // allow up to 200 for static site generation
         return response()->json($query->paginate($perPage));
     }
 
@@ -45,6 +51,8 @@ class BlogController extends Controller
         $posts = Blog::with(['author:id,name', 'category:id,name,slug'])
             ->where('status', 'published')
             ->latest('published_at')
+            ->select(['id','title','slug','excerpt','featured_image','seo_title',
+                      'published_at','reading_time','author_id','category_id'])
             ->limit(3)
             ->get();
 
@@ -126,14 +134,28 @@ class BlogController extends Controller
         ]);
 
         $keyword = $request->keyword ?? $request->topic ?? 'digital marketing';
-        $result  = $this->contentService->generateArticle($keyword);
 
-        // Auto-generate featured image in background
-        $imageUrl = $this->imageService->generateForBlog(
-            $result['title'],
-            $result['target_keyword'] ?? $keyword,
-            Str::limit(strip_tags($result['content']), 200)
-        );
+        try {
+            $result = $this->contentService->generateArticle($keyword);
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::error('[AI Generate] Content generation failed: ' . $e->getMessage());
+            return response()->json([
+                'message' => 'AI content generation failed. Please check your AI provider API key in Settings → API Keys.',
+                'error'   => app()->isLocal() ? $e->getMessage() : 'AI service unavailable',
+            ], 503);
+        }
+
+        // Auto-generate featured image — silently continues if image APIs fail
+        $imageUrl = null;
+        try {
+            $imageUrl = $this->imageService->generateForBlog(
+                $result['title'],
+                $result['target_keyword'] ?? $keyword,
+                Str::limit(strip_tags($result['content']), 200)
+            );
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::warning('[AI Generate] Image generation failed: ' . $e->getMessage());
+        }
 
         // Create a draft blog
         $blog = Blog::create([
@@ -143,8 +165,8 @@ class BlogController extends Controller
             'content'          => $result['content'],
             'featured_image'   => $imageUrl,
             'target_keyword'   => $result['target_keyword'],
-            'seo_title'        => $result['meta_title'],
-            'seo_description'  => $result['meta_description'],
+            'seo_title'        => \App\Services\HumanToneContentService::truncateSeoTitle($result['meta_title'] ?? ''),
+            'seo_description'  => mb_substr($result['meta_description'] ?? '', 0, 155),
             'schema_markup'    => $result['schema_markup'],
             'reading_time'     => $result['reading_time'],
             'word_count'       => $result['word_count'],
@@ -157,20 +179,25 @@ class BlogController extends Controller
         return response()->json(['blog' => $blog, 'generated' => $result]);
     }
 
-    /** Dashboard: Publish — auto-generates featured image if missing */
+    /** Dashboard: Publish — auto-generates featured image if missing (never blocks publish) */
     public function publish(Blog $blog): JsonResponse
     {
         $updates = ['status' => 'published', 'published_at' => now()];
 
-        // Auto-generate featured image if not already set
+        // Auto-generate featured image if not already set — failure is non-fatal
         if (empty($blog->featured_image)) {
-            $imageUrl = $this->imageService->generateForBlog(
-                $blog->title,
-                $blog->target_keyword ?? '',
-                $blog->excerpt ?? ''
-            );
-            if ($imageUrl) {
-                $updates['featured_image'] = $imageUrl;
+            try {
+                $imageUrl = $this->imageService->generateForBlog(
+                    $blog->title,
+                    $blog->target_keyword ?? '',
+                    $blog->excerpt ?? ''
+                );
+                if ($imageUrl) {
+                    $updates['featured_image'] = $imageUrl;
+                }
+            } catch (\Throwable $e) {
+                \Illuminate\Support\Facades\Log::warning('[Blog Publish] Image generation failed, publishing without image: ' . $e->getMessage());
+                // Blog publishes successfully even without a featured image
             }
         }
 

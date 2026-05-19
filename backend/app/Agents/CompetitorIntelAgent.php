@@ -1,0 +1,240 @@
+<?php
+
+namespace App\Agents;
+
+use App\Models\Blog;
+use App\Services\AiProviderService;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Mail;
+
+/**
+ * CompetitorIntelAgent — AGENT-08
+ *
+ * Runs weekly. Fetches competitor content via Jina.ai reader API, analyzes
+ * what new topics they're covering, identifies keyword gaps, and generates
+ * a competitive intelligence brief with actionable content opportunities.
+ *
+ * Config keys:
+ *   competitors       — comma-separated competitor URLs (required)
+ *   report_email      — recipient for the weekly brief (default: internal)
+ *   max_competitors   — max competitors to analyze per run (default: 5)
+ *   jina_api_key      — Jina.ai API key for better rate limits (optional)
+ */
+class CompetitorIntelAgent extends BaseAgent
+{
+    protected function key(): string { return 'competitor_intel'; }
+
+    protected function run(): AgentResult
+    {
+        $competitorUrls = array_filter(
+            array_map('trim', explode(',', $this->cfg('competitors', '')))
+        );
+
+        if (empty($competitorUrls)) {
+            // Use default top digital marketing agency competitors in India
+            $competitorUrls = [
+                'https://www.webchutney.com/blog',
+                'https://www.iprospect.com/en/in/blog',
+                'https://www.socialbeat.in/blog',
+            ];
+        }
+
+        $maxCompetitors = (int) $this->cfg('max_competitors', 5);
+        $reportEmail    = $this->cfg('report_email', config('mail.from.address', 'hello@techgeekstudio.com'));
+        $jinaKey        = $this->cfg('jina_api_key', env('JINA_API_KEY', ''));
+
+        $competitorUrls = array_slice($competitorUrls, 0, $maxCompetitors);
+        $ai             = app(AiProviderService::class);
+        $intelligenceData = [];
+
+        foreach ($competitorUrls as $url) {
+            try {
+                $content = $this->fetchCompetitorContent($url, $jinaKey);
+                if (!$content) continue;
+
+                $analysis = $this->analyzeCompetitorContent($ai, $url, $content);
+                $intelligenceData[] = ['url' => $url, 'analysis' => $analysis];
+
+                $this->info('Competitor analyzed', ['url' => $url, 'chars' => strlen($content)]);
+
+            } catch (\Throwable $e) {
+                $this->warning("Competitor fetch failed for {$url}: " . $e->getMessage());
+            }
+        }
+
+        if (empty($intelligenceData)) {
+            $this->warning('No competitor data fetched — Jina reader may be blocked or rate-limited on this host');
+            return AgentResult::skipped('No competitor data available — try adding a JINA_API_KEY to config or check network access');
+        }
+
+        // Get our own published content for gap comparison
+        $ourKeywords = Blog::where('status', 'published')
+            ->whereNotNull('target_keyword')
+            ->pluck('target_keyword')
+            ->take(50)
+            ->toArray();
+
+        $brief = $this->generateCompetitiveBrief($ai, $intelligenceData, $ourKeywords);
+        $html  = $this->buildBriefEmail($brief, $intelligenceData, now()->format('d M Y'));
+
+        try {
+            Mail::html($html, function ($mail) use ($reportEmail) {
+                $mail->to($reportEmail)
+                     ->subject('Weekly Competitor Intelligence Brief — ' . now()->format('d M Y'))
+                     ->from(config('mail.from.address', 'hello@techgeekstudio.com'), 'TechGeekStudio Agents');
+            });
+
+            return AgentResult::success(
+                'Competitor intel brief sent — analyzed ' . count($intelligenceData) . ' competitors',
+                ['competitors' => count($intelligenceData), 'our_keywords' => count($ourKeywords)]
+            );
+        } catch (\Throwable $e) {
+            return AgentResult::failure('Brief email failed: ' . $e->getMessage());
+        }
+    }
+
+    private function fetchCompetitorContent(string $url, string $jinaKey): ?string
+    {
+        // Try Jina.ai reader first (converts any page to clean text)
+        try {
+            $jinaUrl = 'https://r.jina.ai/' . $url;
+            $headers = ['Accept' => 'text/plain', 'User-Agent' => 'TechGeekStudio-CompetitorBot/1.0'];
+            if ($jinaKey) {
+                $headers['Authorization'] = 'Bearer ' . $jinaKey;
+            }
+            $response = Http::withHeaders($headers)->timeout(15)->get($jinaUrl);
+            if ($response->successful() && strlen($response->body()) > 200) {
+                return substr($response->body(), 0, 8000);
+            }
+        } catch (\Throwable) {}
+
+        // Fallback: direct HTTP fetch and basic text extraction
+        try {
+            $response = Http::withHeaders([
+                'User-Agent' => 'Mozilla/5.0 (compatible; TechGeekStudioBot/1.0)',
+                'Accept' => 'text/html',
+            ])->timeout(15)->get($url);
+
+            if (!$response->successful()) return null;
+
+            $html = $response->body();
+            // Strip scripts, styles, nav, header, footer — keep article/main content
+            $html = preg_replace('/<(script|style|nav|header|footer)[^>]*>.*?<\/\1>/si', '', $html);
+            // Strip remaining tags
+            $text = strip_tags($html);
+            // Collapse whitespace
+            $text = preg_replace('/\s+/', ' ', $text);
+            $text = trim($text);
+
+            return strlen($text) > 100 ? substr($text, 0, 8000) : null;
+        } catch (\Throwable) {
+            return null;
+        }
+    }
+
+    private function analyzeCompetitorContent(AiProviderService $ai, string $url, string $content): string
+    {
+        $domain = parse_url($url, PHP_URL_HOST) ?? $url;
+
+        $prompt = <<<PROMPT
+Analyze this competitor digital marketing website content and extract intelligence:
+
+Competitor: {$domain}
+Content preview:
+{$content}
+
+Extract and list:
+1. Top 5 content topics they're currently focusing on
+2. Keywords they seem to be targeting (list 5–8)
+3. Any service gaps or topics we could cover better
+4. Their content quality assessment (1–10)
+
+Be specific. Output as plain text with numbered points.
+PROMPT;
+
+        return $ai->generate($prompt, 'You are a competitive intelligence analyst for a digital marketing agency.', 400);
+    }
+
+    private function generateCompetitiveBrief(AiProviderService $ai, array $data, array $ourKeywords): string
+    {
+        $competitorCount = count($data);
+        $ourKwList       = implode(', ', array_slice($ourKeywords, 0, 20));
+
+        $analysisText = '';
+        foreach ($data as $d) {
+            $domain        = parse_url($d['url'], PHP_URL_HOST) ?? $d['url'];
+            $analysisText .= "\n\nCompetitor: {$domain}\n" . $d['analysis'];
+        }
+
+        $prompt = <<<PROMPT
+Based on analysis of {$competitorCount} competitor websites, generate a strategic content opportunity brief.
+
+Our current keyword coverage: {$ourKwList}
+
+Competitor analyses:
+{$analysisText}
+
+Generate a brief with:
+1. Top 3 immediate content opportunities (topics competitors cover that we don't)
+2. Top 2 keywords to target next (high opportunity, low competition signals)
+3. One strategic positioning insight
+4. Recommended action for this week
+
+Keep it concise and actionable. Output plain text.
+PROMPT;
+
+        try {
+            return $ai->generate($prompt, 'You are a senior SEO strategist providing competitive intelligence.', 500);
+        } catch (\Throwable) {
+            return 'AI brief generation failed — raw competitor data available in logs.';
+        }
+    }
+
+    private function buildBriefEmail(string $brief, array $data, string $date): string
+    {
+        $competitorRows = '';
+        foreach ($data as $d) {
+            $domain = parse_url($d['url'], PHP_URL_HOST) ?? $d['url'];
+            $analysis = nl2br(htmlspecialchars(substr($d['analysis'], 0, 300))) . '...';
+            $competitorRows .= <<<ROW
+<div style="background:#0D0D25;border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:16px;margin-bottom:12px;">
+  <p style="color:#0AFF9D;font-weight:700;font-size:.82rem;margin:0 0 8px">{$domain}</p>
+  <p style="color:#8888AA;font-size:.83rem;line-height:1.6;margin:0">{$analysis}</p>
+</div>
+ROW;
+        }
+
+        $briefHtml = nl2br(htmlspecialchars($brief));
+
+        return <<<HTML
+<!DOCTYPE html><html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;padding:0;background:#07071A;font-family:'Segoe UI',Arial,sans-serif;">
+<div style="max-width:640px;margin:0 auto;padding:40px 16px;">
+  <div style="text-align:center;margin-bottom:24px;">
+    <span style="color:#7B2FFF;font-family:monospace;font-size:1.2rem">&lt;</span>
+    <span style="color:#F0F0FF;font-weight:800;font-size:1.2rem">TechGeek</span>
+    <span style="color:#7B2FFF;font-family:monospace;font-size:1.2rem">/&gt;</span>
+    <span style="color:#0AFF9D;font-family:monospace"> Studio</span>
+    <p style="color:#8888AA;font-size:.78rem;margin:6px 0 0">🔍 Weekly Competitor Intelligence — {$date}</p>
+  </div>
+  <div style="background:linear-gradient(135deg,rgba(123,47,255,.15),rgba(10,255,157,.08));border:1px solid rgba(10,255,157,.25);border-radius:12px;padding:20px 24px;margin-bottom:20px;">
+    <p style="color:#0AFF9D;font-weight:700;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px">Strategic Opportunity Brief</p>
+    <p style="color:#D0D0E8;line-height:1.7;font-size:.9rem;margin:0">{$briefHtml}</p>
+  </div>
+  <p style="color:#7B2FFF;font-weight:700;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px">Competitor Analyses</p>
+  {$competitorRows}
+  <div style="text-align:center;margin-top:20px;">
+    <a href="https://techgeekstudio.com/dashboard/seo"
+       style="display:inline-block;background:linear-gradient(135deg,#7B2FFF,#0AFF9D);color:#fff;text-decoration:none;padding:11px 22px;border-radius:8px;font-weight:700;font-size:.87rem;">
+      SEO Dashboard →
+    </a>
+  </div>
+  <p style="text-align:center;color:#333;font-size:.72rem;margin-top:16px;">
+    Auto-generated by TechGeekStudio Competitor Intel Agent ·
+    <a href="https://techgeekstudio.com" style="color:#0AFF9D">techgeekstudio.com</a>
+  </p>
+</div></body></html>
+HTML;
+    }
+}

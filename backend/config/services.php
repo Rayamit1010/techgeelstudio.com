@@ -87,6 +87,7 @@ return [
         'gsc_refresh'        => env('GSC_REFRESH_TOKEN'),
         'gsc_site'           => env('GOOGLE_SEARCH_CONSOLE_SITE'),
         'gsc_refresh_token'  => env('GSC_REFRESH_TOKEN'), // alias used by config map
+        'ga4_refresh_token'  => env('GA4_REFRESH_TOKEN'),
     ],
 
     'frontend' => [
@@ -104,8 +105,17 @@ return [
     // =============================================
     // GOOGLE ANALYTICS
     // =============================================
+    // =============================================
+    // GOOGLE ANALYTICS
+    // ga_id      — Measurement ID (G-XXXXXXX) used in the tracking script
+    // stream_id  — Web data stream ID (from GA4 Data Streams settings)
+    // property_id — Numeric GA4 property ID (optional; auto-discovered if blank)
+    //               Find it: GA4 Admin → Property Settings → Property ID
+    // =============================================
     'analytics' => [
-        'ga_id' => env('GOOGLE_ANALYTICS_ID'),
+        'ga_id'       => env('GOOGLE_ANALYTICS_ID'),
+        'stream_id'   => env('GOOGLE_ANALYTICS_STREAM_ID'),
+        'property_id' => env('GOOGLE_ANALYTICS_PROPERTY_ID', ''),
     ],
 
 ];

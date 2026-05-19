@@ -7,6 +7,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class InvoiceController extends Controller
 {
@@ -51,7 +52,6 @@ class InvoiceController extends Controller
             'payment_link'        => 'nullable|url|max:500',
         ]);
 
-        $data['invoice_number'] = Invoice::generateNumber();
         $data['status']         = 'draft';
         $data['tax_percent']    = $data['tax_percent'] ?? 18;
         $data['discount']       = $data['discount'] ?? 0;
@@ -62,8 +62,13 @@ class InvoiceController extends Controller
             return $item;
         }, $data['items']);
 
+        // Use a temporary placeholder — replaced below with collision-free ID-based number
+        $data['invoice_number'] = 'TEMP';
+
         $invoice = Invoice::create($data);
         $invoice->recalculate();
+        // Generate invoice number using auto-increment ID — 100% collision-free
+        $invoice->invoice_number = Invoice::generateNumberForId($invoice->id);
         $invoice->save();
 
         return response()->json($invoice, 201);
@@ -152,6 +157,33 @@ TEXT;
         } catch (\Throwable $e) {
             Log::error('[Invoice] Send failed: ' . $e->getMessage());
             return response()->json(['message' => 'Failed to send: ' . $e->getMessage()], 500);
+        }
+    }
+
+    public function downloadPdf(Invoice $invoice)
+    {
+        // Guard: DomPDF (barryvdh/laravel-dompdf) is optional — return friendly error if not installed
+        if (!class_exists(\Barryvdh\DomPDF\Facade\Pdf::class)) {
+            return response()->json([
+                'message' => 'PDF generation is not available on this server. Install barryvdh/laravel-dompdf via Composer to enable this feature.',
+            ], 501);
+        }
+
+        try {
+            // Strip HTML tags from notes before passing to PDF to prevent XSS in DomPDF rendering
+            $safeNotes = strip_tags($invoice->notes ?? '');
+
+            $pdf = Pdf::loadView('invoices.pdf', [
+                'invoice'   => $invoice,
+                'safeNotes' => $safeNotes,
+            ]);
+
+            return $pdf->download("invoice-{$invoice->invoice_number}.pdf");
+        } catch (\Throwable $e) {
+            Log::error('[Invoice] PDF generation failed: ' . $e->getMessage());
+            return response()->json([
+                'message' => 'PDF generation failed: ' . $e->getMessage(),
+            ], 500);
         }
     }
 

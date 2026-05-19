@@ -3,10 +3,22 @@ import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate"
 import FAQSection from "@/components/sections/FAQSection";
 
 export const metadata: Metadata = {
-  title: "UI/UX Design Services India | User Experience Design Agency", // template adds brand
-  description: "Professional UI/UX design services — user research, wireframing, prototyping, usability testing & high-fidelity design. Build products people love to use.",
+  title: "UI/UX Design Services India | User Research & Design Systems", // template adds brand
+  description: "User research, wireframing, prototyping, and design systems built in Figma. We design interfaces that reduce friction and increase product adoption.",
   keywords: ["UI UX design India", "user experience design agency", "UX design services", "UI design company India", "product design agency"],
   alternates: { canonical: "https://techgeekstudio.com/services/ui-ux" },
+  openGraph: {
+    title: "UI/UX Design Services India | User Research & Design Systems | TechGeekStudio",
+    description: "User research, wireframing, prototyping, and design systems built in Figma. Interfaces that reduce friction and increase product adoption.",
+    url: "https://techgeekstudio.com/services/ui-ux",
+    images: [{ url: "https://techgeekstudio.com/og/ui-ux.png", width: 1200, height: 630, alt: "TechGeekStudio UI/UX Design" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "UI/UX Design Services India | User Research & Design Systems | TechGeekStudio",
+    description: "User research, wireframing, prototyping, and design systems built in Figma. Reduce friction, increase adoption.",
+    images: ["https://techgeekstudio.com/og/ui-ux.png"],
+  },
 };
 
 const serviceJsonLd = {
@@ -31,6 +43,7 @@ const breadcrumbJsonLd = {
 };
 
 const data = {
+  hideSchemas: true,
   color: "#7B2FFF",
   badge: "UI / UX Design",
   title: "Interfaces That",

@@ -3,6 +3,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Support\Str;
 
 class Invoice extends Model
 {
@@ -33,22 +34,38 @@ class Invoice extends Model
         return $this->belongsTo(Lead::class);
     }
 
-    public static function generateNumber(): string
+    /**
+     * Generate a collision-free invoice number using the record's auto-increment ID.
+     * Must be called AFTER the record has been saved (so $id is available).
+     */
+    public static function generateNumberForId(int $id): string
     {
-        $year  = date('Y');
-        $month = date('m');
-        $count = static::whereYear('created_at', $year)->count() + 1;
-        return 'TGS-' . $year . $month . '-' . str_pad($count, 4, '0', STR_PAD_LEFT);
+        return sprintf('TGS-%s-%05d', now()->format('Ym'), $id);
     }
 
+    /** @deprecated Kept for backward compat. Use generateNumberForId(). */
+    public static function generateNumber(): string
+    {
+        return sprintf('TGS-%s-%s', now()->format('Ym'), Str::upper(Str::random(6)));
+    }
+
+    /**
+     * Recalculate invoice totals.
+     * GST-compliant: discount is applied BEFORE tax (per Indian GST rules).
+     * Formula: taxable = subtotal - discount; tax = taxable × rate%; total = taxable + tax
+     */
     public function recalculate(): void
     {
-        $items = is_array($this->items) ? $this->items : [];
-        $sub   = collect($items)->sum(fn($i) => (float)($i['qty'] ?? 1) * (float)($i['rate'] ?? 0));
-        $tax   = round($sub * ((float)$this->tax_percent / 100), 2);
+        $items    = is_array($this->items) ? $this->items : [];
+        $subtotal = collect($items)->sum(fn($i) => (float)($i['qty'] ?? 1) * (float)($i['rate'] ?? 0));
+        $discount = min((float)($this->discount ?? 0), $subtotal); // Discount cannot exceed subtotal
 
-        $this->subtotal   = round($sub, 2);
-        $this->tax_amount = $tax;
-        $this->total      = round($sub + $tax - (float)($this->discount ?? 0), 2);
+        $taxableAmount = max(0.0, $subtotal - $discount);
+        $taxAmount     = round($taxableAmount * ((float)$this->tax_percent / 100), 2);
+
+        $this->subtotal   = round($subtotal, 2);
+        $this->discount   = round($discount, 2);
+        $this->tax_amount = $taxAmount;
+        $this->total      = round($taxableAmount + $taxAmount, 2);
     }
 }

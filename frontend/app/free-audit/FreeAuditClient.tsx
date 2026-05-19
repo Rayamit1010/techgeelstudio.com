@@ -1,0 +1,222 @@
+"use client";
+import { useState } from "react";
+import Link from "next/link";
+
+const auditChecks = [
+  { icon: "🔍", title: "SEO Health Score", desc: "Technical SEO, meta tags, schema markup, crawlability" },
+  { icon: "⚡", title: "Page Speed Analysis", desc: "Core Web Vitals, LCP, CLS, FID across desktop & mobile" },
+  { icon: "📱", title: "Mobile Responsiveness", desc: "Mobile UX, touch targets, viewport optimization" },
+  { icon: "🔗", title: "Backlink Profile", desc: "Domain authority, toxic links, competitor gap analysis" },
+  { icon: "📊", title: "Conversion Audit", desc: "CTA placement, form UX, trust signals, friction points" },
+  { icon: "🤖", title: "AI Opportunity Map", desc: "Where automation and AI can cut costs or grow revenue" },
+];
+
+const testimonials = [
+  { name: "Priya Sharma", role: "Founder, D2C Skincare Brand", text: "The audit revealed 3 critical issues I'd missed for months. Fixed them in a week and saw a 40% jump in organic traffic.", avatar: "PS" },
+  { name: "Rahul Mehra", role: "CEO, SaaS Startup", text: "Brutally honest audit. No fluff. They told us exactly what was bleeding our ad budget and it paid off 5× in 2 months.", avatar: "RM" },
+];
+
+export default function FreeAuditClient() {
+  const [form, setForm] = useState({ name: "", email: "", website: "", phone: "", business: "" });
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [error, setError] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!form.name || !form.email || !form.website) { setError("Please fill in all required fields."); return; }
+    setStatus("loading"); setError("");
+    try {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL || ""}/api/contact`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...form, type: "free_audit", subject: "Free Website Audit Request" }),
+      });
+      if (!res.ok) throw new Error("Submission failed");
+      setStatus("success");
+    } catch {
+      setStatus("error");
+      setError("Something went wrong. Please try again or WhatsApp us directly.");
+    }
+  };
+
+  return (
+    <main>
+      {/* Hero */}
+      <section className="fa-hero">
+        <div className="container">
+          <div className="fa-hero__inner">
+            <div className="fa-hero__content">
+              <span className="section-label">Free — No Credit Card Required</span>
+              <h1>Get Your <span className="gradient-text-mint">Free Website Audit</span> in 24 Hours</h1>
+              <p className="fa-hero__sub">
+                Our AI-powered analysis scans your entire website for SEO gaps, speed issues, conversion leaks, and untapped growth opportunities. You get a detailed PDF report — completely free.
+              </p>
+              <div className="fa-checks">
+                {auditChecks.map((c) => (
+                  <div key={c.title} className="fa-check-item">
+                    <span className="fa-check-icon">{c.icon}</span>
+                    <div>
+                      <strong>{c.title}</strong>
+                      <p>{c.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="fa-form-card">
+              {status === "success" ? (
+                <div className="fa-success">
+                  <div className="fa-success__icon">✅</div>
+                  <h3>Audit Request Received!</h3>
+                  <p>We'll have your detailed audit report ready within <strong>24 hours</strong>. Check your inbox — and don't forget to check spam.</p>
+                  <Link href="/" className="btn btn-primary" style={{ marginTop: "1.5rem" }}>Back to Home</Link>
+                </div>
+              ) : (
+                <>
+                  <div className="fa-form-header">
+                    <span className="fa-badge">🎯 Free Audit</span>
+                    <h2>Tell Us About Your Website</h2>
+                    <p>Takes 60 seconds. Report delivered in 24 hours.</p>
+                  </div>
+                  <form onSubmit={handleSubmit} className="fa-form">
+                    <div className="fa-form__row">
+                      <div className="fa-form__group">
+                        <label>Your Name <span>*</span></label>
+                        <input type="text" placeholder="Rahul Mehra" value={form.name} onChange={e => setForm(f => ({...f, name: e.target.value}))} required />
+                      </div>
+                      <div className="fa-form__group">
+                        <label>Email Address <span>*</span></label>
+                        <input type="email" placeholder="rahul@company.com" value={form.email} onChange={e => setForm(f => ({...f, email: e.target.value}))} required />
+                      </div>
+                    </div>
+                    <div className="fa-form__group">
+                      <label>Website URL <span>*</span></label>
+                      <input type="url" placeholder="https://yourwebsite.com" value={form.website} onChange={e => setForm(f => ({...f, website: e.target.value}))} required />
+                    </div>
+                    <div className="fa-form__row">
+                      <div className="fa-form__group">
+                        <label>Phone (optional)</label>
+                        <input type="tel" placeholder="+91 98765 43210" value={form.phone} onChange={e => setForm(f => ({...f, phone: e.target.value}))} />
+                      </div>
+                      <div className="fa-form__group">
+                        <label>Business Type</label>
+                        <select value={form.business} onChange={e => setForm(f => ({...f, business: e.target.value}))}>
+                          <option value="">Select type</option>
+                          <option>E-Commerce / D2C</option>
+                          <option>SaaS / Tech</option>
+                          <option>Real Estate</option>
+                          <option>Healthcare</option>
+                          <option>Education</option>
+                          <option>Professional Services</option>
+                          <option>Other</option>
+                        </select>
+                      </div>
+                    </div>
+                    {error && <p className="fa-error">{error}</p>}
+                    <button type="submit" className="btn btn-primary fa-submit" disabled={status === "loading"}>
+                      {status === "loading" ? "Sending..." : "🚀 Get My Free Audit →"}
+                    </button>
+                    <p className="fa-privacy">🔒 Your data is never sold or shared. Unsubscribe anytime.</p>
+                  </form>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Social Proof */}
+      <section className="fa-social">
+        <div className="container">
+          <div className="fa-social__grid">
+            {testimonials.map((t) => (
+              <div key={t.name} className="fa-testimonial">
+                <p className="fa-testimonial__text">"{t.text}"</p>
+                <div className="fa-testimonial__author">
+                  <div className="fa-avatar">{t.avatar}</div>
+                  <div>
+                    <strong>{t.name}</strong>
+                    <span>{t.role}</span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <style>{`
+        .fa-hero {
+          padding: 100px 0 80px;
+          background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-dark) 100%);
+        }
+        .fa-hero__inner {
+          display: grid;
+          grid-template-columns: 1fr 420px;
+          gap: 4rem;
+          align-items: start;
+        }
+        @media (max-width: 960px) { .fa-hero__inner { grid-template-columns: 1fr; } }
+        .fa-hero__content h1 { font-size: clamp(2rem, 4vw, 3rem); margin: 0.75rem 0 1.25rem; line-height: 1.15; }
+        .fa-hero__sub { font-size: 1.05rem; color: var(--color-text-secondary); line-height: 1.75; margin-bottom: 2.5rem; max-width: 520px; }
+        .fa-checks { display: flex; flex-direction: column; gap: 1rem; }
+        .fa-check-item { display: flex; align-items: flex-start; gap: 1rem; }
+        .fa-check-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+        .fa-check-item strong { display: block; font-size: 0.95rem; color: var(--color-text-primary); margin-bottom: 2px; }
+        .fa-check-item p { font-size: 0.82rem; color: var(--color-text-secondary); margin: 0; }
+        .fa-form-card {
+          background: rgba(255,255,255,0.03);
+          border: 1px solid rgba(123,47,255,0.2);
+          border-radius: 24px;
+          padding: 2.5rem 2rem;
+          position: sticky;
+          top: 100px;
+        }
+        .fa-form-header { margin-bottom: 1.75rem; }
+        .fa-badge { display: inline-block; background: rgba(10,255,157,0.12); color: #0AFF9D; border: 1px solid rgba(10,255,157,0.3); border-radius: 20px; padding: 4px 14px; font-size: 0.75rem; font-weight: 700; margin-bottom: 0.75rem; }
+        .fa-form-header h2 { font-size: 1.5rem; margin: 0 0 0.4rem; }
+        .fa-form-header p { font-size: 0.85rem; color: var(--color-text-secondary); margin: 0; }
+        .fa-form { display: flex; flex-direction: column; gap: 1rem; }
+        .fa-form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        @media (max-width: 480px) { .fa-form__row { grid-template-columns: 1fr; } }
+        .fa-form__group { display: flex; flex-direction: column; gap: 6px; }
+        .fa-form__group label { font-size: 0.8rem; font-weight: 600; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.05em; }
+        .fa-form__group label span { color: #FF3CAC; }
+        .fa-form__group input, .fa-form__group select {
+          background: rgba(255,255,255,0.04);
+          border: 1px solid rgba(255,255,255,0.1);
+          border-radius: 10px;
+          padding: 10px 14px;
+          color: var(--color-text-primary);
+          font-size: 0.9rem;
+          transition: border-color 0.2s;
+          outline: none;
+        }
+        .fa-form__group input:focus, .fa-form__group select:focus { border-color: #7B2FFF; }
+        .fa-form__group select option { background: #0D0D1F; }
+        .fa-error { color: #FF3CAC; font-size: 0.82rem; margin: 0; }
+        .fa-submit { width: 100%; padding: 14px; font-size: 1rem; margin-top: 0.5rem; }
+        .fa-privacy { font-size: 0.75rem; color: var(--color-text-secondary); text-align: center; margin: 0.5rem 0 0; }
+        .fa-success { text-align: center; padding: 2rem 0; }
+        .fa-success__icon { font-size: 3rem; margin-bottom: 1rem; }
+        .fa-success h3 { font-size: 1.5rem; margin-bottom: 0.75rem; color: #0AFF9D; }
+        .fa-success p { color: var(--color-text-secondary); line-height: 1.6; }
+        .fa-social { padding: 60px 0; }
+        .fa-social__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        @media (max-width: 640px) { .fa-social__grid { grid-template-columns: 1fr; } }
+        .fa-testimonial {
+          background: rgba(255,255,255,0.03);
+          border: 1px solid rgba(255,255,255,0.07);
+          border-radius: 16px;
+          padding: 1.75rem;
+        }
+        .fa-testimonial__text { font-size: 0.95rem; color: var(--color-text-secondary); line-height: 1.7; margin: 0 0 1.25rem; font-style: italic; }
+        .fa-testimonial__author { display: flex; align-items: center; gap: 12px; }
+        .fa-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #7B2FFF, #0AFF9D); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; color: #000; flex-shrink: 0; }
+        .fa-testimonial__author strong { display: block; font-size: 0.9rem; color: var(--color-text-primary); }
+        .fa-testimonial__author span { font-size: 0.78rem; color: var(--color-text-secondary); }
+      `}</style>
+    </main>
+  );
+}

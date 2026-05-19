@@ -3,9 +3,21 @@ import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate"
 import FAQSection from "@/components/sections/FAQSection";
 
 export const metadata: Metadata = {
-  title: "Social Media Marketing Services", // template adds brand
-  description: "Turn followers into revenue. Social media strategy, content creation, community management & paid social for growing brands.",
+  title: "Social Media Marketing Services India", // template adds brand
+  description: "Strategy, content creation, community management & paid social for Instagram, LinkedIn & YouTube. We grow audiences that convert — not just vanity followers.",
   alternates: { canonical: "https://techgeekstudio.com/services/social-media" },
+  openGraph: {
+    title: "Social Media Marketing Services India | TechGeekStudio",
+    description: "Strategy, content creation, community management & paid social for Instagram, LinkedIn & YouTube. We grow audiences that convert — not just vanity followers.",
+    url: "https://techgeekstudio.com/services/social-media",
+    images: [{ url: "https://techgeekstudio.com/og/social-media.png", width: 1200, height: 630, alt: "TechGeekStudio Social Media" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Social Media Marketing Services India | TechGeekStudio",
+    description: "Strategy, content creation, community management & paid social for Instagram, LinkedIn & YouTube. Audiences that convert.",
+    images: ["https://techgeekstudio.com/og/social-media.png"],
+  },
 };
 
 const serviceJsonLd = {
@@ -35,15 +47,16 @@ export default function SocialMediaServicePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <ServiceDetailTemplate
+        hideSchemas={true}
         color="#FF3CAC"
         badge="Social Media Marketing"
         title="Followers Don't Pay Bills."
         titleHighlight="Revenue Does."
-        subtitle="Social media that drives real business outcomes — brand awareness, community engagement, lead generation, and direct revenue attribution."
+        subtitle="Social media built around useful content systems, community engagement, lead generation, and measurable campaign learning."
         heroStats={[
-          { value: "190x", label: "Peak Follower Growth" },
-          { value: "8.7%", label: "Avg. Engagement Rate" },
-          { value: "$4.2M", label: "Social Revenue Generated" },
+          { value: "Content", label: "Pillar Strategy" },
+          { value: "Creative", label: "Testing Rhythm" },
+          { value: "Leads", label: "Conversion Path" },
         ]}
         services={[
           { title: "Social Media Strategy", desc: "Platform selection, content pillars, tone of voice, and competitive positioning tailored to your brand and audience." },

@@ -2,44 +2,69 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, useScroll, useTransform, useMotionValue, useSpring } from "framer-motion";
+import dynamic from "next/dynamic";
+const EarthGlobe = dynamic(() => import("./EarthGlobe"), { ssr: false, loading: () => null });
 
 const proofPoints = [
-  { value: "SEO + PPC", label: "Primary Growth Channels" },
-  { value: "90 Days", label: "Roadmap Horizon" },
-  { value: "Weekly", label: "Reporting Rhythm" },
-  { value: "India-first", label: "Market Focus" },
+  {
+    value: "SEO + PPC", label: "Primary Channels", color: "#0AFF9D",
+    icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>,
+  },
+  {
+    value: "90 Days", label: "Roadmap Horizon", color: "#7B2FFF",
+    icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>,
+  },
+  {
+    value: "Weekly", label: "Reporting Cadence", color: "#FF3CAC",
+    icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>,
+  },
+  {
+    value: "India-first", label: "Market Focus", color: "#FFB800",
+    icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>,
+  },
 ];
 
-const typewriterPhrases = ["Find revenue leaks.", "Prioritize search demand.", "Improve paid efficiency.", "Turn traffic into leads."];
+const typewriterPhrases = [
+  "Find revenue leaks.",
+  "Prioritize search demand.",
+  "Improve paid efficiency.",
+  "Turn traffic into leads.",
+];
 
-function ProofPoint({ value, label }: { value: string; label: string }) {
-  return (
-    <div className="hero-stat">
-      <span className="hero-stat__value">{value}</span>
-      <span className="hero-stat__label">{label}</span>
-    </div>
-  );
-}
+const METRIC_CARDS = [
+  { label: "Search Audit",   value: "SEO",    sub: "Intent + technical gaps",   color: "#0AFF9D", icon: "📈", cls: "hv-card--tl" },
+  { label: "Content Review", value: "Briefs", sub: "Human-edited AI support",   color: "#7B2FFF", icon: "🤖", cls: "hv-card--tr" },
+  { label: "Ads Review",     value: "PPC",    sub: "Waste + tracking gaps",     color: "#FF3CAC", icon: "💰", cls: "hv-card--ml" },
+  { label: "Lead Quality",   value: "CRO",    sub: "Forms + follow-up",         color: "#0AFF9D", icon: "🎯", cls: "hv-card--mr" },
+  { label: "Performance",    value: "CWV",    sub: "Core Web Vitals",           color: "#7B2FFF", icon: "⚡", cls: "hv-card--bl" },
+];
 
 export default function HeroSection() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const heroRef = useRef<HTMLElement>(null);
-  const mouseRef = useRef({ x: 0, y: 0 });
-  const sceneX = useMotionValue(0);
-  const sceneY = useMotionValue(0);
-  const springX = useSpring(sceneX, { stiffness: 60, damping: 18 });
-  const springY = useSpring(sceneY, { stiffness: 60, damping: 18 });
+  const canvasRef  = useRef<HTMLCanvasElement>(null);
+  const heroRef    = useRef<HTMLElement>(null);
+  const mouseRef   = useRef({ x: 0, y: 0 });
+  const sceneX     = useMotionValue(0);
+  const sceneY     = useMotionValue(0);
+  const springX    = useSpring(sceneX, { stiffness: 60, damping: 18 });
+  const springY    = useSpring(sceneY, { stiffness: 60, damping: 18 });
   const [phraseIdx, setPhraseIdx] = useState(0);
   const [displayed, setDisplayed] = useState("");
-  const [typing, setTyping] = useState(true);
+  const [typing,    setTyping]    = useState(true);
+  const [isDesktop, setIsDesktop] = useState(false);
 
+  useEffect(() => {
+    const check = () => setIsDesktop(window.innerWidth >= 768);
+    check();
+    window.addEventListener("resize", check, { passive: true });
+    return () => window.removeEventListener("resize", check);
+  }, []);
 
-  const { scrollY } = useScroll();
-  const parallaxY1 = useTransform(scrollY, [0, 600], [0, -80]);
-  const parallaxY2 = useTransform(scrollY, [0, 600], [0, -140]);
-  const parallaxY3 = useTransform(scrollY, [0, 600], [0, -50]);
+  const { scrollY }   = useScroll();
+  const parallaxY1    = useTransform(scrollY, [0, 600], [0, -80]);
+  const parallaxY2    = useTransform(scrollY, [0, 600], [0, -140]);
+  const parallaxY3    = useTransform(scrollY, [0, 600], [0, -50]);
   const contentOpacity = useTransform(scrollY, [0, 400], [1, 0]);
-  const contentY = useTransform(scrollY, [0, 400], [0, -60]);
+  const contentY       = useTransform(scrollY, [0, 400], [0, -60]);
 
   // Typewriter effect
   useEffect(() => {
@@ -57,10 +82,7 @@ export default function HeroSection() {
         const t = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 30);
         return () => clearTimeout(t);
       } else {
-        const t = setTimeout(() => {
-          setPhraseIdx((i) => (i + 1) % typewriterPhrases.length);
-          setTyping(true);
-        }, 0);
+        const t = setTimeout(() => { setPhraseIdx(i => (i + 1) % typewriterPhrases.length); setTyping(true); }, 0);
         return () => clearTimeout(t);
       }
     }
@@ -69,7 +91,7 @@ export default function HeroSection() {
   // Mouse parallax tracker
   useEffect(() => {
     const onMove = (e: MouseEvent) => {
-      const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+      const nx = (e.clientX / window.innerWidth  - 0.5) * 2;
       const ny = (e.clientY / window.innerHeight - 0.5) * 2;
       mouseRef.current = { x: nx, y: ny };
       sceneX.set(nx * -6);
@@ -85,15 +107,10 @@ export default function HeroSection() {
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-
-    const resize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    };
+    const resize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
     resize();
-
     type Particle = { x: number; y: number; vx: number; vy: number; r: number; opacity: number };
-    const particles: Particle[] = Array.from({ length: 90 }, () => ({
+    const particles: Particle[] = Array.from({ length: 45 }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
       vx: (Math.random() - 0.5) * 0.35,
@@ -101,48 +118,43 @@ export default function HeroSection() {
       r: Math.random() * 1.5 + 0.5,
       opacity: Math.random() * 0.5 + 0.2,
     }));
-
+    const CONN_DIST_SQ = 130 * 130; // squared threshold — avoids sqrt in hot loop
+    const MAX_CONNECTIONS = 60;     // cap per frame to bound worst-case cost
     let rafId: number;
     const draw = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       const mx = (mouseRef.current.x * 0.5 + 0.5) * canvas.width;
       const my = (mouseRef.current.y * 0.5 + 0.5) * canvas.height;
-
       for (const p of particles) {
-        // Subtle mouse repulsion
         const dx = p.x - mx, dy = p.y - my;
         const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 150) {
-          p.vx += dx / dist * 0.08;
-          p.vy += dy / dist * 0.08;
-        }
+        if (dist < 150) { p.vx += dx / dist * 0.08; p.vy += dy / dist * 0.08; }
         p.vx *= 0.995; p.vy *= 0.995;
         p.x += p.vx; p.y += p.vy;
         if (p.x < 0) p.x = canvas.width;
         if (p.x > canvas.width) p.x = 0;
         if (p.y < 0) p.y = canvas.height;
         if (p.y > canvas.height) p.y = 0;
-
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(10,255,157,${p.opacity})`;
         ctx.fill();
       }
-
-      // Connection lines
-      for (let i = 0; i < particles.length; i++) {
+      let connCount = 0;
+      outer: for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x;
           const dy = particles[i].y - particles[j].y;
-          const d = Math.sqrt(dx * dx + dy * dy);
-          if (d < 130) {
-            const alpha = (1 - d / 130) * 0.25;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < CONN_DIST_SQ) {
+            const d = Math.sqrt(d2);
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(123,47,255,${alpha})`;
+            ctx.strokeStyle = `rgba(123,47,255,${(1 - d / 130) * 0.25})`;
             ctx.lineWidth = 0.6;
             ctx.stroke();
+            if (++connCount >= MAX_CONNECTIONS) break outer;
           }
         }
       }
@@ -155,56 +167,107 @@ export default function HeroSection() {
 
   return (
     <section ref={heroRef} className="hero" id="hero">
+      {/* Subtle dot-grid background */}
+      <div className="hero__bg-grid" aria-hidden="true" />
+
       {/* Particle Canvas */}
       <canvas ref={canvasRef} className="hero__canvas" aria-hidden="true" />
 
       {/* Parallax Gradient Orbs */}
-      <motion.div className="orb orb-violet" style={{ y: parallaxY1, width: 700, height: 700, top: "-15%", right: "-8%", opacity: 0.6 }} />
-      <motion.div className="orb orb-mint" style={{ y: parallaxY2, width: 500, height: 500, bottom: "5%", left: "-8%", opacity: 0.4 }} />
-      <motion.div className="orb" style={{ y: parallaxY3, width: 300, height: 300, top: "30%", left: "40%", background: "radial-gradient(circle, rgba(255,60,172,0.15), transparent)", borderRadius: "50%" }} />
+      <motion.div className="orb orb-violet" style={{ y: parallaxY1, width: 700, height: 700, top: "-15%", right: "-8%", opacity: 0.55 }} />
+      <motion.div className="orb orb-mint"   style={{ y: parallaxY2, width: 500, height: 500, bottom: "5%", left: "-8%", opacity: 0.35 }} />
+      <motion.div className="orb"            style={{ y: parallaxY3, width: 300, height: 300, top: "30%", left: "40%", background: "radial-gradient(circle, rgba(255,60,172,0.13), transparent)", borderRadius: "50%" }} />
 
-      {/* Main Content Grid */}
+      {/* ── Main Content Grid ── */}
       <motion.div className="container hero__grid" style={{ opacity: contentOpacity, y: contentY }}>
 
-        {/* LEFT — Text Content */}
+        {/* ── LEFT — Text Content ── */}
         <div className="hero__left">
+
+          {/* Badge */}
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15, duration: 0.5 }}>
-            <span className="badge badge-mint hero__badge">
+            <span className="hero__badge">
               <span className="hero__badge-dot" />
               AI-assisted SEO, ads, and conversion strategy
             </span>
           </motion.div>
 
-          <motion.h1 className="hero__title" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.7, ease: [0.76, 0, 0.24, 1] }}>
-            Growth Systems for<br />
-            <span className="gradient-text">Search, Ads</span><br />
-            &amp; Better Leads
+          {/* Title */}
+          <motion.h1
+            className="hero__title"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
+          >
+            Growth Systems<br />
+            <span className="hero__title-accent">for Search,<br className="hero__title-break" /> Ads</span>
+            <span className="hero__title-plain"> &amp; Better Leads</span>
           </motion.h1>
 
-          {/* Typewriter line */}
+          {/* Typewriter */}
           <motion.div className="hero__typewriter" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}>
             <span className="hero__typewriter-text">{displayed}</span>
             <span className="hero__cursor" />
           </motion.div>
 
+          {/* Subtitle */}
           <motion.p className="hero__subtitle" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.75, duration: 0.5 }}>
             TechGeekStudio helps Indian service, SaaS, and commerce brands turn organic search, paid media, and website journeys into a cleaner pipeline with sharper priorities and measurable experiments.
           </motion.p>
 
+          {/* CTAs */}
           <motion.div className="hero__ctas" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9 }}>
             <button
-              className="btn btn-primary hero__btn-primary hero__btn-glow"
-              style={{ cursor: "pointer" }}
+              className="hero__btn-primary"
               onClick={() => window.dispatchEvent(new CustomEvent("open-audit-popup"))}
             >
+              <span className="hero__btn-shimmer" />
               Get My Growth Audit
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/></svg>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
             </button>
-            <Link href="/portfolio" className="btn btn-ghost">See Selected Work</Link>
+            <Link href="/portfolio" className="hero__btn-ghost">
+              See Selected Work
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </Link>
+            <a
+              href="https://wa.me/919354223369?text=Hi%2C%20I%27d%20like%20a%20free%20growth%20audit%20for%20my%20business."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hero__btn-whatsapp"
+              aria-label="Chat on WhatsApp"
+            >
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+                <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.528 5.855L.057 23.857a.5.5 0 0 0 .614.614l6.004-1.471A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.82 9.82 0 0 1-5.032-1.387l-.36-.214-3.733.914.933-3.636-.234-.374A9.818 9.818 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/>
+              </svg>
+              WhatsApp
+            </a>
           </motion.div>
 
-          {/* Focus ticker */}
-          <motion.div className="hero__ticker-wrap" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1 }}>
+          {/* Trust micro-copy */}
+          <motion.div className="hero__trust" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.0 }}>
+            <span className="hero__trust-item">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 1l1.8 3.6L14 5.6l-3 2.9.7 4.1L8 10.5l-3.7 2.1.7-4.1-3-2.9 4.2-.6z" fill="#FFB800"/></svg>
+              No lock-in contracts
+            </span>
+            <span className="hero__trust-dot" />
+            <span className="hero__trust-item">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M13 4L6 11 3 8" stroke="#0AFF9D" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+              Free growth audit
+            </span>
+            <span className="hero__trust-dot" />
+            <span className="hero__trust-item">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#7B2FFF" strokeWidth="1.5"/><path d="M8 5v3.5l2 1" stroke="#7B2FFF" strokeWidth="1.5" strokeLinecap="round"/></svg>
+              Results in 90 days
+            </span>
+          </motion.div>
+
+          {/* Live focus ticker */}
+          <motion.div className="hero__ticker-wrap" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.05 }}>
             <span className="hero__ticker-live">
               <span className="hero__ticker-dot" />
               Audit focus
@@ -218,19 +281,18 @@ export default function HeroSection() {
                   "Content gaps by service, city, and buyer intent",
                   "Internal links, schema, and search snippet quality",
                   "WhatsApp, chatbot, and follow-up automation gaps",
-                ].concat([
                   "Technical SEO crawlability and indexation gaps",
                   "Google Ads budget waste and landing-page mismatch",
                   "Lead-form friction and conversion drop-off points",
                   "Content gaps by service, city, and buyer intent",
-                ]).map((item, i) => (
+                ].map((item, i) => (
                   <span key={i} className="hero__ticker-item">{item}</span>
                 ))}
               </div>
             </div>
           </motion.div>
 
-          {/* Social proof row */}
+          {/* Social proof */}
           <motion.div className="hero__proof" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.05 }}>
             <div className="hero__proof-avatars">
               {["N","S","P","R"].map((l, i) => (
@@ -241,205 +303,70 @@ export default function HeroSection() {
             </div>
             <div>
               <div className="hero__proof-stars">★★★★★</div>
-              <div className="hero__proof-text">Strategy, implementation, and reporting handled by one growth team</div>
+              <div className="hero__proof-text">Strategy, implementation &amp; reporting — one growth team</div>
             </div>
           </motion.div>
 
-          {/* Proof points */}
+          {/* Stats bar */}
           <motion.div className="hero__stats" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2 }}>
-            {proofPoints.map((s) => <ProofPoint key={s.label} {...s} />)}
+            {proofPoints.map((s) => (
+              <div key={s.label} className="hero-stat" style={{ "--stat-color": s.color } as React.CSSProperties}>
+                <div className="hero-stat__icon-wrap">{s.icon}</div>
+                <div className="hero-stat__body">
+                  <span className="hero-stat__value">{s.value}</span>
+                  <span className="hero-stat__label">{s.label}</span>
+                </div>
+              </div>
+            ))}
           </motion.div>
+
+          {/* ── Mobile metric cards (only ≤768px) ── */}
+          <motion.div
+            className="hero__mobile-cards"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.3 }}
+          >
+            <div className="hero__mobile-cards-label">What we audit</div>
+            <div className="hero__mobile-cards-grid">
+              {METRIC_CARDS.map((c) => (
+                <div key={c.label} className="hero__mc" style={{ "--mc-color": c.color } as React.CSSProperties}>
+                  <span className="hero__mc-icon">{c.icon}</span>
+                  <span className="hero__mc-value">{c.value}</span>
+                  <span className="hero__mc-label">{c.label}</span>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
         </div>
 
-        {/* RIGHT — AI Orbital Visualization */}
+        {/* ── RIGHT — AI Orbital Visualization ── */}
         <div className="hero__right" aria-hidden="true">
-          <motion.div
-            className="hv-scene"
-            style={{ x: springX, y: springY }}
-          >
-            {/* ── Central AI Orb ── */}
-            <div className="hv-orb-wrap">
-              {/* Outer ambient glow */}
-              <div className="hv-glow hv-glow--outer" />
-              {/* Orbital rings */}
-              <div className="hv-ring hv-ring--1">
-                <div className="hv-ring-dot hv-ring-dot--1" />
-              </div>
-              <div className="hv-ring hv-ring--2">
-                <div className="hv-ring-dot hv-ring-dot--2" />
-              </div>
-              <div className="hv-ring hv-ring--3">
-                <div className="hv-ring-dot hv-ring-dot--3" />
-              </div>
-              {/* Earth Globe */}
-              <div className="earth">
-                {/* Scrolling surface with continents */}
-                <div className="earth-clip">
-                  <div className="earth-surface">
-                    <svg width="1256" height="200" viewBox="0 0 1256 200" xmlns="http://www.w3.org/2000/svg">
-                      <defs>
-                        <linearGradient id="eg-ocean" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stopColor="#0c3d6e"/>
-                          <stop offset="38%" stopColor="#052245"/>
-                          <stop offset="62%" stopColor="#052245"/>
-                          <stop offset="100%" stopColor="#0c3d6e"/>
-                        </linearGradient>
-                      </defs>
-                      {/* Deep ocean with depth gradient */}
-                      <rect width="1256" height="200" fill="url(#eg-ocean)"/>
-                      {/* Equatorial light band */}
-                      <rect x="0" y="88" width="1256" height="24" fill="rgba(20,100,180,0.06)"/>
-                      {/* Latitude lines */}
-                      <line x1="0" y1="50" x2="1256" y2="50" stroke="rgba(255,255,255,0.05)" strokeWidth="0.5"/>
-                      <line x1="0" y1="100" x2="1256" y2="100" stroke="rgba(255,255,255,0.07)" strokeWidth="0.5"/>
-                      <line x1="0" y1="150" x2="1256" y2="150" stroke="rgba(255,255,255,0.05)" strokeWidth="0.5"/>
-                      {/* === CONTINENTS SET 1 (0–628) === */}
-                      {/* Greenland - ice sheet */}
-                      <path d="M42,0 L78,0 L80,22 L60,34 L36,28 Z" fill="#c8e5f0" opacity="0.9"/>
-                      {/* North America - temperate forest */}
-                      <path d="M5,22 L50,5 L125,0 L158,18 L168,48 L158,78 L136,108 L112,128 L86,120 L58,90 L28,55 L8,38 Z" fill="#2d8020"/>
-                      {/* NA southwest desert */}
-                      <path d="M122,72 L158,70 L168,92 L156,110 L136,108 Z" fill="#c4913a" opacity="0.5"/>
-                      {/* Central America - tropical */}
-                      <path d="M112,128 L128,142 L118,158 L102,150 Z" fill="#1a8030"/>
-                      {/* South America - Amazon */}
-                      <path d="M118,158 L162,150 L178,170 L170,200 L142,200 L108,190 L95,168 Z" fill="#1a8030"/>
-                      {/* Andes ridge */}
-                      <path d="M110,170 L123,156 L128,184 L112,198 Z" fill="#7a6040" opacity="0.42"/>
-                      {/* Iceland */}
-                      <path d="M392,20 L408,16 L412,30 L396,36 Z" fill="#5a8a50" opacity="0.85"/>
-                      {/* UK */}
-                      <path d="M406,22 L418,18 L420,36 L408,40 Z" fill="#2d8020" opacity="0.9"/>
-                      {/* Scandinavia */}
-                      <path d="M446,2 L478,0 L482,16 L472,32 L452,36 L442,22 Z" fill="#2d8020" opacity="0.9"/>
-                      {/* Europe */}
-                      <path d="M420,18 L468,14 L474,30 L468,56 L452,74 L432,76 L416,60 L412,38 Z" fill="#3a8820"/>
-                      {/* Africa main - savanna/jungle */}
-                      <path d="M418,66 L468,58 L498,62 L524,82 L542,110 L544,150 L526,184 L498,200 L470,200 L448,192 L432,172 L424,146 L420,116 L416,88 Z" fill="#4a9030"/>
-                      {/* Sahara desert overlay */}
-                      <path d="M418,66 L468,58 L498,62 L524,82 L528,118 L496,118 L460,108 L432,96 L418,82 Z" fill="#c49040" opacity="0.60"/>
-                      {/* Madagascar */}
-                      <path d="M554,130 L564,126 L570,148 L562,166 L548,162 Z" fill="#4a9030" opacity="0.85"/>
-                      {/* Arabia - desert */}
-                      <path d="M490,68 L528,64 L542,80 L532,114 L516,116 L500,100 L488,84 Z" fill="#d4a040"/>
-                      {/* Turkey/Caucasus */}
-                      <path d="M468,54 L504,50 L514,62 L508,76 L490,78 L470,72 Z" fill="#3a8820" opacity="0.9"/>
-                      {/* Russia/N.Asia - taiga */}
-                      <path d="M472,0 L628,0 L628,74 L600,90 L578,84 L558,70 L540,56 L524,40 L506,30 L486,24 L470,14 Z" fill="#4a8840"/>
-                      {/* Siberian snow tint */}
-                      <path d="M558,0 L628,0 L628,28 L592,26 L572,14 Z" fill="#8abccc" opacity="0.30"/>
-                      {/* India */}
-                      <path d="M540,78 L572,74 L582,92 L580,128 L560,150 L544,142 L538,114 Z" fill="#3a8820"/>
-                      {/* Sri Lanka */}
-                      <path d="M568,152 L576,150 L578,162 L570,164 Z" fill="#3a8820" opacity="0.9"/>
-                      {/* East Asia */}
-                      <path d="M580,58 L628,46 L628,120 L614,130 L598,124 L582,110 L578,88 Z" fill="#4a8840"/>
-                      {/* SE Asia peninsula - tropical */}
-                      <path d="M600,120 L620,116 L624,142 L610,150 L596,140 Z" fill="#1a8030" opacity="0.9"/>
-                      {/* Australia - outback red */}
-                      <path d="M588,140 L628,132 L628,190 L618,200 L594,200 L578,188 L576,164 Z" fill="#9a4a28"/>
-                      {/* Australia coastal green */}
-                      <path d="M588,140 L628,132 L628,150 L618,148 L600,150 L590,153 Z" fill="#3a8030" opacity="0.48"/>
-                      <path d="M612,190 L628,185 L628,200 L618,200 Z" fill="#3a8030" opacity="0.48"/>
+          <motion.div className="hv-scene" style={{ x: springX, y: springY }}>
 
-                      {/* === CONTINENTS SET 2 (628–1256) === */}
-                      <path d="M670,0 L706,0 L708,22 L688,34 L664,28 Z" fill="#c8e5f0" opacity="0.9"/>
-                      <path d="M633,22 L678,5 L753,0 L786,18 L796,48 L786,78 L764,108 L740,128 L714,120 L686,90 L656,55 L636,38 Z" fill="#2d8020"/>
-                      <path d="M750,72 L786,70 L796,92 L784,110 L764,108 Z" fill="#c4913a" opacity="0.5"/>
-                      <path d="M740,128 L756,142 L746,158 L730,150 Z" fill="#1a8030"/>
-                      <path d="M746,158 L790,150 L806,170 L798,200 L770,200 L736,190 L723,168 Z" fill="#1a8030"/>
-                      <path d="M738,170 L751,156 L756,184 L740,198 Z" fill="#7a6040" opacity="0.42"/>
-                      <path d="M1020,20 L1036,16 L1040,30 L1024,36 Z" fill="#5a8a50" opacity="0.85"/>
-                      <path d="M1034,22 L1046,18 L1048,36 L1036,40 Z" fill="#2d8020" opacity="0.9"/>
-                      <path d="M1074,2 L1106,0 L1110,16 L1100,32 L1080,36 L1070,22 Z" fill="#2d8020" opacity="0.9"/>
-                      <path d="M1048,18 L1096,14 L1102,30 L1096,56 L1080,74 L1060,76 L1044,60 L1040,38 Z" fill="#3a8820"/>
-                      <path d="M1046,66 L1096,58 L1126,62 L1152,82 L1170,110 L1172,150 L1154,184 L1126,200 L1098,200 L1076,192 L1060,172 L1052,146 L1048,116 L1044,88 Z" fill="#4a9030"/>
-                      <path d="M1046,66 L1096,58 L1126,62 L1152,82 L1156,118 L1124,118 L1088,108 L1060,96 L1046,82 Z" fill="#c49040" opacity="0.60"/>
-                      <path d="M1182,130 L1192,126 L1198,148 L1190,166 L1176,162 Z" fill="#4a9030" opacity="0.85"/>
-                      <path d="M1118,68 L1156,64 L1170,80 L1160,114 L1144,116 L1128,100 L1116,84 Z" fill="#d4a040"/>
-                      <path d="M1096,54 L1132,50 L1142,62 L1136,76 L1118,78 L1098,72 Z" fill="#3a8820" opacity="0.9"/>
-                      <path d="M1100,0 L1256,0 L1256,74 L1228,90 L1206,84 L1186,70 L1168,56 L1152,40 L1134,30 L1114,24 L1098,14 Z" fill="#4a8840"/>
-                      <path d="M1186,0 L1256,0 L1256,28 L1220,26 L1200,14 Z" fill="#8abccc" opacity="0.30"/>
-                      <path d="M1168,78 L1200,74 L1210,92 L1208,128 L1188,150 L1172,142 L1166,114 Z" fill="#3a8820"/>
-                      <path d="M1196,58 L1256,46 L1256,120 L1242,130 L1226,124 L1210,110 L1206,88 Z" fill="#4a8840"/>
-                      <path d="M1228,120 L1248,116 L1252,142 L1238,150 L1224,140 Z" fill="#1a8030" opacity="0.9"/>
-                      <path d="M1216,140 L1256,132 L1256,190 L1246,200 L1222,200 L1206,188 L1204,164 Z" fill="#9a4a28"/>
-                      <path d="M1216,140 L1256,132 L1256,150 L1246,148 L1228,150 L1218,153 Z" fill="#3a8030" opacity="0.48"/>
-                      <path d="M1240,190 L1256,185 L1256,200 L1246,200 Z" fill="#3a8030" opacity="0.48"/>
-                    </svg>
-                  </div>
-                </div>
-                {/* Cloud layer - scrolls slightly faster */}
-                <div className="earth-cloud-clip">
-                  <div className="earth-clouds">
-                    <svg width="1256" height="200" viewBox="0 0 1256 200" xmlns="http://www.w3.org/2000/svg">
-                      {/* Cloud Set 1 */}
-                      <ellipse cx="62" cy="38" rx="44" ry="11" fill="rgba(255,255,255,0.36)"/>
-                      <ellipse cx="80" cy="32" rx="32" ry="9" fill="rgba(255,255,255,0.3)"/>
-                      <ellipse cx="42" cy="43" rx="24" ry="7" fill="rgba(255,255,255,0.25)"/>
-                      <ellipse cx="195" cy="74" rx="40" ry="10" fill="rgba(255,255,255,0.27)"/>
-                      <ellipse cx="215" cy="67" rx="28" ry="8" fill="rgba(255,255,255,0.23)"/>
-                      <ellipse cx="328" cy="52" rx="52" ry="12" fill="rgba(255,255,255,0.32)"/>
-                      <ellipse cx="352" cy="45" rx="36" ry="9" fill="rgba(255,255,255,0.27)"/>
-                      <ellipse cx="155" cy="128" rx="46" ry="10" fill="rgba(255,255,255,0.25)"/>
-                      <ellipse cx="174" cy="121" rx="30" ry="8" fill="rgba(255,255,255,0.21)"/>
-                      <ellipse cx="445" cy="88" rx="42" ry="10" fill="rgba(255,255,255,0.29)"/>
-                      <ellipse cx="466" cy="81" rx="28" ry="8" fill="rgba(255,255,255,0.25)"/>
-                      <ellipse cx="538" cy="27" rx="56" ry="12" fill="rgba(255,255,255,0.32)"/>
-                      <ellipse cx="560" cy="20" rx="38" ry="10" fill="rgba(255,255,255,0.27)"/>
-                      <ellipse cx="388" cy="162" rx="44" ry="10" fill="rgba(255,255,255,0.25)"/>
-                      <ellipse cx="408" cy="155" rx="28" ry="8" fill="rgba(255,255,255,0.21)"/>
-                      <ellipse cx="252" cy="172" rx="36" ry="9" fill="rgba(255,255,255,0.22)"/>
-                      <ellipse cx="578" cy="107" rx="33" ry="8" fill="rgba(255,255,255,0.27)"/>
-                      <ellipse cx="595" cy="100" rx="22" ry="7" fill="rgba(255,255,255,0.21)"/>
-                      {/* Cloud Set 2 (offset +628) */}
-                      <ellipse cx="690" cy="38" rx="44" ry="11" fill="rgba(255,255,255,0.36)"/>
-                      <ellipse cx="708" cy="32" rx="32" ry="9" fill="rgba(255,255,255,0.3)"/>
-                      <ellipse cx="670" cy="43" rx="24" ry="7" fill="rgba(255,255,255,0.25)"/>
-                      <ellipse cx="823" cy="74" rx="40" ry="10" fill="rgba(255,255,255,0.27)"/>
-                      <ellipse cx="843" cy="67" rx="28" ry="8" fill="rgba(255,255,255,0.23)"/>
-                      <ellipse cx="956" cy="52" rx="52" ry="12" fill="rgba(255,255,255,0.32)"/>
-                      <ellipse cx="980" cy="45" rx="36" ry="9" fill="rgba(255,255,255,0.27)"/>
-                      <ellipse cx="783" cy="128" rx="46" ry="10" fill="rgba(255,255,255,0.25)"/>
-                      <ellipse cx="802" cy="121" rx="30" ry="8" fill="rgba(255,255,255,0.21)"/>
-                      <ellipse cx="1073" cy="88" rx="42" ry="10" fill="rgba(255,255,255,0.29)"/>
-                      <ellipse cx="1094" cy="81" rx="28" ry="8" fill="rgba(255,255,255,0.25)"/>
-                      <ellipse cx="1166" cy="27" rx="56" ry="12" fill="rgba(255,255,255,0.32)"/>
-                      <ellipse cx="1188" cy="20" rx="38" ry="10" fill="rgba(255,255,255,0.27)"/>
-                      <ellipse cx="1016" cy="162" rx="44" ry="10" fill="rgba(255,255,255,0.25)"/>
-                      <ellipse cx="1036" cy="155" rx="28" ry="8" fill="rgba(255,255,255,0.21)"/>
-                      <ellipse cx="880" cy="172" rx="36" ry="9" fill="rgba(255,255,255,0.22)"/>
-                      <ellipse cx="1206" cy="107" rx="33" ry="8" fill="rgba(255,255,255,0.27)"/>
-                      <ellipse cx="1223" cy="100" rx="22" ry="7" fill="rgba(255,255,255,0.21)"/>
-                    </svg>
-                  </div>
-                </div>
-                {/* Polar ice caps */}
-                <div className="earth-ice earth-ice--n"/>
-                <div className="earth-ice earth-ice--s"/>
-                {/* Day/night shadow */}
-                <div className="earth-shadow"/>
-                {/* Shine */}
-                <div className="earth-shine"/>
-                {/* Atmosphere rim */}
+            {/* Central AI Orb */}
+            <div className="hv-orb-wrap">
+              <div className="hv-glow--outer" />
+              <div className="hv-ring hv-ring--1"><div className="hv-ring-dot hv-ring-dot--1" /></div>
+              <div className="hv-ring hv-ring--2"><div className="hv-ring-dot hv-ring-dot--2" /></div>
+              <div className="hv-ring hv-ring--3"><div className="hv-ring-dot hv-ring-dot--3" /></div>
+
+              {/* Earth Globe — Three.js WebGL real sphere (desktop only) */}
+              <div className="earth">
+                {isDesktop && <EarthGlobe />}
                 <div className="earth-atmo"/>
               </div>
             </div>
 
-            {/* ── Floating Metric Cards ── */}
-            {[
-              { label: "Search Audit", value: "SEO", sub: "Intent + technical gaps", color: "#0AFF9D", icon: "📈", cls: "hv-card--tl", delay: 0.7 },
-              { label: "Content Review", value: "Briefs", sub: "Human-edited AI support", color: "#7B2FFF", icon: "🤖", cls: "hv-card--tr", delay: 0.9 },
-              { label: "Ads Review", value: "PPC", sub: "Waste + tracking gaps", color: "#FF3CAC", icon: "💰", cls: "hv-card--ml", delay: 1.05 },
-              { label: "Lead Quality", value: "CRO", sub: "Forms + follow-up", color: "#0AFF9D", icon: "🎯", cls: "hv-card--mr", delay: 1.2 },
-              { label: "Performance", value: "CWV", sub: "Core Web Vitals", color: "#7B2FFF", icon: "⚡", cls: "hv-card--bl", delay: 1.35 },
-            ].map((c, i) => (
+            {/* Floating Metric Cards */}
+            {METRIC_CARDS.map((c, i) => (
               <motion.div
                 key={c.label}
                 className={`hv-card ${c.cls}`}
                 initial={{ opacity: 0, scale: 0.7, y: 16 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{ delay: c.delay, duration: 0.5, ease: [0.34, 1.56, 0.64, 1] }}
+                transition={{ delay: 0.7 + i * 0.15, duration: 0.5, ease: [0.34, 1.56, 0.64, 1] }}
               >
                 <motion.div
                   animate={{ y: [0, i % 2 === 0 ? -7 : -5, 0] }}
@@ -454,78 +381,121 @@ export default function HeroSection() {
               </motion.div>
             ))}
 
-            {/* ── SVG connection lines from orb to cards ── */}
+            {/* SVG connection lines */}
             <svg className="hv-lines" viewBox="0 0 500 500" fill="none">
               <defs>
-                <linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#0AFF9D" stopOpacity="0.6" />
-                  <stop offset="100%" stopColor="#0AFF9D" stopOpacity="0" />
-                </linearGradient>
-                <linearGradient id="lg2" x1="100%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="#7B2FFF" stopOpacity="0.5" />
-                  <stop offset="100%" stopColor="#7B2FFF" stopOpacity="0" />
-                </linearGradient>
-                <linearGradient id="lg3" x1="0%" y1="50%" x2="100%" y2="50%">
-                  <stop offset="0%" stopColor="#FF3CAC" stopOpacity="0.5" />
-                  <stop offset="100%" stopColor="#FF3CAC" stopOpacity="0" />
-                </linearGradient>
+                <linearGradient id="lg1" x1="0%"   y1="0%"   x2="100%" y2="100%"><stop offset="0%" stopColor="#0AFF9D" stopOpacity="0.6"/><stop offset="100%" stopColor="#0AFF9D" stopOpacity="0"/></linearGradient>
+                <linearGradient id="lg2" x1="100%" y1="0%"   x2="0%"   y2="100%"><stop offset="0%" stopColor="#7B2FFF" stopOpacity="0.5"/><stop offset="100%" stopColor="#7B2FFF" stopOpacity="0"/></linearGradient>
+                <linearGradient id="lg3" x1="0%"   y1="50%"  x2="100%" y2="50%"> <stop offset="0%" stopColor="#FF3CAC" stopOpacity="0.5"/><stop offset="100%" stopColor="#FF3CAC" stopOpacity="0"/></linearGradient>
               </defs>
-              <line x1="250" y1="250" x2="90" y2="95" stroke="url(#lg1)" strokeWidth="1" strokeDasharray="4 6" className="hv-line" />
-              <line x1="250" y1="250" x2="410" y2="95" stroke="url(#lg2)" strokeWidth="1" strokeDasharray="4 6" className="hv-line hv-line--2" />
-              <line x1="250" y1="250" x2="60" y2="265" stroke="url(#lg3)" strokeWidth="1" strokeDasharray="4 6" className="hv-line hv-line--3" />
-              <line x1="250" y1="250" x2="430" y2="260" stroke="url(#lg1)" strokeWidth="1" strokeDasharray="4 6" className="hv-line hv-line--4" />
-              <line x1="250" y1="250" x2="100" y2="400" stroke="url(#lg2)" strokeWidth="1" strokeDasharray="4 6" className="hv-line hv-line--5" />
+              <line x1="250" y1="250" x2="90"  y2="95"  stroke="url(#lg1)" strokeWidth="1" strokeDasharray="4 6" className="hv-line"/>
+              <line x1="250" y1="250" x2="410" y2="95"  stroke="url(#lg2)" strokeWidth="1" strokeDasharray="4 6" className="hv-line hv-line--2"/>
+              <line x1="250" y1="250" x2="60"  y2="265" stroke="url(#lg3)" strokeWidth="1" strokeDasharray="4 6" className="hv-line hv-line--3"/>
+              <line x1="250" y1="250" x2="430" y2="260" stroke="url(#lg1)" strokeWidth="1" strokeDasharray="4 6" className="hv-line hv-line--4"/>
+              <line x1="250" y1="250" x2="100" y2="400" stroke="url(#lg2)" strokeWidth="1" strokeDasharray="4 6" className="hv-line hv-line--5"/>
             </svg>
           </motion.div>
         </div>
       </motion.div>
 
+      {/* Scroll hint */}
       <div className="hero__scroll-hint" aria-hidden="true">
         <span>Scroll</span>
         <div className="hero__scroll-line" />
       </div>
 
+      {/* ══════════════════════════ STYLES ══════════════════════════ */}
       <style>{`
+        /* ── Base ── */
         .hero {
           position: relative;
-          min-height: 100vh;
+          min-height: 100svh;
           display: flex;
           align-items: center;
           background: var(--gradient-hero);
           overflow: hidden;
           padding-top: 90px;
-          padding-bottom: 40px;
+          padding-bottom: 48px;
         }
-        .hero__canvas { position: absolute; inset: 0; pointer-events: none; opacity: 0.45; z-index: 0; }
+
+        /* Dot-grid overlay */
+        .hero__bg-grid {
+          position: absolute; inset: 0; pointer-events: none; z-index: 0;
+          background-image:
+            radial-gradient(circle, rgba(10,255,157,0.12) 1px, transparent 1px);
+          background-size: 44px 44px;
+          mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 75%);
+          -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 75%);
+        }
+
+        .hero__canvas { position: absolute; inset: 0; pointer-events: none; opacity: 0.4; z-index: 0; }
         .orb { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: 0; }
         .orb-violet { background: radial-gradient(circle, rgba(123,47,255,0.5), transparent 70%); }
-        .orb-mint { background: radial-gradient(circle, rgba(10,255,157,0.35), transparent 70%); }
+        .orb-mint   { background: radial-gradient(circle, rgba(10,255,157,0.35), transparent 70%); }
 
+        /* ── Layout Grid ── */
         .hero__grid {
-          position: relative;
-          z-index: 2;
+          position: relative; z-index: 2;
           display: grid;
-          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-          gap: 4rem;
+          grid-template-columns: minmax(0,1.05fr) minmax(0,0.95fr);
+          gap: 3rem;
           align-items: center;
-          width: 100%;
-          max-width: 1280px;
+          width: 100%; max-width: 1300px;
         }
-        .hero__left { display: flex; flex-direction: column; gap: 0; min-width: 0; overflow: hidden; }
-        .hero__badge { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 1.5rem; font-size: 0.75rem; }
-        .hero__badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #0AFF9D; animation: pulse 2s ease-in-out infinite; }
-        @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
+        .hero__left { display: flex; flex-direction: column; gap: 0; min-width: 0; }
 
+        /* ── Badge ── */
+        .hero__badge {
+          display: inline-flex; align-items: center; gap: 8px;
+          margin-bottom: 1.5rem;
+          font-size: 0.72rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+          color: #0AFF9D;
+          background: rgba(10,255,157,0.08);
+          border: 1px solid rgba(10,255,157,0.25);
+          border-radius: 100px; padding: 6px 14px;
+          position: relative; overflow: hidden;
+        }
+        .hero__badge::after {
+          content: ""; position: absolute; inset: 0;
+          background: linear-gradient(90deg, transparent 0%, rgba(10,255,157,0.15) 50%, transparent 100%);
+          animation: badge-shimmer 3s ease-in-out infinite;
+          transform: translateX(-100%);
+        }
+        @keyframes badge-shimmer { 0%{transform:translateX(-100%)} 60%,100%{transform:translateX(100%)} }
+        .hero__badge-dot {
+          width: 6px; height: 6px; border-radius: 50%; background: #0AFF9D; flex-shrink: 0;
+          animation: badge-pulse 2s ease-in-out infinite;
+          box-shadow: 0 0 6px #0AFF9D;
+        }
+        @keyframes badge-pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.5)} }
+
+        /* ── Title ── */
         .hero__title {
-          font-size: clamp(2.4rem, 4.5vw, 4.5rem);
-          font-weight: 800;
-          line-height: 1.1;
-          letter-spacing: -0.035em;
-          margin-bottom: 1rem;
+          font-size: clamp(2.5rem, 4.2vw, 4.6rem);
+          font-weight: 900;
+          line-height: 1.05;
+          letter-spacing: -0.04em;
+          margin-bottom: 1.1rem;
           font-family: var(--font-display);
         }
+        .hero__title-accent {
+          background: linear-gradient(135deg, #0AFF9D 0%, #7B2FFF 50%, #FF3CAC 100%);
+          background-size: 200% auto;
+          -webkit-background-clip: text;
+          background-clip: text;
+          -webkit-text-fill-color: transparent;
+          animation: title-gradient-shift 5s ease-in-out infinite alternate;
+        }
+        @keyframes title-gradient-shift {
+          0%   { background-position: 0%   50%; }
+          100% { background-position: 100% 50%; }
+        }
+        .hero__title-plain { color: var(--color-text-primary); }
+        .hero__title-break { display: none; }
+
+        /* ── Typewriter ── */
         .hero__typewriter {
-          font-size: clamp(1rem, 1.8vw, 1.25rem);
+          font-size: clamp(1rem, 1.7vw, 1.22rem);
           font-weight: 600;
           color: var(--color-text-primary);
           margin-bottom: 1.25rem;
@@ -533,209 +503,303 @@ export default function HeroSection() {
           font-family: var(--font-display);
           letter-spacing: -0.01em;
         }
-        .hero__typewriter-text { color: var(--color-primary); }
-        .hero__cursor { display: inline-block; width: 2px; height: 1em; background: var(--color-primary); margin-left: 2px; vertical-align: middle; animation: blink 1s step-end infinite; }
+        .hero__typewriter-text { color: #0AFF9D; }
+        .hero__cursor {
+          display: inline-block; width: 2px; height: 1.1em;
+          background: #0AFF9D; margin-left: 2px; vertical-align: middle;
+          animation: blink 1s step-end infinite;
+          box-shadow: 0 0 8px #0AFF9D;
+        }
         @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
 
+        /* ── Subtitle ── */
         .hero__subtitle {
-          font-size: clamp(0.925rem, 1.5vw, 1.075rem);
+          font-size: clamp(0.9rem, 1.4vw, 1.05rem);
           color: var(--color-text-secondary);
-          line-height: 1.75;
-          max-width: 540px;
-          margin-bottom: 2rem;
-          font-weight: 400;
+          line-height: 1.8; max-width: 520px;
+          margin-bottom: 2rem; font-weight: 400;
         }
-        .hero__ctas { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
-        .hero__btn-primary { gap: 10px; }
-        .hero__btn-glow { box-shadow: 0 0 0 0 rgba(10,255,157,0.4); animation: cta-glow-pulse 2.5s ease-out infinite; }
-        @keyframes cta-glow-pulse { 0% { box-shadow: 0 4px 20px rgba(123,47,255,0.4); } 50% { box-shadow: 0 4px 32px rgba(10,255,157,0.35), 0 0 0 6px rgba(10,255,157,0.06); } 100% { box-shadow: 0 4px 20px rgba(123,47,255,0.4); } }
 
-        /* Live ticker */
-        .hero__ticker-wrap { display: flex; align-items: center; gap: 10px; margin-bottom: 1.75rem; overflow: hidden; max-width: 100%; }
-        .hero__ticker-live { display: flex; align-items: center; gap: 5px; font-size: 0.62rem; font-weight: 700; color: #FF3CAC; letter-spacing: 0.08em; text-transform: uppercase; flex-shrink: 0; background: rgba(255,60,172,0.1); border: 1px solid rgba(255,60,172,0.2); border-radius: 100px; padding: 3px 8px; }
-        .hero__ticker-dot { width: 5px; height: 5px; border-radius: 50%; background: #FF3CAC; animation: pulse 1.2s ease-in-out infinite; }
-        .hero__ticker-track { flex: 1; overflow: hidden; mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent); }
-        .hero__ticker-inner { display: flex; gap: 0; white-space: nowrap; animation: ticker-scroll 32s linear infinite; }
-        @keyframes ticker-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        /* ── CTA Buttons ── */
+        .hero__ctas { display: flex; gap: 0.875rem; flex-wrap: wrap; margin-bottom: 1rem; align-items: center; }
+
+        .hero__btn-primary {
+          position: relative; overflow: hidden;
+          display: inline-flex; align-items: center; gap: 10px;
+          padding: 0.85rem 1.75rem;
+          background: linear-gradient(135deg, #0AFF9D, #00d480);
+          color: #000; font-weight: 800; font-size: 0.95rem;
+          border: none; border-radius: 12px; cursor: pointer;
+          box-shadow: 0 0 0 0 rgba(10,255,157,0.4), 0 4px 24px rgba(10,255,157,0.3);
+          animation: cta-pulse 2.5s ease-out infinite;
+          transition: transform 0.2s, box-shadow 0.2s;
+          font-family: var(--font-display);
+          letter-spacing: -0.01em;
+        }
+        .hero__btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(10,255,157,0.45); }
+        .hero__btn-shimmer {
+          position: absolute; inset: 0;
+          background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+          transform: translateX(-100%);
+          animation: btn-shimmer 2.5s ease-in-out infinite;
+        }
+        @keyframes btn-shimmer { 0%{transform:translateX(-100%)} 50%,100%{transform:translateX(100%)} }
+        @keyframes cta-pulse {
+          0%,100% { box-shadow: 0 4px 24px rgba(123,47,255,0.35); }
+          50%      { box-shadow: 0 4px 36px rgba(10,255,157,0.45), 0 0 0 6px rgba(10,255,157,0.08); }
+        }
+
+        .hero__btn-ghost {
+          display: inline-flex; align-items: center; gap: 8px;
+          padding: 0.85rem 1.5rem;
+          background: rgba(255,255,255,0.05);
+          border: 1px solid rgba(255,255,255,0.15);
+          color: var(--color-text-primary);
+          font-weight: 600; font-size: 0.9rem;
+          border-radius: 12px; text-decoration: none;
+          transition: all 0.2s; backdrop-filter: blur(8px);
+          font-family: var(--font-display);
+        }
+        .hero__btn-ghost:hover { border-color: rgba(255,255,255,0.35); background: rgba(255,255,255,0.09); transform: translateY(-1px); }
+
+        .hero__btn-whatsapp {
+          display: inline-flex; align-items: center; gap: 7px;
+          padding: 0.85rem 1.25rem;
+          background: rgba(37,211,102,0.12);
+          border: 1px solid rgba(37,211,102,0.35);
+          color: #25D366;
+          font-weight: 700; font-size: 0.9rem;
+          border-radius: 12px; text-decoration: none;
+          transition: all 0.2s; backdrop-filter: blur(8px);
+          font-family: var(--font-display);
+          letter-spacing: -0.01em; white-space: nowrap;
+        }
+        .hero__btn-whatsapp:hover { background: rgba(37,211,102,0.2); border-color: rgba(37,211,102,0.6); transform: translateY(-1px); color: #25D366; }
+
+        /* ── Trust micro-copy ── */
+        .hero__trust {
+          display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+          margin-bottom: 1.25rem;
+        }
+        .hero__trust-item { display: flex; align-items: center; gap: 4px; font-size: 0.73rem; color: var(--color-text-secondary); font-weight: 500; }
+        .hero__trust-dot { width: 3px; height: 3px; border-radius: 50%; background: rgba(255,255,255,0.2); flex-shrink: 0; }
+
+        /* ── Ticker ── */
+        .hero__ticker-wrap { display: flex; align-items: center; gap: 10px; margin-bottom: 1.5rem; overflow: hidden; max-width: 100%; }
+        .hero__ticker-live {
+          display: flex; align-items: center; gap: 5px;
+          font-size: 0.6rem; font-weight: 700; color: #FF3CAC; letter-spacing: 0.08em; text-transform: uppercase; flex-shrink: 0;
+          background: rgba(255,60,172,0.1); border: 1px solid rgba(255,60,172,0.25);
+          border-radius: 100px; padding: 3px 8px;
+        }
+        .hero__ticker-dot { width: 5px; height: 5px; border-radius: 50%; background: #FF3CAC; animation: badge-pulse 1.2s ease-in-out infinite; }
+        .hero__ticker-track { flex: 1; overflow: hidden; mask-image: linear-gradient(90deg,transparent,black 8%,black 92%,transparent); -webkit-mask-image: linear-gradient(90deg,transparent,black 8%,black 92%,transparent); }
+        .hero__ticker-inner { display: flex; white-space: nowrap; animation: ticker-scroll 32s linear infinite; }
         .hero__ticker-inner:hover { animation-play-state: paused; }
-        .hero__ticker-item { font-size: 0.72rem; color: var(--color-text-secondary); padding: 0 2rem; position: relative; }
-        .hero__ticker-item::after { content: "·"; position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: rgba(255,255,255,0.15); }
+        @keyframes ticker-scroll { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+        .hero__ticker-item { font-size: 0.7rem; color: var(--color-text-secondary); padding: 0 2rem; position: relative; }
+        .hero__ticker-item::after { content:"·"; position:absolute; right:0; top:50%; transform:translateY(-50%); color:rgba(255,255,255,0.15); }
 
-        .hero__proof { display: flex; align-items: center; gap: 12px; margin-bottom: 2rem; }
+        /* ── Social proof ── */
+        .hero__proof { display: flex; align-items: center; gap: 12px; margin-bottom: 1.75rem; flex-wrap: wrap; }
         .hero__proof-avatars { display: flex; }
         .hero__avatar { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--color-bg-dark); display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 700; color: #000; margin-left: -8px; }
         .hero__proof-avatars .hero__avatar:first-child { margin-left: 0; }
         .hero__proof-stars { color: #FFB800; font-size: 0.75rem; margin-bottom: 2px; }
-        .hero__proof-text { font-size: 0.8rem; color: var(--color-text-secondary); }
-        .hero__proof-text strong { color: var(--color-text-primary); }
+        .hero__proof-text { font-size: 0.78rem; color: var(--color-text-secondary); }
 
+        /* ── Stats bar ── */
         .hero__stats {
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          padding: 1.25rem 1rem;
-          background: rgba(255,255,255,0.035);
-          border: 1px solid var(--color-border);
-          border-radius: var(--radius-lg);
-          backdrop-filter: blur(12px);
-          -webkit-backdrop-filter: blur(12px);
+          display: grid; grid-template-columns: repeat(4, 1fr);
+          padding: 0;
+          background: rgba(255,255,255,0.03);
+          border: 1px solid rgba(255,255,255,0.09);
+          border-radius: 18px;
+          backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+          position: relative; overflow: hidden;
+        }
+        .hero__stats::before {
+          content:""; position:absolute; inset:0; border-radius:18px;
+          background: linear-gradient(135deg, rgba(10,255,157,0.06) 0%, rgba(123,47,255,0.04) 50%, rgba(255,60,172,0.03) 100%);
+          pointer-events: none;
         }
         .hero-stat {
-          display: flex;
-          flex-direction: column;
-          gap: 3px;
-          padding: 0 1rem;
-          border-right: 1px solid var(--color-border);
-          min-width: 0;
+          display: flex; align-items: center; gap: 0.7rem;
+          padding: 1rem 1rem;
+          border-right: 1px solid rgba(255,255,255,0.07);
+          position: relative; cursor: default;
+          transition: background 0.2s ease;
         }
         .hero-stat:last-child { border-right: none; }
-        .hero-stat__value {
-          font-size: clamp(1.4rem, 2.5vw, 1.9rem);
-          font-weight: 800;
-          color: var(--color-primary);
-          line-height: 1;
-          font-family: var(--font-display);
-          letter-spacing: -0.03em;
+        .hero-stat:hover { background: rgba(255,255,255,0.04); }
+        .hero-stat:hover .hero-stat__icon-wrap {
+          transform: scale(1.1);
+          box-shadow: 0 0 14px color-mix(in srgb, var(--stat-color) 40%, transparent);
         }
-        .hero-stat__label { font-size: 0.72rem; color: var(--color-text-secondary); font-weight: 500; }
+        .hero-stat__icon-wrap {
+          width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+          display: flex; align-items: center; justify-content: center;
+          background: color-mix(in srgb, var(--stat-color) 14%, transparent);
+          color: var(--stat-color);
+          transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .hero-stat__body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+        .hero-stat__value {
+          font-size: 0.95rem; font-weight: 800;
+          color: var(--stat-color);
+          font-family: var(--font-display); letter-spacing: -0.02em;
+          line-height: 1.15; white-space: nowrap;
+        }
+        .hero-stat__label {
+          font-size: 0.62rem; color: rgba(255,255,255,0.38);
+          font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
 
-        /* RIGHT — AI Visualization Scene */
-        .hero__right { position: relative; height: 560px; }
+        /* ── Mobile metric cards (only on mobile) ── */
+        .hero__mobile-cards { display: none; margin-top: 1.75rem; }
+        .hero__mobile-cards-label { font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-text-muted, rgba(255,255,255,0.35)); margin-bottom: 0.75rem; }
+        .hero__mobile-cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+        .hero__mc {
+          display: flex; flex-direction: column; align-items: center; gap: 4px;
+          padding: 0.85rem 0.5rem;
+          background: rgba(255,255,255,0.04);
+          border: 1px solid rgba(var(--mc-color, 255,255,255), 0.12);
+          border-radius: 12px;
+          border-color: color-mix(in srgb, var(--mc-color) 20%, transparent);
+          backdrop-filter: blur(12px); text-align: center;
+        }
+        .hero__mc-icon  { font-size: 1.2rem; line-height: 1; }
+        .hero__mc-value { font-size: 1rem; font-weight: 800; color: var(--mc-color); font-family: var(--font-display); letter-spacing: -0.02em; line-height: 1.1; }
+        .hero__mc-label { font-size: 0.58rem; color: var(--color-text-secondary); font-weight: 600; }
+
+        /* ── RIGHT scene ── */
+        .hero__right { position: relative; height: 580px; }
         .hv-scene { position: relative; width: 100%; height: 100%; }
 
-        /* ── Central orb ── */
-        .hv-orb-wrap {
-          position: absolute; top: 50%; left: 50%;
-          transform: translate(-50%, -50%);
-          width: 200px; height: 200px;
-        }
-        .hv-glow--outer {
-          position: absolute; inset: -80px; border-radius: 50%;
-          background: radial-gradient(circle, rgba(30,100,200,0.3) 0%, rgba(10,255,157,0.07) 50%, transparent 70%);
-          animation: orb-breathe 5s ease-in-out infinite; pointer-events: none;
-        }
+        /* Central orb */
+        .hv-orb-wrap { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 210px; height: 210px; }
+        .hv-glow--outer { position: absolute; inset: -90px; border-radius: 50%; background: radial-gradient(circle, rgba(30,100,200,0.28) 0%, rgba(10,255,157,0.06) 50%, transparent 70%); animation: orb-breathe 5s ease-in-out infinite; pointer-events: none; }
         @keyframes orb-breathe { 0%,100%{transform:scale(1);opacity:0.7} 50%{transform:scale(1.12);opacity:1} }
 
         /* Orbital rings */
         .hv-ring { position: absolute; inset: -40px; border-radius: 50%; border: 1.5px dashed rgba(10,255,157,0.22); animation: ring-spin 12s linear infinite; }
-        .hv-ring--2 { inset: -70px; border-color: rgba(123,47,255,0.18); animation-duration: 18s; animation-direction: reverse; }
-        .hv-ring--3 { inset: -100px; border-color: rgba(255,60,172,0.13); animation-duration: 24s; }
+        .hv-ring--2 { inset: -72px; border-color: rgba(123,47,255,0.18); animation-duration: 18s; animation-direction: reverse; }
+        .hv-ring--3 { inset: -106px; border-color: rgba(255,60,172,0.13); animation-duration: 24s; }
         @keyframes ring-spin { to { transform: rotate(360deg); } }
-
-        /* Orbiting dots */
         .hv-ring-dot { position: absolute; border-radius: 50%; top: -4px; left: 50%; margin-left: -4px; width: 8px; height: 8px; }
         .hv-ring-dot--1 { background: #0AFF9D; box-shadow: 0 0 10px #0AFF9D, 0 0 20px rgba(10,255,157,0.5); }
         .hv-ring-dot--2 { width: 6px; height: 6px; top: -3px; margin-left: -3px; background: #7B2FFF; box-shadow: 0 0 10px #7B2FFF, 0 0 20px rgba(123,47,255,0.5); }
         .hv-ring-dot--3 { width: 5px; height: 5px; top: -2.5px; margin-left: -2.5px; background: #FF3CAC; box-shadow: 0 0 8px #FF3CAC, 0 0 16px rgba(255,60,172,0.4); }
 
-        /* ── Earth Globe ── */
-        .earth { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; box-shadow: 0 0 60px rgba(20,80,200,0.55), 0 0 120px rgba(30,90,200,0.15), inset 0 0 50px rgba(0,0,10,0.65); border: 1px solid rgba(80,150,240,0.28); }
-        .earth-clip { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; }
-        .earth-surface { position: absolute; top: 0; left: 0; width: 1256px; height: 100%; animation: earth-spin 22s linear infinite; }
-        @keyframes earth-spin { from { transform: translateX(0); } to { transform: translateX(-628px); } }
-        .earth-cloud-clip { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; pointer-events: none; }
-        .earth-clouds { position: absolute; top: 0; left: 0; width: 1256px; height: 100%; animation: earth-spin 17s linear infinite; filter: blur(1.5px); }
-        .earth-ice { position: absolute; left: 0; right: 0; pointer-events: none; }
-        .earth-ice--n { top: 0; height: 22%; background: radial-gradient(ellipse at 50% 0%, rgba(200,235,255,0.88) 0%, rgba(200,235,255,0.3) 55%, transparent 70%); }
-        .earth-ice--s { bottom: 0; height: 20%; background: radial-gradient(ellipse at 50% 100%, rgba(200,235,255,0.82) 0%, rgba(200,235,255,0.25) 55%, transparent 70%); }
-        .earth-shadow { position: absolute; inset: 0; background: linear-gradient(108deg, transparent 28%, rgba(0,3,20,0.18) 44%, rgba(0,5,25,0.62) 60%, rgba(0,2,15,0.88) 78%); pointer-events: none; }
-        .earth-shine { position: absolute; top: 5%; left: 10%; width: 42%; height: 36%; border-radius: 50%; background: radial-gradient(ellipse at 38% 32%, rgba(255,255,255,0.32) 0%, rgba(200,235,255,0.14) 32%, transparent 65%); filter: blur(4px); pointer-events: none; }
-        .earth-atmo { position: absolute; inset: -6px; border-radius: 50%; box-shadow: 0 0 22px 8px rgba(40,120,255,0.52), 0 0 50px 18px rgba(20,80,220,0.18), inset 0 0 20px rgba(60,140,255,0.14); pointer-events: none; }
+        /* Earth — Three.js WebGL canvas */
+        .earth { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; box-shadow: 0 0 50px rgba(20,80,200,0.60), 0 0 100px rgba(30,90,200,0.22), 0 0 180px rgba(15,60,180,0.10); border: 1px solid rgba(90,160,255,0.32); }
+        .earth canvas { display: block; }
 
-        /* Pulse rings */
-        .hv-pulse { position: absolute; inset: -20px; border-radius: 50%; border: 1px solid rgba(30,100,200,0.35); animation: pulse-expand 3.5s ease-out infinite; }
-        .hv-pulse--2 { inset: -40px; border-color: rgba(123,47,255,0.2); animation-delay: 1.75s; }
-        @keyframes pulse-expand { 0%{transform:scale(0.85);opacity:1} 100%{transform:scale(1.35);opacity:0} }
+        /* Atmosphere — glowing blue rim outside the sphere */
+        .earth-atmo {
+          position: absolute; inset: -10px; border-radius: 50%; pointer-events: none;
+          background: radial-gradient(ellipse at 50% 50%,
+            transparent 52%,
+            rgba(60,140,255,0.06) 68%,
+            rgba(50,120,255,0.14) 80%,
+            rgba(40,100,240,0.22) 88%,
+            rgba(30,80,220,0.12) 94%,
+            transparent 100%
+          );
+          box-shadow:
+            0 0 10px 4px rgba(100,190,255,0.70),
+            0 0 28px 10px rgba(50,130,255,0.42),
+            0 0 55px 22px rgba(25,90,220,0.20),
+            0 0 90px 36px rgba(15,60,200,0.08),
+            inset 0 0 28px rgba(70,150,255,0.12);
+        }
 
-        /* ── Floating metric cards ── */
+        /* Metric cards */
         .hv-card {
           position: absolute; z-index: 10;
-          background: rgba(13,13,31,0.88);
+          background: rgba(10,10,28,0.85);
           border: 1px solid rgba(255,255,255,0.1);
           border-radius: 14px; padding: 14px 16px;
-          backdrop-filter: blur(20px);
-          -webkit-backdrop-filter: blur(20px);
+          backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
           box-shadow: 0 16px 48px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.06);
           min-width: 128px; overflow: hidden;
+          transition: transform 0.25s, box-shadow 0.25s;
         }
-        /* Card positions around the orb center (orb is at ~50%, ~50%) */
-        .hv-card--tl  { top:  6%; left:  3%; }
-        .hv-card--tr  { top:  6%; right: 2%; }
+        .hv-card:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
+        .hv-card--tl  { top:  5%; left:  2%; }
+        .hv-card--tr  { top:  5%; right: 1%; }
         .hv-card--ml  { top: 42%; left:  0; }
         .hv-card--mr  { top: 40%; right: 1%; }
-        .hv-card--bl  { bottom: 8%; left: 8%; }
-        .hv-card__icon { font-size: 1.3rem; margin-bottom: 6px; }
-        .hv-card__value {
-          font-size: 1.4rem; font-weight: 800;
-          font-family: var(--font-display); letter-spacing: -0.03em; line-height: 1;
-        }
+        .hv-card--bl  { bottom: 7%; left: 7%; }
+        .hv-card__icon  { font-size: 1.3rem; margin-bottom: 6px; }
+        .hv-card__value { font-size: 1.4rem; font-weight: 800; font-family: var(--font-display); letter-spacing: -0.03em; line-height: 1; }
         .hv-card__label { font-size: 0.65rem; font-weight: 600; color: var(--color-text-primary); margin-top: 4px; }
-        .hv-card__sub { font-size: 0.58rem; color: var(--color-text-secondary); margin-top: 2px; }
-        .hv-card__glow { position: absolute; inset: 0; pointer-events: none; }
+        .hv-card__sub   { font-size: 0.58rem; color: var(--color-text-secondary); margin-top: 2px; }
+        .hv-card__glow  { position: absolute; inset: 0; pointer-events: none; }
 
-        /* ── SVG connection lines ── */
-        .hv-lines {
-          position: absolute; inset: 0; width: 100%; height: 100%;
-          pointer-events: none; z-index: 5;
-        }
-        .hv-line {
-          stroke-dashoffset: 0;
-          animation: line-flow 3s linear infinite;
-        }
+        /* Connection lines */
+        .hv-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+        .hv-line { animation: line-flow 3s linear infinite; }
         .hv-line--2 { animation-delay: -1s; }
         .hv-line--3 { animation-delay: -0.5s; }
         .hv-line--4 { animation-delay: -2s; }
         .hv-line--5 { animation-delay: -1.5s; }
-        @keyframes line-flow { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
+        @keyframes line-flow { from{stroke-dashoffset:0} to{stroke-dashoffset:-100} }
 
-        .hero__scroll-hint {
-          position: absolute;
-          bottom: 32px;
-          left: 50%;
-          transform: translateX(-50%);
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          gap: 6px;
-          color: var(--color-text-secondary);
-          font-size: 0.65rem;
-          letter-spacing: 0.12em;
-          text-transform: uppercase;
-          font-family: var(--font-body);
-          z-index: 3;
-          font-weight: 500;
-        }
-        .hero__scroll-line { width: 1.5px; height: 36px; background: linear-gradient(to bottom, var(--color-primary), transparent); animation: scroll-bounce 2s ease-in-out infinite; }
+        /* Scroll hint */
+        .hero__scroll-hint { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--color-text-secondary); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; z-index: 3; }
+        .hero__scroll-line { width: 1.5px; height: 36px; background: linear-gradient(to bottom, #0AFF9D, transparent); animation: scroll-bounce 2s ease-in-out infinite; }
         @keyframes scroll-bounce { 0%,100%{transform:scaleY(1);opacity:1} 50%{transform:scaleY(0.4);opacity:0.2} }
 
-        @media (max-width: 1024px) {
-          .hero__grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
-          .hero__right { height: 380px; overflow: hidden; }
+        /* ══ RESPONSIVE ══ */
+
+        @media (max-width: 1100px) {
+          .hero__grid { grid-template-columns: minmax(0,1.1fr) minmax(0,0.9fr); gap: 2rem; }
+          .hero__right { height: 500px; }
+          .hv-card { min-width: 110px; padding: 10px 12px; }
+          .hv-card__value { font-size: 1.2rem; }
         }
-        @media (max-width: 768px) {
-          .hero { padding-top: 80px; padding-bottom: 3rem; }
+
+        @media (max-width: 960px) {
+          .hero__grid { grid-template-columns: 1fr; gap: 0; }
           .hero__right { display: none; }
-          .hero__title { font-size: clamp(2rem, 8vw, 3.2rem); }
+          .hero__mobile-cards { display: block; }
+          .hero__subtitle { max-width: 100%; }
+          .hero__title { font-size: clamp(2.2rem, 7vw, 3.4rem); }
+        }
+
+        @media (max-width: 600px) {
+          .hero { padding-top: 76px; padding-bottom: 2.5rem; }
+          .hero__title { font-size: clamp(2rem, 9vw, 3rem); letter-spacing: -0.035em; }
+          .hero__title-break { display: inline; }
           .hero__ctas { flex-direction: column; align-items: stretch; }
-          .hero__ctas .btn { justify-content: center; text-align: center; }
-          .hero__stats { grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
-          .hero-stat:nth-child(even) { border-right: none; }
-          .hero__proof { flex-wrap: wrap; }
-          .hero__badge { font-size: 0.68rem; white-space: normal; max-width: 100%; }
+          .hero__btn-primary,
+          .hero__btn-ghost,
+          .hero__btn-whatsapp { justify-content: center; width: 100%; }
+          .hero__stats { grid-template-columns: repeat(2,1fr); }
+          .hero-stat:nth-child(2) { border-right: none; }
+          .hero-stat:nth-child(3) { border-top: 1px solid rgba(255,255,255,0.07); }
+          .hero-stat:nth-child(4) { border-top: 1px solid rgba(255,255,255,0.07); border-right: none; }
+          .hero-stat { padding: 0.75rem 0.85rem; gap: 0.6rem; }
+          .hero-stat__icon-wrap { width: 32px; height: 32px; border-radius: 8px; }
+          .hero-stat__value { font-size: 0.88rem; }
+          .hero-stat__label { font-size: 0.6rem; }
           .hero__ticker-live { display: none; }
+          .hero__proof { flex-wrap: wrap; }
+          .hero__badge { font-size: 0.65rem; white-space: normal; }
+          .hero__mobile-cards-grid { grid-template-columns: repeat(3,1fr); }
+          .hero__trust { gap: 0.4rem; }
         }
-        @media (max-width: 480px) {
-          .hero__title { font-size: clamp(1.85rem, 7.5vw, 2.6rem); }
-          .hero__stats { grid-template-columns: repeat(2, 1fr); }
-          .hero-stat { padding: 0.5rem; }
-          .hero-stat__value { font-size: 1.6rem; }
-          .hero__subtitle { font-size: 0.9rem; }
-          .hero__typewriter { font-size: 0.95rem; }
-          .hero__proof-text { font-size: 0.75rem; }
-        }
-        @media (max-width: 360px) {
-          .hero__title { font-size: clamp(1.65rem, 7vw, 2.2rem); }
-          .hero__ctas .btn { font-size: 0.875rem; padding: 0.75rem 1rem; }
-          .hero__stats { gap: 0.25rem; }
+
+        @media (max-width: 400px) {
+          .hero__title { font-size: clamp(1.8rem, 8.5vw, 2.4rem); }
+          .hero__subtitle { font-size: 0.87rem; }
+          .hero__typewriter { font-size: 0.92rem; }
+          .hero__mobile-cards-grid { grid-template-columns: repeat(3,1fr); gap: 0.4rem; }
+          .hero__mc { padding: 0.7rem 0.35rem; }
+          .hero__mc-value { font-size: 0.9rem; }
+          .hero__btn-primary,
+          .hero__btn-ghost { font-size: 0.87rem; padding: 0.75rem 1.25rem; }
         }
       `}</style>
     </section>

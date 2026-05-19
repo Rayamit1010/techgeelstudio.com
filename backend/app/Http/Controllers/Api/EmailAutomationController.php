@@ -172,7 +172,7 @@ class EmailAutomationController extends Controller
           <li>Custom AI Agents &amp; Automation</li>
         </ul>
       </div>
-      <a href="https://techgeekstudio.in/portfolio" style="display:inline-block;background:linear-gradient(135deg,#7B2FFF,#0AFF9D);color:#fff;text-decoration:none;padding:12px 28px;border-radius:8px;font-weight:600;margin-bottom:24px">View Our Results →</a>
+      <a href="https://techgeekstudio.com/portfolio" style="display:inline-block;background:linear-gradient(135deg,#7B2FFF,#0AFF9D);color:#fff;text-decoration:none;padding:12px 28px;border-radius:8px;font-weight:600;margin-bottom:24px">View Our Results →</a>
       <p style="color:#8B8BAE;font-size:.85rem;margin:0">Need faster help? <a href="https://wa.me/919354223369" style="color:#25D366">WhatsApp us at +91 93542 23369</a></p>
     </div>
     <p style="text-align:center;color:#8B8BAE;font-size:.8rem;margin-top:24px">© 2026 TechGeekStudio · hello@techgeekstudio.com</p>

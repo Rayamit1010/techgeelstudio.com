@@ -30,10 +30,11 @@
   --gradient-text:   linear-gradient(90deg, #0AFF9D, #7B2FFF, #FF3CAC);
   --gradient-cta:    linear-gradient(135deg, #0AFF9D 0%, #7B2FFF 100%);
 
-  /* Typography */
-  --font-display: 'Plus Jakarta Sans', sans-serif;
-  --font-body:    'Inter', sans-serif;
-  --font-mono:    'JetBrains Mono', monospace;
+  /* Typography — CSS vars injected by next/font are referenced via --nf-* variables */
+  --font-display: var(--nf-pjs), 'Plus Jakarta Sans', sans-serif;
+  --font-body:    var(--nf-inter), 'Inter', sans-serif;
+  --font-mono:    var(--nf-mono), 'JetBrains Mono', monospace;
+  --font-syne:    var(--nf-syne), 'Syne', sans-serif;
 
   /* Spacing */
   --section-padding: clamp(60px, 8vw, 120px);
@@ -43,6 +44,20 @@
   --radius-md:  12px;
   --radius-lg:  20px;
   --radius-xl:  32px;
+
+  /* Aliases (for backwards compat with components) */
+  --color-bg:           #050510;   /* alias for --color-bg-dark */
+  --color-mint:         #0AFF9D;   /* alias for --color-primary */
+  --color-violet:       #7B2FFF;   /* alias for --color-secondary */
+  --color-pink:         #FF3CAC;   /* alias for --color-tertiary */
+  --color-text-muted:   #55556A;   /* dimmer than secondary */
+
+  /* Shadows */
+  --shadow-sm:    0 2px 8px rgba(0,0,0,0.3);
+  --shadow-md:    0 8px 32px rgba(0,0,0,0.4);
+  --shadow-lg:    0 20px 64px rgba(0,0,0,0.5);
+  --shadow-glow:  0 0 30px rgba(10,255,157,0.15);
+  --shadow-card:  0 0 0 1px rgba(123,47,255,0.15), 0 8px 32px rgba(0,0,0,0.35);
 
   /* Transitions */
   --transition-fast:   0.15s ease;
@@ -75,11 +90,15 @@ body {
   font-weight: 400;
   font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
   overflow-x: hidden;
-  cursor: none; /* custom cursor replaces it */
+  cursor: none; /* custom cursor replaces it — see media queries below */
 }
 
-/* Show default cursor on touch devices */
-@media (hover: none) {
+/* Restore default cursor on touch/coarse-pointer devices */
+@media (hover: none), (pointer: coarse) {
+  body { cursor: auto; }
+}
+/* Restore default cursor when reduced motion is preferred (custom cursor can be distracting) */
+@media (prefers-reduced-motion: reduce) {
   body { cursor: auto; }
 }
 
@@ -166,6 +185,157 @@ a {
 ::selection {
   background: rgba(10, 255, 157, 0.2);
   color: var(--color-primary);
+}
+
+/* =============================================
+   FOCUS STYLES (accessibility + aesthetics)
+   ============================================= */
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Remove outline for mouse users, keep for keyboard */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ── Skip Navigation ── */
+.skip-nav {
+  position: fixed;
+  top: -100%;
+  left: 0.75rem;
+  z-index: 10001;
+  padding: 0.6rem 1.25rem;
+  background: var(--color-primary);
+  color: #050510;
+  font-weight: 700;
+  font-size: 0.875rem;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  text-decoration: none;
+  transition: top 0.2s ease;
+  outline: none;
+  box-shadow: 0 4px 20px rgba(10,255,157,0.4);
+}
+.skip-nav:focus {
+  top: 0;
+}
+
+/* =============================================
+   MICRO-INTERACTIONS
+   ============================================= */
+
+/* Smooth image loading */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Button shine sweep effect */
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.15) 50%, transparent 60%);
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+  pointer-events: none;
+}
+.btn:hover::after {
+  transform: translateX(100%);
+}
+
+/* Card lift with glow on hover */
+.card {
+  will-change: transform;
+}
+
+/* Link hover underline animation */
+.link-animated {
+  position: relative;
+  text-decoration: none;
+  color: var(--color-primary);
+}
+.link-animated::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: var(--color-primary);
+  transition: width var(--transition-normal);
+}
+.link-animated:hover::after {
+  width: 100%;
+}
+
+/* Fade-in utility */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fade-up 0.6s var(--transition-slow) both; }
+
+/* Scale-in utility */
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.scale-in { animation: scale-in 0.4s ease both; }
+
+/* Tag chip */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  background: rgba(123,47,255,0.1);
+  color: var(--color-secondary);
+  border: 1px solid rgba(123,47,255,0.2);
+  white-space: nowrap;
+}
+
+/* Divider */
+.divider {
+  height: 1px;
+  background: var(--color-border);
+  width: 100%;
+  margin: 2rem 0;
+}
+
+/* Tooltip base */
+.tooltip {
+  position: relative;
+}
+.tooltip::before {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1A1A2E;
+  color: var(--color-text-primary);
+  font-size: 0.72rem;
+  padding: 5px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  z-index: 100;
+  border: 1px solid var(--color-border);
+  font-family: var(--font-body);
+}
+.tooltip:hover::before {
+  opacity: 1;
 }
 
 /* =============================================

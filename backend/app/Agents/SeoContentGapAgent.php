@@ -43,7 +43,7 @@ class SeoContentGapAgent extends BaseAgent
         $html    = $this->buildReport($gaps, $summary, $total);
 
         try {
-            Mail::html($html, function ($mail) use ($recipient) {
+            Mail::html($html, function ($mail) use ($recipient, $total) {
                 $mail->to($recipient)
                      ->subject("SEO Content Gap Report — {$total} items need attention")
                      ->from(config('mail.from.address', 'hello@techgeekstudio.com'), 'TechGeekStudio SEO Agent');

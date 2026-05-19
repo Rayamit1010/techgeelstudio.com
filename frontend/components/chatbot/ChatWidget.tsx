@@ -68,19 +68,19 @@ function smartFallback(input: string): { reply: string; quickReplies: string[] }
   const t = input.toLowerCase();
 
   if (/^(hi|hello|hey|hiya|good\s*(morning|afternoon|evening)|namaste|howdy)/i.test(t))
-    return { reply: "Hey there! 👋 I'm **Alex** from TechGeekStudio — India's AI-powered digital marketing studio. We help brands grow through SEO, Google Ads, social media, web design, and custom AI solutions. What's on your mind today?", quickReplies: ["I need more website traffic 📈", "Help me get more leads 🎯", "I want to build something 🛠️", "Tell me about AI services 🤖"] };
+    return { reply: "Hey there! 👋 I'm **Alex** from TechGeekStudio. We help brands improve SEO, Google Ads, social media, web design, and AI-assisted workflows. What's on your mind today?", quickReplies: ["I need more website traffic 📈", "Help me get more leads 🎯", "I want to build something 🛠️", "Tell me about AI services 🤖"] };
 
   if (/(price|cost|pricing|how much|budget|package|plan|rate|fee|charges)/i.test(t))
     return { reply: "Our pricing is fully customised to your goals — SEO from ₹15K/month, Google Ads from ₹12K/month, web design from ₹25K, and AI automation from ₹50K/project. Want a tailored quote for your specific needs?", quickReplies: ["Get Custom Quote", "SEO Pricing", "Web Design Pricing", "AI Services Cost"] };
 
   if (/(seo|search engine|organic|rank|keyword|backlink|serp|traffic)/i.test(t))
-    return { reply: "SEO is our foundation — we've generated 10M+ organic visits for clients across India and globally 🚀 Results typically appear in 3–4 months with significant ranking jumps by month 6. We use AI-powered in-house tools, not generic software. Want a free SEO audit?", quickReplies: ["Free SEO Audit", "See Our Results", "How Long?", "Get SEO Quote"] };
+    return { reply: "SEO is one of our core growth channels. We start with crawlability, indexation, keyword intent, content gaps, internal links, and conversion paths. Results typically need 3–6 months depending on competition and site health. Want a free SEO audit?", quickReplies: ["Free SEO Audit", "See Our Process", "How Long?", "Get SEO Quote"] };
 
   if (/(ppc|google ads|paid ads|adwords|facebook ads|meta ads|instagram ads)/i.test(t))
-    return { reply: "We manage ₹10Cr+ in annual ad spend with an average 4.2× ROAS for clients 📈 — Google Search, Shopping, YouTube, Meta (FB + Instagram), and LinkedIn. No wasted spend. Want us to audit your current campaigns?", quickReplies: ["Free Ads Audit", "PPC Pricing", "See ROAS Proof", "Book Strategy Call"] };
+    return { reply: "We review Google Search, Shopping, YouTube, Meta, and LinkedIn campaigns for tracking gaps, wasted spend, weak search terms, and creative fatigue. Want us to audit your current campaigns?", quickReplies: ["Free Ads Audit", "PPC Pricing", "Audit My Campaigns", "Book Strategy Call"] };
 
   if (/(social media|instagram|facebook|linkedin|twitter|content calendar|posting)/i.test(t))
-    return { reply: "Our social media management averages 5× engagement growth in 90 days — strategy, content creation, scheduling, paid social, and community management all in one. Which platforms matter most to you?", quickReplies: ["Instagram Marketing", "LinkedIn B2B", "Full Social Package", "Social Media Quote"] };
+    return { reply: "Our social media work covers strategy, content creation, scheduling, paid social, and community management. We focus on useful content systems rather than vanity posting. Which platforms matter most to you?", quickReplies: ["Instagram Marketing", "LinkedIn B2B", "Full Social Package", "Social Media Quote"] };
 
   if (/(web design|website|landing page|redesign|wordpress|react|nextjs)/i.test(t))
     return { reply: "We build high-converting websites on Next.js, React, and WordPress — delivered in 2–4 weeks with 3 months post-launch support. From ₹25K for landing pages, ₹60K+ for full corporate sites. What kind of site are you thinking?", quickReplies: ["Landing Page", "Corporate Site", "E-commerce", "Web Design Quote"] };
@@ -89,7 +89,7 @@ function smartFallback(input: string): { reply: string; quickReplies: string[] }
     return { reply: "Shopify is our go-to for e-commerce — custom themes, payments, logistics, and conversion optimisation. From ₹35K. We make your store look great AND sell. What products are you selling?", quickReplies: ["Shopify Setup", "Theme Customisation", "Conversion Optimisation", "Get Quote"] };
 
   if (/(ai agent|ai automation|automate|automation|workflow|n8n|chatbot|bot)/i.test(t))
-    return { reply: "Our AI agents are built on Claude, GPT-4, and Gemini — they handle sales, support, and ops 24/7. Most go live in 3–5 weeks, saving clients 40+ hours/month. From ₹50K/project. What process would you like to automate?", quickReplies: ["AI Sales Agent", "Support Bot", "Workflow Automation", "AI Quote"] };
+    return { reply: "Our AI agents can support sales, support, research, and operations with knowledge-base grounding and human escalation. Most projects start with workflow discovery before we quote. What process would you like to automate?", quickReplies: ["AI Sales Agent", "Support Bot", "Workflow Automation", "AI Quote"] };
 
   if (/(ai marketing|ai content|ai seo|artificial intelligence marketing)/i.test(t))
     return { reply: "AI Marketing is our edge — we use AI for content creation, keyword research, ad copy generation, and predictive analytics. Your campaigns run smarter and faster than competitors. From ₹25K/month.", quickReplies: ["AI SEO", "AI Ad Copy", "AI Content", "Get Quote"] };
@@ -107,16 +107,16 @@ function smartFallback(input: string): { reply: string; quickReplies: string[] }
     return { reply: "Our UI/UX team works in Figma — user research, wireframes, prototypes, and full design systems. We also audit existing products for UX issues. From ₹30K. What are you building?", quickReplies: ["UI/UX Audit", "New Product Design", "Design System", "UX Quote"] };
 
   if (/(contact|talk|human|speak|call|meet|demo|reach|whatsapp)/i.test(t))
-    return { reply: "You can reach us at **hello@techgeekstudio.com** or WhatsApp directly at **+91 93542 23369**. Our team is online 10am–7pm IST, Mon–Sat and typically responds within 30 minutes. Want me to collect your details for a callback?", quickReplies: ["WhatsApp Now", "Request Callback", "Email the Team", "Book a Demo"] };
+    return { reply: "You can reach us at **hello@techgeekstudio.com** or WhatsApp directly at **+91 93542 23369**. Our team is online 10am–7pm IST, Mon–Sat and typically responds within 1 business day. Want me to collect your details for a callback?", quickReplies: ["WhatsApp Now", "Request Callback", "Email the Team", "Book a Demo"] };
 
   if (/(case study|portfolio|result|proof|client|work|examples)/i.test(t))
-    return { reply: "Real results: 340% organic traffic for a healthcare brand, 4.8× ROAS for D2C, 120% lead growth for real estate 📊 — all verified. Check the full portfolio at techgeekstudio.in/portfolio", quickReplies: ["View Portfolio", "SEO Results", "Case Studies", "Book a Call"] };
+    return { reply: "You can inspect selected live work and delivery examples in our portfolio. We are moving toward proof visitors can verify instead of inflated claims. Check it here: https://techgeekstudio.com/portfolio", quickReplies: ["View Portfolio", "SEO Process", "Case Studies", "Book a Call"] };
 
   if (/(free|audit|trial|demo|check|review|analyse)/i.test(t))
     return { reply: "Absolutely! We offer a **free SEO audit**, **Google Ads audit**, or **website performance review** — just share your URL and we send a detailed report within 24 hours. No strings attached. What's your website?", quickReplies: ["Free SEO Audit", "Free Ads Audit", "Website Review", "Get Started"] };
 
   if (/(whatsapp|wa\.me|message)/i.test(t))
-    return { reply: "WhatsApp us directly at **+91 93542 23369** 💬 Our team responds within 30 minutes during business hours (10am–7pm IST).", quickReplies: ["Open WhatsApp", "Leave My Number", "Email Instead"] };
+    return { reply: "WhatsApp us directly at **+91 93542 23369** 💬 Our team responds within 1 business day during business hours (10am–7pm IST).", quickReplies: ["Open WhatsApp", "Leave My Number", "Email Instead"] };
 
   return {
     reply: "That's a great question! I'd love to help with your digital marketing or AI needs — SEO, Google Ads, social media, web design, or custom AI automation. What's your biggest business challenge right now?",
@@ -172,7 +172,7 @@ function mkMsg(role: Message["role"], content: string, extra: Partial<Message> =
 }
 
 const WELCOME: Message = mkMsg("bot",
-  "Hey there! 👋 I'm **Alex** from TechGeekStudio — your AI growth consultant. Whether it's SEO, Google Ads, web design, or cutting-edge AI automation, I'm here to help. What's on your mind?",
+  "Hey there! 👋 I'm **Alex** from TechGeekStudio — your AI growth consultant. Whether it's SEO, Google Ads, web design, or AI-assisted automation, I'm here to help. What's on your mind?",
   { quickReplies: ["I need more website traffic 📈", "Help me get more leads 🎯", "I want to build something 🛠️", "Tell me about AI services 🤖"] }
 );
 
@@ -200,15 +200,14 @@ function reducer(s: State, a: Action): State {
   }
 }
 
-// ─── Lead questions ──────────────────────────────────────────────────────────
+// ─── Lead questions (3-step fast capture) ───────────────────────────────────
 const LEAD_QS: Record<number, string> = {
-  1: "Great! What's your name? 😊",
-  2: "Nice to meet you, {name}! What's your phone number so we can call you?",
-  3: "Got it. And your email address?",
-  4: "Which company or brand do you represent?",
-  5: "What services are you most interested in? (e.g., SEO, Google Ads, Web Design, AI Automation)",
-  6: "Last one — what's your approximate monthly marketing budget? (e.g., ₹15K–₹30K, ₹30K–₹1L, ₹1L+)",
+  1: "Sure! What's your name? 😊",
+  2: "Nice to meet you, {name}! What's your WhatsApp number so we can send you a personalised quote?",
+  3: "And your email address? (We'll send you the details here too)",
 };
+
+const LEAD_STEP_NAMES = ["Your Name", "WhatsApp Number", "Email Address"];
 
 function leadQ(step: number, name: string): string {
   return (LEAD_QS[step] || "").replace("{name}", name || "there");
@@ -225,7 +224,15 @@ function isLeadTrigger(t: string): boolean {
 }
 
 function fmtContent(s: string): string {
-  try { return s.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>"); } catch { return s; }
+  try {
+    return s
+      .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+      .replace(/\*(.*?)\*/g, "<em>$1</em>")
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/(\+91[\s\-]?[0-9]{10}|[0-9]{10})/g, '<a href="tel:$1" style="color:#0AFF9D">$1</a>')
+      .replace(/([a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,})/g, '<a href="mailto:$1" style="color:#0AFF9D">$1</a>')
+      .replace(/\n/g, "<br/>");
+  } catch { return s; }
 }
 
 // ─── Component ────────────────────────────────────────────────────────────────
@@ -319,7 +326,7 @@ export default function ChatWidget() {
   const sendToAI = useCallback(async (text: string) => {
     dispatch({ type: "LOADING", v: true });
     dispatch({ type: "ERROR", v: null });
-    dispatch({ type: "ADD", msg: mkMsg("bot", "...") }); // typing indicator
+    dispatch({ type: "ADD", msg: mkMsg("bot", "...") });
 
     try {
       abortCtrl.current?.abort();
@@ -334,7 +341,6 @@ export default function ChatWidget() {
           history: buildHistory(messages),
         }), MAX_RETRIES));
       } catch (apiErr) {
-        // Graceful fallback — never fail silently
         console.warn("[ChatWidget] API error, using smart fallback:", apiErr instanceof Error ? apiErr.message : apiErr);
         const fb = smartFallback(text);
         dispatch({ type: "REPLACE_LAST_BOT", msg: mkMsg("bot", fb.reply, { quickReplies: fb.quickReplies }) });
@@ -348,7 +354,6 @@ export default function ChatWidget() {
         ? data.quick_replies
         : ["Tell Me More", "Get a Quote", "View Services"];
 
-      // If backend returned its own AI-unavailable fallback, use our smart frontend fallback instead
       if (reply.includes("having a little hiccup") || reply.includes("credit balance")) {
         const fb = smartFallback(text);
         reply = fb.reply;
@@ -359,11 +364,16 @@ export default function ChatWidget() {
       if (soundOn) playBeep();
       if (!isOpen) dispatch({ type: "UNREAD", v: unread + 1 });
 
-      // Trigger lead capture if user shows intent and we haven't started yet
-      if (!data?.lead_captured && isLeadTrigger(text) && leadStep === 0) {
+      // Trigger lead capture: keyword match OR after 3rd user message
+      const userMsgCount = messages.filter(m => m.role === "user").length;
+      if (!data?.lead_captured && leadStep === 0 && (isLeadTrigger(text) || userMsgCount >= 3)) {
         setTimeout(() => {
           dispatch({ type: "LEAD_STEP", v: 1 });
-          dispatch({ type: "ADD", msg: mkMsg("bot", leadQ(1, "")) });
+          dispatch({ type: "ADD", msg: mkMsg("bot",
+            userMsgCount >= 3
+              ? "Before I continue — let me grab your contact details so our team can follow up with a personalised recommendation! 🚀 What's your name?"
+              : leadQ(1, "")
+          )});
         }, 900);
       }
     } catch (err) {
@@ -379,12 +389,13 @@ export default function ChatWidget() {
 
   // ── Handle lead step ────────────────────────────────────────────────────────
   const handleLeadStep = useCallback(async (value: string): Promise<boolean> => {
-    if (leadStep < 1 || leadStep > 6) return false;
-    const keys: (keyof LeadData)[] = ["name", "phone", "email", "company", "services", "budget"];
+    if (leadStep < 1 || leadStep > 3) return false;
+    // 3-step fast capture: name → phone → email
+    const keys: (keyof LeadData)[] = ["name", "phone", "email"];
     const key = keys[leadStep - 1];
     dispatch({ type: "LEAD_DATA", key, val: value });
 
-    if (leadStep < 6) {
+    if (leadStep < 3) {
       const next = leadStep + 1;
       dispatch({ type: "LEAD_STEP", v: next });
       const name = leadStep === 1 ? value : leadData.name;
@@ -392,7 +403,6 @@ export default function ChatWidget() {
       return true;
     }
 
-    // Step 6 complete — submit
     dispatch({ type: "LEAD_STEP", v: 0 });
     setSavingLead(true);
     const final: LeadData = { ...leadData, [key]: value };
@@ -403,10 +413,7 @@ export default function ChatWidget() {
           name: final.name,
           email: final.email,
           phone: final.phone,
-          company: final.company,
-          service_interest: final.services,
-          budget_range: final.budget,
-          message: `Chatbot lead. Interested in: ${final.services}. Budget: ${final.budget}`,
+          message: `Chatbot lead capture. Page: ${typeof window !== "undefined" ? window.location.pathname : "/"}`,
           source_page: typeof window !== "undefined" ? window.location.pathname : "/",
           source_type: "chatbot",
         });
@@ -436,14 +443,12 @@ export default function ChatWidget() {
     dispatch({ type: "ERROR", v: null });
     dispatch({ type: "ADD", msg: mkMsg("user", msg) });
 
-    // WhatsApp shortcut
     if (/^(whatsapp now|open whatsapp)/i.test(msg)) {
       try { window.open(WA_LINK, "_blank", "noopener,noreferrer"); } catch { /* ok */ }
       dispatch({ type: "ADD", msg: mkMsg("bot", "Opening WhatsApp now 💬 — see you there! We're usually online 10am–7pm IST.", { quickReplies: ["Ask Another Question", "View Services", "See Pricing"] }) });
       return;
     }
 
-    // Lead capture flow
     if (leadStep > 0) {
       const handled = await handleLeadStep(msg).catch(e => { console.error(e); return false; });
       if (handled) return;
@@ -470,71 +475,117 @@ export default function ChatWidget() {
     return [];
   })();
 
+  const charsLeft = 500 - input.length;
+
   return (
     <>
-      {/* WhatsApp Float */}
+      {/* ── WhatsApp Float ── */}
       <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="wa-float" aria-label="Chat on WhatsApp">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
         </svg>
-        <span className="wa-label">Chat on WhatsApp</span>
+        <span className="wa-label">WhatsApp Us</span>
       </a>
 
-      {/* Chat Toggle */}
-      <button className="chat-toggle" onClick={() => dispatch({ type: "OPEN", v: !isOpen })} aria-label={isOpen ? "Close chat" : "Open chat"}>
-        {isOpen
-          ? <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-          : <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        }
+      {/* ── Chat Toggle Button ── */}
+      <button
+        className="chat-toggle"
+        onClick={() => dispatch({ type: "OPEN", v: !isOpen })}
+        aria-label={isOpen ? "Close chat" : "Open chat"}
+      >
+        {!isOpen && <span className="chat-toggle-ring" />}
         {!isOpen && unread > 0 && <span className="chat-badge">{unread > 9 ? "9+" : unread}</span>}
+        {isOpen
+          ? <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          : <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        }
       </button>
 
-      {/* Chat Panel */}
+      {/* ── Chat Panel ── */}
       {isOpen && (
         <div className="chat-panel" role="dialog" aria-label="Chat with Alex">
+
           {/* Header */}
           <div className="chat-hdr">
-            <div className="chat-hdr-info">
-              <div className="chat-av">A</div>
-              <div>
-                <div className="chat-hdr-name">Alex — TechGeekStudio</div>
+            <div className="chat-hdr-left">
+              <div className="chat-av-wrap">
+                <div className="chat-av">A</div>
+                <span className="av-ring" />
+              </div>
+              <div className="chat-hdr-info">
+                <div className="chat-hdr-name">Alex <span className="chat-hdr-badge">AI</span></div>
+                <div className="chat-hdr-org">TechGeekStudio Assistant</div>
                 <div className="chat-hdr-status">
                   <span className={`dot ${online ? "dot--on" : "dot--off"}`} />
-                  {online ? "Online · Replies in seconds" : "Offline — smart mode active"}
+                  <span>{online ? "Online · Replies in seconds" : "Offline — smart mode active"}</span>
                 </div>
               </div>
             </div>
             <div className="chat-hdr-acts">
-              <button onClick={() => dispatch({ type: "SOUND" })} title={soundOn ? "Mute sounds" : "Enable sounds"} className="hdr-btn">{soundOn ? "🔔" : "🔕"}</button>
-              <button onClick={clearChat} title="Clear chat" className="hdr-btn">🗑️</button>
-              <button onClick={() => dispatch({ type: "OPEN", v: false })} title="Close" className="hdr-btn">✕</button>
+              <button onClick={() => dispatch({ type: "SOUND" })} title={soundOn ? "Mute" : "Unmute"} className="hdr-btn">
+                {soundOn
+                  ? <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                  : <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+                }
+              </button>
+              <button onClick={clearChat} title="Clear chat" className="hdr-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+              </button>
+              <button onClick={() => dispatch({ type: "OPEN", v: false })} title="Close" className="hdr-btn hdr-btn--close">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
             </div>
           </div>
 
+          {/* Lead capture progress bar */}
+          {leadStep > 0 && (
+            <div className="lead-prog">
+              <div className="lead-prog-track">
+                <div className="lead-prog-fill" style={{ width: `${(leadStep / 3) * 100}%` }} />
+              </div>
+              <div className="lead-prog-label">
+                <span>Step {leadStep} of 3</span>
+                <span className="lead-prog-step">{LEAD_STEP_NAMES[leadStep - 1]}</span>
+              </div>
+            </div>
+          )}
+
           {/* Banners */}
-          {!online && <div className="chat-banner chat-banner--warn">📶 You&apos;re offline — smart mode active, answers may vary.</div>}
+          {!online && (
+            <div className="chat-banner chat-banner--warn">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M1 6s3-4 11-4 11 4 11 4"/><path d="M5 10s2.5-3 7-3 7 3 7 3"/><path d="M9 14s1.5-2 3-2 3 2 3 2"/><circle cx="12" cy="18" r="1"/></svg>
+              Offline — smart mode active
+            </div>
+          )}
           {error && (
             <div className="chat-banner chat-banner--err">
-              ⚠️ {error}
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              {error}
               <button onClick={() => dispatch({ type: "ERROR", v: null })} className="banner-x">✕</button>
             </div>
           )}
 
           {/* Messages */}
           <div className="chat-msgs">
-            {messages.map(msg => (
-              <div key={msg.id} className={`chat-row chat-row--${msg.role}`}>
-                {msg.role === "bot" && <div className="chat-av chat-av--sm">A</div>}
-                <div className="chat-bwrap">
+            {messages.map((msg, idx) => (
+              <div
+                key={msg.id}
+                className={`msg msg--${msg.role}`}
+                style={{ animationDelay: `${Math.min(idx * 0.04, 0.3)}s` }}
+              >
+                {msg.role === "bot" && (
+                  <div className="msg-av">A</div>
+                )}
+                <div className="msg-body">
                   <div
-                    className={`chat-bubble${msg.isError ? " chat-bubble--err" : ""}${msg.content === "..." ? " chat-bubble--typing" : ""}`}
+                    className={`msg-bubble${msg.isError ? " msg-bubble--err" : ""}${msg.content === "..." ? " msg-bubble--typing" : ""}`}
                     dangerouslySetInnerHTML={{
                       __html: msg.content === "..."
                         ? "<span class='tdots'><span/><span/><span/></span>"
                         : fmtContent(msg.content)
                     }}
                   />
-                  <span className="chat-ts">{formatTime(msg.time instanceof Date ? msg.time : new Date(msg.time))}</span>
+                  <span className="msg-time">{formatTime(msg.time instanceof Date ? msg.time : new Date(msg.time))}</span>
                   {msg.isError && msg.retryText && (
                     <button className="retry-btn" onClick={() => handleSend(msg.retryText)}>↺ Retry</button>
                   )}
@@ -553,133 +604,182 @@ export default function ChatWidget() {
               </div>
             )}
 
-            {/* Lead saving indicator */}
+            {/* Lead saving */}
             {savingLead && (
-              <div className="chat-row chat-row--bot">
-                <div className="chat-av chat-av--sm">A</div>
-                <div className="chat-bwrap">
-                  <div className="chat-bubble">Saving your details securely… ⏳</div>
+              <div className="msg msg--bot">
+                <div className="msg-av">A</div>
+                <div className="msg-body">
+                  <div className="msg-bubble">
+                    <span className="saving-dots">
+                      <span className="saving-spinner" />
+                      Saving your details securely…
+                    </span>
+                  </div>
                 </div>
               </div>
             )}
             <div ref={bottomRef} style={{ height: 1 }} />
           </div>
 
-          {/* Input bar */}
-          <div className="chat-input-bar">
-            <input
-              ref={inputRef}
-              className="chat-input"
-              value={input}
-              onChange={e => setInput(e.target.value)}
-              onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleSend(); } }}
-              placeholder={leadStep > 0 ? "Type your answer…" : "Ask me anything…"}
-              disabled={isLoading}
-              maxLength={500}
-              autoComplete="off"
-            />
-            <button
-              className="chat-send"
-              onClick={() => handleSend()}
-              disabled={isLoading || !input.trim()}
-              aria-label="Send message"
-            >
-              {isLoading
-                ? <span className="send-spin" />
-                : <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-              }
-            </button>
-          </div>
+          {/* Input + Footer */}
+          <div className="chat-footer-wrap">
+            <div className="chat-input-pill">
+              <input
+                ref={inputRef}
+                className="chat-input"
+                value={input}
+                onChange={e => setInput(e.target.value)}
+                onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleSend(); } }}
+                placeholder={leadStep > 0 ? "Type your answer…" : "Ask me anything…"}
+                disabled={isLoading}
+                maxLength={500}
+                autoComplete="off"
+              />
+              {charsLeft <= 100 && (
+                <span className="char-count" style={{ color: charsLeft <= 20 ? "#FF3CAC" : "rgba(139,139,174,0.6)" }}>
+                  {charsLeft}
+                </span>
+              )}
+              <button
+                className="chat-send"
+                onClick={() => handleSend()}
+                disabled={isLoading || !input.trim()}
+                aria-label="Send message"
+              >
+                {isLoading
+                  ? <span className="send-spin" />
+                  : <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                }
+              </button>
+            </div>
 
-          <div className="chat-foot">
-            Powered by TechGeekStudio AI ·{" "}
-            <a href={WA_LINK} target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
+            <div className="chat-foot">
+              <span className="chat-foot-ai">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                GROQ AI
+              </span>
+              <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="chat-foot-wa">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                WhatsApp Us
+              </a>
+            </div>
           </div>
         </div>
       )}
 
       <style>{`
-        /* ─── Floating Buttons ───────────────────────────────────────────── */
-        .wa-float{position:fixed;bottom:96px;right:24px;z-index:9998;display:flex;align-items:center;gap:10px;background:#25D366;color:#fff;border-radius:50px;padding:12px 16px;text-decoration:none;font-size:.82rem;font-weight:600;box-shadow:0 4px 20px rgba(37,211,102,.45);transition:all .3s cubic-bezier(.34,1.56,.64,1);overflow:hidden;max-width:52px;}
-        .wa-float:hover{max-width:240px;box-shadow:0 6px 28px rgba(37,211,102,.55);}
-        .wa-label{white-space:nowrap;opacity:0;transition:opacity .2s .1s;}
+        /* ─── WhatsApp Float ─────────────────────────────────────────────── */
+        .wa-float{position:fixed;bottom:96px;right:24px;z-index:9998;display:flex;align-items:center;gap:8px;background:#25D366;color:#fff;border-radius:50px;padding:11px 14px;text-decoration:none;font-size:.8rem;font-weight:600;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:all .3s cubic-bezier(.34,1.56,.64,1);overflow:hidden;max-width:44px;}
+        .wa-float:hover{max-width:180px;box-shadow:0 6px 28px rgba(37,211,102,.5);}
+        .wa-label{white-space:nowrap;opacity:0;transition:opacity .2s .1s;font-size:.78rem;}
         .wa-float:hover .wa-label{opacity:1;}
-        .chat-toggle{position:fixed;bottom:24px;right:24px;z-index:9999;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#7B2FFF,#0AFF9D);border:none;cursor:pointer;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(123,47,255,.5);transition:transform .2s,box-shadow .2s;}
-        .chat-toggle:hover{transform:scale(1.08);box-shadow:0 6px 32px rgba(123,47,255,.6);}
-        .chat-badge{position:absolute;top:-4px;right:-4px;background:#FF3CAC;color:#fff;width:20px;height:20px;border-radius:50%;font-size:.65rem;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #0D0D1F;}
+
+        /* ─── Chat Toggle ────────────────────────────────────────────────── */
+        .chat-toggle{position:fixed;bottom:24px;right:24px;z-index:9999;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#7B2FFF,#0AFF9D);border:none;cursor:pointer;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(123,47,255,.55),0 0 0 0 rgba(10,255,157,.4);transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s;}
+        .chat-toggle:hover{transform:scale(1.1);box-shadow:0 6px 32px rgba(123,47,255,.65),0 0 0 0 rgba(10,255,157,.4);}
+        .chat-toggle-ring{position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(10,255,157,.3);animation:chat-ring-out 2.5s ease-out infinite;}
+        @keyframes chat-ring-out{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.55);opacity:0}}
+        .chat-badge{position:absolute;top:-5px;right:-5px;background:#FF3CAC;color:#fff;width:20px;height:20px;border-radius:50%;font-size:.62rem;font-weight:800;display:flex;align-items:center;justify-content:center;border:2.5px solid #0D0D1F;animation:badge-pop .3s cubic-bezier(.34,1.56,.64,1);}
+        @keyframes badge-pop{from{transform:scale(0)}to{transform:scale(1)}}
 
         /* ─── Panel ──────────────────────────────────────────────────────── */
-        .chat-panel{position:fixed;bottom:96px;right:24px;z-index:9997;width:380px;max-height:580px;background:#13132a;border:1px solid rgba(123,47,255,.35);border-radius:20px;display:flex;flex-direction:column;box-shadow:0 8px 48px rgba(0,0,0,.5);animation:chatIn .28s cubic-bezier(.34,1.56,.64,1);overflow:hidden;}
-        @keyframes chatIn{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+        .chat-panel{position:fixed;bottom:96px;right:24px;z-index:9997;width:420px;max-height:610px;background:rgba(7,7,18,.97);border:1px solid rgba(10,255,157,.12);border-radius:24px;display:flex;flex-direction:column;box-shadow:0 24px 80px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.04),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(24px);animation:chat-slide-up .35s cubic-bezier(.34,1.56,.64,1);overflow:hidden;}
+        @keyframes chat-slide-up{from{opacity:0;transform:translateY(20px) scale(.95)}to{opacity:1;transform:none}}
 
         /* ─── Header ─────────────────────────────────────────────────────── */
-        .chat-hdr{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;background:rgba(123,47,255,.1);border-bottom:1px solid rgba(123,47,255,.2);}
-        .chat-hdr-info{display:flex;align-items:center;gap:10px;}
-        .chat-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#7B2FFF,#0AFF9D);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem;color:#fff;flex-shrink:0;}
-        .chat-av--sm{width:28px;height:28px;font-size:.7rem;}
-        .chat-hdr-name{font-weight:700;font-size:.87rem;color:#F0F0FF;}
-        .chat-hdr-status{font-size:.7rem;color:#8B8BAE;display:flex;align-items:center;gap:5px;margin-top:2px;}
-        .dot{width:7px;height:7px;border-radius:50%;}
-        .dot--on{background:#0AFF9D;box-shadow:0 0 5px #0AFF9D;}
+        .chat-hdr{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 12px;background:linear-gradient(180deg,rgba(123,47,255,.1) 0%,transparent 100%);border-bottom:1px solid rgba(255,255,255,.06);}
+        .chat-hdr-left{display:flex;align-items:center;gap:11px;}
+        .chat-av-wrap{position:relative;flex-shrink:0;}
+        .chat-av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#7B2FFF,#0AFF9D);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem;color:#fff;}
+        .av-ring{position:absolute;inset:-3px;border-radius:50%;border:2px solid transparent;background:linear-gradient(rgba(7,7,18,0),rgba(7,7,18,0)) padding-box,linear-gradient(135deg,rgba(10,255,157,.7),rgba(123,47,255,.7)) border-box;animation:av-ring-pulse 3s ease-in-out infinite;}
+        @keyframes av-ring-pulse{0%,100%{opacity:1}50%{opacity:.4}}
+        .chat-hdr-info{display:flex;flex-direction:column;gap:1px;}
+        .chat-hdr-name{font-weight:700;font-size:.88rem;color:#F0F0FF;display:flex;align-items:center;gap:6px;}
+        .chat-hdr-badge{background:linear-gradient(135deg,#7B2FFF,#0AFF9D);color:#fff;font-size:.5rem;font-weight:800;padding:1px 6px;border-radius:100px;letter-spacing:.06em;}
+        .chat-hdr-org{font-size:.68rem;color:rgba(139,139,174,.7);margin-bottom:2px;}
+        .chat-hdr-status{font-size:.68rem;color:#8B8BAE;display:flex;align-items:center;gap:5px;}
+        .dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+        .dot--on{background:#0AFF9D;box-shadow:0 0 5px rgba(10,255,157,.8);animation:dot-blink 2.5s ease-in-out infinite;}
+        @keyframes dot-blink{0%,100%{opacity:1}50%{opacity:.5}}
         .dot--off{background:#ff6060;}
-        .chat-hdr-acts{display:flex;gap:3px;}
-        .hdr-btn{background:transparent;border:none;cursor:pointer;font-size:.88rem;padding:5px 6px;border-radius:6px;color:#8B8BAE;transition:background .2s;}
-        .hdr-btn:hover{background:rgba(255,255,255,.06);}
+        .chat-hdr-acts{display:flex;gap:2px;}
+        .hdr-btn{background:transparent;border:none;cursor:pointer;color:rgba(139,139,174,.7);padding:6px 7px;border-radius:8px;transition:all .2s;display:flex;align-items:center;justify-content:center;}
+        .hdr-btn:hover{background:rgba(255,255,255,.06);color:var(--color-text-primary,#F0F0FF);}
+        .hdr-btn--close:hover{background:rgba(255,96,96,.12);color:#ff6060;}
+
+        /* ─── Lead Progress ───────────────────────────────────────────────── */
+        .lead-prog{padding:8px 16px 6px;background:rgba(123,47,255,.05);border-bottom:1px solid rgba(123,47,255,.1);}
+        .lead-prog-track{height:3px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden;margin-bottom:5px;}
+        .lead-prog-fill{height:100%;background:linear-gradient(90deg,#7B2FFF,#0AFF9D);border-radius:3px;transition:width .4s cubic-bezier(.4,0,.2,1);}
+        .lead-prog-label{display:flex;justify-content:space-between;font-size:.65rem;color:rgba(139,139,174,.65);}
+        .lead-prog-step{color:rgba(10,255,157,.8);font-weight:600;}
 
         /* ─── Banners ─────────────────────────────────────────────────────── */
-        .chat-banner{padding:7px 14px;font-size:.74rem;display:flex;align-items:center;justify-content:space-between;gap:8px;}
-        .chat-banner--warn{background:rgba(255,180,0,.1);color:#FFB400;border-bottom:1px solid rgba(255,180,0,.15);}
-        .chat-banner--err{background:rgba(255,60,60,.1);color:#ff8080;border-bottom:1px solid rgba(255,60,60,.15);}
-        .banner-x{background:transparent;border:none;cursor:pointer;color:inherit;font-size:.85rem;flex-shrink:0;}
+        .chat-banner{padding:6px 14px;font-size:.72rem;display:flex;align-items:center;gap:7px;}
+        .chat-banner--warn{background:rgba(255,180,0,.07);color:#FFB400;border-bottom:1px solid rgba(255,180,0,.12);}
+        .chat-banner--err{background:rgba(255,60,60,.07);color:#ff8080;border-bottom:1px solid rgba(255,60,60,.12);}
+        .banner-x{background:transparent;border:none;cursor:pointer;color:inherit;font-size:.8rem;margin-left:auto;flex-shrink:0;}
 
         /* ─── Messages ───────────────────────────────────────────────────── */
-        .chat-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:11px;}
+        .chat-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;}
         .chat-msgs::-webkit-scrollbar{width:3px;}
-        .chat-msgs::-webkit-scrollbar-thumb{background:rgba(123,47,255,.3);border-radius:3px;}
-        .chat-row{display:flex;gap:8px;align-items:flex-end;}
-        .chat-row--user{flex-direction:row-reverse;}
-        .chat-bwrap{display:flex;flex-direction:column;gap:3px;max-width:78%;}
-        .chat-row--user .chat-bwrap{align-items:flex-end;}
-        .chat-bubble{padding:10px 13px;border-radius:14px;font-size:.84rem;line-height:1.6;word-break:break-word;background:rgba(255,255,255,.05);color:#E0E0F0;border:1px solid rgba(255,255,255,.06);}
-        .chat-row--user .chat-bubble{background:linear-gradient(135deg,#7B2FFF,#5B1FDF);color:#fff;border-color:transparent;}
-        .chat-bubble--err{border-color:rgba(255,60,60,.3)!important;background:rgba(255,60,60,.05)!important;}
-        .chat-ts{font-size:.64rem;color:rgba(139,139,174,.65);padding:0 3px;}
-        .retry-btn{font-size:.7rem;color:#7B2FFF;background:transparent;border:1px solid rgba(123,47,255,.3);border-radius:4px;padding:2px 8px;cursor:pointer;margin-top:2px;}
+        .chat-msgs::-webkit-scrollbar-thumb{background:rgba(123,47,255,.25);border-radius:3px;}
+        .msg{display:flex;gap:8px;align-items:flex-end;animation:msg-in .25s cubic-bezier(.4,0,.2,1) both;}
+        @keyframes msg-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+        .msg--user{flex-direction:row-reverse;}
+        .msg-av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#7B2FFF,#0AFF9D);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.68rem;color:#fff;flex-shrink:0;}
+        .msg-body{display:flex;flex-direction:column;gap:3px;max-width:78%;}
+        .msg--user .msg-body{align-items:flex-end;}
+        .msg-bubble{padding:10px 13px;border-radius:4px 16px 16px 16px;font-size:.84rem;line-height:1.65;word-break:break-word;background:rgba(255,255,255,.04);color:#E0E0F0;border:1px solid rgba(255,255,255,.07);border-left:3px solid rgba(10,255,157,.35);}
+        .msg--user .msg-bubble{background:linear-gradient(135deg,#7B2FFF,#5518E6);color:#fff;border:none;border-radius:16px 4px 16px 16px;}
+        .msg-bubble--err{border-color:rgba(255,60,60,.3)!important;background:rgba(255,60,60,.05)!important;}
+        .msg-time{font-size:.62rem;color:rgba(139,139,174,.5);padding:0 3px;}
+        .retry-btn{font-size:.68rem;color:#7B2FFF;background:transparent;border:1px solid rgba(123,47,255,.3);border-radius:4px;padding:2px 8px;cursor:pointer;margin-top:2px;}
 
         /* ─── Typing animation ───────────────────────────────────────────── */
-        .chat-bubble--typing{min-width:46px;}
-        .tdots{display:flex;gap:3px;align-items:center;justify-content:center;height:14px;}
-        .tdots span{width:5px;height:5px;border-radius:50%;background:#7B2FFF;animation:tdot 1.2s infinite;}
-        .tdots span:nth-child(2){animation-delay:.2s;}
-        .tdots span:nth-child(3){animation-delay:.4s;}
-        @keyframes tdot{0%,80%,100%{transform:scale(.6);opacity:.4}40%{transform:scale(1);opacity:1}}
+        .msg-bubble--typing{min-width:50px;border-left-color:rgba(123,47,255,.4);}
+        .tdots{display:flex;gap:4px;align-items:center;justify-content:center;height:14px;}
+        .tdots span{width:5px;height:5px;border-radius:50%;background:#7B2FFF;animation:tdot 1.2s ease-in-out infinite;}
+        .tdots span:nth-child(2){animation-delay:.18s;}
+        .tdots span:nth-child(3){animation-delay:.36s;}
+        @keyframes tdot{0%,80%,100%{transform:scale(.55);opacity:.35}40%{transform:scale(1);opacity:1}}
+
+        /* ─── Saving dots ─────────────────────────────────────────────────── */
+        .saving-dots{display:flex;align-items:center;gap:8px;}
+        .saving-spinner{width:12px;height:12px;border:1.5px solid rgba(10,255,157,.2);border-top-color:#0AFF9D;border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0;}
+        @keyframes spin{to{transform:rotate(360deg)}}
 
         /* ─── Quick replies ───────────────────────────────────────────────── */
         .qrs{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 4px;}
-        .qr{padding:6px 12px;border-radius:20px;font-size:.74rem;cursor:pointer;background:rgba(123,47,255,.12);color:#0AFF9D;border:1px solid rgba(10,255,157,.25);transition:all .2s;white-space:nowrap;}
-        .qr:hover:not(:disabled){background:rgba(10,255,157,.1);border-color:#0AFF9D;}
-        .qr:disabled{opacity:.5;cursor:not-allowed;}
+        .qr{padding:6px 13px;border-radius:100px;font-size:.73rem;cursor:pointer;background:rgba(10,255,157,.05);color:rgba(10,255,157,.9);border:1px solid rgba(10,255,157,.2);transition:all .2s;white-space:nowrap;}
+        .qr:hover:not(:disabled){background:rgba(10,255,157,.12);border-color:rgba(10,255,157,.5);transform:translateY(-1px);}
+        .qr:disabled{opacity:.45;cursor:not-allowed;}
 
-        /* ─── Input ───────────────────────────────────────────────────────── */
-        .chat-input-bar{display:flex;gap:8px;padding:11px 14px;border-top:1px solid rgba(123,47,255,.2);background:rgba(0,0,0,.18);}
-        .chat-input{flex:1;background:rgba(255,255,255,.05);border:1px solid rgba(123,47,255,.25);border-radius:12px;padding:9px 13px;font-size:.84rem;color:#F0F0FF;outline:none;transition:border .2s;}
-        .chat-input:focus{border-color:rgba(123,47,255,.6);}
-        .chat-input::placeholder{color:rgba(139,139,174,.55);}
+        /* ─── Footer + Input ──────────────────────────────────────────────── */
+        .chat-footer-wrap{padding:10px 12px 12px;border-top:1px solid rgba(255,255,255,.05);background:rgba(0,0,0,.2);}
+        .chat-input-pill{display:flex;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(123,47,255,.25);border-radius:100px;padding:5px 5px 5px 14px;gap:8px;transition:border-color .2s,box-shadow .2s;margin-bottom:8px;}
+        .chat-input-pill:focus-within{border-color:rgba(10,255,157,.45);box-shadow:0 0 0 3px rgba(10,255,157,.06);}
+        .chat-input{flex:1;background:transparent;border:none;outline:none;font-size:.84rem;color:#F0F0FF;min-width:0;}
+        .chat-input::placeholder{color:rgba(139,139,174,.5);}
         .chat-input:disabled{opacity:.6;}
-        .chat-send{width:40px;height:40px;border-radius:50%;border:none;background:linear-gradient(135deg,#7B2FFF,#0AFF9D);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .2s,opacity .2s;flex-shrink:0;}
-        .chat-send:hover:not(:disabled){transform:scale(1.08);}
+        .char-count{font-size:.62rem;flex-shrink:0;transition:color .2s;}
+        .chat-send{width:34px;height:34px;border-radius:50%;border:none;background:linear-gradient(135deg,#7B2FFF,#0AFF9D);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .2s,opacity .2s;flex-shrink:0;}
+        .chat-send:hover:not(:disabled){transform:scale(1.1);}
         .chat-send:disabled{opacity:.4;cursor:not-allowed;}
-        .send-spin{width:15px;height:15px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;}
-        @keyframes spin{to{transform:rotate(360deg)}}
+        .send-spin{width:13px;height:13px;border:1.5px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;}
 
-        /* ─── Footer ─────────────────────────────────────────────────────── */
-        .chat-foot{text-align:center;font-size:.64rem;color:rgba(139,139,174,.45);padding:6px 14px;}
-        .chat-foot a{color:#25D366;text-decoration:none;}
+        .chat-foot{display:flex;align-items:center;justify-content:space-between;padding:0 2px;}
+        .chat-foot-ai{display:flex;align-items:center;gap:4px;font-size:.62rem;color:rgba(10,255,157,.5);font-weight:700;}
+        .chat-foot-wa{display:flex;align-items:center;gap:4px;font-size:.62rem;color:rgba(37,211,102,.7);text-decoration:none;font-weight:600;transition:color .2s;}
+        .chat-foot-wa:hover{color:#25D366;}
+
+        /* ─── Code in bubbles ─────────────────────────────────────────────── */
+        .msg-bubble code{background:rgba(123,47,255,.15);border:1px solid rgba(123,47,255,.2);border-radius:4px;padding:1px 5px;font-size:.78rem;font-family:monospace;}
 
         /* ─── Mobile ─────────────────────────────────────────────────────── */
         @media(max-width:480px){
-          .chat-panel{width:calc(100vw - 16px);right:8px;bottom:76px;border-radius:16px;max-height:calc(100dvh - 100px);}
-          .wa-float{bottom:140px;right:10px;max-width:52px;}
+          .chat-panel{width:calc(100vw - 16px);right:8px;bottom:76px;border-radius:18px;max-height:calc(100dvh - 100px);}
+          .wa-float{bottom:140px;right:10px;max-width:44px;}
           .wa-label{display:none;}
           .chat-toggle{right:10px;bottom:12px;width:52px;height:52px;}
         }

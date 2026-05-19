@@ -34,53 +34,65 @@ interface LogEntry {
 // ─── Constants ────────────────────────────────────────────────────────────────
 
 const SCHEDULE_LABELS: Record<string, string> = {
-  every_5min: "Every 5 min",
+  every_5min:  "Every 5 min",
   every_30min: "Every 30 min",
-  hourly: "Hourly",
-  every_6h: "Every 6h",
-  daily: "Daily",
-  weekly: "Weekly",
+  hourly:      "Hourly",
+  every_6h:    "Every 6h",
+  daily:       "Daily",
+  weekly:      "Weekly",
 };
 
 const STATUS_COLOR: Record<string, string> = {
   success: "#0AFF9D",
-  failed: "#FF3CAC",
+  failed:  "#FF3CAC",
   running: "#7B2FFF",
   skipped: "#8888AA",
 };
 
 const LEVEL_COLOR: Record<string, string> = {
-  info: "#8888AA",
+  info:    "#8888AA",
   success: "#0AFF9D",
   warning: "#FF9D00",
-  error: "#FF3CAC",
+  error:   "#FF3CAC",
 };
 
 const CATEGORY_ICON: Record<string, string> = {
-  leads: "🎯",
-  content: "📝",
-  finance: "💰",
-  analytics: "📊",
-  seo: "🔍",
-  social: "📱",
+  sales:              "🎯",
+  content:            "📝",
+  finance:            "💰",
+  operations:         "📊",
+  seo:                "🔍",
+  marketing:          "📱",
+  support:            "💬",
+  account_management: "👥",
 };
 
 // ─── Agent Config Schema ──────────────────────────────────────────────────────
 // Defines which fields are configurable per agent key, their labels, types, and constraints.
+// boolean type renders as a labelled checkbox toggle.
 
-type FieldType = "number" | "email" | "tel" | "text";
-interface FieldDef { key: string; label: string; type: FieldType; min?: number; max?: number; hint?: string; placeholder?: string }
+type FieldType = "number" | "email" | "tel" | "text" | "boolean";
+interface FieldDef {
+  key:         string;
+  label:       string;
+  type:        FieldType;
+  min?:        number;
+  max?:        number;
+  hint?:       string;
+  placeholder?: string;
+  boolDefault?: boolean; // default value for boolean fields
+}
 
 const AGENT_CONFIG_SCHEMA: Record<string, FieldDef[]> = {
+  // ── Original 8 agents ───────────────────────────────────────────────────────
   lead_nurture: [
-    { key: "delay_hours_min", label: "Min delay before first nurture email (hours)", type: "number", min: 0, max: 72, placeholder: "2" },
+    { key: "delay_hours_min", label: "Min delay before first nurture email (hours)", type: "number", min: 0, max: 72,  placeholder: "2" },
     { key: "delay_hours_max", label: "Max delay before first nurture email (hours)", type: "number", min: 1, max: 168, placeholder: "12" },
     { key: "max_per_run",     label: "Max leads to nurture per run",                 type: "number", min: 1, max: 100, placeholder: "20" },
   ],
   stale_lead_reactivation: [
-    { key: "stale_days_min", label: "Min days of inactivity before reactivation", type: "number", min: 1, max: 90, placeholder: "7" },
-    { key: "stale_days_max", label: "Max days of inactivity before reactivation", type: "number", min: 7, max: 365, placeholder: "30" },
-    { key: "max_per_run",    label: "Max leads to reactivate per run",             type: "number", min: 1, max: 50, placeholder: "15" },
+    { key: "stale_days", label: "Days of inactivity before reactivation attempt", type: "number", min: 7, max: 90, placeholder: "21" },
+    { key: "max_per_run", label: "Max leads to reactivate per run",                type: "number", min: 1, max: 50, placeholder: "15" },
   ],
   weekly_analytics: [
     { key: "report_email", label: "Weekly analytics report recipient", type: "email", placeholder: "you@techgeekstudio.com" },
@@ -97,7 +109,129 @@ const AGENT_CONFIG_SCHEMA: Record<string, FieldDef[]> = {
   content_scheduler: [
     { key: "max_per_run", label: "Max posts to schedule per run", type: "number", min: 1, max: 50, placeholder: "10" },
   ],
-  invoice_collection: [], // day thresholds are hardcoded — no user-configurable fields
+  invoice_collection: [], // thresholds are hardcoded — no user-configurable fields
+
+  // ── AGENT-01: Lead Qualifier ────────────────────────────────────────────────
+  lead_qualifier: [
+    { key: "delay_min",   label: "Min minutes after lead creation before qualifying", type: "number", min: 0, max: 60,  placeholder: "1" },
+    { key: "max_per_run", label: "Max leads to qualify per run",                      type: "number", min: 1, max: 50,  placeholder: "15" },
+  ],
+
+  // ── AGENT-02: Proposal Generator ───────────────────────────────────────────
+  proposal_generator: [
+    { key: "auto_send",   label: "Auto-send proposals (otherwise saved as drafts)", type: "boolean", boolDefault: false },
+    { key: "max_per_run", label: "Max proposals to generate per run",               type: "number", min: 1, max: 20,  placeholder: "5" },
+  ],
+
+  // ── AGENT-03: Follow-Up Sequencer ──────────────────────────────────────────
+  follow_up_sequencer: [
+    { key: "use_whatsapp",    label: "Send WhatsApp messages (D+3 and later)",     type: "boolean", boolDefault: true },
+    { key: "max_per_run",     label: "Max follow-ups to send per run",             type: "number", min: 1, max: 100, placeholder: "30" },
+    { key: "pause_statuses",  label: "Pause sequence for leads in these statuses", type: "text",   placeholder: "won,lost,spam", hint: "Comma-separated lead statuses" },
+  ],
+
+  // ── AGENT-04: WhatsApp AI Responder ────────────────────────────────────────
+  whatsapp_ai: [
+    { key: "max_per_run",          label: "Max catch-up replies to send per run",      type: "number", min: 1, max: 50, placeholder: "20" },
+    { key: "response_delay_min",   label: "Min delay before auto-reply (minutes)",     type: "number", min: 0, max: 60, placeholder: "0" },
+  ],
+
+  // ── AGENT-05: Monthly Client Report ────────────────────────────────────────
+  client_report: [
+    { key: "report_email",   label: "CC email for all client reports",                type: "email",   placeholder: "you@techgeekstudio.com" },
+    { key: "send_to_client", label: "Auto-send reports directly to clients",          type: "boolean", boolDefault: false, hint: "When off, reports are sent only to the CC email" },
+    { key: "max_clients",    label: "Max clients to report on per run",               type: "number",  min: 1, max: 100, placeholder: "25" },
+  ],
+
+  // ── AGENT-06: Renewal Intelligence ─────────────────────────────────────────
+  renewal_intelligence: [
+    { key: "alert_days_before",  label: "Days before expiry to start outreach",         type: "number",  min: 7, max: 90,  placeholder: "45" },
+    { key: "auto_draft_invoice", label: "Auto-draft renewal invoices",                   type: "boolean", boolDefault: true },
+    { key: "use_whatsapp",       label: "Send WhatsApp renewal reminders",               type: "boolean", boolDefault: true },
+  ],
+
+  // ── AGENT-07: Newsletter Composer ──────────────────────────────────────────
+  newsletter_composer: [
+    { key: "newsletter_name",  label: "Newsletter name (appears in subject line)", type: "text",    placeholder: "Growth Dispatch" },
+    { key: "blogs_to_feature", label: "Number of blog posts to feature",           type: "number",  min: 1, max: 10,  placeholder: "3" },
+    { key: "auto_send",        label: "Auto-send newsletter (otherwise draft)",    type: "boolean", boolDefault: false },
+  ],
+
+  // ── AGENT-08: Competitor Intelligence ──────────────────────────────────────
+  competitor_intel: [
+    { key: "competitors",      label: "Competitor domains to monitor",        type: "text",  placeholder: "competitor1.com,competitor2.com", hint: "Comma-separated — leave blank for defaults" },
+    { key: "max_competitors",  label: "Max competitors to analyse per run",   type: "number", min: 1, max: 10, placeholder: "5" },
+    { key: "report_email",     label: "Competitor brief recipient email",     type: "email", placeholder: "you@techgeekstudio.com" },
+  ],
+
+  // ── AGENT-09: Social Scheduler ─────────────────────────────────────────────
+  social_scheduler: [
+    { key: "platforms",      label: "Active platforms",                       type: "text",    placeholder: "instagram,linkedin,twitter", hint: "Comma-separated" },
+    { key: "posts_per_run",  label: "Max posts to schedule per run",          type: "number",  min: 1, max: 30, placeholder: "10" },
+    { key: "auto_generate",  label: "Auto-generate drafts for new blogs",     type: "boolean", boolDefault: true },
+  ],
+
+  // ── AGENT-10: Ad Copy Generator ────────────────────────────────────────────
+  ad_copy_generator: [
+    { key: "landing_page_url",   label: "Landing page URL for ad copy context",  type: "text",   placeholder: "https://techgeekstudio.com" },
+    { key: "campaign_objective", label: "Campaign objective",                    type: "text",   placeholder: "leads", hint: "e.g. leads, sales, awareness" },
+    { key: "target_industry",    label: "Target industry",                       type: "text",   placeholder: "digital marketing" },
+    { key: "google_variants",    label: "Number of Google Ads variants to write", type: "number", min: 1, max: 10, placeholder: "5" },
+    { key: "meta_variants",      label: "Number of Meta Ads variants to write",   type: "number", min: 1, max: 10, placeholder: "3" },
+    { key: "report_email",       label: "Ad copy report recipient email",         type: "email",  placeholder: "you@techgeekstudio.com" },
+  ],
+
+  // ── AGENT-11: Client Health Monitor ────────────────────────────────────────
+  client_health: [
+    { key: "healthy_threshold", label: "Score threshold for 'healthy' status",   type: "number",  min: 50, max: 100, placeholder: "70", hint: "0–100 score" },
+    { key: "atrisk_threshold",  label: "Score threshold for 'at risk' status",   type: "number",  min: 10, max: 70,  placeholder: "40", hint: "Below this = at risk" },
+    { key: "alert_email",       label: "Alert email for at-risk clients",         type: "email",   placeholder: "you@techgeekstudio.com" },
+    { key: "auto_reengage",     label: "Auto-send re-engagement emails",          type: "boolean", boolDefault: true },
+  ],
+
+  // ── AGENT-12: Support Ticket Classifier ────────────────────────────────────
+  support_classifier: [
+    { key: "alert_critical", label: "Send immediate alert for critical queries", type: "boolean", boolDefault: true },
+    { key: "max_per_run",    label: "Max conversations to classify per run",     type: "number",  min: 1, max: 100, placeholder: "30" },
+  ],
+
+  // ── AGENT-13: Blog Quality Gate ────────────────────────────────────────────
+  blog_quality: [
+    { key: "pass_threshold", label: "Minimum quality score to allow publishing", type: "number",  min: 30, max: 100, placeholder: "60", hint: "0–100 composite score across 8 dimensions" },
+    { key: "auto_fix",       label: "Auto-fix minor issues (excerpt, meta)",     type: "boolean", boolDefault: true },
+    { key: "max_per_run",    label: "Max blogs to audit per run",                type: "number",  min: 1, max: 30, placeholder: "10" },
+  ],
+
+  // ── AGENT-14: Image SEO Agent ───────────────────────────────────────────────
+  image_seo: [
+    { key: "max_per_run", label: "Max images to optimise per run", type: "number", min: 1, max: 50, placeholder: "20" },
+  ],
+
+  // ── AGENT-15: Invoice Intelligence ─────────────────────────────────────────
+  invoice_intel: [
+    { key: "forecast_days",         label: "Cash flow forecast window (days)",          type: "number",  min: 7, max: 90,  placeholder: "30" },
+    { key: "auto_draft_recurring",  label: "Auto-draft recurring invoices",              type: "boolean", boolDefault: true },
+    { key: "recurring_interval",    label: "Recurring invoice interval (days)",          type: "number",  min: 7, max: 365, placeholder: "30" },
+    { key: "report_email",          label: "Financial brief recipient email",            type: "email",   placeholder: "you@techgeekstudio.com" },
+  ],
+
+  // ── AGENT-16: Client Onboarding ────────────────────────────────────────────
+  onboarding: [
+    { key: "use_whatsapp", label: "Send WhatsApp onboarding messages",     type: "boolean", boolDefault: true },
+    { key: "max_per_run",  label: "Max onboarding messages to send per run", type: "number",  min: 1, max: 50, placeholder: "20" },
+    { key: "nps_email",    label: "NPS reply-to email (Day 14 survey)",      type: "email",   placeholder: "hello@techgeekstudio.com" },
+  ],
+
+  // ── AGENT-17: Knowledge Base ────────────────────────────────────────────────
+  knowledge_base: [], // auto-compiled from data — no user config needed
+
+  // ── AGENT-18: Anomaly Detector ──────────────────────────────────────────────
+  anomaly_detector: [
+    { key: "deviation_threshold", label: "% deviation to trigger an anomaly alert",    type: "number", min: 10, max: 100, placeholder: "30" },
+    { key: "alert_email",         label: "Anomaly alert recipient email",               type: "email",  placeholder: "you@techgeekstudio.com" },
+    { key: "use_whatsapp",        label: "Also send critical alerts via WhatsApp",      type: "boolean", boolDefault: false },
+    { key: "whatsapp_number",     label: "WhatsApp number for critical alerts",         type: "tel",    placeholder: "919354223369", hint: "Include country code" },
+  ],
 };
 
 // ─── Component ────────────────────────────────────────────────────────────────
@@ -116,7 +250,7 @@ export default function AgentsPage() {
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const [logsFilter, setLogsFilter] = useState<string>("all");
   const [toast, setToast] = useState<{ msg: string; type: "success" | "error" } | null>(null);
-  const [configDraft, setConfigDraft] = useState<Record<string, string | number>>({});
+  const [configDraft, setConfigDraft] = useState<Record<string, string | number | boolean>>({});
   const [configSaving, setConfigSaving] = useState(false);
   const logsEndRef = useRef<HTMLDivElement>(null);
   const pollRef = useRef<NodeJS.Timeout | null>(null);
@@ -261,10 +395,18 @@ export default function AgentsPage() {
     const agent = agents.find((a) => a.agent_key === selectedKey);
     if (!agent) return;
     const fields = AGENT_CONFIG_SCHEMA[selectedKey] ?? [];
-    const draft: Record<string, string | number> = {};
+    const draft: Record<string, string | number | boolean> = {};
     for (const f of fields) {
       const current = (agent.config ?? {})[f.key];
-      draft[f.key] = current !== undefined ? (current as string | number) : (f.type === "number" ? Number(f.placeholder ?? 0) : (f.placeholder ?? ""));
+      if (current !== undefined) {
+        draft[f.key] = current as string | number | boolean;
+      } else if (f.type === "number") {
+        draft[f.key] = Number(f.placeholder ?? 0);
+      } else if (f.type === "boolean") {
+        draft[f.key] = f.boolDefault ?? false;
+      } else {
+        draft[f.key] = f.placeholder ?? "";
+      }
     }
     setConfigDraft(draft);
   }, [selectedKey, agents]); // eslint-disable-line
@@ -420,7 +562,7 @@ export default function AgentsPage() {
           <h1 className="agents-title">
             <span style={{ color: "#0AFF9D" }}>AI</span> Agents
           </h1>
-          <p className="agents-subtitle">Autonomous agents running 24/7 — nurturing leads, collecting invoices, publishing content</p>
+          <p className="agents-subtitle">26 autonomous agents running 24/7 — sales, marketing, finance, SEO, content, support &amp; operations</p>
         </div>
         <button className="btn-secondary" onClick={() => { fetchAgents(); fetchLogs(selectedKey ?? undefined); }} style={{ gap: "0.5rem", display: "flex", alignItems: "center" }}>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
@@ -450,7 +592,8 @@ export default function AgentsPage() {
           {Object.entries(grouped).map(([category, categoryAgents]) => (
             <div key={category} className="agents-group">
               <div className="agents-group__label">
-                {CATEGORY_ICON[category] || "🤖"} {category.charAt(0).toUpperCase() + category.slice(1)}
+                {CATEGORY_ICON[category] || "🤖"}{" "}
+                {category.split("_").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ")}
               </div>
               <div className="agents-grid">
                 {categoryAgents.map((agent) => (
@@ -484,20 +627,39 @@ export default function AgentsPage() {
                   {fields.map((field) => (
                     <div key={field.key} className="cfg-field">
                       <label className="cfg-label">{field.label}</label>
-                      <input
-                        type={field.type}
-                        className="cfg-input"
-                        value={configDraft[field.key] ?? ""}
-                        placeholder={field.placeholder}
-                        min={field.min}
-                        max={field.max}
-                        onChange={(e) =>
-                          setConfigDraft((prev) => ({
-                            ...prev,
-                            [field.key]: field.type === "number" ? Number(e.target.value) : e.target.value,
-                          }))
-                        }
-                      />
+                      {field.type === "boolean" ? (
+                        <label className="cfg-bool-row">
+                          <span className={`cfg-bool-track${configDraft[field.key] ? " on" : ""}`}>
+                            <input
+                              type="checkbox"
+                              style={{ position: "absolute", opacity: 0, width: 0, height: 0 }}
+                              checked={Boolean(configDraft[field.key])}
+                              onChange={(e) =>
+                                setConfigDraft((prev) => ({ ...prev, [field.key]: e.target.checked }))
+                              }
+                            />
+                            <span className="cfg-bool-thumb" />
+                          </span>
+                          <span className="cfg-bool-label">
+                            {configDraft[field.key] ? "Enabled" : "Disabled"}
+                          </span>
+                        </label>
+                      ) : (
+                        <input
+                          type={field.type}
+                          className="cfg-input"
+                          value={configDraft[field.key] as string | number ?? ""}
+                          placeholder={field.placeholder}
+                          min={field.min}
+                          max={field.max}
+                          onChange={(e) =>
+                            setConfigDraft((prev) => ({
+                              ...prev,
+                              [field.key]: field.type === "number" ? Number(e.target.value) : e.target.value,
+                            }))
+                          }
+                        />
+                      )}
                       {field.hint && <span className="cfg-hint">{field.hint}</span>}
                     </div>
                   ))}
@@ -692,6 +854,26 @@ export default function AgentsPage() {
         .cfg-hint {
           font-size: 0.64rem; color: var(--color-text-muted); line-height: 1.4;
         }
+
+        /* Boolean toggle row inside config panel */
+        .cfg-bool-row {
+          display: flex; align-items: center; gap: 0.65rem; cursor: pointer; user-select: none;
+        }
+        .cfg-bool-track {
+          position: relative; display: inline-flex; align-items: center;
+          width: 38px; height: 20px; border-radius: 10px; flex-shrink: 0;
+          background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+          transition: background 0.2s, border-color 0.2s;
+        }
+        .cfg-bool-track.on { background: rgba(10,255,157,0.25); border-color: rgba(10,255,157,0.5); }
+        .cfg-bool-thumb {
+          position: absolute; left: 2px; top: 2px;
+          width: 14px; height: 14px; border-radius: 50%;
+          background: rgba(255,255,255,0.45); transition: transform 0.2s, background 0.2s;
+          pointer-events: none;
+        }
+        .cfg-bool-track.on .cfg-bool-thumb { transform: translateX(18px); background: #0AFF9D; }
+        .cfg-bool-label { font-size: 0.78rem; color: var(--color-text-secondary); }
         .cfg-save-btn {
           display: flex; align-items: center; justify-content: center; gap: 0.4rem;
           margin-top: 0.25rem; padding: 0.55rem 1rem;

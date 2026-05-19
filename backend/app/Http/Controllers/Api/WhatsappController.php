@@ -1,8 +1,10 @@
 <?php
 namespace App\Http\Controllers\Api;
 
+use App\Agents\WhatsAppAiAgent;
 use App\Http\Controllers\Controller;
 use App\Models\Lead;
+use App\Services\AiProviderService;
 use App\Services\LeadScoringService;
 use App\Services\WhatsappService;
 use Illuminate\Http\JsonResponse;
@@ -35,6 +37,17 @@ class WhatsappController extends Controller
     /** POST /api/whatsapp/webhook — Incoming messages */
     public function webhook(Request $req): JsonResponse
     {
+        // Verify Meta's HMAC-SHA256 signature when app secret is configured
+        $appSecret = env('WHATSAPP_APP_SECRET', '');
+        if ($appSecret) {
+            $signature = $req->header('X-Hub-Signature-256', '');
+            $expected  = 'sha256=' . hash_hmac('sha256', $req->getContent(), $appSecret);
+            if (!hash_equals($expected, $signature)) {
+                Log::warning('[WhatsApp] Invalid webhook signature');
+                return response()->json(['error' => 'Forbidden'], 403);
+            }
+        }
+
         try {
             $payload = $req->all();
             Log::info('[WhatsApp] Webhook received');
@@ -61,8 +74,36 @@ class WhatsappController extends Controller
                 ]);
                 $this->scorer->scoreAndSave($lead);
 
-                // Send welcome message
+                // Send welcome message for first contact
                 $this->wa->sendWelcome($phone, $msg['name']);
+            } else {
+                // ── AI Real-Time Reply (AGENT-04) ──────────────────────
+                // For returning contacts, generate and send an AI reply immediately.
+                // Only reply if the message is non-empty text.
+                $text = trim($msg['text'] ?? '');
+                if ($text && strlen($text) >= 3) {
+                    try {
+                        $ai      = app(AiProviderService::class);
+                        $aiAgent = new WhatsAppAiAgent();
+                        $intent  = $aiAgent->detectIntent($text);
+                        $reply   = $aiAgent->generateReply($ai, $existing, $text, $intent);
+                        $this->wa->sendText($phone, $reply);
+
+                        // Update lead notes with latest WhatsApp interaction
+                        $existing->update([
+                            'message' => $text, // Store latest message
+                            'notes'   => trim(($existing->notes ?? '') .
+                                ' [wa-msg:' . now()->toDateTimeString() . ']' .
+                                ' [wa-intent:' . $intent . ']'
+                            ),
+                        ]);
+                        Log::info('[WhatsApp] AI reply sent', ['phone' => substr($phone, -4), 'intent' => $intent]);
+                    } catch (\Throwable $aiEx) {
+                        Log::warning('[WhatsApp] AI reply failed: ' . $aiEx->getMessage());
+                        // Fallback: send a simple acknowledgement
+                        $this->wa->sendText($phone, "Hi! 👋 Thanks for your message. Our team will get back to you shortly. You can also reach us at hello@techgeekstudio.com");
+                    }
+                }
             }
         } catch (\Throwable $e) {
             Log::error('[WhatsApp] Webhook error: ' . $e->getMessage());

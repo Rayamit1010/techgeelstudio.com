@@ -397,7 +397,7 @@ const PAGE_DEFS: PageDef[] = [
         title: "Contact Details",
         icon: "📋",
         fields: [
-          { key: "contact_email", label: "Email Address", type: "email", placeholder: "info@techgeekstudio.in" },
+          { key: "contact_email", label: "Email Address", type: "email", placeholder: "hello@techgeekstudio.com" },
           { key: "contact_phone", label: "Phone Number", type: "tel", placeholder: "+91 XXXXX XXXXX" },
           { key: "contact_whatsapp", label: "WhatsApp Number", type: "tel", placeholder: "+91 XXXXX XXXXX" },
           { key: "contact_address", label: "Office Address", type: "textarea", rows: 3, placeholder: "Full office address..." },
@@ -531,7 +531,7 @@ export default function PagesEditorPage() {
     }
   }, [token, BACKEND]);
 
-  useEffect(() => { fetchPages(); }, [token]);
+  useEffect(() => { fetchPages(); }, [fetchPages]);
 
   const setField = (key: string, val: string) => {
     setAllContent((prev) => ({ ...prev, [activeSlug]: { ...(prev[activeSlug] || {}), [key]: val } }));

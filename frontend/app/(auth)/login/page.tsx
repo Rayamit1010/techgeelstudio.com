@@ -1,9 +1,8 @@
 "use client";
 import { useState, useEffect, useCallback } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
-
-const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:8000";
 
 type BackendStatus = "checking" | "online" | "offline";
 
@@ -16,24 +15,20 @@ export default function LoginPage() {
   const [submitting, setSubmitting] = useState(false);
   const [backendStatus, setBackendStatus] = useState<BackendStatus>("checking");
 
-  /* ── backend health check ── */
+  /* ── backend health check (passive indicator only — never blocks login) ── */
   const checkBackend = useCallback(async () => {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 4000);
     try {
-      const res = await fetch(`${BACKEND}/api/ping`, { signal: controller.signal });
+      const res = await fetch("/api/ping", { cache: "no-store" });
       setBackendStatus(res.ok ? "online" : "offline");
     } catch {
       setBackendStatus("offline");
-    } finally {
-      clearTimeout(timer);
     }
   }, []);
 
   useEffect(() => {
     checkBackend();
-    // re-check every 10 s so user can see it come online without refreshing
-    const id = setInterval(checkBackend, 10_000);
+    // re-check every 30 s — purely informational
+    const id = setInterval(checkBackend, 30_000);
     return () => clearInterval(id);
   }, [checkBackend]);
 
@@ -45,12 +40,6 @@ export default function LoginPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
-
-    if (backendStatus === "offline") {
-      setError("Backend server is offline. Run `php artisan serve` in the backend folder.");
-      return;
-    }
-
     setSubmitting(true);
     try {
       await login(email, password);
@@ -62,7 +51,7 @@ export default function LoginPage() {
         msg.toLowerCase().includes("network") ||
         msg.toLowerCase().includes("fetch");
       if (isNetworkError) {
-        setError("Cannot connect to server. Start the backend: `php artisan serve`");
+        setError("Unable to reach the server. Please try again in a moment.");
         setBackendStatus("offline");
       } else {
         setError("Invalid email or password. Please try again.");
@@ -72,10 +61,10 @@ export default function LoginPage() {
     }
   };
 
-  /* ── fill default credentials (dev shortcut) ── */
+  /* ── fill default credentials (dev shortcut — set NEXT_PUBLIC_DEV_ADMIN_EMAIL/PASSWORD in .env.local) ── */
   const fillDefaults = () => {
-    setEmail("admin@techgeekstudio.com");
-    setPassword("TechGeek@2025!");
+    setEmail(process.env.NEXT_PUBLIC_DEV_ADMIN_EMAIL ?? "");
+    setPassword(process.env.NEXT_PUBLIC_DEV_ADMIN_PASSWORD ?? "");
     setError("");
   };
 
@@ -108,7 +97,7 @@ export default function LoginPage() {
           </span>
         </div>
 
-        {/* backend status badge */}
+        {/* backend status dot — passive indicator, never disables sign-in */}
         <div className="backend-status">
           <span className="status-dot" style={{ background: statusColor }} />
           <span className="status-label" style={{ color: statusColor }}>
@@ -120,14 +109,6 @@ export default function LoginPage() {
             </button>
           )}
         </div>
-
-        {backendStatus === "offline" && (
-          <div className="offline-banner">
-            Backend is not running. Open a terminal in <code>backend/</code> and run:
-            <br />
-            <code className="cmd">php artisan serve</code>
-          </div>
-        )}
 
         <h1 className="login-title">Welcome Back</h1>
         <p className="login-subtitle">Sign in to your admin panel</p>
@@ -155,23 +136,28 @@ export default function LoginPage() {
             />
           </div>
           {error && <div className="login-error">{error}</div>}
+          <div style={{ textAlign: "right", marginTop: "-0.5rem" }}>
+            <Link href="/forgot-password" style={{ fontSize: "0.78rem", color: "var(--color-mint)", fontWeight: 600 }}>
+              Forgot password?
+            </Link>
+          </div>
           <button
             type="submit"
             className="btn btn-primary login-btn"
-            disabled={submitting || backendStatus === "offline"}
+            disabled={submitting}
           >
             {submitting ? "Signing in…" : "Sign In →"}
           </button>
         </form>
 
-        <div className="login-hint">
-          <span>
-            Default: <code>admin@techgeekstudio.com</code> / <code>TechGeek@2025!</code>
-          </span>
-          <button className="fill-btn" onClick={fillDefaults} type="button">
-            Fill
-          </button>
-        </div>
+        {process.env.NODE_ENV !== "production" && process.env.NEXT_PUBLIC_DEV_ADMIN_EMAIL && (
+          <div className="login-hint">
+            <span>Dev shortcut</span>
+            <button className="fill-btn" onClick={fillDefaults} type="button">
+              Fill
+            </button>
+          </div>
+        )}
       </div>
 
       <style>{`
@@ -210,9 +196,6 @@ export default function LoginPage() {
         .status-label { font-weight: 600; }
         .retry-btn { background: none; border: none; cursor: pointer; color: var(--color-text-muted); font-size: 1rem; padding: 0 0.25rem; line-height: 1; transition: color 0.2s; }
         .retry-btn:hover { color: var(--color-mint); }
-        .offline-banner { background: rgba(255,68,68,0.1); border: 1px solid rgba(255,68,68,0.3); border-radius: var(--radius-md); padding: 0.75rem 1rem; font-size: 0.8rem; color: #ff8080; margin-bottom: 1.25rem; line-height: 1.6; }
-        .offline-banner code { font-family: var(--font-mono); background: rgba(0,0,0,0.3); padding: 0.1em 0.4em; border-radius: 3px; }
-        .cmd { display: block; margin-top: 0.35rem; color: #0AFF9D; font-size: 0.85rem; }
         .fill-btn { background: rgba(10,255,157,0.1); border: 1px solid rgba(10,255,157,0.3); color: var(--color-mint); font-size: 0.7rem; padding: 0.2em 0.6em; border-radius: 4px; cursor: pointer; transition: background 0.2s; }
         .fill-btn:hover { background: rgba(10,255,157,0.2); }
       `}</style>

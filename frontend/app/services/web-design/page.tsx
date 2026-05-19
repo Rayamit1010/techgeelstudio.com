@@ -3,9 +3,21 @@ import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate"
 import FAQSection from "@/components/sections/FAQSection";
 
 export const metadata: Metadata = {
-  title: "Web Design & Development Services", // template adds brand
-  description: "Conversion-focused websites and landing pages. Fast, SEO-optimised, mobile-first. 95+ Core Web Vitals, 48-hour landing page delivery.",
+  title: "Web Design & Development India | Next.js & WordPress", // template adds brand
+  description: "High-converting websites built on Next.js and WordPress. Core Web Vitals-optimized, mobile-first, SEO-ready. From landing pages to full e-commerce builds.",
   alternates: { canonical: "https://techgeekstudio.com/services/web-design" },
+  openGraph: {
+    title: "Web Design & Development India | Next.js & WordPress | TechGeekStudio",
+    description: "High-converting websites built on Next.js and WordPress. Core Web Vitals-optimized, mobile-first, SEO-ready. From landing pages to full e-commerce builds.",
+    url: "https://techgeekstudio.com/services/web-design",
+    images: [{ url: "https://techgeekstudio.com/og/web-design.png", width: 1200, height: 630, alt: "TechGeekStudio Web Design" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Web Design & Development India | Next.js & WordPress | TechGeekStudio",
+    description: "High-converting websites built on Next.js and WordPress. Core Web Vitals-optimized, mobile-first, SEO-ready.",
+    images: ["https://techgeekstudio.com/og/web-design.png"],
+  },
 };
 
 const serviceJsonLd = {
@@ -35,6 +47,7 @@ export default function WebDesignServicePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <ServiceDetailTemplate
+        hideSchemas={true}
         color="#0AFF9D"
         badge="Web Design & Development"
         title="Websites That Convert."

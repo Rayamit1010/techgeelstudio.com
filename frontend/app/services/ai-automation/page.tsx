@@ -4,12 +4,25 @@ import FAQSection from "@/components/sections/FAQSection";
 import { serviceProofContent } from "@/lib/proof-data";
 
 export const metadata: Metadata = {
-  title: "AI Automation Services India | Workflow Automation", // template adds brand
-  description: "Cut manual work by 80% with AI-powered business automation. Workflow automation, RPA, AI data processing, intelligent document handling — all tailored for your business.",
+  title: "AI Automation Services India | Cut 80% Manual Work", // template adds brand
+  description: "End-to-end workflow automation, RPA, AI data processing, document extraction & intelligent decision engines. Average 40 hours/week saved per client.",
   alternates: { canonical: "https://techgeekstudio.com/services/ai-automation" },
+  openGraph: {
+    title: "AI Automation Services India | Cut 80% Manual Work | TechGeekStudio",
+    description: "End-to-end workflow automation, RPA, AI data processing, document extraction & intelligent decision engines. Average 40 hours/week saved per client.",
+    url: "https://techgeekstudio.com/services/ai-automation",
+    images: [{ url: "https://techgeekstudio.com/og/ai-automation.png", width: 1200, height: 630, alt: "TechGeekStudio AI Automation" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AI Automation Services India | Cut 80% Manual Work | TechGeekStudio",
+    description: "Workflow automation, RPA, AI data processing & intelligent decision engines. 40 hours/week saved avg.",
+    images: ["https://techgeekstudio.com/og/ai-automation.png"],
+  },
 };
 
 const data = {
+  hideSchemas: true,
   color: "#0AFF9D",
   badge: "AI Automation",
   title: "Automate Everything.",
@@ -42,9 +55,32 @@ const data = {
   ...serviceProofContent["ai-automation"],
 };
 
+const serviceJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "AI Automation Services India",
+  description: "Cut manual work by 80% with AI-powered business automation. Workflow automation, RPA, AI data processing, intelligent document handling — all tailored for your business.",
+  url: "https://techgeekstudio.com/services/ai-automation",
+  provider: { "@type": "Organization", "@id": "https://techgeekstudio.com/#organization", name: "TechGeekStudio" },
+  areaServed: { "@type": "Country", name: "India" },
+  offers: { "@type": "Offer", price: "30000", priceCurrency: "INR", availability: "https://schema.org/InStock" },
+};
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://techgeekstudio.com" },
+    { "@type": "ListItem", position: 2, name: "Services", item: "https://techgeekstudio.com/services" },
+    { "@type": "ListItem", position: 3, name: "AI Automation", item: "https://techgeekstudio.com/services/ai-automation" },
+  ],
+};
+
 export default function AiAutomationPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <ServiceDetailTemplate {...data} />
       <FAQSection pageSlug="services/ai-automation" title="AI Automation FAQs" subtitle="Common questions about AI workflow automation, implementation timelines, and ROI." />
     </>

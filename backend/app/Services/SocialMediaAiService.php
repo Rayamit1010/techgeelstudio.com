@@ -101,10 +101,11 @@ class SocialMediaAiService
      *
      * @return array{content: string, hashtags: array<string>, keywords: array<string>, cta: string, hook: string, media_prompt: string, best_time: string}
      */
-    public function generateForPlatform(string $platform, string $topic, ?string $niche, ?string $audience, int $variation = 0): array
+    public function generateForPlatform(string $platform, string $topic, ?string $niche, ?string $audience, int $variation = 0, ?string $tone = null): array
     {
         $spec = $this->platformSpec($platform);
         $variationGuidance = $this->getVariationAngle($variation);
+        $toneOverride = $tone ? "Overall tone requested by user: {$tone}. Blend this with platform norms." : '';
 
         $systemPrompt = <<<SYS
 You are an elite Social Media Strategist for an Indian digital marketing agency.
@@ -116,6 +117,7 @@ Length: {$spec['length']}
 CTA Style: {$spec['cta']}
 Format: {$spec['format']}
 Extra Rules: {$spec['extra_rules']}
+{$toneOverride}
 
 You MUST output ONLY valid minified JSON. No prose, no code fences, no commentary.
 Use psychological triggers (curiosity, FOMO, social proof, contrast). Avoid clichés and AI-flavor phrases.
@@ -153,7 +155,7 @@ USR;
     }
 
     /** Generate all-platform content in one go (3 variations per platform). */
-    public function generateCampaign(string $topic, array $platforms, ?string $niche, ?string $audience, int $variations = 3): array
+    public function generateCampaign(string $topic, array $platforms, ?string $niche, ?string $audience, int $variations = 3, ?string $tone = null): array
     {
         $campaignId = (string) Str::uuid();
         $results = [];
@@ -163,7 +165,7 @@ USR;
             $platformResults = [];
             for ($v = 0; $v < $variations; $v++) {
                 try {
-                    $generated = $this->generateForPlatform($platform, $topic, $niche, $audience, $v);
+                    $generated = $this->generateForPlatform($platform, $topic, $niche, $audience, $v, $tone);
                     $platformResults[] = array_merge($generated, [
                         'platform'    => $platform,
                         'variation'   => $v,
@@ -189,12 +191,14 @@ USR;
     }
 
     /** Generate a reply suggestion for a comment/DM. */
-    public function generateReply(string $platform, string $originalMessage, string $intent = 'engage'): string
+    public function generateReply(string $platform, string $originalMessage, string $intent = 'engage', ?string $tone = null): string
     {
         $spec = $this->platformSpec($platform);
+        $toneOverride = $tone ? "User-requested tone: {$tone}. Blend with platform norms." : '';
         $systemPrompt = <<<SYS
 You write authentic, helpful replies for {$spec['name']}.
 Tone: {$spec['tone']}
+{$toneOverride}
 Reply must be ≤ 60 words, NOT salesy, and either answer the question or invite conversation.
 Output ONLY the reply text, no quotes, no labels.
 SYS;

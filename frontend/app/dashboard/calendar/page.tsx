@@ -150,8 +150,8 @@ export default function CalendarPage() {
 
     Promise.all([
       safe(fetch(`${BACKEND}/api/dashboard/blogs?per_page=200`, { headers })),
-      safe(fetch(`${BACKEND}/api/dashboard/email-campaigns?per_page=100`, { headers })),
-      safe(fetch(`${BACKEND}/api/dashboard/social-posts?per_page=100`, { headers })),
+      safe(fetch(`${BACKEND}/api/dashboard/email?per_page=100`, { headers })),
+      safe(fetch(`${BACKEND}/api/dashboard/social/posts?per_page=100`, { headers })),
       safe(fetch(`${BACKEND}/api/dashboard/leads?per_page=200`, { headers })),
     ]).then(([blogsRes, emailRes, socialRes, leadsRes]) => {
       const all: CalEvent[] = [];

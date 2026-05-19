@@ -1,0 +1,18 @@
+import type { Metadata } from "next";
+import ResourcesClient from "./ResourcesClient";
+
+export const metadata: Metadata = {
+  title: "Free Resources | TechGeekStudio — Guides, Templates & Tools",
+  description: "Free digital marketing guides, SEO checklists, PPC templates, AI automation playbooks, and growth frameworks from TechGeekStudio's expert team.",
+  alternates: { canonical: "https://techgeekstudio.com/resources" },
+  openGraph: {
+    title: "Free Resources — TechGeekStudio",
+    description: "Free SEO guides, PPC templates, AI playbooks, and growth frameworks to scale your business.",
+    url: "https://techgeekstudio.com/resources",
+    images: [{ url: "https://techgeekstudio.com/og-image.jpg", width: 1200, height: 630, alt: "Free Resources" }],
+  },
+};
+
+export default function ResourcesPage() {
+  return <ResourcesClient />;
+}

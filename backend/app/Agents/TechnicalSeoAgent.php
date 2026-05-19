@@ -1,0 +1,314 @@
+<?php
+
+namespace App\Agents;
+
+use App\Models\Blog;
+use App\Models\SeoAlert;
+use App\Models\SeoFix;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Str;
+
+/**
+ * TechnicalSeoAgent
+ *
+ * Runs daily. Crawls all live URLs on the site and performs a technical
+ * SEO health check. Auto-creates seo_alerts for critical issues and
+ * records findings in seo_fixes (status='pending' for issues that need
+ * a deploy to fix, status='applied' for issues fixed in DB).
+ *
+ * Checks performed:
+ *  1. HTTP status of all blog + known static URLs (404, 5xx, slow)
+ *  2. Sitemap accessibility & freshness
+ *  3. Robots.txt validity
+ *  4. Canonical tag presence (via HTML parse of live pages)
+ *  5. Missing OG image on live pages
+ *  6. Duplicate title detection across blog posts
+ *  7. Response time (> 3s = warning, > 6s = critical)
+ *
+ * For 404s that were previously live: creates a redirect record in
+ * seo_fixes (status='pending') that the admin can review and deploy.
+ */
+class TechnicalSeoAgent extends BaseAgent
+{
+    protected function key(): string { return 'technical_seo'; }
+
+    private const BASE_URL  = 'https://techgeekstudio.com';
+    private const TIMEOUT   = 10; // seconds per request
+
+    private array $stats = [
+        'urls_checked'  => 0,
+        'issues_found'  => 0,
+        'alerts_created' => 0,
+    ];
+
+    // Static service URLs to always check
+    private const STATIC_PAGES = [
+        '/', '/about', '/contact', '/pricing', '/portfolio', '/blog',
+        '/services/seo', '/services/ppc', '/services/social-media',
+        '/services/web-design', '/services/content-marketing',
+        '/services/graphic-design', '/services/shopify',
+        '/services/app-development', '/services/crm',
+        '/services/cms-development', '/services/ui-ux',
+        '/services/ai-agents', '/services/ai-automation', '/services/ai-marketing',
+        '/sitemap.xml', '/robots.txt',
+    ];
+
+    protected function run(): AgentResult
+    {
+        $crawlBlogs    = $this->cfg('crawl_blogs', true);
+        $crawlStatic   = $this->cfg('crawl_static', true);
+        $checkCanonical = $this->cfg('check_canonical', true);
+        $checkOg        = $this->cfg('check_og', true);
+        $checkDupes     = $this->cfg('check_duplicate_titles', true);
+
+        $urls = [];
+
+        // Build URL list
+        if ($crawlStatic) {
+            foreach (self::STATIC_PAGES as $path) {
+                $urls[] = ['url' => self::BASE_URL . $path, 'type' => 'static', 'id' => null];
+            }
+        }
+
+        if ($crawlBlogs) {
+            Blog::where('status', 'published')
+                ->select(['id', 'slug', 'seo_title'])
+                ->get()
+                ->each(function ($blog) use (&$urls) {
+                    $urls[] = ['url' => self::BASE_URL . '/blog/' . $blog->slug, 'type' => 'blog', 'id' => $blog->id, 'title' => $blog->seo_title ?? $blog->slug];
+                });
+        }
+
+        $this->info("Checking " . count($urls) . " URLs for technical SEO issues");
+
+        // ── HTTP checks ──────────────────────────────────────────────────────
+        foreach ($urls as $item) {
+            $this->checkUrl($item, $checkCanonical, $checkOg);
+        }
+
+        // ── Duplicate title detection ────────────────────────────────────────
+        if ($checkDupes) {
+            $this->checkDuplicateTitles();
+        }
+
+        // ── Sitemap freshness ────────────────────────────────────────────────
+        $this->checkSitemapFreshness();
+
+        $summary = "Technical audit: {$this->stats['urls_checked']} URLs checked, {$this->stats['issues_found']} issues found, {$this->stats['alerts_created']} alerts created.";
+        $this->info($summary, $this->stats);
+
+        return AgentResult::success($summary, $this->stats);
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // URL CHECKS
+    // ─────────────────────────────────────────────────────────────────────────
+
+    private function checkUrl(array $item, bool $checkCanonical, bool $checkOg): void
+    {
+        $url  = $item['url'];
+        $type = $item['type'];
+        $id   = $item['id'] ?? null;
+
+        try {
+            $start    = microtime(true);
+            $response = Http::timeout(self::TIMEOUT)
+                ->withHeaders(['User-Agent' => 'TechGeekStudio-SEO-Bot/1.0'])
+                ->get($url);
+            $elapsed  = round((microtime(true) - $start) * 1000); // ms
+
+            $this->stats['urls_checked']++;
+            $status = $response->status();
+
+            // ── 404 / 5xx ────────────────────────────────────────────────────
+            if ($status === 404) {
+                $this->createAlert('404_error', 'critical', $url,
+                    "Page returned 404 Not Found. If this page existed before, add a 301 redirect.", ['status' => 404]);
+                SeoFix::record($type, $id, $url, 'redirect', null,
+                    'Redirect needed: ' . $url . ' → (please set target)',
+                    'pending', 'technical_seo');
+                $this->stats['issues_found']++;
+                return;
+            }
+
+            if ($status >= 500) {
+                $this->createAlert('server_error', 'critical', $url,
+                    "Server error ({$status}) on this URL — check PHP logs immediately.", ['status' => $status]);
+                $this->stats['issues_found']++;
+                return;
+            }
+
+            if ($status >= 300 && $status < 400) {
+                // Redirect — not necessarily an issue, but note it
+                $location = $response->header('Location') ?? '?';
+                if ($type === 'blog') {
+                    $this->createAlert('unexpected_redirect', 'medium', $url,
+                        "Blog post redirecting to: {$location}. Ensure it's a permanent 301, not a 302.", ['redirect_to' => $location]);
+                    $this->stats['issues_found']++;
+                }
+                return;
+            }
+
+            // ── Response time ─────────────────────────────────────────────────
+            if ($elapsed > 6000) {
+                $this->createAlert('slow_page', 'critical', $url,
+                    "Very slow response: {$elapsed}ms. Exceeds Core Web Vitals threshold. Check server resources.", ['response_ms' => $elapsed]);
+                $this->stats['issues_found']++;
+            } elseif ($elapsed > 3000) {
+                $this->createAlert('slow_page', 'medium', $url,
+                    "Slow response: {$elapsed}ms. Google prefers under 2s TTFB.", ['response_ms' => $elapsed]);
+                $this->stats['issues_found']++;
+            }
+
+            // ── HTML checks (only on 200 HTML pages) ─────────────────────────
+            $contentType = $response->header('Content-Type') ?? '';
+            if (str_contains($contentType, 'html')) {
+                $html = $response->body();
+                $this->checkHtmlIssues($html, $url, $type, $id, $checkCanonical, $checkOg);
+            }
+
+        } catch (\Throwable $e) {
+            if (str_contains($e->getMessage(), 'timed out') || str_contains($e->getMessage(), 'timeout')) {
+                $this->createAlert('timeout', 'high', $url,
+                    "URL timed out after " . self::TIMEOUT . "s. May not be indexed by Google.", []);
+                $this->stats['issues_found']++;
+            } else {
+                $this->warning("Could not fetch {$url}: " . $e->getMessage());
+            }
+        }
+    }
+
+    private function checkHtmlIssues(string $html, string $url, string $type, ?int $id, bool $checkCanonical, bool $checkOg): void
+    {
+        // ── Canonical tag ─────────────────────────────────────────────────────
+        if ($checkCanonical) {
+            $hasCanonical = (bool) preg_match('/<link[^>]+rel=["\']canonical["\'][^>]*>/i', $html);
+            if (!$hasCanonical) {
+                $this->createAlert('missing_canonical', 'high', $url,
+                    "No canonical tag found. Duplicate content risk. Add <link rel='canonical'> to this page.", []);
+                SeoFix::record($type, $id, $url, 'canonical',
+                    null, "Add canonical: <link rel=\"canonical\" href=\"{$url}\"/>",
+                    'pending', 'technical_seo');
+                $this->stats['issues_found']++;
+            }
+        }
+
+        // ── OG Image ─────────────────────────────────────────────────────────
+        if ($checkOg) {
+            $hasOgImage = (bool) preg_match('/<meta[^>]+property=["\']og:image["\'][^>]*>/i', $html);
+            if (!$hasOgImage) {
+                $this->createAlert('missing_og_image', 'medium', $url,
+                    "No og:image meta tag. Social shares will show no preview image.", []);
+                $this->stats['issues_found']++;
+            }
+        }
+
+        // ── Missing H1 ────────────────────────────────────────────────────────
+        $h1Count = preg_match_all('/<h1[^>]*>.*?<\/h1>/is', $html);
+        if ($h1Count === 0) {
+            $this->createAlert('missing_h1', 'high', $url,
+                "No H1 tag found on this page. Every page must have exactly one H1.", []);
+            $this->stats['issues_found']++;
+        } elseif ($h1Count > 1) {
+            $this->createAlert('multiple_h1', 'medium', $url,
+                "Multiple H1 tags ({$h1Count}) found. Should have exactly one H1.", ['h1_count' => $h1Count]);
+            $this->stats['issues_found']++;
+        }
+
+        // ── Missing title tag ─────────────────────────────────────────────────
+        $hasTitle = (bool) preg_match('/<title>[^<]{10,}<\/title>/i', $html);
+        if (!$hasTitle) {
+            $this->createAlert('missing_title_tag', 'critical', $url,
+                "Missing or empty <title> tag. This is critical for SEO.", []);
+            $this->stats['issues_found']++;
+        }
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // DUPLICATE TITLE DETECTION
+    // ─────────────────────────────────────────────────────────────────────────
+
+    private function checkDuplicateTitles(): void
+    {
+        // Find blog posts with duplicate seo_title or title
+        $dupes = Blog::where('status', 'published')
+            ->whereNotNull('seo_title')
+            ->select('seo_title')
+            ->groupBy('seo_title')
+            ->havingRaw('COUNT(*) > 1')
+            ->pluck('seo_title');
+
+        foreach ($dupes as $title) {
+            $blogs = Blog::where('seo_title', $title)->where('status', 'published')->pluck('slug')->toArray();
+            $this->createAlert('duplicate_title', 'high', self::BASE_URL . '/blog',
+                "Duplicate SEO title: \"{$title}\" used on " . count($blogs) . " pages: " . implode(', ', $blogs),
+                ['duplicate_title' => $title, 'slugs' => $blogs]);
+            $this->stats['issues_found']++;
+        }
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // SITEMAP FRESHNESS
+    // ─────────────────────────────────────────────────────────────────────────
+
+    private function checkSitemapFreshness(): void
+    {
+        try {
+            $response = Http::timeout(10)->get(self::BASE_URL . '/sitemap.xml');
+
+            if ($response->status() !== 200) {
+                $this->createAlert('sitemap_error', 'critical', self::BASE_URL . '/sitemap.xml',
+                    "Sitemap returned HTTP {$response->status()}. Google cannot crawl your pages efficiently.", []);
+                $this->stats['issues_found']++;
+                return;
+            }
+
+            $xml = $response->body();
+
+            // Count URLs in sitemap
+            $urlCount = substr_count($xml, '<url>');
+            if ($urlCount < 5) {
+                $this->createAlert('sitemap_thin', 'medium', self::BASE_URL . '/sitemap.xml',
+                    "Sitemap has very few URLs ({$urlCount}). Ensure all important pages are included.", ['url_count' => $urlCount]);
+                $this->stats['issues_found']++;
+            }
+
+            // Check for lastmod dates
+            $hasLastmod = str_contains($xml, '<lastmod>');
+            if (!$hasLastmod) {
+                $this->createAlert('sitemap_no_lastmod', 'low', self::BASE_URL . '/sitemap.xml',
+                    "Sitemap has no <lastmod> dates. Adding them helps Google prioritise fresh content.", []);
+            }
+
+        } catch (\Throwable $e) {
+            $this->warning("Sitemap check failed: " . $e->getMessage());
+        }
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // ALERT HELPER
+    // ─────────────────────────────────────────────────────────────────────────
+
+    private function createAlert(string $type, string $severity, string $url, string $message, array $data): void
+    {
+        // Only create if no unresolved alert of same type+url in last 7 days
+        $exists = SeoAlert::where('type', $type)
+            ->where('page_url', $url)
+            ->where('resolved', false)
+            ->where('created_at', '>=', now()->subDays(7))
+            ->exists();
+
+        if (!$exists) {
+            SeoAlert::create([
+                'type'      => $type,
+                'severity'  => $severity,
+                'page_url'  => $url,
+                'message'   => $message,
+                'data'      => $data,
+                'resolved'  => false,
+            ]);
+            $this->stats['alerts_created']++;
+            $this->info("Alert: [{$severity}] {$type} — {$url}");
+        }
+    }
+}

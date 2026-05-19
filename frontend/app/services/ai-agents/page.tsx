@@ -3,9 +3,21 @@ import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate"
 import FAQSection from "@/components/sections/FAQSection";
 
 export const metadata: Metadata = {
-  title: "AI Agent Development India | Custom AI Assistants", // template adds brand
-  description: "Build intelligent AI agents that handle customer support, sales outreach, research, and complex multi-step tasks autonomously. Custom LLM-powered agents for any business function.",
+  title: "AI Agent Development India | Custom LLM Assistants", // template adds brand
+  description: "Build custom AI agents for support, sales, research, and operations. LLM-powered, 24/7, handling 95% of queries without human intervention. India's AI experts.",
   alternates: { canonical: "https://techgeekstudio.com/services/ai-agents" },
+  openGraph: {
+    title: "AI Agent Development India | Custom LLM Assistants | TechGeekStudio",
+    description: "Build custom AI agents for support, sales, research, and operations. LLM-powered, 24/7, handling 95% of queries without human intervention.",
+    url: "https://techgeekstudio.com/services/ai-agents",
+    images: [{ url: "https://techgeekstudio.com/og/ai-agents.png", width: 1200, height: 630, alt: "TechGeekStudio AI Agents" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AI Agent Development India | Custom LLM Assistants | TechGeekStudio",
+    description: "Build custom AI agents for support, sales, research, and operations. LLM-powered, 24/7 autonomous.",
+    images: ["https://techgeekstudio.com/og/ai-agents.png"],
+  },
 };
 
 const serviceJsonLd = {
@@ -30,6 +42,7 @@ const breadcrumbJsonLd = {
 };
 
 const data = {
+  hideSchemas: true,
   color: "#7B2FFF",
   badge: "AI Agents",
   title: "Build AI That",

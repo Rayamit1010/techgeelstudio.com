@@ -3,10 +3,22 @@ import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate"
 import FAQSection from "@/components/sections/FAQSection";
 
 export const metadata: Metadata = {
-  title: "Mobile App Development India | iOS & Android App Agency", // template adds brand
-  description: "Custom mobile app development for iOS and Android. React Native, Flutter, native apps — from concept to App Store. We build apps users love and businesses scale with.",
+  title: "Mobile App Development India | iOS & Android", // template adds brand
+  description: "Custom iOS and Android app development with clean UX, API integration, and scalable architecture. From MVP to production — built on time and on spec.",
   keywords: ["mobile app development India", "iOS app development", "Android app development", "React Native agency India", "Flutter development"],
   alternates: { canonical: "https://techgeekstudio.com/services/app-development" },
+  openGraph: {
+    title: "Mobile App Development India | iOS & Android | TechGeekStudio",
+    description: "Custom iOS and Android app development with clean UX, API integration, and scalable architecture. From MVP to production.",
+    url: "https://techgeekstudio.com/services/app-development",
+    images: [{ url: "https://techgeekstudio.com/og/app-development.png", width: 1200, height: 630, alt: "TechGeekStudio App Development" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Mobile App Development India | iOS & Android | TechGeekStudio",
+    description: "Custom iOS and Android app development with clean UX, API integration, and scalable architecture.",
+    images: ["https://techgeekstudio.com/og/app-development.png"],
+  },
 };
 
 const serviceJsonLd = {
@@ -31,6 +43,7 @@ const breadcrumbJsonLd = {
 };
 
 const data = {
+  hideSchemas: true,
   color: "#7B2FFF",
   badge: "App Development",
   title: "Mobile Apps That",

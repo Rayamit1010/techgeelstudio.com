@@ -37,3 +37,20 @@ logs/
 
 # ── Node (root level) ───────────────────────────────────
 node_modules/
+
+# ── Local-only deploy scripts (contain hardcoded credentials) ───
+deploy_build5.py
+deploy_backend.py
+force_upload_analytics.py
+auto_rebuild_deploy.ps1
+generate-og-images.js
+
+# ── Build output (not source, too large for git) ─────────
+frontend/out/
+frontend/.next/
+
+# ── Misc local artifacts ─────────────────────────────────
+tmp/
+archive/
+*.pptx
+.clone/

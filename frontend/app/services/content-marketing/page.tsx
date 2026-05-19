@@ -3,9 +3,21 @@ import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate"
 import FAQSection from "@/components/sections/FAQSection";
 
 export const metadata: Metadata = {
-  title: "Content Marketing Services", // template adds brand
-  description: "AI-assisted, human-perfected content that ranks on Google and converts visitors into customers. Blogs, case studies, whitepapers & more.",
+  title: "Content Marketing Services India | SEO-Led Content", // template adds brand
+  description: "Long-form articles, pillar pages, case studies, email sequences & video scripts. AI-assisted writing reviewed by experts — content that ranks and converts.",
   alternates: { canonical: "https://techgeekstudio.com/services/content-marketing" },
+  openGraph: {
+    title: "Content Marketing Services India | SEO-Led Content | TechGeekStudio",
+    description: "Long-form articles, pillar pages, case studies, email sequences & video scripts. AI-assisted writing reviewed by experts — content that ranks and converts.",
+    url: "https://techgeekstudio.com/services/content-marketing",
+    images: [{ url: "https://techgeekstudio.com/og/content-marketing.png", width: 1200, height: 630, alt: "TechGeekStudio Content Marketing" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Content Marketing Services India | SEO-Led Content | TechGeekStudio",
+    description: "Long-form articles, pillar pages, case studies & email sequences. AI-assisted writing reviewed by experts.",
+    images: ["https://techgeekstudio.com/og/content-marketing.png"],
+  },
 };
 
 const serviceJsonLd = {
@@ -35,15 +47,16 @@ export default function ContentMarketingServicePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <ServiceDetailTemplate
+        hideSchemas={true}
         color="#7B2FFF"
         badge="Content Marketing"
         title="Content That Ranks."
         titleHighlight="Content That Sells."
         subtitle="AI-assisted research, human-perfected writing. Content strategy that builds topical authority, drives organic traffic, and converts readers into customers."
         heroStats={[
-          { value: "+280%", label: "Avg. Organic Traffic from Content" },
-          { value: "4.2x", label: "Avg. Content ROI" },
-          { value: "Human", label: "Tone Quality Guarantee" },
+          { value: "Topics", label: "Cluster Strategy" },
+          { value: "Briefs", label: "Search Intent Mapping" },
+          { value: "Human", label: "Editorial Review" },
         ]}
         services={[
           { title: "Content Strategy", desc: "Topic cluster mapping, content calendar, keyword-content alignment, and competitive content gap analysis." },
@@ -53,7 +66,7 @@ export default function ContentMarketingServicePage() {
           { title: "Email Newsletter Sequences", desc: "Nurture sequences, welcome emails, and regular newsletters that keep your audience engaged and buying." },
           { title: "Video Scripts", desc: "YouTube, TikTok, and Reels scripts that combine entertainment with strategic messaging for maximum impact." },
           { title: "Content Repurposing", desc: "Turn one blog post into 10 pieces of content — LinkedIn posts, Twitter threads, carousels, email snippets." },
-          { title: "AI Tone Quality Scoring", desc: "Every piece of content is scored for human-tone naturalness. We guarantee it passes AI detection tools." },
+          { title: "Editorial Quality Review", desc: "Every piece of content is reviewed for clarity, usefulness, originality, brand voice, and search intent before publishing." },
         ]}
         process={[
           { step: "01", title: "Keyword & Topic Research", desc: "AI-powered research to find high-value topics your audience is searching for." },

@@ -1,0 +1,103 @@
+name: Daily Blog Publish
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Runs every day at 07:30 UTC (13:00 IST) to rebuild the static site and
+# publish any new AI-generated blogs that the seo:autopilot cron created
+# at 00:30 UTC (06:00 IST) on the Hostinger server.
+#
+# Laptop does NOT need to be on. Runs entirely on GitHub's servers.
+# Also triggers on any push to main (so code changes deploy immediately).
+#
+# Required GitHub Secrets (Settings → Secrets → Actions):
+#   SFTP_HOST        = 92.112.189.51
+#   SFTP_PORT        = 65002
+#   SFTP_USER        = u604181275
+#   SFTP_PASSWORD    = (your Hostinger SFTP password)
+#   NEXT_PUBLIC_BACKEND_URL = https://techgeekstudio.com
+# ─────────────────────────────────────────────────────────────────────────────
+
+on:
+  schedule:
+    - cron: '30 7 * * *'   # 07:30 UTC = 13:00 IST daily
+  workflow_dispatch:        # Manual "Run workflow" button in GitHub UI
+  push:
+    branches: [main]        # Also deploy on every push to main
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false  # Never cancel a running deploy mid-flight
+
+jobs:
+  build-and-deploy:
+    name: Build + Deploy Frontend
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      # ── 1. Checkout ──────────────────────────────────────────────────────────
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # ── 2. Node.js setup ─────────────────────────────────────────────────────
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      # ── 3. Install npm deps ──────────────────────────────────────────────────
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      # ── 4. Build static export ───────────────────────────────────────────────
+      - name: Build Next.js static export
+        working-directory: frontend
+        run: npm run build
+        env:
+          NEXT_PUBLIC_BACKEND_URL: ${{ secrets.NEXT_PUBLIC_BACKEND_URL }}
+          NEXT_PUBLIC_SITE_URL: https://techgeekstudio.com
+          REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
+
+      # ── 5. Python + Paramiko ─────────────────────────────────────────────────
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Paramiko
+        run: pip install paramiko
+
+      # ── 6. Deploy via SFTP ───────────────────────────────────────────────────
+      - name: Deploy to Hostinger (attempt 1)
+        id: deploy1
+        continue-on-error: true
+        run: python deploy_ci.py
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_PORT: ${{ secrets.SFTP_PORT }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          LOCAL_OUT: ./frontend/out
+
+      # ── 7. Auto-retry on error ───────────────────────────────────────────────
+      - name: Deploy retry (if attempt 1 had errors)
+        if: steps.deploy1.outcome == 'failure'
+        run: python deploy_ci.py
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_PORT: ${{ secrets.SFTP_PORT }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          LOCAL_OUT: ./frontend/out
+
+      # ── 8. Summary ───────────────────────────────────────────────────────────
+      - name: Deployment summary
+        if: always()
+        run: |
+          echo "## Deployment Summary" >> $GITHUB_STEP_SUMMARY
+          echo "- **Date**: $(date -u '+%Y-%m-%d %H:%M UTC')" >> $GITHUB_STEP_SUMMARY
+          echo "- **Trigger**: ${{ github.event_name }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Status**: ${{ job.status }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Site**: https://techgeekstudio.com" >> $GITHUB_STEP_SUMMARY

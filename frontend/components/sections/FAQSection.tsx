@@ -52,7 +52,7 @@ export default function FAQSection({ pageSlug, title, subtitle, faqs: faqsProp }
         </h2>
         <p className="section-subtitle">
           {subtitle || "Everything you need to know. Can't find an answer? " +
-            "Reach out to us at info@techgeekstudio.in"}
+            "Reach out to us at hello@techgeekstudio.com"}
         </p>
 
         <div className="faq-grid">

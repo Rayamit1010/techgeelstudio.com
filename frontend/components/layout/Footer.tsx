@@ -8,14 +8,27 @@ const services = [
   { href: "/services/social-media", label: "Social Media Marketing" },
   { href: "/services/web-design", label: "Web Design & Dev" },
   { href: "/services/content-marketing", label: "Content Marketing" },
+  { href: "/services/graphic-design", label: "Graphic Design" },
+  { href: "/services/shopify", label: "Shopify Development" },
+  { href: "/services/app-development", label: "App Development" },
+  { href: "/services/crm", label: "CRM Development" },
+  { href: "/services/ai-agents", label: "AI Agents 🤖" },
+  { href: "/services/ai-automation", label: "AI Automation ⚡" },
+  { href: "/services/ai-marketing", label: "AI Marketing 🧠" },
 ];
 
 const quickLinks = [
   { href: "/about", label: "About Us" },
-  { href: "/portfolio", label: "Our Work" },
-  { href: "/blog", label: "Blog" },
+  { href: "/case-studies", label: "Case Studies" },
+  { href: "/portfolio", label: "Our Portfolio" },
+  { href: "/blog", label: "Blog & Insights" },
   { href: "/pricing", label: "Pricing" },
-  { href: "/contact", label: "Contact" },
+  { href: "/free-audit", label: "Free Website Audit 🎯" },
+  { href: "/resources", label: "Free Resources" },
+  { href: "/industries", label: "Industries We Serve" },
+  { href: "/careers", label: "Careers" },
+  { href: "/partners", label: "Partner Program" },
+  { href: "/contact", label: "Contact Us" },
 ];
 
 const social = [
@@ -62,9 +75,9 @@ export default function Footer() {
           <div className="footer__col footer__col--brand">
             <Link href="/" className="footer__logo">
               <span className="mono" style={{ color: "#7B2FFF" }}>&lt;</span>
-              <span style={{ fontFamily: "'Syne', sans-serif", fontWeight: 800 }}>TechGeek</span>
+              <span style={{ fontFamily: "var(--font-syne,'Syne',sans-serif)", fontWeight: 800 }}>TechGeek</span>
               <span className="mono" style={{ color: "#7B2FFF" }}>/&gt;</span>
-              <span style={{ fontFamily: "'JetBrains Mono', monospace", color: "#0AFF9D", fontSize: "0.85rem", marginLeft: 4 }}>Studio</span>
+              <span style={{ fontFamily: "var(--font-mono,'JetBrains Mono',monospace)", color: "#0AFF9D", fontSize: "0.85rem", marginLeft: 4 }}>Studio</span>
             </Link>
             <p className="footer__desc">
               AI-assisted SEO, PPC, content, and conversion support for Indian brands that need cleaner pipeline and sharper reporting.
@@ -150,9 +163,15 @@ export default function Footer() {
         }
         .footer__grid {
           display: grid;
-          grid-template-columns: 1.5fr 1fr 1fr 1fr;
-          gap: 3rem;
+          grid-template-columns: 1.6fr 1fr 1fr 1fr;
+          gap: 2.5rem;
           padding-bottom: 3rem;
+        }
+        @media (max-width: 900px) {
+          .footer__grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 560px) {
+          .footer__grid { grid-template-columns: 1fr; }
         }
         .footer__logo {
           display: flex;

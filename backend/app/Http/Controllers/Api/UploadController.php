@@ -16,8 +16,8 @@ class UploadController extends Controller
     public function store(Request $request): JsonResponse
     {
         $request->validate([
-            'file'   => 'required|file|max:10240|mimes:jpg,jpeg,png,gif,webp,svg,pdf',
-            'folder' => 'nullable|string|max:50',
+            'file'   => 'required|file|max:10240|mimes:jpg,jpeg,png,gif,webp,pdf',
+            'folder' => ['nullable', 'string', 'max:50', 'regex:/^[a-zA-Z0-9\-_]+$/'],
         ]);
 
         $folder = 'uploads/' . ($request->input('folder', 'general'));

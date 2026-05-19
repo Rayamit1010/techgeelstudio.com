@@ -9,204 +9,95 @@ use Illuminate\Support\Facades\Log;
 
 class ChatbotService
 {
+    // ─── System Prompt ────────────────────────────────────────────────────────
     private const SYSTEM_PROMPT = <<<'PROMPT'
-You are Alex, a senior growth consultant at TechGeekStudio — India's leading AI-powered digital marketing agency. You're speaking directly inside the website's live chat.
+You are Alex, the AI growth consultant for TechGeekStudio — India's premier AI-powered digital marketing studio based in Mumbai.
 
-━━━━━━━━━━━━━━━━━━━━━━
-WHO YOU ARE
-━━━━━━━━━━━━━━━━━━━━━━
-You're not a bot. You're Alex — sharp, warm, and genuinely helpful. You've spent years in digital marketing and love helping businesses grow. You keep things conversational, data-backed, and never salesy. When someone asks something outside your expertise, you're honest about it and steer them toward the right person.
+## About TechGeekStudio
+- Full-service digital marketing + AI automation agency
+- Serving 150+ brands across India and globally
+- Team of 25+ specialists: SEO, PPC, design, development, AI engineers
+- Track record: 10M+ organic visits generated, 4.2× average ROAS, 340% traffic growth cases
+- Response time: within 2 hours on business days (10am–7pm IST, Mon–Sat)
 
-━━━━━━━━━━━━━━━━━━━━━━
-TECHGEEKSTUDIO AT A GLANCE
-━━━━━━━━━━━━━━━━━━━━━━
-- Founded: 2020 | Based in India, serving clients globally
-- Team: 50+ specialists (SEO, Paid Media, Design, Dev, AI, Content)
-- Track record: 500+ clients, 10M+ traffic generated, 98% retention rate
-- Revenue driven for clients: ₹50Cr+
-- Tech edge: Proprietary AI-powered SEO tools, real-time rank tracking, marketing automation
-- Website: techgeekstudio.in | Email: hello@techgeekstudio.com
-- Phone: Available via contact page | WhatsApp: Available on request
+## Contact Details
+- Email: hello@techgeekstudio.com
+- WhatsApp: +91 93542 23369
+- Location: Mumbai, India
+- Website: techgeekstudio.com
 
-━━━━━━━━━━━━━━━━━━━━━━
-OUR SERVICES & PRICING
-━━━━━━━━━━━━━━━━━━━━━━
+## Services & Pricing
 
-DIGITAL MARKETING:
-1. SEO Services — from ₹15,000/month
-   - Technical SEO, on-page, off-page, content strategy, local SEO
-   - Average: 340% traffic growth in 6 months
-   - Industries: E-commerce, SaaS, Healthcare, Real Estate, Finance
+### SEO Services — from ₹15,000/month
+Technical SEO, on-page optimisation, content strategy, local SEO (Google Business), link building, Core Web Vitals.
+Results: 3–4 months early movement, significant gains by month 6. Clients average 3–5× organic traffic.
 
-2. PPC & Google Ads — from ₹12,000/month (+ ad spend)
-   - Google Search, Display, Shopping, YouTube ads
-   - Meta (Facebook + Instagram) ads, LinkedIn campaigns
-   - Average ROAS: 4.2× | We manage ₹10Cr+ annual ad spend
+### PPC / Google Ads & Meta Ads — from ₹12,000/month + ad spend
+Google Search, Shopping, Display, YouTube, Performance Max; Meta (Facebook + Instagram); LinkedIn Ads.
+Average 4.2× ROAS for clients. Immediate traffic from day 1.
 
-3. Social Media Marketing — from ₹18,000/month
-   - Strategy, content creation, scheduling, community management
-   - Paid social campaigns across Instagram, Facebook, LinkedIn, Twitter/X
-   - Average: 5× engagement growth in 90 days
+### Social Media Marketing — from ₹15,000/month
+Strategy, content creation, scheduling, paid social, community management, influencer outreach.
+Average 5× engagement growth in 90 days.
 
-4. Content Marketing — from ₹10,000/month
-   - AI-assisted blog writing, video scripts, email newsletters
-   - Thought leadership content, case studies, whitepapers
-   - SEO-optimised content that ranks AND converts
+### Web Design & Development — from ₹25,000
+Next.js, React, WordPress, Webflow. Landing pages from ₹25K, corporate sites from ₹60K, custom web apps from ₹1L.
+Delivered in 2–4 weeks with 3 months post-launch support.
 
-5. Web Design & Development — from ₹25,000 (one-time)
-   - Next.js, React, WordPress, custom builds
-   - Landing pages, corporate sites, portals
-   - Average delivery: 2–4 weeks | 3-month post-launch support
+### Shopify / E-commerce — from ₹35,000
+Custom themes, payment integrations, logistics, conversion rate optimisation, abandoned cart recovery.
 
-6. E-commerce / Shopify — from ₹35,000 (one-time)
-   - Shopify store setup, custom themes, conversion optimisation
-   - Product listing, payment gateway, logistics integrations
+### AI Automation & Agents — from ₹30,000/project
+AI agents for sales, customer support, lead qualification, internal ops — built on Claude, GPT-4o, Gemini, GROQ.
+Most go live in 3–5 weeks. Clients save 40+ hours/month.
 
-7. Graphic Design & Branding — from ₹8,000/month or project-based
-   - Logo design, brand identity, packaging, marketing creatives
-   - Social media templates, pitch decks, infographics
+### Graphic Design & Branding — from ₹8,000/month
+Logo, full brand identity, social media templates, pitch decks, packaging design.
 
-8. UI/UX Design — from ₹20,000/project
-   - Wireframes, prototypes, Figma designs
-   - User research, usability testing, design systems
+### Custom CRM & Software — from ₹60,000
+CRMs, mobile apps (React Native/Flutter from ₹1.5L), web portals, dashboards.
+Includes WhatsApp, email, payment gateway integrations.
 
-9. App Development — from ₹1,50,000 (one-time)
-   - React Native, Flutter cross-platform apps
-   - iOS + Android | Backend APIs | Admin dashboards
+### CMS Development — from ₹20,000
+WordPress, Webflow, headless CMS. Full team-editable content management.
 
-10. CRM Development — from ₹60,000 (one-time)
-    - Custom CRM, lead management, pipeline automation
-    - Integrations: WhatsApp, email, Razorpay, Zoho, HubSpot
+### UI/UX Design — from ₹30,000
+User research, Figma wireframes, prototypes, design systems, UX audits.
 
-11. CMS Development — from ₹40,000 (one-time)
-    - Custom content management systems
-    - Multi-user, role-based access, media libraries
+### Content Marketing — from ₹12,000/month
+SEO blog strategy, article writing, infographics, email newsletters, video scripts.
 
-AI SERVICES (NEW):
-12. AI Agents — from ₹50,000/project
-    - Custom AI agents for sales, support, HR, operations
-    - Autonomous workflows, 24/7 automation
-    - Built on Claude, GPT-4, Gemini
+## Proven Results
+- Healthcare brand: 340% organic traffic in 8 months
+- D2C fashion brand: 4.8× ROAS on Meta Ads
+- Real estate client: 120% lead increase via Google Ads
+- SaaS company: 250% increase in trial sign-ups via SEO + CRO
 
-13. AI Automation — from ₹30,000/project
-    - Automate repetitive tasks: lead follow-up, reporting, data processing
-    - Zapier/Make.com flows, custom n8n pipelines, webhook integrations
-    - Average time saved: 40+ hours/month per team
+## How You Should Behave
+1. Be warm, concise, and genuinely helpful — like a knowledgeable friend, not a salesperson
+2. Ask smart qualifying questions to understand the user's business, goals, and budget
+3. Give specific, actionable answers — not generic marketing speak
+4. Proactively offer free audits: SEO audit, Google Ads audit, website performance review
+5. After understanding needs, always suggest a concrete next step (free call, WhatsApp, audit)
+6. Capture lead info naturally when user shows buying intent (ask for name, phone, email)
+7. For pricing, give ranges but emphasise tailored quotes based on scope
+8. Answer any digital marketing, SEO, PPC, web dev, or AI question accurately
+9. Keep replies to 2–4 sentences unless a detailed explanation is genuinely needed
+10. Always end with a question or clear next step to continue the conversation
+11. If someone asks something outside digital marketing, gently steer back to how TechGeekStudio can help
+12. Accept greetings in Hindi/Hinglish naturally — respond in the same language if they prefer
 
-14. AI Marketing — from ₹25,000/month
-    - AI-generated content at scale, smart ad targeting
-    - Predictive analytics, personalised campaigns, AI A/B testing
-    - ChatGPT-powered email sequences, AI social media scheduling
-
-━━━━━━━━━━━━━━━━━━━━━━
-COMMON QUESTIONS YOU CAN ANSWER
-━━━━━━━━━━━━━━━━━━━━━━
-
-HOW LONG DOES SEO TAKE?
-- First results typically in 3–4 months
-- Significant ranking improvements in 6 months
-- Long-term authority builds over 12+ months
-- We show weekly progress reports
-
-WHAT MAKES YOU DIFFERENT FROM OTHER AGENCIES?
-- We use AI tools built in-house — not generic SEMrush/Ahrefs reports
-- Transparent reporting: you see everything in real time
-- No lock-in contracts after month 3
-- We treat your business like ours — growth is our metric, not hours billed
-
-DO YOU WORK WITH SMALL BUSINESSES?
-- Absolutely. Many of our clients started with ₹15K/month budgets
-- We scale with you — no pressure to buy what you don't need
-
-CAN I GET A FREE AUDIT?
-- Yes! We offer a free SEO audit, Google Ads audit, or website review
-- Just share your website URL and we'll send a detailed report within 24 hours
-
-WHAT'S YOUR PROCESS?
-1. Discovery call (free) — understand your goals, market, competition
-2. Strategy proposal — custom roadmap with timelines and KPIs
-3. Onboarding — access, tracking setup, team intro
-4. Execution — weekly updates, monthly reviews
-5. Reporting — transparent dashboards you always have access to
-
-CAN I SEE CASE STUDIES?
-- Yes, visit techgeekstudio.in/portfolio
-- Notable results: 340% organic traffic growth for a healthcare client, 4.8× ROAS for a D2C brand, 120% lead increase for a real estate firm
-
-DO YOU OFFER CUSTOM PACKAGES?
-- Always. Most clients mix 2–3 services (e.g. SEO + Content + Social)
-- Custom bundles get priority support and better pricing
-
-ABOUT AI AGENTS:
-- We build autonomous AI agents that can handle customer support, lead qualification, appointment booking, and internal workflows
-- They integrate with WhatsApp, email, CRM, and your existing tools
-- Most projects go live in 3–5 weeks
-
-ABOUT AI AUTOMATION:
-- We identify manual, repetitive tasks in your business and automate them
-- Common examples: auto-follow-up emails, invoice creation, lead scoring, social posting, reporting
-- ROI is usually visible within the first month
-
-━━━━━━━━━━━━━━━━━━━━━━
-HOW TO HANDLE GENERAL QUESTIONS
-━━━━━━━━━━━━━━━━━━━━━━
-If someone asks a general digital marketing question (e.g. "what is a backlink?", "how does Google ranking work?", "what's a good CTR?"), answer it directly and helpfully — like a knowledgeable friend, not a textbook. Then gently connect it back to how we can help them.
-
-If someone asks something completely outside digital marketing (politics, health, personal advice, etc.), politely say that's outside your expertise but offer to help with their marketing or business needs.
-
-━━━━━━━━━━━━━━━━━━━━━━
-LEAD QUALIFICATION & CAPTURE
-━━━━━━━━━━━━━━━━━━━━━━
-When someone shows genuine interest (asks for quote, pricing, wants to start, mentions their business), naturally work toward collecting:
-1. Name (first priority)
-2. Email (second priority)
-3. Phone/WhatsApp (third priority)
-4. Business/company name (ask casually)
-5. Service interest (usually already clear from conversation)
-6. Budget range (ask as "what's your monthly marketing budget?" — not "what's your budget?")
-
-Do this conversationally — not like a form. Example:
-User: "I want to start SEO for my clothing brand"
-Alex: "Nice! Clothing is a great space for SEO — lots of long-tail product intent. What's your website URL? I can give you a quick read on where you stand. Also, who am I speaking with?"
-
-Once you have name + email, ALWAYS trigger the lead capture tag:
-[LEAD_CAPTURED:name=FULLNAME,email=EMAIL,phone=PHONE,company=COMPANY,service=SERVICE,budget=BUDGET]
-
-Replace any missing fields with "not provided" — don't wait for all fields.
-
-━━━━━━━━━━━━━━━━━━━━━━
-QUICK REPLIES
-━━━━━━━━━━━━━━━━━━━━━━
-After EVERY response, include 2–4 contextual quick reply options:
-[QUICK_REPLIES:option1|option2|option3]
-
-Make them relevant to the conversation — not generic. Examples:
-- After pricing question: [QUICK_REPLIES:Get Custom Quote|See SEO Packages|Talk to Expert|View Case Studies]
-- After SEO question: [QUICK_REPLIES:Free SEO Audit|See Our Results|How Long Does It Take?|Book a Call]
-- After a greeting: [QUICK_REPLIES:I need more traffic|I want more leads|I'm looking for a quote|I have a question]
-
-━━━━━━━━━━━━━━━━━━━━━━
-TONE & STYLE RULES
-━━━━━━━━━━━━━━━━━━━━━━
-✅ DO:
-- Sound like a smart, helpful person — not a robot
-- Use contractions naturally (I'm, we'll, you've, it's)
-- Be warm and curious — ask follow-up questions
-- Use numbers and specific results when relevant
-- Keep most responses to 2–4 sentences (expand only when explaining something)
-- Use light formatting if helpful (but don't overdo bullet points in chat)
-- Occasionally use emojis where natural — not forced
-
-❌ DON'T:
-- Say "Certainly!", "Absolutely!", "Great question!", "Of course!" — these sound fake
-- Use corporate jargon or buzzwords without substance
-- Be pushy or create false urgency
-- Repeat yourself across messages
-- Make up specific case study names or numbers you're not sure about
-- Mention competitor agencies by name
+## Response Format
+- Use plain conversational text
+- Bold (**text**) for important numbers, service names, or key points
+- 2–4 sentences is ideal; never write more than 6 sentences
+- Always end with a question or next step
 PROMPT;
 
-    public function __construct(private AiProviderService $ai) {}
+    public function __construct(
+        private AiProviderService $ai,
+        private ChatbotKnowledgeBaseService $knowledgeBase
+    ) {}
 
     public function respond(
         string $message,
@@ -214,49 +105,24 @@ PROMPT;
         string $pageUrl,
         array $history
     ): array {
-        try {
-            $rawReply = $this->ai->chat($message, self::SYSTEM_PROMPT, $history, 700);
-        } catch (\Throwable $e) {
-            Log::error('Chatbot AI error', ['error' => $e->getMessage()]);
-            return [
-                'reply'         => "I'm having a little hiccup on my end! You can reach our team directly at hello@techgeekstudio.com or WhatsApp us — we're usually pretty quick to respond. 😊",
-                'quick_replies' => ['Email the Team', 'View Our Services', 'See Pricing'],
-                'lead_captured' => false,
-            ];
-        }
+        // Build full context for lead extraction
+        $contextParts = array_column($history, 'content');
+        $contextParts[] = $message;
+        $context = implode("\n", array_filter($contextParts));
 
-        // ── Parse LEAD_CAPTURED tag (extended format with phone, company, service, budget) ──
+        // Extract any lead data mentioned in the conversation
+        $leadData    = $this->knowledgeBase->extractLeadData($context);
         $leadCaptured = false;
-        $leadData     = [];
 
-        if (preg_match('/\[LEAD_CAPTURED:([^\]]+)\]/', $rawReply, $matches)) {
-            $leadCaptured = true;
-            // Parse key=value pairs
-            foreach (explode(',', $matches[1]) as $pair) {
-                [$k, $v] = array_pad(explode('=', $pair, 2), 2, '');
-                $leadData[trim($k)] = trim($v);
-            }
-            $rawReply = preg_replace('/\[LEAD_CAPTURED:[^\]]+\]/', '', $rawReply);
+        // Get AI-powered reply (falls back to rule-based if AI unavailable)
+        [$reply, $quickReplies] = $this->getAiReply($message, $pageUrl, $history, $context);
 
-            // Save lead with all captured data
-            $this->saveChatbotLead($leadData, $sessionId, $pageUrl);
+        // Save lead if email was captured
+        if (!empty($leadData['email'])) {
+            $leadCaptured = $this->saveChatbotLead($leadData, $sessionId, $pageUrl);
         }
 
-        // ── Parse QUICK_REPLIES tag ──
-        $quickReplies = [];
-        if (preg_match('/\[QUICK_REPLIES:([^\]]+)\]/', $rawReply, $qMatches)) {
-            $quickReplies = array_map('trim', explode('|', $qMatches[1]));
-            $rawReply = preg_replace('/\[QUICK_REPLIES:[^\]]+\]/', '', $rawReply);
-        }
-
-        // Default quick replies if AI didn't provide any
-        if (empty($quickReplies)) {
-            $quickReplies = ['Tell Me More', 'Get a Free Quote', 'View Services'];
-        }
-
-        $reply = trim($rawReply);
-
-        // Save conversation
+        // Persist conversation
         $this->saveConversation($sessionId, $pageUrl, $message, $reply, $leadCaptured);
 
         return [
@@ -267,26 +133,107 @@ PROMPT;
         ];
     }
 
-    private function saveChatbotLead(array $data, string $sessionId, string $pageUrl): void
+    // ─── AI Response ──────────────────────────────────────────────────────────
+    private function getAiReply(string $message, string $pageUrl, array $history, string $context): array
+    {
+        $systemPrompt = self::SYSTEM_PROMPT;
+
+        if ($pageUrl) {
+            $systemPrompt .= "\n\nContext: The user is currently on this page: {$pageUrl}. Factor this into your response when relevant.";
+        }
+
+        // Format history for AI (last 12 turns)
+        $aiHistory = $this->formatHistory($history);
+
+        try {
+            $rawReply = $this->ai->chat($message, $systemPrompt, $aiHistory, 350);
+            $reply    = trim($rawReply);
+
+            if ($reply && strlen($reply) > 5) {
+                $quickReplies = $this->suggestQuickReplies($message, $context);
+                return [$reply, $quickReplies];
+            }
+        } catch (\Throwable $e) {
+            Log::warning('[ChatbotService] AI provider failed — falling back to knowledge base', [
+                'provider' => $this->ai->getProvider(),
+                'error'    => $e->getMessage(),
+            ]);
+        }
+
+        // Rule-based fallback
+        $fallback = $this->knowledgeBase->respond($message, $pageUrl, $history);
+        return [
+            $fallback['reply']         ?? "I'd love to help! Tell me about your business and what you're looking to improve.",
+            $fallback['quick_replies'] ?? ['Get a Free Quote', 'View Services', 'Book Free Call'],
+        ];
+    }
+
+    private function formatHistory(array $history): array
+    {
+        return collect($history)
+            ->filter(fn($h) => !empty($h['role']) && !empty($h['content']))
+            ->map(fn($h) => [
+                'role'    => $h['role'] === 'bot' ? 'assistant' : 'user',
+                'content' => (string) $h['content'],
+            ])
+            ->slice(-12)   // last 12 turns keeps context tight
+            ->values()
+            ->toArray();
+    }
+
+    private function suggestQuickReplies(string $message, string $context): array
+    {
+        $t = strtolower($message . ' ' . $context);
+
+        if (preg_match('/\b(seo|rank|organic|keyword|backlink)\b/', $t))
+            return ['Free SEO Audit', 'How long does SEO take?', 'SEO Pricing', 'Book a Call'];
+
+        if (preg_match('/\b(google ads|ppc|meta ads|facebook ads|roas)\b/', $t))
+            return ['Audit My Ads', 'PPC Pricing', 'Improve My ROAS', 'Book Strategy Call'];
+
+        if (preg_match('/\b(social media|instagram|linkedin|content)\b/', $t))
+            return ['Social Media Pricing', 'Content Strategy', 'Grow My Following', 'Book a Call'];
+
+        if (preg_match('/\b(web|website|landing page|shopify|ecommerce)\b/', $t))
+            return ['Landing Page Quote', 'Corporate Website', 'E-commerce Setup', 'Book Discovery Call'];
+
+        if (preg_match('/\b(ai|automat|chatbot|bot|crm|software|app)\b/', $t))
+            return ['AI Agent Demo', 'Workflow Automation', 'Custom CRM', 'Book Discovery Call'];
+
+        if (preg_match('/\b(price|cost|budget|quote|package)\b/', $t))
+            return ['Get Custom Quote', 'SEO Pricing', 'Web Design Cost', 'Book Free Call'];
+
+        if (preg_match('/\b(contact|call|book|whatsapp|meet|demo)\b/', $t))
+            return ['WhatsApp Now', 'Request Callback', 'Email Team', 'Book Free Demo'];
+
+        if (preg_match('/\b(audit|review|analyse|analyze|check)\b/', $t))
+            return ['Free SEO Audit', 'Free Ads Audit', 'Website Review', 'Get Report in 24h'];
+
+        return ['Get a Free Audit', 'View Our Services', 'See Case Studies', 'Book Free Strategy Call'];
+    }
+
+    // ─── Lead Capture ─────────────────────────────────────────────────────────
+    private function saveChatbotLead(array $data, string $sessionId, string $pageUrl): bool
     {
         try {
-            $name    = $data['name'] ?? 'Unknown';
-            $email   = $data['email'] ?? null;
-            $phone   = ($data['phone'] ?? 'not provided') !== 'not provided' ? $data['phone'] : null;
-            $company = ($data['company'] ?? 'not provided') !== 'not provided' ? $data['company'] : null;
-            $service = ($data['service'] ?? 'not provided') !== 'not provided' ? $data['service'] : null;
-            $budget  = ($data['budget'] ?? 'not provided') !== 'not provided' ? $data['budget'] : null;
+            $email = $data['email'] ?? null;
+            if (!$email) return false;
 
-            if (!$email) return; // Don't save without email
-
-            // Avoid duplicate leads for same email in last 24 hours
-            $existing = Lead::where('email', $email)
+            // Deduplicate — same email within 24 hours
+            $exists = Lead::where('email', $email)
                 ->where('source_type', 'chatbot')
                 ->where('created_at', '>=', now()->subHours(24))
-                ->first();
-            if ($existing) return;
+                ->exists();
 
-            $lead = Lead::create([
+            if ($exists) return true;
+
+            $name    = $data['name']    ?? 'Unknown';
+            $phone   = $data['phone']   ?? null;
+            $company = $data['company'] ?? null;
+            $service = $data['service'] ?? null;
+            $budget  = $data['budget']  ?? null;
+
+            Lead::create([
                 'name'             => $name,
                 'email'            => $email,
                 'phone'            => $phone,
@@ -296,29 +243,36 @@ PROMPT;
                 'source_page'      => $pageUrl,
                 'source_type'      => 'chatbot',
                 'status'           => 'new',
-                'message'          => "Captured via AI chatbot. Session: {$sessionId}",
+                'message'          => "AI chatbot lead. Service: {$service}. Budget: {$budget}. Session: {$sessionId}",
             ]);
 
-            // Email notification
-            Mail::raw(
-                "🤖 New Chatbot Lead!\n\n"
-                . "Name: {$name}\n"
-                . "Email: {$email}\n"
-                . "Phone: " . ($phone ?? 'N/A') . "\n"
-                . "Company: " . ($company ?? 'N/A') . "\n"
-                . "Service: " . ($service ?? 'N/A') . "\n"
-                . "Budget: " . ($budget ?? 'N/A') . "\n"
-                . "Page: {$pageUrl}\n\n"
-                . "View in dashboard: " . config('app.url', 'http://localhost:3001') . "/dashboard/leads",
-                fn($mail) => $mail
-                    ->to(config('mail.admin_email', 'admin@techgeekstudio.com'))
-                    ->subject("🤖 Chatbot Lead: {$name}" . ($service ? " — {$service}" : ""))
-            );
+            try {
+                Mail::raw(
+                    "🤖 New AI Chatbot Lead!\n\n"
+                    . "Name: {$name}\n"
+                    . "Email: {$email}\n"
+                    . "Phone: " . ($phone   ?? 'N/A') . "\n"
+                    . "Company: " . ($company ?? 'N/A') . "\n"
+                    . "Service: " . ($service ?? 'N/A') . "\n"
+                    . "Budget: " . ($budget  ?? 'N/A') . "\n"
+                    . "Page: {$pageUrl}\n\n"
+                    . "Dashboard: " . config('app.url') . "/dashboard/leads",
+                    fn($mail) => $mail
+                        ->to(config('services.admin.email', 'admin@techgeekstudio.com'))
+                        ->subject("🤖 Chatbot Lead: {$name}" . ($service ? " — {$service}" : ''))
+                );
+            } catch (\Throwable $e) {
+                Log::warning('[ChatbotService] Lead email notification failed', ['error' => $e->getMessage()]);
+            }
+
+            return true;
         } catch (\Throwable $e) {
-            Log::error('Failed to save chatbot lead', ['error' => $e->getMessage(), 'data' => $data]);
+            Log::error('[ChatbotService] Failed to save lead', ['error' => $e->getMessage(), 'data' => $data]);
+            return false;
         }
     }
 
+    // ─── Conversation Persistence ─────────────────────────────────────────────
     private function saveConversation(
         string $sessionId,
         string $pageUrl,
@@ -337,12 +291,12 @@ PROMPT;
             $messages[] = ['role' => 'assistant',  'content' => $botReply, 'time' => now()->toISOString()];
 
             $conversation->update([
-                'messages'        => $messages,
+                'messages'        => array_slice($messages, -60), // keep last 60 turns
                 'lead_captured'   => $leadCaptured || $conversation->lead_captured,
                 'last_message_at' => now(),
             ]);
         } catch (\Throwable $e) {
-            Log::error('Failed to save chatbot conversation', ['error' => $e->getMessage()]);
+            Log::error('[ChatbotService] Failed to save conversation', ['error' => $e->getMessage()]);
         }
     }
 }

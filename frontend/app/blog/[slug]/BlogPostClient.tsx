@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { marked } from "marked";
+import DOMPurify from "isomorphic-dompurify";
 import CtaBanner from "@/components/sections/CtaBanner";
 import { useReadingProgress } from "@/hooks/useScrollAnimation";
 
@@ -31,10 +32,17 @@ interface BlogPost {
   category: { name: string; slug: string } | null;
   reading_time: number;
   published_at: string;
-  author_name: string | null;
+  /** API returns author as a nested object {id, name} */
+  author: { id: number; name: string } | null;
+  /** Legacy flat field — may be absent; prefer author.name */
+  author_name?: string | null;
   tags: string[] | null;
-  meta_title: string | null;
-  meta_description: string | null;
+  /** API column name is seo_title */
+  seo_title: string | null;
+  meta_title?: string | null; // kept for compat but seo_title is canonical
+  /** API column name is seo_description */
+  seo_description: string | null;
+  meta_description?: string | null; // kept for compat but seo_description is canonical
   faq?: { question: string; answer: string }[] | null;
   schema_markup?: {
     faq?: {
@@ -541,18 +549,20 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
   // Update document title + meta when blog loads on the SPA fallback
   useEffect(() => {
     if (!post || typeof document === "undefined") return;
-    if (post.meta_title || post.title) {
-      const t = (post.meta_title || post.title).replace(/\s*\|\s*TechGeekStudio(?:\s+Blog)?\s*$/i, "");
+    const seoTitle = post.seo_title || post.meta_title;
+    const seoDesc  = post.seo_description || post.meta_description;
+    if (seoTitle || post.title) {
+      const t = (seoTitle || post.title).replace(/\s*\|\s*TechGeekStudio(?:\s+Blog)?\s*$/i, "");
       document.title = `${t} | TechGeekStudio`;
     }
     const setMeta = (selector: string, content: string) => {
       const el = document.querySelector(selector) as HTMLMetaElement | null;
       if (el) el.content = content;
     };
-    if (post.meta_description || post.excerpt) {
-      setMeta('meta[name="description"]', post.meta_description || post.excerpt);
-      setMeta('meta[property="og:description"]', post.meta_description || post.excerpt);
-      setMeta('meta[name="twitter:description"]', post.meta_description || post.excerpt);
+    if (seoDesc || post.excerpt) {
+      setMeta('meta[name="description"]', seoDesc || post.excerpt);
+      setMeta('meta[property="og:description"]', seoDesc || post.excerpt);
+      setMeta('meta[name="twitter:description"]', seoDesc || post.excerpt);
     }
     setMeta('meta[property="og:title"]', post.title);
     setMeta('meta[name="twitter:title"]', post.title);
@@ -653,13 +663,13 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
             </div>
             <h1 className="blog-hero-title">{post.title}</h1>
             <p className="blog-hero-excerpt">{post.excerpt}</p>
-            {post.author_name && (
+            {post.author?.name && (
               <div className="blog-author-row">
                 <div className="blog-author-avatar" style={{ background: `${color}20`, color }}>
-                  {post.author_name.split(" ").map(n => n[0]).join("").slice(0, 2)}
+                  {post.author?.name.split(" ").map(n => n[0]).join("").slice(0, 2)}
                 </div>
                 <div>
-                  <div className="blog-author-name">{post.author_name}</div>
+                  <div className="blog-author-name">{post.author?.name}</div>
                   <div className="blog-author-role">TechGeekStudio Team</div>
                 </div>
               </div>
@@ -678,13 +688,13 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
               <TldrBox points={tldrPoints} color={color} />
 
               {/* Content — Part 1 */}
-              <div className="blog-post-content" dangerouslySetInnerHTML={{ __html: part1 }} />
+              <div className="blog-post-content" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(part1) }} />
 
               {/* Mid-content CTA */}
               <MidContentCta />
 
               {/* Content — Part 2 */}
-              {part2 && <div className="blog-post-content" dangerouslySetInnerHTML={{ __html: part2 }} />}
+              {part2 && <div className="blog-post-content" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(part2) }} />}
 
               {/* Tools section (if post has tools data) */}
               {post.tools && post.tools.length > 0 && <ToolsSection tools={post.tools} />}
@@ -701,7 +711,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
               <FaqSection faqs={faqs} />
 
               {/* Author Bio */}
-              {post.author_name && <AuthorBio name={post.author_name} color={color} />}
+              {post.author?.name && <AuthorBio name={post.author?.name} color={color} />}
 
               {/* Share panel */}
               <SharePanel url={pageUrl} title={post.title} />

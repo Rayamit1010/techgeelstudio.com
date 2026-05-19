@@ -27,6 +27,7 @@ class SocialMediaController extends Controller
             'topic'      => 'required|string|max:500',
             'niche'      => 'nullable|string|max:100',
             'audience'   => 'nullable|string|max:200',
+            'tone'       => 'nullable|string|max:50',
             'platforms'  => 'required|array|min:1',
             'platforms.*' => 'required|string|in:' . implode(',', SocialPost::PLATFORMS),
             'variations' => 'nullable|integer|min:1|max:5',
@@ -42,7 +43,8 @@ class SocialMediaController extends Controller
                 $data['platforms'],
                 $data['niche'] ?? null,
                 $data['audience'] ?? null,
-                $variations
+                $variations,
+                $data['tone'] ?? null
             );
 
             $savedPosts = [];
@@ -131,10 +133,11 @@ class SocialMediaController extends Controller
             'platform' => 'required|string|in:' . implode(',', SocialPost::PLATFORMS),
             'message'  => 'required|string|max:2000',
             'intent'   => 'nullable|in:engage,convert,acknowledge,redirect',
+            'tone'     => 'nullable|string|max:50',
         ]);
 
         try {
-            $reply = $this->ai->generateReply($data['platform'], $data['message'], $data['intent'] ?? 'engage');
+            $reply = $this->ai->generateReply($data['platform'], $data['message'], $data['intent'] ?? 'engage', $data['tone'] ?? null);
             return response()->json(['reply' => $reply]);
         } catch (\Throwable $e) {
             Log::error('Reply generation failed', ['error' => $e->getMessage()]);

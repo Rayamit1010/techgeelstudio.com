@@ -3,10 +3,22 @@ import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate"
 import FAQSection from "@/components/sections/FAQSection";
 
 export const metadata: Metadata = {
-  title: "CMS Development Services India | WordPress, Headless CMS", // template adds brand
-  description: "Expert CMS development — WordPress, headless CMS, Sanity, Contentful, and custom content management systems. Build scalable content operations that grow with you.",
+  title: "CMS Development India | Headless & Custom CMS", // template adds brand
+  description: "Custom and headless CMS development on Sanity, Contentful, WordPress, and Strapi. Scalable, editor-friendly content infrastructure for growing teams.",
   keywords: ["CMS development India", "WordPress development agency", "headless CMS development", "Contentful development", "custom CMS India"],
   alternates: { canonical: "https://techgeekstudio.com/services/cms-development" },
+  openGraph: {
+    title: "CMS Development India | Headless & Custom CMS | TechGeekStudio",
+    description: "Custom and headless CMS on Sanity, Contentful, WordPress, and Strapi. Scalable, editor-friendly content infrastructure for growing teams.",
+    url: "https://techgeekstudio.com/services/cms-development",
+    images: [{ url: "https://techgeekstudio.com/og/cms-development.png", width: 1200, height: 630, alt: "TechGeekStudio CMS Development" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "CMS Development India | Headless & Custom CMS | TechGeekStudio",
+    description: "Custom and headless CMS on Sanity, Contentful, WordPress, and Strapi. Scalable content infrastructure.",
+    images: ["https://techgeekstudio.com/og/cms-development.png"],
+  },
 };
 
 const serviceJsonLd = {
@@ -31,6 +43,7 @@ const breadcrumbJsonLd = {
 };
 
 const data = {
+  hideSchemas: true,
   color: "#0AFF9D",
   badge: "CMS Development",
   title: "Content Systems That",

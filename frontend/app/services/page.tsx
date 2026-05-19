@@ -3,9 +3,21 @@ import Link from "next/link";
 import CtaBanner from "@/components/sections/CtaBanner";
 
 export const metadata: Metadata = {
-  title: "Digital Marketing & AI Services", // template adds brand
-  description: "AI-powered SEO, PPC, Social Media, Web Design, AI Automation & AI Agents. Full-funnel digital marketing + AI services for growing businesses.",
+  title: "Digital Marketing Services India | SEO, PPC & AI | TechGeekStudio",
+  description: "Explore full-stack digital marketing services — SEO, Google Ads, social media, content, AI automation, and web design. Built for Indian businesses ready to scale.",
   alternates: { canonical: "https://techgeekstudio.com/services" },
+  openGraph: {
+    title: "Digital Marketing Services India | TechGeekStudio",
+    description: "SEO, PPC, Social Media, Web Design, AI Automation & AI Agents for Indian businesses ready to scale.",
+    url: "https://techgeekstudio.com/services",
+    images: [{ url: "https://techgeekstudio.com/og/home.png", width: 1200, height: 630, alt: "TechGeekStudio Services" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Digital Marketing Services India | TechGeekStudio",
+    description: "SEO, PPC, Social Media, Web Design, and AI Automation for Indian businesses.",
+    images: ["https://techgeekstudio.com/og/home.png"],
+  },
 };
 
 const services = [
@@ -18,9 +30,9 @@ const services = [
       </svg>
     ),
     title: "Search Engine Optimization",
-    headline: "Rank #1. Own Your Market.",
-    desc: "AI-driven SEO strategies that put you on page 1 for keywords that actually convert. Technical excellence, authority-building content, and link strategies that last.",
-    results: ["+340% avg. organic traffic increase", "127+ #1 rankings delivered", "90-day results guarantee"],
+    headline: "Build Search Visibility That Converts.",
+    desc: "AI-assisted SEO strategies for keywords that actually convert. Technical cleanup, authority-building content, and internal linking that can compound over time.",
+    results: ["Technical SEO cleanup", "Content gap roadmap", "Search intent mapping"],
   },
   {
     slug: "ppc",
@@ -33,7 +45,7 @@ const services = [
     title: "Pay-Per-Click Advertising",
     headline: "Every Rupee Working Harder.",
     desc: "Google Ads, Meta Ads, and programmatic advertising managed by certified experts. We don't just spend your budget — we engineer ROAS you can take to your board.",
-    results: ["12.4x peak ROAS achieved", "-61% avg. CPA reduction", "₹15Cr+ ad spend managed"],
+    results: ["Budget waste audit", "Conversion tracking cleanup", "Creative testing plan"],
   },
   {
     slug: "social-media",
@@ -46,7 +58,7 @@ const services = [
     title: "Social Media Marketing",
     headline: "Turn Followers Into Revenue.",
     desc: "Organic + paid social strategy that builds community, drives engagement, and converts. From content creation to influencer partnerships and paid social amplification.",
-    results: ["190x follower growth achieved", "8.7% average engagement rate", "$4.2M social-attributed revenue"],
+    results: ["Content calendar systems", "Creative testing rhythm", "Community-led campaigns"],
   },
   {
     slug: "web-design",
@@ -59,7 +71,7 @@ const services = [
     title: "Web Design & Development",
     headline: "Websites That Convert, Not Just Impress.",
     desc: "Conversion-optimized websites and landing pages built for speed, SEO, and user experience. Every design decision is backed by data and tested for results.",
-    results: ["+180% avg. conversion rate lift", "Core Web Vitals 95+ score", "48-hour landing page delivery"],
+    results: ["Conversion-first sections", "Core Web Vitals focus", "SEO-ready structure"],
   },
   {
     slug: "content-marketing",
@@ -72,7 +84,7 @@ const services = [
     title: "Content Marketing",
     headline: "Content That Ranks. Content That Sells.",
     desc: "AI-assisted, human-perfected content strategy. Long-form blogs, video scripts, whitepapers, case studies — all designed to drive organic traffic and nurture leads.",
-    results: ["+280% organic traffic from content", "4.2x avg. content ROI", "Human-tone quality guarantee"],
+    results: ["Topic cluster planning", "Human-edited AI drafts", "Internal linking briefs"],
   },
   {
     slug: "graphic-design",
@@ -85,7 +97,7 @@ const services = [
     title: "Graphic Design",
     headline: "Design That Speaks Before You Do.",
     desc: "Logos, brand identities, social media graphics, ad creatives, and motion graphics — crafted to make your brand unforgettable and stop the scroll on every platform.",
-    results: ["500+ designs delivered", "2-day avg. turnaround", "100% revision flexibility"],
+    results: ["Brand-first creative", "Ad and social formats", "Reusable design systems"],
   },
   {
     slug: "shopify",
@@ -98,7 +110,7 @@ const services = [
     title: "Shopify Development",
     headline: "Shopify Stores That Sell While You Sleep.",
     desc: "Custom themes, app integrations, Shopify Plus, migrations & SEO optimization — blazing-fast stores engineered for conversion and revenue growth.",
-    results: ["80+ Shopify stores built", "4.2x avg. conversion lift", "95+ PageSpeed score"],
+    results: ["Conversion-focused PDPs", "Payments and logistics setup", "Speed and SEO foundations"],
   },
   {
     slug: "app-development",
@@ -111,7 +123,7 @@ const services = [
     title: "Mobile App Development",
     headline: "Mobile Apps Users Actually Love.",
     desc: "iOS, Android, React Native, and Flutter apps — from startup MVPs to enterprise-grade applications — delivered with exceptional UX and scalable architecture.",
-    results: ["40+ apps launched", "4.8★ avg. App Store rating", "60-day MVP delivery"],
+    results: ["MVP scope planning", "Scalable architecture", "UX-led delivery"],
   },
   {
     slug: "ui-ux",
@@ -124,7 +136,7 @@ const services = [
     title: "UI / UX Design",
     headline: "Interfaces People Actually Want to Use.",
     desc: "User research, wireframing, prototyping, usability testing, and pixel-perfect UI design. We build design systems developers love and users never want to leave.",
-    results: ["+180% avg. conversion rate lift", "70% drop in abandonment", "4.9★ usability scores"],
+    results: ["UX audit and flows", "Design systems", "Conversion-focused prototypes"],
   },
   {
     slug: "crm",
@@ -137,7 +149,7 @@ const services = [
     title: "CRM Development",
     headline: "CRM Systems That Close More Deals.",
     desc: "Custom CRM development, Salesforce, HubSpot, Zoho customization, and sales automation — built to match your unique sales process and scale your revenue.",
-    results: ["35+ CRM systems built", "3.8x sales efficiency gain", "90-day full delivery"],
+    results: ["Lead pipeline design", "WhatsApp and email flows", "Sales dashboard setup"],
   },
   {
     slug: "cms-development",
@@ -150,7 +162,7 @@ const services = [
     title: "CMS Development",
     headline: "Content Systems That Scale With You.",
     desc: "WordPress, headless CMS (Sanity, Contentful, Strapi), and custom CMS — giving your team full content control without ever needing a developer for everyday updates.",
-    results: ["60+ CMS projects delivered", "99.9% uptime guarantee", "5x content publishing speed"],
+    results: ["Editor-friendly content models", "SEO fields built in", "Migration and redirects"],
   },
 ];
 
@@ -167,7 +179,7 @@ const aiServices = [
     title: "AI Workflow Automation",
     headline: "Automate Everything. Scale Without Limits.",
     desc: "Replace manual work with intelligent AI workflows. We automate lead nurturing, data processing, invoice handling, email sequences, and any repetitive process — saving 40+ hours/week.",
-    results: ["80% manual work eliminated", "10× process speed increase", "40+ hours saved weekly"],
+    results: ["Workflow discovery", "Lead follow-up automation", "Human review checkpoints"],
   },
   {
     slug: "ai-agents",
@@ -181,7 +193,7 @@ const aiServices = [
     title: "AI Agent Development",
     headline: "Build AI That Works For You 24/7.",
     desc: "Custom AI agents for customer support, sales outreach, research, and any multi-step task. LLM-powered agents that think, decide, and act — without human intervention.",
-    results: ["95% query resolution rate", "24/7 always-on operation", "3× ROI vs human equivalent"],
+    results: ["Support and sales agents", "Knowledge-base grounding", "Escalation to humans"],
   },
   {
     slug: "ai-marketing",
@@ -195,7 +207,7 @@ const aiServices = [
     title: "AI-Powered Marketing",
     headline: "Marketing That Thinks & Learns.",
     desc: "Predictive audience targeting, AI ad creative optimization, dynamic email personalization, and churn prevention — marketing that gets smarter with every campaign.",
-    results: ["4.8× ROAS improvement", "-52% cost per acquisition", "300% personalization scale"],
+    results: ["AI-assisted research", "Ad and email variants", "Campaign insight summaries"],
   },
 ];
 
@@ -210,7 +222,7 @@ export default function ServicesPage() {
               Digital Marketing + AI Services. <span className="gradient-text-mint">All Under One Roof.</span>
             </h1>
             <p style={{ fontSize: "1.1rem", color: "var(--color-text-secondary)", lineHeight: 1.7 }}>
-              From SEO dominance to AI agent development — we have the team and technology to make it happen.
+              From search visibility to AI-assisted workflows, we connect strategy, execution, and reporting around practical growth.
             </p>
           </div>
         </div>

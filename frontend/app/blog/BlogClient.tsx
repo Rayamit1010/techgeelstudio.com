@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 
 interface BlogPost {
@@ -16,6 +17,10 @@ interface BlogPost {
   tags?: string[];
 }
 
+interface BlogClientProps {
+  initialPosts?: BlogPost[];
+}
+
 const categoryColors: Record<string, string> = {
   SEO: "#0AFF9D",
   PPC: "#7B2FFF",
@@ -26,33 +31,45 @@ const categoryColors: Record<string, string> = {
 
 const fallbackPosts: BlogPost[] = [
   { id: 1, slug: "ai-seo-strategy-2025", title: "AI-Powered SEO Strategy for 2025: The Complete Playbook", excerpt: "How we use machine learning to identify ranking opportunities before competitors even know they exist.", featured_image: null, category: { name: "SEO", slug: "seo" }, reading_time: 8, published_at: "2025-01-15", tags: ["AI", "SEO", "Strategy"] },
-  { id: 2, slug: "google-ads-roas-guide", title: "How to Hit 10x ROAS on Google Ads (Without Burning Budget)", excerpt: "The exact bidding framework and audience segmentation strategy we use to achieve double-digit ROAS.", featured_image: null, category: { name: "PPC", slug: "ppc" }, reading_time: 11, published_at: "2025-01-08", tags: ["Google Ads", "ROAS", "PPC"] },
+  { id: 2, slug: "google-ads-roas-guide", title: "How to Improve Google Ads ROAS Without Burning Budget", excerpt: "A practical bidding, tracking, and audience segmentation framework for reducing waste in paid campaigns.", featured_image: null, category: { name: "PPC", slug: "ppc" }, reading_time: 11, published_at: "2025-01-08", tags: ["Google Ads", "ROAS", "PPC"] },
   { id: 3, slug: "content-marketing-2025", title: "Content Marketing in the AI Age: What Actually Works Now", excerpt: "Mass-produced AI content is dead. Here's the human-first content strategy driving real organic growth.", featured_image: null, category: { name: "Content Marketing", slug: "content-marketing" }, reading_time: 9, published_at: "2024-12-28", tags: ["Content", "AI", "SEO"] },
-  { id: 4, slug: "meta-ads-creative-strategy", title: "The Meta Ads Creative Framework That Cut Our CPA by 60%", excerpt: "Systematic creative testing methodology that reliably finds winning ad creatives and scales them profitably.", featured_image: null, category: { name: "PPC", slug: "ppc" }, reading_time: 7, published_at: "2024-12-15", tags: ["Meta Ads", "Creative", "CPA"] },
-  { id: 5, slug: "local-seo-guide", title: "Local SEO in 2025: The Complete Guide for Service Businesses", excerpt: "Everything you need to dominate Google Maps and local search results in your city.", featured_image: null, category: { name: "SEO", slug: "seo" }, reading_time: 12, published_at: "2024-12-01", tags: ["Local SEO", "Google Maps", "GMB"] },
-  { id: 6, slug: "instagram-reels-growth", title: "How We Grew a Brand's Instagram from 2K to 180K Using Reels", excerpt: "The exact Reels strategy, posting schedule, and hook formulas that drove explosive organic growth.", featured_image: null, category: { name: "Social Media", slug: "social-media" }, reading_time: 6, published_at: "2024-11-20", tags: ["Instagram", "Reels", "Growth"] },
+  { id: 4, slug: "meta-ads-creative-strategy", title: "A Meta Ads Creative Testing Framework for Lower CPA", excerpt: "Systematic creative testing methodology for identifying stronger ad angles and reducing wasted spend.", featured_image: null, category: { name: "PPC", slug: "ppc" }, reading_time: 7, published_at: "2024-12-15", tags: ["Meta Ads", "Creative", "CPA"] },
+  { id: 5, slug: "local-seo-guide", title: "Local SEO in 2025: The Complete Guide for Service Businesses", excerpt: "Everything you need to improve Google Maps visibility and local search performance in your city.", featured_image: null, category: { name: "SEO", slug: "seo" }, reading_time: 12, published_at: "2024-12-01", tags: ["Local SEO", "Google Maps", "GMB"] },
+  { id: 6, slug: "instagram-reels-growth", title: "How to Build a Reels System for Consistent Instagram Growth", excerpt: "A practical Reels strategy, posting schedule, and hook framework for better organic content learning.", featured_image: null, category: { name: "Social Media", slug: "social-media" }, reading_time: 6, published_at: "2024-11-20", tags: ["Instagram", "Reels", "Growth"] },
 ];
 
-function formatDate(d: string) {
-  return new Date(d).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+function formatDate(d: string | null | undefined): string {
+  if (!d) return "Recent";
+  const date = new Date(d);
+  if (isNaN(date.getTime())) return "Recent";
+  return date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
 }
 
-export default function BlogClient() {
-  const [posts, setPosts] = useState<BlogPost[]>([]);
+export default function BlogClient({ initialPosts = [] }: BlogClientProps) {
+  const [posts, setPosts] = useState<BlogPost[]>(initialPosts);
   const [loading, setLoading] = useState(true);
   const [activeCategory, setActiveCategory] = useState("All");
   const [search, setSearch] = useState("");
 
+  // Always fetch live from API — initialPosts is baked at build time and
+  // won't include posts published after the last deploy.
   useEffect(() => {
     const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "";
-    fetch(`${BACKEND}/api/blogs?status=published&limit=20`)
+    fetch(`${BACKEND}/api/blogs?status=published&limit=50`)
       .then((r) => r.json())
       .then((data) => {
         const list = data?.data || data;
-        setPosts(Array.isArray(list) && list.length ? list : fallbackPosts);
+        if (Array.isArray(list) && list.length > 0) {
+          setPosts(list);
+        } else if (initialPosts.length > 0) {
+          setPosts(initialPosts);
+        } else {
+          setPosts(fallbackPosts);
+        }
       })
-      .catch(() => setPosts(fallbackPosts))
+      .catch(() => setPosts(initialPosts.length > 0 ? initialPosts : fallbackPosts))
       .finally(() => setLoading(false));
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const categories = ["All", ...Array.from(new Set(posts.map((p) => p.category?.name || "General").filter(Boolean)))];
@@ -119,7 +136,7 @@ export default function BlogClient() {
                   <Link href={`/blog/${featured.slug}`} className="blog-featured">
                     <div className="blog-featured__img" style={{ background: `linear-gradient(135deg, ${categoryColors[featured.category?.name || ""] || "#0AFF9D"}20, var(--color-bg-card))` }}>
                       {featured.featured_image
-                        ? <img src={featured.featured_image} alt={featured.title} loading="lazy" />
+                        ? <Image src={featured.featured_image} alt={featured.title} width={800} height={420} sizes="(max-width: 768px) 100vw, 50vw" style={{ objectFit: "cover", width: "100%", height: "100%" }} unoptimized />
                         : <div className="blog-featured__placeholder">Featured</div>
                       }
                     </div>
@@ -149,7 +166,7 @@ export default function BlogClient() {
                       <motion.div key={post.id} initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.07, duration: 0.45 }}>
                         <Link href={`/blog/${post.slug}`} className="blog-card">
                           <div className="blog-card__img" style={{ background: `linear-gradient(135deg, ${color}20, var(--color-bg-card))` }}>
-                            {post.featured_image ? <img src={post.featured_image} alt={post.title} loading="lazy" /> : <div className="blog-card__img-placeholder" style={{ color }}>{post.category?.name?.[0] || "B"}</div>}
+                            {post.featured_image ? <Image src={post.featured_image} alt={post.title} width={400} height={225} sizes="(max-width: 768px) 100vw, 33vw" style={{ objectFit: "cover", width: "100%", height: "100%" }} unoptimized /> : <div className="blog-card__img-placeholder" style={{ color }}>{post.category?.name?.[0] || "B"}</div>}
                           </div>
                           <div className="blog-card__body">
                             <div className="blog-card__meta">

@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
@@ -16,11 +16,25 @@ interface FormData {
   message: string;
 }
 
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
+
 export default function ContactClient() {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.05 });
   const [form, setForm] = useState<FormData>({ name: "", email: "", phone: "", company: "", service_interest: "", budget_range: "", message: "" });
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [error, setError] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const turnstileRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onSuccess = (event: Event) => {
+      const customEvent = event as CustomEvent<string>;
+      setTurnstileToken(customEvent.detail || "");
+    };
+
+    document.addEventListener("turnstile-success", onSuccess as EventListener);
+    return () => document.removeEventListener("turnstile-success", onSuccess as EventListener);
+  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -35,7 +49,7 @@ export default function ContactClient() {
       const res = await fetch(`${BACKEND}/api/leads`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ source: "contact_form", ...form }),
+        body: JSON.stringify({ source: "contact_form", turnstile_token: turnstileToken, ...form }),
       });
       if (!res.ok) throw new Error("Failed to submit");
       setStatus("success");
@@ -46,10 +60,10 @@ export default function ContactClient() {
   };
 
   const contactInfo = [
-    { icon: "📧", label: "Email", value: "hello@techgeekstudio.in", href: "mailto:hello@techgeekstudio.in" },
-    { icon: "📱", label: "Phone / WhatsApp", value: "+91 98765 43210", href: "tel:+919876543210" },
+    { icon: "📧", label: "Email", value: "hello@techgeekstudio.com", href: "mailto:hello@techgeekstudio.com" },
+    { icon: "📱", label: "Phone / WhatsApp", value: "+91 93542 23369", href: "tel:+919354223369" },
     { icon: "📍", label: "Location", value: "Bengaluru, India (Remote-first)", href: "#" },
-    { icon: "🕐", label: "Response Time", value: "Within 4 business hours", href: "#" },
+    { icon: "🕐", label: "Response Time", value: "Within 1 business day", href: "#" },
   ];
 
   return (
@@ -79,7 +93,7 @@ export default function ContactClient() {
                 <div className="contact-success">
                   <div className="success-icon">✅</div>
                   <h3>Message Received!</h3>
-                  <p>We&apos;ll reach out within 4 hours to schedule your free strategy call. Check your email for a confirmation.</p>
+                  <p>We&apos;ll reach out within 1 business day to schedule your free strategy call. Check your email for a confirmation.</p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="contact-form">
@@ -124,9 +138,30 @@ export default function ContactClient() {
                     <label>Tell Us About Your Goals</label>
                     <textarea name="message" value={form.message} onChange={handleChange} rows={4} placeholder="What are your biggest marketing challenges? What does success look like for you?" />
                   </div>
+                  {/* Cloudflare Turnstile CAPTCHA */}
+                  {TURNSTILE_SITE_KEY && (
+                    <div ref={turnstileRef} className="turnstile-wrap">
+                      <div
+                        className="cf-turnstile"
+                        data-sitekey={TURNSTILE_SITE_KEY}
+                        data-theme="dark"
+                        data-callback="onTurnstileSuccess"
+                      />
+                      <script
+                        src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+                        async
+                        defer
+                      />
+                      <script
+                        dangerouslySetInnerHTML={{
+                          __html: `window.onTurnstileSuccess = function(token) { window.__turnstileToken = token; document.dispatchEvent(new CustomEvent('turnstile-success', {detail: token})); };`,
+                        }}
+                      />
+                    </div>
+                  )}
                   {error && <div className="form-error">{error}</div>}
                   <button type="submit" className="btn btn-primary" disabled={status === "sending"} style={{ width: "100%" }}>
-                    {status === "sending" ? "Sending..." : "Book My Free Strategy Call →"}
+                    {status === "sending" ? "Sending..." : "Get My Growth Roadmap →"}
                   </button>
                   <p className="form-note">🔒 Your information is secure. We never share or sell your data.</p>
                 </form>
@@ -143,7 +178,7 @@ export default function ContactClient() {
               <div className="info-card card">
                 <h3>What Happens Next?</h3>
                 <div className="steps">
-                  {["We review your submission within 4 hours", "A senior strategist contacts you to schedule a call", "Free 30-min strategy session — we audit your presence", "You get a custom 90-day growth roadmap"].map((step, i) => (
+                  {["We review your submission within 1 business day", "A senior strategist contacts you to schedule a call", "Free 30-min strategy session — we audit your presence", "You get a custom 90-day growth roadmap"].map((step, i) => (
                     <div key={i} className="step">
                       <div className="step-num">{i + 1}</div>
                       <div className="step-text">{step}</div>
@@ -166,8 +201,28 @@ export default function ContactClient() {
               </div>
 
               <div className="info-card trust-badge card" style={{ marginTop: "1.5rem", textAlign: "center" }}>
-                <div className="trust-big">97%</div>
-                <div className="trust-text">of clients see measurable results within 60 days</div>
+                <div className="trust-big">90</div>
+                <div className="trust-text">day roadmap built around search, ads, conversion, and follow-up priorities</div>
+              </div>
+
+              <div className="info-card card" style={{ marginTop: "1.5rem" }}>
+                <h4>⚡ Quick Connect</h4>
+                <div className="quick-connect-links">
+                  <a href="https://wa.me/919354223369?text=Hi%20TechGeekStudio%2C%20I%20want%20to%20discuss%20my%20project." target="_blank" rel="noopener noreferrer" className="quick-link quick-link--whatsapp">
+                    <span>💬</span>
+                    <div>
+                      <strong>WhatsApp Us</strong>
+                      <span>Fastest response — typically in minutes</span>
+                    </div>
+                  </a>
+                  <a href="https://calendly.com/techgeekstudio/strategy-call" target="_blank" rel="noopener noreferrer" className="quick-link quick-link--calendly">
+                    <span>📅</span>
+                    <div>
+                      <strong>Book a Call</strong>
+                      <span>30-min free strategy session</span>
+                    </div>
+                  </a>
+                </div>
               </div>
             </motion.div>
           </div>
@@ -216,6 +271,15 @@ export default function ContactClient() {
         .detail-value { font-size: 0.875rem; color: var(--color-text-primary); margin-top: 0.1rem; }
         .trust-big { font-family: var(--font-display); font-size: 3rem; font-weight: 800; color: #0AFF9D; line-height: 1; }
         .trust-text { font-size: 0.875rem; color: var(--color-text-secondary); margin-top: 0.5rem; }
+        .quick-connect-links { display: flex; flex-direction: column; gap: 0.75rem; }
+        .quick-link { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; text-decoration: none; border: 1px solid; transition: background 0.2s; }
+        .quick-link span:first-child { font-size: 1.4rem; flex-shrink: 0; }
+        .quick-link strong { display: block; font-size: 0.875rem; color: var(--color-text-primary); margin-bottom: 2px; }
+        .quick-link > div span { font-size: 0.75rem; color: var(--color-text-secondary); }
+        .quick-link--whatsapp { border-color: rgba(37,211,102,0.25); background: rgba(37,211,102,0.05); }
+        .quick-link--whatsapp:hover { background: rgba(37,211,102,0.1); }
+        .quick-link--calendly { border-color: rgba(10,255,157,0.2); background: rgba(10,255,157,0.04); }
+        .quick-link--calendly:hover { background: rgba(10,255,157,0.08); }
         @media(max-width: 1024px) { .contact-grid { grid-template-columns: 1fr; } }
         @media(max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
       `}</style>

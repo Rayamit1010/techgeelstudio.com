@@ -31,7 +31,7 @@ const plans = [
     monthly: 55000,
     annual: 45000,
     badge: "Most Popular",
-    desc: "For growing businesses ready to dominate their market with a full-funnel approach.",
+    desc: "For growing businesses ready to improve search, paid media, content, and conversion together.",
     features: [
       "SEO (30 keywords + content)",
       "Google & Meta Ads (up to ₹1L ad spend)",
@@ -45,24 +45,24 @@ const plans = [
     notIncluded: ["Web design", "Enterprise reporting"],
   },
   {
-    name: "Dominator",
+    name: "Scale",
     color: "#FF3CAC",
     monthly: 120000,
     annual: 99000,
     badge: "Best ROI",
-    desc: "For businesses ready to completely dominate their market across every channel.",
+    desc: "For businesses ready to coordinate growth across every important channel.",
     features: [
-      "Full SEO suite (unlimited keywords)",
-      "All paid platforms (unlimited ad spend mgmt)",
-      "Social media (all platforms, unlimited posts)",
+      "Full SEO suite (expanded keyword set)",
+      "All relevant paid platforms",
+      "Social media content systems",
       "Content marketing (12 blogs/mo)",
       "Web design updates included",
       "AI SEO Autopilot",
       "Weekly strategy calls",
       "Custom dashboards + reports",
       "Dedicated senior strategist",
-      "24/7 WhatsApp support",
-      "Performance guarantee in writing",
+      "Priority WhatsApp support",
+      "Custom roadmap and SLA options",
     ],
     notIncluded: [],
   },
@@ -81,6 +81,82 @@ function formatINR(n: number) {
   return "₹" + n.toLocaleString("en-IN");
 }
 
+function ROICalculator() {
+  const [revenue, setRevenue] = useState(500000);
+  const [traffic, setTraffic] = useState(5000);
+  const [plan, setPlan] = useState<"Starter" | "Growth" | "Scale">("Growth");
+
+  const multipliers: Record<string, { traffic: number; conv: number; rev: number }> = {
+    Starter: { traffic: 1.4, conv: 1.15, rev: 1.35 },
+    Growth:  { traffic: 1.8, conv: 1.30, rev: 1.65 },
+    Scale:   { traffic: 2.5, conv: 1.55, rev: 2.40 },
+  };
+  const m = multipliers[plan];
+  const projTraffic = Math.round(traffic * m.traffic);
+  const projRevenue = Math.round(revenue * m.rev);
+  const gain = projRevenue - revenue;
+  const planCost = plan === "Starter" ? 25000 : plan === "Growth" ? 55000 : 120000;
+  const roi = Math.round(((gain - planCost * 6) / (planCost * 6)) * 100);
+
+  const fmt = (n: number) => "₹" + n.toLocaleString("en-IN");
+
+  return (
+    <section className="section-padding roi-section" style={{ background: "var(--color-bg-dark)" }}>
+      <div className="container">
+        <div style={{ textAlign: "center", marginBottom: "3rem" }}>
+          <span className="section-label">ROI Calculator</span>
+          <h2>See Your <span className="gradient-text-mint">Projected Growth</span></h2>
+          <p style={{ color: "var(--color-text-secondary)", maxWidth: 480, margin: "0.75rem auto 0" }}>Based on median results from similar clients. Your actual results depend on industry, competition, and execution.</p>
+        </div>
+        <div className="roi-card card">
+          <div className="roi-inputs">
+            <div className="roi-input-group">
+              <label>Current Monthly Revenue</label>
+              <div className="roi-slider-wrap">
+                <input type="range" min={100000} max={5000000} step={50000} value={revenue} onChange={e => setRevenue(Number(e.target.value))} className="roi-slider" />
+                <span className="roi-value">{fmt(revenue)}/mo</span>
+              </div>
+            </div>
+            <div className="roi-input-group">
+              <label>Current Monthly Website Traffic</label>
+              <div className="roi-slider-wrap">
+                <input type="range" min={500} max={100000} step={500} value={traffic} onChange={e => setTraffic(Number(e.target.value))} className="roi-slider" />
+                <span className="roi-value">{traffic.toLocaleString("en-IN")} visitors</span>
+              </div>
+            </div>
+            <div className="roi-input-group">
+              <label>Selected Plan</label>
+              <div className="roi-plan-tabs">
+                {(["Starter", "Growth", "Scale"] as const).map(p => (
+                  <button key={p} className={`roi-plan-tab ${plan === p ? "active" : ""}`} onClick={() => setPlan(p)}>{p}</button>
+                ))}
+              </div>
+            </div>
+          </div>
+          <div className="roi-results">
+            <div className="roi-result-card">
+              <span className="roi-label">Projected Traffic</span>
+              <span className="roi-metric" style={{ color: "#0AFF9D" }}>{projTraffic.toLocaleString("en-IN")}/mo</span>
+              <span className="roi-change">+{Math.round((m.traffic - 1) * 100)}% increase</span>
+            </div>
+            <div className="roi-result-card">
+              <span className="roi-label">Projected Revenue</span>
+              <span className="roi-metric" style={{ color: "#7B2FFF" }}>{fmt(projRevenue)}/mo</span>
+              <span className="roi-change">+{fmt(gain)} additional</span>
+            </div>
+            <div className="roi-result-card roi-result-main">
+              <span className="roi-label">6-Month ROI Estimate</span>
+              <span className="roi-metric" style={{ color: "#FF3CAC" }}>{roi > 0 ? `${roi}%` : "Calculating..."}</span>
+              <span className="roi-change">Based on {plan} plan</span>
+            </div>
+          </div>
+          <p className="roi-disclaimer">*Projections based on median client results. Not a guarantee. Results vary by industry, budget, and competition.</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function PricingClient() {
   const [billing, setBilling] = useState<BillingCycle>("monthly");
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
@@ -93,7 +169,7 @@ export default function PricingClient() {
           <motion.div className="pricing-hero" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <span className="section-label">Pricing</span>
             <h1>Transparent Pricing. <span className="gradient-text-mint">Real Results.</span></h1>
-            <p className="pricing-lead">No hidden fees. No long-term contracts. Just performance-backed plans that scale with your business.</p>
+            <p className="pricing-lead">No hidden fees. No long-term contracts. Practical plans that scale with your business and reporting needs.</p>
             <div className="billing-toggle">
               <button className={billing === "monthly" ? "active" : ""} onClick={() => setBilling("monthly")}>Monthly</button>
               <button className={billing === "annual" ? "active" : ""} onClick={() => setBilling("annual")}>
@@ -166,7 +242,7 @@ export default function PricingClient() {
           >
             <div>
               <h3>Enterprise / Custom</h3>
-              <p>Multi-brand, multi-location, or enterprise needs? We build custom packages for ₹3L+/mo budgets with dedicated teams and SLA guarantees.</p>
+              <p>Multi-brand, multi-location, or enterprise needs? We build custom packages for ₹3L+/mo budgets with dedicated teams and custom SLA options.</p>
             </div>
             <Link href="/contact" className="btn btn-outline" style={{ whiteSpace: "nowrap" }}>Talk to Us →</Link>
           </motion.div>
@@ -192,6 +268,9 @@ export default function PricingClient() {
         </div>
       </section>
 
+      {/* ROI Calculator */}
+      <ROICalculator />
+
       {/* FAQ */}
       <section className="section-padding" style={{ background: "var(--color-bg)" }}>
         <div className="container" style={{ maxWidth: 760 }}>
@@ -204,7 +283,7 @@ export default function PricingClient() {
             { q: "Can I cancel anytime?", a: "Yes. All plans are month-to-month. We request 15 days notice but there are no penalties for cancelling." },
             { q: "Is ad spend included in the price?", a: "No. Our fees cover management and strategy. Ad spend goes directly to Google/Meta and is separate." },
             { q: "Do you work with businesses outside India?", a: "Yes! We work with clients globally. Pricing for non-India clients is in USD — contact us for rates." },
-            { q: "What if I don't see results?", a: "Dominator plan clients get a performance guarantee in writing. If we miss agreed targets, you get a free month." },
+            { q: "What if I don't see results?", a: "We set realistic targets before execution, review progress transparently, and adjust the roadmap when data shows a better path." },
           ].map(({ q, a }) => (
             <details key={q} className="faq-item">
               <summary>{q}</summary>
@@ -250,6 +329,28 @@ export default function PricingClient() {
         .faq-item summary { font-weight: 600; cursor: pointer; color: var(--color-text-primary); list-style: none; display: flex; justify-content: space-between; }
         .faq-item summary::-webkit-details-marker { display: none; }
         .faq-item p { margin-top: 0.75rem; font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.7; }
+        /* ROI Calculator */
+        .roi-section {}
+        .roi-card { padding: 2.5rem; }
+        .roi-inputs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-bottom: 2.5rem; }
+        @media (max-width: 900px) { .roi-inputs { grid-template-columns: 1fr; } }
+        .roi-input-group { display: flex; flex-direction: column; gap: 0.75rem; }
+        .roi-input-group label { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-text-secondary); }
+        .roi-slider-wrap { display: flex; flex-direction: column; gap: 0.5rem; }
+        .roi-slider { width: 100%; -webkit-appearance: none; height: 4px; border-radius: 4px; background: rgba(255,255,255,0.1); outline: none; }
+        .roi-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #0AFF9D; cursor: pointer; }
+        .roi-value { font-size: 1.1rem; font-weight: 800; color: #0AFF9D; }
+        .roi-plan-tabs { display: flex; gap: 0; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; overflow: hidden; }
+        .roi-plan-tab { flex: 1; background: transparent; border: none; padding: 10px; font-size: 0.85rem; font-weight: 600; color: var(--color-text-secondary); cursor: pointer; transition: all 0.2s; }
+        .roi-plan-tab.active { background: #7B2FFF; color: #fff; }
+        .roi-results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        @media (max-width: 700px) { .roi-results { grid-template-columns: 1fr; } }
+        .roi-result-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 1.5rem; display: flex; flex-direction: column; gap: 4px; text-align: center; }
+        .roi-result-main { border-color: rgba(255,60,172,0.25); background: rgba(255,60,172,0.04); }
+        .roi-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-text-secondary); }
+        .roi-metric { font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 900; line-height: 1.1; }
+        .roi-change { font-size: 0.78rem; color: var(--color-text-secondary); }
+        .roi-disclaimer { font-size: 0.72rem; color: var(--color-text-secondary); text-align: center; margin: 1.5rem 0 0; font-style: italic; }
         @media(max-width: 900px) { .plans-grid { grid-template-columns: 1fr; } .plan-featured { transform: none; } .addons-grid { grid-template-columns: 1fr 1fr; } }
         @media(max-width: 600px) { .addons-grid { grid-template-columns: 1fr; } }
       `}</style>

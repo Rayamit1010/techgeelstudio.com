@@ -1,69 +1,146 @@
-# TechGeekStudio Frontend — Hostinger Static Hosting .htaccess
-# Used when Next.js is built with `npm run build:static` and /out folder is uploaded
+# ============================================================
+# TechGeekStudio — Apache / Hostinger .htaccess
+# Static Next.js export (NEXT_EXPORT=true → /out uploaded to Hostinger)
+# ============================================================
 
-Options -Indexes
+Options -MultiViews -Indexes
+DirectoryIndex index.html
 
-# Security Headers
+# ── Security Headers ────────────────────────────────────────
 <IfModule mod_headers.c>
-    Header always set X-Frame-Options "SAMEORIGIN"
-    Header always set X-Content-Type-Options "nosniff"
-    Header always set X-XSS-Protection "1; mode=block"
-    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "DENY"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-XSS-Protection "1; mode=block"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 
-    # Cache static assets aggressively
-    <FilesMatch "\.(js|css|woff2?|ttf|eot|svg|png|jpg|jpeg|gif|webp|ico)$">
-        Header set Cache-Control "public, max-age=31536000, immutable"
-    </FilesMatch>
+  # Cache static assets aggressively (1 year)
+  <FilesMatch "\.(js|css|woff2?|ttf|eot|svg|png|jpg|jpeg|gif|webp|avif|ico)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
 
-    # Don't cache HTML
-    <FilesMatch "\.html$">
-        Header set Cache-Control "no-cache, no-store, must-revalidate"
-    </FilesMatch>
+  # No-cache HTML (always revalidate)
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
 </IfModule>
 
-# Enable Gzip compression
+# ── Gzip Compression ────────────────────────────────────────
 <IfModule mod_deflate.c>
-    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript
+  AddOutputFilterByType DEFLATE application/javascript application/json
+  AddOutputFilterByType DEFLATE image/svg+xml font/woff2
 </IfModule>
 
+# ── Rewrite Rules ───────────────────────────────────────────
 <IfModule mod_rewrite.c>
-    RewriteEngine On
-    RewriteBase /
+  RewriteEngine On
+  RewriteBase /
 
-    # Force HTTPS
-    RewriteCond %{HTTPS} off
-    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # Force HTTPS
+  RewriteCond %{HTTPS} off
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
-    # Remove www (optional — comment out if you want www)
-    # RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
-    # RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+  # Remove www (comment out if you prefer www)
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
 
-    # Next.js static export routing
-    # If request is for a file that exists, serve it directly
-    RewriteCond %{REQUEST_FILENAME} -f
-    RewriteRule ^ - [L]
+  # ── Block WordPress attack paths ─────────────────────────
+  RewriteRule ^wp-login\.php$  - [F,L]
+  RewriteRule ^xmlrpc\.php$    - [F,L]
+  RewriteRule ^wp-cron\.php$   - [F,L]
 
-    # If request is for a directory, look for index.html
-    RewriteCond %{REQUEST_FILENAME} -d
-    RewriteRule ^(.*)$ $1/index.html [L]
+  # ── WordPress legacy slug → Next.js 301 redirects ────────
+  RewriteRule ^seo-services/?$               /services/seo/ [R=301,L]
+  RewriteRule ^seo-company-india/?$          /services/seo/ [R=301,L]
+  RewriteRule ^seo-agency/?$                 /services/seo/ [R=301,L]
+  RewriteRule ^ppc-management/?$             /services/ppc/ [R=301,L]
+  RewriteRule ^google-ads-management/?$      /services/ppc/ [R=301,L]
+  RewriteRule ^social-media-marketing/?$     /services/social-media/ [R=301,L]
+  RewriteRule ^social-media-agency/?$        /services/social-media/ [R=301,L]
+  RewriteRule ^web-design-services/?$        /services/web-design/ [R=301,L]
+  RewriteRule ^website-design-india/?$       /services/web-design/ [R=301,L]
+  RewriteRule ^content-marketing-services/?$ /services/content-marketing/ [R=301,L]
+  RewriteRule ^graphic-design-services/?$    /services/graphic-design/ [R=301,L]
+  RewriteRule ^shopify-development/?$        /services/shopify/ [R=301,L]
+  RewriteRule ^app-development/?$            /services/app-development/ [R=301,L]
+  RewriteRule ^mobile-app-development/?$     /services/app-development/ [R=301,L]
+  RewriteRule ^crm-development/?$            /services/crm/ [R=301,L]
+  RewriteRule ^custom-crm/?$                 /services/crm/ [R=301,L]
+  RewriteRule ^cms-development/?$            /services/cms-development/ [R=301,L]
+  RewriteRule ^ui-ux-design/?$               /services/ui-ux/ [R=301,L]
+  RewriteRule ^ai-automation/?$              /services/ai-automation/ [R=301,L]
+  RewriteRule ^ai-agents/?$                  /services/ai-agents/ [R=301,L]
+  RewriteRule ^about-us/?$                   /about/ [R=301,L]
+  RewriteRule ^our-work/?$                   /portfolio/ [R=301,L]
+  RewriteRule ^case-studies/?$               /portfolio/ [R=301,L]
+  RewriteRule ^get-quote/?$                  /contact/ [R=301,L]
+  RewriteRule ^get-a-quote/?$                /contact/ [R=301,L]
+  RewriteRule ^free-consultation/?$          /contact/ [R=301,L]
+  RewriteRule ^hire-us/?$                    /contact/ [R=301,L]
+  RewriteRule ^digital-marketing-services/?$ /services/ [R=301,L]
+  RewriteRule ^our-services/?$               /services/ [R=301,L]
 
-    # For clean URLs: try /page/index.html, then /page.html, then 404
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteCond %{DOCUMENT_ROOT}/%{REQUEST_URI}/index.html -f
-    RewriteRule ^(.*)$ /$1/index.html [L]
+  # ── Blog URL migration: /blogs/:slug → /blog/:slug (301) ────
+  RewriteRule ^blogs/([^/]+)/?$  /blog/$1/ [R=301,L]
+  RewriteRule ^blogs/?$           /blog/ [R=301,L]
 
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteCond %{DOCUMENT_ROOT}/%{REQUEST_URI}.html -f
-    RewriteRule ^(.*)$ /$1.html [L]
+  # WordPress archive redirects
+  RewriteRule ^category/.*$    /blog/ [R=301,L]
+  RewriteRule ^tag/.*$         /blog/ [R=301,L]
+  RewriteRule ^author/.*$      /blog/ [R=301,L]
+  RewriteRule ^feed/?$         / [R=301,L]
+  RewriteRule ^comments/feed/? / [R=301,L]
 
-    # 404 fallback
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule ^ /404.html [L]
+  # WordPress query params → clean URLs
+  RewriteCond %{QUERY_STRING} ^p=
+  RewriteRule ^$ /? [R=301,L]
+  RewriteCond %{QUERY_STRING} ^page_id=
+  RewriteRule ^$ /? [R=301,L]
+  RewriteCond %{QUERY_STRING} ^s=
+  RewriteRule ^$ /blog/? [R=301,L]
+  RewriteCond %{QUERY_STRING} ^cat=
+  RewriteRule ^$ /blog/? [R=301,L]
+  RewriteCond %{QUERY_STRING} ^tag=
+  RewriteRule ^$ /blog/? [R=301,L]
+
+  # ── Route /api/* to Laravel backend (MUST be before static rules) ──
+  RewriteCond %{REQUEST_URI} ^/api(/.*)?$
+  RewriteRule ^api(/.*)?$ api/public/index.php [L,QSA]
+
+  # ── Next.js static export SPA routing ────────────────────
+  # Serve existing files directly
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ - [L]
+
+  # Serve existing directories (with trailing slash)
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^(.*)$ $1/index.html [L]
+
+  # Try /path/index.html (trailingSlash: true)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{DOCUMENT_ROOT}/%{REQUEST_URI}/index.html -f
+  RewriteRule ^(.*)$ /$1/index.html [L]
+
+  # Try /path.html
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{DOCUMENT_ROOT}/%{REQUEST_URI}.html -f
+  RewriteRule ^(.*)$ /$1.html [L]
+
+  # ── Blog post SPA fallback (dynamic slugs not pre-built) ──
+  RewriteCond %{REQUEST_URI} ^/blog/[^/]+/?$
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/[^/]+/?$ /blog/_placeholder/index.html [L]
+
+  # Final fallback → proper 404 (ErrorDocument 404 handles the custom page)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ - [R=404,L]
 </IfModule>
 
-# Custom error pages
+# ── Custom error pages ──────────────────────────────────────
 ErrorDocument 404 /404.html
 ErrorDocument 500 /500.html

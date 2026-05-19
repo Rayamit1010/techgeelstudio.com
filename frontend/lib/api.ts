@@ -3,8 +3,20 @@
 // All backend calls go through this module
 // =============================================
 
-const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:8000";
-const BASE_URL = `${BACKEND}/api`;
+import { getBackendUrl } from "@/lib/backend";
+
+// In the browser on production (static export): use same-origin relative path,
+// the .htaccess routes /api/* → Laravel automatically.
+// In the browser on local dev: use /backend which Next.js proxies to localhost:8010.
+// On the server (SSR/ISR): call the backend directly.
+function getApiBase(): string {
+  if (typeof window !== "undefined") {
+    const hostname = window.location.hostname;
+    if (hostname !== "localhost" && hostname !== "127.0.0.1") return "";
+    return "/backend";
+  }
+  return getBackendUrl();
+}
 
 type RequestOptions = {
   method?: "GET" | "POST" | "PUT" | "DELETE" | "PATCH";
@@ -45,7 +57,7 @@ async function request<T>(endpoint: string, options: RequestOptions = {}): Promi
     };
   }
 
-  const res = await fetch(`${BASE_URL}${endpoint}`, fetchOptions);
+  const res = await fetch(`${getApiBase()}/api${endpoint}`, fetchOptions);
 
   if (!res.ok) {
     const error = await res.json().catch(() => ({ message: "Network error" }));
@@ -177,7 +189,7 @@ export const dashboardBlogs = {
     request(`/dashboard/blogs/${id}`, { method: "DELETE", token }),
 
   aiGenerate: (token: string, keyword: string) =>
-    request<Blog>("/dashboard/blogs/ai-generate", { method: "POST", body: { keyword }, token }),
+    request<Blog>("/dashboard/blogs/generate", { method: "POST", body: { keyword }, token }),
 
   publish: (token: string, id: number) =>
     request<Blog>(`/dashboard/blogs/${id}/publish`, { method: "POST", token }),
@@ -243,9 +255,6 @@ export const dashboardLeads = {
 
   delete: (token: string, id: number) =>
     request(`/dashboard/leads/${id}`, { method: "DELETE", token }),
-
-  export: (token: string) =>
-    `${BASE_URL}/dashboard/leads/export?token=${token}`,
 };
 
 // =============================================
@@ -263,7 +272,7 @@ export const dashboardSeo = {
     request<KeywordRanking[]>("/dashboard/seo/quick-wins", { token }),
 
   strategy: (token: string) =>
-    request<SeoStrategy>("/dashboard/seo/strategy/current", { token }),
+    request<SeoStrategy>("/dashboard/seo/strategy", { token }),
 
   approveStrategy: (token: string, actionId: number, approved: boolean) =>
     request("/dashboard/seo/strategy/approve", { method: "POST", body: { action_id: actionId, approved }, token }),
@@ -281,7 +290,7 @@ export const dashboardSeo = {
     request<ContentQueueItem[]>("/dashboard/seo/content-queue", { token }),
 
   generateContent: (token: string, keyword: string) =>
-    request<Blog>("/dashboard/seo/generate-content", { method: "POST", body: { keyword }, token }),
+    request<Blog>("/dashboard/seo/content-plan", { method: "POST", body: { keyword }, token }),
 };
 
 // =============================================
@@ -397,9 +406,9 @@ export interface LeadFormData {
   name: string;
   email: string;
   phone: string;
-  company: string;
-  service_interest: string;
-  budget_range: string;
+  company?: string;
+  service_interest?: string;
+  budget_range?: string;
   message: string;
   source_page?: string;
   source_type?: string;

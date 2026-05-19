@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
@@ -30,26 +31,41 @@ const fallbackPosts: BlogPost[] = [
   { id: 3, slug: "content-marketing-2025", title: "Content Marketing in the AI Age: What Actually Works Now", excerpt: "Mass-produced AI content is dead. Here's the human-first content strategy that's driving real organic growth in 2025.", featured_image: null, category: { name: "Content Marketing", slug: "content-marketing" }, reading_time: 9, published_at: "2024-12-28", author_name: "TechGeek Team" },
 ];
 
-function formatDate(dateStr: string): string {
-  return new Date(dateStr).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+function formatDate(dateStr: string | null | undefined): string {
+  if (!dateStr) return "Recent";
+  const d = new Date(dateStr);
+  if (isNaN(d.getTime())) return "Recent";
+  return d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
 }
 
-export default function BlogPreview() {
+interface BlogPreviewProps {
+  initialPosts?: BlogPost[];
+}
+
+export default function BlogPreview({ initialPosts = [] }: BlogPreviewProps) {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
-  const [posts, setPosts] = useState<BlogPost[]>([]);
+  const [posts, setPosts] = useState<BlogPost[]>(() => initialPosts.slice(0, 3));
   const [loading, setLoading] = useState(true);
 
+  // Always fetch live from API on mount — initialPosts is from build time and
+  // won't include posts published after the last deploy.
   useEffect(() => {
     const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "";
     fetch(`${BACKEND}/api/blogs?limit=3&status=published`)
       .then((r) => r.json())
       .then((data) => {
         const list = data?.data || data?.blogs || data;
-        if (Array.isArray(list) && list.length > 0) setPosts(list.slice(0, 3));
-        else setPosts(fallbackPosts);
+        if (Array.isArray(list) && list.length > 0) {
+          setPosts(list.slice(0, 3));
+        } else if (initialPosts.length > 0) {
+          setPosts(initialPosts.slice(0, 3));
+        } else {
+          setPosts(fallbackPosts);
+        }
       })
-      .catch(() => setPosts(fallbackPosts))
+      .catch(() => setPosts(initialPosts.length > 0 ? initialPosts.slice(0, 3) : fallbackPosts))
       .finally(() => setLoading(false));
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const displayPosts = loading ? [] : posts;
@@ -103,7 +119,7 @@ export default function BlogPreview() {
                     <Link href={`/blog/${post.slug}`} className="blog-card">
                       <div className="blog-card__img" style={{ background: `linear-gradient(135deg, ${catColor}20, var(--color-bg-card))` }}>
                         {post.featured_image
-                          ? <img src={post.featured_image} alt={post.title} loading="lazy" />
+                          ? <Image src={post.featured_image} alt={post.title} width={400} height={225} sizes="(max-width: 768px) 100vw, 33vw" style={{ objectFit: "cover", width: "100%", height: "100%" }} unoptimized />
                           : (
                             <div className="blog-card__img-placeholder" style={{ color: catColor }}>
                               <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">

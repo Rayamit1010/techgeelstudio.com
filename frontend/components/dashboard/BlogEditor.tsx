@@ -1,6 +1,9 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, lazy, Suspense } from "react";
+import Image from "next/image";
 import { useAuth } from "@/contexts/AuthContext";
+
+const TipTapEditor = lazy(() => import("@/components/dashboard/TipTapEditor"));
 
 interface BlogEditorProps {
   mode: "create" | "edit";
@@ -111,7 +114,14 @@ function FeaturedImageUpload({
     <div className="fi-wrap">
       {value ? (
         <div className="fi-preview">
-          <img src={value} alt="Featured" className="fi-preview-img" />
+          <Image
+            src={value}
+            alt="Featured"
+            className="fi-preview-img"
+            width={1200}
+            height={675}
+            unoptimized
+          />
           <div className="fi-preview-overlay">
             <button className="fi-change-btn" onClick={() => inputRef.current?.click()}>
               {uploading ? "Uploading…" : "Change Image"}
@@ -180,7 +190,7 @@ function FeaturedImageUpload({
 function SeoPreview({ title, description, slug }: { title: string; description: string; slug: string }) {
   const displayTitle = title || "Your Blog Post Title";
   const displayDesc = description || "Your meta description will appear here. Keep it between 120-160 characters for best results.";
-  const displayUrl = `techgeekstudio.in/blog/${slug || "your-post-slug"}`;
+  const displayUrl = `techgeekstudio.com/blog/${slug || "your-post-slug"}`;
   return (
     <div className="seo-preview">
       <p className="seo-preview__label">Google Preview</p>
@@ -245,8 +255,8 @@ export default function BlogEditor({ mode, initialData, onSuccess }: BlogEditorP
         status: (d.status as string) || "draft",
         category_id: String(d.category_id || ""),
         tags: Array.isArray(d.tags) ? (d.tags as string[]).join(", ") : ((d.tags as string) || ""),
-        meta_title: (d.meta_title as string) || "",
-        meta_description: (d.meta_description as string) || "",
+        meta_title: (d.seo_title as string) || (d.meta_title as string) || "",
+        meta_description: (d.seo_description as string) || (d.meta_description as string) || "",
         target_keyword: (d.target_keyword as string) || "",
         featured_image: (d.featured_image as string) || "",
         scheduled_at: (d.scheduled_at as string) || "",
@@ -308,9 +318,19 @@ export default function BlogEditor({ mode, initialData, onSuccess }: BlogEditorP
     setSaving(true);
     setSaveStatus("");
     try {
+      // Map frontend form names to backend API field names
       const payload = {
-        ...form,
+        title: form.title,
+        slug: form.slug,
+        excerpt: form.excerpt,
+        content: form.content,
         status: publishNow ? "published" : form.status,
+        category_id: form.category_id || null,
+        target_keyword: form.target_keyword,
+        seo_title: form.meta_title,         // backend uses seo_title
+        seo_description: form.meta_description, // backend uses seo_description
+        featured_image: form.featured_image,
+        scheduled_at: form.scheduled_at || null,
         tags: form.tags.split(",").map((t) => t.trim()).filter(Boolean),
       };
       const url = mode === "create"
@@ -366,7 +386,13 @@ export default function BlogEditor({ mode, initialData, onSuccess }: BlogEditorP
           <div className="be-preview-badge">Preview Mode</div>
           {form.featured_image && (
             <div className="be-preview-hero-img">
-              <img src={form.featured_image} alt={form.title || "Featured"} />
+              <Image
+                src={form.featured_image}
+                alt={form.title || "Featured"}
+                width={1600}
+                height={840}
+                unoptimized
+              />
             </div>
           )}
           <h1 className="be-preview-title">{form.title || "Untitled Post"}</h1>
@@ -454,42 +480,20 @@ export default function BlogEditor({ mode, initialData, onSuccess }: BlogEditorP
             {/* Content */}
             <div className="form-group">
               <div className="content-label-row">
-                <label>Content <span className="form-hint">— HTML tags supported</span></label>
+                <label>Content</label>
                 <div className="content-stats">
                   <span>{wordCount} words</span>
                   <span>·</span>
                   <span>{readingTime} min read</span>
                 </div>
               </div>
-              <div className="content-toolbar">
-                {[
-                  ["B", "<strong>Bold</strong>"],
-                  ["I", "<em>Italic</em>"],
-                  ["H2", "<h2>Heading</h2>"],
-                  ["H3", "<h3>Sub-heading</h3>"],
-                  ["🔗", '<a href="">Link</a>'],
-                  ["UL", "<ul><li>Item</li></ul>"],
-                  ["\"", "<blockquote>Quote</blockquote>"],
-                  ["</>", "<code>code</code>"],
-                ].map(([label, snippet]) => (
-                  <button
-                    key={label}
-                    className="toolbar-btn"
-                    title={`Insert ${label}`}
-                    onClick={() => setForm((p) => ({ ...p, content: p.content + "\n" + snippet }))}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-              <textarea
-                name="content"
-                value={form.content}
-                onChange={handleChange}
-                rows={22}
-                placeholder="Write your blog content here… HTML tags are supported."
-                className="be-content-area"
-              />
+              <Suspense fallback={<div className="tte-loading"><div className="spinner" /></div>}>
+                <TipTapEditor
+                  content={form.content}
+                  onChange={(html) => setForm((p) => ({ ...p, content: html }))}
+                  placeholder="Start writing your blog content…"
+                />
+              </Suspense>
             </div>
           </div>
 
@@ -671,20 +675,9 @@ export default function BlogEditor({ mode, initialData, onSuccess }: BlogEditorP
         .fi-url-input:focus { border-color:var(--color-mint); }
         .fi-error { font-size:0.75rem; color:#FF3CAC; margin:0; }
 
-        /* ── Content toolbar ── */
+        /* ── Content area ── */
         .content-label-row { display:flex; justify-content:space-between; align-items:center; }
-        .content-toolbar {
-          display:flex; gap:0.375rem; flex-wrap:wrap; padding:0.5rem 0.625rem;
-          background:var(--color-bg); border:1px solid var(--color-border);
-          border-radius:var(--radius-md) var(--radius-md) 0 0; border-bottom:none;
-        }
-        .toolbar-btn {
-          padding:0.3rem 0.6rem; background:var(--color-bg-card); border:1px solid var(--color-border);
-          border-radius:var(--radius-sm); font-size:0.75rem; font-weight:700; color:var(--color-text-secondary);
-          cursor:pointer; transition:all 0.15s; font-family:var(--font-mono);
-        }
-        .toolbar-btn:hover { border-color:var(--color-mint); color:var(--color-mint); }
-        .be-content-area { border-top-left-radius:0 !important; border-top-right-radius:0 !important; }
+        .tte-loading { display:flex; align-items:center; justify-content:center; min-height:200px; background:var(--color-bg-card); border:1px solid var(--color-border); border-radius:var(--radius-md); }
 
         /* ── SEO Preview ── */
         .seo-preview { background:var(--color-bg); border:1px solid var(--color-border); border-radius:var(--radius-md); padding:0.875rem 1rem; margin-top:0.25rem; }

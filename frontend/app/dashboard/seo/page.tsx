@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState, useCallback, useRef } from "react";
+import DOMPurify from "isomorphic-dompurify";
 import { useAuth } from "@/contexts/AuthContext";
 
 /* ── Types ── */
@@ -9,6 +10,29 @@ interface Keyword {
   search_volume: number | null; difficulty: number | null;
   status: string; updated_at: string;
 }
+interface SiteAnalysis {
+  business_name: string; business_model: string; url: string;
+  primary_services: string[]; secondary_services: string[]; industry_services: string[];
+  target_customers: string[]; industries_served: string[];
+  key_pages: { url: string; type: string; importance: string }[];
+  seo_opportunities: string[]; summary: string;
+}
+interface MarketKwCategory {
+  keyword: string; volume: number; difficulty: number; intent: string;
+  traffic_potential: number; conversion_intent: string;
+}
+interface MarketKeywords {
+  service: string; total_keywords: number;
+  categories: { global: MarketKwCategory[]; local_india: MarketKwCategory[]; city_specific: MarketKwCategory[]; long_tail: MarketKwCategory[]; questions: MarketKwCategory[]; commercial: MarketKwCategory[] };
+  top_opportunities: string[];
+}
+interface ClusterContent { title: string; keyword: string; type: string; intent: string; }
+interface Cluster {
+  cluster_name: string; cluster_topic: string; authority_potential: number; estimated_traffic: number;
+  pillar_page: { title: string; target_keyword: string; type: string; word_count: number };
+  supporting_content: ClusterContent[];
+}
+interface KeywordClusters { total_clusters: number; clusters: Cluster[]; implementation_order: string[]; }
 interface SeoStrategy {
   id: number; title: string; summary: string;
   status: string; keywords: string[]; created_at: string;
@@ -51,7 +75,7 @@ const PRIORITY_COLORS: Record<string, string> = { high: "#FF3CAC", medium: "#FFB
 
 /* ── Markdown renderer ── */
 function renderMarkdown(md: string): string {
-  return md
+  const html = md
     .replace(/^### (.+)$/gm, "<h3>$1</h3>")
     .replace(/^## (.+)$/gm, "<h2>$1</h2>")
     .replace(/^# (.+)$/gm, "<h1>$1</h1>")
@@ -68,6 +92,7 @@ function renderMarkdown(md: string): string {
     .replace(/\n{2,}/g, "</p><p>")
     .replace(/^(?!<[h|u|l|t|p|h])(.*\S.*)$/gm, "<p>$1</p>")
     .replace(/<p><\/p>/g, "");
+  return DOMPurify.sanitize(html);
 }
 
 const CHECKLIST = [
@@ -86,7 +111,110 @@ const CHECKLIST = [
 ];
 const doneCount = CHECKLIST.filter((c) => c.done).length;
 
-type Tab = "keywords" | "research" | "content-plan" | "auto-publish" | "strategy" | "on-page" | "audit";
+interface AutopilotConfig {
+  enabled: boolean; blogs_per_day: number; auto_publish: boolean;
+  content_tone: string; seed_keyword: string | null;
+  last_daily_run: string | null; last_weekly_run: string | null;
+  next_run_at: string | null; blogs_auto_published: number; keywords_tracked: number;
+  last_run_result: Record<string, unknown> | null;
+}
+interface AutopilotRunStep {
+  action: string;
+  label: string;
+  status: "pending" | "success" | "skipped" | "failed";
+  details: string;
+}
+interface AutopilotLog {
+  id: number; phase: string; action: string;
+  status: "success" | "skipped" | "failed";
+  details: string | null; meta: Record<string, unknown> | null;
+  created_at: string;
+}
+
+const AUTOPILOT_STEP_TEMPLATES = {
+  daily: [
+    { action: "keyword_check", label: "Keyword readiness" },
+    { action: "keyword_selection", label: "Keyword selection" },
+    { action: "content_generation", label: "Content generation" },
+    { action: "on_page_check", label: "On-page QA" },
+    { action: "alert_check", label: "Ranking alert check" },
+  ],
+  weekly: [
+    { action: "keyword_research", label: "Market keyword research" },
+    { action: "technical_audit", label: "Technical audit summary" },
+    { action: "offpage_strategy", label: "Off-page strategy" },
+    { action: "growth_roadmap", label: "Growth roadmap" },
+  ],
+} as const;
+
+function normalizeAutopilotSteps(
+  phase: "daily" | "weekly",
+  rawSteps: unknown,
+): AutopilotRunStep[] {
+  const templates = AUTOPILOT_STEP_TEMPLATES[phase];
+
+  if (!Array.isArray(rawSteps) || rawSteps.length === 0) {
+    return templates.map((step) => ({ ...step, status: "pending" as const, details: "" }));
+  }
+
+  const incoming = new Map(
+    rawSteps
+      .filter((step): step is { action?: string; label?: string; status?: string; details?: string } =>
+        Boolean(step && typeof step === "object"),
+      )
+      .map((step) => [step.action ?? "", step]),
+  );
+
+  return templates.map((template) => {
+    const match = incoming.get(template.action);
+    const status = match?.status;
+
+    return {
+      action: template.action,
+      label: typeof match?.label === "string" && match.label ? match.label : template.label,
+      status:
+        status === "success" || status === "skipped" || status === "failed"
+          ? status
+          : "pending",
+      details: typeof match?.details === "string" ? match.details : "",
+    };
+  });
+}
+
+type Tab = "keywords" | "research" | "content-plan" | "auto-publish" | "strategy" | "on-page" | "audit" | "site-analysis" | "market" | "clusters" | "competitors" | "local-seo" | "offpage" | "roadmap" | "autopilot" | "auto-fix";
+
+/* ── Auto-Fix Types ── */
+interface SeoHealth {
+  score: number;
+  total_blogs: number;
+  issues: { missing_title: number; missing_description: number; missing_keyword: number; missing_schema: number; thin_content: number };
+  alerts: { open: number; critical: number };
+  fixes: { applied_30d: number; pending: number };
+  completion_rates: { seo_title: number; meta_desc: number; target_keyword: number; schema_markup: number };
+}
+interface SeoFixItem {
+  id: number;
+  resource_type: string;
+  resource_id: number | null;
+  resource_url: string | null;
+  fix_type: string;
+  old_value: string | null;
+  new_value: string | null;
+  status: "applied" | "pending" | "dismissed";
+  applied_at: string | null;
+  applied_by: string | null;
+  created_at: string;
+}
+interface TechIssue {
+  id: number;
+  type: string;
+  severity: "critical" | "high" | "medium" | "low";
+  page_url: string | null;
+  message: string;
+  data: Record<string, unknown> | null;
+  resolved: boolean;
+  created_at: string;
+}
 
 /* ══════════════════════════════════════════════
    PAGE COMPONENT
@@ -101,7 +229,7 @@ export default function SeoAutopilotPage() {
   const [onPages,    setOnPages]    = useState<OnPagePage[]>([]);
   const [loading,    setLoading]    = useState(true);
   const [activeTab,  setActiveTab]  = useState<Tab>("keywords");
-  const [globalErr,  setGlobalErr]  = useState("");
+  const [globalErr]  = useState("");
 
   /* keywords tab */
   const [newKw, setNewKw] = useState(""); const [newUrl, setNewUrl] = useState("");
@@ -139,6 +267,65 @@ export default function SeoAutopilotPage() {
   const [onPageLoading, setOnPageLoading] = useState(false);
   const [selectedPage, setSelectedPage] = useState<OnPagePage | null>(null);
 
+  /* site analysis tab */
+  const [siteUrl, setSiteUrl] = useState("");
+  const [siteAnalysis, setSiteAnalysis] = useState<SiteAnalysis | null>(null);
+  const [siteAnalysisLoading, setSiteAnalysisLoading] = useState(false);
+  const [siteAnalysisErr, setSiteAnalysisErr] = useState("");
+
+  /* market keywords tab */
+  const [marketService, setMarketService] = useState("");
+  const [marketData, setMarketData] = useState<MarketKeywords | null>(null);
+  const [marketLoading, setMarketLoading] = useState(false);
+  const [marketErr, setMarketErr] = useState("");
+  const [marketActiveCat, setMarketActiveCat] = useState<keyof MarketKeywords["categories"]>("global");
+
+  /* clusters tab */
+  const [clusters, setClusters] = useState<KeywordClusters | null>(null);
+  const [clustersLoading, setClustersLoading] = useState(false);
+  const [expandedCluster, setExpandedCluster] = useState<string | null>(null);
+
+  /* competitor analysis tab */
+  const [compKeyword, setCompKeyword] = useState("");
+  const [compUrls, setCompUrls] = useState("");
+  const [compAnalysis, setCompAnalysis] = useState<string | null>(null);
+  const [compLoading, setCompLoading] = useState(false);
+  const [compErr, setCompErr] = useState("");
+
+  /* local seo tab */
+  const [localSeoData, setLocalSeoData] = useState<string | null>(null);
+  const [localSeoLoading, setLocalSeoLoading] = useState(false);
+  const [localService, setLocalService] = useState("");
+
+  /* offpage tab */
+  const [offpageData, setOffpageData] = useState<string | null>(null);
+  const [offpageLoading, setOffpageLoading] = useState(false);
+
+  /* roadmap tab */
+  const [roadmapData, setRoadmapData] = useState<{ roadmap: string; generated_at: string } | null>(null);
+  const [roadmapLoading, setRoadmapLoading] = useState(false);
+
+  /* autopilot tab */
+  const [autopilot, setAutopilot] = useState<AutopilotConfig | null>(null);
+  const [autopilotLogs, setAutopilotLogs] = useState<AutopilotLog[]>([]);
+  const [autopilotLoading, setAutopilotLoading] = useState(false);
+  const [autopilotRunning, setAutopilotRunning] = useState(false);
+  const [autopilotErr, setAutopilotErr] = useState("");
+  const [autopilotPhase, setAutopilotPhase] = useState<"daily" | "weekly">("daily");
+  const [runSteps, setRunSteps] = useState<AutopilotRunStep[]>([]);
+  const [localConfig, setLocalConfig] = useState<Partial<AutopilotConfig>>({});
+
+  /* auto-fix tab */
+  const [seoHealth, setSeoHealth] = useState<SeoHealth | null>(null);
+  const [seoFixes, setSeoFixes] = useState<SeoFixItem[]>([]);
+  const [techIssues, setTechIssues] = useState<TechIssue[]>([]);
+  const [autoFixLoading, setAutoFixLoading] = useState(false);
+  const [fixRunning, setFixRunning] = useState(false);
+  const [techRunning, setTechRunning] = useState(false);
+  const [autoFixTab, setAutoFixTab] = useState<"health" | "fixes" | "technical">("health");
+  const [fixesFilter, setFixesFilter] = useState<"applied" | "pending" | "all">("applied");
+  const [autoFixMsg, setAutoFixMsg] = useState("");
+
   /* ── Fetch ── */
   const fetchData = useCallback(async () => {
     if (!token) return;
@@ -158,6 +345,23 @@ export default function SeoAutopilotPage() {
 
   useEffect(() => { fetchData(); }, [fetchData]);
 
+  // Auto-seed agent inputs from tracked keywords + business context
+  useEffect(() => {
+    const siteDefault = process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_BACKEND_URL || "https://techgeekstudio.com";
+    if (!siteUrl) setSiteUrl(siteDefault);
+
+    if (keywords.length > 0) {
+      // Pick the highest-volume keyword as the primary seed, fallback to first
+      const seed = keywords.reduce((best, k) =>
+        (k.search_volume ?? 0) > (best.search_volume ?? 0) ? k : best
+      , keywords[0]).keyword;
+      if (!marketService) setMarketService(seed);
+      if (!compKeyword)   setCompKeyword(seed);
+      if (!localService)  setLocalService(seed);
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [keywords]);
+
   const fetchOnPage = useCallback(async () => {
     if (!token || onPages.length > 0) return;
     setOnPageLoading(true);
@@ -169,6 +373,137 @@ export default function SeoAutopilotPage() {
   }, [token, BACKEND, onPages.length]);
 
   useEffect(() => { if (activeTab === "on-page") fetchOnPage(); }, [activeTab, fetchOnPage]);
+
+  // Auto-run agent tabs when first opened — agent self-seeds from business keywords
+  useEffect(() => {
+    if (activeTab === "clusters"  && !clusters      && !clustersLoading)  handleGenerateClusters();
+    if (activeTab === "offpage"   && !offpageData   && !offpageLoading)   handleOffpageStrategy();
+    if (activeTab === "roadmap"   && !roadmapData   && !roadmapLoading)   handleGrowthRoadmap();
+    if (activeTab === "market"    && !marketData    && !marketLoading && keywords.length > 0) handleMarketResearch();
+    if (activeTab === "local-seo" && !localSeoData  && !localSeoLoading  && keywords.length > 0) handleLocalSeo();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeTab, keywords]);
+
+  /* ── Autopilot fetch ── */
+  const fetchAutopilot = useCallback(async () => {
+    if (!token) return;
+    setAutopilotLoading(true);
+    try {
+      const [statusRes, logsRes] = await Promise.allSettled([
+        fetch(`${BACKEND}/api/dashboard/seo/autopilot/status`, { headers: { Authorization: `Bearer ${token}` } }).then(r => r.json()),
+        fetch(`${BACKEND}/api/dashboard/seo/autopilot/logs`,   { headers: { Authorization: `Bearer ${token}` } }).then(r => r.json()),
+      ]);
+      if (statusRes.status === "fulfilled") {
+        const d = statusRes.value?.data;
+        setAutopilot(d ?? null);
+        setLocalConfig(d ?? {});
+        const lastPhase = d?.last_run_result?.phase === "weekly" ? "weekly" : "daily";
+        const lastSteps = normalizeAutopilotSteps(lastPhase, d?.last_run_result?.steps);
+        setRunSteps(Array.isArray(d?.last_run_result?.steps) ? lastSteps : []);
+      }
+      if (logsRes.status === "fulfilled") setAutopilotLogs(Array.isArray(logsRes.value?.data) ? logsRes.value.data : []);
+    } finally { setAutopilotLoading(false); }
+  }, [token, BACKEND]);
+
+  useEffect(() => { if (activeTab === "autopilot") fetchAutopilot(); }, [activeTab, fetchAutopilot]);
+
+  /* ── Auto-Fix fetches ── */
+  const fetchAutoFix = useCallback(async () => {
+    if (!token) return;
+    setAutoFixLoading(true);
+    try {
+      const [healthRes, fixesRes, techRes] = await Promise.allSettled([
+        fetch(`${BACKEND}/api/dashboard/seo/health`,            { headers: { Authorization: `Bearer ${token}` } }).then(r => r.json()),
+        fetch(`${BACKEND}/api/dashboard/seo/fixes?status=all&limit=60`, { headers: { Authorization: `Bearer ${token}` } }).then(r => r.json()),
+        fetch(`${BACKEND}/api/dashboard/seo/technical/issues`,  { headers: { Authorization: `Bearer ${token}` } }).then(r => r.json()),
+      ]);
+      if (healthRes.status === "fulfilled") setSeoHealth(healthRes.value as SeoHealth ?? null);
+      if (fixesRes.status  === "fulfilled") setSeoFixes(Array.isArray(fixesRes.value?.data) ? fixesRes.value.data : []);
+      if (techRes.status   === "fulfilled") setTechIssues(Array.isArray(techRes.value?.data) ? techRes.value.data : []);
+    } finally { setAutoFixLoading(false); }
+  }, [token, BACKEND]);
+
+  useEffect(() => { if (activeTab === "auto-fix") fetchAutoFix(); }, [activeTab, fetchAutoFix]);
+
+  const handleRunOnPageFix = async () => {
+    if (!token || fixRunning) return;
+    setFixRunning(true); setAutoFixMsg("");
+    try {
+      const r = await fetch(`${BACKEND}/api/dashboard/seo/fix/run`, { method: "POST", headers: { Authorization: `Bearer ${token}` } });
+      const d = await r.json();
+      setAutoFixMsg(d?.summary || "Done");
+      await fetchAutoFix();
+    } catch { setAutoFixMsg("Error running fix agent"); }
+    finally { setFixRunning(false); }
+  };
+
+  const handleRunTechnicalAudit = async () => {
+    if (!token || techRunning) return;
+    setTechRunning(true); setAutoFixMsg("");
+    try {
+      const r = await fetch(`${BACKEND}/api/dashboard/seo/technical/run`, { method: "POST", headers: { Authorization: `Bearer ${token}` } });
+      const d = await r.json();
+      setAutoFixMsg(d?.summary || "Done");
+      await fetchAutoFix();
+    } catch { setAutoFixMsg("Error running technical audit"); }
+    finally { setTechRunning(false); }
+  };
+
+  const handleResolveTechIssue = async (id: number) => {
+    if (!token) return;
+    await fetch(`${BACKEND}/api/dashboard/seo/alerts/${id}/resolve`, { method: "POST", headers: { Authorization: `Bearer ${token}` } });
+    setTechIssues(prev => prev.map(i => i.id === id ? { ...i, resolved: true } : i));
+  };
+
+  const handleSaveAutopilotConfig = async () => {
+    if (!localConfig) return;
+    try {
+      await fetch(`${BACKEND}/api/dashboard/seo/autopilot/config`, {
+        method: "PUT",
+        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ enabled: localConfig.enabled ?? false, blogs_per_day: localConfig.blogs_per_day ?? 1, auto_publish: localConfig.auto_publish ?? true, content_tone: localConfig.content_tone ?? "professional", seed_keyword: localConfig.seed_keyword ?? null }),
+      });
+      await fetchAutopilot();
+    } catch { /* silent */ }
+  };
+
+  const handleRunNow = async () => {
+    setAutopilotRunning(true);
+    setAutopilotErr("");
+    setRunSteps(normalizeAutopilotSteps(autopilotPhase, null));
+
+    try {
+      // 5-minute timeout — AI blog generation takes 60-120 seconds
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 300000);
+
+      const res = await fetch(`${BACKEND}/api/dashboard/seo/autopilot/run`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ phase: autopilotPhase }),
+        signal: controller.signal,
+      });
+      clearTimeout(timeoutId);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) { throw new Error(data.message || `Server error (${res.status})`); }
+      const phase = data?.data?.phase === "weekly" ? "weekly" : autopilotPhase;
+      setRunSteps(normalizeAutopilotSteps(phase, data?.data?.steps));
+      await fetchAutopilot();
+    } catch (e: unknown) {
+      setRunSteps((prev) => prev.map((step, index) => (
+        index === 0 && step.status === "pending"
+          ? { ...step, status: "failed" as const, details: "Run failed before step-level results were returned." }
+          : step
+      )));
+      const msg = e instanceof Error ? e.message : "Run failed";
+      // Friendly error for network issues
+      setAutopilotErr(
+        msg.includes("abort") || msg.includes("fetch") || msg.includes("network")
+          ? "Backend unreachable — make sure the backend server is running on port 8010"
+          : msg
+      );
+    } finally { setAutopilotRunning(false); }
+  };
 
   /* ── Keyword actions ── */
   const handleAddKeyword = async (kw?: string, vol?: number, diff?: number) => {
@@ -296,6 +631,106 @@ export default function SeoAutopilotPage() {
     finally { setGeneratingStrategy(false); }
   };
 
+  /* ── SEO Agent Handlers ── */
+  const handleSiteAnalysis = async () => {
+    if (!siteUrl.trim()) return;
+    setSiteAnalysisLoading(true); setSiteAnalysisErr(""); setSiteAnalysis(null);
+    try {
+      const res = await fetch(`${BACKEND}/api/dashboard/seo/analyze-website`, {
+        method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ url: siteUrl.trim() }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Analysis failed");
+      setSiteAnalysis(data.data);
+    } catch (e: unknown) { setSiteAnalysisErr(e instanceof Error ? e.message : "Analysis failed"); }
+    finally { setSiteAnalysisLoading(false); }
+  };
+
+  const handleMarketResearch = async () => {
+    if (!marketService.trim()) return;
+    setMarketLoading(true); setMarketErr(""); setMarketData(null);
+    try {
+      const res = await fetch(`${BACKEND}/api/dashboard/seo/market-keywords`, {
+        method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ service: marketService.trim() }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Research failed");
+      setMarketData(data.data); setMarketActiveCat("global");
+    } catch (e: unknown) { setMarketErr(e instanceof Error ? e.message : "Research failed"); }
+    finally { setMarketLoading(false); }
+  };
+
+  const handleGenerateClusters = async () => {
+    setClustersLoading(true); setClusters(null);
+    try {
+      const res = await fetch(`${BACKEND}/api/dashboard/seo/keyword-clusters`, {
+        method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed");
+      setClusters(data.data);
+    } catch { /* silent */ }
+    finally { setClustersLoading(false); }
+  };
+
+  const handleCompetitorAnalysis = async () => {
+    if (!compKeyword.trim()) return;
+    setCompLoading(true); setCompErr(""); setCompAnalysis(null);
+    try {
+      const competitors = compUrls.trim() ? compUrls.split(/[\n,]+/).map(s => s.trim()).filter(Boolean) : [];
+      const res = await fetch(`${BACKEND}/api/dashboard/seo/competitor-analysis`, {
+        method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ keyword: compKeyword.trim(), competitors }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Analysis failed");
+      setCompAnalysis(data.data.analysis);
+    } catch (e: unknown) { setCompErr(e instanceof Error ? e.message : "Analysis failed"); }
+    finally { setCompLoading(false); }
+  };
+
+  const handleLocalSeo = async () => {
+    setLocalSeoLoading(true); setLocalSeoData(null);
+    try {
+      const res = await fetch(`${BACKEND}/api/dashboard/seo/local-seo`, {
+        method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ service: localService.trim() || "digital marketing" }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed");
+      setLocalSeoData(data.data.strategy);
+    } catch { /* silent */ }
+    finally { setLocalSeoLoading(false); }
+  };
+
+  const handleOffpageStrategy = async () => {
+    setOffpageLoading(true); setOffpageData(null);
+    try {
+      const res = await fetch(`${BACKEND}/api/dashboard/seo/offpage-strategy`, {
+        method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed");
+      setOffpageData(data.data.strategy);
+    } catch { /* silent */ }
+    finally { setOffpageLoading(false); }
+  };
+
+  const handleGrowthRoadmap = async () => {
+    setRoadmapLoading(true); setRoadmapData(null);
+    try {
+      const res = await fetch(`${BACKEND}/api/dashboard/seo/growth-roadmap`, {
+        method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed");
+      setRoadmapData(data.data);
+    } catch { /* silent */ }
+    finally { setRoadmapLoading(false); }
+  };
+
   /* ── Computed ── */
   const filteredKw = keywords
     .filter((k) => kwFilter === "all" || k.status === kwFilter)
@@ -324,8 +759,8 @@ export default function SeoAutopilotPage() {
       {/* Header */}
       <div className="seo-hdr">
         <div>
-          <h1 className="dash-page__title">SEO Autopilot 🤖</h1>
-          <p className="dash-page__subtitle">Keyword research · Content planning · Auto-publish · On-page analysis</p>
+          <h1 className="dash-page__title">SEO AI Agent 🤖</h1>
+          <p className="dash-page__subtitle">50-year expert · 15-step autonomous workflow · Keyword research · Content · On-page · Off-page · Local SEO · Growth Roadmap</p>
         </div>
         <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
           <button className="btn btn-outline" onClick={() => setActiveTab("auto-publish")}>
@@ -358,17 +793,30 @@ export default function SeoAutopilotPage() {
       {/* Tabs */}
       <div className="seo-tabs">
         {([
-          { key: "keywords",     label: "🔍 Keywords" },
-          { key: "research",     label: "🧪 Research" },
-          { key: "content-plan", label: "📅 Content Plan" },
-          { key: "auto-publish", label: "🚀 Auto-Publish" },
-          { key: "strategy",     label: "📋 AI Strategy" },
-          { key: "on-page",      label: "🔧 On-Page SEO" },
-          { key: "audit",        label: "✅ Site Health" },
+          { key: "keywords",     label: "🔍 Keywords",      group: "track" },
+          { key: "research",     label: "🧪 Research",      group: "track" },
+          { key: "market",       label: "🌍 Market",        group: "discover" },
+          { key: "clusters",     label: "🔗 Clusters",      group: "discover" },
+          { key: "competitors",  label: "🥊 Competitors",   group: "discover" },
+          { key: "content-plan", label: "📅 Content Plan",  group: "content" },
+          { key: "auto-publish", label: "🚀 Auto-Publish",  group: "content" },
+          { key: "on-page",      label: "🔧 On-Page",       group: "optimize" },
+          { key: "local-seo",    label: "📍 Local SEO",     group: "optimize" },
+          { key: "offpage",      label: "🔗 Off-Page",      group: "optimize" },
+          { key: "strategy",     label: "📋 AI Strategy",   group: "plan" },
+          { key: "roadmap",      label: "🗺️ Roadmap",       group: "plan" },
+          { key: "site-analysis",label: "🌐 Site Analysis", group: "plan" },
+          { key: "audit",        label: "✅ Site Health",   group: "plan" },
+          { key: "autopilot",    label: "🤖 Autopilot",     group: "plan" },
+          { key: "auto-fix",     label: "🔧 Auto-Fix",      group: "plan" },
         ] as const).map(({ key, label }) => (
-          <button key={key} className={`seo-tab ${activeTab === key ? "active" : ""}`} onClick={() => setActiveTab(key)}>
+          <button key={key} className={`seo-tab ${activeTab === key ? "active" : ""}`} onClick={() => setActiveTab(key as Tab)}>
             {label}
-            {key === "strategy" && strategy && <span className="tab-dot" />}
+            {key === "strategy"    && strategy      && <span className="tab-dot" />}
+            {key === "roadmap"     && roadmapData   && <span className="tab-dot" />}
+            {key === "site-analysis" && siteAnalysis && <span className="tab-dot" />}
+            {key === "autopilot"   && autopilot?.enabled && <span className="tab-dot" style={{ background: "#0AFF9D" }} />}
+            {key === "auto-fix"    && seoHealth && seoHealth.alerts.critical > 0 && <span className="tab-dot" style={{ background: "#FF3CAC" }} />}
           </button>
         ))}
       </div>
@@ -871,6 +1319,347 @@ export default function SeoAutopilotPage() {
         </div>
       )}
 
+      {/* ═══════════════════════════════════
+          TAB: SITE ANALYSIS (Steps 1+2)
+      ═══════════════════════════════════ */}
+      {activeTab === "site-analysis" && (
+        <div>
+          <div className="card" style={{ padding: "1.5rem", marginBottom: "1.25rem" }}>
+            <div className="add-kw-title">Step 1+2 — Website Analysis & Service Detection</div>
+            <p style={{ fontSize: "0.8rem", color: "var(--color-text-secondary)", marginBottom: "1rem" }}>
+              Auto-filled with your site URL. The AI agent crawls your website, identifies all services, target customers, key pages, and SEO opportunities.
+            </p>
+            <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
+              <input className="kw-input" style={{ flex: 1, minWidth: 260 }} placeholder="https://yourdomain.com"
+                value={siteUrl} onChange={(e) => setSiteUrl(e.target.value)} onKeyDown={(e) => e.key === "Enter" && handleSiteAnalysis()} />
+              <button className="btn btn-primary" onClick={handleSiteAnalysis} disabled={siteAnalysisLoading || !siteUrl.trim()}>
+                {siteAnalysisLoading ? "⏳ Analyzing…" : "🌐 Analyze Website"}
+              </button>
+            </div>
+            {siteAnalysisErr && <div className="seo-error" style={{ marginTop: "1rem" }}>⚠ {siteAnalysisErr}</div>}
+          </div>
+          {siteAnalysis && (
+            <div style={{ display: "grid", gap: "1.25rem" }}>
+              <div className="card" style={{ padding: "1.5rem" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "1rem" }}>
+                  <div>
+                    <h3 style={{ fontWeight: 700, fontSize: "1.05rem" }}>{siteAnalysis.business_name}</h3>
+                    <p style={{ fontSize: "0.78rem", color: "var(--color-text-muted)", marginTop: "0.2rem" }}>{siteAnalysis.url}</p>
+                  </div>
+                  <span className="strat-badge">{siteAnalysis.business_model.replace(/_/g, " ")}</span>
+                </div>
+                <p style={{ fontSize: "0.85rem", color: "var(--color-text-secondary)", lineHeight: 1.7, marginBottom: "1.25rem" }}>{siteAnalysis.summary}</p>
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "1rem" }}>
+                  {[
+                    { label: "Primary Services",   items: siteAnalysis.primary_services,   color: "#0AFF9D" },
+                    { label: "Secondary Services",  items: siteAnalysis.secondary_services,  color: "#7B2FFF" },
+                    { label: "Target Customers",    items: siteAnalysis.target_customers,    color: "#FF3CAC" },
+                  ].map((col) => (
+                    <div key={col.label}>
+                      <div style={{ fontSize: "0.68rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--color-text-muted)", marginBottom: "0.5rem" }}>{col.label}</div>
+                      <div style={{ display: "flex", flexWrap: "wrap", gap: "0.3rem" }}>
+                        {col.items.map((item) => (
+                          <span key={item} style={{ fontSize: "0.7rem", padding: "0.15rem 0.5rem", background: `${col.color}15`, border: `1px solid ${col.color}30`, color: col.color, borderRadius: "100px" }}>{item}</span>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1.25rem" }}>
+                <div className="card" style={{ padding: "1.25rem" }}>
+                  <div className="add-kw-title" style={{ marginBottom: "0.75rem" }}>Key Pages to Optimize</div>
+                  {siteAnalysis.key_pages.map((p) => (
+                    <div key={p.url} style={{ display: "flex", justifyContent: "space-between", padding: "0.5rem 0", borderBottom: "1px solid var(--color-border)", fontSize: "0.8rem" }}>
+                      <span style={{ color: "#0AFF9D", fontFamily: "monospace" }}>{p.url}</span>
+                      <span style={{ color: p.importance === "critical" ? "#FF3CAC" : p.importance === "high" ? "#FFB800" : "var(--color-text-muted)", fontSize: "0.68rem", fontWeight: 700, textTransform: "uppercase" }}>{p.importance}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="card" style={{ padding: "1.25rem" }}>
+                  <div className="add-kw-title" style={{ marginBottom: "0.75rem" }}>SEO Opportunities Found</div>
+                  {siteAnalysis.seo_opportunities.map((opp, i) => (
+                    <div key={i} style={{ display: "flex", gap: "0.6rem", padding: "0.5rem 0", borderBottom: "1px solid var(--color-border)", fontSize: "0.8rem", color: "var(--color-text-secondary)" }}>
+                      <span style={{ color: "#0AFF9D", fontWeight: 700, flexShrink: 0 }}>→</span>
+                      <span>{opp}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ═══════════════════════════════════
+          TAB: MARKET KEYWORDS (Steps 3+4)
+      ═══════════════════════════════════ */}
+      {activeTab === "market" && (
+        <div>
+          <div className="card" style={{ padding: "1.5rem", marginBottom: "1.25rem" }}>
+            <div className="add-kw-title">Steps 3+4 — Global & Local Market Keyword Discovery</div>
+            <p style={{ fontSize: "0.8rem", color: "var(--color-text-secondary)", marginBottom: "1rem" }}>
+              Auto-seeded from your tracked keywords. Edit the service below to research a different topic.
+            </p>
+            <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
+              <div style={{ flex: 1, minWidth: 220, position: "relative" }}>
+                <input className="kw-input" style={{ width: "100%" }} placeholder="Auto-detecting from your keywords…"
+                  value={marketService} onChange={(e) => setMarketService(e.target.value)} onKeyDown={(e) => e.key === "Enter" && handleMarketResearch()} />
+                {keywords.length > 0 && !marketLoading && (
+                  <span style={{ position: "absolute", right: "0.6rem", top: "50%", transform: "translateY(-50%)", fontSize: "0.65rem", color: "#0AFF9D", fontWeight: 700, pointerEvents: "none" }}>auto</span>
+                )}
+              </div>
+              <button className="btn btn-primary" onClick={handleMarketResearch} disabled={marketLoading || !marketService.trim()}>
+                {marketLoading ? "⏳ Discovering…" : "🌍 Discover"}
+              </button>
+            </div>
+            {marketErr && <div className="seo-error" style={{ marginTop: "1rem" }}>⚠ {marketErr}</div>}
+          </div>
+          {marketData && (
+            <div>
+              <div style={{ display: "flex", gap: "0.5rem", marginBottom: "1rem", alignItems: "center", flexWrap: "wrap" }}>
+                <span style={{ fontSize: "0.8rem", fontWeight: 700 }}>{marketData.total_keywords} keywords for &ldquo;{marketData.service}&rdquo;</span>
+                <div style={{ display: "flex", gap: "0.35rem", flexWrap: "wrap", marginLeft: "auto" }}>
+                  {(["global", "local_india", "city_specific", "long_tail", "questions", "commercial"] as const).map((cat) => (
+                    <button key={cat} className={`filter-btn ${marketActiveCat === cat ? "active" : ""}`} onClick={() => setMarketActiveCat(cat)} style={{ fontSize: "0.7rem" }}>
+                      {cat.replace(/_/g, " ")}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="dash-table-wrap">
+                <table className="dash-table">
+                  <thead><tr><th>Keyword</th><th>Volume</th><th>Difficulty</th><th>Intent</th><th>Traffic Pot.</th><th>Conversion</th><th /></tr></thead>
+                  <tbody>
+                    {(marketData.categories[marketActiveCat] || []).map((kw, i) => (
+                      <tr key={i}>
+                        <td><span className="kw-text">{kw.keyword}</span></td>
+                        <td className="muted-cell">{kw.volume.toLocaleString()}</td>
+                        <td><div className="diff-bar-wrap"><div className="diff-bar"><div className="diff-fill" style={{ width: `${kw.difficulty}%`, background: diffColor(kw.difficulty) }} /></div><span style={{ color: diffColor(kw.difficulty), fontSize: "0.72rem", fontWeight: 700 }}>{kw.difficulty}</span></div></td>
+                        <td><span className="intent-badge" style={{ background: `${INTENT_COLORS[kw.intent] ?? "#888"}18`, color: INTENT_COLORS[kw.intent] ?? "#888", border: `1px solid ${INTENT_COLORS[kw.intent] ?? "#888"}30` }}>{kw.intent}</span></td>
+                        <td><div style={{ display: "flex", alignItems: "center", gap: "0.3rem" }}><div style={{ display: "flex", gap: "2px" }}>{Array.from({ length: 10 }).map((_, j) => <div key={j} style={{ width: 4, height: 12, borderRadius: 2, background: j < kw.traffic_potential ? "#0AFF9D" : "var(--color-border)" }} />)}</div><span style={{ fontSize: "0.7rem", color: "#0AFF9D", fontWeight: 700 }}>{kw.traffic_potential}/10</span></div></td>
+                        <td><span style={{ fontSize: "0.68rem", fontWeight: 700, color: kw.conversion_intent === "high" ? "#0AFF9D" : kw.conversion_intent === "medium" ? "#FFB800" : "var(--color-text-muted)" }}>{kw.conversion_intent}</span></td>
+                        <td><button className="mini-add-btn" onClick={() => handleAddKeyword(kw.keyword, kw.volume, kw.difficulty)} disabled={addingKw}>+ Track</button></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              {marketData.top_opportunities.length > 0 && (
+                <div className="card" style={{ padding: "1.25rem", marginTop: "1.25rem" }}>
+                  <div className="add-kw-title" style={{ marginBottom: "0.75rem" }}>⭐ Top Opportunities</div>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+                    {marketData.top_opportunities.map((kw) => (
+                      <span key={kw} style={{ padding: "0.3rem 0.75rem", background: "rgba(10,255,157,0.08)", border: "1px solid rgba(10,255,157,0.3)", color: "#0AFF9D", borderRadius: "100px", fontSize: "0.78rem", fontWeight: 600 }}>{kw}</span>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ═══════════════════════════════════
+          TAB: KEYWORD CLUSTERS (Step 5)
+      ═══════════════════════════════════ */}
+      {activeTab === "clusters" && (
+        <div>
+          {!clusters ? (
+            <div className="strategy-empty card">
+              <div style={{ fontSize: "3rem" }}>🔗</div>
+              <h3>Step 5 — Keyword Clustering</h3>
+              <p>The AI agent groups your tracked keywords into topic clusters — each with a pillar page, supporting blog posts, service pages, and location pages — to build maximum topical authority.</p>
+              <button className="btn btn-primary" onClick={handleGenerateClusters} disabled={clustersLoading}>
+                {clustersLoading ? "⏳ Clustering…" : "🔗 Generate Keyword Clusters"}
+              </button>
+            </div>
+          ) : (
+            <div>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.25rem" }}>
+                <div>
+                  <h3 style={{ fontWeight: 700, fontSize: "1rem" }}>{clusters.total_clusters} Topic Clusters</h3>
+                  <p style={{ fontSize: "0.78rem", color: "var(--color-text-secondary)", marginTop: "0.2rem" }}>
+                    Implementation order: {clusters.implementation_order.join(" → ")}
+                  </p>
+                </div>
+                <button className="btn btn-outline" onClick={handleGenerateClusters} disabled={clustersLoading} style={{ fontSize: "0.78rem" }}>
+                  {clustersLoading ? "⏳" : "↻ Regenerate"}
+                </button>
+              </div>
+              <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+                {clusters.clusters.map((cluster, i) => (
+                  <div key={i} className="card" style={{ padding: "1.25rem" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", cursor: "pointer" }} onClick={() => setExpandedCluster(expandedCluster === cluster.cluster_name ? null : cluster.cluster_name)}>
+                      <div>
+                        <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+                          <h4 style={{ fontWeight: 700, fontSize: "0.95rem" }}>{cluster.cluster_name}</h4>
+                          <span style={{ fontSize: "0.68rem", padding: "0.1rem 0.5rem", background: "rgba(10,255,157,0.1)", border: "1px solid rgba(10,255,157,0.2)", color: "#0AFF9D", borderRadius: "100px" }}>
+                            Authority: {cluster.authority_potential}/10
+                          </span>
+                          <span style={{ fontSize: "0.68rem", color: "var(--color-text-muted)" }}>~{cluster.estimated_traffic.toLocaleString()} mo. traffic</span>
+                        </div>
+                        <p style={{ fontSize: "0.78rem", color: "var(--color-text-secondary)", marginTop: "0.3rem" }}>{cluster.cluster_topic}</p>
+                      </div>
+                      <span style={{ fontSize: "0.8rem", color: "var(--color-text-muted)" }}>{expandedCluster === cluster.cluster_name ? "▲" : "▼"}</span>
+                    </div>
+                    {expandedCluster === cluster.cluster_name && (
+                      <div style={{ marginTop: "1rem", paddingTop: "1rem", borderTop: "1px solid var(--color-border)" }}>
+                        <div style={{ marginBottom: "0.75rem" }}>
+                          <div style={{ fontSize: "0.68rem", fontWeight: 700, color: "#0AFF9D", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: "0.4rem" }}>📌 Pillar Page</div>
+                          <div style={{ padding: "0.75rem", background: "rgba(10,255,157,0.05)", borderRadius: "8px", border: "1px solid rgba(10,255,157,0.15)" }}>
+                            <div style={{ fontWeight: 700, fontSize: "0.85rem" }}>{cluster.pillar_page.title}</div>
+                            <div style={{ display: "flex", gap: "0.75rem", marginTop: "0.4rem", fontSize: "0.72rem", color: "var(--color-text-muted)" }}>
+                              <span>🎯 {cluster.pillar_page.target_keyword}</span>
+                              <span>📝 {cluster.pillar_page.word_count.toLocaleString()} words</span>
+                              <span>📄 {cluster.pillar_page.type}</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="add-kw-title" style={{ marginBottom: "0.5rem" }}>Supporting Content ({cluster.supporting_content.length} pieces)</div>
+                        <div style={{ display: "flex", flexDirection: "column", gap: "0.4rem" }}>
+                          {cluster.supporting_content.map((content, j) => (
+                            <div key={j} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.5rem 0.75rem", background: "rgba(255,255,255,0.02)", borderRadius: "6px", border: "1px solid var(--color-border)" }}>
+                              <div>
+                                <div style={{ fontSize: "0.8rem", fontWeight: 600 }}>{content.title}</div>
+                                <div style={{ fontSize: "0.7rem", color: "var(--color-text-muted)", marginTop: "0.15rem" }}>🎯 {content.keyword}</div>
+                              </div>
+                              <div style={{ display: "flex", gap: "0.35rem" }}>
+                                <span style={{ fontSize: "0.65rem", padding: "0.1rem 0.4rem", background: "rgba(123,47,255,0.1)", color: "#9B6FFF", borderRadius: "100px", border: "1px solid rgba(123,47,255,0.2)" }}>{content.type}</span>
+                                <span className="intent-badge" style={{ background: `${INTENT_COLORS[content.intent] ?? "#888"}18`, color: INTENT_COLORS[content.intent] ?? "#888", border: `1px solid ${INTENT_COLORS[content.intent] ?? "#888"}30` }}>{content.intent}</span>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ═══════════════════════════════════
+          TAB: COMPETITOR ANALYSIS (Step 6)
+      ═══════════════════════════════════ */}
+      {activeTab === "competitors" && (
+        <div>
+          <div className="card" style={{ padding: "1.5rem", marginBottom: "1.25rem" }}>
+            <div className="add-kw-title">Step 6 — Competitor Analysis</div>
+            <p style={{ fontSize: "0.8rem", color: "var(--color-text-secondary)", marginBottom: "1rem" }}>
+              Analyze top-ranking competitors for any keyword. Discover content gaps, average content length, missing topics, and exact strategies to outrank them in 30, 60, and 90 days.
+            </p>
+            <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+              <input className="kw-input" placeholder="Target keyword (e.g. seo services india)" value={compKeyword} onChange={(e) => setCompKeyword(e.target.value)} />
+              <textarea className="kw-input" placeholder="Competitor URLs (optional, one per line or comma-separated)" value={compUrls} onChange={(e) => setCompUrls(e.target.value)} rows={3} style={{ resize: "vertical", fontFamily: "inherit" }} />
+              <div>
+                <button className="btn btn-primary" onClick={handleCompetitorAnalysis} disabled={compLoading || !compKeyword.trim()}>
+                  {compLoading ? "⏳ Analyzing Competitors…" : "🥊 Run Competitor Analysis"}
+                </button>
+              </div>
+            </div>
+            {compErr && <div className="seo-error" style={{ marginTop: "1rem" }}>⚠ {compErr}</div>}
+          </div>
+          {compAnalysis && (
+            <div className="card strategy-card">
+              <div className="strategy-body" dangerouslySetInnerHTML={{ __html: renderMarkdown(compAnalysis) }} />
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ═══════════════════════════════════
+          TAB: LOCAL SEO (Step 10)
+      ═══════════════════════════════════ */}
+      {activeTab === "local-seo" && (
+        <div>
+          {!localSeoData ? (
+            <div className="strategy-empty card">
+              <div style={{ fontSize: "3rem" }}>📍</div>
+              <h3>Step 10 — Local SEO Strategy</h3>
+              <p>Auto-seeded from your tracked keywords. The agent builds a complete local SEO playbook — city landing pages, Google Business Profile, Indian directories, review templates.</p>
+              <div style={{ display: "flex", gap: "0.75rem", alignItems: "center" }}>
+                <div style={{ position: "relative" }}>
+                  <input className="kw-input" style={{ minWidth: 220 }} placeholder="Auto-detecting from your keywords…" value={localService} onChange={(e) => setLocalService(e.target.value)} />
+                  {keywords.length > 0 && !localSeoLoading && (
+                    <span style={{ position: "absolute", right: "0.6rem", top: "50%", transform: "translateY(-50%)", fontSize: "0.65rem", color: "#0AFF9D", fontWeight: 700, pointerEvents: "none" }}>auto</span>
+                  )}
+                </div>
+                <button className="btn btn-primary" onClick={handleLocalSeo} disabled={localSeoLoading}>
+                  {localSeoLoading ? "⏳ Generating…" : "📍 Generate"}
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div>
+              <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: "1rem", gap: "0.75rem" }}>
+                <button className="btn btn-outline" onClick={() => setLocalSeoData(null)} style={{ fontSize: "0.78rem" }}>↻ Regenerate</button>
+              </div>
+              <div className="card strategy-card">
+                <div className="strategy-body" dangerouslySetInnerHTML={{ __html: renderMarkdown(localSeoData) }} />
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ═══════════════════════════════════
+          TAB: OFF-PAGE SEO (Step 13)
+      ═══════════════════════════════════ */}
+      {activeTab === "offpage" && (
+        <div>
+          {!offpageData ? (
+            <div className="strategy-empty card">
+              <div style={{ fontSize: "3rem" }}>🔗</div>
+              <h3>Step 13 — Off-Page SEO Strategy</h3>
+              <p>Generate a complete off-page SEO roadmap — backlink acquisition ranked by ROI, guest posting targets, digital PR opportunities, brand mention strategy, and a 90-day link building calendar.</p>
+              <button className="btn btn-primary" onClick={handleOffpageStrategy} disabled={offpageLoading}>
+                {offpageLoading ? "⏳ Generating…" : "🔗 Generate Off-Page Strategy"}
+              </button>
+            </div>
+          ) : (
+            <div>
+              <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: "1rem" }}>
+                <button className="btn btn-outline" onClick={() => setOffpageData(null)} style={{ fontSize: "0.78rem" }}>↻ Regenerate</button>
+              </div>
+              <div className="card strategy-card">
+                <div className="strategy-body" dangerouslySetInnerHTML={{ __html: renderMarkdown(offpageData) }} />
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ═══════════════════════════════════
+          TAB: GROWTH ROADMAP (Step 15)
+      ═══════════════════════════════════ */}
+      {activeTab === "roadmap" && (
+        <div>
+          {!roadmapData ? (
+            <div className="strategy-empty card">
+              <div style={{ fontSize: "3rem" }}>🗺️</div>
+              <h3>Step 15 — SEO Growth Roadmap</h3>
+              <p>Generate a complete 30/90-day SEO roadmap — built from your actual keyword data, ranking positions, and published content — with traffic goals, ranking targets, and monthly KPIs.</p>
+              <button className="btn btn-primary" onClick={handleGrowthRoadmap} disabled={roadmapLoading}>
+                {roadmapLoading ? "⏳ Building Roadmap…" : "🗺️ Generate Growth Roadmap"}
+              </button>
+            </div>
+          ) : (
+            <div>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
+                <p style={{ fontSize: "0.75rem", color: "var(--color-text-muted)" }}>Generated {new Date(roadmapData.generated_at).toLocaleDateString("en-IN", { dateStyle: "medium" })}</p>
+                <button className="btn btn-outline" onClick={() => setRoadmapData(null)} style={{ fontSize: "0.78rem" }}>↻ Regenerate</button>
+              </div>
+              <div className="card strategy-card">
+                <div className="strategy-body" dangerouslySetInnerHTML={{ __html: renderMarkdown(roadmapData.roadmap) }} />
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
       {/* ── CSS ── */}
       <style>{`
         .seo-hdr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem;gap:1rem;flex-wrap:wrap}
@@ -997,7 +1786,428 @@ export default function SeoAutopilotPage() {
         @media(max-width:1100px){.ap-grid{grid-template-columns:1fr}.audit-issues-row{grid-template-columns:1fr}}
         @media(max-width:1000px){.audit-grid{grid-template-columns:1fr 1fr}.kw-stats{grid-template-columns:1fr 1fr}}
         @media(max-width:700px){.plan-summary-row{flex-direction:column}.audit-grid{grid-template-columns:1fr}.kw-stats{grid-template-columns:1fr 1fr}.seo-tab{padding:0.5rem 0.65rem;font-size:0.7rem}}
+        /* Agent tabs */
+        .agent-empty{padding:3rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1rem}
+        /* Autopilot tab */
+        .ap2-master-card{padding:1.75rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+        .ap2-toggle-info h2{font-size:1.15rem;font-weight:700;margin:0 0 0.4rem}
+        .ap2-toggle-info p{font-size:0.82rem;color:var(--color-text-secondary);max-width:480px;line-height:1.6;margin:0}
+        .ap2-toggle-row{display:flex;align-items:center;gap:0.75rem;cursor:pointer;flex-shrink:0}
+        .ap2-toggle-label{font-size:0.82rem;font-weight:700;min-width:36px}
+        .ap2-track{width:52px;height:28px;border-radius:100px;border:2px solid var(--color-border);background:var(--color-border);transition:all 0.25s;position:relative;flex-shrink:0}
+        .ap2-track.on{background:#0AFF9D;border-color:#0AFF9D;box-shadow:0 0 12px rgba(10,255,157,0.4)}
+        .ap2-thumb{width:20px;height:20px;border-radius:50%;background:white;position:absolute;top:2px;left:2px;transition:all 0.25s;box-shadow:0 2px 4px rgba(0,0,0,0.3)}
+        .ap2-track.on .ap2-thumb{left:26px}
+        .ap2-config-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.25rem;padding:0 2rem 1.75rem}
+        .ap2-field label{font-size:0.7rem;font-weight:700;color:var(--color-text-muted);display:block;margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:.05em}
+        .ap2-pills{display:flex;gap:0.4rem;flex-wrap:wrap}
+        .ap2-pill{padding:0.3rem 0.7rem;border:1px solid var(--color-border);border-radius:100px;background:transparent;color:var(--color-text-muted);font-size:0.78rem;cursor:pointer;transition:all 0.15s;font-family:inherit}
+        .ap2-pill.active{border-color:#0AFF9D;color:#0AFF9D;background:rgba(10,255,157,0.08)}
+        .ap2-status-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:0 2rem 1.75rem}
+        .ap2-stat{background:rgba(255,255,255,0.03);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:1rem 1.25rem;text-align:center}
+        .ap2-stat-val{font-size:1.5rem;font-weight:800;font-family:var(--font-display);color:var(--color-mint)}
+        .ap2-stat-lbl{font-size:0.7rem;color:var(--color-text-muted);margin-top:0.25rem;text-transform:uppercase;letter-spacing:.04em}
+        .ap2-run-card{padding:1.75rem 2rem}
+        .ap2-run-card h3{font-size:0.95rem;font-weight:700;margin:0 0 1rem}
+        .ap2-phase-pills{display:flex;gap:0.5rem;margin-bottom:1.25rem}
+        .ap2-run-row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+        .ap2-steps{display:flex;flex-direction:column;gap:0.55rem;margin-top:1.5rem}
+        .ap2-step{display:flex;align-items:flex-start;gap:0.65rem;font-size:0.82rem;color:var(--color-text-secondary)}
+        .ap2-step-icon{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.6rem;flex-shrink:0;font-weight:700}
+        .ap2-step-pending{background:rgba(255,255,255,0.06);color:var(--color-text-muted)}
+        .ap2-step-success{background:#0AFF9D;color:#0a0a0f}
+        .ap2-step-skipped{background:rgba(255,184,0,0.16);color:#FFB800;border:1px solid rgba(255,184,0,0.35)}
+        .ap2-step-failed{background:#FF3CAC;color:white}
+        .ap2-log-card{padding:0 2rem 1.75rem}
+        .ap2-log-card h3{font-size:0.9rem;font-weight:700;margin:0 0 1rem;padding-top:1rem;border-top:1px solid var(--color-border)}
+        .ap2-log-table{width:100%;border-collapse:collapse}
+        .ap2-log-table th{font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--color-text-muted);text-align:left;padding:0.5rem 0.65rem;border-bottom:1px solid var(--color-border)}
+        .ap2-log-table td{font-size:0.78rem;padding:0.55rem 0.65rem;border-bottom:1px solid rgba(255,255,255,0.04);color:var(--color-text-secondary);vertical-align:top}
+        .ap2-badge{padding:0.1rem 0.45rem;border-radius:100px;font-size:0.62rem;font-weight:700;text-transform:uppercase;display:inline-block}
+        .ap2-success{background:rgba(10,255,157,0.12);color:#0AFF9D}
+        .ap2-skipped{background:rgba(255,184,0,0.12);color:#FFB800}
+        .ap2-failed{background:rgba(255,60,172,0.12);color:#FF3CAC}
+        .ap2-empty-log{padding:2rem;text-align:center;font-size:0.82rem;color:var(--color-text-muted)}
+        @media(max-width:900px){.ap2-config-grid,.ap2-status-grid{grid-template-columns:1fr 1fr}.ap2-master-card{flex-direction:column;align-items:flex-start}}
       `}</style>
+
+      {/* ═══════════════════════════════════
+          TAB: AUTOPILOT
+      ═══════════════════════════════════ */}
+      {activeTab === "autopilot" && (
+        <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
+          {/* Master Toggle Card */}
+          <div className="card ap2-master-card">
+            <div className="ap2-toggle-info">
+              <h2>SEO Autopilot {localConfig.enabled ? <span style={{ color: "#0AFF9D" }}>● Active</span> : <span style={{ color: "var(--color-text-muted)" }}>○ Off</span>}</h2>
+              <p>When enabled, the daily run seeds keywords if needed, creates new posts for uncovered targets, refreshes existing URLs when everything is already covered, runs a lightweight on-page QA, and checks ranking alerts from the history you have. The weekly run adds keyword research, audit summaries, off-page ideas, and a 30-day roadmap.</p>
+            </div>
+            <div className="ap2-toggle-row" onClick={() => setLocalConfig(prev => ({ ...prev, enabled: !prev.enabled }))}>
+              <div className={`ap2-track ${localConfig.enabled ? "on" : ""}`}><div className="ap2-thumb" /></div>
+              <span className="ap2-toggle-label">{localConfig.enabled ? "ON" : "OFF"}</span>
+            </div>
+          </div>
+
+          {/* Config Panel */}
+          <div className="card">
+            <div style={{ padding: "1.5rem 2rem 0", fontWeight: 700, fontSize: "0.9rem" }}>Configuration</div>
+            <div className="ap2-config-grid">
+              <div className="ap2-field">
+                <label>Blogs per day</label>
+                <div className="ap2-pills">
+                  {[1, 2, 3, 4, 5].map(n => (
+                    <button key={n} className={`ap2-pill ${(localConfig.blogs_per_day ?? 1) === n ? "active" : ""}`} onClick={() => setLocalConfig(prev => ({ ...prev, blogs_per_day: n }))}>{n}</button>
+                  ))}
+                </div>
+              </div>
+              <div className="ap2-field">
+                <label>Auto-publish</label>
+                <div className="ap2-pills">
+                  <button className={`ap2-pill ${localConfig.auto_publish ? "active" : ""}`} onClick={() => setLocalConfig(prev => ({ ...prev, auto_publish: true }))}>Publish immediately</button>
+                  <button className={`ap2-pill ${!localConfig.auto_publish ? "active" : ""}`} onClick={() => setLocalConfig(prev => ({ ...prev, auto_publish: false }))}>Save as draft</button>
+                </div>
+              </div>
+              <div className="ap2-field">
+                <label>Content tone</label>
+                <div className="ap2-pills">
+                  {(["professional", "casual", "technical"] as const).map(t => (
+                    <button key={t} className={`ap2-pill ${(localConfig.content_tone ?? "professional") === t ? "active" : ""}`} onClick={() => setLocalConfig(prev => ({ ...prev, content_tone: t }))} style={{ textTransform: "capitalize" }}>{t}</button>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <div style={{ padding: "0 2rem 1.75rem", display: "flex", gap: "0.75rem", alignItems: "center" }}>
+              <input className="kw-input" placeholder="Seed keyword for seeding and weekly research (optional)" value={localConfig.seed_keyword ?? ""} onChange={e => setLocalConfig(prev => ({ ...prev, seed_keyword: e.target.value || null }))} style={{ maxWidth: 320 }} />
+              <button className="btn btn-primary" onClick={handleSaveAutopilotConfig} disabled={autopilotLoading}>
+                {autopilotLoading ? "Saving…" : "Save Config"}
+              </button>
+            </div>
+          </div>
+
+          {/* Status Cards */}
+          {autopilot && (
+            <div className="ap2-status-grid">
+              {[
+                { label: "Keywords Tracked",     val: autopilot.keywords_tracked ?? 0 },
+                { label: "Blogs Auto-Published",  val: autopilot.blogs_auto_published ?? 0 },
+                { label: "Last Daily Run",        val: autopilot.last_daily_run  ? safeDate(autopilot.last_daily_run)  : "Never" },
+                { label: "Next Scheduled Run",    val: autopilot.next_run_at     ? safeDate(autopilot.next_run_at)     : "—" },
+              ].map(s => (
+                <div key={s.label} className="ap2-stat">
+                  <div className="ap2-stat-val">{s.val}</div>
+                  <div className="ap2-stat-lbl">{s.label}</div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Run Now Panel */}
+          <div className="card ap2-run-card">
+            <h3>Run Pipeline Now</h3>
+            <div className="ap2-phase-pills">
+              {(["daily", "weekly"] as const).map(p => (
+                <button key={p} className={`ap2-pill ${autopilotPhase === p ? "active" : ""}`} onClick={() => { setAutopilotPhase(p); setRunSteps([]); setAutopilotErr(""); }} style={{ textTransform: "capitalize" }}>
+                  {p === "daily" ? "🌅 Daily" : "📅 Weekly"} Pipeline
+                </button>
+              ))}
+            </div>
+            <div style={{ fontSize: "0.78rem", color: "var(--color-text-muted)", marginBottom: "1rem" }}>
+              {autopilotPhase === "daily"
+                ? "Daily: keyword readiness → create new content or refresh matching URLs → lightweight on-page QA → ranking alert check"
+                : "Weekly: market keyword research → technical audit summary → off-page strategy → growth roadmap"}
+            </div>
+            <div className="ap2-run-row">
+              <button className="btn btn-primary" onClick={handleRunNow} disabled={autopilotRunning} style={{ minWidth: 130 }}>
+                {autopilotRunning ? "Running…" : "▶ Run Now"}
+              </button>
+              {autopilotRunning && <span style={{ color: "var(--color-text-muted)", fontSize: "0.78rem" }}>Executing on the backend. Step results appear when the pipeline finishes.</span>}
+              {autopilotErr && <span style={{ color: "#FF3CAC", fontSize: "0.82rem" }}>⚠ {autopilotErr}</span>}
+            </div>
+            {runSteps.length > 0 && (
+              <div className="ap2-steps">
+                {runSteps.map((step, i) => (
+                  <div key={i} className="ap2-step">
+                    <div className={`ap2-step-icon ap2-step-${step.status}`}>
+                      {step.status === "success" ? "✓" :
+                       step.status === "skipped" ? "–" :
+                       step.status === "failed"  ? "✕" :
+                       String(i + 1)}
+                    </div>
+                    <div>
+                      <div style={{ color: step.status === "success" ? "#0AFF9D" : step.status === "failed" ? "#FF3CAC" : step.status === "skipped" ? "#FFB800" : "var(--color-text-secondary)" }}>
+                        {step.label}
+                      </div>
+                      {step.details && (
+                        <div style={{ color: "var(--color-text-muted)", fontSize: "0.74rem", marginTop: "0.2rem", maxWidth: 720, lineHeight: 1.5 }}>
+                          {step.details}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Activity Log */}
+          <div className="card ap2-log-card">
+            <h3>Activity Log <span style={{ color: "var(--color-text-muted)", fontWeight: 400 }}>— last 50 actions</span></h3>
+            {autopilotLoading ? (
+              <div className="ap2-empty-log">Loading logs…</div>
+            ) : autopilotLogs.length === 0 ? (
+              <div className="ap2-empty-log">No activity yet. Click &quot;Run Now&quot; or wait for the scheduled run at 6 AM.</div>
+            ) : (
+              <div style={{ overflowX: "auto" }}>
+                <table className="ap2-log-table">
+                  <thead>
+                    <tr>
+                      <th>Time</th><th>Phase</th><th>Action</th><th>Status</th><th>Details</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {autopilotLogs.map(log => (
+                      <tr key={log.id}>
+                        <td style={{ whiteSpace: "nowrap" }}>{safeDate(log.created_at)}</td>
+                        <td><span className={`ap2-badge ${log.phase === "daily" ? "ap2-success" : log.phase === "weekly" ? "ap2-skipped" : "ap2-failed"}`}>{log.phase}</span></td>
+                        <td style={{ color: "var(--color-text-primary)", fontWeight: 500 }}>{log.action.replace(/_/g, " ")}</td>
+                        <td><span className={`ap2-badge ${log.status === "success" ? "ap2-success" : log.status === "skipped" ? "ap2-skipped" : "ap2-failed"}`}>{log.status}</span></td>
+                        <td style={{ maxWidth: 320 }}>{log.details}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* ═══════════════════════════════════════════════════════
+          TAB: AUTO-FIX ENGINE
+      ═══════════════════════════════════════════════════════ */}
+      {activeTab === "auto-fix" && (
+        <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
+
+          {/* Header */}
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "1rem" }}>
+            <div>
+              <h3 style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--color-text-primary)", margin: 0 }}>SEO Auto-Fix Engine</h3>
+              <p style={{ color: "var(--color-text-secondary)", fontSize: "0.85rem", margin: "4px 0 0" }}>
+                AI automatically detects and fixes on-page SEO issues across all blog posts. Technical issues are flagged for review.
+              </p>
+            </div>
+            <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
+              <button
+                className="btn btn-primary"
+                onClick={handleRunOnPageFix}
+                disabled={fixRunning || autoFixLoading}
+                style={{ background: "linear-gradient(135deg,#0AFF9D,#7B2FFF)", color: "#050510", fontSize: "0.8rem", padding: "0.5rem 1rem" }}
+              >
+                {fixRunning ? "⚙️ Fixing…" : "⚡ Run On-Page Fix"}
+              </button>
+              <button
+                className="btn btn-outline"
+                onClick={handleRunTechnicalAudit}
+                disabled={techRunning || autoFixLoading}
+                style={{ fontSize: "0.8rem", padding: "0.5rem 1rem" }}
+              >
+                {techRunning ? "🔍 Crawling…" : "🔍 Run Technical Audit"}
+              </button>
+              <button className="btn btn-outline" onClick={fetchAutoFix} disabled={autoFixLoading} style={{ fontSize: "0.8rem", padding: "0.5rem 1rem" }}>
+                {autoFixLoading ? "…" : "↻ Refresh"}
+              </button>
+            </div>
+          </div>
+
+          {autoFixMsg && (
+            <div style={{ background: "rgba(10,255,157,0.08)", border: "1px solid rgba(10,255,157,0.3)", borderRadius: "8px", padding: "0.75rem 1rem", color: "#0AFF9D", fontSize: "0.88rem" }}>
+              ✓ {autoFixMsg}
+            </div>
+          )}
+
+          {/* Health Score Widget */}
+          {seoHealth && (
+            <div style={{ display: "grid", gridTemplateColumns: "200px 1fr", gap: "1.25rem", alignItems: "start" }}>
+              {/* Score circle */}
+              <div className="card" style={{ textAlign: "center", padding: "1.5rem" }}>
+                <div style={{
+                  width: 120, height: 120, borderRadius: "50%", margin: "0 auto 1rem",
+                  background: `conic-gradient(${seoHealth.score >= 80 ? "#0AFF9D" : seoHealth.score >= 60 ? "#FFB800" : "#FF3CAC"} ${seoHealth.score * 3.6}deg, rgba(255,255,255,0.06) 0deg)`,
+                  display: "flex", alignItems: "center", justifyContent: "center",
+                }}>
+                  <div style={{ width: 90, height: 90, borderRadius: "50%", background: "var(--color-bg-card)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
+                    <span style={{ fontSize: "1.8rem", fontWeight: 900, color: "var(--color-text-primary)", lineHeight: 1 }}>{seoHealth.score}</span>
+                    <span style={{ fontSize: "0.6rem", color: "var(--color-text-muted)", textTransform: "uppercase", letterSpacing: "0.05em" }}>/ 100</span>
+                  </div>
+                </div>
+                <div style={{ fontWeight: 700, fontSize: "0.9rem", color: "var(--color-text-primary)" }}>SEO Health</div>
+                <div style={{ fontSize: "0.75rem", color: seoHealth.score >= 80 ? "#0AFF9D" : seoHealth.score >= 60 ? "#FFB800" : "#FF3CAC", marginTop: 4 }}>
+                  {seoHealth.score >= 80 ? "Excellent" : seoHealth.score >= 60 ? "Needs Work" : "Critical"}
+                </div>
+                <div style={{ marginTop: "1rem", paddingTop: "1rem", borderTop: "1px solid var(--color-border)", fontSize: "0.75rem", color: "var(--color-text-secondary)" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 4 }}><span>Auto-fixed (30d)</span><span style={{ color: "#0AFF9D", fontWeight: 600 }}>{seoHealth.fixes.applied_30d}</span></div>
+                  <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 4 }}><span>Pending fixes</span><span style={{ color: "#FFB800", fontWeight: 600 }}>{seoHealth.fixes.pending}</span></div>
+                  <div style={{ display: "flex", justifyContent: "space-between" }}><span>Open alerts</span><span style={{ color: seoHealth.alerts.critical > 0 ? "#FF3CAC" : "#FFB800", fontWeight: 600 }}>{seoHealth.alerts.open}</span></div>
+                </div>
+              </div>
+
+              {/* Issues breakdown */}
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+                {[
+                  { label: "SEO Title", key: "seo_title", issue: seoHealth.issues.missing_title },
+                  { label: "Meta Description", key: "meta_desc", issue: seoHealth.issues.missing_description },
+                  { label: "Target Keyword", key: "target_keyword", issue: seoHealth.issues.missing_keyword },
+                  { label: "Schema Markup", key: "schema_markup", issue: seoHealth.issues.missing_schema },
+                ].map(({ label, key, issue }) => {
+                  const rate = seoHealth.completion_rates[key as keyof typeof seoHealth.completion_rates] ?? 0;
+                  return (
+                    <div key={key} className="card" style={{ padding: "0.9rem 1.1rem" }}>
+                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+                        <span style={{ fontSize: "0.83rem", fontWeight: 600, color: "var(--color-text-primary)" }}>{label}</span>
+                        <span style={{ fontSize: "0.75rem", color: issue > 0 ? "#FF3CAC" : "#0AFF9D", fontWeight: 700 }}>
+                          {issue > 0 ? `${issue} missing` : "✓ Complete"}
+                        </span>
+                      </div>
+                      <div style={{ background: "rgba(255,255,255,0.06)", borderRadius: 100, height: 6, overflow: "hidden" }}>
+                        <div style={{ width: `${rate}%`, height: "100%", background: rate >= 90 ? "#0AFF9D" : rate >= 60 ? "#FFB800" : "#FF3CAC", borderRadius: 100, transition: "width 0.5s" }} />
+                      </div>
+                      <div style={{ display: "flex", justifyContent: "space-between", marginTop: 4, fontSize: "0.7rem", color: "var(--color-text-muted)" }}>
+                        <span>{rate}% complete</span>
+                        <span>{seoHealth.total_blogs - issue}/{seoHealth.total_blogs} posts</span>
+                      </div>
+                    </div>
+                  );
+                })}
+
+                {seoHealth.issues.thin_content > 0 && (
+                  <div className="card" style={{ padding: "0.9rem 1.1rem", borderColor: "rgba(255,184,0,0.3)" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between" }}>
+                      <span style={{ fontSize: "0.83rem", fontWeight: 600, color: "var(--color-text-primary)" }}>⚠️ Thin Content</span>
+                      <span style={{ fontSize: "0.75rem", color: "#FFB800", fontWeight: 700 }}>{seoHealth.issues.thin_content} posts under 500 words</span>
+                    </div>
+                    <p style={{ fontSize: "0.75rem", color: "var(--color-text-secondary)", margin: "4px 0 0" }}>
+                      Posts under 500 words rarely rank. Expand these with more depth, examples, and FAQs.
+                    </p>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {!seoHealth && autoFixLoading && (
+            <div className="card" style={{ padding: "2rem", textAlign: "center", color: "var(--color-text-secondary)" }}>Loading SEO health data…</div>
+          )}
+
+          {/* Sub-tabs: Fixes / Technical */}
+          <div style={{ display: "flex", gap: "0.5rem", borderBottom: "1px solid var(--color-border)", paddingBottom: "0.5rem" }}>
+            {(["health", "fixes", "technical"] as const).map(t => (
+              <button key={t} onClick={() => setAutoFixTab(t)}
+                style={{ padding: "0.4rem 0.9rem", borderRadius: 6, border: "none", cursor: "pointer", fontSize: "0.8rem", fontWeight: 600,
+                  background: autoFixTab === t ? "rgba(10,255,157,0.12)" : "transparent",
+                  color: autoFixTab === t ? "#0AFF9D" : "var(--color-text-secondary)",
+                  borderBottom: autoFixTab === t ? "2px solid #0AFF9D" : "2px solid transparent",
+                }}>
+                {t === "health" ? "📊 Overview" : t === "fixes" ? `🔧 Auto-Fixes (${seoFixes.filter(f => f.status === "applied").length})` : `⚠️ Technical Issues (${techIssues.filter(i => !i.resolved).length})`}
+              </button>
+            ))}
+          </div>
+
+          {/* Fixes log */}
+          {autoFixTab === "fixes" && (
+            <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+              <div style={{ display: "flex", gap: "0.5rem" }}>
+                {(["applied", "pending", "all"] as const).map(f => (
+                  <button key={f} onClick={() => setFixesFilter(f)}
+                    style={{ padding: "0.3rem 0.7rem", borderRadius: 6, border: "1px solid var(--color-border)", cursor: "pointer", fontSize: "0.75rem", fontWeight: 600,
+                      background: fixesFilter === f ? "rgba(123,47,255,0.15)" : "transparent",
+                      color: fixesFilter === f ? "#7B2FFF" : "var(--color-text-secondary)",
+                    }}>
+                    {f === "applied" ? "✅ Applied" : f === "pending" ? "⏳ Pending" : "All"}
+                  </button>
+                ))}
+              </div>
+
+              {seoFixes.filter(f => fixesFilter === "all" ? true : f.status === fixesFilter).length === 0 ? (
+                <div className="card" style={{ padding: "1.5rem", textAlign: "center", color: "var(--color-text-muted)", fontSize: "0.88rem" }}>
+                  {fixesFilter === "applied" ? "No auto-fixes applied yet. Run the On-Page Fix agent to start." : "No pending fixes."}
+                </div>
+              ) : (
+                <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+                  {seoFixes.filter(f => fixesFilter === "all" ? true : f.status === fixesFilter).map(fix => (
+                    <div key={fix.id} className="card" style={{ padding: "0.9rem 1.1rem", borderLeft: `3px solid ${fix.status === "applied" ? "#0AFF9D" : fix.status === "pending" ? "#FFB800" : "var(--color-border)"}` }}>
+                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "0.5rem" }}>
+                        <div style={{ flex: 1, minWidth: 0 }}>
+                          <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: 4 }}>
+                            <span style={{ fontSize: "0.7rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "#7B2FFF", background: "rgba(123,47,255,0.1)", padding: "2px 7px", borderRadius: 4 }}>
+                              {fix.fix_type.replace(/_/g, " ")}
+                            </span>
+                            <span style={{ fontSize: "0.7rem", color: "var(--color-text-muted)" }}>{fix.resource_type} #{fix.resource_id}</span>
+                            <span style={{ fontSize: "0.7rem", color: "var(--color-text-muted)" }}>
+                              {fix.applied_at ? new Date(fix.applied_at).toLocaleDateString("en-IN", { dateStyle: "short" }) : safeDate(fix.created_at)}
+                            </span>
+                          </div>
+                          {fix.resource_url && <div style={{ fontSize: "0.72rem", color: "var(--color-text-muted)", marginBottom: 4, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{fix.resource_url}</div>}
+                          {fix.old_value && (
+                            <div style={{ fontSize: "0.78rem", marginBottom: 2 }}>
+                              <span style={{ color: "var(--color-text-muted)" }}>Before: </span>
+                              <span style={{ color: "#FF3CAC", textDecoration: "line-through" }}>{fix.old_value.slice(0, 100)}{fix.old_value.length > 100 ? "…" : ""}</span>
+                            </div>
+                          )}
+                          <div style={{ fontSize: "0.78rem" }}>
+                            <span style={{ color: "var(--color-text-muted)" }}>After: </span>
+                            <span style={{ color: "#0AFF9D" }}>{fix.new_value?.slice(0, 120)}{(fix.new_value?.length ?? 0) > 120 ? "…" : ""}</span>
+                          </div>
+                        </div>
+                        <span style={{ fontSize: "0.7rem", fontWeight: 600, color: fix.status === "applied" ? "#0AFF9D" : "#FFB800", whiteSpace: "nowrap", flexShrink: 0 }}>
+                          {fix.status === "applied" ? "✅ Applied" : fix.status === "pending" ? "⏳ Pending" : "Dismissed"}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Technical issues */}
+          {autoFixTab === "technical" && (
+            <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+              {techIssues.filter(i => !i.resolved).length === 0 ? (
+                <div className="card" style={{ padding: "1.5rem", textAlign: "center", color: "#0AFF9D", fontSize: "0.88rem" }}>
+                  ✅ No open technical SEO issues found. Run Technical Audit to scan for problems.
+                </div>
+              ) : (
+                techIssues.filter(i => !i.resolved).map(issue => (
+                  <div key={issue.id} className="card" style={{ padding: "0.9rem 1.1rem", borderLeft: `3px solid ${issue.severity === "critical" ? "#FF3CAC" : issue.severity === "high" ? "#FF7A00" : issue.severity === "medium" ? "#FFB800" : "var(--color-border)"}` }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: 4 }}>
+                          <span style={{ fontSize: "0.7rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em",
+                            color: issue.severity === "critical" ? "#FF3CAC" : issue.severity === "high" ? "#FF7A00" : issue.severity === "medium" ? "#FFB800" : "var(--color-text-muted)",
+                            background: issue.severity === "critical" ? "rgba(255,60,172,0.1)" : issue.severity === "high" ? "rgba(255,122,0,0.1)" : "rgba(255,184,0,0.1)",
+                            padding: "2px 7px", borderRadius: 4 }}>
+                            {issue.severity}
+                          </span>
+                          <span style={{ fontSize: "0.7rem", color: "var(--color-text-muted)" }}>{issue.type.replace(/_/g, " ")}</span>
+                          <span style={{ fontSize: "0.7rem", color: "var(--color-text-muted)" }}>{safeDate(issue.created_at)}</span>
+                        </div>
+                        {issue.page_url && <div style={{ fontSize: "0.72rem", color: "#7B2FFF", marginBottom: 4, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{issue.page_url}</div>}
+                        <p style={{ fontSize: "0.82rem", color: "var(--color-text-secondary)", margin: 0 }}>{issue.message}</p>
+                      </div>
+                      <button onClick={() => handleResolveTechIssue(issue.id)}
+                        style={{ flexShrink: 0, marginLeft: "0.75rem", fontSize: "0.7rem", padding: "0.25rem 0.6rem", border: "1px solid var(--color-border)", borderRadius: 5, background: "transparent", color: "var(--color-text-muted)", cursor: "pointer" }}>
+                        Mark fixed
+                      </button>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+          )}
+
+        </div>
+      )}
+
     </div>
   );
 }

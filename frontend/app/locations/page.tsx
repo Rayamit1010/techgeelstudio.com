@@ -3,10 +3,22 @@ import Link from "next/link";
 import CtaBanner from "@/components/sections/CtaBanner";
 
 export const metadata: Metadata = {
-  title: "Digital Marketing Agency Locations | India, Dubai, London, NYC",
-  description: "TechGeekStudio serves businesses in 15+ cities worldwide — Mumbai, Delhi, Bangalore, Dubai, London, New York, Singapore & more. AI-powered digital marketing globally.",
+  title: "Digital Marketing Agency Locations | India & Global | TechGeekStudio",
+  description: "TechGeekStudio serves clients across Mumbai, Delhi, Noida, Bangalore, Dubai, New York, Singapore, and 10+ more cities. Find your local digital marketing expert.",
   keywords: ["digital marketing agency locations", "digital marketing India", "digital marketing Dubai", "digital marketing London", "digital marketing New York"],
   alternates: { canonical: "https://techgeekstudio.com/locations" },
+  openGraph: {
+    title: "Digital Marketing Agency Locations | India & Global | TechGeekStudio",
+    description: "Serving Mumbai, Delhi, Bangalore, Dubai, New York, Singapore, and 10+ cities. AI-powered digital marketing expertise in every key market.",
+    url: "https://techgeekstudio.com/locations",
+    images: [{ url: "https://techgeekstudio.com/og/home.png", width: 1200, height: 630, alt: "TechGeekStudio Global Locations" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Digital Marketing Agency Locations | TechGeekStudio",
+    description: "Serving 15+ cities globally. Mumbai, Delhi, Dubai, New York, Singapore and more.",
+    images: ["https://techgeekstudio.com/og/home.png"],
+  },
 };
 
 const locationGroups = [
@@ -22,6 +34,7 @@ const locationGroups = [
       { slug: "pune", name: "Pune", desc: "Growing startup ecosystem" },
       { slug: "ahmedabad", name: "Ahmedabad", desc: "Gujarat's business capital" },
       { slug: "kolkata", name: "Kolkata", desc: "Eastern India's gateway" },
+      { slug: "noida", name: "Noida", desc: "NCR's IT & startup hub" },
     ],
   },
   {
@@ -69,14 +82,14 @@ export default function LocationsPage() {
             <span className="gradient-text-mint">Everywhere You Need It.</span>
           </h1>
           <p style={{ fontSize: "1.1rem", color: "var(--color-text-secondary)", lineHeight: 1.7, maxWidth: 600, marginBottom: "2rem" }}>
-            From Mumbai startups to London enterprises — we deliver measurable digital marketing results for businesses in 15+ cities across 5 continents.
+            From Indian startups to international teams, we support SEO, PPC, content, and website growth remotely across key markets.
           </p>
           <div style={{ display: "flex", gap: "2rem", flexWrap: "wrap" }}>
             {[
-              { value: "15+", label: "Cities Served" },
-              { value: "5", label: "Continents" },
-              { value: "500+", label: "Global Clients" },
-              { value: "12+", label: "Countries" },
+              { value: "India", label: "Primary Market" },
+              { value: "Remote", label: "Delivery Model" },
+              { value: "SEO + PPC", label: "Core Channels" },
+              { value: "AI", label: "Workflow Support" },
             ].map((stat) => (
               <div key={stat.label}>
                 <div style={{ fontSize: "1.75rem", fontWeight: 800, color: "#0AFF9D" }}>{stat.value}</div>

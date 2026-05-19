@@ -135,7 +135,7 @@ export default function AIStudioPage() {
       case "meta-generator":
         if (!pageTitle.trim() && !keyword.trim()) { setError("Enter a page title or keyword"); return; }
         callAI(
-          `Generate SEO meta tags for:\nPage Title/Topic: ${pageTitle || keyword}\nURL: ${pageUrl || "techgeekstudio.in"}\n\nProvide:\n1. SEO Title (55-60 chars)\n2. Meta Description (150-160 chars)\n3. 5 focus keywords\n4. OG Title & Description\nFormat clearly with labels.`,
+          `Generate SEO meta tags for:\nPage Title/Topic: ${pageTitle || keyword}\nURL: ${pageUrl || "techgeekstudio.com"}\n\nProvide:\n1. SEO Title (55-60 chars)\n2. Meta Description (150-160 chars)\n3. 5 focus keywords\n4. OG Title & Description\nFormat clearly with labels.`,
           "You are an expert SEO specialist. Generate precise, compelling meta tags."
         );
         break;
@@ -329,7 +329,7 @@ export default function AIStudioPage() {
                   <div className="studio-field-row">
                     <div className="studio-field">
                       <label>Page URL</label>
-                      <input className="studio-input" placeholder="techgeekstudio.in/seo" value={pageUrl} onChange={e => setPageUrl(e.target.value)} />
+                      <input className="studio-input" placeholder="techgeekstudio.com/seo" value={pageUrl} onChange={e => setPageUrl(e.target.value)} />
                     </div>
                     <div className="studio-field">
                       <label>Focus Keyword</label>

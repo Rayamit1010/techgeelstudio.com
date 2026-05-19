@@ -1,35 +1,20 @@
 "use client";
-import { useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
-import { useAuth } from "@/contexts/AuthContext";
-import BlogEditor from "@/components/dashboard/BlogEditor";
+import { useEffect } from "react";
+import { useSearchParams, useRouter } from "next/navigation";
 
-export default function EditBlogPage() {
+// Backwards compatibility: redirect ?id=X to /blogs/X/edit
+export default function LegacyEditRedirect() {
   const searchParams = useSearchParams();
+  const router = useRouter();
   const id = searchParams.get("id");
-  const { token } = useAuth();
-  const [blog, setBlog] = useState(null);
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!token || !id) { setLoading(false); return; }
-    const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "";
-    fetch(`${BACKEND}/api/dashboard/blogs/${id}`, {
-      headers: { Authorization: `Bearer ${token}` },
-    })
-      .then((r) => r.json())
-      .then((data) => setBlog(data?.data || data))
-      .finally(() => setLoading(false));
-  }, [token, id]);
+    if (id) {
+      router.replace(`/dashboard/blogs/${id}/edit`);
+    } else {
+      router.replace("/dashboard/blogs");
+    }
+  }, [id, router]);
 
-  if (loading) return <div className="dash-loading"><div className="spinner" /></div>;
-  if (!id) return <div className="dash-loading">No blog ID provided.</div>;
-
-  return (
-    <BlogEditor
-      mode="edit"
-      initialData={blog}
-      onSuccess={() => {}}
-    />
-  );
+  return <div className="dash-loading"><div className="spinner" /></div>;
 }

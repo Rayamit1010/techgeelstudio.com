@@ -26,8 +26,8 @@ abstract class BaseAgent
     abstract protected function run(): AgentResult;
 
     // ── State ──────────────────────────────────────────────────────────────
-    private string   $runId;
-    private AgentRun $record;
+    protected string   $runId;
+    protected AgentRun $record;
 
     // ── Public entry point ─────────────────────────────────────────────────
 
@@ -73,8 +73,30 @@ abstract class BaseAgent
 
         } catch (\Throwable $e) {
             $this->record->increment('run_count');
+            $msg = $e->getMessage();
+
+            // Detect AI provider outages (quota, billing, auth) — skip gracefully
+            // rather than counting as a hard failure.
+            $isAiOutage = str_contains($msg, 'quota')
+                || str_contains($msg, 'exceeded')
+                || str_contains($msg, 'billing')
+                || str_contains($msg, 'API key missing')
+                || str_contains($msg, 'Unauthorized')
+                || str_contains($msg, 'insufficient_quota')
+                || str_contains($msg, 'rate limit');
+
+            if ($isAiOutage) {
+                $this->warning('AI provider unavailable — skipped: ' . $msg);
+                $this->record->update([
+                    'last_run_at'  => now(),
+                    'last_status'  => 'skipped',
+                    'last_summary' => 'AI provider unavailable: ' . $msg,
+                ]);
+                return AgentResult::skipped('AI provider unavailable — add billing or switch provider');
+            }
+
             $this->record->increment('fail_count');
-            $this->error('Unhandled exception: ' . $e->getMessage(), [
+            $this->error('Unhandled exception: ' . $msg, [
                 'exception' => get_class($e),
                 'file'      => $e->getFile(),
                 'line'      => $e->getLine(),
@@ -82,10 +104,10 @@ abstract class BaseAgent
             $this->record->update([
                 'last_run_at'  => now(),
                 'last_status'  => 'failed',
-                'last_summary' => 'Exception: ' . $e->getMessage(),
+                'last_summary' => 'Exception: ' . $msg,
             ]);
 
-            return AgentResult::failure($e->getMessage());
+            return AgentResult::failure($msg);
         }
     }
 
@@ -151,6 +173,7 @@ abstract class BaseAgent
     public static function all(): array
     {
         return [
+            // ── Original agents ───────────────────────────────────────
             new \App\Agents\ContentSchedulerAgent(),
             new \App\Agents\LeadNurtureAgent(),
             new \App\Agents\LeadScoringRefreshAgent(),
@@ -159,6 +182,60 @@ abstract class BaseAgent
             new \App\Agents\SocialAutoPublishAgent(),
             new \App\Agents\WeeklyAnalyticsAgent(),
             new \App\Agents\SeoContentGapAgent(),
+
+            // ── AGENT-01: Intelligent Lead Qualifier ──────────────────
+            new \App\Agents\LeadQualifierAgent(),
+
+            // ── AGENT-02: Instant Proposal Generator ──────────────────
+            new \App\Agents\ProposalGeneratorAgent(),
+
+            // ── AGENT-03: Lead Follow-Up Sequencer ────────────────────
+            new \App\Agents\FollowUpSequencerAgent(),
+
+            // ── AGENT-04: WhatsApp AI Responder ───────────────────────
+            new \App\Agents\WhatsAppAiAgent(),
+
+            // ── AGENT-05: Monthly Client Report ───────────────────────
+            new \App\Agents\ClientReportAgent(),
+
+            // ── AGENT-06: Renewal Intelligence ────────────────────────
+            new \App\Agents\RenewalIntelligenceAgent(),
+
+            // ── AGENT-07: Newsletter Composer ─────────────────────────
+            new \App\Agents\NewsletterComposerAgent(),
+
+            // ── AGENT-08: Competitor Intelligence ─────────────────────
+            new \App\Agents\CompetitorIntelAgent(),
+
+            // ── AGENT-09: Social Media Scheduler ──────────────────────
+            new \App\Agents\SocialSchedulerAgent(),
+
+            // ── AGENT-10: Ad Copy Generator ───────────────────────────
+            new \App\Agents\AdCopyGeneratorAgent(),
+
+            // ── AGENT-11: Client Health & Churn ───────────────────────
+            new \App\Agents\ClientHealthAgent(),
+
+            // ── AGENT-12: Support Ticket Classifier ───────────────────
+            new \App\Agents\SupportClassifierAgent(),
+
+            // ── AGENT-13: Blog Quality Gate ───────────────────────────
+            new \App\Agents\BlogQualityAgent(),
+
+            // ── AGENT-14: Image SEO Agent ─────────────────────────────
+            new \App\Agents\ImageSeoAgent(),
+
+            // ── AGENT-15: Invoice Intelligence ────────────────────────
+            new \App\Agents\InvoiceIntelAgent(),
+
+            // ── AGENT-16: Client Onboarding Sequencer ─────────────────
+            new \App\Agents\OnboardingAgent(),
+
+            // ── AGENT-17: Internal Knowledge Base ─────────────────────
+            new \App\Agents\KnowledgeBaseAgent(),
+
+            // ── AGENT-18: Performance Anomaly Detector ────────────────
+            new \App\Agents\AnomalyDetectorAgent(),
         ];
     }
 

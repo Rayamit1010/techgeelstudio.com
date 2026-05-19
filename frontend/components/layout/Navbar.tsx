@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { startTransition, useEffect, useState } from "react";
+import { startTransition, useCallback, useEffect, useRef, useState } from "react";
 import { useNavbarScroll } from "@/hooks/useScrollAnimation";
 
 const digitalServices = [
@@ -29,8 +29,10 @@ const navLinks = [
   { href: "/about", label: "About" },
   { href: "/services", label: "Services", hasDropdown: true },
   { href: "/portfolio", label: "Portfolio" },
+  { href: "/case-studies", label: "Results" },
   { href: "/blog", label: "Blog" },
   { href: "/pricing", label: "Pricing" },
+  { href: "/contact", label: "Contact", isContact: true },
 ];
 
 // Routes where the public Navbar should be hidden
@@ -42,6 +44,17 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const hamburgerRef = useRef<HTMLButtonElement>(null);
+  const megaCloseTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  const openMega  = useCallback(() => {
+    clearTimeout(megaCloseTimer.current);
+    setServicesOpen(true);
+  }, []);
+  const closeMega = useCallback(() => {
+    megaCloseTimer.current = setTimeout(() => setServicesOpen(false), 180);
+  }, []);
 
   useEffect(() => {
     startTransition(() => {
@@ -55,6 +68,47 @@ export default function Navbar() {
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
+  }, [menuOpen]);
+
+  // Escape key closes menu + focus trap inside mobile menu
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => {
+      if (!menuOpen) return;
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        hamburgerRef.current?.focus();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      // Focus trap: keep Tab cycling within the open menu
+      const el = menuRef.current;
+      if (!el) return;
+      const focusable = Array.from(
+        el.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((n) => !n.hasAttribute("aria-hidden") && n.offsetParent !== null);
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last  = focusable[focusable.length - 1];
+      if (e.shiftKey) {
+        if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+      } else {
+        if (document.activeElement === last)  { e.preventDefault(); first.focus(); }
+      }
+    };
+    document.addEventListener("keydown", handler);
+    return () => document.removeEventListener("keydown", handler);
+  }, [menuOpen]);
+
+  // Move focus into menu when it opens
+  useEffect(() => {
+    if (menuOpen && menuRef.current) {
+      const first = menuRef.current.querySelector<HTMLElement>(
+        'a[href], button:not([disabled])'
+      );
+      first?.focus();
+    }
   }, [menuOpen]);
 
   // Hide on dashboard and auth routes — AFTER all hooks
@@ -81,8 +135,8 @@ export default function Navbar() {
             {navLinks.map((link) =>
               link.hasDropdown ? (
                 <li key={link.href} className="navbar__item navbar__item--dropdown"
-                  onMouseEnter={() => setServicesOpen(true)}
-                  onMouseLeave={() => setServicesOpen(false)}
+                  onMouseEnter={openMega}
+                  onMouseLeave={closeMega}
                 >
                   <button
                     className={`navbar__link navbar__link--btn ${pathname.startsWith("/services") ? "navbar__link--active" : ""}`}
@@ -96,7 +150,7 @@ export default function Navbar() {
                   </button>
 
                   {servicesOpen && (
-                    <div className="navbar__mega" role="menu">
+                    <div className="navbar__mega" role="menu" onMouseEnter={openMega} onMouseLeave={closeMega}>
                       {/* Digital Marketing */}
                       <div className="navbar__mega-col">
                         <div className="navbar__mega-heading">
@@ -142,12 +196,22 @@ export default function Navbar() {
                 </li>
               ) : (
                 <li key={link.href} className="navbar__item">
-                  <Link
-                    href={link.href}
-                    className={`navbar__link ${pathname === link.href ? "navbar__link--active" : ""}`}
-                  >
-                    {link.label}
-                  </Link>
+                  {(link as {isContact?: boolean}).isContact ? (
+                    <Link
+                      href={link.href}
+                      className="btn btn-primary"
+                      style={{ fontSize: "0.82rem", padding: "0.45rem 1rem" }}
+                    >
+                      {link.label}
+                    </Link>
+                  ) : (
+                    <Link
+                      href={link.href}
+                      className={`navbar__link ${pathname === link.href ? "navbar__link--active" : ""}`}
+                    >
+                      {link.label}
+                    </Link>
+                  )}
                 </li>
               )
             )}
@@ -174,10 +238,12 @@ export default function Navbar() {
 
           {/* Hamburger */}
           <button
+            ref={hamburgerRef}
             className={`navbar__hamburger ${menuOpen ? "navbar__hamburger--open" : ""}`}
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
           >
             <span /><span /><span />
           </button>
@@ -185,7 +251,15 @@ export default function Navbar() {
       </nav>
 
       {/* Mobile Menu */}
-      <div className={`mobile-menu ${menuOpen ? "mobile-menu--open" : ""}`} aria-hidden={!menuOpen} role="dialog">
+      <div
+        id="mobile-menu"
+        ref={menuRef}
+        className={`mobile-menu ${menuOpen ? "mobile-menu--open" : ""}`}
+        aria-hidden={!menuOpen}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Navigation menu"
+      >
         <div className="mobile-menu__inner">
           <ul className="mobile-menu__links" role="list">
             {navLinks.map((link, i) => (
@@ -253,7 +327,7 @@ export default function Navbar() {
         /* Logo */
         .navbar__logo { display:flex; align-items:center; gap:2px; text-decoration:none; flex-shrink:0; }
         .navbar__logo-bracket { color:#7B2FFF; font-size:1.15rem; font-family:'JetBrains Mono',monospace; }
-        .navbar__logo-name { font-family:'Syne',sans-serif; font-weight:800; color:#F0F0FF; font-size:1.05rem; }
+        .navbar__logo-name { font-family:var(--font-syne,'Syne',sans-serif); font-weight:800; color:#F0F0FF; font-size:1.05rem; }
         .navbar__logo-studio { font-family:'JetBrains Mono',monospace; color:#0AFF9D; font-size:0.8rem; margin-left:4px; }
         /* Desktop links */
         .navbar__links { display:flex; align-items:center; gap:0.1rem; list-style:none; margin:0 auto; flex:1; justify-content:center; }
@@ -300,7 +374,7 @@ export default function Navbar() {
         .mobile-menu__links { list-style:none; }
         .mm-item { border-bottom:1px solid rgba(123,47,255,0.1); opacity:0; transform:translateY(14px); transition:opacity 0.4s,transform 0.4s; }
         .mobile-menu--open .mm-item { opacity:1; transform:none; }
-        .mm-link { display:flex; align-items:center; justify-content:space-between; padding:0.9rem 0; color:#C8C8E8; font-size:1.25rem; font-family:'Syne',sans-serif; font-weight:700; text-decoration:none; transition:color 0.2s; background:none; border:none; cursor:pointer; width:100%; }
+        .mm-link { display:flex; align-items:center; justify-content:space-between; padding:0.9rem 0; color:#C8C8E8; font-size:1.25rem; font-family:var(--font-syne,'Syne',sans-serif); font-weight:700; text-decoration:none; transition:color 0.2s; background:none; border:none; cursor:pointer; width:100%; }
         .mm-link:hover,.mm-link--open { color:#0AFF9D; }
         .mm-link--active { color:#0AFF9D; }
         .mm-chevron { transition:transform 0.3s; flex-shrink:0; }

@@ -81,9 +81,9 @@ const localBusinessSchema = {
   "@type": "ProfessionalService",
   name: "TechGeekStudio",
   description: "AI-powered digital marketing agency offering SEO, PPC, Social Media, and Web Design services across India and globally.",
-  url: "https://techgeekstudio.in",
-  telephone: "+91-XXXXX-XXXXX",
-  email: "info@techgeekstudio.in",
+  url: "https://techgeekstudio.com",
+  telephone: "+91-93542-23369",
+  email: "hello@techgeekstudio.com",
   address: {
     "@type": "PostalAddress",
     addressCountry: "IN",
@@ -133,16 +133,16 @@ export default function ServiceAreasSection() {
           Serving Clients <span className="gradient-text">Worldwide</span>
         </h2>
         <p className="section-subtitle">
-          India's AI-powered digital marketing agency with a global footprint. We've run campaigns for brands in 20+ cities across India and serve international clients in the UAE, UK, USA, Europe, and Asia Pacific — all from our India base with global expertise.
+          India-first digital marketing support for teams that need practical SEO, PPC, social, and website growth systems. We work remotely with Indian and international clients across key markets.
         </p>
 
         {/* Stats bar */}
         <div className="areas-stats">
           {[
-            { value: "500+", label: "Brands Served" },
-            { value: "20+", label: "Cities in India" },
-            { value: "12+", label: "Countries" },
-            { value: "5", label: "Continents" },
+            { value: "India", label: "Primary Market" },
+            { value: "Remote", label: "Delivery Model" },
+            { value: "Global", label: "Client Support" },
+            { value: "B2B + D2C", label: "Best Fit" },
           ].map((s) => (
             <div key={s.label} className="areas-stat">
               <div className="areas-stat__value">{s.value}</div>
@@ -195,7 +195,7 @@ export default function ServiceAreasSection() {
         </div>
 
         <div className="areas-cta">
-          <p className="areas-cta__text">Don't see your city? We work remotely worldwide.</p>
+          <p className="areas-cta__text">Don&apos;t see your city? We work remotely worldwide.</p>
           <Link href="/contact" className="btn btn-primary">Get a Free Consultation →</Link>
         </div>
       </div>

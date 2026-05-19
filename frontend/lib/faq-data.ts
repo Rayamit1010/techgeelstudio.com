@@ -7,15 +7,15 @@ export const faqData: Record<string, FAQ[]> = {
   home: [
     {
       question: "What is TechGeekStudio and what services do you offer?",
-      answer: "TechGeekStudio is India's leading AI-powered digital marketing agency. We offer a full suite of services including SEO, PPC & Google Ads, Social Media Marketing, Web Design & Development, Content Marketing, and AI-driven analytics. Our proprietary AI tools automate strategy, content creation, and performance reporting."
+      answer: "TechGeekStudio is an AI-assisted digital marketing studio in India. We offer SEO, PPC & Google Ads, Social Media Marketing, Web Design & Development, Content Marketing, and analytics support. Our AI-assisted workflows help with research, strategy, content briefs, and performance reporting."
     },
     {
       question: "How is TechGeekStudio different from other digital marketing agencies in India?",
-      answer: "We're the only agency in India with a fully integrated AI backbone — from AI-generated content to AI-powered SEO audits, automated monthly strategy reports, and an AI chatbot (Alex) that qualifies leads 24/7. We combine human creativity with machine precision to deliver results that traditional agencies simply can't match."
+      answer: "We combine human strategy with AI-assisted research, SEO audits, content planning, reporting, and chatbot support. The goal is faster analysis, clearer priorities, and more consistent execution without removing senior human judgment."
     },
     {
       question: "Do you use AI in your digital marketing services?",
-      answer: "Yes, AI is at the core of everything we do. We use Claude (Anthropic) and OpenAI GPT-4 for content generation, SEO analysis, keyword clustering, and campaign strategy. Our AI SEO Autopilot automatically generates monthly SEO strategies, and our chatbot Alex handles real-time lead qualification."
+      answer: "Yes, AI is part of our workflow. We use configured AI models for content research, SEO analysis, keyword clustering, and campaign planning. Our AI SEO Autopilot helps generate monthly SEO strategy drafts, and our chatbot Alex supports lead qualification."
     },
     {
       question: "How much does digital marketing cost with TechGeekStudio?",
@@ -70,7 +70,7 @@ export const faqData: Record<string, FAQ[]> = {
   about: [
     {
       question: "When was TechGeekStudio founded?",
-      answer: "TechGeekStudio was founded in 2020 during the digital transformation wave that followed the pandemic. What began as a small SEO consultancy has grown into one of India's most innovative AI-powered digital marketing studios, serving 500+ brands across India and internationally."
+      answer: "TechGeekStudio was founded in 2020 during the digital transformation wave that followed the pandemic. What began as a small SEO consultancy has grown into an AI-assisted digital marketing studio serving Indian and international businesses."
     },
     {
       question: "What is TechGeekStudio's core mission?",
@@ -78,11 +78,11 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "How many brands has TechGeekStudio worked with?",
-      answer: "We've served 500+ brands across India and globally, ranging from bootstrapped D2C startups to publicly listed companies. Our client portfolio spans e-commerce, SaaS, healthcare, real estate, fintech, hospitality, and education sectors."
+      answer: "We work with growing brands across India and globally, including D2C, SaaS, healthcare, real estate, fintech, hospitality, and education businesses."
     },
     {
       question: "What makes TechGeekStudio's AI approach unique?",
-      answer: "We've built a proprietary AI stack using Claude (Anthropic) and OpenAI GPT-4 that's deeply integrated into every service we offer — from AI-generated blog content to automated SEO strategies, AI lead qualification, and AI-powered reporting. It's not just a tool, it's embedded in our entire workflow."
+      answer: "We've built AI-assisted workflows into our services, from content research and SEO strategy drafts to lead qualification and reporting. AI helps us move faster, while our team reviews strategy, quality, and business context."
     },
     {
       question: "Where is TechGeekStudio headquartered?",
@@ -94,11 +94,11 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "Has TechGeekStudio received any awards or recognition?",
-      answer: "We've been recognized as one of India's top emerging digital marketing agencies and featured in leading industry publications. Our AI-driven approach has won multiple client case study awards and we maintain a 98% client retention rate — one of the highest in the industry."
+      answer: "We're focused on building a credible, inspectable body of work through transparent delivery, useful case studies, and practical AI-assisted marketing systems."
     },
     {
       question: "What is TechGeekStudio's retention rate?",
-      answer: "Our client retention rate is 98%, significantly above the industry average of 60–70%. We attribute this to transparent reporting, consistent results, proactive communication, and our AI-powered systems that keep strategies fresh and effective month over month."
+      answer: "We focus on retention through transparent reporting, proactive communication, clear roadmaps, and useful AI-assisted systems that keep strategy organized month over month."
     },
     {
       question: "Does TechGeekStudio serve international clients?",
@@ -118,7 +118,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "Does TechGeekStudio offer internship or career opportunities?",
-      answer: "Yes! We're always looking for talented individuals passionate about AI, digital marketing, and technology. We offer internships for students and full-time roles for experienced professionals. Check our careers section or email us at careers@techgeekstudio.in."
+      answer: "Yes! We're always looking for talented individuals passionate about AI, digital marketing, and technology. We offer internships for students and full-time roles for experienced professionals. Check our careers section or email us at careers@techgeekstudio.com."
     },
     {
       question: "What is TechGeekStudio's approach to data privacy and security?",
@@ -126,7 +126,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "How can I partner with TechGeekStudio as an agency?",
-      answer: "We offer white-label partnership programs for digital agencies that want to offer AI-powered SEO, PPC, or content marketing under their own brand. We handle the execution; you manage the client relationship. Contact us at partners@techgeekstudio.in for partnership details."
+      answer: "We offer white-label partnership programs for digital agencies that want to offer AI-powered SEO, PPC, or content marketing under their own brand. We handle the execution; you manage the client relationship. Contact us at partners@techgeekstudio.com for partnership details."
     },
   ],
 
@@ -140,8 +140,8 @@ export const faqData: Record<string, FAQ[]> = {
       answer: "Traditional SEO relies on manual keyword research, content writing, and link building. AI-powered SEO uses machine learning to analyze millions of data points — search trends, competitor strategies, content gaps, user intent signals — and automatically generates prioritized action plans. Our AI SEO Autopilot generates monthly strategies 10x faster than traditional methods with higher precision."
     },
     {
-      question: "How long does it take to rank #1 on Google with TechGeekStudio?",
-      answer: "Ranking #1 depends on keyword competitiveness, your current domain authority, and industry. For low-competition keywords, we typically achieve top-3 rankings within 60–90 days. For competitive terms, expect 4–8 months for significant ranking improvements. We share weekly ranking reports so you can track progress from day one."
+      question: "How long does SEO take with TechGeekStudio?",
+      answer: "SEO timelines depend on keyword competitiveness, current domain authority, technical health, and industry. Low-competition improvements can appear within 60–90 days, while competitive terms often need 4–8 months for meaningful visibility gains. We share regular ranking and traffic reports so you can track progress from day one."
     },
     {
       question: "What is included in TechGeekStudio's SEO service?",
@@ -152,8 +152,8 @@ export const faqData: Record<string, FAQ[]> = {
       answer: "Technical SEO involves optimizing your website's infrastructure so search engines can efficiently crawl and index your content. This includes fixing broken links, improving page speed, implementing schema markup, creating XML sitemaps, optimizing robots.txt, improving Core Web Vitals, fixing duplicate content, and ensuring mobile-friendliness. Yes — technical SEO is included in all our SEO plans."
     },
     {
-      question: "Can you guarantee #1 rankings on Google?",
-      answer: "No ethical SEO agency can guarantee specific rankings — Google's algorithm is constantly changing and involves 200+ ranking factors. However, we can guarantee measurable improvement in organic traffic, keyword rankings, and leads. Our average client sees a 340% traffic increase within 12 months. We're confident enough to show you our case studies before you commit."
+      question: "Can you guarantee SEO rankings on Google?",
+      answer: "No ethical SEO agency can guarantee specific rankings — Google's algorithm is constantly changing and involves 200+ ranking factors. We focus on measurable improvement in organic visibility, keyword coverage, technical health, and qualified leads. We can show selected work and explain our process before you commit."
     },
     {
       question: "What is keyword research and how do you approach it?",
@@ -169,11 +169,11 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "Do you offer local SEO services for businesses in India?",
-      answer: "Yes! Local SEO is crucial for businesses targeting customers in specific cities or regions. We optimize your Google Business Profile, build local citations, create location-specific content and landing pages, manage reviews, and ensure NAP (Name, Address, Phone) consistency across all directories. We've helped hundreds of local businesses dominate Google Maps and local search results."
+      answer: "Yes! Local SEO is crucial for businesses targeting customers in specific cities or regions. We optimize your Google Business Profile, build local citations, create location-specific content and landing pages, manage reviews, and ensure NAP (Name, Address, Phone) consistency across directories."
     },
     {
       question: "What tools do you use for SEO analysis and tracking?",
-      answer: "We use a combination of best-in-class tools: Google Search Console and Google Analytics for performance data, SEMrush and Ahrefs for competitor analysis and keyword tracking, Screaming Frog for technical audits, PageSpeed Insights for Core Web Vitals, and our proprietary AI platform powered by Claude/GPT-4 for strategy generation. All data flows into your real-time dashboard."
+      answer: "We use a combination of tools: Google Search Console and Google Analytics for performance data, SEMrush and Ahrefs for competitor analysis and keyword tracking, Screaming Frog for technical audits, PageSpeed Insights for Core Web Vitals, and AI-assisted workflows for strategy generation. Key data can flow into your dashboard."
     },
     {
       question: "What are Core Web Vitals and why do they matter for SEO?",
@@ -204,7 +204,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "What is ROAS and what ROAS can I expect?",
-      answer: "ROAS (Return on Ad Spend) measures how much revenue you earn for every rupee spent on ads. If you spend ₹1 lakh and generate ₹8.4 lakhs in revenue, your ROAS is 8.4x. Our average client achieves 8.4x ROAS within 90 days of campaign optimization. Results vary by industry and product margin, but we target a minimum 3x ROAS for all clients."
+      answer: "ROAS (Return on Ad Spend) measures how much revenue you earn for every rupee spent on ads. If you spend ₹1 lakh and generate ₹3 lakhs in revenue, your ROAS is 3x. Results vary by industry, offer, tracking quality, and product margin, so we start with realistic benchmarks and optimize from there."
     },
     {
       question: "How does AI optimize PPC bids and campaigns?",
@@ -464,7 +464,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "Do you work with clients long-term or as one-off projects?",
-      answer: "While we do take on one-off projects (like website builds or campaign audits), the majority of our client relationships are long-term retainers. Our 98% retention rate speaks to the fact that clients stay with us for years. Long-term relationships allow us to deeply understand your brand and compound results over time."
+      answer: "While we do take on one-off projects like website builds or campaign audits, many client relationships work best as longer-term retainers. Long-term relationships allow us to deeply understand your brand and compound improvements over time."
     },
     {
       question: "What industries are featured in your portfolio?",
@@ -472,11 +472,11 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "What results have you achieved for SEO clients?",
-      answer: "Across our SEO client portfolio, our average results include: 340% organic traffic increase within 12 months, ranking 80% of target keywords on page 1 within 6 months, and generating a consistent 6–10x ROI on SEO investment. Our best-performing client saw 1,200% traffic growth in 18 months in the highly competitive e-commerce space."
+      answer: "SEO results depend on current technical health, content quality, competition, domain authority, and budget. We measure progress through indexation, rankings, organic traffic quality, content coverage, assisted conversions, and qualified leads."
     },
     {
       question: "What ROAS have your PPC clients achieved?",
-      answer: "Our PPC clients average 8.4x ROAS across all platforms and industries. Our best-performing Google Shopping client achieved 22x ROAS. For lead generation campaigns (non-e-commerce), we measure cost per lead — our average is 60% lower than industry benchmarks. All these figures are from real, auditable client campaigns."
+      answer: "For PPC, we measure the metrics that match the business model: ROAS for e-commerce, cost per qualified lead for lead generation, and pipeline quality for B2B. We begin with tracking cleanup and realistic benchmarks before scaling spend."
     },
     {
       question: "Can you handle campaigns for large enterprise brands?",
@@ -496,11 +496,11 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "Are the results in your case studies independently verifiable?",
-      answer: "Yes. All results in our case studies are from real campaigns with real data. For Google Ads, we can share anonymized performance screenshots. For SEO, we can demonstrate rankings via Google Search Console data. We believe in data-backed claims — if we show you a 340% traffic increase, it's backed by Google Analytics data."
+      answer: "Yes. Case-study claims should be supported by real campaign data. For Google Ads, we can share anonymized performance screenshots where available. For SEO, we can use Google Search Console and analytics data to explain what changed and why."
     },
     {
-      question: "Do you offer performance guarantees based on your portfolio results?",
-      answer: "While we don't offer rigid guarantees (results depend on factors like your current website authority, competition level, and ad budget), we do offer performance SLAs (service level agreements) for enterprise clients. These define minimum performance benchmarks and credit provisions if we fall short. Talk to us about our performance SLA options."
+      question: "Do you offer performance SLAs based on project scope?",
+      answer: "Results depend on factors like current website authority, competition level, tracking quality, offer strength, and ad budget. For enterprise clients, we can define service-level expectations around delivery cadence, reporting, response times, and agreed optimization actions."
     },
     {
       question: "Can I speak with the team that managed a specific case study?",
@@ -531,7 +531,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "Does TechGeekStudio accept guest blog posts?",
-      answer: "We selectively accept guest contributions from genuine digital marketing experts, AI researchers, and tech entrepreneurs. All guest posts must meet our quality standards: original, data-backed content of 1,500+ words, no promotional links, and a real author bio. Contact us at blog@techgeekstudio.in with your pitch."
+      answer: "We selectively accept guest contributions from genuine digital marketing experts, AI researchers, and tech entrepreneurs. All guest posts must meet our quality standards: original, data-backed content of 1,500+ words, no promotional links, and a real author bio. Contact us at blog@techgeekstudio.com with your pitch."
     },
     {
       question: "Are older blog posts regularly updated?",
@@ -630,14 +630,14 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "Do you offer refunds if I'm not satisfied?",
-      answer: "We don't offer refunds on services already delivered, as digital marketing work involves real time, resources, and third-party costs. However, if you're genuinely unhappy with our work quality, we'll offer a complimentary additional month of service to make it right. Our 98% client retention rate reflects the fact that satisfaction issues are rare — but we take them seriously when they occur."
+      answer: "We don't offer refunds on services already delivered, as digital marketing work involves real time, resources, and third-party costs. However, if you're genuinely unhappy with our work quality, we'll review the issue, identify what went wrong, and agree on a practical resolution."
     },
   ],
 
   contact: [
     {
       question: "How can I contact TechGeekStudio?",
-      answer: "You can reach us through multiple channels: our contact form on this page, email at info@techgeekstudio.in, WhatsApp at +91 XXXXX XXXXX, or phone at +91 XXXXX XXXXX. Our AI chatbot Alex is available 24/7 on our website to answer initial questions and schedule consultations. We respond to all enquiries within 2 business hours."
+      answer: "You can reach us through multiple channels: our contact form on this page, email at hello@techgeekstudio.com, WhatsApp at +91 93542 23369, or phone at +91 93542 23369. Our AI chatbot Alex is available 24/7 on our website to answer initial questions and schedule consultations. We respond to all enquiries within 2 business hours."
     },
     {
       question: "What are TechGeekStudio's working hours?",
@@ -661,7 +661,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "Do you have a WhatsApp business number for enquiries?",
-      answer: "Yes. You can reach us on WhatsApp at +91 XXXXX XXXXX. We handle all types of enquiries via WhatsApp — new service enquiries, support for existing clients, quick questions, and consultation scheduling. WhatsApp is our fastest response channel during business hours."
+      answer: "Yes. You can reach us on WhatsApp at +91 93542 23369. We handle all types of enquiries via WhatsApp — new service enquiries, support for existing clients, quick questions, and consultation scheduling. WhatsApp is our fastest response channel during business hours."
     },
     {
       question: "What information should I include in my enquiry?",
@@ -693,7 +693,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "Is there a referral program for existing clients?",
-      answer: "Yes! We reward clients who refer new business to us. For every client who signs on as a direct result of your referral, you receive a 10% credit on your next month's invoice (or up to ₹5,000, whichever is higher). Multiple referrals are cumulative. Contact your account manager or info@techgeekstudio.in to register a referral."
+      answer: "Yes! We reward clients who refer new business to us. Referral terms may vary by plan and engagement type. Contact your account manager or hello@techgeekstudio.com to register a referral."
     },
   ],
 
@@ -701,13 +701,13 @@ export const faqData: Record<string, FAQ[]> = {
     { question: "What graphic design services does TechGeekStudio offer?", answer: "We offer a full spectrum of graphic design services including logo and brand identity design, social media graphics, marketing collateral (brochures, flyers, pitch decks), UI mockups, infographics, packaging design, ad creative design, and motion graphics/reels." },
     { question: "How long does logo and brand identity design take?", answer: "A standard logo package takes 5–7 business days including 2–3 initial concepts and revision rounds. A full brand identity system (logo, color palette, typography, brand guidelines) takes 2–3 weeks. Rush delivery is available for urgent requirements." },
     { question: "What file formats are included in the final delivery?", answer: "All designs are delivered in full production-ready formats: PNG (transparent + white), SVG, PDF (print-ready), AI (Adobe Illustrator), EPS, and JPEG. Web-optimized WebP files are also included for digital use." },
-    { question: "Do you offer unlimited revisions?", answer: "Yes, we offer unlimited revisions within the project scope. We work until you're 100% satisfied with the design. Our structured revision process ensures efficient feedback loops — typically 2–3 rounds resolve most projects." },
+    { question: "How do revisions work?", answer: "We include structured revision rounds within the project scope. Our feedback process keeps iterations efficient, and most projects are resolved in 2–3 focused rounds." },
     { question: "Can you create social media graphics in bulk?", answer: "Absolutely. We offer social media graphic packages with 15, 30, or 60+ designs per month — including post templates, story formats, carousel designs, and ad creatives — all sized perfectly for each platform." },
     { question: "Do you design for both print and digital?", answer: "Yes, our designers are experienced in both digital and print design. For print materials, we provide CMYK color profiles, bleed areas, crop marks, and high-resolution files (300 DPI+) ready for professional printing." },
     { question: "How do you handle brand consistency?", answer: "We create comprehensive brand guidelines that document every design element — exact color codes (HEX, RGB, CMYK, Pantone), typography specifications, spacing rules, logo usage guidelines, and do's/don'ts. These ensure consistency across every touchpoint." },
     { question: "What design tools do you use?", answer: "Our primary tools are Adobe Creative Suite (Illustrator, Photoshop, InDesign, After Effects) and Figma. We deliver Figma files for UI/digital work and AI/PDF files for brand and print work. We can also work in tools like Canva for client-editable templates." },
     { question: "Can you animate logos and create motion graphics?", answer: "Yes, our motion team creates animated logo intros (for videos/YouTube), GIF banner ads, social media Reel overlays, explainer video graphics, and After Effects-based motion graphics for digital campaigns." },
-    { question: "What is your process for a new logo design project?", answer: "We start with a detailed design brief (style preferences, competitors, target audience). Then we deliver 2–3 initial concepts in different directions. Based on your feedback, we refine the chosen direction through unlimited revision rounds until the final design is approved." },
+    { question: "What is your process for a new logo design project?", answer: "We start with a detailed design brief covering style preferences, competitors, and target audience. Then we deliver 2–3 initial concepts in different directions. Based on your feedback, we refine the chosen direction through structured revision rounds until the final design is approved." },
     { question: "Do you design infographics for blogs and reports?", answer: "Yes, we create custom infographics for blog posts, annual reports, data visualization, process explanations, and LinkedIn posts. Our infographics combine strong visual hierarchy with accurate data representation for maximum shareability." },
     { question: "Can I get an NDA for my design project?", answer: "Yes, we sign NDAs for all client projects upon request. We take intellectual property seriously — all designs created for you are 100% your property upon final payment, and we never reuse or share client work." },
     { question: "Do you offer packaging design for products?", answer: "Yes, we design product packaging including box design, label design, pouch/bag design, and shrink sleeve design. We provide print-ready files with proper bleed, dieline specifications, and work with your printer to ensure perfect output." },

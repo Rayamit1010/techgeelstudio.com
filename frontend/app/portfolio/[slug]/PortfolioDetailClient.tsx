@@ -1,7 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
+import DOMPurify from "isomorphic-dompurify";
 import CtaBanner from "@/components/sections/CtaBanner";
 
 interface PortfolioItem {
@@ -96,11 +98,11 @@ export default function PortfolioDetailClient({ slug }: { slug: string }) {
         <div className="container" style={{ maxWidth: 900 }}>
           {item.featured_image && (
             <div className="pf-detail-img">
-              <img src={item.featured_image} alt={item.title} />
+              <Image src={item.featured_image} alt={item.title} width={900} height={500} priority sizes="(max-width: 900px) 100vw, 900px" style={{ objectFit: "cover", width: "100%", height: "auto", borderRadius: "var(--radius-xl)" }} unoptimized />
             </div>
           )}
           {item.full_description ? (
-            <div className="pf-detail-content" dangerouslySetInnerHTML={{ __html: item.full_description }} />
+            <div className="pf-detail-content" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(item.full_description) }} />
           ) : (
             <div className="pf-detail-content">
               <h2>About This Project</h2>

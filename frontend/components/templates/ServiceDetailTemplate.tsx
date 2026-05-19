@@ -1,40 +1,16 @@
 "use client";
 import Link from "next/link";
-import { motion, useInView, AnimatePresence } from "framer-motion";
-import { useRef, useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
 import CtaBanner from "@/components/sections/CtaBanner";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import type { FeaturedRead, ProofCard } from "@/lib/proof-data";
 
 // ─── Animated Stat Counter ───────────────────────────────────────────────────
 function StatCounter({ value, label, color }: { value: string; label: string; color: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true });
-  const [shown, setShown] = useState("0");
-
-  useEffect(() => {
-    if (!isInView) return;
-    const m = value.match(/^([\d.]+)(.*)/);
-    if (!m) { setShown(value); return; }
-    const end = parseFloat(m[1]);
-    const sfx = m[2];
-    const dur = 1400;
-    const fps = 60;
-    const frames = (dur / 1000) * fps;
-    let frame = 0;
-    const id = setInterval(() => {
-      frame++;
-      const progress = frame / frames;
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const current = Math.floor(eased * end);
-      setShown(frame >= frames ? value : `${current}${sfx}`);
-      if (frame >= frames) clearInterval(id);
-    }, 1000 / fps);
-    return () => clearInterval(id);
-  }, [isInView, value]);
-
   return (
-    <div className="sdt-stat" ref={ref}>
-      <div className="sdt-stat__value" style={{ color }}>{shown}</div>
+    <div className="sdt-stat">
+      <div className="sdt-stat__value" style={{ color }}>{value}</div>
       <div className="sdt-stat__label">{label}</div>
     </div>
   );
@@ -103,8 +79,8 @@ function HeroGraphic({ color }: { color: string }) {
             <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
           </svg>
         </div>
-        <span className="sdt-metric-val" style={{ color }}>↑ 340%</span>
-        <span className="sdt-metric-lbl">Avg. Growth</span>
+        <span className="sdt-metric-val" style={{ color }}>Audit</span>
+        <span className="sdt-metric-lbl">Growth Leaks</span>
       </motion.div>
 
       {/* Floating metric card — bottom right */}
@@ -119,8 +95,8 @@ function HeroGraphic({ color }: { color: string }) {
             <polyline points="22 4 12 14.01 9 11.01" />
           </svg>
         </div>
-        <span className="sdt-metric-val" style={{ color }}>98%</span>
-        <span className="sdt-metric-lbl">Retention Rate</span>
+        <span className="sdt-metric-val" style={{ color }}>Weekly</span>
+        <span className="sdt-metric-lbl">Signal Review</span>
       </motion.div>
 
       {/* Floating metric card — bottom left */}
@@ -137,8 +113,8 @@ function HeroGraphic({ color }: { color: string }) {
             <path d="M16 3.13a4 4 0 0 1 0 7.75" />
           </svg>
         </div>
-        <span className="sdt-metric-val" style={{ color }}>500+</span>
-        <span className="sdt-metric-lbl">Clients Served</span>
+        <span className="sdt-metric-val" style={{ color }}>90 Day</span>
+        <span className="sdt-metric-lbl">Roadmap</span>
       </motion.div>
 
       {/* Floating particles */}
@@ -178,19 +154,66 @@ interface ServiceDetailProps {
   services: { title: string; desc: string }[];
   process: { step: string; title: string; desc: string }[];
   faq: { q: string; a: string }[];
+  slug?: string;
+  proofItems?: ProofCard[];
+  featuredReads?: FeaturedRead[];
+  /** Pass true when the parent page already injects its own Service/BreadcrumbList JSON-LD */
+  hideSchemas?: boolean;
+}
+
+// ─── Schema Generator ─────────────────────────────────────────────────────────
+function ServiceSchemas({ title, titleHighlight, subtitle, slug }: Pick<ServiceDetailProps, "title" | "titleHighlight" | "subtitle" | "slug">) {
+  const fullTitle = `${title} ${titleHighlight}`;
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: fullTitle,
+    description: subtitle,
+    provider: {
+      "@type": "Organization",
+      name: "TechGeekStudio",
+      url: "https://techgeekstudio.com",
+    },
+    areaServed: { "@type": "Country", name: "India" },
+    url: `https://techgeekstudio.com/services/${slug || ""}`,
+  };
+
+  // NOTE: FAQPage schema is intentionally omitted here.
+  // The FAQSection component below each service page handles FAQPage JSON-LD
+  // to avoid duplicate schema blocks on the same page.
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://techgeekstudio.com" },
+      { "@type": "ListItem", position: 2, name: "Services", item: "https://techgeekstudio.com/services" },
+      { "@type": "ListItem", position: 3, name: fullTitle, item: `https://techgeekstudio.com/services/${slug || ""}` },
+    ],
+  };
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+    </>
+  );
 }
 
 // ─── Main Template ────────────────────────────────────────────────────────────
 export default function ServiceDetailTemplate({
-  color, badge, title, titleHighlight, subtitle, heroStats, services, process, faq,
+  color, badge, title, titleHighlight, subtitle, heroStats, services, process, faq, slug, proofItems = [], featuredReads = [], hideSchemas = false,
 }: ServiceDetailProps) {
-  const servRef = useScrollAnimation({ threshold: 0.1 });
-  const processRef = useScrollAnimation({ threshold: 0.1 });
-  const faqRef = useScrollAnimation({ threshold: 0.1 });
+  const { ref: servicesSectionRef, isVisible: servicesVisible } = useScrollAnimation({ threshold: 0.1 });
+  const { ref: processSectionRef, isVisible: processVisible } = useScrollAnimation({ threshold: 0.1 });
+  const { ref: proofSectionRef, isVisible: proofVisible } = useScrollAnimation({ threshold: 0.1 });
+  const { ref: faqSectionRef, isVisible: faqVisible } = useScrollAnimation({ threshold: 0.1 });
   const [openFaq, setOpenFaq] = useState<string | null>(null);
+  const hasProofContent = proofItems.length > 0 || featuredReads.length > 0;
 
   return (
     <>
+      {!hideSchemas && <ServiceSchemas title={title} titleHighlight={titleHighlight} subtitle={subtitle} slug={slug} />}
       {/* ── HERO ─────────────────────────────────────────────────────────── */}
       <section className="sdt-hero-section">
         {/* Animated background orbs */}
@@ -262,19 +285,19 @@ export default function ServiceDetailTemplate({
       {/* ── SERVICES GRID ─────────────────────────────────────────────────── */}
       <section
         className="section-padding sdt-services-section"
-        ref={servRef.ref as React.RefObject<HTMLElement>}
+        ref={servicesSectionRef as React.RefObject<HTMLElement>}
         style={{ background: "var(--color-bg)" }}
       >
         <div className="sdt-grid-bg" />
         <div className="container">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
-            animate={servRef.isVisible ? { opacity: 1, y: 0 } : {}}
+            animate={servicesVisible ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
             style={{ marginBottom: "3rem" }}
           >
             <span className="section-label">What&apos;s Included</span>
-            <h2>Everything You Need to <span style={{ color }}>Dominate</span></h2>
+            <h2>Everything You Need to <span style={{ color }}>Improve</span></h2>
           </motion.div>
 
           <div className="sdt-services-grid">
@@ -283,7 +306,7 @@ export default function ServiceDetailTemplate({
                 key={svc.title}
                 className="sdt-service-card"
                 initial={{ opacity: 0, y: 30 }}
-                animate={servRef.isVisible ? { opacity: 1, y: 0 } : {}}
+                animate={servicesVisible ? { opacity: 1, y: 0 } : {}}
                 transition={{ delay: i * 0.06, duration: 0.5 }}
                 whileHover={{ y: -4, transition: { duration: 0.2 } }}
               >
@@ -303,7 +326,7 @@ export default function ServiceDetailTemplate({
       {/* ── PROCESS ───────────────────────────────────────────────────────── */}
       <section
         className="section-padding sdt-process-section"
-        ref={processRef.ref as React.RefObject<HTMLElement>}
+        ref={processSectionRef as React.RefObject<HTMLElement>}
         style={{ background: "var(--color-bg-dark)" }}
       >
         {/* Radial glow */}
@@ -312,7 +335,7 @@ export default function ServiceDetailTemplate({
         <div className="container">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
-            animate={processRef.isVisible ? { opacity: 1, y: 0 } : {}}
+            animate={processVisible ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
             style={{ marginBottom: "3rem" }}
           >
@@ -326,7 +349,7 @@ export default function ServiceDetailTemplate({
                 key={p.step}
                 className="sdt-process-step"
                 initial={{ opacity: 0, x: -40 }}
-                animate={processRef.isVisible ? { opacity: 1, x: 0 } : {}}
+                animate={processVisible ? { opacity: 1, x: 0 } : {}}
                 transition={{ delay: i * 0.12, duration: 0.6 }}
               >
                 <div className="sdt-process-left">
@@ -343,7 +366,7 @@ export default function ServiceDetailTemplate({
                       className="sdt-connector"
                       style={{ background: `linear-gradient(to bottom, ${color}50, transparent)` }}
                       initial={{ scaleY: 0 }}
-                      animate={processRef.isVisible ? { scaleY: 1 } : {}}
+                      animate={processVisible ? { scaleY: 1 } : {}}
                       transition={{ delay: i * 0.12 + 0.3, duration: 0.5 }}
                     />
                   )}
@@ -358,17 +381,91 @@ export default function ServiceDetailTemplate({
         </div>
       </section>
 
+      {hasProofContent && (
+        <section
+          className="section-padding sdt-proof-section"
+          ref={proofSectionRef as React.RefObject<HTMLElement>}
+          style={{ background: "var(--color-bg)" }}
+        >
+          <div className="container">
+            <motion.div
+              className="sdt-proof-header"
+              initial={{ opacity: 0, y: 30 }}
+              animate={proofVisible ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6 }}
+            >
+              <span className="section-label">Proof & Next Reads</span>
+              <h2>Execution You Can <span style={{ color }}>Inspect</span></h2>
+              <p className="sdt-proof-intro">
+                We pair live delivery examples with topic-specific reads so this service page supports both trust and topical authority.
+              </p>
+            </motion.div>
+
+            <div className="sdt-proof-grid">
+              {proofItems.length > 0 && (
+                <div className="sdt-proof-cards">
+                  {proofItems.map((item, index) => (
+                    <motion.a
+                      key={`${item.company}-${item.service}`}
+                      href={item.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="sdt-proof-card"
+                      initial={{ opacity: 0, y: 24 }}
+                      animate={proofVisible ? { opacity: 1, y: 0 } : {}}
+                      transition={{ delay: index * 0.08, duration: 0.5 }}
+                    >
+                      <div className="sdt-proof-card__top">
+                        <span className="sdt-proof-card__label" style={{ color, background: `${color}12` }}>{item.service}</span>
+                        <span className="sdt-proof-card__company">{item.company}</span>
+                      </div>
+                      <p className="sdt-proof-card__summary">{item.summary}</p>
+                      <p className="sdt-proof-card__outcome">{item.outcome}</p>
+                      <span className="sdt-proof-card__cta" style={{ color }}>Open site →</span>
+                    </motion.a>
+                  ))}
+                </div>
+              )}
+
+              {featuredReads.length > 0 && (
+                <motion.div
+                  className="sdt-reads-panel"
+                  initial={{ opacity: 0, x: 24 }}
+                  animate={proofVisible ? { opacity: 1, x: 0 } : {}}
+                  transition={{ duration: 0.55 }}
+                >
+                  <div className="sdt-reads-panel__header">
+                    <h3>Content cluster support</h3>
+                    <p>Useful reads connected to this service so visitors and search engines can move deeper into the topic.</p>
+                  </div>
+                  <div className="sdt-read-list">
+                    {featuredReads.map((read) => (
+                      <Link key={read.href} href={read.href} className="sdt-read-item">
+                        <span className="sdt-read-item__category" style={{ color }}>{read.category}</span>
+                        <h4>{read.title}</h4>
+                        <p>{read.summary}</p>
+                        <span className="sdt-read-item__cta" style={{ color }}>Read article →</span>
+                      </Link>
+                    ))}
+                  </div>
+                </motion.div>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* ── FAQ ───────────────────────────────────────────────────────────── */}
       <section
         className="section-padding"
-        ref={faqRef.ref as React.RefObject<HTMLElement>}
+        ref={faqSectionRef as React.RefObject<HTMLElement>}
         style={{ background: "var(--color-bg)" }}
       >
         <div className="container" style={{ maxWidth: 760 }}>
           <motion.div
             className="sdt-faq-header"
             initial={{ opacity: 0, y: 30 }}
-            animate={faqRef.isVisible ? { opacity: 1, y: 0 } : {}}
+            animate={faqVisible ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
           >
             <span className="section-label">FAQ</span>
@@ -380,7 +477,7 @@ export default function ServiceDetailTemplate({
               key={q}
               className={`sdt-faq-item${openFaq === q ? " sdt-faq-item--open" : ""}`}
               initial={{ opacity: 0, y: 20 }}
-              animate={faqRef.isVisible ? { opacity: 1, y: 0 } : {}}
+              animate={faqVisible ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: i * 0.04, duration: 0.5 }}
             >
               <button
@@ -674,6 +771,143 @@ export default function ServiceDetailTemplate({
         .sdt-process-title { font-weight: 700; color: var(--color-text-primary); margin-bottom: 0.4rem; font-size: 1rem; }
         .sdt-process-desc  { font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.75; }
 
+        /* ── PROOF ─────────────────────────────────────────────────────── */
+        .sdt-proof-section { position: relative; }
+        .sdt-proof-header {
+          max-width: 720px;
+          margin-bottom: 2.5rem;
+        }
+        .sdt-proof-intro {
+          margin-top: 0.9rem;
+          color: var(--color-text-secondary);
+          line-height: 1.75;
+          font-size: 0.95rem;
+        }
+        .sdt-proof-grid {
+          display: grid;
+          grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+          gap: 1.5rem;
+          align-items: start;
+        }
+        .sdt-proof-cards {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 1rem;
+        }
+        .sdt-proof-card {
+          display: flex;
+          flex-direction: column;
+          gap: 0.85rem;
+          min-height: 100%;
+          text-decoration: none;
+          color: inherit;
+          background: var(--color-bg-card);
+          border: 1px solid var(--color-border);
+          border-radius: var(--radius-lg);
+          padding: 1.35rem;
+          transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+        }
+        .sdt-proof-card:hover {
+          transform: translateY(-4px);
+          border-color: var(--color-border-glow);
+          box-shadow: 0 16px 48px rgba(0,0,0,0.26);
+        }
+        .sdt-proof-card__top {
+          display: flex;
+          flex-direction: column;
+          gap: 0.6rem;
+        }
+        .sdt-proof-card__label {
+          width: fit-content;
+          font-size: 0.7rem;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          padding: 0.25rem 0.55rem;
+          border-radius: 999px;
+        }
+        .sdt-proof-card__company {
+          font-size: 1rem;
+          font-weight: 700;
+          color: var(--color-text-primary);
+        }
+        .sdt-proof-card__summary,
+        .sdt-proof-card__outcome {
+          font-size: 0.84rem;
+          line-height: 1.65;
+          color: var(--color-text-secondary);
+        }
+        .sdt-proof-card__outcome {
+          padding-top: 0.85rem;
+          border-top: 1px solid var(--color-border);
+        }
+        .sdt-proof-card__cta {
+          font-size: 0.8rem;
+          font-weight: 700;
+          margin-top: auto;
+        }
+        .sdt-reads-panel {
+          background: var(--color-bg-card);
+          border: 1px solid var(--color-border);
+          border-radius: var(--radius-lg);
+          padding: 1.5rem;
+        }
+        .sdt-reads-panel__header h3 {
+          font-size: 1.1rem;
+          font-weight: 700;
+          margin-bottom: 0.55rem;
+        }
+        .sdt-reads-panel__header p {
+          color: var(--color-text-secondary);
+          font-size: 0.88rem;
+          line-height: 1.65;
+        }
+        .sdt-read-list {
+          display: flex;
+          flex-direction: column;
+          gap: 0.9rem;
+          margin-top: 1.25rem;
+        }
+        .sdt-read-item {
+          display: block;
+          text-decoration: none;
+          background: rgba(255,255,255,0.02);
+          border: 1px solid var(--color-border);
+          border-radius: var(--radius-md);
+          padding: 1rem;
+          transition: border-color 0.25s, transform 0.25s;
+        }
+        .sdt-read-item:hover {
+          border-color: var(--color-border-glow);
+          transform: translateY(-2px);
+        }
+        .sdt-read-item__category {
+          display: inline-block;
+          font-size: 0.7rem;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          margin-bottom: 0.55rem;
+        }
+        .sdt-read-item h4 {
+          font-size: 0.95rem;
+          font-weight: 700;
+          color: var(--color-text-primary);
+          line-height: 1.45;
+        }
+        .sdt-read-item p {
+          font-size: 0.82rem;
+          color: var(--color-text-secondary);
+          line-height: 1.65;
+          margin-top: 0.55rem;
+        }
+        .sdt-read-item__cta {
+          display: inline-block;
+          margin-top: 0.75rem;
+          font-size: 0.8rem;
+          font-weight: 700;
+        }
+
         /* ── FAQ ───────────────────────────────────────────────────────── */
         .sdt-faq-header { text-align: center; margin-bottom: 3rem; }
         .sdt-faq-item { border-bottom: 1px solid var(--color-border); overflow: hidden; }
@@ -698,6 +932,8 @@ export default function ServiceDetailTemplate({
           .sdt-ring--outer { width: 160px; height: 160px; }
           .sdt-ring--mid { width: 110px; height: 110px; }
           .sdt-ring-center { width: 68px; height: 68px; }
+          .sdt-proof-grid { grid-template-columns: 1fr; }
+          .sdt-proof-cards { grid-template-columns: 1fr; }
         }
         @media (max-width: 700px) {
           .sdt-services-grid { grid-template-columns: 1fr; }

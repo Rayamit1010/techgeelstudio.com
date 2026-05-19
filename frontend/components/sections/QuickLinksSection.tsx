@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 
 const tabs = [
@@ -133,8 +134,12 @@ const tabs = [
   },
 ];
 
+const HIDDEN_ON = ["/dashboard", "/login", "/forgot-password", "/reset-password"];
+
 export default function QuickLinksSection() {
+  const pathname = usePathname();
   const [active, setActive] = useState(0);
+  if (HIDDEN_ON.some((p) => pathname === p || pathname.startsWith(p + "/"))) return null;
 
   return (
     <section

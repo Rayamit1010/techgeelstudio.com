@@ -16,6 +16,7 @@ use App\Http\Controllers\Api\FaqController;
 use App\Http\Controllers\Api\SettingsController;
 use App\Http\Controllers\Api\AgentController;
 use App\Http\Controllers\Api\WhatsappController;
+use App\Http\Controllers\Api\GoogleOAuthController;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
@@ -69,6 +70,12 @@ Route::post('/chatbot/message', [ChatbotController::class, 'message'])->middlewa
 // WhatsApp webhook (public — verified by token)
 Route::get('/whatsapp/webhook',  [WhatsappController::class, 'verify']);
 Route::post('/whatsapp/webhook', [WhatsappController::class, 'webhook']);
+
+// Google Search Console OAuth callback (public — Google redirects here after user authorization)
+Route::get('/gsc/callback', [GoogleOAuthController::class, 'callback']);
+
+// GA4 OAuth callback (public — Google redirects here after user authorization)
+Route::get('/dashboard/analytics/ga4/callback', [AnalyticsController::class, 'ga4Callback']);
 
 // =============================================
 // PROTECTED ROUTES (Sanctum token required)
@@ -176,6 +183,14 @@ Route::middleware(['auth:sanctum', \App\Http\Middleware\AuditDashboardActions::c
         Route::get('/autopilot/status',     [SeoController::class, 'autopilotStatus']);
         Route::put('/autopilot/config',     [SeoController::class, 'updateAutopilotConfig']);
         Route::get('/autopilot/logs',       [SeoController::class, 'autopilotLogs']);
+        // Auto-Fix Engine
+        Route::get('/health',               [SeoController::class, 'getSeoHealth']);
+        Route::get('/fixes',                [SeoController::class, 'getSeoFixes']);
+        Route::post('/fix/run',             [SeoController::class, 'runOnPageFix']);
+        Route::post('/technical/run',       [SeoController::class, 'runTechnicalAudit']);
+        Route::get('/technical/issues',     [SeoController::class, 'getTechnicalIssues']);
+        Route::post('/fixes/{id}/dismiss',  [SeoController::class, 'dismissFix']);
+        Route::post('/technical/issues/{id}/resolve', [SeoController::class, 'resolveTechnicalAlert']);
     });
 
     // Dashboard — Social Media AI Manager
@@ -202,8 +217,25 @@ Route::middleware(['auth:sanctum', \App\Http\Middleware\AuditDashboardActions::c
         Route::get('/leads',      [AnalyticsController::class, 'leadAnalytics']);
         Route::get('/content',    [AnalyticsController::class, 'contentAnalytics']);
         Route::get('/chatbot',    [AnalyticsController::class, 'chatbotAnalytics']);
-        Route::get('/gsc',        [AnalyticsController::class, 'gscData']);
-        Route::get('/top-pages',  [AnalyticsController::class, 'topPages']);
+        Route::get('/gsc',              [AnalyticsController::class, 'gscData']);
+        Route::get('/top-pages',        [AnalyticsController::class, 'topPages']);
+        Route::get('/ga4',              [AnalyticsController::class, 'ga4Data']);
+        Route::get('/pagespeed-summary',[AnalyticsController::class, 'pageSpeedSummary']);
+        Route::get('/ga4/auth-url',     [AnalyticsController::class, 'ga4AuthUrl']);
+    });
+
+    // Google Search Console OAuth management (auth required)
+    Route::prefix('dashboard/gsc')->group(function () {
+        Route::get('/auth-url',    [GoogleOAuthController::class, 'getAuthUrl']);
+        Route::get('/status',      [GoogleOAuthController::class, 'status']);
+        Route::delete('/disconnect', [GoogleOAuthController::class, 'disconnect']);
+
+        // Full GSC data dashboard endpoints
+        Route::get('/overview',      [\App\Http\Controllers\Api\GscController::class, 'overview']);
+        Route::get('/performance',   [\App\Http\Controllers\Api\GscController::class, 'performance']);
+        Route::get('/url-inspect',   [\App\Http\Controllers\Api\GscController::class, 'inspectUrl']);
+        Route::get('/sitemaps',      [\App\Http\Controllers\Api\GscController::class, 'sitemaps']);
+        Route::get('/coverage',      [\App\Http\Controllers\Api\GscController::class, 'coverage']);
     });
 
     // Dashboard — Invoices
@@ -267,6 +299,24 @@ Route::middleware(['auth:sanctum', \App\Http\Middleware\AuditDashboardActions::c
         Route::post('/{key}/run',                             [AgentController::class, 'run']);
         Route::get('/{key}/logs',                             [AgentController::class, 'logs']);
         Route::delete('/{key}/logs',                          [AgentController::class, 'clearLogs']);
+    });
+
+    // Dashboard — Proposals
+    Route::prefix('dashboard/proposals')->group(function () {
+        Route::get('/',               [\App\Http\Controllers\Api\ProposalController::class, 'index']);
+        Route::post('/',              [\App\Http\Controllers\Api\ProposalController::class, 'store']);
+        Route::get('/{proposal}',     [\App\Http\Controllers\Api\ProposalController::class, 'show']);
+        Route::put('/{proposal}',     [\App\Http\Controllers\Api\ProposalController::class, 'update']);
+        Route::delete('/{proposal}',  [\App\Http\Controllers\Api\ProposalController::class, 'destroy']);
+    });
+
+    // Dashboard — Tasks
+    Route::prefix('dashboard/tasks')->group(function () {
+        Route::get('/',           [\App\Http\Controllers\Api\TaskController::class, 'index']);
+        Route::post('/',          [\App\Http\Controllers\Api\TaskController::class, 'store']);
+        Route::get('/{task}',     [\App\Http\Controllers\Api\TaskController::class, 'show']);
+        Route::put('/{task}',     [\App\Http\Controllers\Api\TaskController::class, 'update']);
+        Route::delete('/{task}',  [\App\Http\Controllers\Api\TaskController::class, 'destroy']);
     });
 
     // Dashboard — Audit Logs (read-only)

@@ -7,6 +7,7 @@ use App\Models\Blog;
 use App\Models\Lead;
 use App\Models\ChatbotConversation;
 use App\Models\PortfolioItem;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
@@ -278,6 +279,137 @@ class AnalyticsController extends Controller
         }
     }
 
+    // ─────────────────────────────────────────────────────────────────────────
+    // GET /api/dashboard/analytics/ga4/auth-url
+    // Returns the Google OAuth URL to authorize analytics.readonly access.
+    // ─────────────────────────────────────────────────────────────────────────
+    public function ga4AuthUrl(): JsonResponse
+    {
+        $clientId    = config('services.google.client_id');
+        $redirectUri = url('/api/dashboard/analytics/ga4/callback');
+
+        $params = http_build_query([
+            'client_id'     => $clientId,
+            'redirect_uri'  => $redirectUri,
+            'scope'         => 'https://www.googleapis.com/auth/analytics.readonly',
+            'response_type' => 'code',
+            'access_type'   => 'offline',
+            'prompt'        => 'consent',
+        ]);
+
+        return response()->json([
+            'url'          => 'https://accounts.google.com/o/oauth2/auth?' . $params,
+            'redirect_uri' => $redirectUri,
+        ]);
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // GET /api/dashboard/analytics/ga4/callback
+    // Handles the OAuth callback, saves GA4_REFRESH_TOKEN to .env.
+    // ─────────────────────────────────────────────────────────────────────────
+    public function ga4Callback(Request $request)
+    {
+        $code  = $request->query('code');
+        $error = $request->query('error');
+
+        if ($error || !$code) {
+            return response('<html><body style="font-family:sans-serif;background:#0a0a1a;color:#f00;padding:40px">
+                <h2>GA4 Connection Failed</h2><p>' . htmlspecialchars($error ?? 'No code returned') . '</p>
+                <script>setTimeout(()=>window.close(),4000)</script></body></html>', 400)
+                ->header('Content-Type', 'text/html');
+        }
+
+        try {
+            $resp = Http::asForm()->timeout(15)->post('https://oauth2.googleapis.com/token', [
+                'code'          => $code,
+                'client_id'     => config('services.google.client_id'),
+                'client_secret' => config('services.google.client_secret'),
+                'redirect_uri'  => url('/api/dashboard/analytics/ga4/callback'),
+                'grant_type'    => 'authorization_code',
+            ]);
+
+            $tokens = $resp->json();
+            $refreshToken = $tokens['refresh_token'] ?? null;
+
+            if (!$refreshToken) {
+                throw new \RuntimeException('No refresh_token in response. Try revoking access at myaccount.google.com/permissions and re-authorizing.');
+            }
+
+            // Write GA4_REFRESH_TOKEN to .env
+            $envPath    = base_path('.env');
+            $envContent = file_get_contents($envPath);
+            if (str_contains($envContent, 'GA4_REFRESH_TOKEN=')) {
+                $envContent = preg_replace('/^GA4_REFRESH_TOKEN=.*/m', 'GA4_REFRESH_TOKEN=' . $refreshToken, $envContent);
+            } else {
+                $envContent .= "\nGA4_REFRESH_TOKEN=" . $refreshToken . "\n";
+            }
+            file_put_contents($envPath, $envContent);
+
+            // Clear config + GA4 caches so the new token is picked up immediately
+            Cache::forget('ga4_access_token');
+            Cache::forget('ga4_property_id_' . md5(config('services.analytics.ga_id', '')));
+            \Artisan::call('config:clear');
+
+            return response('<html><body style="font-family:sans-serif;background:#050510;color:#0AFF9D;padding:40px;text-align:center">
+                <h2 style="font-size:2rem">Google Analytics Connected!</h2>
+                <p style="color:#aaa">You can close this window. Refresh the Analytics dashboard to see your GA4 data.</p>
+                <script>
+                    if(window.opener){ window.opener.postMessage({type:"GA4_CONNECTED"},"*"); }
+                    setTimeout(()=>window.close(),3000);
+                </script></body></html>')
+                ->header('Content-Type', 'text/html');
+
+        } catch (\Throwable $e) {
+            return response('<html><body style="font-family:sans-serif;background:#0a0a1a;color:#f00;padding:40px">
+                <h2>Error</h2><p>' . htmlspecialchars($e->getMessage()) . '</p>
+                <script>setTimeout(()=>window.close(),6000)</script></body></html>', 500)
+                ->header('Content-Type', 'text/html');
+        }
+    }
+
+    /**
+     * Exchange GA4_REFRESH_TOKEN for a short-lived access token.
+     * Returns null when GA4 credentials are not configured.
+     */
+    private function getGa4AccessToken(): ?string
+    {
+        $clientId     = config('services.google.client_id');
+        $clientSecret = config('services.google.client_secret');
+        $refreshToken = config('services.google.ga4_refresh_token');
+
+        if (blank($clientId) || blank($clientSecret) || blank($refreshToken)) {
+            return null;
+        }
+
+        $cacheKey = 'ga4_access_token';
+        $cached   = Cache::get($cacheKey);
+        if ($cached !== null) {
+            return $cached;
+        }
+
+        try {
+            $response = Http::asForm()->timeout(15)->post('https://oauth2.googleapis.com/token', [
+                'client_id'     => $clientId,
+                'client_secret' => $clientSecret,
+                'refresh_token' => $refreshToken,
+                'grant_type'    => 'refresh_token',
+            ]);
+
+            $response->throw();
+            $accessToken = $response->json('access_token');
+            $expiresIn   = (int) ($response->json('expires_in') ?? 3600);
+
+            if (blank($accessToken)) return null;
+
+            Cache::put($cacheKey, $accessToken, now()->addSeconds($expiresIn - 60));
+            return $accessToken;
+
+        } catch (\Throwable $e) {
+            Log::warning('[GA4] Access token refresh failed', ['error' => $e->getMessage()]);
+            return null;
+        }
+    }
+
     /**
      * Exchange the stored OAuth2 refresh token for a short-lived access token.
      * Returns null when credentials are not configured.
@@ -335,7 +467,7 @@ class AnalyticsController extends Controller
         $leadsCapt    = ChatbotConversation::where('lead_captured', true)->count();
         $captureRate  = $sessions > 0 ? round(($leadsCapt / $sessions) * 100, 1) : 0;
 
-        $recent = ChatbotConversation::latest()->take(20)->get(['id', 'session_id', 'lead_captured', 'created_at']);
+        $recent = ChatbotConversation::orderByDesc('started_at')->take(20)->get(['id', 'session_id', 'lead_captured', 'started_at']);
 
         return response()->json([
             'data' => [
@@ -345,5 +477,205 @@ class AnalyticsController extends Controller
                 'recent_sessions' => $recent,
             ],
         ]);
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // GET /api/dashboard/analytics/ga4
+    // Returns page views, sessions, users from the Google Analytics Data API.
+    // Auto-discovers the GA4 property ID from the configured measurement ID.
+    // ─────────────────────────────────────────────────────────────────────────
+    public function ga4Data(Request $request)
+    {
+        $days     = max(1, min(90, (int) $request->get('days', 28)));
+        $cacheKey = "ga4_overview_{$days}d";
+
+        $cached = Cache::get($cacheKey);
+        if ($cached !== null) {
+            return response()->json(['data' => $cached, 'source' => 'cache']);
+        }
+
+        $token = $this->getGa4AccessToken();
+        if ($token === null) {
+            return response()->json([
+                'data'    => null,
+                'source'  => 'not_configured',
+                'message' => 'GA4 not connected. Click "Connect Google Analytics" in the dashboard to authorize.',
+            ]);
+        }
+
+        $propertyId = $this->getGa4PropertyId($token);
+        if ($propertyId === null) {
+            return response()->json([
+                'data'    => null,
+                'source'  => 'not_configured',
+                'message' => 'GA4 Property not found. Set GOOGLE_ANALYTICS_PROPERTY_ID in your .env, or ensure the OAuth token has the analytics.readonly scope.',
+            ]);
+        }
+
+        $from = Carbon::now()->subDays($days)->toDateString();
+        $to   = Carbon::now()->toDateString();
+
+        try {
+            $response = Http::withToken($token)
+                ->timeout(20)
+                ->acceptJson()
+                ->post("https://analyticsdata.googleapis.com/v1beta/properties/{$propertyId}:runReport", [
+                    'dateRanges' => [['startDate' => $from, 'endDate' => $to]],
+                    'metrics'    => [
+                        ['name' => 'screenPageViews'],
+                        ['name' => 'sessions'],
+                        ['name' => 'totalUsers'],
+                        ['name' => 'bounceRate'],
+                        ['name' => 'averageSessionDuration'],
+                    ],
+                    'dimensions' => [['name' => 'date']],
+                    'orderBys'   => [['dimension' => ['dimensionName' => 'date'], 'desc' => false]],
+                ]);
+
+            $response->throw();
+            $rows = $response->json('rows') ?? [];
+
+            $trend = collect($rows)->map(function (array $row) {
+                $dims    = $row['dimensionValues'] ?? [];
+                $metrics = $row['metricValues']    ?? [];
+                $d       = $dims[0]['value'] ?? null;
+                // GA4 returns dates as YYYYMMDD — convert to YYYY-MM-DD
+                if ($d && strlen($d) === 8) {
+                    $d = substr($d, 0, 4) . '-' . substr($d, 4, 2) . '-' . substr($d, 6, 2);
+                }
+                return [
+                    'date'        => $d,
+                    'page_views'  => (int)   ($metrics[0]['value'] ?? 0),
+                    'sessions'    => (int)   ($metrics[1]['value'] ?? 0),
+                    'users'       => (int)   ($metrics[2]['value'] ?? 0),
+                    'bounce_rate' => round((float) ($metrics[3]['value'] ?? 0) * 100, 1),
+                    'avg_session' => (int)  round((float) ($metrics[4]['value'] ?? 0)),
+                ];
+            })->values()->all();
+
+            $totals = [
+                'page_views'  => array_sum(array_column($trend, 'page_views')),
+                'sessions'    => array_sum(array_column($trend, 'sessions')),
+                'users'       => array_sum(array_column($trend, 'users')),
+                'bounce_rate' => count($trend) ? round(array_sum(array_column($trend, 'bounce_rate')) / count($trend), 1) : 0,
+                'avg_session' => count($trend) ? (int) round(array_sum(array_column($trend, 'avg_session')) / count($trend)) : 0,
+            ];
+
+            $data = compact('trend', 'totals');
+            Cache::put($cacheKey, $data, now()->addMinutes(30));
+
+            return response()->json(['data' => $data, 'source' => 'ga4']);
+
+        } catch (\Throwable $e) {
+            Log::warning('[GA4] Data API failed', ['error' => $e->getMessage()]);
+            $msg = $e->getMessage();
+            if (str_contains($msg, '403') || str_contains($msg, 'PERMISSION_DENIED') || str_contains($msg, 'forbidden')) {
+                return response()->json([
+                    'data'    => null,
+                    'source'  => 'scope_error',
+                    'message' => 'GA4 access denied — re-authorize your Google account with the analytics.readonly scope, or set GOOGLE_ANALYTICS_PROPERTY_ID in .env.',
+                ], 403);
+            }
+            return response()->json([
+                'data'    => null,
+                'source'  => 'error',
+                'message' => 'GA4 Data API request failed: ' . substr($msg, 0, 200),
+            ], 502);
+        }
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // GET /api/dashboard/analytics/pagespeed-summary
+    // Returns the last cached PageSpeed scores without triggering a new audit.
+    // ─────────────────────────────────────────────────────────────────────────
+    public function pageSpeedSummary()
+    {
+        $siteUrl  = rtrim(config('services.frontend.url', ''), '/');
+        if (blank($siteUrl)) {
+            return response()->json(['data' => null, 'source' => 'not_configured',
+                'message' => 'FRONTEND_URL is not set.']);
+        }
+
+        $cacheKey = 'seo_pagespeed_' . md5($siteUrl);
+        $cached   = Cache::get($cacheKey);
+
+        if ($cached === null) {
+            return response()->json([
+                'data'    => null,
+                'source'  => 'not_fetched',
+                'message' => 'No PageSpeed data yet. Open the SEO dashboard to run the first audit.',
+            ]);
+        }
+
+        $row = is_array($cached) && isset($cached[0]) ? $cached[0] : ($cached ?? []);
+        return response()->json(['data' => $row, 'source' => 'cache']);
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // Discover the numeric GA4 property ID from the configured measurement ID.
+    // Calls Analytics Admin API → lists accounts → matches measurement ID.
+    // Result cached for 7 days so subsequent requests are fast.
+    // ─────────────────────────────────────────────────────────────────────────
+    private function getGa4PropertyId(string $token): ?string
+    {
+        // 1) Explicit override wins
+        $explicit = config('services.analytics.property_id');
+        if (!blank($explicit)) {
+            return (string) $explicit;
+        }
+
+        $measurementId = config('services.analytics.ga_id'); // e.g. G-2EWTKRB03K
+        if (blank($measurementId)) {
+            return null;
+        }
+
+        $cacheKey = 'ga4_property_id_' . md5($measurementId);
+        $cached   = Cache::get($cacheKey);
+        if ($cached !== null) {
+            return $cached === 'NOT_FOUND' ? null : $cached;
+        }
+
+        try {
+            // 2) Fetch all account summaries
+            $summariesRes = Http::withToken($token)->timeout(15)->acceptJson()
+                ->get('https://analyticsadmin.googleapis.com/v1beta/accountSummaries', ['pageSize' => 50]);
+
+            if (!$summariesRes->ok()) {
+                // Admin API scope issue — token probably lacks analytics.readonly
+                Cache::put($cacheKey, 'NOT_FOUND', now()->addMinutes(30));
+                return null;
+            }
+
+            foreach ($summariesRes->json('accountSummaries') ?? [] as $account) {
+                foreach ($account['propertySummaries'] ?? [] as $property) {
+                    $propName = $property['property'] ?? ''; // "properties/XXXXXXXXX"
+                    if (blank($propName)) {
+                        continue;
+                    }
+
+                    // 3) Check streams for this property
+                    $streamsRes = Http::withToken($token)->timeout(10)->acceptJson()
+                        ->get("https://analyticsadmin.googleapis.com/v1beta/{$propName}/dataStreams");
+
+                    if ($streamsRes->ok()) {
+                        foreach ($streamsRes->json('dataStreams') ?? [] as $stream) {
+                            $webData = $stream['webStreamData'] ?? [];
+                            if (($webData['measurementId'] ?? '') === $measurementId) {
+                                $numericId = ltrim(str_replace('properties/', '', $propName), '/');
+                                Cache::put($cacheKey, $numericId, now()->addDays(7));
+                                return $numericId;
+                            }
+                        }
+                    }
+                }
+            }
+
+            Cache::put($cacheKey, 'NOT_FOUND', now()->addHours(6));
+            return null;
+
+        } catch (\Throwable $e) {
+            Log::warning('[GA4] Property ID discovery failed', ['error' => $e->getMessage()]);
+            return null;
+        }
     }
 }

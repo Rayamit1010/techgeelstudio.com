@@ -9,8 +9,12 @@ return [
     'allowed_origins' => [
         'https://techgeekstudio.com',
         'https://www.techgeekstudio.com',
-        'http://localhost:3001',   // local dev
-        'http://localhost:3000',   // local dev
+        'https://techgeekstudio.in',
+        'https://www.techgeekstudio.in',
+        'http://localhost:3001',    // local dev
+        'http://localhost:3000',    // local dev
+        'http://127.0.0.1:3001',   // local dev (127.0.0.1 variant)
+        'http://127.0.0.1:3000',   // local dev (127.0.0.1 variant)
     ],
 
     'allowed_origins_patterns' => [],

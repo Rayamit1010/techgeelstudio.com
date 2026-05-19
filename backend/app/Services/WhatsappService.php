@@ -53,7 +53,7 @@ class WhatsappService
 
     public function sendWelcome(string $to, string $name): bool
     {
-        $msg = "Hi {$name}! 👋\n\nThanks for reaching out to *TechGeekStudio* — India's AI-powered digital marketing studio.\n\nWe specialise in:\n• SEO & Google Ads\n• Social Media Marketing\n• Web Design & Development\n• Custom AI Agents & Automation\n\nOur team will be with you shortly! 🚀\n\nExplore our work: techgeekstudio.in/portfolio";
+        $msg = "Hi {$name}! 👋\n\nThanks for reaching out to *TechGeekStudio* — India's AI-powered digital marketing studio.\n\nWe specialise in:\n• SEO & Google Ads\n• Social Media Marketing\n• Web Design & Development\n• Custom AI Agents & Automation\n\nOur team will be with you shortly! 🚀\n\nExplore our work: techgeekstudio.com/portfolio";
         return $this->sendText($to, $msg);
     }
 

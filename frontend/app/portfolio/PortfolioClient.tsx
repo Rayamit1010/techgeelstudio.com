@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect, useCallback } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import CtaBanner from "@/components/sections/CtaBanner";
 
@@ -23,6 +24,8 @@ interface WebsiteShowcase {
   category: string;
   tags: string[];
   color: string;
+  technology: string;
+  businessCategory: string;
 }
 
 /* ── Category config ── */
@@ -39,24 +42,70 @@ const CATEGORY_CONFIG: Record<string, { color: string; icon: string }> = {
 
 /* ── Fallback case studies ── */
 const FALLBACK_CASES: PortfolioItem[] = [
-  { id: 1, slug: "healthcare-seo", title: "Healthcare Brand: #1 Rankings in 90 Days", short_description: "Complete SEO overhaul — page 5 to dominating SERPs nationwide.", category: "SEO", featured_image: null, results_summary: "+340% traffic · 127 #1 rankings · ₹2.1Cr revenue", tags: ["Healthcare", "SEO", "Content"] },
-  { id: 2, slug: "ecommerce-ppc", title: "E-Commerce: 12.4x ROAS on Google Shopping", short_description: "Rebuilt Google Shopping campaigns from scratch for industry-leading returns.", category: "PPC", featured_image: null, results_summary: "12.4x ROAS · -61% CPA · ₹1.8Cr/mo revenue", tags: ["E-Commerce", "Google Ads"] },
-  { id: 3, slug: "d2c-social", title: "D2C Beauty: 2K → 380K Followers", short_description: "Full social strategy that turned a micro-brand into a market leader.", category: "Social Media", featured_image: null, results_summary: "190x follower growth · 8.7% engagement", tags: ["D2C", "Instagram"] },
-  { id: 4, slug: "legal-seo", title: "Law Firm: 280% More Inquiries via SEO", short_description: "Dominated hyper-competitive legal keywords to drive qualified leads.", category: "SEO", featured_image: null, results_summary: "+280% case inquiries · 200+ page-1 keywords", tags: ["Legal", "Local SEO"] },
-  { id: 5, slug: "saas-content", title: "SaaS: 4.2x Content ROI in 6 Months", short_description: "Content strategy that built topical authority and drove demo sign-ups.", category: "Content Marketing", featured_image: null, results_summary: "4.2x content ROI · +180% organic", tags: ["SaaS", "Content"] },
-  { id: 6, slug: "restaurant-web", title: "Restaurant Chain: +180% Conversion Rate", short_description: "Rebuilt website and landing pages to dramatically lift online reservations.", category: "Web Design", featured_image: null, results_summary: "+180% conversions · 95 Core Web Vitals", tags: ["F&B", "CRO"] },
+  { id: 1, slug: "healthcare-seo", title: "Healthcare SEO: Technical Cleanup", short_description: "SEO overhaul focused on crawlability, content depth, and qualified search demand.", category: "SEO", featured_image: null, results_summary: "Technical audit · Content roadmap · Local visibility", tags: ["Healthcare", "SEO", "Content"] },
+  { id: 2, slug: "ecommerce-ppc", title: "E-Commerce PPC: Budget Waste Audit", short_description: "Rebuilt campaign structure, search terms, and conversion tracking for clearer optimization.", category: "PPC", featured_image: null, results_summary: "Tracking cleanup · Search term control · Creative testing", tags: ["E-Commerce", "Google Ads"] },
+  { id: 3, slug: "d2c-social", title: "D2C Social: Content System", short_description: "Content pillars, creator-style assets, and paid social testing for a sharper brand engine.", category: "Social Media", featured_image: null, results_summary: "Content pillars · Creative testing · Community playbook", tags: ["D2C", "Instagram"] },
+  { id: 4, slug: "legal-seo", title: "Law Firm SEO: Local Lead Flow", short_description: "Local SEO and landing-page improvements designed to drive qualified enquiries.", category: "SEO", featured_image: null, results_summary: "Local SEO · Landing pages · Lead flow", tags: ["Legal", "Local SEO"] },
+  { id: 5, slug: "saas-content", title: "SaaS Content: Topic Cluster Plan", short_description: "Content strategy built around topical authority and demo-intent queries.", category: "Content Marketing", featured_image: null, results_summary: "Topic clusters · Content briefs · Internal links", tags: ["SaaS", "Content"] },
+  { id: 6, slug: "restaurant-web", title: "Restaurant Website: Conversion Redesign", short_description: "Rebuilt website and landing pages to improve reservation clarity and mobile usability.", category: "Web Design", featured_image: null, results_summary: "Mobile UX · Booking CTA · Speed focus", tags: ["F&B", "CRO"] },
 ];
 
-/* ── Demo website showcase (replace URLs with real client sites) ── */
+/* ── Tech badge config ── */
+const TECH_CONFIG: Record<string, { color: string; icon: string }> = {
+  "WordPress":    { color: "#21759B", icon: "WP" },
+  "Shopify":      { color: "#96BF48", icon: "SH" },
+  "Laravel":      { color: "#FF2D20", icon: "LV" },
+  "React":        { color: "#61DAFB", icon: "RE" },
+  "Next.js":      { color: "#FFFFFF", icon: "NX" },
+  "Custom Code":  { color: "#0AFF9D", icon: "</>" },
+  "Wix":          { color: "#FAAD4D", icon: "WX" },
+  "Webflow":      { color: "#4353FF", icon: "WF" },
+  "PHP":          { color: "#777BB4", icon: "PHP" },
+  "HTML/CSS":     { color: "#E34C26", icon: "H5" },
+};
+
+const BIZ_CATEGORIES = ["All", "Real Estate", "E-Commerce", "Technology", "Education", "Finance", "Automotive", "Hospitality", "Healthcare"];
+
+/* ── Real client website showcase ── */
 const DEMO_WEBSITES: WebsiteShowcase[] = [
-  { id: 1, name: "Vercel",         url: "https://vercel.com",      description: "Cloud platform for frontend developers — blazing fast deploys.", category: "Web Design",     tags: ["SaaS", "Tech"],          color: "#0AFF9D" },
-  { id: 2, name: "Tailwind CSS",   url: "https://tailwindcss.com", description: "Utility-first CSS framework — rapid UI development.", category: "Web Design",     tags: ["Design", "Open Source"],  color: "#0AFF9D" },
-  { id: 3, name: "Next.js",        url: "https://nextjs.org",      description: "The React framework for production — server-side rendering made easy.", category: "App Development", tags: ["React", "Framework"],    color: "#FF3CAC" },
-  { id: 4, name: "Shopify",        url: "https://shopify.com",     description: "World's leading e-commerce platform — millions of merchants.", category: "Shopify",         tags: ["E-Commerce", "SaaS"],     color: "#0AFF9D" },
-  { id: 5, name: "Moz",            url: "https://moz.com",         description: "Leading SEO software trusted by marketers worldwide.", category: "SEO",              tags: ["SEO Tools", "Marketing"],  color: "#0AFF9D" },
-  { id: 6, name: "Semrush",        url: "https://semrush.com",     description: "All-in-one digital marketing toolkit for SEO, PPC, content & social.", category: "SEO",              tags: ["SEO", "Analytics"],       color: "#0AFF9D" },
-  { id: 7, name: "HubSpot",        url: "https://hubspot.com",     description: "CRM, marketing, sales, and service software under one roof.", category: "AI & Automation",  tags: ["CRM", "Marketing"],       color: "#7B2FFF" },
-  { id: 8, name: "Buffer",         url: "https://buffer.com",      description: "Simple, powerful social media scheduling and analytics.", category: "Social Media",    tags: ["Social", "Analytics"],    color: "#FF3CAC" },
+  // ── Real Estate ──
+  { id: 1,  name: "Ganga Developers",       url: "https://gangadevelopers.in",          description: "Premium real estate developer in Gurugram — luxury residential projects.", category: "Web Design",      tags: ["Real Estate", "Gurugram"],       color: "#0AFF9D", technology: "WordPress",   businessCategory: "Real Estate" },
+  { id: 2,  name: "ROF Developers",         url: "https://rofdevelopers.in",            description: "Leading Gurgaon developer — affordable luxury homes and commercial spaces.", category: "Web Design",      tags: ["Real Estate", "Builder"],        color: "#0AFF9D", technology: "WordPress",   businessCategory: "Real Estate" },
+  { id: 3,  name: "ROF Gurugram",           url: "https://rofgurugram.in",              description: "ROF Group Gurugram projects — modern living spaces and smart townships.", category: "SEO",              tags: ["Real Estate", "SEO"],            color: "#0AFF9D", technology: "WordPress",   businessCategory: "Real Estate" },
+  { id: 4,  name: "Smartworld India",       url: "https://smartworldindia.com",         description: "Smartworld Developers — next-gen residential and commercial properties.", category: "Web Design",      tags: ["Real Estate", "Premium"],        color: "#0AFF9D", technology: "WordPress",   businessCategory: "Real Estate" },
+  { id: 5,  name: "Smartworld Developers",  url: "https://smartworld-developers.in",    description: "Official Smartworld brand site — luxury projects across Gurgaon sectors.", category: "Web Design",      tags: ["Real Estate", "Builder"],        color: "#0AFF9D", technology: "WordPress",   businessCategory: "Real Estate" },
+  { id: 6,  name: "M3M Antalya Hills",      url: "https://m3mantalyahills.in",          description: "M3M Antalya Hills Gurugram — Turkish-inspired luxury villas and apartments.", category: "Web Design",      tags: ["Real Estate", "Luxury"],         color: "#0AFF9D", technology: "WordPress",   businessCategory: "Real Estate" },
+  { id: 7,  name: "M3M New Launch",         url: "https://m3mnewlaunch.co.in",          description: "M3M Group new project launches — latest residential and commercial offerings.", category: "SEO",              tags: ["Real Estate", "Launch"],         color: "#0AFF9D", technology: "WordPress",   businessCategory: "Real Estate" },
+  { id: 8,  name: "M3M The Line",           url: "https://m3m-theline.in",              description: "M3M The Line Sector 72 — iconic commercial hub in the heart of Gurgaon.", category: "Web Design",      tags: ["Real Estate", "Commercial"],     color: "#0AFF9D", technology: "HTML/CSS",    businessCategory: "Real Estate" },
+
+  // ── E-Commerce (Shopify) ──
+  { id: 9,  name: "Opulent Echoes",         url: "https://opulentechoes.com",           description: "Luxury lifestyle e-commerce — curated fashion, accessories and home decor.", category: "Shopify",         tags: ["Fashion", "Lifestyle"],          color: "#0AFF9D", technology: "Shopify",     businessCategory: "E-Commerce" },
+  { id: 10, name: "Monk & Mei",              url: "https://monkandmei.com",              description: "Women's luxury ethnic wear — 48-hour worldwide delivery, wedding & occasion wear.", category: "Shopify",         tags: ["Fashion", "Luxury"],             color: "#7B2FFF", technology: "Shopify",     businessCategory: "E-Commerce" },
+  { id: 11, name: "Fine Silver Jewels",     url: "https://finesilverjewels.com",        description: "925 certified silver jewellery boutique — bridal, festive & everyday pieces from Jaipur.", category: "Shopify",         tags: ["Jewelry", "Silver"],             color: "#0AFF9D", technology: "Shopify",     businessCategory: "E-Commerce" },
+  { id: 12, name: "Label Iris",             url: "https://labeliris.com",               description: "Made-to-order luxury prêt wear — contemporary co-ords, dresses & pant suits for women.", category: "Shopify",         tags: ["Fashion", "Designer"],           color: "#FF3CAC", technology: "Shopify",     businessCategory: "E-Commerce" },
+
+  // ── Automotive ──
+  { id: 13, name: "AutoNexus",              url: "https://autonexus.in",                description: "Premium car detailing, PPF & ceramic coating studio in Gurgaon — serving luxury cars.", category: "Web Design",      tags: ["Automotive", "Detailing"],       color: "#0AFF9D", technology: "WordPress",   businessCategory: "Automotive" },
+  { id: 14, name: "Detailing Bull",         url: "https://detailingbull.com",           description: "Professional car detailing services — ceramic coating, PPF and interior care.", category: "Web Design",      tags: ["Automotive", "Services"],        color: "#0AFF9D", technology: "WordPress",   businessCategory: "Automotive" },
+
+  // ── Hospitality ──
+  { id: 22, name: "Let's Blujam",           url: "https://letsblujam.com",              description: "Curated luxury holiday villa rentals in Goa — private pools, Airbnb-listed, ₹5K–15K/night.", category: "Web Design",      tags: ["Hospitality", "Goa", "Villas"],  color: "#FF3CAC", technology: "WordPress",   businessCategory: "Hospitality" },
+
+  // ── Healthcare ──
+  { id: 23, name: "Montrose Pet Clinic",    url: "https://montrosepetclinic.com",       description: "Full-service veterinary clinic in Beaumont, Alberta — built with Next.js for seamless bookings.", category: "Web Design",      tags: ["Healthcare", "Canada", "Vets"],  color: "#7B2FFF", technology: "Next.js",     businessCategory: "Healthcare" },
+
+  // ── Technology ──
+  { id: 15, name: "ShiftKey Labs",          url: "https://shiftkeylabs.ca",             description: "Canadian tech innovation lab — software development and digital solutions.", category: "Web Design",      tags: ["IT Services", "Canada"],         color: "#0AFF9D", technology: "WordPress",   businessCategory: "Technology" },
+  { id: 16, name: "SkillzRevo",             url: "https://skillzrevo.com",              description: "Ed-tech platform revolutionizing skill development with interactive learning.", category: "App Development", tags: ["Ed-Tech", "Platform"],           color: "#FF3CAC", technology: "React",       businessCategory: "Education" },
+
+  // ── Education ──
+  { id: 17, name: "Verma Driving School",   url: "https://vermadrivingschool.com.au",   description: "Australian driving school — professional driving lessons and license preparation.", category: "Web Design",      tags: ["Driving", "Australia"],          color: "#0AFF9D", technology: "WordPress",   businessCategory: "Education" },
+  { id: 18, name: "Craze Neurons",          url: "https://crazeneurons.com",            description: "Creative education platform — engaging learning experiences for curious minds.", category: "Web Design",      tags: ["Education", "Creative"],         color: "#0AFF9D", technology: "WordPress",   businessCategory: "Education" },
+
+  // ── Finance ──
+  { id: 19, name: "Fin-Trench",             url: "https://fin-trench.com",              description: "Financial services and consulting — smart investment strategies and planning.", category: "Web Design",      tags: ["Finance", "Consulting"],         color: "#0AFF9D", technology: "WordPress",   businessCategory: "Finance" },
+  { id: 20, name: "LedgerPrime",            url: "https://ledgerprime.in",              description: "Professional accounting and bookkeeping services for businesses.", category: "Web Design",      tags: ["Accounting", "Bookkeeping"],     color: "#0AFF9D", technology: "HTML/CSS",    businessCategory: "Finance" },
+  { id: 21, name: "Dollars Accounting",     url: "https://dollarsaccounting.com",       description: "Expert accounting solutions — tax filing, auditing and financial management.", category: "Web Design",      tags: ["Accounting", "Tax"],             color: "#0AFF9D", technology: "HTML/CSS",    businessCategory: "Finance" },
 ];
 
 const CASE_FILTERS  = ["All", "SEO", "PPC", "Social Media", "Web Design", "Content Marketing"];
@@ -67,11 +116,13 @@ export default function PortfolioClient() {
   const [cases, setCases]       = useState<PortfolioItem[]>([]);
   const [caseFilter, setCaseFilter] = useState("All");
   const [siteFilter, setSiteFilter] = useState("All");
+  const [bizFilter, setBizFilter]   = useState("All");
+  const [activeDevice, setActiveDevice] = useState<Record<number, "laptop" | "mobile">>({});
   const [tab, setTab]           = useState<"cases" | "websites">("cases");
   const [preview, setPreview]   = useState<WebsiteShowcase | null>(null);
   const [iframeLoaded, setIframeLoaded] = useState(false);
   const [iframeError, setIframeError]   = useState(false);
-  const [websites, setWebsites] = useState<WebsiteShowcase[]>(DEMO_WEBSITES);
+  const websites = DEMO_WEBSITES;
 
   useEffect(() => {
     const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "";
@@ -97,7 +148,13 @@ export default function PortfolioClient() {
   }, []);
 
   const filteredCases   = caseFilter === "All" ? cases : cases.filter((c) => c.category === caseFilter);
-  const filteredSites   = siteFilter === "All" ? websites : websites.filter((s) => s.category === siteFilter);
+  const filteredSites   = websites.filter((s) => {
+    if (siteFilter !== "All" && s.category !== siteFilter) return false;
+    if (bizFilter !== "All" && s.businessCategory !== bizFilter) return false;
+    return true;
+  });
+
+  const getDevice = (id: number) => activeDevice[id] || "laptop";
 
   const getCategoryColor = (cat: string) => CATEGORY_CONFIG[cat]?.color || "#0AFF9D";
   const getCategoryIcon  = (cat: string) => CATEGORY_CONFIG[cat]?.icon  || "🌐";
@@ -154,7 +211,7 @@ export default function PortfolioClient() {
                       <div className="case-card">
                         <div className="case-card__img" style={{ background: `linear-gradient(135deg, ${color}20, var(--color-bg-card))` }}>
                           {item.featured_image
-                            ? <img src={item.featured_image} alt={item.title} loading="lazy" />
+                            ? <Image src={item.featured_image} alt={item.title} width={400} height={300} sizes="(max-width: 768px) 100vw, 33vw" style={{ objectFit: "cover", width: "100%", height: "100%" }} unoptimized />
                             : <div className="case-card__icon" style={{ color }}>{icon}</div>
                           }
                           <span className="case-card__cat-badge" style={{ color, background: `${color}18`, borderColor: `${color}30` }}>
@@ -197,73 +254,116 @@ export default function PortfolioClient() {
       {tab === "websites" && (
         <section className="section-padding" style={{ background: "var(--color-bg)" }}>
           <div className="container">
-            {/* Category filter pills */}
-            <div className="pf-filters">
-              {SITE_FILTERS.filter(f => f === "All" || websites.some(w => w.category === f)).map((f) => (
-                <button key={f} className={`filter-btn ${f === siteFilter ? "active" : ""}`} onClick={() => setSiteFilter(f)}>
-                  {f !== "All" && <span>{getCategoryIcon(f)} </span>}
-                  {f}
-                </button>
-              ))}
+            {/* Filter rows */}
+            <div className="ws-filter-rows">
+              <div className="ws-filter-row">
+                <span className="ws-filter-label">Service</span>
+                <div className="pf-filters" style={{ marginBottom: 0 }}>
+                  {SITE_FILTERS.filter(f => f === "All" || websites.some(w => w.category === f)).map((f) => (
+                    <button key={f} className={`filter-btn ${f === siteFilter ? "active" : ""}`} onClick={() => setSiteFilter(f)}>
+                      {f !== "All" && <span>{getCategoryIcon(f)} </span>}{f}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="ws-filter-row">
+                <span className="ws-filter-label">Industry</span>
+                <div className="pf-filters" style={{ marginBottom: 0 }}>
+                  {BIZ_CATEGORIES.filter(f => f === "All" || websites.some(w => w.businessCategory === f)).map((f) => (
+                    <button key={f} className={`filter-btn ${f === bizFilter ? "active" : ""}`} onClick={() => setBizFilter(f)}>{f}</button>
+                  ))}
+                </div>
+              </div>
             </div>
 
-            {/* Category grouping display */}
-            <div className="site-grid">
-              {filteredSites.map((site, i) => {
-                const color = getCategoryColor(site.category);
-                const icon  = getCategoryIcon(site.category);
-                return (
-                  <motion.div key={site.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.07 }} className="site-card">
-                    {/* Browser mockup header */}
-                    <div className="site-card__browser-bar">
-                      <div className="site-card__dots">
-                        <span style={{ background: "#FF5F57" }} />
-                        <span style={{ background: "#FEBC2E" }} />
-                        <span style={{ background: "#28C840" }} />
-                      </div>
-                      <div className="site-card__url-bar">
-                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-                        {site.url.replace("https://", "")}
-                      </div>
-                    </div>
+            {/* Showcase grid */}
+            <div className="ws-grid">
+              <AnimatePresence>
+                {filteredSites.map((site, i) => {
+                  const color = getCategoryColor(site.category);
+                  const techConf = TECH_CONFIG[site.technology] || { color: "#888", icon: "?" };
+                  const device = getDevice(site.id);
+                  return (
+                    <motion.div key={site.id} layout initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.95 }} transition={{ delay: i * 0.08, duration: 0.5 }} className="ws-card">
 
-                    {/* Preview thumbnail — gradient placeholder */}
-                    <div className="site-card__preview" style={{ background: `linear-gradient(135deg, ${color}12, #0D0D2B, ${color}08)` }}>
-                      <div className="site-card__preview-icon" style={{ color }}>{icon}</div>
-                      <div className="site-card__preview-name">{site.name}</div>
-                    </div>
+                      {/* ── Device Preview Area ── */}
+                      <div className="ws-card__device-area">
+                        {/* Device switcher */}
+                        <div className="ws-device-switcher">
+                          {(["laptop", "mobile"] as const).map((d) => (
+                            <button key={d} className={`ws-device-btn ${device === d ? "ws-device-btn--active" : ""}`} onClick={() => setActiveDevice((p) => ({ ...p, [site.id]: d }))} title={d}>
+                              {d === "laptop" && <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg>}
+                              {d === "mobile" && <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18"/></svg>}
+                            </button>
+                          ))}
+                        </div>
 
-                    {/* Info */}
-                    <div className="site-card__body">
-                      <div className="site-card__top">
-                        <div>
+                        {/* Laptop frame */}
+                        {device === "laptop" && (
+                          <div className="ws-laptop">
+                            <div className="ws-laptop__screen">
+                              <div className="ws-laptop__bar">
+                                <div className="ws-laptop__dots"><span /><span /><span /></div>
+                                <div className="ws-laptop__url">{site.url.replace("https://", "")}</div>
+                              </div>
+                              <div className="ws-laptop__viewport">
+                                <iframe src={site.url} title={site.name} loading="lazy" sandbox="allow-scripts allow-same-origin" />
+                              </div>
+                            </div>
+                            <div className="ws-laptop__base" />
+                          </div>
+                        )}
+
+                        {/* Mobile frame */}
+                        {device === "mobile" && (
+                          <div className="ws-mobile">
+                            <div className="ws-mobile__notch" />
+                            <div className="ws-mobile__screen">
+                              <div className="ws-mobile__viewport">
+                                <iframe src={site.url} title={site.name} loading="lazy" sandbox="allow-scripts allow-same-origin" />
+                              </div>
+                            </div>
+                            <div className="ws-mobile__bar" />
+                          </div>
+                        )}
+                      </div>
+
+                      {/* ── Card Info ── */}
+                      <div className="ws-card__info">
+                        <div className="ws-card__badges">
+                          <span className="ws-tech-badge" style={{ background: `${techConf.color}18`, color: techConf.color, borderColor: `${techConf.color}35` }}>
+                            <span className="ws-tech-icon">{techConf.icon}</span> {site.technology}
+                          </span>
+                          <span className="ws-biz-badge">{site.businessCategory}</span>
                           <span className="site-cat-badge" style={{ color, background: `${color}15`, borderColor: `${color}30` }}>
-                            {icon} {site.category}
+                            {getCategoryIcon(site.category)} {site.category}
                           </span>
                         </div>
-                        <h3 className="site-card__name">{site.name}</h3>
-                        <p className="site-card__desc">{site.description}</p>
-                        <div className="site-card__tags">
+
+                        <h3 className="ws-card__name">{site.name}</h3>
+                        <p className="ws-card__desc">{site.description}</p>
+
+                        <div className="ws-card__tags">
                           {site.tags.map((t) => <span key={t} className="pf-tag">{t}</span>)}
                         </div>
-                      </div>
 
-                      <div className="site-card__actions">
-                        <button className="btn-preview" onClick={() => openPreview(site)}>
-                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                          Preview
-                        </button>
-                        <a href={site.url} target="_blank" rel="noopener noreferrer" className="btn-goto" style={{ borderColor: `${color}40`, color }}>
-                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                          Go to Website
-                        </a>
+                        <div className="ws-card__actions">
+                          <button className="ws-btn-detail" onClick={() => openPreview(site)}>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            View Details
+                          </button>
+                          <a href={site.url} target="_blank" rel="noopener noreferrer" className="ws-btn-visit" style={{ borderColor: `${color}40`, color }}>
+                            Visit Site
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                          </a>
+                        </div>
                       </div>
-                    </div>
-                  </motion.div>
-                );
-              })}
+                    </motion.div>
+                  );
+                })}
+              </AnimatePresence>
               {filteredSites.length === 0 && (
-                <div className="pf-empty">No websites in this category yet.</div>
+                <div className="pf-empty">No websites match your filters.</div>
               )}
             </div>
           </div>
@@ -301,11 +401,11 @@ export default function PortfolioClient() {
               {/* Iframe content */}
               <div className="preview-modal__body">
                 {!iframeLoaded && !iframeError && (
-                  <div className="preview-modal__loading">
-                    <div className="preview-spinner" />
-                    <p>Loading {preview.name}…</p>
-                    <span>Some websites restrict embedding. Click "Go to Website" to view fully.</span>
-                  </div>
+                    <div className="preview-modal__loading">
+                      <div className="preview-spinner" />
+                      <p>Loading {preview.name}…</p>
+                      <span>Some websites restrict embedding. Click &quot;Go to Website&quot; to view fully.</span>
+                    </div>
                 )}
                 {iframeError && (
                   <div className="preview-modal__blocked">
@@ -378,36 +478,67 @@ export default function PortfolioClient() {
         .case-card__cta { display:flex; align-items:center; gap:6px; font-size:0.78rem; font-weight:600; margin-top:auto; }
         .pf-tag { font-size:0.65rem; color:var(--color-text-muted); background:var(--color-bg); padding:0.15rem 0.45rem; border-radius:100px; border:1px solid var(--color-border); }
 
-        /* ── Website showcase grid ── */
-        .site-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1.25rem; }
-        .site-card { background:var(--color-bg-card); border:1px solid var(--color-border); border-radius:var(--radius-lg); overflow:hidden; transition:all 0.3s; display:flex; flex-direction:column; }
-        .site-card:hover { border-color:rgba(10,255,157,0.25); transform:translateY(-4px); box-shadow:0 16px 40px rgba(0,0,0,0.25); }
+        /* ── Website Showcase ── */
+        .ws-filter-rows { display:flex; flex-direction:column; gap:0.75rem; margin-bottom:2.5rem; }
+        .ws-filter-row { display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap; }
+        .ws-filter-label { font-size:0.65rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--color-text-muted); min-width:60px; }
 
-        /* Browser bar */
-        .site-card__browser-bar { display:flex; align-items:center; gap:8px; padding:8px 12px; background:rgba(255,255,255,0.03); border-bottom:1px solid var(--color-border); }
-        .site-card__dots { display:flex; gap:5px; flex-shrink:0; }
-        .site-card__dots span { width:9px; height:9px; border-radius:50%; display:block; cursor:pointer; }
-        .site-card__url-bar { flex:1; display:flex; align-items:center; gap:5px; background:rgba(255,255,255,0.04); border-radius:5px; padding:3px 8px; font-size:0.62rem; color:#5A5A7A; font-family:var(--font-mono); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .ws-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1.75rem; }
+        .ws-card { background:var(--color-bg-card); border:1px solid var(--color-border); border-radius:var(--radius-xl); overflow:hidden; transition:all 0.4s cubic-bezier(0.25,0.46,0.45,0.94); display:flex; flex-direction:column; }
+        .ws-card:hover { border-color:rgba(10,255,157,0.3); transform:translateY(-6px); box-shadow:0 24px 60px rgba(0,0,0,0.35),0 0 30px rgba(10,255,157,0.05); }
 
-        /* Preview area */
-        .site-card__preview { height:120px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; position:relative; }
-        .site-card__preview-icon { font-size:2rem; filter:drop-shadow(0 0 12px currentColor); }
-        .site-card__preview-name { font-size:0.8rem; font-weight:700; color:rgba(255,255,255,0.5); }
+        /* Device area */
+        .ws-card__device-area { position:relative; padding:2rem 2rem 0.5rem; display:flex; align-items:center; justify-content:center; background:linear-gradient(180deg,rgba(10,255,157,0.03) 0%,transparent 60%); min-height:260px; }
 
-        /* Card body */
-        .site-card__body { padding:1rem; display:flex; flex-direction:column; gap:0.75rem; flex:1; }
-        .site-card__top { display:flex; flex-direction:column; gap:0.5rem; flex:1; }
+        /* Device switcher */
+        .ws-device-switcher { position:absolute; top:0.75rem; right:0.75rem; display:flex; gap:2px; background:rgba(0,0,0,0.3); border-radius:8px; padding:3px; z-index:5; backdrop-filter:blur(8px); }
+        .ws-device-btn { background:transparent; border:none; cursor:pointer; color:var(--color-text-muted); padding:5px 8px; border-radius:6px; transition:all 0.2s; display:flex; align-items:center; }
+        .ws-device-btn--active { background:rgba(10,255,157,0.15); color:#0AFF9D; }
+        .ws-device-btn:hover:not(.ws-device-btn--active) { color:var(--color-text-primary); }
+
+        /* ── Laptop Mockup ── */
+        .ws-laptop { width:100%; max-width:420px; }
+        .ws-laptop__screen { border:2px solid #333; border-bottom:none; border-radius:10px 10px 0 0; overflow:hidden; background:#111; }
+        .ws-laptop__bar { display:flex; align-items:center; gap:8px; padding:6px 10px; background:#1a1a1a; border-bottom:1px solid #2a2a2a; }
+        .ws-laptop__dots { display:flex; gap:4px; }
+        .ws-laptop__dots span { width:7px; height:7px; border-radius:50%; background:#333; }
+        .ws-laptop__dots span:nth-child(1) { background:#FF5F57; }
+        .ws-laptop__dots span:nth-child(2) { background:#FEBC2E; }
+        .ws-laptop__dots span:nth-child(3) { background:#28C840; }
+        .ws-laptop__url { flex:1; font-size:0.55rem; color:#666; font-family:var(--font-mono); background:#111; padding:2px 8px; border-radius:4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+        .ws-laptop__viewport { position:relative; width:100%; height:200px; overflow:hidden; }
+        .ws-laptop__viewport iframe { position:absolute; top:0; left:0; width:1280px; height:900px; transform:scale(0.328); transform-origin:0 0; border:none; pointer-events:none; animation:wsScroll 12s ease-in-out infinite alternate; }
+        .ws-laptop__base { height:14px; background:linear-gradient(180deg,#2a2a2a,#1a1a1a); border-radius:0 0 4px 4px; border:2px solid #333; border-top:1px solid #444; position:relative; }
+        .ws-laptop__base::before { content:""; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:60px; height:4px; background:#444; border-radius:4px; }
+
+        /* ── Mobile Mockup ── */
+        .ws-mobile { width:120px; }
+        .ws-mobile__notch { width:50px; height:5px; background:#222; border-radius:0 0 8px 8px; margin:0 auto; position:relative; z-index:2; }
+        .ws-mobile__screen { border:3px solid #333; border-radius:18px; overflow:hidden; background:#111; }
+        .ws-mobile__viewport { position:relative; width:100%; height:210px; overflow:hidden; }
+        .ws-mobile__viewport iframe { position:absolute; top:0; left:0; width:375px; height:812px; transform:scale(0.305); transform-origin:0 0; border:none; pointer-events:none; animation:wsScroll 10s ease-in-out infinite alternate; }
+        .ws-mobile__bar { width:40px; height:4px; background:#444; border-radius:4px; margin:6px auto; }
+
+        /* Scroll animation for iframes */
+        @keyframes wsScroll { 0% { transform-origin:0 0; } 30% { transform-origin:0 0; } 100% { transform-origin:0 100%; } }
+
+        /* ── Card Info ── */
+        .ws-card__info { padding:1.25rem 1.5rem 1.5rem; display:flex; flex-direction:column; gap:0.625rem; flex:1; }
+        .ws-card__badges { display:flex; gap:0.4rem; flex-wrap:wrap; align-items:center; }
+        .ws-tech-badge { display:inline-flex; align-items:center; gap:4px; font-size:0.62rem; font-weight:700; padding:0.2rem 0.6rem; border-radius:100px; border:1px solid; letter-spacing:0.03em; }
+        .ws-tech-icon { font-family:var(--font-mono); font-size:0.6rem; font-weight:800; }
+        .ws-biz-badge { font-size:0.62rem; font-weight:600; color:var(--color-text-muted); background:var(--color-bg); padding:0.2rem 0.6rem; border-radius:100px; border:1px solid var(--color-border); }
         .site-cat-badge { display:inline-flex; align-items:center; gap:4px; font-size:0.62rem; font-weight:700; text-transform:uppercase; padding:0.18rem 0.5rem; border-radius:100px; border:1px solid; letter-spacing:0.05em; }
-        .site-card__name { font-size:0.9rem; font-weight:700; color:var(--color-text-primary); }
-        .site-card__desc { font-size:0.75rem; color:var(--color-text-secondary); line-height:1.55; flex:1; }
-        .site-card__tags { display:flex; gap:0.3rem; flex-wrap:wrap; }
+        .ws-card__name { font-size:1.1rem; font-weight:800; color:var(--color-text-primary); }
+        .ws-card__desc { font-size:0.82rem; color:var(--color-text-secondary); line-height:1.6; }
+        .ws-card__tags { display:flex; gap:0.3rem; flex-wrap:wrap; }
 
-        /* Site actions */
-        .site-card__actions { display:flex; gap:0.5rem; margin-top:auto; }
-        .btn-preview { flex:1; display:flex; align-items:center; justify-content:center; gap:6px; padding:0.45rem 0.75rem; background:rgba(255,255,255,0.05); border:1px solid var(--color-border); border-radius:var(--radius-md); color:var(--color-text-secondary); font-size:0.75rem; font-weight:600; cursor:pointer; font-family:inherit; transition:all 0.2s; }
-        .btn-preview:hover { background:rgba(10,255,157,0.08); border-color:rgba(10,255,157,0.3); color:#0AFF9D; }
-        .btn-goto { flex:1; display:flex; align-items:center; justify-content:center; gap:6px; padding:0.45rem 0.75rem; background:transparent; border:1px solid; border-radius:var(--radius-md); font-size:0.75rem; font-weight:600; cursor:pointer; text-decoration:none; transition:all 0.2s; white-space:nowrap; }
-        .btn-goto:hover { opacity:0.8; transform:translateY(-1px); }
+        /* Actions */
+        .ws-card__actions { display:flex; gap:0.6rem; margin-top:auto; padding-top:0.75rem; }
+        .ws-btn-detail { flex:1; display:flex; align-items:center; justify-content:center; gap:6px; padding:0.55rem 1rem; background:rgba(10,255,157,0.08); border:1px solid rgba(10,255,157,0.25); border-radius:var(--radius-md); color:#0AFF9D; font-size:0.8rem; font-weight:600; cursor:pointer; font-family:inherit; transition:all 0.2s; }
+        .ws-btn-detail:hover { background:rgba(10,255,157,0.15); border-color:rgba(10,255,157,0.4); transform:translateY(-1px); }
+        .ws-btn-visit { flex:1; display:flex; align-items:center; justify-content:center; gap:6px; padding:0.55rem 1rem; background:transparent; border:1px solid; border-radius:var(--radius-md); font-size:0.8rem; font-weight:600; cursor:pointer; text-decoration:none; transition:all 0.2s; white-space:nowrap; }
+        .ws-btn-visit:hover { opacity:0.8; transform:translateY(-1px); }
 
         /* ── Preview modal ── */
         .preview-modal { position:fixed; inset:0; background:rgba(0,0,0,0.85); backdrop-filter:blur(8px); z-index:2000; display:flex; align-items:center; justify-content:center; padding:1rem; }
@@ -436,17 +567,21 @@ export default function PortfolioClient() {
         .pf-empty { grid-column:1/-1; text-align:center; padding:4rem; color:var(--color-text-secondary); font-size:0.9rem; }
 
         /* ── Responsive ── */
-        @media(max-width:1100px) { .site-grid { grid-template-columns:repeat(3,1fr); } }
+        @media(max-width:1100px) { .ws-grid { grid-template-columns:1fr; max-width:600px; } }
         @media(max-width:900px) {
           .case-grid { grid-template-columns:repeat(2,1fr); }
-          .site-grid { grid-template-columns:repeat(2,1fr); }
+          .ws-grid { grid-template-columns:1fr; }
+          .ws-card__device-area { min-height:220px; padding:1.5rem 1rem 0.5rem; }
         }
         @media(max-width:600px) {
           .case-grid { grid-template-columns:1fr; }
-          .site-grid { grid-template-columns:1fr; }
+          .ws-grid { grid-template-columns:1fr; }
           .pf-hero__title { font-size:clamp(1.75rem,7vw,2.4rem); }
           .pf-tabs { gap:0.4rem; }
           .pf-tab { font-size:0.8rem; padding:0.5rem 1rem; }
+          .ws-filter-row { flex-direction:column; align-items:flex-start; gap:0.4rem; }
+          .ws-card__info { padding:1rem; }
+          .ws-laptop__viewport { height:160px; }
           .preview-modal { padding:0.5rem; }
           .preview-modal__panel { max-height:96vh; border-radius:var(--radius-lg); }
           .preview-iframe { min-height:360px; }

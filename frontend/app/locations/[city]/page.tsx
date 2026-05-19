@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!data) return { title: "Location Not Found" };
 
   return {
-    title: `${data.heroHeadline} | TechGeekStudio`,
+    title: `Digital Marketing Agency ${data.name} | SEO & PPC | TechGeekStudio`,
     description: `${data.heroSubline} Trusted by businesses in ${data.name}. Get a free digital marketing consultation today.`,
     keywords: [
       `digital marketing agency ${data.name}`,
@@ -34,7 +34,25 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: `Digital Marketing Agency in ${data.name} | TechGeekStudio`,
       description: data.heroSubline,
+      url: `https://techgeekstudio.com/locations/${data.slug}`,
+      images: [
+        {
+          url: "https://techgeekstudio.com/og/home.png",
+          width: 1200,
+          height: 630,
+          alt: `Digital Marketing Agency in ${data.name}`,
+        },
+      ],
       type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `Digital Marketing Agency in ${data.name} | TechGeekStudio`,
+      description: data.heroSubline,
+      images: ["https://techgeekstudio.com/og/home.png"],
+    },
+    alternates: {
+      canonical: `https://techgeekstudio.com/locations/${data.slug}`,
     },
   };
 }
@@ -47,11 +65,23 @@ export default async function LocationPage({ params }: Props) {
   const schema = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
+    "@id": `https://techgeekstudio.com/locations/${data.slug}#professionalservice`,
     name: "TechGeekStudio",
     url: `https://techgeekstudio.com/locations/${data.slug}`,
-    telephone: "+91-XXXXXXXXXX",
+    telephone: "+91-93542-23369",
     email: "hello@techgeekstudio.com",
     description: data.heroSubline,
+    serviceType: `Digital Marketing Services in ${data.name}`,
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: data.lat,
+      longitude: data.lng,
+    },
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: data.name,
+      addressCountry: data.countryCode,
+    },
     areaServed: [
       { "@type": "City", name: data.name },
       { "@type": "Country", name: data.country },
@@ -66,6 +96,25 @@ export default async function LocationPage({ params }: Props) {
     },
   };
 
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: `Digital Marketing Services in ${data.name}`,
+    description: data.heroSubline,
+    serviceType: "Digital Marketing",
+    areaServed: {
+      "@type": "City",
+      name: data.name,
+    },
+    provider: {
+      "@type": "Organization",
+      "@id": "https://techgeekstudio.com/#organization",
+      name: "TechGeekStudio",
+      url: "https://techgeekstudio.com",
+    },
+    url: `https://techgeekstudio.com/locations/${data.slug}`,
+  };
+
   const regionColors: Record<string, string> = {
     india: "#0AFF9D",
     "middle-east": "#7B2FFF",
@@ -75,11 +124,47 @@ export default async function LocationPage({ params }: Props) {
   };
   const accentColor = regionColors[data.region] || "#0AFF9D";
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://techgeekstudio.com" },
+      { "@type": "ListItem", position: 2, name: "Locations", item: "https://techgeekstudio.com/locations" },
+      { "@type": "ListItem", position: 3, name: data.name, item: `https://techgeekstudio.com/locations/${data.slug}` },
+    ],
+  };
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: (data.faqs ?? [
+      { question: `How does TechGeekStudio help businesses in ${data.name}?`, answer: `We provide full-stack digital marketing services tailored to the ${data.name} market including SEO, PPC, social media, and web design.` },
+      { question: `What digital marketing services do you offer in ${data.name}?`, answer: `We offer SEO, Google Ads & PPC, Social Media Marketing, Web Design & Development, Content Marketing, Graphic Design, and AI-powered marketing automation in ${data.name}.` },
+      { question: `How much does digital marketing cost for ${data.name} businesses?`, answer: `Our pricing starts from ₹15,000/month for starter packages. Contact us for a custom quote tailored to your ${data.name} business.` },
+    ]).map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
       {/* ─── HERO ─────────────────────────────────────────────────────────────── */}
@@ -191,6 +276,76 @@ export default async function LocationPage({ params }: Props) {
         </div>
       </section>
 
+      {((data.growthMoves && data.growthMoves.length > 0) || (data.localChallenges && data.localChallenges.length > 0) || (data.commercialHubs && data.commercialHubs.length > 0)) && (
+        <section
+          style={{
+            background: "var(--color-bg-dark)",
+            padding: "clamp(60px,8vw,100px) 0",
+            borderTop: "1px solid var(--color-border)",
+          }}
+        >
+          <div className="container">
+            <span className="section-label">Local Growth Strategy</span>
+            <h2 style={{ fontSize: "clamp(1.75rem,3.5vw,2.5rem)", fontWeight: 800, margin: "1rem 0 2.5rem", maxWidth: 760 }}>
+              What it really takes to grow in <span style={{ color: accentColor }}>{data.name}</span>
+            </h2>
+
+            {data.growthMoves && data.growthMoves.length > 0 && (
+              <div className="loc-ops-grid" style={{ marginBottom: data.localChallenges?.length ? "2rem" : "0" }}>
+                {data.growthMoves.map((move) => (
+                  <div key={move.title} className="loc-ops-card">
+                    <div style={{ fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: accentColor, marginBottom: "0.75rem" }}>
+                      Growth Move
+                    </div>
+                    <h3 style={{ fontSize: "1rem", fontWeight: 700, marginBottom: "0.75rem" }}>{move.title}</h3>
+                    <p style={{ color: "var(--color-text-secondary)", lineHeight: 1.7, margin: 0 }}>{move.description}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {data.localChallenges && data.localChallenges.length > 0 && (
+              <div className="loc-ops-grid">
+                {data.localChallenges.map((challenge) => (
+                  <div key={challenge.title} className="loc-ops-card" style={{ borderColor: `${accentColor}18` }}>
+                    <div style={{ fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--color-text-muted)", marginBottom: "0.75rem" }}>
+                      Common Challenge
+                    </div>
+                    <h3 style={{ fontSize: "1rem", fontWeight: 700, marginBottom: "0.75rem" }}>{challenge.title}</h3>
+                    <p style={{ color: "var(--color-text-secondary)", lineHeight: 1.7, margin: 0 }}>{challenge.description}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {data.commercialHubs && data.commercialHubs.length > 0 && (
+              <div style={{ marginTop: "2rem" }}>
+                <div style={{ fontSize: "0.85rem", fontWeight: 700, color: "var(--color-text-primary)", marginBottom: "1rem" }}>
+                  Commercial hubs and buyer pockets we map messaging around
+                </div>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
+                  {data.commercialHubs.map((hub) => (
+                    <span
+                      key={hub}
+                      style={{
+                        padding: "8px 16px",
+                        borderRadius: "999px",
+                        border: `1px solid ${accentColor}25`,
+                        background: `${accentColor}08`,
+                        color: "var(--color-text-secondary)",
+                        fontSize: "0.85rem",
+                      }}
+                    >
+                      {hub}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
       {/* ─── MARKET INSIGHT ──────────────────────────────────────────────────── */}
       <section
         style={{
@@ -237,6 +392,47 @@ export default async function LocationPage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      {data.relatedLinks && data.relatedLinks.length > 0 && (
+        <section
+          style={{
+            background: "var(--color-bg-card)",
+            padding: "clamp(48px,7vw,72px) 0",
+            borderTop: "1px solid var(--color-border)",
+            borderBottom: "1px solid var(--color-border)",
+          }}
+        >
+          <div className="container">
+            <span className="section-label">Next Best Step</span>
+            <h2 style={{ fontSize: "clamp(1.5rem,3vw,2.1rem)", fontWeight: 800, margin: "1rem 0 1.5rem", maxWidth: 620 }}>
+              Continue your {data.name} growth research
+            </h2>
+            <div style={{ display: "grid", gap: "1rem" }}>
+              {data.relatedLinks.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: "1rem",
+                    padding: "1rem 1.25rem",
+                    borderRadius: "var(--radius-lg)",
+                    border: `1px solid ${accentColor}22`,
+                    background: `${accentColor}08`,
+                    textDecoration: "none",
+                    color: "var(--color-text-primary)",
+                  }}
+                >
+                  <span style={{ fontWeight: 600 }}>{item.label}</span>
+                  <span style={{ color: accentColor }}>Open →</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ─── SERVICES ──────────────────────────────────────────────────────────── */}
       <section
@@ -423,7 +619,7 @@ export default async function LocationPage({ params }: Props) {
 
       {/* ─── FAQ ───────────────────────────────────────────────────────────────── */}
       <FAQSection
-        faqs={[
+        faqs={data.faqs ?? [
           { question: `How does TechGeekStudio help businesses in ${data.name}?`, answer: `We provide full-stack digital marketing services tailored to the ${data.name} market — including SEO targeting ${data.name}-specific keywords, PPC campaigns optimized for ${data.currency} ad spend, social media strategies aligned with ${data.name}'s audience culture, and web design built for local conversion patterns. ${data.whyUs}` },
           { question: `Do you have clients in ${data.name}?`, answer: `Yes, we have worked with ${data.stats[0].value} ${data.name} clients across multiple industries including ${data.industries.slice(0, 3).join(", ")}. Our ${data.name} results include ${data.stats[1].value} campaign ROI and ${data.stats[2].value} traffic growth.` },
           { question: `What digital marketing services do you offer in ${data.name}?`, answer: `We offer all core digital marketing services in ${data.name}: SEO, Google Ads & PPC, Social Media Marketing (${data.services.slice(0, 2).map(s => s.name).join(", ")}), Web Design & Development, Content Marketing, Graphic Design, and AI-powered marketing automation.` },
@@ -454,8 +650,20 @@ export default async function LocationPage({ params }: Props) {
           transform: translateY(-3px);
           box-shadow: 0 12px 32px rgba(0,0,0,0.2);
         }
+        .loc-ops-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+          gap: 1rem;
+        }
+        .loc-ops-card {
+          padding: 1.5rem;
+          border-radius: var(--radius-lg);
+          border: 1px solid var(--color-border);
+          background: var(--color-bg-card);
+        }
         @media (max-width: 768px) {
           .loc-services-grid { grid-template-columns: 1fr; }
+          .loc-ops-grid { grid-template-columns: 1fr; }
         }
       `}</style>
     </>

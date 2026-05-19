@@ -3,10 +3,22 @@ import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate"
 import FAQSection from "@/components/sections/FAQSection";
 
 export const metadata: Metadata = {
-  title: "Graphic Design Services India | Brand Identity & Visual Design", // template adds brand
-  description: "Professional graphic design services — logos, brand identity, social media graphics, UI mockups, print design & more. AI-assisted creative design for businesses.",
+  title: "Graphic Design Services India | Brand & Creative", // template adds brand
+  description: "Logo design, brand identity, social media creatives, pitch decks and ad creatives. Consistent visuals that build brand recognition and drive engagement.",
   keywords: ["graphic design India", "logo design agency", "brand identity design", "social media graphic design", "creative design agency India"],
   alternates: { canonical: "https://techgeekstudio.com/services/graphic-design" },
+  openGraph: {
+    title: "Graphic Design Services India | Brand & Creative | TechGeekStudio",
+    description: "Logo design, brand identity, social media creatives, pitch decks and ad creatives. Consistent visuals that build brand recognition and drive engagement.",
+    url: "https://techgeekstudio.com/services/graphic-design",
+    images: [{ url: "https://techgeekstudio.com/og/graphic-design.png", width: 1200, height: 630, alt: "TechGeekStudio Graphic Design" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Graphic Design Services India | Brand & Creative | TechGeekStudio",
+    description: "Logo design, brand identity, social media creatives, pitch decks and ad creatives. Consistent visuals that build brand recognition.",
+    images: ["https://techgeekstudio.com/og/graphic-design.png"],
+  },
 };
 
 const serviceJsonLd = {
@@ -31,16 +43,17 @@ const breadcrumbJsonLd = {
 };
 
 const data = {
+  hideSchemas: true,
   color: "#FF3CAC",
   badge: "Graphic Design",
   title: "Design That",
   titleHighlight: "Speaks Before You Do.",
   subtitle:
-    "From logos that command respect to social media graphics that stop the scroll — we craft visual identities that make your brand unforgettable and your competition irrelevant.",
+    "From logos to social media graphics, we craft visual identities and creative systems that make your brand easier to recognize and trust.",
   heroStats: [
-    { value: "500+", label: "Designs Delivered" },
-    { value: "2 Days", label: "Avg. Turnaround" },
-    { value: "100%", label: "Revision Flexibility" },
+    { value: "Brand", label: "Identity Systems" },
+    { value: "Social", label: "Creative Formats" },
+    { value: "Ads", label: "Campaign Assets" },
   ],
   services: [
     {
@@ -79,7 +92,7 @@ const data = {
   process: [
     { step: "01", title: "Brief & Discovery", desc: "We learn your brand, audience, goals, and preferences through a structured design brief." },
     { step: "02", title: "Concept Development", desc: "2–3 initial concepts with different directions so you can see the possibilities before committing." },
-    { step: "03", title: "Refinement", desc: "Unlimited feedback rounds until the design is exactly what you envisioned — no shortcuts." },
+    { step: "03", title: "Refinement", desc: "Structured feedback rounds to refine the design until it matches the agreed direction." },
     { step: "04", title: "Final Delivery", desc: "Production-ready files in all formats: PNG, SVG, PDF, AI, EPS — ready for web, print, and social." },
   ],
   faq: [],

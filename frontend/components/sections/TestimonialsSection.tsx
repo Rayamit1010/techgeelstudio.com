@@ -1,281 +1,351 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+
+import { motion } from "framer-motion";
+import { useState } from "react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const testimonials = [
   {
-    name: "Sarah Chen",
+    name: "Nitin Sharma",
+    role: "Co-Founder",
+    company: "Bloom Organics",
+    sector: "D2C / Skincare",
+    quote:
+      "TechGeekStudio rebuilt our entire digital funnel — SEO, WhatsApp automation, and a custom CRM. Revenue tripled in 8 months and our support team went from drowning in tickets to handling almost nothing manually.",
+    result: "3× revenue in 8 months",
+    avatar: "N",
+    accent: "#0AFF9D",
+  },
+  {
+    name: "Priya Mehta",
+    role: "Marketing Head",
+    company: "UrbanNest Properties",
+    sector: "Real Estate",
+    quote:
+      "Our cost-per-lead dropped from ₹4,200 to under ₹700 after they restructured our Google Ads campaigns and landing pages. The AI lead scoring alone saves my team 20 hours every week.",
+    result: "CPL ₹4,200 → ₹680",
+    avatar: "P",
+    accent: "#7B2FFF",
+  },
+  {
+    name: "Ravi Kumar",
+    role: "CEO",
+    company: "FlowDesk SaaS",
+    sector: "B2B SaaS",
+    quote:
+      "We went from 40 MQLs a month to over 300 in under 6 months. They didn't just run ads — they fixed our onboarding, built an AI retention engine, and now we actually know what's working.",
+    result: "7.5× MQL growth",
+    avatar: "R",
+    accent: "#FF3CAC",
+  },
+  {
+    name: "Sunita Patel",
+    role: "Director",
+    company: "Horizon Edutech",
+    sector: "EdTech",
+    quote:
+      "I was skeptical at first. The SEO content strategy alone added 12,000 monthly organic visitors in 4 months. The team is data-first and doesn't waste your time with vanity metrics.",
+    result: "+12,000 organic visitors / month",
+    avatar: "S",
+    accent: "#0AFF9D",
+  },
+  {
+    name: "Arjun Desai",
     role: "CMO",
-    company: "MedCore Health",
-    avatar: "SC",
-    color: "#0AFF9D",
-    rating: 5,
-    quote: "TechGeekStudio tripled our organic traffic in 4 months. But what impressed me most was the transparency — real-time dashboards, weekly calls, honest reporting. They became an extension of our marketing team.",
-    results: "+340% Organic Traffic",
+    company: "PrimeLogistics.in",
+    sector: "Logistics / B2B",
+    quote:
+      "We'd tried two agencies before. TechGeekStudio was different — they started with a full audit, fixed our tracking first, then ran paid. Our ROAS went from 1.8 to 6.4 within 90 days.",
+    result: "ROAS 1.8 → 6.4",
+    avatar: "A",
+    accent: "#7B2FFF",
   },
   {
-    name: "James Okafor",
-    role: "Founder & CEO",
-    company: "ShopElite",
-    avatar: "JO",
-    color: "#7B2FFF",
-    rating: 5,
-    quote: "We were burning $50K/month on Google Ads with a 2x ROAS. Within 60 days they got us to 12x. The AI-powered bid strategy they implemented is something I've never seen another agency do.",
-    results: "12.4x ROAS Achieved",
-  },
-  {
-    name: "Priya Sharma",
-    role: "Head of Growth",
-    company: "Lumiere Beauty",
-    avatar: "PS",
-    color: "#FF3CAC",
-    rating: 5,
-    quote: "Social media went from being our most frustrating channel to our highest-converting one. 190x follower growth sounds unbelievable until you see the revenue attribution. $4.2M in 18 months.",
-    results: "$4.2M Social Revenue",
-  },
-  {
-    name: "Marcus Webb",
-    role: "Director of Marketing",
-    company: "LegalEdge Group",
-    avatar: "MW",
-    color: "#0AFF9D",
-    rating: 5,
-    quote: "In a hyper-competitive legal market, ranking for anything meaningful felt impossible. TechGeekStudio's content strategy put us on page 1 for 200+ high-intent keywords. Case inquiries are up 280%.",
-    results: "+280% Case Inquiries",
-  },
-  {
-    name: "Emma Rodriguez",
-    role: "VP Marketing",
-    company: "TechFlow SaaS",
-    avatar: "ER",
-    color: "#7B2FFF",
-    rating: 5,
-    quote: "Switched from a top-tier agency that charged 3x the price. TechGeekStudio delivers more insights, better results, and actually understands SaaS metrics. Best marketing decision we've made.",
-    results: "-61% Customer Acquisition Cost",
+    name: "Deepika Rao",
+    role: "Founder",
+    company: "MindfulMoves Studio",
+    sector: "Wellness / D2C",
+    quote:
+      "From near-zero to ₹18L/month in 5 months. The combination of content SEO, Instagram strategy, and automated WhatsApp follow-ups is genuinely what got us there.",
+    result: "₹0 → ₹18L/month revenue",
+    avatar: "D",
+    accent: "#FF3CAC",
   },
 ];
 
-function StarRating({ count }: { count: number }) {
-  return (
-    <div style={{ display: "flex", gap: "0.2rem" }}>
-      {Array.from({ length: count }).map((_, i) => (
-        <svg key={i} width="16" height="16" viewBox="0 0 24 24" fill="#FFB800" stroke="none">
-          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-        </svg>
-      ))}
-    </div>
-  );
-}
+const STARS = "★★★★★";
 
 export default function TestimonialsSection() {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
   const [active, setActive] = useState(0);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const resetTimer = () => {
-    if (timerRef.current) clearInterval(timerRef.current);
-    timerRef.current = setInterval(() => {
-      setActive((prev) => (prev + 1) % testimonials.length);
-    }, 5000);
-  };
-
-  useEffect(() => {
-    resetTimer();
-    return () => { if (timerRef.current) clearInterval(timerRef.current); };
-  }, []);
-
-  const handleNav = (i: number) => {
-    setActive(i);
-    resetTimer();
-  };
-
-  const t = testimonials[active];
+  const prev = () => setActive((i) => (i - 1 + testimonials.length) % testimonials.length);
+  const next = () => setActive((i) => (i + 1) % testimonials.length);
 
   return (
     <section
-      className="section-padding"
+      className="section-padding tst-section"
       ref={ref as React.RefObject<HTMLElement>}
-      style={{ background: "var(--color-bg)" }}
     >
       <div className="container">
+        {/* Header */}
         <motion.div
-          className="section-center-header"
+          className="tst-header"
           initial={{ opacity: 0, y: 30 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
         >
-          <span className="section-label">Client Stories</span>
-          <h2>Don&apos;t Take Our Word <span className="gradient-text-mint">For It</span></h2>
-          <p className="section-subtitle">Real results from real businesses. Every number is verified.</p>
+          <span className="section-label">Client Results</span>
+          <h2>
+            What Clients Say After{" "}
+            <span className="gradient-text-mint">Working With Us</span>
+          </h2>
+          <p className="tst-subtitle">
+            Real outcomes from real campaigns. No inflated metrics, no cherry-picked exceptions.
+          </p>
         </motion.div>
 
+        {/* Featured testimonial */}
         <motion.div
-          className="testimonials-container"
-          initial={{ opacity: 0, y: 40 }}
+          className="tst-featured"
+          initial={{ opacity: 0, y: 24 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.2, duration: 0.6 }}
+          transition={{ delay: 0.15, duration: 0.5 }}
+          key={active}
         >
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={active}
-              className="testimonial-main"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.4 }}
-            >
-              <div className="testimonial-quote-mark" style={{ color: t.color }}>&ldquo;</div>
-              <p className="testimonial-text">{t.quote}</p>
-              <div className="testimonial-result" style={{ color: t.color, borderColor: `${t.color}40`, background: `${t.color}10` }}>
-                {t.results}
-              </div>
-              <div className="testimonial-author">
-                <div className="author-avatar" style={{ background: `${t.color}20`, color: t.color }}>
-                  {t.avatar}
-                </div>
-                <div>
-                  <div className="author-name">{t.name}</div>
-                  <div className="author-role">{t.role} at {t.company}</div>
-                  <StarRating count={t.rating} />
-                </div>
-              </div>
-            </motion.div>
-          </AnimatePresence>
+          <div className="tst-featured__quote-mark" aria-hidden="true">"</div>
 
-          {/* Navigation dots + sidebar avatars */}
-          <div className="testimonials-nav">
-            {testimonials.map((test, i) => (
-              <button
-                key={i}
-                className={`nav-item ${i === active ? "active" : ""}`}
-                onClick={() => handleNav(i)}
-                style={i === active ? { borderColor: test.color } : {}}
+          <p className="tst-featured__text">
+            {testimonials[active].quote}
+          </p>
+
+          <div className="tst-featured__footer">
+            <div className="tst-featured__author">
+              <div
+                className="tst-avatar tst-avatar--lg"
+                style={{ background: testimonials[active].accent, color: "#050510" }}
               >
-                <div className="nav-avatar" style={i === active ? { background: `${test.color}20`, color: test.color } : {}}>
-                  {test.avatar}
+                {testimonials[active].avatar}
+              </div>
+              <div>
+                <div className="tst-author-name">{testimonials[active].name}</div>
+                <div className="tst-author-role">
+                  {testimonials[active].role}, {testimonials[active].company}
+                  <span
+                    className="tst-sector-tag"
+                    style={{ borderColor: `${testimonials[active].accent}40`, color: testimonials[active].accent }}
+                  >
+                    {testimonials[active].sector}
+                  </span>
                 </div>
-                <div className="nav-info">
-                  <div className="nav-name">{test.name}</div>
-                  <div className="nav-company">{test.company}</div>
-                </div>
-                {i === active && <div className="nav-indicator" style={{ background: test.color }} />}
-              </button>
-            ))}
+              </div>
+            </div>
+
+            <div className="tst-featured__result" style={{ borderColor: `${testimonials[active].accent}30` }}>
+              <div className="tst-stars">{STARS}</div>
+              <div
+                className="tst-result-value"
+                style={{ color: testimonials[active].accent }}
+              >
+                {testimonials[active].result}
+              </div>
+            </div>
           </div>
+
+          {/* Navigation */}
+          <div className="tst-nav">
+            <button className="tst-nav__btn" onClick={prev} aria-label="Previous testimonial">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M10 12L6 8l4-4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </button>
+            <div className="tst-dots">
+              {testimonials.map((_, i) => (
+                <button
+                  key={i}
+                  className={`tst-dot ${i === active ? "tst-dot--active" : ""}`}
+                  onClick={() => setActive(i)}
+                  aria-label={`Go to testimonial ${i + 1}`}
+                  style={i === active ? { background: testimonials[active].accent } : {}}
+                />
+              ))}
+            </div>
+            <button className="tst-nav__btn" onClick={next} aria-label="Next testimonial">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M6 4l4 4-4 4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </motion.div>
+
+        {/* Thumbnail row */}
+        <motion.div
+          className="tst-thumbs"
+          initial={{ opacity: 0, y: 20 }}
+          animate={isVisible ? { opacity: 1, y: 0 } : {}}
+          transition={{ delay: 0.3, duration: 0.5 }}
+        >
+          {testimonials.map((t, i) => (
+            <button
+              key={t.name}
+              className={`tst-thumb ${i === active ? "tst-thumb--active" : ""}`}
+              onClick={() => setActive(i)}
+              style={i === active ? { borderColor: t.accent, background: `${t.accent}0D` } : {}}
+            >
+              <div
+                className="tst-avatar tst-avatar--sm"
+                style={{ background: t.accent, color: "#050510" }}
+              >
+                {t.avatar}
+              </div>
+              <div className="tst-thumb__body">
+                <div className="tst-thumb__name">{t.name}</div>
+                <div className="tst-thumb__company">{t.company}</div>
+              </div>
+            </button>
+          ))}
         </motion.div>
       </div>
 
       <style>{`
-        .section-center-header { text-align: center; margin-bottom: 4rem; }
-        .section-subtitle { color: var(--color-text-secondary); max-width: 500px; margin: 1rem auto 0; }
-        .testimonials-container {
-          display: grid;
-          grid-template-columns: 1fr 280px;
-          gap: 3rem;
-          align-items: start;
+        .tst-section { background: var(--color-bg); }
+
+        .tst-header { text-align: center; margin-bottom: 2.5rem; }
+        .tst-subtitle {
+          color: var(--color-text-secondary);
+          max-width: 580px; margin: 0.9rem auto 0;
+          line-height: 1.7; font-size: 0.95rem;
         }
-        .testimonial-main {
-          padding: 3rem;
+
+        /* Featured card */
+        .tst-featured {
+          position: relative;
           background: var(--color-bg-card);
           border: 1px solid var(--color-border);
           border-radius: var(--radius-xl);
-          display: flex;
-          flex-direction: column;
-          gap: 1.5rem;
+          padding: 2.75rem 3rem 2rem;
+          margin-bottom: 1.5rem;
+          overflow: hidden;
         }
-        .testimonial-quote-mark {
-          font-size: 5rem;
-          line-height: 0.5;
+        .tst-featured::before {
+          content: '';
+          position: absolute; inset: 0;
+          background: linear-gradient(135deg, rgba(10,255,157,0.04) 0%, rgba(123,47,255,0.03) 100%);
+          pointer-events: none;
+        }
+        .tst-featured__quote-mark {
           font-family: Georgia, serif;
-          opacity: 0.4;
+          font-size: 6rem;
+          line-height: 1;
+          color: rgba(10,255,157,0.18);
+          position: absolute;
+          top: 1rem; left: 2rem;
+          pointer-events: none;
+          user-select: none;
         }
-        .testimonial-text {
-          font-size: 1.15rem;
-          line-height: 1.8;
+
+        .tst-featured__text {
+          font-size: clamp(1rem, 1.55vw, 1.2rem);
           color: var(--color-text-primary);
-          font-style: italic;
-        }
-        .testimonial-result {
-          display: inline-flex;
-          align-items: center;
-          padding: 0.5rem 1.25rem;
-          border-radius: 100px;
-          border: 1px solid;
-          font-size: 0.875rem;
-          font-weight: 700;
-          align-self: flex-start;
-        }
-        .testimonial-author {
-          display: flex;
-          align-items: center;
-          gap: 1rem;
+          line-height: 1.75;
+          font-weight: 400;
+          max-width: 780px;
+          margin-bottom: 2rem;
+          position: relative; z-index: 1;
           padding-top: 1rem;
-          border-top: 1px solid var(--color-border);
         }
-        .author-avatar {
-          width: 52px;
-          height: 52px;
-          border-radius: 50%;
+
+        .tst-featured__footer {
           display: flex;
           align-items: center;
-          justify-content: center;
-          font-weight: 700;
-          font-size: 0.875rem;
+          justify-content: space-between;
+          gap: 1.5rem;
+          flex-wrap: wrap;
+          position: relative; z-index: 1;
+        }
+
+        .tst-featured__author { display: flex; align-items: center; gap: 1rem; }
+
+        .tst-avatar {
+          border-radius: 50%; display: flex; align-items: center; justify-content: center;
+          font-weight: 700; flex-shrink: 0;
+        }
+        .tst-avatar--lg { width: 52px; height: 52px; font-size: 1.1rem; }
+        .tst-avatar--sm { width: 34px; height: 34px; font-size: 0.75rem; }
+
+        .tst-author-name { font-weight: 700; color: var(--color-text-primary); font-size: 0.95rem; margin-bottom: 3px; }
+        .tst-author-role { font-size: 0.78rem; color: var(--color-text-secondary); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .tst-sector-tag {
+          font-size: 0.65rem; font-weight: 700; letter-spacing: 0.05em;
+          text-transform: uppercase; border: 1px solid; border-radius: 100px;
+          padding: 1px 7px;
+        }
+
+        .tst-featured__result {
+          text-align: right;
+          border: 1px solid;
+          border-radius: var(--radius-md);
+          padding: 0.75rem 1.25rem;
+          background: rgba(255,255,255,0.02);
           flex-shrink: 0;
         }
-        .author-name { font-weight: 700; color: var(--color-text-primary); margin-bottom: 0.15rem; }
-        .author-role { font-size: 0.8rem; color: var(--color-text-secondary); margin-bottom: 0.4rem; }
-        .testimonials-nav {
-          display: flex;
-          flex-direction: column;
+        .tst-stars { color: #FFB800; font-size: 0.8rem; margin-bottom: 4px; }
+        .tst-result-value { font-weight: 800; font-size: 1rem; font-family: var(--font-display); letter-spacing: -0.02em; }
+
+        /* Navigation */
+        .tst-nav { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border); }
+        .tst-nav__btn {
+          width: 36px; height: 36px; border-radius: 50%;
+          border: 1px solid var(--color-border);
+          background: transparent; color: var(--color-text-secondary);
+          display: flex; align-items: center; justify-content: center;
+          cursor: pointer; transition: all 0.2s;
+        }
+        .tst-nav__btn:hover { border-color: var(--color-primary); color: var(--color-primary); background: rgba(10,255,157,0.06); }
+        .tst-dots { display: flex; gap: 6px; align-items: center; }
+        .tst-dot {
+          width: 7px; height: 7px; border-radius: 50%;
+          background: rgba(255,255,255,0.15);
+          border: none; cursor: pointer; transition: all 0.2s; padding: 0;
+        }
+        .tst-dot--active { width: 20px; border-radius: 100px; }
+
+        /* Thumbnail strip */
+        .tst-thumbs {
+          display: grid;
+          grid-template-columns: repeat(6, 1fr);
           gap: 0.75rem;
         }
-        .nav-item {
-          position: relative;
-          display: flex;
-          align-items: center;
-          gap: 0.75rem;
-          padding: 0.75rem 1rem;
+        .tst-thumb {
+          display: flex; align-items: center; gap: 0.6rem;
+          padding: 0.75rem 0.875rem;
           background: var(--color-bg-card);
           border: 1px solid var(--color-border);
           border-radius: var(--radius-md);
-          cursor: pointer;
-          transition: border-color 0.3s;
+          cursor: pointer; transition: all 0.2s;
           text-align: left;
-          overflow: hidden;
         }
-        .nav-item.active { background: var(--color-bg); }
-        .nav-avatar {
-          width: 36px;
-          height: 36px;
-          border-radius: 50%;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          font-size: 0.7rem;
-          font-weight: 700;
-          flex-shrink: 0;
-          background: var(--color-bg);
-          color: var(--color-text-secondary);
+        .tst-thumb:hover { border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.04); }
+        .tst-thumb--active { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+        .tst-thumb__body { min-width: 0; }
+        .tst-thumb__name { font-size: 0.75rem; font-weight: 700; color: var(--color-text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .tst-thumb__company { font-size: 0.65rem; color: var(--color-text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        @media (max-width: 1024px) {
+          .tst-thumbs { grid-template-columns: repeat(3, 1fr); }
         }
-        .nav-name { font-size: 0.8rem; font-weight: 600; color: var(--color-text-primary); }
-        .nav-company { font-size: 0.7rem; color: var(--color-text-muted); }
-        .nav-indicator {
-          position: absolute;
-          left: 0;
-          top: 0;
-          bottom: 0;
-          width: 3px;
-          border-radius: 0 2px 2px 0;
+        @media (max-width: 768px) {
+          .tst-featured { padding: 1.75rem 1.5rem 1.5rem; }
+          .tst-featured__footer { flex-direction: column; align-items: flex-start; }
+          .tst-featured__result { text-align: left; width: 100%; }
+          .tst-thumbs { grid-template-columns: repeat(2, 1fr); }
+          .tst-thumb__body { display: none; }
+          .tst-thumb { justify-content: center; }
         }
-        @media(max-width: 900px) {
-          .testimonials-container { grid-template-columns: 1fr; }
-          .testimonials-nav { flex-direction: row; overflow-x: auto; }
-          .nav-item { min-width: 160px; }
-          .nav-indicator { top: auto; left: 0; right: 0; bottom: 0; height: 3px; width: auto; border-radius: 2px 2px 0 0; }
+        @media (max-width: 480px) {
+          .tst-featured__text { font-size: 0.95rem; }
+          .tst-thumbs { grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
         }
-        @media(max-width: 600px) { .testimonial-main { padding: 1.5rem; } }
       `}</style>
     </section>
   );

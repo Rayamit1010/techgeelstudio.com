@@ -10,8 +10,14 @@ export default function SettingsPage() {
   const [aiProvider, setAiProvider] = useState("claude");
   const [claudeKey, setClaudeKey] = useState("");
   const [openaiKey, setOpenaiKey] = useState("");
+  const [geminiKey, setGeminiKey] = useState("");
+  const [grokKey, setGrokKey] = useState("");
+  const [openrouterKey, setOpenrouterKey] = useState("");
   const [claudeModel, setClaudeModel] = useState("claude-sonnet-4-6");
   const [openaiModel, setOpenaiModel] = useState("gpt-4o");
+  const [geminiModel, setGeminiModel] = useState("gemini-2.0-flash");
+  const [grokModel, setGrokModel] = useState("grok-3");
+  const [openrouterModel, setOpenrouterModel] = useState("openai/gpt-4o");
   const [savingAi, setSavingAi] = useState(false);
   const [aiSaveStatus, setAiSaveStatus] = useState<"" | "saved" | "error">("");
 
@@ -38,6 +44,9 @@ export default function SettingsPage() {
           if (data.ai_provider) setAiProvider(data.ai_provider);
           if (data.claude_model) setClaudeModel(data.claude_model);
           if (data.openai_model) setOpenaiModel(data.openai_model);
+          if (data.gemini_model) setGeminiModel(data.gemini_model);
+          if (data.grok_model) setGrokModel(data.grok_model);
+          if (data.openrouter_model) setOpenrouterModel(data.openrouter_model);
           // Keys are masked — don't prefill for security
         }
       } catch { /* ignore */ }
@@ -58,9 +67,15 @@ export default function SettingsPage() {
         ai_provider: aiProvider,
         claude_model: claudeModel,
         openai_model: openaiModel,
+        gemini_model: geminiModel,
+        grok_model: grokModel,
+        openrouter_model: openrouterModel,
       };
       if (claudeKey.trim()) body.claude_api_key = claudeKey;
       if (openaiKey.trim()) body.openai_api_key = openaiKey;
+      if (geminiKey.trim()) body.gemini_api_key = geminiKey;
+      if (grokKey.trim()) body.grok_api_key = grokKey;
+      if (openrouterKey.trim()) body.openrouter_api_key = openrouterKey;
 
       const res = await fetch(`${BACKEND}/api/dashboard/settings/ai`, {
         method: "PUT",
@@ -134,7 +149,7 @@ export default function SettingsPage() {
           <div className="settings-card__header">
             <div>
               <h3>🤖 AI Provider Configuration</h3>
-              <p>Switch between Claude (Anthropic) and OpenAI. Manage models and API keys. For full key management, visit the <a href="/dashboard/api-keys" style={{ color: "var(--color-mint)" }}>API Keys page</a>.</p>
+              <p>Switch between Claude, OpenAI, Gemini, Grok, or OpenRouter. Manage models and API keys. For full key management, visit the <a href="/dashboard/api-keys" style={{ color: "var(--color-mint)" }}>API Keys page</a>.</p>
             </div>
           </div>
 
@@ -156,6 +171,30 @@ export default function SettingsPage() {
                   <div className="provider-sub">gpt-4o, gpt-4-turbo, gpt-3.5-turbo</div>
                 </div>
                 {aiProvider === "openai" && <span className="provider-active-badge openai">Active</span>}
+              </button>
+              <button className={`provider-btn ${aiProvider === "gemini" ? "active gemini" : ""}`} onClick={() => setAiProvider("gemini")}>
+                <div className="provider-logo">💎</div>
+                <div>
+                  <div className="provider-name">Google Gemini</div>
+                  <div className="provider-sub">gemini-2.0-flash, gemini-2.0-pro</div>
+                </div>
+                {aiProvider === "gemini" && <span className="provider-active-badge gemini">Active</span>}
+              </button>
+              <button className={`provider-btn ${aiProvider === "grok" ? "active grok" : ""}`} onClick={() => setAiProvider("grok")}>
+                <div className="provider-logo">⚡</div>
+                <div>
+                  <div className="provider-name">Grok (xAI)</div>
+                  <div className="provider-sub">grok-3, grok-3-mini</div>
+                </div>
+                {aiProvider === "grok" && <span className="provider-active-badge grok">Active</span>}
+              </button>
+              <button className={`provider-btn ${aiProvider === "openrouter" ? "active openrouter" : ""}`} onClick={() => setAiProvider("openrouter")}>
+                <div className="provider-logo">🔀</div>
+                <div>
+                  <div className="provider-name">OpenRouter</div>
+                  <div className="provider-sub">GPT-4o, Claude, Gemini, Llama & more</div>
+                </div>
+                {aiProvider === "openrouter" && <span className="provider-active-badge openrouter">Active</span>}
               </button>
             </div>
           </div>
@@ -197,6 +236,62 @@ export default function SettingsPage() {
                 </div>
               </div>
             </div>
+            <div className="settings-section">
+              <h4 className={aiProvider !== "gemini" ? "section-dim" : ""}>Google Gemini</h4>
+              <div className="form-row-2">
+                <div className="form-group">
+                  <label>API Key (leave blank to keep existing)</label>
+                  <input type="password" value={geminiKey} onChange={(e) => setGeminiKey(e.target.value)}
+                    placeholder="AIza•••• (blank = keep current)" disabled={aiProvider !== "gemini"} />
+                </div>
+                <div className="form-group">
+                  <label>Model</label>
+                  <select value={geminiModel} onChange={(e) => setGeminiModel(e.target.value)} disabled={aiProvider !== "gemini"}>
+                    <option value="gemini-2.0-flash">gemini-2.0-flash (Recommended)</option>
+                    <option value="gemini-2.0-pro">gemini-2.0-pro (Most Capable)</option>
+                    <option value="gemini-1.5-flash">gemini-1.5-flash (Legacy)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div className="settings-section">
+              <h4 className={aiProvider !== "grok" ? "section-dim" : ""}>Grok (xAI)</h4>
+              <div className="form-row-2">
+                <div className="form-group">
+                  <label>API Key (leave blank to keep existing)</label>
+                  <input type="password" value={grokKey} onChange={(e) => setGrokKey(e.target.value)}
+                    placeholder="xai-•••• (blank = keep current)" disabled={aiProvider !== "grok"} />
+                </div>
+                <div className="form-group">
+                  <label>Model</label>
+                  <select value={grokModel} onChange={(e) => setGrokModel(e.target.value)} disabled={aiProvider !== "grok"}>
+                    <option value="grok-3">grok-3 (Recommended)</option>
+                    <option value="grok-3-mini">grok-3-mini (Fast)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div className="settings-section">
+              <h4 className={aiProvider !== "openrouter" ? "section-dim" : ""}>OpenRouter</h4>
+              <div className="form-row-2">
+                <div className="form-group">
+                  <label>API Key (leave blank to keep existing)</label>
+                  <input type="password" value={openrouterKey} onChange={(e) => setOpenrouterKey(e.target.value)}
+                    placeholder="sk-or-v1-•••• (blank = keep current)" disabled={aiProvider !== "openrouter"} />
+                </div>
+                <div className="form-group">
+                  <label>Model (any OpenRouter model ID)</label>
+                  <select value={openrouterModel} onChange={(e) => setOpenrouterModel(e.target.value)} disabled={aiProvider !== "openrouter"}>
+                    <option value="openai/gpt-4o">openai/gpt-4o (Recommended)</option>
+                    <option value="anthropic/claude-sonnet-4-5">anthropic/claude-sonnet-4-5</option>
+                    <option value="google/gemini-2.0-flash-exp:free">google/gemini-2.0-flash-exp (Free)</option>
+                    <option value="meta-llama/llama-3.3-70b-instruct:free">meta-llama/llama-3.3-70b-instruct (Free)</option>
+                    <option value="mistralai/mistral-7b-instruct:free">mistralai/mistral-7b-instruct (Free)</option>
+                    <option value="deepseek/deepseek-chat">deepseek/deepseek-chat</option>
+                  </select>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div className="settings-footer">
@@ -206,7 +301,7 @@ export default function SettingsPage() {
           </div>
 
           <div className="info-box">
-            <strong>💡 Tip:</strong> You can also change the provider in your server <code>.env</code>: <code>AI_PROVIDER=claude</code> or <code>AI_PROVIDER=openai</code>. No redeploy needed.
+            <strong>💡 Tip:</strong> You can also change the provider in your server <code>.env</code>: <code>AI_PROVIDER=claude</code> | <code>openai</code> | <code>gemini</code> | <code>grok</code> | <code>openrouter</code>. No redeploy needed. OpenRouter gives access to 200+ models with a single key — <strong>including free models</strong>.
           </div>
         </div>
 
@@ -265,7 +360,7 @@ export default function SettingsPage() {
               { label: "Database", value: "MySQL 8.0" },
               { label: "Auth", value: "Laravel Sanctum (Bearer Token)" },
               { label: "Deployment", value: "Hostinger PHP + Vercel (Next.js)" },
-              { label: "AI Stack", value: `Claude Sonnet 4-6 / OpenAI GPT-4o (${aiProvider} active)` },
+              { label: "AI Stack", value: `Claude / OpenAI / Gemini / Grok / OpenRouter (${aiProvider} active)` },
               { label: "Admin Login", value: "admin@techgeekstudio.com" },
               { label: "Admin Password", value: "TechGeek@2025!" },
             ].map(({ label, value }) => (
@@ -289,7 +384,7 @@ export default function SettingsPage() {
         .settings-card__header p{font-size:0.875rem;color:var(--color-text-secondary)}
         .ai-provider-toggle{margin-bottom:1.5rem}
         .provider-label{font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--color-text-muted);margin-bottom:0.75rem}
-        .provider-options{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+        .provider-options{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem}
         .provider-btn{display:flex;align-items:center;gap:1rem;padding:1.25rem;background:var(--color-bg);border:2px solid var(--color-border);border-radius:var(--radius-lg);cursor:pointer;text-align:left;transition:all 0.2s;position:relative;color:var(--color-text-primary)}
         .provider-btn:hover{border-color:var(--color-border-glow)}
         .provider-btn.active.claude{border-color:#CC785C;background:rgba(204,120,92,0.05)}
@@ -299,6 +394,12 @@ export default function SettingsPage() {
         .provider-sub{font-size:0.7rem;color:var(--color-text-muted);margin-top:0.15rem}
         .provider-active-badge{position:absolute;top:0.5rem;right:0.75rem;font-size:0.65rem;font-weight:700;background:#0AFF9D;color:#000;padding:0.15rem 0.5rem;border-radius:100px}
         .provider-active-badge.openai{background:#19C37D}
+        .provider-btn.active.gemini{border-color:#4285F4;background:rgba(66,133,244,0.05)}
+        .provider-active-badge.gemini{background:#4285F4}
+        .provider-btn.active.grok{border-color:#FF6B35;background:rgba(255,107,53,0.05)}
+        .provider-active-badge.grok{background:#FF6B35}
+        .provider-btn.active.openrouter{border-color:#7B2FFF;background:rgba(123,47,255,0.05)}
+        .provider-active-badge.openrouter{background:#7B2FFF}
         .settings-fields{display:flex;flex-direction:column;gap:1.5rem}
         .settings-section h4{font-weight:700;font-size:0.9rem;margin-bottom:1rem;color:var(--color-text-primary)}
         .settings-section h4.section-dim{opacity:0.4}

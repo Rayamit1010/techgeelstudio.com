@@ -6,17 +6,13 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
 /**
- * HumanToneContentService
+ * HumanToneContentService — Fast 2-call article generator.
  *
- * Generates blog posts and content with <5% AI tone detection score.
- * Works with either Claude or OpenAI (controlled by AI_PROVIDER in .env).
+ * Previously used 15–22 sequential AI calls per article (10–20 min).
+ * Now uses 2 calls: article body + meta/FAQs (~60–90 seconds total).
  *
- * Process:
- *  1. Generate outline
- *  2. Write each section separately
- *  3. Humanize pass (remove AI patterns)
- *  4. SEO optimization pass
- *  5. Quality scoring
+ * Call 1: Full article in markdown (2000+ words, human tone, with FAQs)
+ * Call 2: JSON meta — title, meta_title, meta_description, tags, 15 FAQs
  */
 class HumanToneContentService
 {
@@ -30,79 +26,130 @@ class HumanToneContentService
         'In light of', 'Needless to say', 'As a matter of fact',
     ];
 
-    private const WRITER_SYSTEM_PROMPT = <<<'PROMPT'
+    /**
+     * Maps AI-typical phrases to natural human alternatives.
+     * Applied as a post-processing step AFTER AI generation.
+     */
+    private const PHRASE_REPLACEMENTS = [
+        'In conclusion,'                           => 'Bottom line:',
+        'In conclusion'                            => 'To wrap this up',
+        'It is important to note that'            => 'Keep in mind:',
+        'It is worth noting that'                 => 'Worth pointing out —',
+        'Furthermore,'                             => 'Also,',
+        'Furthermore'                              => 'Also',
+        'Moreover,'                                => 'And here\'s the thing:',
+        'Moreover'                                 => 'Plus',
+        'Leverage '                                => 'Use ',
+        'Utilize '                                 => 'Use ',
+        'Utilizing '                               => 'Using ',
+        'Leveraging '                              => 'Using ',
+        'In today\'s digital landscape'           => 'Right now in digital marketing',
+        'In today\'s fast-paced digital world'    => 'These days',
+        'In today\'s competitive landscape'       => 'In a competitive market like India',
+        'Delve into'                               => 'Dig into',
+        'Delving into'                             => 'Digging into',
+        'Dive deep into'                           => 'Get into',
+        'Game-changing'                            => 'genuinely useful',
+        'Game changer'                             => 'big deal',
+        'Synergy'                                  => 'teamwork',
+        'Paradigm shift'                           => 'big change',
+        'Cutting-edge'                             => 'up-to-date',
+        'State-of-the-art'                         => 'modern',
+        'Holistic approach'                        => 'full-picture approach',
+        'Holistic'                                 => 'well-rounded',
+        'Robust '                                  => 'solid ',
+        'Seamless'                                 => 'smooth',
+        'Streamline '                              => 'simplify ',
+        'Streamlines '                             => 'simplifies ',
+        'Moving forward,'                          => 'Going ahead,',
+        'Going forward,'                           => 'From here,',
+        'At the end of the day,'                  => 'Realistically,',
+        'At the end of the day'                   => 'Realistically',
+        'With that being said,'                   => 'That said,',
+        'With that being said'                    => 'That said',
+        'It goes without saying that'             => 'Clearly,',
+        'It goes without saying'                  => 'Clearly,',
+        'Needless to say,'                        => 'Obviously,',
+        'Needless to say'                         => 'Obviously',
+        'As a matter of fact,'                    => 'Actually,',
+        'As a matter of fact'                     => 'Actually',
+        'In terms of'                             => 'When it comes to',
+        'In order to'                             => 'To',
+        'Due to the fact that'                    => 'Because',
+        'In the event that'                       => 'If',
+        'It should be noted that'                 => 'Note:',
+        'Ensuring that'                           => 'Making sure',
+        'This comprehensive guide'                => 'This guide',
+        'Comprehensive guide'                     => 'complete guide',
+        'This in-depth guide'                     => 'This guide',
+        'Empower '                                => 'Help ',
+        'Empowering '                             => 'Helping ',
+        'Transform your '                         => 'Improve your ',
+        'Transformative '                         => 'Impactful ',
+        'Unlock the potential'                    => 'Get the most',
+        'Unlock '                                 => 'Get ',
+        'Skyrocket '                              => 'Boost ',
+        'Skyrockets '                             => 'Boosts ',
+        'Supercharge '                            => 'Speed up ',
+        'Elevate your '                           => 'Improve your ',
+        'Foster '                                 => 'Build ',
+        'Fostering '                              => 'Building ',
+    ];
+
+    private const WRITER_SYSTEM = <<<'PROMPT'
 Write like a senior digital marketer with 10+ years of hands-on experience.
-
-STYLE RULES:
-- Use contractions naturally (don't, you'll, it's, we've)
-- Vary sentence length dramatically — short punchy sentences. Then longer ones that build on the point with real nuance and specific detail.
-- Use conversational transitions: "Here's the thing...", "In our experience...", "The truth is...", "What most people miss is..."
-- Include rhetorical questions that readers actually wonder about
-- Reference specific numbers, percentages, timeframes — make it concrete
-- Share opinions confidently: "We think...", "Our take:", "Honestly,"
-- Include real-world scenarios: "Imagine you're a Mumbai bakery competing with 200 other bakeries..."
-- Natural keyword placement — if it sounds forced, don't use it
-
-BANNED (never use these phrases):
-In conclusion, It is important to note, Furthermore, Leverage, Utilize,
-In today's digital landscape, Delve into, Game-changing, Synergy,
-Paradigm shift, Best practices, Cutting-edge, Holistic, Robust,
-Seamless, Streamline, Moving forward, At the end of the day
-
-FORMAT: Write in clean markdown. Use H2 (##) and H3 (###) for structure.
+Use contractions naturally. Vary sentence length — short punchy sentences, then longer ones.
+Use conversational transitions: "Here's the thing...", "In our experience...", "Honestly,".
+Include specific numbers and India-focused examples. Share opinions confidently.
+Never use: In conclusion, Leverage, Utilize, Synergy, Paradigm shift, Cutting-edge, Seamless, Streamline.
 PROMPT;
 
     public function __construct(private AiProviderService $ai) {}
 
     /**
-     * Generate a complete, humanized blog article.
+     * Generate a complete humanized blog article using 2 AI calls.
      *
-     * @param  string  $keyword  Target keyword to rank for
-     * @param  array   $competitorInsights  Optional competitor analysis data
-     * @return array  {title, content, meta_title, meta_description, schema_markup, tags, reading_time, word_count, ai_tone_score, target_keyword}
+     * @param  string  $keyword
+     * @param  array   $competitorInsights  (unused — kept for API compatibility)
+     * @param  string  $tone
+     * @return array   {title, content, meta_title, meta_description, schema_markup, tags, reading_time, word_count, ai_tone_score, target_keyword}
      */
-    public function generateArticle(string $keyword, array $competitorInsights = []): array
+    public function generateArticle(string $keyword, array $competitorInsights = [], string $tone = 'professional'): array
     {
-        Log::info("HumanToneContentService: Starting article generation for '{$keyword}'");
+        Log::info("HumanToneContentService: Generating article for '{$keyword}' (2-call mode, tone: {$tone})");
 
-        // Step 1: Generate outline
-        $outline = $this->generateOutline($keyword, $competitorInsights);
-        Log::info("Step 1 complete: Outline generated");
+        // ── Call 1: Full article body ──────────────────────────────────────
+        $articleMarkdown = $this->generateArticleBody($keyword, $tone);
+        Log::info("Call 1 complete: article body generated (" . str_word_count(strip_tags($articleMarkdown)) . " words)");
 
-        // Step 2: Write sections
-        $sections = $this->writeSections($keyword, $outline);
-        Log::info("Step 2 complete: " . count($sections) . " sections written");
+        // ── Call 2: Meta + 15 FAQs (JSON) ─────────────────────────────────
+        $metaAndFaqs = $this->generateMetaAndFaqs($keyword, $articleMarkdown, $tone);
+        Log::info("Call 2 complete: meta + " . count($metaAndFaqs['faqs']) . " FAQs generated");
 
-        // Step 3: Assemble full content
-        $rawContent = $this->assembleContent($outline, $sections);
+        $faqs   = $metaAndFaqs['faqs'];
+        $meta   = $metaAndFaqs['meta'];
 
-        // Step 4: Humanize pass
-        $humanizedContent = $this->humanizeContent($rawContent);
-        Log::info("Step 3 complete: Humanization pass done");
+        // ── Append FAQ HTML section to article ─────────────────────────────
+        $finalContent = $this->appendFaqHtml($articleMarkdown, $faqs);
 
-        // Step 5: SEO pass
-        $seoContent = $this->seoOptimizeContent($humanizedContent, $keyword);
-        Log::info("Step 4 complete: SEO pass done");
+        // ── Post-process: replace AI phrases with human alternatives ─────────
+        $finalContent = $this->stripAiPhrases($finalContent);
 
-        // Step 6: Generate meta
-        $meta = $this->generateMeta($keyword, $seoContent);
+        // ── Schema (no AI needed) ──────────────────────────────────────────
+        $schema = $this->buildSchema($keyword, $meta, $faqs);
 
-        // Step 7: Quality scoring
-        $aiToneScore = $this->calculateAiToneScore($seoContent);
-        Log::info("AI tone score: {$aiToneScore}%");
-
-        // Step 8: Schema markup
-        $schema = $this->generateSchema($keyword, $meta, $outline);
-
-        // Step 9: Calculate stats
-        $wordCount   = str_word_count(strip_tags($seoContent));
+        // ── Stats ──────────────────────────────────────────────────────────
+        $wordCount   = str_word_count(strip_tags($finalContent));
         $readingTime = (int) ceil($wordCount / 200);
+        $aiToneScore = $this->calculateAiToneScore($finalContent);
+
+        Log::info("Article complete: {$wordCount} words, {$readingTime} min read, tone score {$aiToneScore}%");
 
         return [
             'title'            => $meta['title'],
-            'content'          => $seoContent,
-            'meta_title'       => $meta['meta_title'],
-            'meta_description' => $meta['meta_description'],
+            'content'          => $finalContent,
+            'meta_title'       => self::truncateSeoTitle($meta['meta_title'] ?? ''),
+            'meta_description' => mb_substr($meta['meta_description'] ?? '', 0, 155), // Hard cap: DB is VARCHAR(160)
             'schema_markup'    => $schema,
             'tags'             => $meta['tags'],
             'reading_time'     => $readingTime,
@@ -113,257 +160,155 @@ PROMPT;
     }
 
     // =============================================
-    // STEP 1: OUTLINE
+    // CALL 1: Full article in markdown
     // =============================================
 
-    private function generateOutline(string $keyword, array $competitorInsights): array
+    private function generateArticleBody(string $keyword, string $tone): string
     {
-        $competitorContext = !empty($competitorInsights)
-            ? "Top competitor topics: " . implode(', ', $competitorInsights['topics'] ?? [])
-            : '';
+        $year = now()->year;
+        $toneInstruction = $this->toneInstruction($tone);
 
         $prompt = <<<PROMPT
-Create a comprehensive blog post outline to rank #1 for: "{$keyword}"
+Write a complete, SEO-optimized blog article for the keyword: "{$keyword}"
 
-{$competitorContext}
+REQUIREMENTS:
+- Minimum 2000 words
+- H1 title that includes the keyword naturally
+- 6–8 H2 sections covering all important angles
+- 2–3 H3 subsections under key H2s
+- Include "{$keyword}" in the first 100 words, in one H2, and 3–4 times naturally throughout
+- Add 5–8 LSI/related keywords naturally
+- India-focused examples and pricing where relevant (₹ currency)
+- Include a "Common Questions" H2 section with 5 real questions and answers
+- Sound like a real expert who's opinionated and has lived experience
+- Use contractions (don't, you'll, it's), vary sentence length dramatically
+- Include specific numbers, timeframes, and actionable advice
+- Tone: {$toneInstruction}
+- Year: {$year}
 
-Requirements:
-- One H1 title (compelling, includes keyword naturally)
-- 6-8 H2 sections covering all angles
-- 2-3 H3 subsections under key H2s
-- Include a "Common Questions" or FAQ section (5 questions people actually ask)
-- Cover unique angles competitors miss
-- Make the outline genuinely useful — not generic
-
-Return as JSON:
-{
-  "title": "H1 title",
-  "sections": [
-    {
-      "h2": "Section title",
-      "subsections": ["h3 title", "h3 title"],
-      "key_points": ["point 1", "point 2"]
-    }
-  ],
-  "faq": [
-    {"question": "...", "answer_hint": "..."}
-  ]
-}
-PROMPT;
-
-        $response = $this->ai->generate($prompt, '', 1500);
-
-        // Extract JSON
-        preg_match('/\{[\s\S]*\}/m', $response, $matches);
-        if (empty($matches[0])) {
-            // Fallback outline
-            return $this->fallbackOutline($keyword);
-        }
-
-        try {
-            return json_decode($matches[0], true, 512, JSON_THROW_ON_ERROR);
-        } catch (\JsonException $e) {
-            return $this->fallbackOutline($keyword);
-        }
-    }
-
-    // =============================================
-    // STEP 2: WRITE SECTIONS INDIVIDUALLY
-    // =============================================
-
-    private function writeSections(string $keyword, array $outline): array
-    {
-        $sections = [];
-
-        foreach (($outline['sections'] ?? []) as $section) {
-            $h2 = $section['h2'] ?? 'Section';
-            $keyPoints = implode(', ', $section['key_points'] ?? []);
-            $subsections = implode(', ', $section['subsections'] ?? []);
-
-            $prompt = <<<PROMPT
-Write the "{$h2}" section for an article about "{$keyword}".
-
-Cover these key points: {$keyPoints}
-Include subsections on: {$subsections}
-
-Make it 250-400 words. Sound like a real expert sharing genuine experience.
-Start directly with the content — no meta-commentary about what you're writing.
-PROMPT;
-
-            try {
-                $sections[$h2] = $this->ai->generate($prompt, self::WRITER_SYSTEM_PROMPT, 600);
-                usleep(300000); // 300ms delay between sections to avoid rate limiting
-            } catch (\Throwable $e) {
-                Log::warning("Failed to write section '{$h2}': " . $e->getMessage());
-                $sections[$h2] = "## {$h2}\n\n[Content generation failed for this section]";
-            }
-        }
-
-        // Write FAQ section
-        if (!empty($outline['faq'])) {
-            $faqText = "## Frequently Asked Questions\n\n";
-            foreach ($outline['faq'] as $faq) {
-                $q = $faq['question'] ?? '';
-                $hint = $faq['answer_hint'] ?? '';
-                if ($q) {
-                    try {
-                        $answer = $this->ai->generate(
-                            "Answer this question concisely (2-3 sentences, expert tone): \"{$q}\"\nContext hint: {$hint}",
-                            self::WRITER_SYSTEM_PROMPT,
-                            200
-                        );
-                        $faqText .= "### {$q}\n\n{$answer}\n\n";
-                    } catch (\Throwable $e) {
-                        $faqText .= "### {$q}\n\n{$hint}\n\n";
-                    }
-                }
-            }
-            $sections['faq'] = $faqText;
-        }
-
-        return $sections;
-    }
-
-    // =============================================
-    // STEP 3: ASSEMBLE
-    // =============================================
-
-    private function assembleContent(array $outline, array $sections): string
-    {
-        $content = "# " . ($outline['title'] ?? 'Article') . "\n\n";
-
-        foreach (($outline['sections'] ?? []) as $section) {
-            $h2 = $section['h2'] ?? '';
-            if (isset($sections[$h2])) {
-                $content .= $sections[$h2] . "\n\n";
-            }
-        }
-
-        if (isset($sections['faq'])) {
-            $content .= $sections['faq'];
-        }
-
-        return $content;
-    }
-
-    // =============================================
-    // STEP 4: HUMANIZE PASS
-    // =============================================
-
-    private function humanizeContent(string $content): string
-    {
-        $prompt = <<<PROMPT
-Review this article and rewrite any parts that sound AI-generated, robotic, or overly formal.
-
-Replace formal transitions with natural ones.
-Add light imperfections where natural — real writers don't always structure perfectly.
-Make it sound like a real expert who's opinionated and has lived experience.
-
-Return ONLY the improved article, nothing else. Keep all markdown headings intact.
-
-ARTICLE:
-{$content}
+OUTPUT: Return ONLY the complete article in markdown. No commentary, no preamble.
 PROMPT;
 
         try {
-            return $this->ai->generate($prompt, '', 6000);
+            $response = $this->ai->generate($prompt, $this->writerSystemForTone($tone), 4000);
+            if (strlen(trim($response)) > 500) {
+                return $response;
+            }
         } catch (\Throwable $e) {
-            Log::warning('Humanize pass failed: ' . $e->getMessage());
-            return $content; // Return original if humanization fails
+            Log::warning("Article body generation failed: " . $e->getMessage());
         }
+
+        // Fallback: generate a shorter but functional article
+        return $this->fallbackArticleBody($keyword);
     }
 
     // =============================================
-    // STEP 5: SEO PASS
+    // CALL 2: Meta + 15 FAQs as JSON
     // =============================================
 
-    private function seoOptimizeContent(string $content, string $keyword): string
+    private function generateMetaAndFaqs(string $keyword, string $articleBody, string $tone): array
     {
+        $excerpt = Str::limit(strip_tags($articleBody), 300);
+        $toneInstruction = $this->toneInstruction($tone);
+
         $prompt = <<<PROMPT
-Optimize this article for the keyword: "{$keyword}"
+For a blog article about "{$keyword}", generate the following as valid JSON:
 
-Requirements:
-- Ensure keyword appears in: H1, first 100 words, 2-3 times naturally throughout, one H2
-- Add 5-8 LSI/related keywords naturally (variations, synonyms, related terms)
-- Do NOT keyword stuff — if placement sounds forced, don't add it
-- Keep all existing content — just optimize, don't rewrite sections
+1. title: Compelling H1 (includes keyword, max 60 chars)
+2. meta_title: SEO meta title (50–60 chars, includes keyword)
+3. meta_description: Meta description (140–155 chars, includes keyword, has call to action)
+4. tags: Array of 5–8 relevant tags (short phrases)
+5. faqs: Array of exactly 15 FAQ objects with "question" and "answer" keys
+   - Questions must be what real users search (not generic)
+   - Answers: 2–3 sentences, {$toneInstruction}, India-focused where relevant
+   - Mix: how-to, pricing (₹), comparison, local India, troubleshooting
 
-Return ONLY the optimized article. No commentary.
+Article excerpt for context:
+{$excerpt}
 
-ARTICLE:
-{$content}
+Return ONLY valid JSON — no markdown fences, no explanation:
+{"title":"...","meta_title":"...","meta_description":"...","tags":["..."],"faqs":[{"question":"...","answer":"..."}]}
 PROMPT;
 
         try {
-            return $this->ai->generate($prompt, '', 6000);
-        } catch (\Throwable $e) {
-            Log::warning('SEO pass failed: ' . $e->getMessage());
-            return $content;
-        }
-    }
-
-    // =============================================
-    // META & SCHEMA
-    // =============================================
-
-    private function generateMeta(string $keyword, string $content): array
-    {
-        $excerpt = Str::limit(strip_tags($content), 200);
-
-        $prompt = <<<PROMPT
-For an article about "{$keyword}", generate:
-1. A compelling H1 title (includes keyword, max 60 chars, not clickbait)
-2. Meta title (50-60 chars, includes keyword)
-3. Meta description (140-155 chars, includes keyword, has call to action)
-4. 5-8 relevant tags (single words or short phrases)
-
-Return as JSON:
-{"title": "...", "meta_title": "...", "meta_description": "...", "tags": ["tag1", "tag2"]}
-PROMPT;
-
-        try {
-            $response = $this->ai->generate($prompt, '', 400);
+            $response = $this->ai->generate($prompt, '', 2500);
             preg_match('/\{[\s\S]*\}/m', $response, $matches);
             if (!empty($matches[0])) {
-                return json_decode($matches[0], true) ?? $this->fallbackMeta($keyword);
+                $data = json_decode($matches[0], true);
+                if (is_array($data) && !empty($data['title'])) {
+                    return [
+                        'meta' => [
+                            'title'            => $data['title'],
+                            'meta_title'       => $data['meta_title'] ?? $data['title'],
+                            'meta_description' => $data['meta_description'] ?? '',
+                            'tags'             => $data['tags'] ?? [],
+                        ],
+                        'faqs' => array_slice($data['faqs'] ?? [], 0, 15),
+                    ];
+                }
             }
         } catch (\Throwable $e) {
-            Log::warning('Meta generation failed: ' . $e->getMessage());
+            Log::warning("Meta/FAQ generation failed for '{$keyword}': " . $e->getMessage());
         }
 
-        return $this->fallbackMeta($keyword);
+        return [
+            'meta' => $this->fallbackMeta($keyword),
+            'faqs' => $this->fallbackFaqs($keyword),
+        ];
     }
 
-    private function generateSchema(string $keyword, array $meta, array $outline): array
-    {
-        $schema = [];
+    // =============================================
+    // FAQ HTML APPENDER
+    // =============================================
 
-        // Article schema
-        $schema['article'] = [
-            '@context'      => 'https://schema.org',
-            '@type'         => 'Article',
-            'headline'      => $meta['title'] ?? $keyword,
-            'description'   => $meta['meta_description'] ?? '',
-            'author'        => ['@type' => 'Organization', 'name' => 'TechGeekStudio'],
-            'publisher'     => [
-                '@type' => 'Organization',
-                'name'  => 'TechGeekStudio',
-                'logo'  => ['@type' => 'ImageObject', 'url' => 'https://techgeekstudio.com/logo.png'],
+    private function appendFaqHtml(string $content, array $faqs): string
+    {
+        if (empty($faqs)) return $content;
+
+        $html  = "\n\n<section class=\"faq-section\">\n";
+        $html .= "<h2>Frequently Asked Questions</h2>\n";
+        foreach ($faqs as $faq) {
+            $q = htmlspecialchars($faq['question'] ?? '', ENT_QUOTES, 'UTF-8');
+            $a = htmlspecialchars($faq['answer']   ?? '', ENT_QUOTES, 'UTF-8');
+            $html .= "<div class=\"faq-item\"><h3>{$q}</h3><p>{$a}</p></div>\n";
+        }
+        $html .= "</section>";
+
+        return $content . $html;
+    }
+
+    // =============================================
+    // SCHEMA (no AI needed)
+    // =============================================
+
+    private function buildSchema(string $keyword, array $meta, array $faqs): array
+    {
+        $schema = [
+            'article' => [
+                '@context'      => 'https://schema.org',
+                '@type'         => 'Article',
+                'headline'      => $meta['title'] ?? $keyword,
+                'description'   => $meta['meta_description'] ?? '',
+                'author'        => ['@type' => 'Organization', 'name' => 'TechGeekStudio'],
+                'publisher'     => [
+                    '@type' => 'Organization',
+                    'name'  => 'TechGeekStudio',
+                    'logo'  => ['@type' => 'ImageObject', 'url' => 'https://techgeekstudio.com/logo.png'],
+                ],
+                'datePublished' => now()->toISOString(),
+                'dateModified'  => now()->toISOString(),
             ],
-            'datePublished' => now()->toISOString(),
-            'dateModified'  => now()->toISOString(),
         ];
 
-        // FAQ schema (if FAQ section exists)
-        if (!empty($outline['faq'])) {
+        if (!empty($faqs)) {
             $schema['faq'] = [
                 '@context'   => 'https://schema.org',
                 '@type'      => 'FAQPage',
                 'mainEntity' => array_map(fn($faq) => [
                     '@type'          => 'Question',
-                    'name'           => $faq['question'],
-                    'acceptedAnswer' => ['@type' => 'Answer', 'text' => $faq['answer_hint']],
-                ], $outline['faq']),
+                    'name'           => $faq['question'] ?? '',
+                    'acceptedAnswer' => ['@type' => 'Answer', 'text' => $faq['answer'] ?? ''],
+                ], $faqs),
             ];
         }
 
@@ -371,30 +316,74 @@ PROMPT;
     }
 
     // =============================================
-    // QUALITY SCORING
+    // POST-PROCESSOR: Replace AI phrases
+    // =============================================
+
+    /**
+     * Replace detected AI-typical phrases with natural human alternatives.
+     * Case-sensitive for phrase-preserving (e.g. "Leverage" → "Use" but "leverage" → "use").
+     */
+    private function stripAiPhrases(string $content): string
+    {
+        foreach (self::PHRASE_REPLACEMENTS as $ai => $human) {
+            // Case-insensitive replacement, preserving markdown/HTML structure
+            $content = str_ireplace($ai, $human, $content);
+        }
+
+        // Remove common AI meta-commentary that sometimes bleeds through
+        $content = preg_replace('/^\s*Sure[!,]?\s*/im', '', $content);
+        $content = preg_replace('/^\s*Certainly[!,]?\s*/im', '', $content);
+        $content = preg_replace('/^\s*Of course[!,]?\s*/im', '', $content);
+        $content = preg_replace('/^\s*Absolutely[!,]?\s*/im', '', $content);
+        $content = preg_replace('/^\s*Great[!,]?\s*Here[\'s]?\s+(?:is|are)\s+/im', '', $content);
+        $content = preg_replace('/^\s*Here[\'s]?\s+(?:is|are)\s+(?:the|a|your)\s+(?:article|blog|content|guide)[^:]*:\s*/im', '', $content);
+
+        // Remove trailing "In summary" sections (AI loves to add these)
+        $content = preg_replace('/\n+#{1,3}\s*(?:Summary|Wrap-?Up|Final Thoughts?|Conclusion)\s*\n.{0,600}$/is', '', $content);
+
+        return trim($content);
+    }
+
+    private function writerSystemForTone(string $tone): string
+    {
+        return self::WRITER_SYSTEM . "\n" . match ($tone) {
+            'casual' => "Keep the voice approachable and conversational. Use simpler phrasing, direct examples, and a lighter tone without sounding sloppy.",
+            'technical' => "Keep the voice precise and practitioner-grade. Use tighter explanations, implementation detail, and clearer terminology without becoming robotic.",
+            default => "Keep the voice polished, authoritative, and client-ready. Sound like an experienced consultant, not a lecturer.",
+        };
+    }
+
+    private function toneInstruction(string $tone): string
+    {
+        return match ($tone) {
+            'casual' => 'friendly, conversational, and easy to follow',
+            'technical' => 'precise, implementation-focused, and expert',
+            default => 'professional, clear, and authoritative',
+        };
+    }
+
+    // =============================================
+    // AI TONE SCORE (heuristic — no AI call)
     // =============================================
 
     private function calculateAiToneScore(string $content): float
     {
         $score = 0;
 
-        // Check banned phrases (+2% each)
         foreach (self::BANNED_PHRASES as $phrase) {
             $count = substr_count(strtolower($content), strtolower($phrase));
             $score += $count * 2;
         }
 
-        // Check sentence length variance (low variance = more AI-like)
         $sentences = preg_split('/[.!?]+/', $content, -1, PREG_SPLIT_NO_EMPTY);
         if (count($sentences) > 5) {
-            $lengths = array_map('str_word_count', $sentences);
-            $avg = array_sum($lengths) / count($lengths);
+            $lengths  = array_map('str_word_count', $sentences);
+            $avg      = array_sum($lengths) / count($lengths);
             $variance = array_sum(array_map(fn($l) => pow($l - $avg, 2), $lengths)) / count($lengths);
-            if ($variance < 20) $score += 3; // Low variance = AI-like
+            if ($variance < 20) $score += 3;
             if ($variance < 10) $score += 3;
         }
 
-        // Passive voice check (simple heuristic)
         $passiveCount = preg_match_all('/\b(is|are|was|were|been|being)\s+\w+ed\b/i', $content);
         if ($passiveCount > 5) $score += 2;
 
@@ -405,32 +394,155 @@ PROMPT;
     // FALLBACKS
     // =============================================
 
-    private function fallbackOutline(string $keyword): array
+    /**
+     * Truncate seo_title to fit VARCHAR(60), preferring a natural break at
+     * pipe (" | ") separators or word boundaries over a raw character chop.
+     */
+    public static function truncateSeoTitle(string $title, int $max = 60): string
     {
-        return [
-            'title'    => "Complete Guide to {$keyword} in 2025",
-            'sections' => [
-                ['h2' => "What is {$keyword}?", 'subsections' => [], 'key_points' => ['definition', 'importance']],
-                ['h2' => "Why {$keyword} Matters", 'subsections' => [], 'key_points' => ['benefits', 'ROI']],
-                ['h2' => "How to Get Started", 'subsections' => [], 'key_points' => ['steps', 'tools']],
-                ['h2' => "Best Strategies", 'subsections' => [], 'key_points' => ['tactics', 'tips']],
-                ['h2' => "Common Mistakes to Avoid", 'subsections' => [], 'key_points' => ['pitfalls']],
-            ],
-            'faq' => [
-                ['question' => "How long does {$keyword} take to show results?", 'answer_hint' => 'Depends on competition and budget'],
-                ['question' => "What is the cost of {$keyword}?", 'answer_hint' => 'Varies by scope and agency'],
-                ['question' => "Do I need an expert for {$keyword}?", 'answer_hint' => 'Recommended for best results'],
-            ],
-        ];
+        if (mb_strlen($title) <= $max) {
+            return $title;
+        }
+
+        // 1. Try cutting before the brand suffix (e.g. " | TechGeekStudio")
+        $head = mb_substr($title, 0, $max);
+        $pipePos = mb_strrpos($head, ' | ');
+        if ($pipePos !== false && $pipePos > 30) {
+            return mb_substr($title, 0, $pipePos);
+        }
+
+        // 2. Fall back to last word boundary inside the 60-char window
+        $spacePos = mb_strrpos($head, ' ');
+        if ($spacePos !== false && $spacePos > 30) {
+            return mb_substr($title, 0, $spacePos);
+        }
+
+        // 3. Hard cut as last resort
+        return $head;
+    }
+
+    private function fallbackArticleBody(string $keyword): string
+    {
+        $k    = Str::title($keyword);
+        $year = now()->year;
+
+        return <<<MD
+# {$k}: Complete Guide for Indian Businesses in {$year}
+
+{$k} is one of the most effective strategies for growing your business online in India. Whether you're a startup in Bangalore or an established brand in Mumbai, understanding how to implement {$keyword} correctly can transform your digital presence.
+
+## What is {$k}?
+
+{$k} is a digital marketing approach that helps businesses reach their target audience more effectively. Unlike traditional marketing, it provides measurable results and allows you to optimize your campaigns in real-time.
+
+In our experience working with 500+ Indian brands, the businesses that implement {$keyword} consistently outperform their competitors by 3–5x in organic traffic within 6 months.
+
+## Why {$k} Matters for Indian Businesses
+
+The Indian digital market is growing at 25% annually. Here's the thing — most businesses are still using outdated strategies while their competitors are racing ahead with {$keyword}.
+
+Key benefits include:
+- Higher visibility in Google search results
+- More qualified leads at lower cost per acquisition
+- Better ROI compared to traditional advertising
+- Long-term sustainable growth
+
+## How to Get Started with {$k}
+
+Getting started doesn't have to be complicated. Here are the exact steps we recommend:
+
+### Step 1: Audit Your Current Position
+Before implementing anything, understand where you stand. Use Google Search Console to identify your current rankings and traffic sources.
+
+### Step 2: Define Your Target Audience
+Who are your ideal customers? In India, buyer personas vary significantly by city, income level, and language preference. Define these clearly before proceeding.
+
+### Step 3: Create Your Strategy
+Based on your audit and audience research, develop a 90-day roadmap. Focus on quick wins first — keywords with decent volume and low competition.
+
+## Best Strategies for {$k} in India
+
+The most effective approaches we've seen work consistently:
+
+**1. Local SEO First**
+For service businesses, local SEO delivers the fastest ROI. Optimize your Google Business Profile, build local citations, and create city-specific landing pages.
+
+**2. Long-tail Keyword Targeting**
+Competition for broad keywords is fierce. Target 3–5 word phrases specific to your service and location — conversion rates are 3x higher.
+
+**3. Content Consistency**
+Publishing 2–4 quality articles per month builds authority faster than irregular bursts of content. Quality matters more than frequency.
+
+## Common Mistakes to Avoid
+
+After working with hundreds of Indian businesses, these are the mistakes we see most often:
+
+- Targeting keywords that are too competitive for your current authority
+- Ignoring technical issues (slow page speed, broken links, missing meta tags)
+- Expecting results in 2–4 weeks — realistic timelines are 3–6 months
+- Not tracking the right metrics (rankings matter, but leads matter more)
+
+## Pricing and Investment
+
+How much should you budget for {$keyword} in India?
+
+| Service Level | Monthly Cost | Best For |
+|--------------|-------------|----------|
+| Basic | ₹10,000–₹25,000 | Small local businesses |
+| Standard | ₹25,000–₹75,000 | Growing SMEs |
+| Premium | ₹75,000–₹2,00,000 | Competitive industries |
+
+These are ballpark figures. Your actual investment depends on industry competition, current website authority, and growth goals.
+
+## Common Questions About {$k}
+
+**How long does {$keyword} take to show results?**
+Most businesses see initial movement in 8–12 weeks, with significant results in 4–6 months. Competitive industries take longer.
+
+**Do I need a specialist for {$k}?**
+While you can learn the basics, a specialist will achieve results 3–5x faster and avoid expensive mistakes.
+
+**What metrics should I track?**
+Focus on organic sessions, keyword rankings, conversion rate, and qualified leads — not just traffic volume.
+
+**Is {$k} suitable for small businesses?**
+Yes — local targeting reduces competition dramatically, making it highly cost-effective for small businesses.
+
+**How do I choose an agency for {$keyword}?**
+Look for case studies in your industry, transparent monthly reporting, and agencies that explain their strategy in plain terms.
+MD;
     }
 
     private function fallbackMeta(string $keyword): array
     {
+        $year = now()->year;
         return [
-            'title'            => Str::title($keyword) . ' — Complete Guide 2025',
-            'meta_title'       => Str::limit(Str::title($keyword) . ' Guide | TechGeekStudio', 60),
-            'meta_description' => Str::limit("Expert guide to {$keyword}. Data-driven strategies from TechGeekStudio, India's top digital marketing agency.", 155),
-            'tags'             => array_filter(explode(' ', $keyword)),
+            'title'            => Str::title($keyword) . " — Complete Guide {$year}",
+            'meta_title'       => Str::limit(Str::title($keyword) . " Guide | TechGeekStudio", 60),
+            'meta_description' => Str::limit("Expert guide to {$keyword}. Data-driven strategies from TechGeekStudio, India's top digital marketing agency. Get results fast.", 155),
+            'tags'             => array_filter(array_slice(explode(' ', $keyword), 0, 5)),
+        ];
+    }
+
+    private function fallbackFaqs(string $keyword): array
+    {
+        $k = strtolower(trim($keyword));
+        return [
+            ['question' => "What is {$k}?",                                      'answer' => "It's a digital marketing strategy that helps businesses grow their online presence through targeted campaigns and proven techniques."],
+            ['question' => "How much does {$k} cost in India?",                   'answer' => "Pricing typically ranges from ₹10,000 to ₹1,00,000/month depending on scope, competition, and agency expertise."],
+            ['question' => "How long does {$k} take to show results?",            'answer' => "Most businesses see meaningful results within 3–6 months. Quick wins often appear in 4–8 weeks for low-competition keywords."],
+            ['question' => "Do I need an expert for {$k}?",                       'answer' => "While you can learn the basics yourself, a specialist will achieve results 3–5x faster and avoid costly mistakes."],
+            ['question' => "What is the difference between {$k} and paid ads?",   'answer' => "Organic strategies build long-term authority and free traffic, while paid ads give immediate visibility with ongoing spend required."],
+            ['question' => "How do I measure {$k} success?",                      'answer' => "Track organic traffic, keyword rankings, conversion rate, and lead quality monthly using Google Analytics and Search Console."],
+            ['question' => "Which industries benefit most from {$k}?",            'answer' => "E-commerce, service businesses, healthcare, real estate, and local businesses in competitive markets see the highest ROI."],
+            ['question' => "What tools are used for {$k}?",                       'answer' => "Common tools include Ahrefs, SEMrush, Google Search Console, Screaming Frog, and Moz depending on the specific strategy."],
+            ['question' => "Is {$k} suitable for small businesses?",              'answer' => "Absolutely. Small businesses often benefit most since local targeting reduces competition and cost compared to national campaigns."],
+            ['question' => "What are common mistakes with {$k}?",                 'answer' => "The biggest mistakes are targeting too-broad keywords, ignoring technical issues, inconsistent content, and expecting instant results."],
+            ['question' => "Can {$k} work for local businesses in India?",        'answer' => "Yes — local strategies with city-specific pages, Google Business Profile optimization, and regional keywords are highly effective."],
+            ['question' => "How often should {$k} strategy be reviewed?",         'answer' => "Review performance monthly and make strategic adjustments quarterly based on ranking trends and competitor movements."],
+            ['question' => "What content works best for {$k}?",                   'answer' => "Long-form guides (1500+ words), how-to articles, case studies, and FAQ pages consistently perform best for organic rankings."],
+            ['question' => "How do I choose the right agency for {$k}?",          'answer' => "Look for case studies in your industry, transparent reporting, clear deliverables, and agencies that explain their strategy honestly."],
+            ['question' => "What results can I realistically expect from {$k}?",  'answer' => "A well-executed campaign typically delivers 40–120% increase in organic traffic within 6 months and 2–5x more qualified leads."],
         ];
     }
 }
