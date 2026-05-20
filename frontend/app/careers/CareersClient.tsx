@@ -79,10 +79,10 @@ export default function CareersClient() {
       {/* Hero */}
       <section className="car-hero">
         <div className="container">
-          <span className="section-label">We're Hiring</span>
+          <span className="section-label">We&apos;re Hiring</span>
           <h1>Build the <span className="gradient-text-mint">AI-Powered Future</span> of Marketing With Us</h1>
           <p className="car-hero__sub">
-            TechGeekStudio is a remote-first team of marketers, developers, designers, and AI builders. We work on hard problems for real businesses — and we're growing.
+            TechGeekStudio is a remote-first team of marketers, developers, designers, and AI builders. We work on hard problems for real businesses — and we&apos;re growing.
           </p>
           <div className="car-hero__badges">
             <span>🌍 100% Remote</span>
@@ -150,8 +150,8 @@ export default function CareersClient() {
           <div className="car-open-card">
             <span className="car-open-icon">✉️</span>
             <div>
-              <h3>Don't See Your Role?</h3>
-              <p>We're always interested in exceptional talent. Send us your resume and tell us what you'd build at TechGeekStudio.</p>
+              <h3>Don&apos;t See Your Role?</h3>
+              <p>We&apos;re always interested in exceptional talent. Send us your resume and tell us what you&apos;d build at TechGeekStudio.</p>
             </div>
             <a href="mailto:careers@techgeekstudio.com?subject=Spontaneous Application" className="btn btn-outline">
               Send Open Application

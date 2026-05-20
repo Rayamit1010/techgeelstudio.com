@@ -144,6 +144,7 @@ export default function CalendarPage() {
   useEffect(() => {
     if (!token) return;
     const headers = { Authorization: `Bearer ${token}` };
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLoading(true);
 
     const safe = (p: Promise<Response>) => p.then((r) => (r.ok ? r.json() : null)).catch(() => null);

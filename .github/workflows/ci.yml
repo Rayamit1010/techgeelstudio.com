@@ -41,6 +41,7 @@ jobs:
       - name: Build (static export)
         run: npm run build
         env:
+          NEXT_EXPORT: "true"
           NEXT_PUBLIC_BACKEND_URL: http://localhost:8000
           NEXT_PUBLIC_SITE_URL: http://localhost:3001
 
@@ -62,7 +63,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.2'
+          php-version: '8.4'
           extensions: pdo, pdo_sqlite, sqlite3, mbstring, xml, curl
           coverage: none
 

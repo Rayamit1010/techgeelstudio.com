@@ -164,7 +164,7 @@ export default function CaseStudiesClient() {
         <div className="container">
           <div className="cs-cta">
             <h2>Ready to Be Our Next <span className="gradient-text-violet">Success Story?</span></h2>
-            <p>Let's audit your current setup and build your custom growth roadmap — free of charge.</p>
+            <p>Let&apos;s audit your current setup and build your custom growth roadmap — free of charge.</p>
             <div className="cs-cta__btns">
               <Link href="/free-audit" className="btn btn-primary">Get Free Audit 🎯</Link>
               <Link href="/contact" className="btn btn-outline">Talk to an Expert</Link>

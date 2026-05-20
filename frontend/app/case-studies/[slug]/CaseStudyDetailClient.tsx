@@ -148,7 +148,7 @@ export default function CaseStudyDetailClient({ slug }: { slug: string }) {
       <main style={{ padding: "120px 0", textAlign: "center" }}>
         <div className="container">
           <h1>Case Study Not Found</h1>
-          <p style={{ color: "var(--color-text-secondary)", marginBottom: "2rem" }}>This case study doesn't exist yet.</p>
+          <p style={{ color: "var(--color-text-secondary)", marginBottom: "2rem" }}>This case study doesn&apos;t exist yet.</p>
           <Link href="/case-studies" className="btn btn-primary">View All Case Studies</Link>
         </div>
       </main>
@@ -217,7 +217,7 @@ export default function CaseStudyDetailClient({ slug }: { slug: string }) {
 
               {/* Quote */}
               <blockquote className="csd-quote">
-                <p>"{cs.quote}"</p>
+                <p>&quot;{cs.quote}&quot;</p>
                 <footer>
                   <strong>{cs.quoteName}</strong>
                   <span>{cs.quoteRole}</span>
