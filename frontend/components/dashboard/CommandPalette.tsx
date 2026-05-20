@@ -60,13 +60,14 @@ export function CommandPalette({
   const B = process.env.NEXT_PUBLIC_BACKEND_URL || "";
 
   // ── Reset + focus on open ─────────────────────────────────────────────────
-  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => {
     if (open) {
+      /* eslint-disable react-hooks/set-state-in-effect */
       setQuery("");
       setLeads([]);
       setBlogs([]);
       setSelIdx(0);
+      /* eslint-enable react-hooks/set-state-in-effect */
       // Small delay so the overlay animation doesn't fight with focus
       const t = setTimeout(() => inputRef.current?.focus(), 40);
       return () => clearTimeout(t);
