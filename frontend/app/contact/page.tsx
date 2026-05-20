@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ContactClient from "./ContactClient";
 import FAQSection from "@/components/sections/FAQSection";
+import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 
 export const metadata: Metadata = {
   title: "Contact TechGeekStudio | Free SEO Audit & Growth Consultation",
@@ -23,6 +24,10 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
+      <BreadcrumbSchema items={[
+        { name: "Home", url: "https://techgeekstudio.com" },
+        { name: "Contact", url: "https://techgeekstudio.com/contact" },
+      ]} />
       <ContactClient />
       <FAQSection pageSlug="contact" title="Got Questions?" subtitle="Find answers to the most common questions about working with TechGeekStudio." />
     </>

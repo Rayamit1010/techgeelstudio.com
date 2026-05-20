@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import AboutClient from "./AboutClient";
 import FAQSection from "@/components/sections/FAQSection";
+import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 
 export const metadata: Metadata = {
   title: "About TechGeekStudio | AI Marketing Agency, Founded 2020",
@@ -23,6 +24,10 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
+      <BreadcrumbSchema items={[
+        { name: "Home", url: "https://techgeekstudio.com" },
+        { name: "About", url: "https://techgeekstudio.com/about" },
+      ]} />
       <AboutClient />
       <FAQSection pageSlug="about" title="Questions About TechGeekStudio" subtitle="Everything you want to know about who we are, how we work, and what makes us different." />
     </>

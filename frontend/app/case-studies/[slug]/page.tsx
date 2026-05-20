@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CaseStudyDetailClient from "./CaseStudyDetailClient";
+import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 
 const caseStudyMeta: Record<string, { title: string; description: string }> = {
   "d2c-skincare-revenue-growth": { title: "340% Revenue Growth for D2C Skincare Brand | TechGeekStudio Case Study", description: "How TechGeekStudio helped a D2C skincare brand achieve 340% revenue growth with Shopify, CRM integration, and WhatsApp automation." },
@@ -28,5 +29,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function CaseStudyDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  return <CaseStudyDetailClient slug={slug} />;
+  const shortTitle = (caseStudyMeta[slug]?.title || "Case Study").split("|")[0].trim();
+  return (
+    <>
+      <BreadcrumbSchema items={[
+        { name: "Home", url: "https://techgeekstudio.com" },
+        { name: "Case Studies", url: "https://techgeekstudio.com/case-studies" },
+        { name: shortTitle, url: `https://techgeekstudio.com/case-studies/${slug}` },
+      ]} />
+      <CaseStudyDetailClient slug={slug} />
+    </>
+  );
 }

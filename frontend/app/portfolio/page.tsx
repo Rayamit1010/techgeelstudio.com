@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PortfolioClient from "./PortfolioClient";
 import FAQSection from "@/components/sections/FAQSection";
+import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 
 export const metadata: Metadata = {
   title: "Portfolio & Results | Real Client Growth Stories | TechGeekStudio",
@@ -23,6 +24,10 @@ export const metadata: Metadata = {
 export default function PortfolioPage() {
   return (
     <>
+      <BreadcrumbSchema items={[
+        { name: "Home", url: "https://techgeekstudio.com" },
+        { name: "Portfolio", url: "https://techgeekstudio.com/portfolio" },
+      ]} />
       <PortfolioClient />
       <FAQSection pageSlug="portfolio" title="Portfolio FAQs" subtitle="Common questions about our case studies, results, and how we work with clients." />
     </>
