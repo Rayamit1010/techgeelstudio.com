@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PortfolioDetailClient from "./PortfolioDetailClient";
+import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 
 const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:8000";
 
@@ -40,5 +41,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function PortfolioDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  return <PortfolioDetailClient slug={slug} />;
+  return (
+    <>
+      <BreadcrumbSchema items={[
+        { name: "Home", url: "https://techgeekstudio.com" },
+        { name: "Portfolio", url: "https://techgeekstudio.com/portfolio" },
+        { name: "Case Study", url: `https://techgeekstudio.com/portfolio/${slug}` },
+      ]} />
+      <PortfolioDetailClient slug={slug} />
+    </>
+  );
 }
