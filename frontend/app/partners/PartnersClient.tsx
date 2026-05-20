@@ -56,7 +56,7 @@ export default function PartnersClient() {
           <span className="section-label">Our Partner Network</span>
           <h1>Enterprise Capabilities Through <span className="gradient-text-mint">Strategic Partnerships</span></h1>
           <p className="pt-hero__sub">
-            We don't just use tools — we're certified partners with the platforms that power the best marketing and technology stacks in the world.
+            We don&apos;t just use tools — we&apos;re certified partners with the platforms that power the best marketing and technology stacks in the world.
           </p>
         </div>
       </section>
@@ -87,7 +87,7 @@ export default function PartnersClient() {
       <section className="pt-stack-section">
         <div className="container">
           <h2 className="pt-section-title">Technology <span className="gradient-text-violet">Stack</span></h2>
-          <p className="pt-stack-desc">We choose the right tool for the job — not the trendy one. Here's what powers our client work.</p>
+          <p className="pt-stack-desc">We choose the right tool for the job — not the trendy one. Here&apos;s what powers our client work.</p>
           <div className="pt-stack-grid">
             {techStack.map(t => (
               <div key={t.name} className="pt-stack-item">

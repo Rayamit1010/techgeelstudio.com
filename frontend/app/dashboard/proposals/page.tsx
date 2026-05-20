@@ -238,6 +238,7 @@ export default function ProposalsPage() {
     setLoading(false);
   }, [token]);
 
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { load(); }, [load]);
 
   // ── Stats ───────────────────────────────────────────────────────────────────

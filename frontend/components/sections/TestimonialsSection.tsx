@@ -113,7 +113,7 @@ export default function TestimonialsSection() {
           transition={{ delay: 0.15, duration: 0.5 }}
           key={active}
         >
-          <div className="tst-featured__quote-mark" aria-hidden="true">"</div>
+          <div className="tst-featured__quote-mark" aria-hidden="true">&quot;</div>
 
           <p className="tst-featured__text">
             {testimonials[active].quote}

@@ -59,7 +59,7 @@ export default function TestimonialsClient() {
                   </div>
                   <div className="tm-rating">{"★".repeat(t.rating)}</div>
                 </div>
-                <p className="tm-text">"{t.text}"</p>
+                <p className="tm-text">&quot;{t.text}&quot;</p>
                 <div className="tm-highlight">
                   <span>🏆</span>
                   <span>{t.highlight}</span>

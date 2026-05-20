@@ -69,7 +69,7 @@ export default function FreeAuditClient() {
                 <div className="fa-success">
                   <div className="fa-success__icon">✅</div>
                   <h3>Audit Request Received!</h3>
-                  <p>We'll have your detailed audit report ready within <strong>24 hours</strong>. Check your inbox — and don't forget to check spam.</p>
+                  <p>We&apos;ll have your detailed audit report ready within <strong>24 hours</strong>. Check your inbox — and don&apos;t forget to check spam.</p>
                   <Link href="/" className="btn btn-primary" style={{ marginTop: "1.5rem" }}>Back to Home</Link>
                 </div>
               ) : (
@@ -132,7 +132,7 @@ export default function FreeAuditClient() {
           <div className="fa-social__grid">
             {testimonials.map((t) => (
               <div key={t.name} className="fa-testimonial">
-                <p className="fa-testimonial__text">"{t.text}"</p>
+                <p className="fa-testimonial__text">&quot;{t.text}&quot;</p>
                 <div className="fa-testimonial__author">
                   <div className="fa-avatar">{t.avatar}</div>
                   <div>

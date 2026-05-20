@@ -99,9 +99,9 @@ export default function IndustriesClient() {
       <section className="ind-hero">
         <div className="container">
           <span className="section-label">Industry Expertise</span>
-          <h1>We Speak Your <span className="gradient-text-mint">Industry's Language</span></h1>
+          <h1>We Speak Your <span className="gradient-text-mint">Industry&apos;s Language</span></h1>
           <p className="ind-hero__sub">
-            Generic marketing doesn't work. We build strategies that understand your sector's unique buyer journey, competition, and conversion dynamics.
+            Generic marketing doesn&apos;t work. We build strategies that understand your sector&apos;s unique buyer journey, competition, and conversion dynamics.
           </p>
           <div className="ind-hero__stats">
             <div><span>8+</span><label>Industries Served</label></div>
@@ -149,7 +149,7 @@ export default function IndustriesClient() {
       <section className="ind-cta-section">
         <div className="container">
           <div className="ind-cta">
-            <h2>Your Industry Isn't on the List? <span className="gradient-text-violet">We Still Work With You.</span></h2>
+            <h2>Your Industry Isn&apos;t on the List? <span className="gradient-text-violet">We Still Work With You.</span></h2>
             <p>Our frameworks adapt to any sector. If your business has customers, we can help you get more of them.</p>
             <div className="ind-cta__btns">
               <Link href="/contact" className="btn btn-primary">Talk to a Specialist</Link>

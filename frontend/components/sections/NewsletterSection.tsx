@@ -39,8 +39,8 @@ export default function NewsletterSection() {
             {status === "success" ? (
               <div className="nl-success">
                 <span className="nl-success__icon">✅</span>
-                <h3>You're in!</h3>
-                <p>First email lands in your inbox this Friday. Whitelist <strong>hello@techgeekstudio.com</strong> to make sure it doesn't go to spam.</p>
+                <h3>You&apos;re in!</h3>
+                <p>First email lands in your inbox this Friday. Whitelist <strong>hello@techgeekstudio.com</strong> to make sure it doesn&apos;t go to spam.</p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="nl-form">

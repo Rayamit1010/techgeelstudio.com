@@ -8,6 +8,7 @@ use App\Models\SeoAutopilotConfig;
 use App\Models\User;
 use App\Services\AiProviderService;
 use App\Services\HumanToneContentService;
+use App\Services\ImageGenerationService;
 use App\Services\SeoAutopilotService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Mockery;
@@ -65,6 +66,8 @@ class SeoAutopilotServiceTest extends TestCase
 
         $ai = Mockery::mock(AiProviderService::class);
         $content = Mockery::mock(HumanToneContentService::class);
+        $imageService = Mockery::mock(ImageGenerationService::class);
+        $imageService->shouldReceive('generateForBlog')->andReturn(null);
         $content->shouldReceive('generateArticle')
             ->once()
             ->with('seo services india', [], 'technical')
@@ -81,7 +84,7 @@ class SeoAutopilotServiceTest extends TestCase
                 'target_keyword' => 'seo services india',
             ]);
 
-        $service = new SeoAutopilotService($ai, $content);
+        $service = new SeoAutopilotService($ai, $content, $imageService);
 
         $result = $service->runDailyPipeline($user->id);
 
@@ -140,9 +143,11 @@ class SeoAutopilotServiceTest extends TestCase
 
         $ai = Mockery::mock(AiProviderService::class);
         $content = Mockery::mock(HumanToneContentService::class);
+        $imageService = Mockery::mock(ImageGenerationService::class);
+        $imageService->shouldReceive('generateForBlog')->andReturn(null);
         $content->shouldNotReceive('generateArticle');
 
-        $service = new SeoAutopilotService($ai, $content);
+        $service = new SeoAutopilotService($ai, $content, $imageService);
 
         $result = $service->runDailyPipeline($user->id);
 

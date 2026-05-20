@@ -60,6 +60,7 @@ export function CommandPalette({
   const B = process.env.NEXT_PUBLIC_BACKEND_URL || "";
 
   // ── Reset + focus on open ─────────────────────────────────────────────────
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => {
     if (open) {
       setQuery("");
@@ -76,6 +77,7 @@ export function CommandPalette({
   useEffect(() => {
     if (!open) return;
     if (timerRef.current) clearTimeout(timerRef.current);
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (query.length < 2) { setLeads([]); setBlogs([]); setSearching(false); return; }
 
     setSearching(true);
@@ -129,6 +131,7 @@ export function CommandPalette({
   }, [filteredActions, leads, blogs, query]);
 
   // Reset selection when result set changes
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { setSelIdx(0); }, [allItems.length]);
 
   // ── Keyboard navigation ───────────────────────────────────────────────────

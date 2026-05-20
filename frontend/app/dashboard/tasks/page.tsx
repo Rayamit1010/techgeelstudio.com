@@ -318,6 +318,7 @@ export default function TasksPage() {
     const dueToday   = tasks.filter(t => isDueToday(t.due_date) && t.status !== "done").length;
     const doneWeek   = tasks.filter(t => {
       if (t.status !== "done") return false;
+      // eslint-disable-next-line react-compiler/react-compiler
       const d = Date.now() - new Date(t.created_at).getTime();
       return d < 7 * 86400000;
     }).length;
