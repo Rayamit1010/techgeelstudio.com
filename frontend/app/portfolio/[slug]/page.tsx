@@ -19,10 +19,18 @@ export async function generateStaticParams() {
   }
 }
 
-export const metadata: Metadata = {
-  title: "Case Study",
-  description: "Detailed case study showing real results delivered by TechGeekStudio.",
-};
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  return {
+    title: "Case Study | TechGeekStudio",
+    description: "Detailed case study showing real results delivered by TechGeekStudio.",
+    alternates: { canonical: `https://techgeekstudio.com/portfolio/${slug}` },
+    openGraph: {
+      url: `https://techgeekstudio.com/portfolio/${slug}`,
+      images: [{ url: "https://techgeekstudio.com/og/portfolio.png", width: 1200, height: 630, alt: "TechGeekStudio Portfolio" }],
+    },
+  };
+}
 
 export default async function PortfolioDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

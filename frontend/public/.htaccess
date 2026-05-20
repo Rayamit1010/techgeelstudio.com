@@ -73,13 +73,20 @@ DirectoryIndex index.html
   RewriteRule ^ai-agents/?$                  /services/ai-agents/ [R=301,L]
   RewriteRule ^about-us/?$                   /about/ [R=301,L]
   RewriteRule ^our-work/?$                   /portfolio/ [R=301,L]
-  RewriteRule ^case-studies/?$               /portfolio/ [R=301,L]
   RewriteRule ^get-quote/?$                  /contact/ [R=301,L]
   RewriteRule ^get-a-quote/?$                /contact/ [R=301,L]
   RewriteRule ^free-consultation/?$          /contact/ [R=301,L]
   RewriteRule ^hire-us/?$                    /contact/ [R=301,L]
   RewriteRule ^digital-marketing-services/?$ /services/ [R=301,L]
   RewriteRule ^our-services/?$               /services/ [R=301,L]
+
+  # ── Case study short-slug → full-slug (301) ─────────────────
+  RewriteRule ^case-studies/d2c-skincare/?$          /case-studies/d2c-skincare-revenue-growth/ [R=301,L]
+  RewriteRule ^case-studies/real-estate-saas/?$      /case-studies/real-estate-saas-lead-generation/ [R=301,L]
+  RewriteRule ^case-studies/b2b-saas/?$              /case-studies/b2b-saas-pipeline-growth/ [R=301,L]
+  RewriteRule ^case-studies/ecommerce-fashion/?$     /case-studies/ecommerce-fashion-brand-seo/ [R=301,L]
+  RewriteRule ^case-studies/healthcare-clinic/?$     /case-studies/healthcare-clinic-local-seo/ [R=301,L]
+  RewriteRule ^case-studies/automotive-ppc/?$        /case-studies/automotive-ppc-campaign/ [R=301,L]
 
   # ── Blog URL migration: /blogs/:slug → /blog/:slug (301) ────
   RewriteRule ^blogs/([^/]+)/?$  /blog/$1/ [R=301,L]

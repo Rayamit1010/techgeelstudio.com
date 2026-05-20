@@ -103,6 +103,7 @@ for root, dirs, files in os.walk(LOCAL_OUT):
         rel = os.path.relpath(lp, LOCAL_OUT).replace('\\', '/')
         rp  = REMOTE_ROOT + '/' + rel
         if (f.endswith('.html') or f.endswith('.xml') or f == 'robots.txt'
+                or f == '.htaccess' or f.endswith('.webmanifest')
                 or f.endswith('.png') or f.endswith('.jpg') or f.endswith('.svg')):
             page_pairs.append((lp, rp))
 

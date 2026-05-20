@@ -39,7 +39,6 @@ const WP_POST_REDIRECTS: [string, string][] = [
   ["/ai-agents",                  "/services/ai-agents"],
   ["/about-us",                   "/about"],
   ["/our-work",                   "/portfolio"],
-  ["/case-studies",               "/portfolio"],
   ["/get-quote",                  "/contact"],
   ["/get-a-quote",                "/contact"],
   ["/free-consultation",          "/contact"],
