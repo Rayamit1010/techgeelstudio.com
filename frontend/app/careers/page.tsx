@@ -9,7 +9,13 @@ export const metadata: Metadata = {
     title: "Careers at TechGeekStudio",
     description: "Join our remote-first team building AI-powered digital marketing solutions. Open roles in SEO, development, design, and AI.",
     url: "https://techgeekstudio.com/careers",
-    images: [{ url: "https://techgeekstudio.com/og-image.jpg", width: 1200, height: 630, alt: "Careers at TechGeekStudio" }],
+    images: [{ url: "https://techgeekstudio.com/og/home.png", width: 1200, height: 630, alt: "Careers at TechGeekStudio" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Careers at TechGeekStudio | Join Our AI-Powered Team",
+    description: "Join our remote-first team. Open roles in SEO, development, design, and AI.",
+    images: ["https://techgeekstudio.com/og/home.png"],
   },
 };
 

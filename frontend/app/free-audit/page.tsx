@@ -10,7 +10,13 @@ export const metadata: Metadata = {
     title: "Free Website Audit — TechGeekStudio",
     description: "Get a free, in-depth audit of your website. AI-powered SEO, speed & conversion analysis in 24 hours.",
     url: "https://techgeekstudio.com/free-audit",
-    images: [{ url: "https://techgeekstudio.com/og-image.jpg", width: 1200, height: 630, alt: "Free Website Audit" }],
+    images: [{ url: "https://techgeekstudio.com/og/home.png", width: 1200, height: 630, alt: "Free Website Audit" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Free Website Audit | TechGeekStudio",
+    description: "AI-powered SEO, speed & conversion analysis. Get your free audit in 24 hours.",
+    images: ["https://techgeekstudio.com/og/home.png"],
   },
 };
 

@@ -9,7 +9,13 @@ export const metadata: Metadata = {
     title: "Client Testimonials — TechGeekStudio",
     description: "500+ satisfied clients. Read real reviews about our digital marketing and AI automation services.",
     url: "https://techgeekstudio.com/testimonials",
-    images: [{ url: "https://techgeekstudio.com/og-image.jpg", width: 1200, height: 630, alt: "Client Testimonials" }],
+    images: [{ url: "https://techgeekstudio.com/og/home.png", width: 1200, height: 630, alt: "Client Testimonials" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Client Testimonials | TechGeekStudio — What Our Clients Say",
+    description: "500+ satisfied clients. Real reviews about our digital marketing and AI automation services.",
+    images: ["https://techgeekstudio.com/og/home.png"],
   },
 };
 

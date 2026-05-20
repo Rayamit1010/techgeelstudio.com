@@ -29,6 +29,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       url: `https://techgeekstudio.com/portfolio/${slug}`,
       images: [{ url: "https://techgeekstudio.com/og/portfolio.png", width: 1200, height: 630, alt: "TechGeekStudio Portfolio" }],
     },
+    twitter: {
+      card: "summary_large_image",
+      title: "Case Study | TechGeekStudio",
+      description: "Detailed case study showing real results delivered by TechGeekStudio.",
+      images: ["https://techgeekstudio.com/og/portfolio.png"],
+    },
   };
 }
 
