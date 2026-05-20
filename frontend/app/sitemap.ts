@@ -8,15 +8,15 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_BACKEND_URL || SITE_URL;
 
 // Static page last-modified dates (update when content changes)
 const STATIC_DATES = {
-  home:         new Date("2026-05-15"),
-  services:     new Date("2026-05-18"),
+  home:         new Date("2026-05-20"),
+  services:     new Date("2026-05-20"),
   about:        new Date("2026-01-20"),
-  blog:         new Date("2026-03-14"),
-  portfolio:    new Date("2026-05-15"),
+  blog:         new Date("2026-05-20"),
+  portfolio:    new Date("2026-05-20"),
   pricing:      new Date("2026-02-01"),
   contact:      new Date("2026-01-15"),
-  locations:    new Date("2026-02-01"),
-  newPages:     new Date("2026-05-15"),
+  locations:    new Date("2026-05-19"),
+  newPages:     new Date("2026-05-20"),
 };
 
 // All 11 core services + 3 AI sub-services
