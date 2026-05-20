@@ -2,13 +2,16 @@
 """
 CI-compatible SFTP deploy script.
 Reads credentials and paths from environment variables — safe for GitHub Actions.
+Uses a SINGLE persistent SFTP connection for all uploads (avoids repeated
+handshakes that trigger Hostinger rate-limiting / timeouts).
+
 Usage: python deploy_ci.py
 Env vars required:
   SFTP_HOST, SFTP_PORT, SFTP_USER, SFTP_PASSWORD
-  LOCAL_OUT  (optional, default: ./frontend/out)
+  LOCAL_OUT   (optional, default: ./frontend/out)
   REMOTE_ROOT (optional, default: /home/u604181275/domains/techgeekstudio.com/public_html)
 """
-import paramiko, os, sys
+import paramiko, os, sys, time
 
 HOST        = os.environ.get('SFTP_HOST', '92.112.189.51')
 PORT        = int(os.environ.get('SFTP_PORT', '65002'))
@@ -26,21 +29,52 @@ if not os.path.isdir(LOCAL_OUT):
     print(f'ERROR: LOCAL_OUT directory not found: {LOCAL_OUT}')
     sys.exit(1)
 
-def make_sftp():
-    c = paramiko.SSHClient()
-    c.set_missing_host_key_policy(paramiko.AutoAddPolicy())
-    c.connect(HOST, port=PORT, username=USER, password=PASSWORD, timeout=30)
-    return c, c.open_sftp()
+# ── Single connection with retry ───────────────────────────────────────────────
 
-def ensure_dir(sftp, p):
-    try:
-        sftp.stat(p)
-    except FileNotFoundError:
-        ensure_dir(sftp, os.path.dirname(p))
+def make_sftp(retries=4, base_delay=10):
+    """Open SSH+SFTP connection with exponential backoff retries."""
+    last_exc = None
+    for attempt in range(1, retries + 1):
         try:
-            sftp.mkdir(p)
+            c = paramiko.SSHClient()
+            c.set_missing_host_key_policy(paramiko.AutoAddPolicy())
+            c.connect(
+                HOST, port=PORT, username=USER, password=PASSWORD,
+                timeout=60,         # socket connect timeout
+                banner_timeout=30,  # SSH banner timeout
+                auth_timeout=30,    # auth timeout
+            )
+            sftp = c.open_sftp()
+            sftp.get_channel().settimeout(120)  # 2-min per-operation timeout
+            if attempt > 1:
+                print(f'  Connected on attempt {attempt}.')
+            return c, sftp
+        except Exception as ex:
+            last_exc = ex
+            if attempt < retries:
+                delay = base_delay * (2 ** (attempt - 1))
+                print(f'  Connection attempt {attempt} failed ({ex}). Retrying in {delay}s…')
+                time.sleep(delay)
+    raise RuntimeError(f'SFTP connection failed after {retries} attempts: {last_exc}')
+
+# ── Directory cache to avoid repeated stat calls ───────────────────────────────
+
+_mkdir_cache = set()
+
+def ensure_dir(sftp, path):
+    if path in _mkdir_cache or path == REMOTE_ROOT:
+        return
+    ensure_dir(sftp, path.rsplit('/', 1)[0])
+    try:
+        sftp.stat(path)
+    except FileNotFoundError:
+        try:
+            sftp.mkdir(path)
         except Exception:
             pass
+    _mkdir_cache.add(path)
+
+# ── Collect files ──────────────────────────────────────────────────────────────
 
 def collect(local_root, remote_root, allowed_exts=None, skip_dirs=None):
     skip_dirs = skip_dirs or set()
@@ -55,23 +89,6 @@ def collect(local_root, remote_root, allowed_exts=None, skip_dirs=None):
             rp  = remote_root + '/' + rel
             pairs.append((lp, rp))
     return pairs
-
-def upload_batch(pairs, label):
-    c, sftp = make_sftp()
-    ok = err = 0
-    for lp, rp in pairs:
-        try:
-            ensure_dir(sftp, os.path.dirname(rp))
-            sftp.put(lp, rp)
-            ok += 1
-        except Exception as ex:
-            print(f'  ERR {rp}: {ex}')
-            err += 1
-    sftp.close(); c.close()
-    print(f'  {label}: {ok} ok, {err} err')
-    return ok, err
-
-# ── Collect files ──────────────────────────────────────────────────────────────
 
 static_dir    = os.path.join(LOCAL_OUT, '_next', 'static')
 static_remote = REMOTE_ROOT + '/_next/static'
@@ -90,21 +107,54 @@ for root, dirs, files in os.walk(LOCAL_OUT):
             page_pairs.append((lp, rp))
 
 all_pairs = static_pairs + page_pairs
-total = len(all_pairs)
+total     = len(all_pairs)
 print(f'Static assets : {len(static_pairs)}')
 print(f'HTML/XML pages: {len(page_pairs)}')
 print(f'Total         : {total}')
 print()
 
-# ── Upload in batches ──────────────────────────────────────────────────────────
+# ── Upload — ONE connection for everything ─────────────────────────────────────
+
+print('Connecting to SFTP…')
+c, sftp = make_sftp()
+print(f'Connected. Uploading {total} files…\n')
+
 total_ok = total_err = 0
+
 for i in range(0, total, BATCH_SIZE):
     batch_num = i // BATCH_SIZE + 1
     batch     = all_pairs[i:i + BATCH_SIZE]
-    label     = f'Batch {batch_num:02d} ({i+1}-{min(i+BATCH_SIZE, total)}/{total})'
-    o, e = upload_batch(batch, label)
-    total_ok += o
-    total_err += e
+    ok = err  = 0
+    for lp, rp in batch:
+        try:
+            ensure_dir(sftp, os.path.dirname(rp))
+            sftp.put(lp, rp)
+            ok += 1
+        except Exception as ex:
+            print(f'  ERR {rp}: {ex}')
+            err += 1
+            # If connection dropped mid-upload, reconnect and retry this file
+            if 'Socket' in str(type(ex).__name__) or 'EOF' in str(ex) or 'timed out' in str(ex).lower():
+                print('  Connection lost — reconnecting…')
+                try:
+                    sftp.close(); c.close()
+                except Exception:
+                    pass
+                c, sftp = make_sftp()
+                try:
+                    ensure_dir(sftp, os.path.dirname(rp))
+                    sftp.put(lp, rp)
+                    ok += 1
+                    err -= 1  # recovery succeeded
+                except Exception as ex2:
+                    print(f'  ERR retry {rp}: {ex2}')
+    label = f'Batch {batch_num:02d} ({i+1}-{min(i+BATCH_SIZE, total)}/{total})'
+    print(f'  {label}: {ok} ok, {err} err')
+    total_ok  += ok
+    total_err += err
+
+sftp.close()
+c.close()
 
 print()
 print(f'DONE - {total_ok} uploaded, {total_err} errors')
