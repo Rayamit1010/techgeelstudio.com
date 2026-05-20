@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import CtaBanner from "@/components/sections/CtaBanner";
+import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 
 export const metadata: Metadata = {
   title: "Digital Marketing Services India | SEO, PPC & AI | TechGeekStudio",
@@ -214,6 +215,10 @@ const aiServices = [
 export default function ServicesPage() {
   return (
     <>
+      <BreadcrumbSchema items={[
+        { name: "Home", url: "https://techgeekstudio.com" },
+        { name: "Services", url: "https://techgeekstudio.com/services" },
+      ]} />
       <section className="section-padding" style={{ background: "var(--color-bg-dark)" }}>
         <div className="container">
           <div style={{ maxWidth: 700 }}>

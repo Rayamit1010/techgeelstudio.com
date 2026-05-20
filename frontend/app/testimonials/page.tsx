@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 import TestimonialsClient from "./TestimonialsClient";
 
 export const metadata: Metadata = {
@@ -20,5 +21,13 @@ export const metadata: Metadata = {
 };
 
 export default function TestimonialsPage() {
-  return <TestimonialsClient />;
+  return (
+    <>
+      <BreadcrumbSchema items={[
+        { name: "Home", url: "https://techgeekstudio.com" },
+        { name: "Testimonials", url: "https://techgeekstudio.com/testimonials" },
+      ]} />
+      <TestimonialsClient />
+    </>
+  );
 }

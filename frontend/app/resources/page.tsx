@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 import ResourcesClient from "./ResourcesClient";
 
 export const metadata: Metadata = {
@@ -20,5 +21,13 @@ export const metadata: Metadata = {
 };
 
 export default function ResourcesPage() {
-  return <ResourcesClient />;
+  return (
+    <>
+      <BreadcrumbSchema items={[
+        { name: "Home", url: "https://techgeekstudio.com" },
+        { name: "Resources", url: "https://techgeekstudio.com/resources" },
+      ]} />
+      <ResourcesClient />
+    </>
+  );
 }

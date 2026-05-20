@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import CtaBanner from "@/components/sections/CtaBanner";
+import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 
 export const metadata: Metadata = {
   title: "Digital Marketing Agency Locations | India & Global | TechGeekStudio",
@@ -73,6 +74,10 @@ const locationGroups = [
 export default function LocationsPage() {
   return (
     <>
+      <BreadcrumbSchema items={[
+        { name: "Home", url: "https://techgeekstudio.com" },
+        { name: "Locations", url: "https://techgeekstudio.com/locations" },
+      ]} />
       {/* Hero */}
       <section className="section-padding" style={{ background: "var(--color-bg-dark)" }}>
         <div className="container">

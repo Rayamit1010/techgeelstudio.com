@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 import IndustriesClient from "./IndustriesClient";
 
 export const metadata: Metadata = {
@@ -20,5 +21,13 @@ export const metadata: Metadata = {
 };
 
 export default function IndustriesPage() {
-  return <IndustriesClient />;
+  return (
+    <>
+      <BreadcrumbSchema items={[
+        { name: "Home", url: "https://techgeekstudio.com" },
+        { name: "Industries", url: "https://techgeekstudio.com/industries" },
+      ]} />
+      <IndustriesClient />
+    </>
+  );
 }
