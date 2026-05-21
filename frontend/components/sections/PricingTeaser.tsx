@@ -1,8 +1,7 @@
 "use client";
-
-import { motion } from "framer-motion";
+import React, { useRef } from "react";
 import Link from "next/link";
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
 
 const plans = [
   {
@@ -41,21 +40,54 @@ const plans = [
 ];
 
 export default function PricingTeaser() {
-  const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useGSAPWithRef(
+    () => {
+      // Header reveal
+      gsap.from(".pt-header", {
+        opacity: 0, y: 30, duration: 0.6, ease: "power3.out",
+        scrollTrigger: {
+          trigger: sectionRef.current!,
+          start: "top 80%",
+          toggleActions: "play none none none",
+        },
+      });
+
+      // Cards stagger
+      gsap.from(".pt-card", {
+        opacity: 0, y: 30, duration: 0.5, ease: "power3.out",
+        stagger: { amount: 0.3 },
+        scrollTrigger: {
+          trigger: sectionRef.current!,
+          start: "top 75%",
+          toggleActions: "play none none none",
+        },
+      });
+
+      // Footnote
+      gsap.from(".pt-footnote", {
+        opacity: 0, duration: 0.4, ease: "power2.out",
+        delay: 0.5,
+        scrollTrigger: {
+          trigger: sectionRef.current!,
+          start: "top 70%",
+          toggleActions: "play none none none",
+        },
+      });
+    },
+    sectionRef,
+    []
+  );
 
   return (
     <section
       className="section-padding pt-teaser"
-      ref={ref as React.RefObject<HTMLElement>}
+      ref={sectionRef}
       style={{ background: "linear-gradient(180deg, var(--color-bg-dark) 0%, rgba(13,13,31,0.8) 100%)" }}
     >
       <div className="container">
-        <motion.div
-          className="pt-header"
-          initial={{ opacity: 0, y: 30 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-        >
+        <div className="pt-header">
           <span className="section-label">Transparent Pricing</span>
           <h2>
             Plans That <span className="gradient-text-mint">Grow With You</span>
@@ -63,17 +95,14 @@ export default function PricingTeaser() {
           <p className="pt-subtitle">
             No hidden fees. No lock-in contracts. Every plan includes onboarding, strategy, and weekly reporting.
           </p>
-        </motion.div>
+        </div>
 
         <div className="pt-grid">
-          {plans.map((plan, i) => (
-            <motion.div
+          {plans.map((plan) => (
+            <div
               key={plan.name}
               className={`pt-card ${plan.highlight ? "pt-card--featured" : ""}`}
               style={plan.highlight ? { borderColor: plan.accent, "--pt-glow": plan.accent } as React.CSSProperties : {}}
-              initial={{ opacity: 0, y: 30 }}
-              animate={isVisible ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: i * 0.1, duration: 0.5 }}
             >
               {plan.highlight && (
                 <div className="pt-badge-popular">Most Popular</div>
@@ -107,21 +136,16 @@ export default function PricingTeaser() {
                   <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </Link>
-            </motion.div>
+            </div>
           ))}
         </div>
 
-        <motion.p
-          className="pt-footnote"
-          initial={{ opacity: 0 }}
-          animate={isVisible ? { opacity: 1 } : {}}
-          transition={{ delay: 0.5 }}
-        >
+        <p className="pt-footnote">
           All plans include a free onboarding audit.{" "}
           <Link href="/pricing" style={{ color: "var(--color-mint)", fontWeight: 600 }}>
             Compare all features →
           </Link>
-        </motion.p>
+        </p>
       </div>
 
       <style>{`

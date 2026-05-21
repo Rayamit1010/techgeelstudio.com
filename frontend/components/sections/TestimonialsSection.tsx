@@ -1,8 +1,6 @@
 "use client";
-
-import { motion } from "framer-motion";
-import { useState } from "react";
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import React, { useRef, useState, useEffect } from "react";
+import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
 
 const testimonials = [
   {
@@ -76,25 +74,74 @@ const testimonials = [
 const STARS = "★★★★★";
 
 export default function TestimonialsSection() {
-  const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
+  const sectionRef  = useRef<HTMLElement>(null);
+  const featuredRef = useRef<HTMLDivElement>(null);
+  const thumbsRef   = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
+  const isFirstMount = useRef(true);
 
   const prev = () => setActive((i) => (i - 1 + testimonials.length) % testimonials.length);
   const next = () => setActive((i) => (i + 1) % testimonials.length);
 
+  // Entrance animations on scroll
+  useGSAPWithRef(
+    () => {
+      // Header reveal
+      gsap.from(".tst-header", {
+        opacity: 0, y: 30, duration: 0.6, ease: "power3.out",
+        scrollTrigger: {
+          trigger: sectionRef.current!,
+          start: "top 80%",
+          toggleActions: "play none none none",
+        },
+      });
+
+      // Featured card reveal
+      gsap.from(".tst-featured", {
+        opacity: 0, y: 24, duration: 0.5, ease: "power3.out",
+        delay: 0.15,
+        scrollTrigger: {
+          trigger: sectionRef.current!,
+          start: "top 75%",
+          toggleActions: "play none none none",
+        },
+      });
+
+      // Thumbs stagger
+      gsap.from(".tst-thumb", {
+        opacity: 0, y: 20, duration: 0.4, ease: "power2.out",
+        stagger: 0.07,
+        delay: 0.3,
+        scrollTrigger: {
+          trigger: sectionRef.current!,
+          start: "top 70%",
+          toggleActions: "play none none none",
+        },
+      });
+    },
+    sectionRef,
+    []
+  );
+
+  // Animate featured card on slide change (skip on first mount)
+  useEffect(() => {
+    if (isFirstMount.current) { isFirstMount.current = false; return; }
+    const el = featuredRef.current;
+    if (!el) return;
+    gsap.fromTo(el,
+      { opacity: 0, y: 16, scale: 0.98 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "power2.out" }
+    );
+  }, [active]);
+
   return (
     <section
       className="section-padding tst-section"
-      ref={ref as React.RefObject<HTMLElement>}
+      ref={sectionRef}
     >
       <div className="container">
         {/* Header */}
-        <motion.div
-          className="tst-header"
-          initial={{ opacity: 0, y: 30 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-        >
+        <div className="tst-header">
           <span className="section-label">Client Results</span>
           <h2>
             What Clients Say After{" "}
@@ -103,16 +150,10 @@ export default function TestimonialsSection() {
           <p className="tst-subtitle">
             Real outcomes from real campaigns. No inflated metrics, no cherry-picked exceptions.
           </p>
-        </motion.div>
+        </div>
 
         {/* Featured testimonial */}
-        <motion.div
-          className="tst-featured"
-          initial={{ opacity: 0, y: 24 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.15, duration: 0.5 }}
-          key={active}
-        >
+        <div ref={featuredRef} className="tst-featured">
           <div className="tst-featured__quote-mark" aria-hidden="true">&quot;</div>
 
           <p className="tst-featured__text">
@@ -176,15 +217,10 @@ export default function TestimonialsSection() {
               </svg>
             </button>
           </div>
-        </motion.div>
+        </div>
 
         {/* Thumbnail row */}
-        <motion.div
-          className="tst-thumbs"
-          initial={{ opacity: 0, y: 20 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.3, duration: 0.5 }}
-        >
+        <div ref={thumbsRef} className="tst-thumbs">
           {testimonials.map((t, i) => (
             <button
               key={t.name}
@@ -204,7 +240,7 @@ export default function TestimonialsSection() {
               </div>
             </button>
           ))}
-        </motion.div>
+        </div>
       </div>
 
       <style>{`

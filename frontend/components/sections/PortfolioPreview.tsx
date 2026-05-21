@@ -1,25 +1,44 @@
 "use client";
+import React, { useRef } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
 import { homeSelectedWork } from "@/lib/proof-data";
 
 export default function PortfolioPreview() {
-  const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useGSAPWithRef(
+    () => {
+      gsap.from(".portfolio-header", {
+        opacity: 0, y: 30, duration: 0.6, ease: "power3.out",
+        scrollTrigger: {
+          trigger: sectionRef.current!,
+          start: "top 80%",
+          toggleActions: "play none none none",
+        },
+      });
+      gsap.from(".case-study-card", {
+        opacity: 0, y: 50, duration: 0.55, ease: "power3.out",
+        stagger: { amount: 0.35 },
+        scrollTrigger: {
+          trigger: sectionRef.current!,
+          start: "top 72%",
+          toggleActions: "play none none none",
+        },
+      });
+    },
+    sectionRef,
+    []
+  );
 
   return (
     <section
       className="section-padding"
-      ref={ref as React.RefObject<HTMLElement>}
+      ref={sectionRef}
       style={{ background: "var(--color-bg-dark)" }}
     >
       <div className="container">
-        <motion.div
-          className="portfolio-header"
-          initial={{ opacity: 0, y: 30 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-        >
+        <div className="portfolio-header">
           <div>
             <span className="section-label">Selected Work</span>
             <h2>Live Delivery That <span className="gradient-text-pink">Builds Trust</span></h2>
@@ -30,16 +49,11 @@ export default function PortfolioPreview() {
           <Link href="/portfolio" className="btn btn-outline">
             Explore Portfolio →
           </Link>
-        </motion.div>
+        </div>
 
         <div className="portfolio-grid">
-          {homeSelectedWork.map((item, i) => (
-            <motion.div
-              key={item.name}
-              initial={{ opacity: 0, y: 50 }}
-              animate={isVisible ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: i * 0.12, duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
-            >
+          {homeSelectedWork.map((item) => (
+            <div key={item.name}>
               <a
                 href={item.href}
                 target="_blank"
@@ -62,7 +76,7 @@ export default function PortfolioPreview() {
                 </div>
                 <span className="case-cta" style={{ color: item.accent }}>Visit Live Site →</span>
               </a>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

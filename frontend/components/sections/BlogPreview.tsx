@@ -1,9 +1,8 @@
 "use client";
-import { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
 
 interface BlogPost {
   id: number;
@@ -43,7 +42,7 @@ interface BlogPreviewProps {
 }
 
 export default function BlogPreview({ initialPosts = [] }: BlogPreviewProps) {
-  const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
+  const sectionRef = useRef<HTMLElement>(null);
   const [posts, setPosts] = useState<BlogPost[]>(() => initialPosts.slice(0, 3));
   const [loading, setLoading] = useState(true);
 
@@ -70,19 +69,38 @@ export default function BlogPreview({ initialPosts = [] }: BlogPreviewProps) {
 
   const displayPosts = loading ? [] : posts;
 
+  useGSAPWithRef(
+    () => {
+      gsap.from(".blog-header", {
+        opacity: 0, y: 30, duration: 0.6, ease: "power3.out",
+        scrollTrigger: {
+          trigger: sectionRef.current!,
+          start: "top 80%",
+          toggleActions: "play none none none",
+        },
+      });
+      gsap.from(".blog-card", {
+        opacity: 0, y: 50, duration: 0.55, ease: "power3.out",
+        stagger: { amount: 0.35 },
+        scrollTrigger: {
+          trigger: sectionRef.current!,
+          start: "top 72%",
+          toggleActions: "play none none none",
+        },
+      });
+    },
+    sectionRef,
+    [loading] // re-run when posts load
+  );
+
   return (
     <section
       className="section-padding"
-      ref={ref as React.RefObject<HTMLElement>}
+      ref={sectionRef}
       style={{ background: "var(--color-bg-dark)" }}
     >
       <div className="container">
-        <motion.div
-          className="blog-header"
-          initial={{ opacity: 0, y: 30 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-        >
+        <div className="blog-header">
           <div>
             <span className="section-label">From the Blog</span>
             <h2>Insights That <span className="gradient-text-violet">Drive Rankings</span></h2>
@@ -91,7 +109,7 @@ export default function BlogPreview({ initialPosts = [] }: BlogPreviewProps) {
             </p>
           </div>
           <Link href="/blog" className="btn btn-outline">View All Posts →</Link>
-        </motion.div>
+        </div>
 
         <div className="blog-grid">
           {loading
@@ -106,16 +124,11 @@ export default function BlogPreview({ initialPosts = [] }: BlogPreviewProps) {
                   </div>
                 </div>
               ))
-            : displayPosts.map((post, i) => {
+            : displayPosts.map((post) => {
                 const catName = post.category?.name || "Digital Marketing";
                 const catColor = categoryColors[catName] || "#0AFF9D";
                 return (
-                  <motion.div
-                    key={post.id}
-                    initial={{ opacity: 0, y: 50 }}
-                    animate={isVisible ? { opacity: 1, y: 0 } : {}}
-                    transition={{ delay: i * 0.12, duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
-                  >
+                  <div key={post.id}>
                     <Link href={`/blog/${post.slug}`} className="blog-card">
                       <div className="blog-card__img" style={{ background: `linear-gradient(135deg, ${catColor}20, var(--color-bg-card))` }}>
                         {post.featured_image
@@ -143,7 +156,7 @@ export default function BlogPreview({ initialPosts = [] }: BlogPreviewProps) {
                         </div>
                       </div>
                     </Link>
-                  </motion.div>
+                  </div>
                 );
               })}
         </div>

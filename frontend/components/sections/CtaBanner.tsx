@@ -1,7 +1,6 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import React, { useEffect, useRef, useState } from "react";
+import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
 
 const SERVICES = [
   "SEO Optimization",
@@ -19,8 +18,33 @@ const SERVICES = [
 ];
 
 export default function CtaBanner() {
-  const { ref, isVisible } = useScrollAnimation({ threshold: 0.15 });
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const canvasRef  = useRef<HTMLCanvasElement>(null);
+
+  useGSAPWithRef(
+    () => {
+      gsap.from(".cta-copy", {
+        opacity: 0, x: -40, duration: 0.7,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: sectionRef.current!,
+          start: "top 80%",
+          toggleActions: "play none none none",
+        },
+      });
+      gsap.from(".cta-form-wrap", {
+        opacity: 0, x: 40, duration: 0.7,
+        delay: 0.15, ease: "power3.out",
+        scrollTrigger: {
+          trigger: sectionRef.current!,
+          start: "top 80%",
+          toggleActions: "play none none none",
+        },
+      });
+    },
+    sectionRef,
+    []
+  );
 
   const [form, setForm] = useState({ name: "", email: "", phone: "", service: "" });
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
@@ -94,18 +118,13 @@ export default function CtaBanner() {
   };
 
   return (
-    <section className="cta-banner" ref={ref as React.RefObject<HTMLElement>}>
+    <section className="cta-banner" ref={sectionRef}>
       <canvas ref={canvasRef} className="cta-canvas" aria-hidden="true" />
       <div className="cta-noise" aria-hidden="true" />
 
       <div className="container cta-inner">
         {/* LEFT — Copy */}
-        <motion.div
-          className="cta-copy"
-          initial={{ opacity: 0, x: -40 }}
-          animate={isVisible ? { opacity: 1, x: 0 } : {}}
-          transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
-        >
+        <div className="cta-copy">
           <div className="cta-badge">
             <span>🚀</span>
             <span>Free Strategy Session — No Obligation</span>
@@ -148,15 +167,10 @@ export default function CtaBanner() {
               </div>
             ))}
           </div>
-        </motion.div>
+        </div>
 
         {/* RIGHT — Inline Form */}
-        <motion.div
-          className="cta-form-wrap"
-          initial={{ opacity: 0, x: 40 }}
-          animate={isVisible ? { opacity: 1, x: 0 } : {}}
-          transition={{ duration: 0.7, delay: 0.15, ease: [0.76, 0, 0.24, 1] }}
-        >
+        <div className="cta-form-wrap">
           {status === "success" ? (
             <div className="cta-success">
               <div className="cta-success__icon">🎉</div>
@@ -267,7 +281,7 @@ export default function CtaBanner() {
               </p>
             </form>
           )}
-        </motion.div>
+        </div>
       </div>
 
       <style>{`

@@ -1,8 +1,9 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { motion, useScroll, useTransform, useMotionValue, useSpring } from "framer-motion";
 import dynamic from "next/dynamic";
+import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
+
 const EarthGlobe = dynamic(() => import("./EarthGlobe"), { ssr: false, loading: () => null });
 
 const proofPoints = [
@@ -39,14 +40,28 @@ const METRIC_CARDS = [
   { label: "Performance",    value: "CWV",    sub: "Core Web Vitals",           color: "#7B2FFF", icon: "⚡", cls: "hv-card--bl" },
 ];
 
+const TICKER_ITEMS = [
+  "Technical SEO crawlability and indexation gaps",
+  "Google Ads budget waste and landing-page mismatch",
+  "Lead-form friction and conversion drop-off points",
+  "Content gaps by service, city, and buyer intent",
+  "Internal links, schema, and search snippet quality",
+  "WhatsApp, chatbot, and follow-up automation gaps",
+  "Technical SEO crawlability and indexation gaps",
+  "Google Ads budget waste and landing-page mismatch",
+  "Lead-form friction and conversion drop-off points",
+  "Content gaps by service, city, and buyer intent",
+];
+
 export default function HeroSection() {
   const canvasRef  = useRef<HTMLCanvasElement>(null);
   const heroRef    = useRef<HTMLElement>(null);
+  const sceneRef   = useRef<HTMLDivElement>(null);
+  const orb1Ref    = useRef<HTMLDivElement>(null);
+  const orb2Ref    = useRef<HTMLDivElement>(null);
+  const orb3Ref    = useRef<HTMLDivElement>(null);
   const mouseRef   = useRef({ x: 0, y: 0 });
-  const sceneX     = useMotionValue(0);
-  const sceneY     = useMotionValue(0);
-  const springX    = useSpring(sceneX, { stiffness: 60, damping: 18 });
-  const springY    = useSpring(sceneY, { stiffness: 60, damping: 18 });
+
   const [phraseIdx, setPhraseIdx] = useState(0);
   const [displayed, setDisplayed] = useState("");
   const [typing,    setTyping]    = useState(true);
@@ -58,13 +73,6 @@ export default function HeroSection() {
     window.addEventListener("resize", check, { passive: true });
     return () => window.removeEventListener("resize", check);
   }, []);
-
-  const { scrollY }   = useScroll();
-  const parallaxY1    = useTransform(scrollY, [0, 600], [0, -80]);
-  const parallaxY2    = useTransform(scrollY, [0, 600], [0, -140]);
-  const parallaxY3    = useTransform(scrollY, [0, 600], [0, -50]);
-  const contentOpacity = useTransform(scrollY, [0, 400], [1, 0]);
-  const contentY       = useTransform(scrollY, [0, 400], [0, -60]);
 
   // Typewriter effect
   useEffect(() => {
@@ -88,20 +96,102 @@ export default function HeroSection() {
     }
   }, [displayed, typing, phraseIdx]);
 
-  // Mouse parallax tracker
+  // ── GSAP: entrance timeline + scroll parallax + float animations ──
+  useGSAPWithRef(
+    () => {
+      const container = heroRef.current!;
+
+      // Staggered entrance timeline
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      tl
+        .from(".hero__badge",        { opacity: 0, y: 16, duration: 0.5 }, 0.15)
+        .from(".hero__title",        { opacity: 0, y: 32, duration: 0.7, ease: "power4.out" }, 0.3)
+        .from(".hero__typewriter",   { opacity: 0, duration: 0.4 }, 0.6)
+        .from(".hero__subtitle",     { opacity: 0, y: 16, duration: 0.5 }, 0.75)
+        .from(".hero__ctas",         { opacity: 0, y: 16, duration: 0.4 }, 0.9)
+        .from(".hero__trust",        { opacity: 0, duration: 0.4 }, 1.0)
+        .from(".hero__ticker-wrap",  { opacity: 0, duration: 0.4 }, 1.05)
+        .from(".hero__proof",        { opacity: 0, duration: 0.4 }, 1.05)
+        .from(".hero__stats",        { opacity: 0, y: 16, duration: 0.4 }, 1.2)
+        .from(".hero__mobile-cards", { opacity: 0, y: 20, duration: 0.4 }, 1.3);
+
+      // Metric cards entrance
+      gsap.from(".hv-card", {
+        opacity: 0, scale: 0.7, y: 16,
+        duration: 0.5, ease: "back.out(1.7)",
+        stagger: { amount: 0.6, from: "center" },
+        delay: 0.7,
+      });
+
+      // Float animation — scoped to inner floater so entrance animations don't conflict
+      container.querySelectorAll<HTMLElement>(".hv-card__floater").forEach((el, i) => {
+        gsap.to(el, {
+          y: i % 2 === 0 ? -7 : -5,
+          duration: 3.5 + i * 0.4,
+          repeat: -1, yoyo: true,
+          ease: "sine.inOut",
+          delay: i * 0.5 + 0.7,
+        });
+      });
+
+      // ScrollTrigger: parallax orbs
+      const orbConfigs = [
+        { el: orb1Ref.current, y: -80 },
+        { el: orb2Ref.current, y: -140 },
+        { el: orb3Ref.current, y: -50 },
+      ];
+      orbConfigs.forEach(({ el, y }) => {
+        if (!el) return;
+        gsap.to(el, {
+          y,
+          scrollTrigger: {
+            trigger: container,
+            start: "top top",
+            end: "bottom top",
+            scrub: 1,
+          },
+        });
+      });
+
+      // ScrollTrigger: content fade on scroll
+      const grid = container.querySelector<HTMLElement>(".hero__grid");
+      if (grid) {
+        gsap.to(grid, {
+          opacity: 0, y: -60,
+          scrollTrigger: {
+            trigger: container,
+            start: "top top",
+            end: "400px top",
+            scrub: 1,
+          },
+        });
+      }
+    },
+    heroRef,
+    []
+  );
+
+  // ── Mouse parallax — GSAP quickTo ──
   useEffect(() => {
+    const el = sceneRef.current;
+    if (!el) return;
+    const qx = gsap.quickTo(el, "x", { duration: 0.4, ease: "power2.out" });
+    const qy = gsap.quickTo(el, "y", { duration: 0.4, ease: "power2.out" });
     const onMove = (e: MouseEvent) => {
       const nx = (e.clientX / window.innerWidth  - 0.5) * 2;
       const ny = (e.clientY / window.innerHeight - 0.5) * 2;
       mouseRef.current = { x: nx, y: ny };
-      sceneX.set(nx * -6);
-      sceneY.set(ny * -6);
+      qx(nx * -6);
+      qy(ny * -6);
     };
     window.addEventListener("mousemove", onMove);
-    return () => window.removeEventListener("mousemove", onMove);
-  }, [sceneX, sceneY]);
+    return () => {
+      window.removeEventListener("mousemove", onMove);
+      gsap.killTweensOf(el);
+    };
+  }, []);
 
-  // Particle canvas
+  // ── Particle canvas ──
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -118,8 +208,8 @@ export default function HeroSection() {
       r: Math.random() * 1.5 + 0.5,
       opacity: Math.random() * 0.5 + 0.2,
     }));
-    const CONN_DIST_SQ = 130 * 130; // squared threshold — avoids sqrt in hot loop
-    const MAX_CONNECTIONS = 60;     // cap per frame to bound worst-case cost
+    const CONN_DIST_SQ = 130 * 130;
+    const MAX_CONNECTIONS = 60;
     let rafId: number;
     const draw = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -173,50 +263,45 @@ export default function HeroSection() {
       {/* Particle Canvas */}
       <canvas ref={canvasRef} className="hero__canvas" aria-hidden="true" />
 
-      {/* Parallax Gradient Orbs */}
-      <motion.div className="orb orb-violet" style={{ y: parallaxY1, width: 700, height: 700, top: "-15%", right: "-8%", opacity: 0.55 }} />
-      <motion.div className="orb orb-mint"   style={{ y: parallaxY2, width: 500, height: 500, bottom: "5%", left: "-8%", opacity: 0.35 }} />
-      <motion.div className="orb"            style={{ y: parallaxY3, width: 300, height: 300, top: "30%", left: "40%", background: "radial-gradient(circle, rgba(255,60,172,0.13), transparent)", borderRadius: "50%" }} />
+      {/* Parallax Gradient Orbs — GSAP-animated via ref */}
+      <div ref={orb1Ref} className="orb orb-violet" style={{ width: 700, height: 700, top: "-15%", right: "-8%", opacity: 0.55 }} />
+      <div ref={orb2Ref} className="orb orb-mint"   style={{ width: 500, height: 500, bottom: "5%", left: "-8%", opacity: 0.35 }} />
+      <div ref={orb3Ref} className="orb"            style={{ width: 300, height: 300, top: "30%", left: "40%", background: "radial-gradient(circle, rgba(255,60,172,0.13), transparent)", borderRadius: "50%" }} />
 
       {/* ── Main Content Grid ── */}
-      <motion.div className="container hero__grid" style={{ opacity: contentOpacity, y: contentY }}>
+      <div className="container hero__grid">
 
         {/* ── LEFT — Text Content ── */}
         <div className="hero__left">
 
           {/* Badge */}
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15, duration: 0.5 }}>
+          <div>
             <span className="hero__badge">
               <span className="hero__badge-dot" />
               AI-assisted SEO, ads, and conversion strategy
             </span>
-          </motion.div>
+          </div>
 
           {/* Title */}
-          <motion.h1
-            className="hero__title"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
-          >
+          <h1 className="hero__title">
             Growth Systems<br />
             <span className="hero__title-accent">for Search,<br className="hero__title-break" /> Ads</span>
             <span className="hero__title-plain"> &amp; Better Leads</span>
-          </motion.h1>
+          </h1>
 
           {/* Typewriter */}
-          <motion.div className="hero__typewriter" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}>
+          <div className="hero__typewriter">
             <span className="hero__typewriter-text">{displayed}</span>
             <span className="hero__cursor" />
-          </motion.div>
+          </div>
 
           {/* Subtitle */}
-          <motion.p className="hero__subtitle" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.75, duration: 0.5 }}>
+          <p className="hero__subtitle">
             TechGeekStudio helps Indian service, SaaS, and commerce brands turn organic search, paid media, and website journeys into a cleaner pipeline with sharper priorities and measurable experiments.
-          </motion.p>
+          </p>
 
           {/* CTAs */}
-          <motion.div className="hero__ctas" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9 }}>
+          <div className="hero__ctas">
             <button
               className="hero__btn-primary"
               onClick={() => window.dispatchEvent(new CustomEvent("open-audit-popup"))}
@@ -246,10 +331,10 @@ export default function HeroSection() {
               </svg>
               WhatsApp
             </a>
-          </motion.div>
+          </div>
 
           {/* Trust micro-copy */}
-          <motion.div className="hero__trust" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.0 }}>
+          <div className="hero__trust">
             <span className="hero__trust-item">
               <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 1l1.8 3.6L14 5.6l-3 2.9.7 4.1L8 10.5l-3.7 2.1.7-4.1-3-2.9 4.2-.6z" fill="#FFB800"/></svg>
               No lock-in contracts
@@ -264,36 +349,25 @@ export default function HeroSection() {
               <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#7B2FFF" strokeWidth="1.5"/><path d="M8 5v3.5l2 1" stroke="#7B2FFF" strokeWidth="1.5" strokeLinecap="round"/></svg>
               Results in 90 days
             </span>
-          </motion.div>
+          </div>
 
           {/* Live focus ticker */}
-          <motion.div className="hero__ticker-wrap" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.05 }}>
+          <div className="hero__ticker-wrap">
             <span className="hero__ticker-live">
               <span className="hero__ticker-dot" />
               Audit focus
             </span>
             <div className="hero__ticker-track">
               <div className="hero__ticker-inner">
-                {[
-                  "Technical SEO crawlability and indexation gaps",
-                  "Google Ads budget waste and landing-page mismatch",
-                  "Lead-form friction and conversion drop-off points",
-                  "Content gaps by service, city, and buyer intent",
-                  "Internal links, schema, and search snippet quality",
-                  "WhatsApp, chatbot, and follow-up automation gaps",
-                  "Technical SEO crawlability and indexation gaps",
-                  "Google Ads budget waste and landing-page mismatch",
-                  "Lead-form friction and conversion drop-off points",
-                  "Content gaps by service, city, and buyer intent",
-                ].map((item, i) => (
+                {TICKER_ITEMS.map((item, i) => (
                   <span key={i} className="hero__ticker-item">{item}</span>
                 ))}
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* Social proof */}
-          <motion.div className="hero__proof" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.05 }}>
+          <div className="hero__proof">
             <div className="hero__proof-avatars">
               {["N","S","P","R"].map((l, i) => (
                 <div key={i} className="hero__avatar" style={{ background: ["#7B2FFF","#0AFF9D","#FF3CAC","#7B2FFF"][i], zIndex: 4 - i }}>
@@ -305,10 +379,10 @@ export default function HeroSection() {
               <div className="hero__proof-stars">★★★★★</div>
               <div className="hero__proof-text">Strategy, implementation &amp; reporting — one growth team</div>
             </div>
-          </motion.div>
+          </div>
 
           {/* Stats bar */}
-          <motion.div className="hero__stats" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2 }}>
+          <div className="hero__stats">
             {proofPoints.map((s) => (
               <div key={s.label} className="hero-stat" style={{ "--stat-color": s.color } as React.CSSProperties}>
                 <div className="hero-stat__icon-wrap">{s.icon}</div>
@@ -318,15 +392,10 @@ export default function HeroSection() {
                 </div>
               </div>
             ))}
-          </motion.div>
+          </div>
 
           {/* ── Mobile metric cards (only ≤768px) ── */}
-          <motion.div
-            className="hero__mobile-cards"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.3 }}
-          >
+          <div className="hero__mobile-cards">
             <div className="hero__mobile-cards-label">What we audit</div>
             <div className="hero__mobile-cards-grid">
               {METRIC_CARDS.map((c) => (
@@ -337,13 +406,13 @@ export default function HeroSection() {
                 </div>
               ))}
             </div>
-          </motion.div>
+          </div>
 
         </div>
 
         {/* ── RIGHT — AI Orbital Visualization ── */}
         <div className="hero__right" aria-hidden="true">
-          <motion.div className="hv-scene" style={{ x: springX, y: springY }}>
+          <div ref={sceneRef} className="hv-scene">
 
             {/* Central AI Orb */}
             <div className="hv-orb-wrap">
@@ -359,26 +428,17 @@ export default function HeroSection() {
               </div>
             </div>
 
-            {/* Floating Metric Cards */}
-            {METRIC_CARDS.map((c, i) => (
-              <motion.div
-                key={c.label}
-                className={`hv-card ${c.cls}`}
-                initial={{ opacity: 0, scale: 0.7, y: 16 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{ delay: 0.7 + i * 0.15, duration: 0.5, ease: [0.34, 1.56, 0.64, 1] }}
-              >
-                <motion.div
-                  animate={{ y: [0, i % 2 === 0 ? -7 : -5, 0] }}
-                  transition={{ duration: 3.5 + i * 0.4, repeat: Infinity, ease: "easeInOut", delay: i * 0.5 }}
-                >
+            {/* Floating Metric Cards — GSAP float on inner wrapper */}
+            {METRIC_CARDS.map((c) => (
+              <div key={c.label} className={`hv-card ${c.cls}`}>
+                <div className="hv-card__floater">
                   <div className="hv-card__icon">{c.icon}</div>
                   <div className="hv-card__value" style={{ color: c.color }}>{c.value}</div>
                   <div className="hv-card__label">{c.label}</div>
                   <div className="hv-card__sub">{c.sub}</div>
                   <div className="hv-card__glow" style={{ background: `radial-gradient(circle at 30% 30%, ${c.color}20, transparent 60%)` }} />
-                </motion.div>
-              </motion.div>
+                </div>
+              </div>
             ))}
 
             {/* SVG connection lines */}
@@ -394,9 +454,9 @@ export default function HeroSection() {
               <line x1="250" y1="250" x2="430" y2="260" stroke="url(#lg1)" strokeWidth="1" strokeDasharray="4 6" className="hv-line hv-line--4"/>
               <line x1="250" y1="250" x2="100" y2="400" stroke="url(#lg2)" strokeWidth="1" strokeDasharray="4 6" className="hv-line hv-line--5"/>
             </svg>
-          </motion.div>
+          </div>
         </div>
-      </motion.div>
+      </div>
 
       {/* Scroll hint */}
       <div className="hero__scroll-hint" aria-hidden="true">
@@ -731,6 +791,7 @@ export default function HeroSection() {
         .hv-card--ml  { top: 42%; left:  0; }
         .hv-card--mr  { top: 40%; right: 1%; }
         .hv-card--bl  { bottom: 7%; left: 7%; }
+        .hv-card__floater { position: relative; }
         .hv-card__icon  { font-size: 1.3rem; margin-bottom: 6px; }
         .hv-card__value { font-size: 1.4rem; font-weight: 800; font-family: var(--font-display); letter-spacing: -0.03em; line-height: 1; }
         .hv-card__label { font-size: 0.65rem; font-weight: 600; color: var(--color-text-primary); margin-top: 4px; }
