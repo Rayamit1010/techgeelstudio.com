@@ -1,119 +1,433 @@
 "use client";
-import CountUp from "react-countup";
-import { useInView } from "react-intersection-observer";
+import { useRef } from "react";
+import { useGSAPWithRef, gsap, ScrollTrigger } from "@/hooks/useGSAP";
+import { SplitText } from "gsap/SplitText";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+}
 
 const stats = [
-  { value: 500,  suffix: "+", label: "Projects Delivered",      color: "#0AFF9D", icon: "🚀", desc: "Across SEO, PPC, Web & AI" },
-  { value: 50,   suffix: "Cr+", label: "Revenue Generated",     color: "#7B2FFF", icon: "💰", prefix: "₹", desc: "For our clients combined" },
-  { value: 10,   suffix: "M+", label: "Users Reached",          color: "#FF3CAC", icon: "👥", desc: "On platforms we manage" },
-  { value: 98,   suffix: "%",  label: "Client Retention",       color: "#0AFF9D", icon: "⭐", desc: "Month-over-month" },
-  { value: 15,   suffix: "+",  label: "Cities Served",          color: "#7B2FFF", icon: "📍", desc: "Across India" },
-  { value: 6,    suffix: " Yrs", label: "Deep Experience",      color: "#FF3CAC", icon: "🏆", desc: "Since 2020" },
+  {
+    value: 500, suffix: "+", prefix: "",
+    label: "Projects Delivered", color: "#0AFF9D",
+    icon: "🚀", desc: "SEO, PPC, Web & AI",
+    barPct: 95,
+    gradient: "linear-gradient(135deg, rgba(10,255,157,0.18) 0%, rgba(10,255,157,0.04) 100%)",
+    glowColor: "rgba(10,255,157,0.25)",
+  },
+  {
+    value: 50, suffix: "Cr+", prefix: "₹",
+    label: "Revenue Generated", color: "#7B2FFF",
+    icon: "💰", desc: "For our clients combined",
+    barPct: 88,
+    gradient: "linear-gradient(135deg, rgba(123,47,255,0.18) 0%, rgba(123,47,255,0.04) 100%)",
+    glowColor: "rgba(123,47,255,0.25)",
+  },
+  {
+    value: 10, suffix: "M+", prefix: "",
+    label: "Users Reached", color: "#FF3CAC",
+    icon: "👥", desc: "Across managed platforms",
+    barPct: 80,
+    gradient: "linear-gradient(135deg, rgba(255,60,172,0.18) 0%, rgba(255,60,172,0.04) 100%)",
+    glowColor: "rgba(255,60,172,0.25)",
+  },
+  {
+    value: 98, suffix: "%", prefix: "",
+    label: "Client Retention", color: "#0AFF9D",
+    icon: "⭐", desc: "Month-over-month",
+    barPct: 98,
+    gradient: "linear-gradient(135deg, rgba(10,255,157,0.18) 0%, rgba(10,255,157,0.04) 100%)",
+    glowColor: "rgba(10,255,157,0.25)",
+  },
+  {
+    value: 15, suffix: "+", prefix: "",
+    label: "Cities Served", color: "#7B2FFF",
+    icon: "📍", desc: "Across India",
+    barPct: 70,
+    gradient: "linear-gradient(135deg, rgba(123,47,255,0.18) 0%, rgba(123,47,255,0.04) 100%)",
+    glowColor: "rgba(123,47,255,0.25)",
+  },
+  {
+    value: 6, suffix: " Yrs", prefix: "",
+    label: "Deep Experience", color: "#FF3CAC",
+    icon: "🏆", desc: "Since 2020",
+    barPct: 60,
+    gradient: "linear-gradient(135deg, rgba(255,60,172,0.18) 0%, rgba(255,60,172,0.04) 100%)",
+    glowColor: "rgba(255,60,172,0.25)",
+  },
 ];
 
 export default function StatsSection() {
-  const { ref, inView } = useInView({ threshold: 0.2, triggerOnce: true });
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useGSAPWithRef(
+    () => {
+      if (!sectionRef.current) return;
+
+      /* ── Heading split-text reveal ──────────────────────────── */
+      const headingEl = sectionRef.current.querySelector(".stats-heading") as HTMLElement;
+      if (headingEl) {
+        const split = new SplitText(headingEl, { type: "lines,words" });
+        gsap.fromTo(
+          split.words,
+          { opacity: 0, yPercent: 110, rotateX: -30 },
+          {
+            opacity: 1, yPercent: 0, rotateX: 0,
+            stagger: 0.04, duration: 0.75, ease: "power3.out",
+            scrollTrigger: {
+              trigger: headingEl,
+              start: "top 85%",
+              toggleActions: "play none none none",
+            },
+          }
+        );
+      }
+
+      /* ── Section label fade ─────────────────────────────────── */
+      gsap.fromTo(
+        sectionRef.current.querySelector(".stats-section-label"),
+        { opacity: 0, y: 16 },
+        {
+          opacity: 1, y: 0, duration: 0.6, ease: "power2.out",
+          scrollTrigger: { trigger: sectionRef.current, start: "top 85%" },
+        }
+      );
+
+      /* ── Cards staggered entrance ───────────────────────────── */
+      const cards = sectionRef.current.querySelectorAll<HTMLElement>(".stat-card-v2");
+      gsap.fromTo(
+        cards,
+        { opacity: 0, y: 50, scale: 0.92 },
+        {
+          opacity: 1, y: 0, scale: 1,
+          stagger: { amount: 0.45, from: "start" },
+          duration: 0.65,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: cards[0],
+            start: "top 82%",
+            toggleActions: "play none none none",
+          },
+        }
+      );
+
+      /* ── GSAP counter + bar fill for each card ─────────────── */
+      cards.forEach((card, i) => {
+        const stat = stats[i];
+        const numEl = card.querySelector<HTMLElement>(".stat-num");
+        const barFill = card.querySelector<HTMLElement>(".stat-bar-fill");
+
+        if (numEl) {
+          const proxy = { val: 0 };
+          gsap.to(proxy, {
+            val: stat.value,
+            duration: 2.2,
+            ease: "power2.out",
+            delay: i * 0.07,
+            scrollTrigger: { trigger: card, start: "top 80%", toggleActions: "play none none none" },
+            onUpdate() {
+              const v = Math.round(proxy.val);
+              numEl.textContent = `${stat.prefix}${v.toLocaleString()}${stat.suffix}`;
+            },
+            onComplete() {
+              numEl.textContent = `${stat.prefix}${stat.value.toLocaleString()}${stat.suffix}`;
+            },
+          });
+        }
+
+        if (barFill) {
+          gsap.fromTo(
+            barFill,
+            { scaleX: 0 },
+            {
+              scaleX: stat.barPct / 100,
+              duration: 1.8,
+              ease: "power3.out",
+              delay: i * 0.07 + 0.15,
+              scrollTrigger: { trigger: card, start: "top 80%", toggleActions: "play none none none" },
+            }
+          );
+        }
+      });
+
+      /* ── Parallax background orbs ───────────────────────────── */
+      const orb = sectionRef.current.querySelector<HTMLElement>(".stats-bg-orb");
+      if (orb) {
+        gsap.to(orb, {
+          y: -60,
+          ease: "none",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
+      }
+    },
+    sectionRef,
+    []
+  );
 
   return (
-    <section className="stats-section" ref={ref}>
+    <section className="stats-section-v2" ref={sectionRef}>
+      {/* Background orb */}
+      <div className="stats-bg-orb" aria-hidden="true" />
+
+      {/* Grid overlay */}
+      <div className="stats-grid-bg" aria-hidden="true" />
+
       <div className="container">
-        <div className="stats-header">
-          <span className="section-label">By The Numbers</span>
-          <h2>Results That <span className="gradient-text-mint">Speak Louder</span> Than Promises</h2>
+        {/* Header */}
+        <div className="stats-header-v2">
+          <span className="section-label stats-section-label">By The Numbers</span>
+          <h2 className="stats-heading">
+            Results That <span className="gradient-text-mint">Speak Louder</span> Than Promises
+          </h2>
+          <p className="stats-subhead">
+            Real metrics. Real clients. Real compounding growth.
+          </p>
         </div>
-        <div className="stats-grid">
-          {stats.map((s, i) => (
+
+        {/* Stats grid */}
+        <div className="stats-grid-v2">
+          {stats.map((s) => (
             <div
               key={s.label}
-              className="stat-card"
+              className="stat-card-v2"
               style={{
-                animationDelay: `${i * 0.08}s`,
-                opacity: inView ? 1 : 0,
-                transform: inView ? "translateY(0)" : "translateY(32px)",
-                transition: `opacity 0.55s ease ${i * 0.08}s, transform 0.55s ease ${i * 0.08}s`,
-              }}
+                background: s.gradient,
+                "--glow": s.glowColor,
+                "--accent": s.color,
+              } as React.CSSProperties}
             >
-              <div className="stat-card__icon">{s.icon}</div>
-              <div className="stat-card__number" style={{ color: s.color }}>
-                {s.prefix || ""}
-                {inView ? (
-                  <CountUp end={s.value} duration={2.2} delay={i * 0.08} separator="," />
-                ) : (
-                  0
-                )}
-                {s.suffix}
+              {/* Top row */}
+              <div className="sc-top">
+                <span className="sc-icon">{s.icon}</span>
+                <span className="sc-tag" style={{ color: s.color, borderColor: `${s.color}30`, background: `${s.color}0F` }}>
+                  {s.desc}
+                </span>
               </div>
-              <div className="stat-card__label">{s.label}</div>
-              <div className="stat-card__desc">{s.desc}</div>
+
+              {/* Number */}
+              <div className="sc-number-wrap">
+                <span
+                  className="stat-num"
+                  style={{ color: s.color }}
+                >
+                  {s.prefix}0{s.suffix}
+                </span>
+              </div>
+
+              {/* Label */}
+              <div className="sc-label">{s.label}</div>
+
+              {/* Progress bar */}
+              <div className="stat-bar-track">
+                <div
+                  className="stat-bar-fill"
+                  style={{
+                    background: `linear-gradient(90deg, ${s.color}, ${s.color}80)`,
+                    transformOrigin: "left center",
+                  }}
+                />
+                <span className="stat-bar-pct" style={{ color: s.color }}>
+                  {s.barPct}%
+                </span>
+              </div>
+
+              {/* Glow border on hover */}
+              <div className="sc-glow-border" />
             </div>
           ))}
         </div>
+
+        {/* Bottom banner */}
+        <div className="stats-cta-strip">
+          <span className="stats-cta-text">
+            Join 500+ brands growing with AI-powered digital marketing
+          </span>
+          <a href="/contact" className="btn btn-primary">
+            Start Your Growth Audit →
+          </a>
+        </div>
       </div>
+
       <style>{`
-        .stats-section {
-          background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-dark) 100%);
-          padding: 80px 0;
-          overflow: hidden;
+        /* ── Section base ─────────────────────────────────────────── */
+        .stats-section-v2 {
           position: relative;
+          padding: clamp(80px, 10vw, 140px) 0;
+          background: var(--color-bg-dark);
+          overflow: hidden;
         }
-        .stats-section::before {
+
+        /* Faint dot grid */
+        .stats-grid-bg {
+          position: absolute; inset: 0; pointer-events: none;
+          background-image: radial-gradient(circle, rgba(123,47,255,0.08) 1px, transparent 1px);
+          background-size: 40px 40px;
+          mask-image: radial-gradient(ellipse 70% 80% at 50% 50%, black 10%, transparent 70%);
+          -webkit-mask-image: radial-gradient(ellipse 70% 80% at 50% 50%, black 10%, transparent 70%);
+        }
+
+        .stats-bg-orb {
+          position: absolute; pointer-events: none;
+          width: 800px; height: 800px;
+          top: 50%; left: 50%; transform: translate(-50%, -50%);
+          border-radius: 50%; filter: blur(120px);
+          background: radial-gradient(circle, rgba(123,47,255,0.09) 0%, rgba(10,255,157,0.04) 50%, transparent 70%);
+        }
+
+        /* ── Header ───────────────────────────────────────────────── */
+        .stats-header-v2 {
+          text-align: center;
+          margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+        }
+        .stats-section-label { display: block; margin-bottom: 1rem; }
+        .stats-heading {
+          font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+          font-weight: 900;
+          letter-spacing: -0.03em;
+          line-height: 1.15;
+          font-family: var(--font-display);
+          overflow: hidden; /* clips SplitText lines */
+        }
+        .stats-subhead {
+          margin-top: 0.875rem;
+          color: var(--color-text-secondary);
+          font-size: 1rem;
+        }
+
+        /* ── Cards grid ───────────────────────────────────────────── */
+        .stats-grid-v2 {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 1.25rem;
+        }
+
+        /* ── Card ─────────────────────────────────────────────────── */
+        .stat-card-v2 {
+          position: relative;
+          padding: 1.75rem 1.75rem 1.5rem;
+          border-radius: 20px;
+          border: 1px solid rgba(255,255,255,0.07);
+          overflow: hidden;
+          cursor: default;
+          transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1),
+                      border-color 0.3s ease;
+        }
+        .stat-card-v2::after {
           content: '';
-          position: absolute;
-          top: 50%; left: 50%;
-          transform: translate(-50%, -50%);
-          width: 600px; height: 600px;
-          background: radial-gradient(circle, rgba(10,255,157,0.04) 0%, transparent 70%);
+          position: absolute; inset: 0; border-radius: inherit;
+          box-shadow: 0 0 0 1px var(--glow, transparent);
+          opacity: 0; transition: opacity 0.3s ease;
           pointer-events: none;
         }
-        .stats-header {
-          text-align: center;
-          margin-bottom: 3.5rem;
+        .stat-card-v2:hover {
+          transform: translateY(-6px);
+          border-color: color-mix(in srgb, var(--accent) 30%, transparent);
         }
-        .stats-header h2 {
-          font-size: clamp(1.8rem, 3vw, 2.6rem);
-          margin-top: 0.5rem;
+        .stat-card-v2:hover::after { opacity: 1; }
+        .stat-card-v2:hover .sc-glow-border { opacity: 1; }
+
+        /* Glow border top */
+        .sc-glow-border {
+          position: absolute; top: 0; left: 0; right: 0; height: 2px;
+          background: var(--accent, #0AFF9D);
+          border-radius: 2px 2px 0 0;
+          opacity: 0; transition: opacity 0.3s ease;
         }
-        .stats-grid {
-          display: grid;
-          grid-template-columns: repeat(6, 1fr);
+
+        /* ── Top row ──────────────────────────────────────────────── */
+        .sc-top {
+          display: flex; align-items: center;
+          justify-content: space-between; gap: 0.75rem;
+          margin-bottom: 1.25rem;
+          flex-wrap: wrap;
+        }
+        .sc-icon { font-size: 1.75rem; line-height: 1; flex-shrink: 0; }
+        .sc-tag {
+          font-size: 0.62rem; font-weight: 600; letter-spacing: 0.06em;
+          padding: 3px 10px; border-radius: 100px; border: 1px solid;
+          white-space: nowrap;
+        }
+
+        /* ── Number ───────────────────────────────────────────────── */
+        .sc-number-wrap { margin-bottom: 0.375rem; }
+        .stat-num {
+          font-family: var(--font-display);
+          font-size: clamp(2rem, 3.5vw, 3rem);
+          font-weight: 900;
+          letter-spacing: -0.04em;
+          line-height: 1;
+          display: block;
+        }
+
+        /* ── Label ────────────────────────────────────────────────── */
+        .sc-label {
+          font-size: 0.85rem; font-weight: 700;
+          color: var(--color-text-primary);
+          margin-bottom: 1.25rem;
+        }
+
+        /* ── Progress bar ─────────────────────────────────────────── */
+        .stat-bar-track {
+          display: flex; align-items: center; gap: 0.75rem;
+          height: 4px;
+          background: rgba(255,255,255,0.07);
+          border-radius: 100px;
+          overflow: visible;
+          position: relative;
+        }
+        .stat-bar-fill {
+          height: 100%;
+          border-radius: 100px;
+          width: 100%;
+          position: absolute;
+          left: 0; top: 0;
+        }
+        .stat-bar-pct {
+          position: absolute;
+          right: 0;
+          top: -20px;
+          font-size: 0.58rem;
+          font-weight: 700;
+          letter-spacing: 0.04em;
+          white-space: nowrap;
+        }
+
+        /* ── Bottom CTA strip ─────────────────────────────────────── */
+        .stats-cta-strip {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
           gap: 1.5rem;
-        }
-        .stat-card {
+          margin-top: clamp(2.5rem, 4vw, 4rem);
+          padding: 1.5rem 2rem;
           background: rgba(255,255,255,0.03);
           border: 1px solid rgba(255,255,255,0.08);
-          border-radius: 20px;
-          padding: 2rem 1.25rem;
-          text-align: center;
-          transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
-          cursor: default;
+          border-radius: 16px;
+          flex-wrap: wrap;
         }
-        .stat-card:hover {
-          transform: translateY(-6px);
-          border-color: rgba(10,255,157,0.25);
-          box-shadow: 0 16px 48px rgba(0,0,0,0.3);
-        }
-        .stat-card__icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
-        .stat-card__number {
-          font-size: clamp(1.8rem, 2.5vw, 2.4rem);
-          font-weight: 900;
-          font-family: var(--font-display);
-          letter-spacing: -0.03em;
-          line-height: 1;
-          margin-bottom: 0.5rem;
-        }
-        .stat-card__label {
-          font-size: 0.85rem;
-          font-weight: 700;
-          color: var(--color-text-primary);
-          margin-bottom: 0.3rem;
-        }
-        .stat-card__desc {
-          font-size: 0.72rem;
+        .stats-cta-text {
+          font-size: 0.95rem;
           color: var(--color-text-secondary);
-          line-height: 1.4;
+          max-width: 480px;
+          line-height: 1.5;
         }
-        @media (max-width: 1100px) { .stats-grid { grid-template-columns: repeat(3, 1fr); } }
-        @media (max-width: 640px)  { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+
+        /* ── Responsive ───────────────────────────────────────────── */
+        @media (max-width: 1024px) {
+          .stats-grid-v2 { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 640px) {
+          .stats-grid-v2 { grid-template-columns: 1fr; }
+          .stat-card-v2 { padding: 1.5rem; }
+          .stats-cta-strip { flex-direction: column; text-align: center; }
+          .stats-cta-strip .btn { width: 100%; justify-content: center; }
+        }
       `}</style>
     </section>
   );

@@ -1,21 +1,26 @@
 "use client";
-import { motion, useScroll, useTransform, useInView } from "framer-motion";
-import { useRef } from "react";
+import React, { useRef } from "react";
+import { useGSAPWithRef, gsap, ScrollTrigger } from "@/hooks/useGSAP";
+import { SplitText } from "gsap/SplitText";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+}
 
 const advantages = [
   {
     icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
       </svg>
     ),
     color: "#0AFF9D",
     title: "AI-First Methodology",
-    desc: "We don't bolt AI on as an afterthought. Every strategy, every campaign, every piece of content starts with AI-powered analysis and is refined by human expertise.",
+    desc: "Every strategy, campaign, and content piece starts with AI-powered analysis and is refined by human expertise — not bolted on as an afterthought.",
   },
   {
     icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
       </svg>
     ),
@@ -25,37 +30,37 @@ const advantages = [
   },
   {
     icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/>
       </svg>
     ),
     color: "#FF3CAC",
     title: "Transparent ROI Reporting",
-    desc: "Real-time dashboards. Weekly reports that show exactly what's working and what isn't. No vanity metrics — only revenue, leads, and conversions that matter to your business.",
+    desc: "Real-time dashboards. Weekly reports showing exactly what's working and what isn't. No vanity metrics — only revenue, leads, and conversions.",
   },
   {
     icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
       </svg>
     ),
     color: "#0AFF9D",
     title: "Dedicated Growth Team",
-    desc: "Your dedicated team of a strategist, SEO specialist, paid media expert, and content writer — all focused on your account. No junior employees, no outsourcing.",
+    desc: "Your dedicated team: strategist, SEO specialist, paid media expert, and content writer — focused exclusively on your account. Zero outsourcing.",
   },
   {
     icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
       </svg>
     ),
     color: "#7B2FFF",
     title: "No Lock-in Contracts",
-    desc: "Flexible engagement models. We earn your business through clarity, useful delivery, and transparent reporting instead of long lock-ins.",
+    desc: "Flexible engagements. We earn your business through clarity, useful delivery, and transparent reporting — not lock-ins.",
   },
   {
     icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
       </svg>
     ),
@@ -67,211 +72,312 @@ const advantages = [
 
 export default function WhyUsSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const isVisible = useInView(sectionRef, { once: true, amount: 0.1 });
 
-  // Scroll-driven parallax for header elements
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start end", "end start"] });
-  const headerY = useTransform(scrollYProgress, [0, 1], [60, -60]);
-  const statY = useTransform(scrollYProgress, [0, 1], [30, -90]);
-  const bgOrb1Y = useTransform(scrollYProgress, [0, 1], [-40, 80]);
-  const bgOrb2Y = useTransform(scrollYProgress, [0, 1], [60, -40]);
+  useGSAPWithRef(
+    () => {
+      if (!sectionRef.current) return;
+
+      /* ── Left heading SplitText ─────────────────────────────── */
+      const heading = sectionRef.current.querySelector<HTMLElement>(".why-heading");
+      if (heading) {
+        const split = new SplitText(heading, { type: "lines,words" });
+        split.lines.forEach((l) => {
+          (l as HTMLElement).style.overflow = "hidden";
+        });
+        gsap.fromTo(
+          split.words,
+          { yPercent: 120, opacity: 0 },
+          {
+            yPercent: 0, opacity: 1,
+            stagger: 0.04, duration: 0.75, ease: "power3.out",
+            scrollTrigger: { trigger: heading, start: "top 85%", toggleActions: "play none none none" },
+          }
+        );
+      }
+
+      /* ── Left copy ──────────────────────────────────────────── */
+      gsap.fromTo(
+        [
+          sectionRef.current.querySelector(".why-label"),
+          sectionRef.current.querySelector(".why-body"),
+        ],
+        { opacity: 0, x: -40 },
+        {
+          opacity: 1, x: 0, stagger: 0.08, duration: 0.7, ease: "power2.out",
+          scrollTrigger: { trigger: sectionRef.current, start: "top 80%", toggleActions: "play none none none" },
+        }
+      );
+
+      /* ── Stat card entrance ─────────────────────────────────── */
+      const statCard = sectionRef.current.querySelector<HTMLElement>(".why-stat-card");
+      if (statCard) {
+        gsap.fromTo(
+          statCard,
+          { opacity: 0, y: 40, rotateX: 20 },
+          {
+            opacity: 1, y: 0, rotateX: 0,
+            duration: 0.8, ease: "power3.out",
+            delay: 0.2,
+            scrollTrigger: { trigger: statCard, start: "top 85%", toggleActions: "play none none none" },
+          }
+        );
+
+        /* Counter inside stat card */
+        const numEl = statCard.querySelector<HTMLElement>(".why-stat-num");
+        if (numEl) {
+          const proxy = { val: 0 };
+          gsap.to(proxy, {
+            val: 90, duration: 2, ease: "power2.out",
+            scrollTrigger: { trigger: statCard, start: "top 85%", toggleActions: "play none none none" },
+            onUpdate() { numEl.textContent = Math.round(proxy.val).toString(); },
+            onComplete() { numEl.textContent = "90"; },
+          });
+        }
+      }
+
+      /* ── Cards stagger entrance ─────────────────────────────── */
+      const cards = sectionRef.current.querySelectorAll<HTMLElement>(".why-card");
+      gsap.fromTo(
+        cards,
+        { opacity: 0, y: 40, scale: 0.96 },
+        {
+          opacity: 1, y: 0, scale: 1,
+          stagger: { amount: 0.4, from: "start" },
+          duration: 0.6,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: cards[0],
+            start: "top 80%",
+            toggleActions: "play none none none",
+          },
+        }
+      );
+
+      /* ── Background orb parallax ────────────────────────────── */
+      gsap.to(sectionRef.current.querySelector(".why-orb-1"), {
+        y: -60, ease: "none",
+        scrollTrigger: { trigger: sectionRef.current, start: "top bottom", end: "bottom top", scrub: true },
+      });
+      gsap.to(sectionRef.current.querySelector(".why-orb-2"), {
+        y: 80, ease: "none",
+        scrollTrigger: { trigger: sectionRef.current, start: "top bottom", end: "bottom top", scrub: true },
+      });
+    },
+    sectionRef,
+    []
+  );
 
   return (
-    <section
-      className="section-padding why-us-section"
-      ref={sectionRef}
-      style={{ background: "linear-gradient(180deg, var(--color-bg-dark) 0%, var(--color-bg) 100%)", overflow: "hidden" }}
-    >
-      {/* Parallax background orbs */}
-      <motion.div className="why-orb why-orb--1" style={{ y: bgOrb1Y }} />
-      <motion.div className="why-orb why-orb--2" style={{ y: bgOrb2Y }} />
+    <section className="why-us-v2 section-padding" ref={sectionRef}>
+      {/* Background orbs */}
+      <div className="why-orb-1" aria-hidden="true" />
+      <div className="why-orb-2" aria-hidden="true" />
 
-      <div className="container" style={{ position: "relative", zIndex: 1 }}>
-        <div className="why-us-inner">
-          {/* Left sticky header — with parallax layers */}
-          <div className="why-us-header">
-            <motion.div
-              initial={{ opacity: 0, x: -40 }}
-              animate={isVisible ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
-              style={{ y: headerY }}
-            >
-              <span className="section-label">Why TechGeekStudio</span>
-              <h2>We Don&apos;t Just Manage<br /><span className="gradient-text-violet">Campaigns. We Build</span><br />Growth Engines.</h2>
-              <p style={{ color: "var(--color-text-secondary)", marginTop: "1.5rem", lineHeight: 1.7 }}>
-                Most agencies sell you a package. We build a system around your search demand, paid-media waste, landing-page friction, and follow-up gaps.
-              </p>
-            </motion.div>
+      <div className="container why-inner">
+        {/* ── LEFT — Sticky header ── */}
+        <div className="why-left">
+          <span className="section-label why-label">Why TechGeekStudio</span>
 
-            {/* Stat card with separate slower parallax */}
-            <motion.div
-              className="why-us-stat"
-              initial={{ opacity: 0, y: 30, rotateX: 20 }}
-              animate={isVisible ? { opacity: 1, y: 0, rotateX: 0 } : {}}
-              transition={{ delay: 0.3, duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
-              style={{ y: statY, transformPerspective: 800 }}
-              whileHover={{ scale: 1.04, rotateY: 4 }}
-            >
-              <div className="stat-number">90</div>
-              <div className="stat-label">Day Growth Roadmap</div>
-              {/* Pulsing glow behind stat */}
-              <div className="stat-glow" />
-            </motion.div>
+          <h2 className="why-heading">
+            We Don&apos;t Just Manage<br />
+            <span className="gradient-text-violet">Campaigns. We Build</span><br />
+            Growth Engines.
+          </h2>
+
+          <p className="why-body">
+            Most agencies sell you a package. We build a system around your search demand, paid-media waste, landing-page friction, and follow-up gaps.
+          </p>
+
+          {/* Stat card */}
+          <div className="why-stat-card" style={{ perspective: "900px", transformStyle: "preserve-3d" } as React.CSSProperties}>
+            <div className="why-stat-glow" />
+            <div className="why-stat-num-wrap">
+              <span className="why-stat-num">0</span>
+              <span className="why-stat-days">Days</span>
+            </div>
+            <div className="why-stat-label">Growth Roadmap — results visible in the first 30 days</div>
+            <div className="why-stat-badges">
+              {["SEO", "PPC", "Content", "CRO"].map((tag) => (
+                <span key={tag} className="why-stat-badge">{tag}</span>
+              ))}
+            </div>
           </div>
+        </div>
 
-          {/* Right grid — 3D entrance per card */}
-          <div className="why-us-grid">
-            {advantages.map((adv, i) => (
-              <motion.div
-                key={adv.title}
-                className="advantage-card"
-                initial={{ opacity: 0, y: 50, rotateX: 25, scale: 0.95 }}
-                animate={isVisible ? { opacity: 1, y: 0, rotateX: 0, scale: 1 } : {}}
-                transition={{ delay: 0.1 + i * 0.08, duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
-                whileHover={{
-                  y: -6,
-                  rotateY: 3,
-                  rotateX: -3,
-                  scale: 1.02,
-                  transition: { duration: 0.2 },
-                }}
-                style={{ transformPerspective: 800 }}
+        {/* ── RIGHT — Advantage grid ── */}
+        <div className="why-grid">
+          {advantages.map((adv) => (
+            <div
+              key={adv.title}
+              className="why-card"
+              style={{ "--card-accent": adv.color } as React.CSSProperties}
+            >
+              <div
+                className="why-card-icon"
+                style={{ color: adv.color, background: `${adv.color}15` }}
               >
-                <div className="advantage-icon" style={{ color: adv.color, background: `${adv.color}18` }}>
-                  {adv.icon}
-                </div>
-                <div>
-                  <h4 className="advantage-title">{adv.title}</h4>
-                  <p className="advantage-desc">{adv.desc}</p>
-                </div>
-                {/* Colored left border that appears on hover */}
-                <div className="advantage-accent" style={{ background: adv.color }} />
-              </motion.div>
-            ))}
-          </div>
+                {adv.icon}
+              </div>
+              <div className="why-card-content">
+                <h4 className="why-card-title">{adv.title}</h4>
+                <p className="why-card-desc">{adv.desc}</p>
+              </div>
+              {/* Hover accent border left */}
+              <div className="why-card-accent" style={{ background: adv.color }} />
+            </div>
+          ))}
         </div>
       </div>
 
       <style>{`
-        .why-us-section { position: relative; }
-
-        /* Parallax background orbs */
-        .why-orb {
-          position: absolute; border-radius: 50%; pointer-events: none; filter: blur(80px);
-        }
-        .why-orb--1 {
-          width: 500px; height: 500px;
-          top: -100px; left: -150px;
-          background: radial-gradient(circle, rgba(123,47,255,0.12), transparent 70%);
-        }
-        .why-orb--2 {
-          width: 400px; height: 400px;
-          bottom: 0; right: -100px;
-          background: radial-gradient(circle, rgba(10,255,157,0.08), transparent 70%);
+        .why-us-v2 {
+          position: relative;
+          background: linear-gradient(180deg, var(--color-bg-dark) 0%, var(--color-bg) 100%);
+          overflow: hidden;
         }
 
-        .why-us-inner {
+        /* Orbs */
+        .why-orb-1, .why-orb-2 {
+          position: absolute; border-radius: 50%; pointer-events: none; filter: blur(90px);
+        }
+        .why-orb-1 {
+          width: 550px; height: 550px; top: -120px; left: -160px;
+          background: radial-gradient(circle, rgba(123,47,255,0.13), transparent 70%);
+        }
+        .why-orb-2 {
+          width: 420px; height: 420px; bottom: 0; right: -120px;
+          background: radial-gradient(circle, rgba(10,255,157,0.09), transparent 70%);
+        }
+
+        /* ── Layout ──────────────────────────────────────────────── */
+        .why-inner {
           display: grid;
-          grid-template-columns: 1fr 1.4fr;
+          grid-template-columns: 1fr 1.45fr;
           gap: 5rem;
           align-items: start;
+          position: relative; z-index: 1;
         }
-        .why-us-header {
-          position: sticky;
-          top: 120px;
+        .why-left {
+          position: sticky; top: 120px;
+          display: flex; flex-direction: column; gap: 1.75rem;
         }
-        .why-us-stat {
-          margin-top: 2.5rem;
-          padding: 1.5rem 2rem;
-          background: var(--color-bg-card);
-          border: 1px solid var(--color-border);
-          border-radius: var(--radius-lg);
-          display: inline-block;
+        .why-heading {
+          font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+          font-weight: 900; line-height: 1.15; letter-spacing: -0.03em;
+          font-family: var(--font-display);
+        }
+        .why-body {
+          color: var(--color-text-secondary); line-height: 1.75; font-size: 0.975rem;
+        }
+
+        /* ── Stat card ───────────────────────────────────────────── */
+        .why-stat-card {
           position: relative;
+          padding: 1.75rem 2rem;
+          background: var(--color-bg-card);
+          border: 1px solid rgba(255,255,255,0.08);
+          border-radius: 20px;
           overflow: hidden;
           cursor: default;
-          transform-style: preserve-3d;
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
-        .stat-glow {
+        .why-stat-card:hover {
+          transform: translateY(-4px) rotateY(3deg);
+          box-shadow: 0 20px 60px rgba(10,255,157,0.12);
+        }
+        .why-stat-glow {
           position: absolute; inset: 0;
-          background: radial-gradient(ellipse at center, rgba(10,255,157,0.06), transparent 70%);
-          animation: stat-pulse 3s ease-in-out infinite;
+          background: radial-gradient(ellipse at 20% 40%, rgba(10,255,157,0.07), transparent 60%);
+          animation: stat-breathe 4s ease-in-out infinite;
         }
-        @keyframes stat-pulse {
+        @keyframes stat-breathe {
           0%, 100% { opacity: 0.5; transform: scale(1); }
-          50% { opacity: 1; transform: scale(1.1); }
+          50% { opacity: 1; transform: scale(1.05); }
         }
-        .stat-number {
-          font-family: var(--font-display);
-          font-size: 3rem;
-          font-weight: 800;
-          background: var(--gradient-mint);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
+        .why-stat-num-wrap {
+          display: flex; align-items: baseline; gap: 0.5rem; margin-bottom: 0.5rem;
+          position: relative; z-index: 1;
+        }
+        .why-stat-num {
+          font-family: var(--font-display); font-size: 3.5rem;
+          font-weight: 900; letter-spacing: -0.04em; line-height: 1;
+          background: linear-gradient(135deg, #0AFF9D, #7B2FFF);
+          -webkit-background-clip: text; -webkit-text-fill-color: transparent;
           background-clip: text;
-          line-height: 1;
-          position: relative;
-          z-index: 1;
         }
-        .stat-label {
-          font-size: 0.875rem;
-          color: var(--color-text-secondary);
-          margin-top: 0.25rem;
-          position: relative;
-          z-index: 1;
+        .why-stat-days {
+          font-size: 1.1rem; font-weight: 700; color: var(--color-text-secondary);
+          font-family: var(--font-display);
         }
-        .why-us-grid {
+        .why-stat-label {
+          font-size: 0.8rem; color: var(--color-text-secondary);
+          line-height: 1.5; margin-bottom: 1rem;
+          position: relative; z-index: 1;
+        }
+        .why-stat-badges {
+          display: flex; gap: 0.5rem; flex-wrap: wrap;
+          position: relative; z-index: 1;
+        }
+        .why-stat-badge {
+          font-size: 0.62rem; font-weight: 700; letter-spacing: 0.06em;
+          padding: 3px 10px; border-radius: 100px;
+          background: rgba(10,255,157,0.1); color: #0AFF9D;
+          border: 1px solid rgba(10,255,157,0.25);
+        }
+
+        /* ── Cards grid ──────────────────────────────────────────── */
+        .why-grid {
           display: grid;
           grid-template-columns: 1fr 1fr;
-          gap: 1.25rem;
-        }
-        .advantage-card {
-          display: flex;
           gap: 1rem;
-          padding: 1.5rem;
+        }
+        .why-card {
+          display: flex; gap: 1rem;
+          padding: 1.5rem 1.5rem 1.5rem 1.75rem;
           background: var(--color-bg-card);
-          border: 1px solid var(--color-border);
-          border-radius: var(--radius-lg);
-          position: relative;
-          overflow: hidden;
-          transform-style: preserve-3d;
+          border: 1px solid rgba(255,255,255,0.07);
+          border-radius: 18px;
+          position: relative; overflow: hidden;
           cursor: default;
+          transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
         }
-        .advantage-card:hover { border-color: var(--color-border-glow); }
-        .advantage-accent {
-          position: absolute;
-          left: 0; top: 20%; bottom: 20%;
-          width: 2px;
-          border-radius: 2px;
-          opacity: 0;
-          transition: opacity 0.3s;
+        .why-card:hover {
+          border-color: color-mix(in srgb, var(--card-accent) 28%, transparent);
+          transform: translateY(-4px);
+          box-shadow: 0 12px 36px rgba(0,0,0,0.25);
         }
-        .advantage-card:hover .advantage-accent { opacity: 1; }
-        .advantage-icon {
-          width: 52px; height: 52px; min-width: 52px;
+        .why-card:hover .why-card-accent { opacity: 1; }
+
+        .why-card-accent {
+          position: absolute; left: 0; top: 15%; bottom: 15%;
+          width: 3px; border-radius: 0 3px 3px 0;
+          opacity: 0; transition: opacity 0.3s ease;
+        }
+        .why-card-icon {
+          width: 50px; height: 50px; min-width: 50px;
           display: flex; align-items: center; justify-content: center;
-          border-radius: var(--radius-md);
-          transform: translateZ(10px);
+          border-radius: 14px; flex-shrink: 0;
+          transition: transform 0.3s ease;
         }
-        .advantage-title {
-          font-size: 0.95rem; font-weight: 700;
-          color: var(--color-text-primary); margin-bottom: 0.5rem;
+        .why-card:hover .why-card-icon { transform: scale(1.08) rotate(3deg); }
+        .why-card-title {
+          font-size: 0.92rem; font-weight: 800;
+          color: var(--color-text-primary); margin-bottom: 0.4rem;
         }
-        .advantage-desc {
-          font-size: 0.8rem; color: var(--color-text-secondary); line-height: 1.6;
+        .why-card-desc {
+          font-size: 0.78rem; color: var(--color-text-secondary); line-height: 1.65;
         }
-        @media(max-width: 1024px) {
-          .why-us-inner { grid-template-columns: 1fr; gap: 3rem; }
-          .why-us-header { position: static; }
+
+        /* ── Responsive ──────────────────────────────────────────── */
+        @media (max-width: 1024px) {
+          .why-inner { grid-template-columns: 1fr; gap: 3rem; }
+          .why-left { position: static; }
         }
-        @media(max-width: 600px) {
-          .why-us-grid { grid-template-columns: 1fr; }
-          .advantage-card { padding: 1.25rem; }
-        }
-        @media(max-width: 480px) {
-          .advantage-card { gap: 0.75rem; }
-          .advantage-icon { width: 44px; height: 44px; min-width: 44px; }
-          .why-us-stat { padding: 1.25rem 1.5rem; }
+        @media (max-width: 600px) {
+          .why-grid { grid-template-columns: 1fr; }
+          .why-card { padding: 1.25rem 1.25rem 1.25rem 1.5rem; }
+          .why-stat-card { padding: 1.5rem; }
+          .why-stat-num { font-size: 2.75rem; }
         }
       `}</style>
     </section>
