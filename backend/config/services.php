@@ -56,7 +56,8 @@ return [
     ],
 
     'admin' => [
-        'email' => env('ADMIN_EMAIL', 'admin@techgeekstudio.com'),
+        'email'    => env('ADMIN_EMAIL', 'hello@techgeekstudio.com'),
+        'cc_email' => env('LEAD_CC_EMAIL'),
     ],
 
     // =============================================

@@ -80,9 +80,14 @@ class LeadController extends Controller
 
         // Notify admin
         try {
-            Mail::send('emails.new-lead', ['lead' => $lead], function ($mail) use ($lead) {
-                $mail->to(config('services.admin.email', env('ADMIN_EMAIL', 'admin@techgeekstudio.com')))
+            $adminEmail = config('services.admin.email', 'hello@techgeekstudio.com');
+            $ccEmail    = config('services.admin.cc_email');
+            Mail::send('emails.new-lead', ['lead' => $lead], function ($mail) use ($lead, $adminEmail, $ccEmail) {
+                $mail->to($adminEmail)
                     ->subject("🔥 New Lead: {$lead->name} — {$lead->service_interest}");
+                if ($ccEmail) {
+                    $mail->cc($ccEmail);
+                }
             });
         } catch (\Throwable $e) {
             // Don't fail the request if email fails — log and continue
