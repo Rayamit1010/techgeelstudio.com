@@ -162,3 +162,60 @@ print(f'DONE - {total_ok} uploaded, {total_err} errors')
 if total_err:
     print('Some files failed - re-run to retry (safe to re-upload).')
     sys.exit(1)
+
+# ── Orphan cleanup: remove remote blog dirs not present in this build ──────────
+# This permanently prevents stale/deleted blog pages from persisting on the server.
+
+print()
+print('Running orphan cleanup for /blog/ ...')
+
+c2, sftp2 = make_sftp()
+
+# Blog dirs present in THIS build (the source of truth)
+local_blog_dir = os.path.join(LOCAL_OUT, 'blog')
+local_blog_slugs = set()
+if os.path.isdir(local_blog_dir):
+    for entry in os.listdir(local_blog_dir):
+        full = os.path.join(local_blog_dir, entry)
+        if os.path.isdir(full) and not entry.startswith('_') and entry != 'category':
+            local_blog_slugs.add(entry)
+
+# Blog dirs currently on the remote server
+remote_blog_dir = REMOTE_ROOT + '/blog'
+
+def sftp_rmdir_r(sftp, path):
+    """Recursively delete a remote directory."""
+    try:
+        for attr in sftp.listdir_attr(path):
+            item = path + '/' + attr.filename
+            if attr.st_mode and (attr.st_mode & 0o40000):  # is dir
+                sftp_rmdir_r(sftp, item)
+            else:
+                sftp.remove(item)
+        sftp.rmdir(path)
+    except Exception as ex:
+        print(f'  WARN: could not remove {path}: {ex}')
+
+deleted_dirs = 0
+try:
+    remote_entries = sftp2.listdir(remote_blog_dir)
+    for entry in remote_entries:
+        if entry.startswith('_') or entry == 'category' or entry == 'index.html':
+            continue
+        if entry not in local_blog_slugs:
+            remote_path = remote_blog_dir + '/' + entry
+            try:
+                sftp2.stat(remote_path + '/index.html')  # confirm it's a blog page dir
+                sftp_rmdir_r(sftp2, remote_path)
+                print(f'  Removed orphan: /blog/{entry}')
+                deleted_dirs += 1
+            except FileNotFoundError:
+                pass  # not a page dir, skip
+except Exception as ex:
+    print(f'  Orphan cleanup skipped (listdir failed): {ex}')
+
+sftp2.close()
+c2.close()
+
+print(f'Orphan cleanup: {deleted_dirs} stale blog page(s) removed.')
+print('Deploy complete.')

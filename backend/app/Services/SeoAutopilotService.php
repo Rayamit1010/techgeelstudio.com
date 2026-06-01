@@ -446,6 +446,24 @@ PROMPT;
         SeoAutopilotConfig $config,
         ?Blog $existingBlog = null
     ): Blog {
+        // Hard dedup guard: if a blog with this exact keyword already exists (another
+        // concurrent process may have created it after our keyword-selection query ran),
+        // return that blog instead of creating a duplicate.
+        if (!$existingBlog) {
+            $dedup = Blog::where('author_id', $userId)
+                ->whereIn('status', ['published', 'ai_review', 'scheduled', 'draft'])
+                ->where(function ($q) use ($result) {
+                    $q->whereRaw('LOWER(target_keyword) = ?', [strtolower(trim($result['target_keyword']))])
+                      ->orWhereRaw('LOWER(title) = ?', [strtolower(trim($result['title']))]);
+                })
+                ->first();
+
+            if ($dedup) {
+                Log::info("[SeoAutopilot] Dedup guard: blog already exists for '{$result['target_keyword']}' (id={$dedup->id}), skipping create.");
+                return $dedup;
+            }
+        }
+
         $payload = [
             'title' => $result['title'],
             'excerpt' => Str::limit(strip_tags($result['content']), 220),
