@@ -89,8 +89,14 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true },
   },
   icons: {
-    icon: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
+    icon: [
+      { url: "/favicon.svg",        type: "image/svg+xml" },
+      { url: "/favicon-32x32.png",  type: "image/png", sizes: "32x32" },
+      { url: "/favicon-16x16.png",  type: "image/png", sizes: "16x16" },
+      { url: "/favicon.ico",        type: "image/x-icon" },
+    ],
+    apple:   [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+    other:   [{ rel: "icon", url: "/favicon-192x192.png", sizes: "192x192" }],
   },
 };
 
@@ -105,9 +111,9 @@ const ORGANISATION_SCHEMA = {
       "url": "https://techgeekstudio.com",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://techgeekstudio.com/logo.png",
-        "width": 400,
-        "height": 400,
+        "url": "https://techgeekstudio.com/favicon-192x192.png",
+        "width": 192,
+        "height": 192,
       },
       "image": "https://techgeekstudio.com/og/home.png",
       "description": "AI-powered digital marketing agency specialising in SEO, PPC, social media, web development, and AI automation for Indian businesses.",
