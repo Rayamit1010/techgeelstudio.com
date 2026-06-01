@@ -131,7 +131,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       const data = await res.json();
       const posts = Array.isArray(data) ? data : (data?.data ?? []);
       blogPages = posts
-        .filter((p: { slug?: string }) => !!p.slug)
+        // Exclude category pages, placeholders, and slugs without the 4-char suffix
+        .filter((p: { slug?: string }) => !!p.slug && !p.slug.startsWith('category/') && !p.slug.startsWith('_'))
         .map((post: { slug: string; updated_at?: string; published_at?: string }) => ({
           url: `${SITE_URL}/blog/${post.slug}`,
           lastModified: post.updated_at

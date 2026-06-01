@@ -7,6 +7,7 @@ use App\Models\Keyword;
 use App\Models\SeoAutopilotConfig;
 use App\Models\SeoAutopilotLog;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use App\Services\HumanToneContentService;
@@ -27,6 +28,33 @@ class SeoAutopilotService
     // =============================================
 
     public function runDailyPipeline(int $userId): array
+    {
+        // Prevent race condition: if two schedule:run processes fire simultaneously,
+        // only one should proceed. Lock is held for up to 5 minutes.
+        $lock = Cache::lock("seo_autopilot_daily_{$userId}", 300);
+        if (!$lock->get()) {
+            $details = 'Another pipeline instance is already running for this user.';
+            $this->log($userId, 'daily', 'pipeline_check', 'skipped', $details);
+            return [
+                'success' => true,
+                'phase' => 'daily',
+                'blogs_created' => 0,
+                'blogs_refreshed' => 0,
+                'summary' => ['Pipeline skipped — concurrent run detected.'],
+                'steps' => [$this->makeStep('pipeline_check', 'Run window', 'skipped', $details)],
+                'ran_at' => now()->toIso8601String(),
+                'skipped' => true,
+            ];
+        }
+
+        try {
+            return $this->runDailyPipelineInner($userId);
+        } finally {
+            $lock->release();
+        }
+    }
+
+    private function runDailyPipelineInner(int $userId): array
     {
         $config = SeoAutopilotConfig::firstOrCreate(
             ['user_id' => $userId],

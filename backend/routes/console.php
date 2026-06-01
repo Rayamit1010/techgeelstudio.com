@@ -18,8 +18,9 @@ Schedule::command('email:process-campaigns')->everyMinute()->withoutOverlapping(
 // SEO Autopilot is now the single source of truth for automated SEO publishing.
 
 // SEO Autopilot — daily at 06:00, weekly on Mondays at 07:00
-Schedule::command('seo:autopilot --phase=daily')->dailyAt('06:00');
-Schedule::command('seo:autopilot --phase=weekly')->weeklyOn(1, '07:00');
+// withoutOverlapping(10) prevents race condition when two schedule:run processes fire simultaneously
+Schedule::command('seo:autopilot --phase=daily')->dailyAt('06:00')->withoutOverlapping(10);
+Schedule::command('seo:autopilot --phase=weekly')->weeklyOn(1, '07:00')->withoutOverlapping(10);
 
 // ── Autonomous AI Agents ──────────────────────────────────────────────────────
 // Single entry point — agents self-regulate via their own cooldown/isDue() logic.
