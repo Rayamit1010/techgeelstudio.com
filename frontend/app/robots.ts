@@ -19,6 +19,7 @@ export default function robots(): MetadataRoute.Robots {
           "/about",
           "/contact",
           "/pricing",
+          "/_next/static/",  // Allow CSS/JS assets so Google can render pages
         ],
         disallow: [
           "/dashboard/",

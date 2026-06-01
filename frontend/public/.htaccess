@@ -126,6 +126,12 @@ DirectoryIndex index.html
   RewriteRule ^case-studies/d2c-skincare-seo-1433-percent-traffic/?$ /case-studies/d2c-skincare-revenue-growth/ [R=301,L]
   RewriteRule ^case-studies/real-estate-ppc-8x-roas/?$ /case-studies/real-estate-saas-lead-generation/ [R=301,L]
 
+  # ── Soft 404 fix: blog page without 4-char suffix → correct slug (301) ──
+  RewriteRule ^blog/web-development-company-near-me-complete-guide-2026/?$ /blog/web-development-company-near-me-complete-guide-2026-mivG/ [R=301,L]
+
+  # ── Blog category pages → 410 Gone (tell Google to deindex immediately) ─
+  RewriteRule ^blog/category/.*$ - [G,L]
+
   # WordPress archive redirects
   RewriteRule ^category/.*$    /blog/ [R=301,L]
   RewriteRule ^tag/.*$         /blog/ [R=301,L]

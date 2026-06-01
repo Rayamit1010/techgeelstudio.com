@@ -514,7 +514,48 @@ PROMPT;
             }
         }
 
+        // Ping search engines for fast indexing — failure is non-fatal
+        if ($blog->status === 'published' && $blog->slug) {
+            $this->pingSearchEngines($blog->slug);
+        }
+
         return $blog;
+    }
+
+    private function pingSearchEngines(string $slug): void
+    {
+        $siteUrl  = config('services.frontend.url', 'https://techgeekstudio.com');
+        $pageUrl  = rtrim($siteUrl, '/') . '/blog/' . $slug . '/';
+        $sitemapUrl = rtrim($siteUrl, '/') . '/sitemap.xml';
+
+        // IndexNow — instant notification to Bing, Yandex, others
+        $indexNowKey = config('services.indexnow.key');
+        if ($indexNowKey) {
+            try {
+                \Illuminate\Support\Facades\Http::timeout(10)
+                    ->post('https://api.indexnow.org/indexnow', [
+                        'host'    => parse_url($siteUrl, PHP_URL_HOST),
+                        'key'     => $indexNowKey,
+                        'keyLocation' => rtrim($siteUrl, '/') . '/' . $indexNowKey . '.txt',
+                        'urlList' => [$pageUrl],
+                    ]);
+                Log::info("[SeoAutopilot] IndexNow pinged for {$pageUrl}");
+            } catch (\Throwable $e) {
+                Log::warning("[SeoAutopilot] IndexNow ping failed: " . $e->getMessage());
+            }
+        }
+
+        // Google + Bing sitemap ping
+        foreach ([
+            'https://www.google.com/ping?sitemap=' . urlencode($sitemapUrl),
+            'https://www.bing.com/ping?sitemap=' . urlencode($sitemapUrl),
+        ] as $pingUrl) {
+            try {
+                \Illuminate\Support\Facades\Http::timeout(8)->get($pingUrl);
+            } catch (\Throwable) {
+                // non-fatal
+            }
+        }
     }
 
     private function runDailyOnPageCheck(int $userId): array

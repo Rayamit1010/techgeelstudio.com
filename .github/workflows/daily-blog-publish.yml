@@ -93,7 +93,17 @@ jobs:
           SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
           LOCAL_OUT: ./frontend/out
 
-      # ── 8. Summary ───────────────────────────────────────────────────────────
+      # ── 8. Ping Google + Bing to reindex sitemap after deploy ───────────────
+      - name: Ping search engines (sitemap notification)
+        if: success()
+        run: |
+          SITEMAP="https://techgeekstudio.com/sitemap.xml"
+          echo "Pinging Google..."
+          curl -sf "https://www.google.com/ping?sitemap=${SITEMAP}" -o /dev/null && echo "Google OK" || echo "Google ping failed (non-fatal)"
+          echo "Pinging Bing..."
+          curl -sf "https://www.bing.com/ping?sitemap=${SITEMAP}" -o /dev/null && echo "Bing OK" || echo "Bing ping failed (non-fatal)"
+
+      # ── 9. Summary ───────────────────────────────────────────────────────────
       - name: Deployment summary
         if: always()
         run: |
