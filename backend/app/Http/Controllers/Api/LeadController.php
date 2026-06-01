@@ -82,13 +82,21 @@ class LeadController extends Controller
         try {
             $adminEmail = config('services.admin.email', 'hello@techgeekstudio.com');
             $ccEmail    = config('services.admin.cc_email');
-            Mail::send('emails.new-lead', ['lead' => $lead], function ($mail) use ($lead, $adminEmail, $ccEmail) {
-                $mail->to($adminEmail)
-                    ->subject("🔥 New Lead: {$lead->name} — {$lead->service_interest}");
-                if ($ccEmail) {
-                    $mail->cc($ccEmail);
+            $service    = $lead->service_interest ? " [{$lead->service_interest}]" : '';
+            $subject    = "New Lead: {$lead->name}{$service}";
+
+            Mail::send(
+                ['html' => 'emails.new-lead', 'text' => 'emails.new-lead-text'],
+                ['lead' => $lead],
+                function ($mail) use ($lead, $adminEmail, $ccEmail, $subject) {
+                    $mail->to($adminEmail)
+                        ->replyTo($lead->email, $lead->name)
+                        ->subject($subject);
+                    if ($ccEmail) {
+                        $mail->cc($ccEmail);
+                    }
                 }
-            });
+            );
         } catch (\Throwable $e) {
             // Don't fail the request if email fails — log and continue
             \Illuminate\Support\Facades\Log::error('Lead email failed', ['error' => $e->getMessage()]);

@@ -2,28 +2,30 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
-  body { font-family: -apple-system, sans-serif; background: #f5f5f5; margin: 0; padding: 20px; }
-  .card { background: white; border-radius: 12px; padding: 32px; max-width: 600px; margin: 0 auto; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
-  .header { background: linear-gradient(135deg, #050510, #1A0533); border-radius: 8px; padding: 24px; margin-bottom: 24px; text-align: center; }
-  .logo { color: #0AFF9D; font-family: monospace; font-size: 1.2rem; font-weight: bold; }
-  .badge { display: inline-block; background: #0AFF9D; color: #050510; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; margin-top: 8px; }
-  .field { margin: 12px 0; padding: 12px 16px; background: #f9f9f9; border-radius: 8px; border-left: 3px solid #0AFF9D; }
-  .label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: #999; margin-bottom: 4px; }
-  .value { font-size: 1rem; color: #333; font-weight: 500; }
+  body { font-family: Arial, Helvetica, sans-serif; background: #f5f5f5; margin: 0; padding: 20px; }
+  .card { background: #ffffff; border-radius: 8px; padding: 32px; max-width: 600px; margin: 0 auto; border: 1px solid #e0e0e0; }
+  .header { background: #050510; border-radius: 6px; padding: 20px 24px; margin-bottom: 24px; }
+  .logo { color: #0AFF9D; font-family: 'Courier New', monospace; font-size: 1.1rem; font-weight: bold; }
+  .badge { display: inline-block; background: #0AFF9D; color: #050510; padding: 3px 10px; border-radius: 4px; font-size: 0.78rem; font-weight: bold; margin-top: 8px; }
+  .field { margin: 10px 0; padding: 10px 14px; background: #f9f9f9; border-radius: 6px; border-left: 3px solid #0AFF9D; }
+  .label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: #888; margin-bottom: 3px; }
+  .value { font-size: 0.95rem; color: #222; font-weight: 500; }
   .cta { text-align: center; margin-top: 24px; }
-  .btn { display: inline-block; background: linear-gradient(135deg, #0AFF9D, #7B2FFF); color: #050510; padding: 12px 28px; border-radius: 8px; text-decoration: none; font-weight: bold; }
-  .footer { text-align: center; color: #999; font-size: 0.8rem; margin-top: 24px; }
+  .btn { display: inline-block; background: #0AFF9D; color: #050510; padding: 11px 26px; border-radius: 6px; text-decoration: none; font-weight: bold; font-family: Arial, sans-serif; }
+  .footer { text-align: center; color: #aaa; font-size: 0.78rem; margin-top: 24px; border-top: 1px solid #eee; padding-top: 16px; }
+  h2 { margin: 0 0 16px; color: #111; font-size: 1.1rem; }
 </style>
 </head>
 <body>
 <div class="card">
   <div class="header">
     <div class="logo">&lt;TechGeek/&gt; Studio</div>
-    <div class="badge">🔥 New Lead Alert</div>
+    <div class="badge">New Lead Alert</div>
   </div>
 
-  <h2 style="margin: 0 0 16px; color: #1a1a1a;">New Lead: {{ $lead->name }}</h2>
+  <h2>New enquiry from {{ $lead->name }}</h2>
 
   <div class="field">
     <div class="label">Name</div>
@@ -32,13 +34,13 @@
 
   <div class="field">
     <div class="label">Email</div>
-    <div class="value">{{ $lead->email }}</div>
+    <div class="value"><a href="mailto:{{ $lead->email }}" style="color:#0AFF9D;">{{ $lead->email }}</a></div>
   </div>
 
   @if($lead->phone)
   <div class="field">
     <div class="label">Phone</div>
-    <div class="value">{{ $lead->phone }}</div>
+    <div class="value"><a href="tel:{{ $lead->phone }}" style="color:#0AFF9D;">{{ $lead->phone }}</a></div>
   </div>
   @endif
 
@@ -51,7 +53,7 @@
 
   @if($lead->service_interest)
   <div class="field">
-    <div class="label">Interested In</div>
+    <div class="label">Service Interest</div>
     <div class="value">{{ $lead->service_interest }}</div>
   </div>
   @endif
@@ -71,18 +73,18 @@
   @endif
 
   <div class="field">
-    <div class="label">Source</div>
-    <div class="value">{{ $lead->source_page ?: 'Direct' }}</div>
+    <div class="label">Source Page</div>
+    <div class="value">{{ $lead->source_page ?: 'Direct visit' }}</div>
   </div>
 
   <div class="cta">
-    <a href="{{ config('services.frontend.url') }}/dashboard/leads" class="btn">
-      View in Dashboard →
+    <a href="{{ config('services.frontend.url', 'https://techgeekstudio.com') }}/dashboard/leads" class="btn">
+      Open in Dashboard
     </a>
   </div>
 
   <div class="footer">
-    Received {{ now()->format('d M Y, h:i A') }} IST · TechGeekStudio CRM
+    Received {{ now()->setTimezone('Asia/Kolkata')->format('d M Y, h:i A') }} IST &middot; TechGeekStudio CRM
   </div>
 </div>
 </body>
