@@ -5,17 +5,21 @@ import { startTransition, useCallback, useEffect, useRef, useState } from "react
 import { useNavbarScroll } from "@/hooks/useScrollAnimation";
 
 const digitalServices = [
-  { href: "/services/seo",               label: "SEO Services",         icon: "🔍", desc: "Improve search visibility" },
-  { href: "/services/ppc",               label: "PPC / Google Ads",     icon: "📣", desc: "Maximise ad ROI" },
-  { href: "/services/social-media",      label: "Social Media",         icon: "📱", desc: "Grow your audience" },
-  { href: "/services/web-design",        label: "Web Design & Dev",     icon: "🌐", desc: "Convert-optimised sites" },
-  { href: "/services/content-marketing", label: "Content Marketing",    icon: "✍️", desc: "Authority content at scale" },
-  { href: "/services/graphic-design",    label: "Graphic Design",       icon: "🎨", desc: "Brand-first visuals" },
-  { href: "/services/shopify",           label: "Shopify Development",  icon: "🛍️", desc: "E-commerce that sells" },
-  { href: "/services/app-development",   label: "App Development",      icon: "📲", desc: "iOS & Android apps" },
-  { href: "/services/ui-ux",             label: "UI / UX Design",       icon: "🎯", desc: "Delightful experiences" },
-  { href: "/services/crm",               label: "CRM Development",      icon: "🤝", desc: "Custom CRM systems" },
-  { href: "/services/cms-development",   label: "CMS Development",      icon: "📋", desc: "Headless & WordPress" },
+  { href: "/services/seo",                 label: "SEO Services",           icon: "🔍", desc: "Improve search visibility" },
+  { href: "/services/google-ads",          label: "Google Ads",             icon: "📣", desc: "Certified Ads management" },
+  { href: "/services/local-seo",           label: "Local SEO",              icon: "📍", desc: "Rank on Google Maps" },
+  { href: "/services/social-media",        label: "Social Media",           icon: "📱", desc: "Grow your audience" },
+  { href: "/services/email-marketing",     label: "Email Marketing",        icon: "✉️", desc: "28%+ open rate campaigns" },
+  { href: "/services/whatsapp-marketing",  label: "WhatsApp Marketing",     icon: "💬", desc: "98% open rate channel" },
+  { href: "/services/web-design",          label: "Web Design & Dev",       icon: "🌐", desc: "Convert-optimised sites" },
+  { href: "/services/content-marketing",   label: "Content Marketing",      icon: "✍️", desc: "Authority content at scale" },
+  { href: "/services/graphic-design",      label: "Graphic Design",         icon: "🎨", desc: "Brand-first visuals" },
+  { href: "/services/shopify",             label: "Shopify Development",    icon: "🛍️", desc: "E-commerce that sells" },
+  { href: "/services/app-development",     label: "App Development",        icon: "📲", desc: "iOS & Android apps" },
+  { href: "/services/ui-ux",               label: "UI / UX Design",         icon: "🎯", desc: "Delightful experiences" },
+  { href: "/services/crm",                 label: "CRM Development",        icon: "🤝", desc: "Custom CRM systems" },
+  { href: "/services/cms-development",     label: "CMS Development",        icon: "📋", desc: "Headless & WordPress" },
+  { href: "/services/ppc",                 label: "PPC / Paid Ads",         icon: "💰", desc: "Multi-channel paid media" },
 ];
 
 const aiServices = [

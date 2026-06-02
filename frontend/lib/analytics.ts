@@ -81,10 +81,36 @@ export function trackPricingCTA(plan: string) {
   });
 }
 
-/** Scroll depth milestone */
+/** Scroll depth milestone — call at 25%, 50%, 75%, 90% */
 export function trackScrollDepth(pct: number) {
   track("scroll", {
     event_category: "Engagement",
     percent_scrolled: pct,
   });
+}
+
+/**
+ * Auto-attach scroll depth tracking to window.
+ * Call once from a client component (e.g. layout).
+ */
+export function initScrollDepthTracking() {
+  if (typeof window === "undefined") return;
+  const milestones = [25, 50, 75, 90];
+  const fired = new Set<number>();
+
+  const handler = () => {
+    const scrolled = window.scrollY;
+    const total    = document.documentElement.scrollHeight - window.innerHeight;
+    if (total <= 0) return;
+    const pct = Math.round((scrolled / total) * 100);
+    for (const m of milestones) {
+      if (pct >= m && !fired.has(m)) {
+        fired.add(m);
+        trackScrollDepth(m);
+      }
+    }
+  };
+
+  window.addEventListener("scroll", handler, { passive: true });
+  return () => window.removeEventListener("scroll", handler);
 }

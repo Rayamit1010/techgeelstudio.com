@@ -14,6 +14,7 @@ import ProgressBar from "@/components/common/ProgressBar";
 import MobileBottomNav from "@/components/common/MobileBottomNav";
 import { AuthProvider } from "@/contexts/AuthContext";
 import WhatsAppButton from "@/components/common/WhatsAppButton";
+import ScrollTracker from "@/components/common/ScrollTracker";
 
 // ── Self-hosted fonts via next/font (no external network request at runtime) ──
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -211,6 +212,7 @@ export default function RootLayout({
             <ExitIntentPopup />
             <MobileBottomNav />
             <WhatsAppButton />
+            <ScrollTracker />
           </SmoothScroll>
         </AuthProvider>
         {/* ── Google Analytics 4 — loaded after interactive for performance ── */}

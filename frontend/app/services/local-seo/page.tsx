@@ -1,0 +1,91 @@
+import type { Metadata } from "next";
+import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate";
+import FAQSection from "@/components/sections/FAQSection";
+import { serviceProofContent } from "@/lib/proof-data";
+
+export const metadata: Metadata = {
+  title: "Local SEO Services India | Rank on Google Maps & Near Me Searches",
+  description: "Local SEO services that get your business ranking on Google Maps, Google My Business, and 'near me' searches across India. More walk-ins, more calls, more bookings.",
+  alternates: { canonical: "https://techgeekstudio.com/services/local-seo" },
+  keywords: "local seo services india, local seo agency india, google my business optimization india, local search optimization, near me seo india",
+  openGraph: {
+    title: "Local SEO Services India | TechGeekStudio",
+    description: "Rank on Google Maps and 'near me' searches. Local SEO for Indian businesses — more calls, walk-ins, and bookings.",
+    url: "https://techgeekstudio.com/services/local-seo",
+    images: [{ url: "https://techgeekstudio.com/og/seo.png", width: 1200, height: 630, alt: "Local SEO Services India" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Local SEO Services India | TechGeekStudio",
+    description: "Rank on Google Maps. More calls, walk-ins, and local bookings for your business.",
+    images: ["https://techgeekstudio.com/og/seo.png"],
+  },
+};
+
+const serviceJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Local SEO Services India",
+  description: "Local SEO services in India — Google My Business optimization, local citations, map rankings, and near me search visibility for Indian businesses.",
+  url: "https://techgeekstudio.com/services/local-seo",
+  provider: { "@type": "Organization", "@id": "https://techgeekstudio.com/#organization", name: "TechGeekStudio" },
+  areaServed: { "@type": "Country", name: "India" },
+  offers: { "@type": "Offer", price: "12000", priceCurrency: "INR", availability: "https://schema.org/InStock" },
+};
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://techgeekstudio.com" },
+    { "@type": "ListItem", position: 2, name: "Services", item: "https://techgeekstudio.com/services" },
+    { "@type": "ListItem", position: 3, name: "Local SEO", item: "https://techgeekstudio.com/services/local-seo" },
+  ],
+};
+
+export default function LocalSeoPage() {
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+      <ServiceDetailTemplate
+        hideSchemas={true}
+        color="#0AFF9D"
+        badge="Local SEO"
+        title="Rank Where Your"
+        titleHighlight="Customers Search Locally."
+        subtitle="76% of people who search for something nearby on mobile visit a business within 24 hours. If you're not in the Google Maps 3-pack, you're invisible to that traffic."
+        heroStats={[
+          { value: "Maps", label: "3-Pack Rankings" },
+          { value: "GMB", label: "Profile Optimisation" },
+          { value: "Calls", label: "More Local Leads" },
+        ]}
+        services={[
+          { title: "Google Business Profile (GMB) Optimisation", desc: "Complete GMB profile setup and optimisation — categories, attributes, photos, posts, Q&A, and review management to dominate local search." },
+          { title: "Local Keyword Research", desc: "Find exactly what your local customers are searching — 'plumber near me in Andheri', 'best dentist Koramangala' — and map each to a page." },
+          { title: "Local On-Page SEO", desc: "NAP consistency, local schema markup (LocalBusiness), city landing pages, and localised content that ranks for area-specific searches." },
+          { title: "Citation Building", desc: "Submit your business to 50+ Indian and global directories (JustDial, Sulekha, IndiaMART, Yelp, etc.) with consistent NAP data." },
+          { title: "Review Generation Strategy", desc: "A repeatable system to get more genuine Google reviews from real customers — the single biggest local ranking factor." },
+          { title: "Local Link Building", desc: "Build backlinks from local news sites, city directories, chambers of commerce, and industry associations in your target cities." },
+          { title: "Multi-Location SEO", desc: "For businesses with multiple branches — separate optimised pages and GMB profiles for each location, with zero duplicate content." },
+          { title: "Local Competitor Analysis", desc: "Reverse-engineer what the top local competitors are doing for rankings, reviews, and citations — then outrank them." },
+        ]}
+        process={[
+          { step: "01", title: "Local Audit", desc: "Audit your GMB profile, citations, reviews, local rankings, and compare against top 3 local competitors." },
+          { step: "02", title: "GMB Optimisation", desc: "Complete Google Business Profile setup — photos, services, posts, Q&A, and category optimisation." },
+          { step: "03", title: "On-Page Local SEO", desc: "Add LocalBusiness schema, city pages, and localised content to signal relevance for area searches." },
+          { step: "04", title: "Citation Cleanup", desc: "Fix NAP inconsistencies across all existing citations and submit to top 50 Indian directories." },
+          { step: "05", title: "Review & Rank", desc: "Implement review generation system and monitor local rankings weekly with progress reports." },
+        ]}
+        faq={[]}
+        slug="local-seo"
+        {...serviceProofContent.seo}
+      />
+      <FAQSection
+        pageSlug="services/seo"
+        title="Local SEO FAQs"
+        subtitle="Common questions about local SEO, Google Maps rankings, and how long it takes to see results in India."
+      />
+    </>
+  );
+}

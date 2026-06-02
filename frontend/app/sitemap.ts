@@ -19,10 +19,14 @@ const STATIC_DATES = {
   newPages:     new Date("2026-05-20"),
 };
 
-// All 11 core services + 3 AI sub-services
+// All services — core + AI + new high-search-volume additions
 const SERVICE_SLUGS = [
   "seo",
   "ppc",
+  "google-ads",
+  "email-marketing",
+  "local-seo",
+  "whatsapp-marketing",
   "social-media",
   "web-design",
   "content-marketing",

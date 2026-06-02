@@ -13,6 +13,7 @@ import ServiceAreasSection from "@/components/sections/ServiceAreasSection";
 import FAQSection from "@/components/sections/FAQSection";
 import CtaBanner from "@/components/sections/CtaBanner";
 import NewsletterSection from "@/components/sections/NewsletterSection";
+import MidPageCta from "@/components/sections/MidPageCta";
 
 export const metadata: Metadata = {
   title: {
@@ -122,10 +123,26 @@ export default async function HomePage() {
       <TrustedBySection />
       <ServicesGrid />
       <WhyUsSection />
+      {/* Mid-page CTA #1 — after Why Us, before stats — catches convinced early visitors */}
+      <MidPageCta
+        heading="Ready to Get More Customers from Google?"
+        sub="Free 30-min strategy call. We'll audit your current digital presence and map a 90-day plan."
+        primaryLabel="Book Free Strategy Call"
+        primaryHref="/contact"
+        waText="Hi Amit, I want to book a free strategy call."
+      />
       <StatsSection />
       <PricingTeaser />
       <ProcessSection />
       <PortfolioPreview />
+      {/* Mid-page CTA #2 — after portfolio, captures visitors who checked work */}
+      <MidPageCta
+        heading="Like What You See? Let's Do This for Your Business."
+        sub="Get a free audit of your current SEO, ads, or website — delivered in 24 hours."
+        primaryLabel="Get My Free Audit"
+        primaryHref="/free-audit"
+        waText="Hi Amit, I want a free audit of my website."
+      />
       <TestimonialsSection />
       <BlogPreview initialPosts={previewPosts} />
       <ServiceAreasSection />

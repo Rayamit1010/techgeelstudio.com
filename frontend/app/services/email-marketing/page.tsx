@@ -1,0 +1,91 @@
+import type { Metadata } from "next";
+import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate";
+import FAQSection from "@/components/sections/FAQSection";
+import { serviceProofContent } from "@/lib/proof-data";
+
+export const metadata: Metadata = {
+  title: "Email Marketing Services India | Campaigns That Convert",
+  description: "Email marketing services for Indian businesses — list building, automation sequences, newsletter campaigns, and cart recovery. Average open rate above 28%.",
+  alternates: { canonical: "https://techgeekstudio.com/services/email-marketing" },
+  keywords: "email marketing services india, email marketing agency india, email automation india, newsletter marketing india, drip campaigns india",
+  openGraph: {
+    title: "Email Marketing Services India | TechGeekStudio",
+    description: "Email campaigns that actually get opened and clicked. Automated sequences, newsletters, and cart recovery for Indian businesses.",
+    url: "https://techgeekstudio.com/services/email-marketing",
+    images: [{ url: "https://techgeekstudio.com/og/content-marketing.png", width: 1200, height: 630, alt: "Email Marketing Services India" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Email Marketing Services India | TechGeekStudio",
+    description: "Email campaigns with open rates above 28%. Automation, newsletters, and cart recovery.",
+    images: ["https://techgeekstudio.com/og/content-marketing.png"],
+  },
+};
+
+const serviceJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Email Marketing Services India",
+  description: "Professional email marketing services in India including campaign management, automation sequences, list building, and performance reporting.",
+  url: "https://techgeekstudio.com/services/email-marketing",
+  provider: { "@type": "Organization", "@id": "https://techgeekstudio.com/#organization", name: "TechGeekStudio" },
+  areaServed: { "@type": "Country", name: "India" },
+  offers: { "@type": "Offer", price: "12000", priceCurrency: "INR", availability: "https://schema.org/InStock" },
+};
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://techgeekstudio.com" },
+    { "@type": "ListItem", position: 2, name: "Services", item: "https://techgeekstudio.com/services" },
+    { "@type": "ListItem", position: 3, name: "Email Marketing", item: "https://techgeekstudio.com/services/email-marketing" },
+  ],
+};
+
+export default function EmailMarketingPage() {
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+      <ServiceDetailTemplate
+        hideSchemas={true}
+        color="#FF3CAC"
+        badge="Email Marketing"
+        title="Email That Gets"
+        titleHighlight="Opened, Clicked, Converted."
+        subtitle="The average Indian professional gets 80+ emails a day. Yours needs to earn its place in the inbox — with the right subject, the right timing, and the right offer."
+        heroStats={[
+          { value: "28%+", label: "Avg Open Rate" },
+          { value: "Auto", label: "Sequences" },
+          { value: "ROI", label: "₹40 per ₹1 spent" },
+        ]}
+        services={[
+          { title: "Email Strategy & Audit", desc: "Audit your existing email setup — list health, deliverability score, open rates, and automation gaps. Then build a 90-day email growth plan." },
+          { title: "Welcome & Onboarding Sequences", desc: "Automated email sequences that turn new subscribers into engaged customers within the first 7 days." },
+          { title: "Newsletter Campaigns", desc: "Weekly or monthly newsletters that your subscribers actually want to read — combining useful content with soft conversion nudges." },
+          { title: "Drip Campaigns", desc: "Behaviour-triggered email sequences for leads at different stages of the funnel — nurturing them toward a buying decision." },
+          { title: "Cart Abandonment Recovery", desc: "E-commerce email sequences that recover 15–25% of abandoned carts through timed, personalised reminders." },
+          { title: "Re-engagement Campaigns", desc: "Win back inactive subscribers with targeted campaigns before cleaning your list for deliverability." },
+          { title: "Transactional Emails", desc: "Order confirmations, booking reminders, and account emails optimised for click-through and upsell opportunities." },
+          { title: "Email List Building", desc: "Lead magnet creation, landing page setup, and opt-in optimisation to grow a quality, segmented subscriber list." },
+        ]}
+        process={[
+          { step: "01", title: "Deliverability Audit", desc: "Check SPF, DKIM, DMARC, sender reputation, and list hygiene before sending a single campaign." },
+          { step: "02", title: "Strategy & Segmentation", desc: "Map the full email journey — welcome, nurture, re-engage, transact — and segment your list by behaviour." },
+          { step: "03", title: "Content & Design", desc: "Write and design emails that match your brand voice, mobile-first layouts, and clear CTAs." },
+          { step: "04", title: "Test & Send", desc: "A/B test subject lines, send times, and CTAs. Optimise based on open rate and click data." },
+          { step: "05", title: "Report & Improve", desc: "Monthly performance reports with open rate, CTR, unsubscribes, and revenue attributed to email." },
+        ]}
+        faq={[]}
+        slug="email-marketing"
+        {...serviceProofContent.seo}
+      />
+      <FAQSection
+        pageSlug="services/content-marketing"
+        title="Email Marketing FAQs"
+        subtitle="Everything you want to know about email marketing services, costs, and expected results for Indian businesses."
+      />
+    </>
+  );
+}
