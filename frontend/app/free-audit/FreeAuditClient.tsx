@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+import { trackAuditRequest } from "@/lib/analytics";
 
 const auditChecks = [
   { icon: "🔍", title: "SEO Health Score", desc: "Technical SEO, meta tags, schema markup, crawlability" },
@@ -26,13 +27,23 @@ export default function FreeAuditClient() {
     if (!form.name || !form.email || !form.website) { setError("Please fill in all required fields."); return; }
     setStatus("loading"); setError("");
     try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL || ""}/api/contact`, {
+      // Fixed: use /api/leads (correct endpoint — /api/contact does not exist)
+      const res = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL || ""}/api/leads`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, type: "free_audit", subject: "Free Website Audit Request" }),
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          phone: form.phone,
+          company: form.business,
+          message: `Website Audit Request for: ${form.website}`,
+          source_type: "audit_form",
+          service_interest: "Free Website Audit",
+        }),
       });
       if (!res.ok) throw new Error("Submission failed");
       setStatus("success");
+      trackAuditRequest("free_audit_page");
     } catch {
       setStatus("error");
       setError("Something went wrong. Please try again or WhatsApp us directly.");

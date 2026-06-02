@@ -278,15 +278,15 @@ export default function HeroSection() {
           <div>
             <span className="hero__badge">
               <span className="hero__badge-dot" />
-              AI-assisted SEO, ads, and conversion strategy
+              AI-powered digital marketing for Indian businesses
             </span>
           </div>
 
-          {/* Title */}
+          {/* Title — keyword-rich, customer-centric */}
           <h1 className="hero__title">
-            Growth Systems<br />
-            <span className="hero__title-accent">for Search,<br className="hero__title-break" /> Ads</span>
-            <span className="hero__title-plain"> &amp; Better Leads</span>
+            More Customers<br />
+            <span className="hero__title-accent">from Google,<br className="hero__title-break" /> Ads</span>
+            <span className="hero__title-plain"> &amp; Social</span>
           </h1>
 
           {/* Typewriter */}
@@ -295,25 +295,23 @@ export default function HeroSection() {
             <span className="hero__cursor" />
           </div>
 
-          {/* Subtitle */}
+          {/* Subtitle — direct, specific, benefit-led */}
           <p className="hero__subtitle">
-            TechGeekStudio helps Indian service, SaaS, and commerce brands turn organic search, paid media, and website journeys into a cleaner pipeline with sharper priorities and measurable experiments.
+            TechGeekStudio is an AI-powered digital marketing agency helping Indian businesses get more leads from SEO, Google Ads, and social media — with transparent reporting and no lock-in contracts.
           </p>
 
           {/* CTAs */}
           <div className="hero__ctas">
-            <button
-              className="hero__btn-primary"
-              onClick={() => window.dispatchEvent(new CustomEvent("open-audit-popup"))}
-            >
+            {/* Primary CTA: direct link — always works, no JS dependency */}
+            <Link href="/free-audit" className="hero__btn-primary">
               <span className="hero__btn-shimmer" />
-              Get My Growth Audit
+              Get Free Audit
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
-            </button>
-            <Link href="/portfolio" className="hero__btn-ghost">
-              See Selected Work
+            </Link>
+            <Link href="/contact" className="hero__btn-ghost">
+              Book Free Call
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
                 <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>

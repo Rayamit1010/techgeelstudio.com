@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { trackLeadFormSubmit, trackPhoneClick, trackWhatsAppClick } from "@/lib/analytics";
 
 const services = ["SEO", "PPC / Google Ads", "Social Media Marketing", "Web Design", "Content Marketing", "Full-Service Package", "Not Sure Yet"];
 const budgets = ["Under ₹25,000/mo", "₹25K–₹50K/mo", "₹50K–₹1L/mo", "₹1L–₹3L/mo", "₹3L+/mo"];
@@ -53,6 +54,8 @@ export default function ContactClient() {
       });
       if (!res.ok) throw new Error("Failed to submit");
       setStatus("success");
+      // Track conversion in GA4
+      trackLeadFormSubmit("contact_page", form.service_interest, form.budget_range);
     } catch {
       setStatus("error");
       setError("Something went wrong. Please try again or email us directly.");
@@ -60,10 +63,10 @@ export default function ContactClient() {
   };
 
   const contactInfo = [
-    { icon: "📧", label: "Email", value: "hello@techgeekstudio.com", href: "mailto:hello@techgeekstudio.com" },
-    { icon: "📱", label: "Phone / WhatsApp", value: "+91 93542 23369", href: "tel:+919354223369" },
-    { icon: "📍", label: "Location", value: "Bengaluru, India (Remote-first)", href: "#" },
-    { icon: "🕐", label: "Response Time", value: "Within 1 business day", href: "#" },
+    { icon: "📧", label: "Email", value: "hello@techgeekstudio.com", href: "mailto:hello@techgeekstudio.com", onClick: undefined },
+    { icon: "📱", label: "Phone / WhatsApp", value: "+91 93542 23369", href: "tel:+919354223369", onClick: () => trackPhoneClick("contact_page") },
+    { icon: "📍", label: "Location", value: "Mumbai, India (Remote-first)", href: "#", onClick: undefined },
+    { icon: "🕐", label: "Response Time", value: "Within 2 hours", href: "#", onClick: undefined },
   ];
 
   return (
