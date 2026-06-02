@@ -58,7 +58,7 @@ export default function FreeAuditClient() {
           <div className="fa-hero__inner">
             <div className="fa-hero__content">
               <span className="section-label">Free — No Credit Card Required</span>
-              <h1>Get Your <span className="gradient-text-mint">Free Website Audit</span> in 24 Hours</h1>
+              <h1>Get Your <span className="gradient-text-mint">Free SEO & Website Audit</span> in 24 Hours</h1>
               <p className="fa-hero__sub">
                 Our AI-powered analysis scans your entire website for SEO gaps, speed issues, conversion leaks, and untapped growth opportunities. You get a detailed PDF report — completely free.
               </p>
