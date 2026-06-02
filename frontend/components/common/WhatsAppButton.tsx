@@ -53,9 +53,10 @@ export default function WhatsAppButton() {
           0%,100% { box-shadow: 0 4px 20px rgba(37,211,102,0.45), 0 0 0 0 rgba(37,211,102,0.4); }
           50% { box-shadow: 0 4px 20px rgba(37,211,102,0.45), 0 0 0 10px rgba(37,211,102,0); }
         }
-        @media (max-width: 768px) {
-          .whatsapp-fab { bottom: 80px; right: 16px; padding: 12px; border-radius: 50%; }
-          .whatsapp-fab__label { display: none; }
+        /* Hide on mobile — ChatWidget already has a WhatsApp link,
+           and MobileBottomNav provides Contact CTA. Avoids double widget. */
+        @media (max-width: 960px) {
+          .whatsapp-fab { display: none !important; }
         }
       `}</style>
     </>

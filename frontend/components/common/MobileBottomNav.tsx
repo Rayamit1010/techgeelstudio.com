@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 const NAV_ITEMS = [
   {
@@ -57,11 +57,11 @@ const HIDDEN_ON = ["/dashboard", "/login", "/forgot-password", "/reset-password"
 
 export default function MobileBottomNav() {
   const pathname = usePathname();
+  const router   = useRouter();
   if (HIDDEN_ON.some((p) => pathname === p || pathname.startsWith(p + "/"))) return null;
 
-  const openAudit = () => {
-    window.dispatchEvent(new CustomEvent("open-audit-popup"));
-  };
+  // Navigate directly to /free-audit — no JS popup dependency
+  const openAudit = () => router.push("/free-audit");
 
   return (
     <>

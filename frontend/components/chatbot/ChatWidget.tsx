@@ -776,12 +776,18 @@ export default function ChatWidget() {
         /* ─── Code in bubbles ─────────────────────────────────────────────── */
         .msg-bubble code{background:rgba(123,47,255,.15);border:1px solid rgba(123,47,255,.2);border-radius:4px;padding:1px 5px;font-size:.78rem;font-family:monospace;}
 
-        /* ─── Mobile ─────────────────────────────────────────────────────── */
-        @media(max-width:480px){
-          .chat-panel{width:calc(100vw - 16px);right:8px;bottom:76px;border-radius:18px;max-height:calc(100dvh - 100px);}
-          .wa-float{bottom:140px;right:10px;max-width:44px;}
+        /* ─── Mobile — must sit ABOVE the 64px MobileBottomNav ─────────── */
+        @media(max-width:960px){
+          /* chat-toggle: 64px nav + 12px gap = 76px from bottom */
+          .chat-toggle{right:14px;bottom:80px;width:52px;height:52px;}
+          /* wa-float: above toggle (52px) + 8px gap = 140px */
+          .wa-float{bottom:144px;right:14px;max-width:44px;}
           .wa-label{display:none;}
-          .chat-toggle{right:10px;bottom:12px;width:52px;height:52px;}
+          /* chat panel: above toggle + gap */
+          .chat-panel{width:calc(100vw - 16px);right:8px;bottom:144px;border-radius:18px;max-height:calc(100dvh - 180px);}
+        }
+        @media(max-width:480px){
+          .chat-panel{width:calc(100vw - 16px);right:8px;bottom:144px;border-radius:16px;max-height:calc(100dvh - 180px);}
         }
       `}</style>
     </>
