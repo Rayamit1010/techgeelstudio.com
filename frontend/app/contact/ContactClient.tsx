@@ -11,17 +11,14 @@ interface FormData {
   name: string;
   email: string;
   phone: string;
-  company: string;
   service_interest: string;
-  budget_range: string;
-  message: string;
 }
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
 
 export default function ContactClient() {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.05 });
-  const [form, setForm] = useState<FormData>({ name: "", email: "", phone: "", company: "", service_interest: "", budget_range: "", message: "" });
+  const [form, setForm] = useState<FormData>({ name: "", email: "", phone: "", service_interest: "" });
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [error, setError] = useState("");
   const [turnstileToken, setTurnstileToken] = useState("");
@@ -55,7 +52,7 @@ export default function ContactClient() {
       if (!res.ok) throw new Error("Failed to submit");
       setStatus("success");
       // Track conversion in GA4
-      trackLeadFormSubmit("contact_page", form.service_interest, form.budget_range);
+      trackLeadFormSubmit("contact_page", form.service_interest);
     } catch {
       setStatus("error");
       setError("Something went wrong. Please try again or email us directly.");
@@ -114,51 +111,36 @@ export default function ContactClient() {
               {status === "success" ? (
                 <div className="contact-success">
                   <div className="success-icon">✅</div>
-                  <h3>Message Received!</h3>
-                  <p>We&apos;ll reach out within 1 business day to schedule your free strategy call. Check your email for a confirmation.</p>
+                  <h3>Got it! Amit will call within 2 hours.</h3>
+                  <p>Check your WhatsApp and email — we&apos;ll confirm your free 30-min strategy session shortly.</p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="contact-form">
-                  <h2>Tell Us About Your Business</h2>
+                  <h2>Get Your Free Strategy Call</h2>
+                  {/* Reduced to 4 fields — removing company + message reduces friction.
+                      Company name and goals are collected on the call itself. */}
                   <div className="form-row">
                     <div className="form-group">
-                      <label>Full Name *</label>
-                      <input name="name" value={form.name} onChange={handleChange} required placeholder="John Smith" />
+                      <label>Your Name *</label>
+                      <input name="name" value={form.name} onChange={handleChange} required placeholder="Rahul Sharma" />
                     </div>
                     <div className="form-group">
-                      <label>Work Email *</label>
-                      <input name="email" type="email" value={form.email} onChange={handleChange} required placeholder="john@company.com" />
+                      <label>Email Address *</label>
+                      <input name="email" type="email" value={form.email} onChange={handleChange} required placeholder="rahul@mybusiness.com" />
                     </div>
                   </div>
                   <div className="form-row">
                     <div className="form-group">
-                      <label>Phone / WhatsApp</label>
+                      <label>WhatsApp Number</label>
                       <input name="phone" value={form.phone} onChange={handleChange} placeholder="+91 98765 43210" />
                     </div>
                     <div className="form-group">
-                      <label>Company Name</label>
-                      <input name="company" value={form.company} onChange={handleChange} placeholder="Your Company Ltd." />
-                    </div>
-                  </div>
-                  <div className="form-row">
-                    <div className="form-group">
-                      <label>Service Interested In</label>
+                      <label>I need help with</label>
                       <select name="service_interest" value={form.service_interest} onChange={handleChange}>
                         <option value="">Select a service</option>
                         {services.map((s) => <option key={s}>{s}</option>)}
                       </select>
                     </div>
-                    <div className="form-group">
-                      <label>Monthly Budget</label>
-                      <select name="budget_range" value={form.budget_range} onChange={handleChange}>
-                        <option value="">Select budget range</option>
-                        {budgets.map((b) => <option key={b}>{b}</option>)}
-                      </select>
-                    </div>
-                  </div>
-                  <div className="form-group">
-                    <label>Tell Us About Your Goals</label>
-                    <textarea name="message" value={form.message} onChange={handleChange} rows={4} placeholder="What are your biggest marketing challenges? What does success look like for you?" />
                   </div>
                   {/* Cloudflare Turnstile CAPTCHA */}
                   {TURNSTILE_SITE_KEY && (

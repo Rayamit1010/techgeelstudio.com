@@ -282,11 +282,12 @@ export default function HeroSection() {
             </span>
           </div>
 
-          {/* Title — keyword-rich, customer-centric */}
+          {/* Title — keyword-rich, customer-centric. No <br> inside words — causes
+               "Customersfrom" concatenation in static HTML export. */}
           <h1 className="hero__title">
-            More Customers<br />
-            <span className="hero__title-accent">from Google,<br className="hero__title-break" /> Ads</span>
-            <span className="hero__title-plain"> &amp; Social</span>
+            More Customers{" "}
+            <span className="hero__title-accent">from Google &amp; Ads</span>
+            <span className="hero__title-plain"> for Your Business</span>
           </h1>
 
           {/* Typewriter */}

@@ -364,15 +364,13 @@ export default function ChatWidget() {
       if (soundOn) playBeep();
       if (!isOpen) dispatch({ type: "UNREAD", v: unread + 1 });
 
-      // Trigger lead capture: keyword match OR after 3rd user message
+      // Trigger lead capture: keyword match OR after 2nd user message (was 3 — too late)
       const userMsgCount = messages.filter(m => m.role === "user").length;
-      if (!data?.lead_captured && leadStep === 0 && (isLeadTrigger(text) || userMsgCount >= 3)) {
+      if (!data?.lead_captured && leadStep === 0 && (isLeadTrigger(text) || userMsgCount >= 1)) {
         setTimeout(() => {
           dispatch({ type: "LEAD_STEP", v: 1 });
           dispatch({ type: "ADD", msg: mkMsg("bot",
-            userMsgCount >= 3
-              ? "Before I continue — let me grab your contact details so our team can follow up with a personalised recommendation! 🚀 What's your name?"
-              : leadQ(1, "")
+            "Quick one before I continue — what email should I send your **free personalised audit** to? Takes 24h, no cost. 📧 What's your name?",
           )});
         }, 900);
       }
