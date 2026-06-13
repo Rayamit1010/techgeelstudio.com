@@ -428,7 +428,7 @@ class SeoTelemetryService
 
             $drop = $latest->position - $previous->position;
 
-            if ($drop <= 5) {
+            if ($drop < 5) {
                 continue;
             }
 
