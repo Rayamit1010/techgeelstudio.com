@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate";
 import FAQSection from "@/components/sections/FAQSection";
 import { serviceProofContent } from "@/lib/proof-data";
+import { generateFAQPageSchema, generateBreadcrumbSchema, generateServiceSchema } from "@/lib/schema-utils";
+import { faqData } from "@/lib/faq-data";
 
 export const metadata: Metadata = {
   title: "SEO Services India | Rank Higher, Drive More Leads", // template adds brand
@@ -66,21 +68,23 @@ const serviceJsonLd = {
   offers: { "@type": "Offer", price: "15000", priceCurrency: "INR", availability: "https://schema.org/InStock" },
 };
 
-const breadcrumbJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://techgeekstudio.com" },
-    { "@type": "ListItem", position: 2, name: "Services", item: "https://techgeekstudio.com/services" },
-    { "@type": "ListItem", position: 3, name: "SEO Services", item: "https://techgeekstudio.com/services/seo" },
-  ],
-};
+const breadcrumbJsonLd = generateBreadcrumbSchema([
+  { name: "Home", url: "https://techgeekstudio.com" },
+  { name: "Services", url: "https://techgeekstudio.com/services" },
+  { name: "SEO Services", url: "https://techgeekstudio.com/services/seo" },
+]);
+
+const faqJsonLd = generateFAQPageSchema(
+  faqData["services/seo"] || [],
+  "https://techgeekstudio.com/services/seo"
+);
 
 export default function SeoServicePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <ServiceDetailTemplate {...seoData} />
       <FAQSection pageSlug="services/seo" title="SEO Services FAQs" subtitle="Detailed answers about our AI-powered SEO services, timelines, and what to expect." />
     </>

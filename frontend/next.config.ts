@@ -47,6 +47,40 @@ const WP_POST_REDIRECTS: [string, string][] = [
   ["/our-services",               "/services"],
 ];
 
+// Keyword cannibalization fixes (2026-06-14 audit)
+// Redirect blog posts competing with service pages to service pages
+const CANNIBALIZATION_FIXES: [string, string][] = [
+  // SEO conflicts
+  ["/blog/seo-agency-india-complete-guide-uGV7",          "/services/seo"],
+  ["/blog/seo-services-india-complete-guide",             "/services/seo"],
+
+  // PPC conflicts
+  ["/blog/ppc-management-services-india-complete-guide-2026-DAQD", "/services/ppc"],
+
+  // Web Design conflicts
+  ["/blog/web-design-company-india-complete-guide-2026-EvII",     "/services/web-design"],
+  ["/blog/web-design-agency-india-complete-guide-2026-PcRz",      "/services/web-design"],
+
+  // Content Marketing conflicts
+  ["/blog/content-marketing-agency-india-complete-guide-2026-J0gl", "/services/content-marketing"],
+
+  // Shopify conflicts
+  ["/blog/shopify-development-india-complete-guide-2026-HYpB",     "/services/shopify"],
+
+  // CRM conflicts
+  ["/blog/crm-development-company-india-complete-guide-2026-jUR4",  "/services/crm"],
+
+  // AI Marketing conflicts
+  ["/blog/ai-marketing-agency-india-complete-guide-2026-IEtU",      "/services/ai-marketing"],
+
+  // Graphic Design conflicts
+  ["/blog/graphic-design-company-india-complete-guide-2026-cyV0",   "/services/graphic-design"],
+  ["/blog/graphic-design-agency-india-complete-guide-2026-XkUY",    "/services/graphic-design"],
+
+  // Digital Marketing conflicts
+  ["/blog/digital-marketing-agency-india-ultimate-guide-Em2L",      "/"],
+];
+
 // WordPress category/tag archive patterns → blog index
 const WP_ARCHIVE_REDIRECTS: [string, string][] = [
   ["/blogs",             "/blog"],
@@ -110,6 +144,13 @@ const nextConfig: NextConfig = {
 
             // WordPress slug → Next.js permanent redirects
             ...WP_POST_REDIRECTS.map(([source, destination]) => ({
+              source,
+              destination,
+              permanent: true,
+            })),
+
+            // Keyword cannibalization fixes (2026-06-14 SEO audit)
+            ...CANNIBALIZATION_FIXES.map(([source, destination]) => ({
               source,
               destination,
               permanent: true,
