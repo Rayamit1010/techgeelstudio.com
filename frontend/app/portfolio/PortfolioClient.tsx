@@ -1,7 +1,6 @@
 "use client";
 import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
 import CtaBanner from "@/components/sections/CtaBanner";
 
 /* ── Types ── */
@@ -164,7 +163,7 @@ export default function PortfolioClient() {
       {/* ── Hero ── */}
       <section className="pf-hero section-padding">
         <div className="container">
-          <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+          <div>
             <span className="section-label">Portfolio</span>
             <h1 className="pf-hero__title">
               Results That <span className="gradient-text-mint">Speak for Themselves</span>
@@ -182,7 +181,7 @@ export default function PortfolioClient() {
                 🌐 Website Showcase
               </button>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -201,7 +200,7 @@ export default function PortfolioClient() {
 
             {/* Grid */}
             <div className="case-grid">
-              <AnimatePresence>
+              <>
                 {filteredCases.map((item, i) => {
                   const color = getCategoryColor(item.category);
                   const icon  = getCategoryIcon(item.category);
@@ -238,10 +237,10 @@ export default function PortfolioClient() {
                           </div>
                         </div>
                       </div>
-                    </motion.div>
+                    </div>
                   );
                 })}
-              </AnimatePresence>
+              </>
               {filteredCases.length === 0 && (
                 <div className="pf-empty">No case studies in this category yet.</div>
               )}
@@ -278,7 +277,7 @@ export default function PortfolioClient() {
 
             {/* Showcase grid */}
             <div className="ws-grid">
-              <AnimatePresence>
+              <>
                 {filteredSites.map((site, i) => {
                   const color = getCategoryColor(site.category);
                   const techConf = TECH_CONFIG[site.technology] || { color: "#888", icon: "?" };
@@ -358,10 +357,10 @@ export default function PortfolioClient() {
                           </a>
                         </div>
                       </div>
-                    </motion.div>
+                    </div>
                   );
                 })}
-              </AnimatePresence>
+              </>
               {filteredSites.length === 0 && (
                 <div className="pf-empty">No websites match your filters.</div>
               )}
@@ -373,7 +372,7 @@ export default function PortfolioClient() {
       <CtaBanner />
 
       {/* ── Website Preview Modal ── */}
-      <AnimatePresence>
+      <>
         {preview && (
           <motion.div className="preview-modal" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={closePreview}>
             <motion.div className="preview-modal__panel" initial={{ scale: 0.92, y: 30 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.92, y: 30 }} onClick={(e) => e.stopPropagation()}>
@@ -439,8 +438,8 @@ export default function PortfolioClient() {
                   Go to Website ↗
                 </a>
               </div>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         )}
       </AnimatePresence>
 

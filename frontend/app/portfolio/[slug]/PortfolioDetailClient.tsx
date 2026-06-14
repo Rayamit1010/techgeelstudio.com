@@ -2,7 +2,6 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import DOMPurify from "isomorphic-dompurify";
 import CtaBanner from "@/components/sections/CtaBanner";
 
@@ -65,12 +64,9 @@ export default function PortfolioDetailClient({ slug }: { slug: string }) {
 
   return (
     <>
-      <motion.section
+      <section
         className="section-padding"
         style={{ background: "var(--color-bg-dark)" }}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.5 }}
       >
         <div className="container" style={{ maxWidth: 900 }}>
           <div style={{ marginBottom: "1rem" }}>
@@ -92,7 +88,7 @@ export default function PortfolioDetailClient({ slug }: { slug: string }) {
             </div>
           )}
         </div>
-      </motion.section>
+      </section>
 
       <section className="section-padding" style={{ background: "var(--color-bg)" }}>
         <div className="container" style={{ maxWidth: 900 }}>

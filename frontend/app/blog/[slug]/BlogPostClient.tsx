@@ -2,7 +2,6 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
 import { marked } from "marked";
 import DOMPurify from "isomorphic-dompurify";
 import CtaBanner from "@/components/sections/CtaBanner";
@@ -317,7 +316,7 @@ function FaqSection({ faqs }: { faqs: { question: string; answer: string }[] }) 
               <span>{faq.question}</span>
               <svg className="faq-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
-            <AnimatePresence initial={false}>
+            <>
               {openIdx === i && (
                 <motion.div
                   key="ans"
@@ -330,7 +329,7 @@ function FaqSection({ faqs }: { faqs: { question: string; answer: string }[] }) 
                   <div className="faq-a">{faq.answer}</div>
                 </motion.div>
               )}
-            </AnimatePresence>
+            </>
           </div>
         ))}
       </div>
@@ -637,7 +636,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
       {/* Floating share rail */}
       <FloatingShare url={pageUrl} title={post.title} />
 
-      <motion.article initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}>
+      <article>
 
         {/* ── Hero ── */}
         <section className="blog-hero">
@@ -783,7 +782,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
             </aside>
           </div>
         </section>
-      </motion.article>
+      </article>
 
       {/* Related Posts */}
       <RelatedPosts posts={relatedPosts} color={color} />
