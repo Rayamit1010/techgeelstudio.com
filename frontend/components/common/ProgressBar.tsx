@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
 
 export default function ProgressBar() {
   const [progress, setProgress] = useState(0);
@@ -31,15 +30,13 @@ export default function ProgressBar() {
         pointerEvents: "none",
       }}
     >
-      <motion.div
+      <div
         style={{
           height: "100%",
           background: "linear-gradient(90deg, #7B2FFF, #0AFF9D)",
-          transformOrigin: "left",
-          boxShadow: "0 0 8px #0AFF9D88",
           width: `${progress}%`,
+          boxShadow: "0 0 8px #0AFF9D88",
         }}
-        transition={{ duration: 0 }}
       />
     </div>
   );

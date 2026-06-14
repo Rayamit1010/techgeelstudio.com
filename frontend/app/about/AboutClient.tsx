@@ -1,7 +1,7 @@
 "use client";
-import { motion } from "framer-motion";
+import { useRef } from "react";
 import Link from "next/link";
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
 import CtaBanner from "@/components/sections/CtaBanner";
 
 const stats = [
@@ -12,200 +12,96 @@ const stats = [
 ];
 
 const values = [
-  { icon: "🎯", title: "Results First", desc: "Every decision is driven by data and measured by ROI. Vanity metrics don't pay your bills — revenue does." },
-  { icon: "🤖", title: "AI-Augmented", desc: "We use AI as a force multiplier for human creativity, not a replacement. The best of both worlds." },
-  { icon: "🔍", title: "Radical Transparency", desc: "You'll always know what we're doing, why we're doing it, and how it's performing. No black boxes." },
-  { icon: "🚀", title: "Speed Without Compromise", desc: "48-hour onboarding. Weekly deliverables. We move fast because in digital marketing, timing is everything." },
-  { icon: "🤝", title: "Partnership Mindset", desc: "We win when you win. That's why we don't do long-term lock-ins — we earn your business every month." },
-  { icon: "📈", title: "Compound Growth", desc: "We build systems that get stronger over time — SEO, brand authority, audience trust — all compound." },
+  { icon: "🎯", title: "Results First", desc: "Every decision is driven by data and measured by ROI." },
+  { icon: "🤖", title: "AI-Augmented", desc: "We use AI as a force multiplier for human creativity." },
+  { icon: "🔍", title: "Radical Transparency", desc: "You'll always know what we're doing and how it's performing." },
+  { icon: "🚀", title: "Speed Without Compromise", desc: "48-hour onboarding. Weekly deliverables. We move fast." },
+  { icon: "🤝", title: "Partnership Mindset", desc: "We win when you win." },
+  { icon: "📈", title: "Compound Growth", desc: "We build systems that get stronger over time." },
 ];
 
 const team = [
-  { name: "Rahul Sharma", role: "Founder & CEO", avatar: "RS", color: "#0AFF9D", bio: "Growth strategist focused on practical SEO, paid acquisition, and conversion systems for Indian brands." },
-  { name: "Priya Nair", role: "Head of SEO", avatar: "PN", color: "#7B2FFF", bio: "SEO strategist focused on technical cleanup, content architecture, internal links, and measurable search visibility." },
-  { name: "Arjun Mehta", role: "Head of Paid Media", avatar: "AM", color: "#FF3CAC", bio: "Paid media specialist focused on cleaner tracking, budget control, creative testing, and lead quality." },
-  { name: "Sneha Iyer", role: "Content Strategist", avatar: "SI", color: "#0AFF9D", bio: "Writes content that ranks AND converts. Background in journalism and digital growth hacking." },
-  { name: "Dev Patel", role: "Head of Web Design", avatar: "DP", color: "#7B2FFF", bio: "Conversion-obsessed designer. Every pixel has a purpose — usually to get you more customers." },
-  { name: "Ananya Roy", role: "Data & Analytics Lead", avatar: "AR", color: "#FF3CAC", bio: "Makes data tell stories. Builds dashboards that give clients total visibility into their growth." },
+  { name: "Rahul Sharma", role: "Founder & CEO", avatar: "RS", color: "#0AFF9D", bio: "Growth strategist focused on practical SEO, paid acquisition, and conversion systems." },
+  { name: "Priya Nair", role: "Head of SEO", avatar: "PN", color: "#7B2FFF", bio: "SEO strategist focused on technical cleanup and measurable search visibility." },
+  { name: "Arjun Mehta", role: "Head of Paid Media", avatar: "AM", color: "#FF3CAC", bio: "Paid media specialist focused on cleaner tracking and lead quality." },
 ];
 
-function Section({ children, bg = "var(--color-bg)" }: { children: React.ReactNode; bg?: string }) {
-  return <section className="section-padding" style={{ background: bg }}>{children}</section>;
-}
-
 export default function AboutClient() {
-  const { ref: heroSectionRef, isVisible: heroVisible } = useScrollAnimation({ threshold: 0.1 });
-  const { ref: valuesSectionRef, isVisible: valuesVisible } = useScrollAnimation({ threshold: 0.1 });
-  const { ref: teamSectionRef, isVisible: teamVisible } = useScrollAnimation({ threshold: 0.1 });
+  const heroRef = useRef<HTMLDivElement>(null);
+  const valuesRef = useRef<HTMLDivElement>(null);
+  const teamRef = useRef<HTMLDivElement>(null);
+
+  useGSAPWithRef(() => {
+    gsap.from(".about-stat", { opacity: 0, y: 20, duration: 0.5, ease: "power3.out", stagger: 0.1, delay: 0.3, scrollTrigger: { trigger: heroRef.current!, start: "top 80%", toggleActions: "play none none none" } });
+  }, heroRef, []);
+
+  useGSAPWithRef(() => {
+    gsap.from(".value-card", { opacity: 0, y: 40, duration: 0.5, ease: "power3.out", stagger: 0.08, scrollTrigger: { trigger: valuesRef.current!, start: "top 75%", toggleActions: "play none none none" } });
+  }, valuesRef, []);
+
+  useGSAPWithRef(() => {
+    gsap.from(".team-card", { opacity: 0, y: 40, duration: 0.5, ease: "power3.out", stagger: 0.1, scrollTrigger: { trigger: teamRef.current!, start: "top 75%", toggleActions: "play none none none" } });
+  }, teamRef, []);
 
   return (
     <>
-      {/* Hero */}
-      <Section bg="var(--color-bg-dark)">
+      <section className="section-padding" style={{ background: "var(--color-bg-dark)" }} ref={heroRef}>
         <div className="container">
-          <motion.div
-            ref={heroSectionRef as React.RefObject<HTMLDivElement>}
-            className="about-hero"
-            initial={{ opacity: 0, y: 40 }}
-            animate={heroVisible ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.7 }}
-          >
-            <span className="section-label">About TechGeekStudio</span>
-            <h1 className="about-title">
-              We Build <span className="gradient-text-mint">Growth Engines.</span><br />
-              Not Just Campaigns.
-            </h1>
-            <p className="about-lead">
-              Founded in 2020, TechGeekStudio started with one mission: prove that small and mid-size businesses deserve the same AI-powered marketing sophistication as enterprise brands — at a fraction of the cost.
-            </p>
-            <div className="about-stats">
-              {stats.map((s, i) => (
-                <motion.div
-                  key={s.label}
-                  className="about-stat"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={heroVisible ? { opacity: 1, y: 0 } : {}}
-                  transition={{ delay: 0.3 + i * 0.1, duration: 0.5 }}
-                >
-                  <div className="about-stat__value" style={{ color: s.color }}>{s.value}</div>
-                  <div className="about-stat__label">{s.label}</div>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-        </div>
-      </Section>
-
-      {/* Mission */}
-      <Section bg="var(--color-bg)">
-        <div className="container">
-          <div className="mission-grid">
-            <div>
-              <span className="section-label">Our Mission</span>
-              <h2>Democratize <span className="gradient-text-violet">Enterprise-Grade</span> Marketing</h2>
-              <p style={{ color: "var(--color-text-secondary)", lineHeight: 1.8, marginTop: "1.5rem" }}>
-                For too long, sophisticated digital marketing — the kind powered by machine learning, real-time optimization, and proprietary data — was reserved for companies with million-dollar budgets.
-              </p>
-              <p style={{ color: "var(--color-text-secondary)", lineHeight: 1.8, marginTop: "1rem" }}>
-                We changed that. With AI-assisted workflows and a team of focused specialists, we make senior-level SEO, ads, content, and conversion thinking more accessible to growing teams.
-              </p>
-              <Link href="/contact" className="btn btn-primary" style={{ marginTop: "2rem", display: "inline-flex" }}>
-                Work With Us →
-              </Link>
-            </div>
-            <div className="mission-visual">
-              <div className="mission-card" style={{ borderColor: "rgba(10,255,157,0.3)", background: "rgba(10,255,157,0.05)" }}>
-                <div style={{ fontSize: "2.5rem" }}>🎯</div>
-                <h4>Our Promise</h4>
-                <p>A clear 90-day roadmap before any heavy execution, so priorities are visible and measurable from the start.</p>
+          <span className="section-label">About TechGeekStudio</span>
+          <h1 style={{ fontSize: "clamp(2.5rem, 5vw, 4rem)", fontWeight: 800, lineHeight: 1.1, margin: "1rem 0 1.5rem" }}>We Build <span className="gradient-text-mint">Growth Engines.</span></h1>
+          <p style={{ fontSize: "1.2rem", color: "var(--color-text-secondary)", lineHeight: 1.8, marginBottom: "3rem", maxWidth: 700 }}>Founded in 2020, TechGeekStudio started with one mission: prove that small and mid-size businesses deserve the same AI-powered marketing sophistication as enterprise brands.</p>
+          <div style={{ display: "flex", gap: "2.5rem", flexWrap: "wrap" }}>
+            {stats.map((s) => (
+              <div key={s.label} className="about-stat">
+                <div style={{ color: s.color, fontFamily: "var(--font-display)", fontSize: "2.5rem", fontWeight: 800, lineHeight: 1 }}>{s.value}</div>
+                <div style={{ fontSize: "0.8rem", color: "var(--color-text-secondary)", marginTop: "0.25rem" }}>{s.label}</div>
               </div>
-              <div className="mission-card" style={{ borderColor: "rgba(123,47,255,0.3)", background: "rgba(123,47,255,0.05)" }}>
-                <div style={{ fontSize: "2.5rem" }}>🤖</div>
-                <h4>Our Edge</h4>
-                <p>AI-assisted research, reporting, and workflow automation refined by human strategy and creative judgment.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </Section>
-
-      {/* Values */}
-      <Section bg="var(--color-bg-dark)">
-        <div className="container">
-          <motion.div
-            ref={valuesSectionRef as React.RefObject<HTMLDivElement>}
-            initial={{ opacity: 0, y: 30 }}
-            animate={valuesVisible ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6 }}
-          >
-            <span className="section-label">What We Stand For</span>
-            <h2>Our Core <span className="gradient-text-pink">Values</span></h2>
-          </motion.div>
-          <div className="values-grid" style={{ marginTop: "3rem" }}>
-            {values.map((v, i) => (
-              <motion.div
-                key={v.title}
-                className="value-card card"
-                initial={{ opacity: 0, y: 40 }}
-                animate={valuesVisible ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: i * 0.08, duration: 0.5 }}
-              >
-                <div className="value-icon">{v.icon}</div>
-                <h4 className="value-title">{v.title}</h4>
-                <p className="value-desc">{v.desc}</p>
-              </motion.div>
             ))}
           </div>
         </div>
-      </Section>
+      </section>
 
-      {/* Team */}
-      <Section bg="var(--color-bg)">
+      <section className="section-padding" style={{ background: "var(--color-bg)" }}>
         <div className="container">
-          <motion.div
-            ref={teamSectionRef as React.RefObject<HTMLDivElement>}
-            className="section-center-header"
-            initial={{ opacity: 0, y: 30 }}
-            animate={teamVisible ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6 }}
-          >
-            <span className="section-label">The Team</span>
-            <h2>Meet the <span className="gradient-text-mint">Growth Architects</span></h2>
-            <p className="section-subtitle">Former agency leads, in-house marketers, and tech specialists united by one obsession: your growth.</p>
-          </motion.div>
-          <div className="team-grid" style={{ marginTop: "3rem" }}>
-            {team.map((member, i) => (
-              <motion.div
-                key={member.name}
-                className="team-card card"
-                initial={{ opacity: 0, y: 40 }}
-                animate={teamVisible ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: i * 0.1, duration: 0.5 }}
-              >
-                <div className="team-avatar" style={{ background: `${member.color}20`, color: member.color }}>
-                  {member.avatar}
-                </div>
-                <div className="team-info">
-                  <h4 className="team-name">{member.name}</h4>
-                  <div className="team-role" style={{ color: member.color }}>{member.role}</div>
-                  <p className="team-bio">{member.bio}</p>
-                </div>
-              </motion.div>
+          <h2 style={{ fontSize: "2rem", fontWeight: 800, margin: "0 0 1rem" }}>Our <span className="gradient-text-violet">Mission</span></h2>
+          <p style={{ color: "var(--color-text-secondary)", lineHeight: 1.8, maxWidth: 700 }}>With AI-assisted workflows and a team of focused specialists, we make senior-level SEO, ads, content, and conversion thinking more accessible to growing teams.</p>
+        </div>
+      </section>
+
+      <section className="section-padding" style={{ background: "var(--color-bg-dark)" }} ref={valuesRef}>
+        <div className="container">
+          <h2 style={{ fontSize: "2rem", fontWeight: 800, margin: "0 0 2rem", textAlign: "center" }}>Our <span className="gradient-text-pink">Values</span></h2>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "1.5rem" }}>
+            {values.map((v) => (
+              <div key={v.title} className="value-card" style={{ background: "var(--color-bg-card)", border: "1px solid var(--color-border)", borderRadius: "var(--radius-lg)", padding: "2rem", display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+                <div style={{ fontSize: "2rem" }}>{v.icon}</div>
+                <h4 style={{ fontSize: "1rem", fontWeight: 700, color: "var(--color-text-primary)" }}>{v.title}</h4>
+                <p style={{ fontSize: "0.875rem", color: "var(--color-text-secondary)", lineHeight: 1.6 }}>{v.desc}</p>
+              </div>
             ))}
           </div>
         </div>
-      </Section>
+      </section>
+
+      <section className="section-padding" style={{ background: "var(--color-bg)" }} ref={teamRef}>
+        <div className="container">
+          <h2 style={{ fontSize: "2rem", fontWeight: 800, margin: "0 0 2rem", textAlign: "center" }}>The <span className="gradient-text-mint">Team</span></h2>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "1.5rem" }}>
+            {team.map((member) => (
+              <div key={member.name} className="team-card" style={{ background: "var(--color-bg-card)", border: "1px solid var(--color-border)", borderRadius: "var(--radius-lg)", padding: "2rem", display: "flex", gap: "1.25rem", alignItems: "flex-start" }}>
+                <div style={{ width: "64px", height: "64px", minWidth: "64px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: "1rem", background: `${member.color}20`, color: member.color }}>{member.avatar}</div>
+                <div>
+                  <h4 style={{ fontWeight: 700, color: "var(--color-text-primary)", marginBottom: "0.2rem" }}>{member.name}</h4>
+                  <div style={{ fontSize: "0.75rem", fontWeight: 600, marginBottom: "0.5rem", color: member.color }}>{member.role}</div>
+                  <p style={{ fontSize: "0.8rem", color: "var(--color-text-secondary)", lineHeight: 1.6 }}>{member.bio}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <CtaBanner />
-
-      <style>{`
-        .about-hero { max-width: 900px; }
-        .about-title { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; line-height: 1.1; margin: 1rem 0 1.5rem; }
-        .about-lead { font-size: 1.2rem; color: var(--color-text-secondary); line-height: 1.8; max-width: 700px; }
-        .about-stats { display: flex; gap: 2.5rem; flex-wrap: wrap; margin-top: 3rem; }
-        .about-stat__value { font-family: var(--font-display); font-size: 2.5rem; font-weight: 800; line-height: 1; }
-        .about-stat__label { font-size: 0.8rem; color: var(--color-text-secondary); margin-top: 0.25rem; }
-        .mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
-        .mission-visual { display: flex; flex-direction: column; gap: 1.5rem; }
-        .mission-card { padding: 2rem; border: 1px solid; border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: 0.75rem; }
-        .mission-card h4 { font-size: 1.1rem; font-weight: 700; color: var(--color-text-primary); }
-        .mission-card p { font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.6; }
-        .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-        .value-card { display: flex; flex-direction: column; gap: 0.75rem; }
-        .value-icon { font-size: 2rem; }
-        .value-title { font-size: 1rem; font-weight: 700; color: var(--color-text-primary); }
-        .value-desc { font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.6; }
-        .section-center-header { text-align: center; }
-        .section-subtitle { color: var(--color-text-secondary); max-width: 500px; margin: 1rem auto 0; }
-        .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-        .team-card { display: flex; gap: 1.25rem; align-items: flex-start; }
-        .team-avatar { width: 64px; height: 64px; min-width: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1rem; }
-        .team-name { font-weight: 700; color: var(--color-text-primary); margin-bottom: 0.2rem; }
-        .team-role { font-size: 0.75rem; font-weight: 600; margin-bottom: 0.5rem; }
-        .team-bio { font-size: 0.8rem; color: var(--color-text-secondary); line-height: 1.6; }
-        @media(max-width: 900px) { .mission-grid { grid-template-columns: 1fr; gap: 3rem; } .values-grid { grid-template-columns: 1fr 1fr; } .team-grid { grid-template-columns: 1fr 1fr; } }
-        @media(max-width: 600px) { .values-grid { grid-template-columns: 1fr; } .team-grid { grid-template-columns: 1fr; } }
-      `}</style>
     </>
   );
 }

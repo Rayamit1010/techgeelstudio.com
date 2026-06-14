@@ -1,8 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import { trackLeadFormSubmit, trackPhoneClick, trackWhatsAppClick } from "@/lib/analytics";
+import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
 
 const services = ["SEO", "PPC / Google Ads", "Social Media Marketing", "Web Design", "Content Marketing", "Full-Service Package", "Not Sure Yet"];
 const budgets = ["Under ₹25,000/mo", "₹25K–₹50K/mo", "₹50K–₹1L/mo", "₹1L–₹3L/mo", "₹3L+/mo"];
@@ -17,7 +15,7 @@ interface FormData {
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
 
 export default function ContactClient() {
-  const { ref, isVisible } = useScrollAnimation({ threshold: 0.05 });
+  const sectionRef = useRef<HTMLDivElement>(null);
   const [form, setForm] = useState<FormData>({ name: "", email: "", phone: "", service_interest: "" });
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [error, setError] = useState("");

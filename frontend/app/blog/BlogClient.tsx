@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
 
 interface BlogPost {
   id: number;
@@ -50,9 +50,9 @@ export default function BlogClient({ initialPosts = [] }: BlogClientProps) {
   const [loading, setLoading] = useState(true);
   const [activeCategory, setActiveCategory] = useState("All");
   const [search, setSearch] = useState("");
+  const heroRef = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
 
-  // Always fetch live from API — initialPosts is baked at build time and
-  // won't include posts published after the last deploy.
   useEffect(() => {
     const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "";
     fetch(`${BACKEND}/api/blogs?status=published&limit=50`)
@@ -69,11 +69,38 @@ export default function BlogClient({ initialPosts = [] }: BlogClientProps) {
       })
       .catch(() => setPosts(initialPosts.length > 0 ? initialPosts : fallbackPosts))
       .finally(() => setLoading(false));
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const categories = ["All", ...Array.from(new Set(posts.map((p) => p.category?.name || "General").filter(Boolean)))];
+  useGSAPWithRef(
+    () => {
+      gsap.from(".blog-hero", {
+        opacity: 0,
+        y: 30,
+        duration: 0.6,
+        ease: "power3.out",
+        scrollTrigger: { trigger: heroRef.current!, start: "top 80%", toggleActions: "play none none none" },
+      });
+    },
+    heroRef,
+    []
+  );
 
+  useGSAPWithRef(
+    () => {
+      gsap.from(".blog-card", {
+        opacity: 0,
+        y: 40,
+        duration: 0.5,
+        ease: "power3.out",
+        stagger: { amount: 0.35 },
+        scrollTrigger: { trigger: gridRef.current!, start: "top 75%", toggleActions: "play none none none" },
+      });
+    },
+    gridRef,
+    [loading]
+  );
+
+  const categories = ["All", ...Array.from(new Set(posts.map((p) => p.category?.name || "General").filter(Boolean)))];
   const filtered = posts.filter((p) => {
     const matchCat = activeCategory === "All" || p.category?.name === activeCategory;
     const matchSearch = !search || p.title.toLowerCase().includes(search.toLowerCase()) || p.excerpt.toLowerCase().includes(search.toLowerCase());
@@ -84,9 +111,9 @@ export default function BlogClient({ initialPosts = [] }: BlogClientProps) {
 
   return (
     <>
-      <section className="section-padding" style={{ background: "var(--color-bg-dark)" }}>
+      <section className="section-padding" style={{ background: "var(--color-bg-dark)" }} ref={heroRef}>
         <div className="container">
-          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+          <div className="blog-hero">
             <span className="section-label">Blog</span>
             <h1 style={{ fontSize: "clamp(2rem,4vw,3rem)", fontWeight: 800, margin: "1rem 0" }}>
               Insights That <span className="gradient-text-mint">Drive Growth</span>
@@ -94,94 +121,223 @@ export default function BlogClient({ initialPosts = [] }: BlogClientProps) {
             <p style={{ color: "var(--color-text-secondary)", fontSize: "1.1rem", maxWidth: 600, lineHeight: 1.7 }}>
               Deep dives, case studies, and tactical guides from practitioners managing millions in campaigns.
             </p>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       <section className="section-padding" style={{ background: "var(--color-bg)" }}>
         <div className="container">
-          {/* Filters + Search */}
-          <div className="blog-controls">
-            <div className="blog-cats">
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1.5rem", flexWrap: "wrap", marginBottom: "2.5rem" }}>
+            <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
               {categories.map((c) => (
-                <button key={c} className={`filter-btn ${c === activeCategory ? "active" : ""}`} onClick={() => setActiveCategory(c)}>{c}</button>
+                <button
+                  key={c}
+                  onClick={() => setActiveCategory(c)}
+                  style={{
+                    padding: "0.45rem 1.1rem",
+                    borderRadius: "100px",
+                    border: "1px solid var(--color-border)",
+                    background: c === activeCategory ? "var(--color-mint)" : "transparent",
+                    color: c === activeCategory ? "#000" : "var(--color-text-secondary)",
+                    cursor: "pointer",
+                    fontSize: "0.825rem",
+                    transition: "all 0.2s",
+                    fontFamily: "inherit",
+                    fontWeight: c === activeCategory ? 700 : 500,
+                  }}
+                >
+                  {c}
+                </button>
               ))}
             </div>
-            <div className="blog-search">
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "0.5rem",
+                background: "var(--color-bg-card)",
+                border: "1px solid var(--color-border)",
+                borderRadius: "var(--radius-md)",
+                padding: "0.5rem 1rem",
+              }}
+            >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
               </svg>
-              <input placeholder="Search articles..." value={search} onChange={(e) => setSearch(e.target.value)} />
+              <input
+                placeholder="Search articles..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                style={{
+                  background: "transparent",
+                  border: "none",
+                  outline: "none",
+                  color: "var(--color-text-primary)",
+                  fontSize: "0.875rem",
+                  width: "200px",
+                }}
+              />
             </div>
           </div>
 
           {loading ? (
-            <div className="blog-grid" style={{ marginTop: "3rem" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "1.5rem", marginTop: "3rem" }}>
               {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="blog-card-skeleton">
-                  <div className="skeleton-img" />
-                  <div className="skeleton-body">
-                    <div className="skeleton-line short" />
-                    <div className="skeleton-line" />
-                    <div className="skeleton-line medium" />
+                <div key={i} style={{ background: "var(--color-bg-card)", border: "1px solid var(--color-border)", borderRadius: "var(--radius-lg)", overflow: "hidden" }}>
+                  <div style={{ height: "200px", background: "var(--color-bg)", animation: "shimmer 1.5s infinite" }} />
+                  <div style={{ padding: "1.5rem", display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+                    <div style={{ height: "12px", background: "var(--color-bg)", borderRadius: "6px", animation: "shimmer 1.5s infinite", width: "40%" }} />
+                    <div style={{ height: "12px", background: "var(--color-bg)", borderRadius: "6px", animation: "shimmer 1.5s infinite" }} />
+                    <div style={{ height: "12px", background: "var(--color-bg)", borderRadius: "6px", animation: "shimmer 1.5s infinite", width: "70%" }} />
                   </div>
                 </div>
               ))}
             </div>
           ) : (
             <>
-              {/* Featured post */}
               {featured && (
-                <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} style={{ marginTop: "3rem" }}>
-                  <Link href={`/blog/${featured.slug}`} className="blog-featured">
-                    <div className="blog-featured__img" style={{ background: `linear-gradient(135deg, ${categoryColors[featured.category?.name || ""] || "#0AFF9D"}20, var(--color-bg-card))` }}>
-                      {featured.featured_image
-                        ? <Image src={featured.featured_image} alt={featured.title} width={800} height={420} sizes="(max-width: 768px) 100vw, 50vw" style={{ objectFit: "cover", width: "100%", height: "100%" }} unoptimized />
-                        : <div className="blog-featured__placeholder">Featured</div>
-                      }
+                <div style={{ marginTop: "3rem" }}>
+                  <Link
+                    href={`/blog/${featured.slug}`}
+                    style={{
+                      display: "grid",
+                      gridTemplateColumns: "1fr 1fr",
+                      borderRadius: "var(--radius-xl)",
+                      overflow: "hidden",
+                      border: "1px solid var(--color-border)",
+                      background: "var(--color-bg-card)",
+                      textDecoration: "none",
+                      transition: "border-color 0.3s, box-shadow 0.3s",
+                    }}
+                  >
+                    <div
+                      style={{
+                        minHeight: "300px",
+                        overflow: "hidden",
+                        position: "relative",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        background: `linear-gradient(135deg, ${categoryColors[featured.category?.name || ""] || "#0AFF9D"}20, var(--color-bg-card))`,
+                      }}
+                    >
+                      {featured.featured_image ? (
+                        <Image src={featured.featured_image} alt={featured.title} width={800} height={420} sizes="(max-width: 768px) 100vw, 50vw" style={{ objectFit: "cover", width: "100%", height: "100%" }} unoptimized />
+                      ) : (
+                        <div style={{ fontSize: "1.5rem", fontWeight: 700, color: "var(--color-text-muted)", opacity: 0.3 }}>Featured</div>
+                      )}
                     </div>
-                    <div className="blog-featured__body">
-                      <span className="blog-featured__badge">Featured Article</span>
-                      <div className="blog-card__meta" style={{ marginTop: "0.75rem" }}>
-                        <span className="blog-cat" style={{ color: categoryColors[featured.category?.name || ""] || "#0AFF9D", background: `${categoryColors[featured.category?.name || ""] || "#0AFF9D"}18` }}>{featured.category?.name || "General"}</span>
-                        <span className="blog-read">{featured.reading_time} min read</span>
+                    <div style={{ padding: "2.5rem", display: "flex", flexDirection: "column", justifyContent: "center", gap: "1rem" }}>
+                      <span
+                        style={{
+                          fontSize: "0.7rem",
+                          fontWeight: 700,
+                          textTransform: "uppercase",
+                          letterSpacing: "0.1em",
+                          color: "var(--color-mint)",
+                          background: "rgba(10,255,157,0.1)",
+                          padding: "0.2rem 0.75rem",
+                          borderRadius: "100px",
+                          alignSelf: "flex-start",
+                        }}
+                      >
+                        Featured Article
+                      </span>
+                      <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginTop: "0.75rem" }}>
+                        <span
+                          style={{
+                            fontSize: "0.7rem",
+                            fontWeight: 700,
+                            textTransform: "uppercase",
+                            color: categoryColors[featured.category?.name || ""] || "#0AFF9D",
+                            background: `${categoryColors[featured.category?.name || ""] || "#0AFF9D"}18`,
+                            padding: "0.2rem 0.6rem",
+                            borderRadius: "100px",
+                          }}
+                        >
+                          {featured.category?.name || "General"}
+                        </span>
+                        <span style={{ fontSize: "0.7rem", color: "var(--color-text-muted)" }}>{featured.reading_time} min read</span>
                       </div>
-                      <h2 className="blog-featured__title">{featured.title}</h2>
-                      <p className="blog-featured__excerpt">{featured.excerpt}</p>
-                      <div className="blog-card__footer" style={{ borderTop: "1px solid var(--color-border)", paddingTop: "1rem" }}>
-                        <span className="blog-date">{formatDate(featured.published_at)}</span>
-                        <span className="blog-cta" style={{ color: categoryColors[featured.category?.name || ""] || "#0AFF9D" }}>Read Article →</span>
+                      <h2 style={{ fontSize: "1.4rem", fontWeight: 800, color: "var(--color-text-primary)", lineHeight: 1.3, flex: 1 }}>
+                        {featured.title}
+                      </h2>
+                      <p style={{ fontSize: "0.9rem", color: "var(--color-text-secondary)", lineHeight: 1.7 }}>
+                        {featured.excerpt}
+                      </p>
+                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingTop: "1rem", borderTop: "1px solid var(--color-border)" }}>
+                        <span style={{ fontSize: "0.75rem", color: "var(--color-text-muted)" }}>
+                          {formatDate(featured.published_at)}
+                        </span>
+                        <span style={{ fontSize: "0.8rem", fontWeight: 600, color: categoryColors[featured.category?.name || ""] || "#0AFF9D" }}>
+                          Read Article →
+                        </span>
                       </div>
                     </div>
                   </Link>
-                </motion.div>
+                </div>
               )}
 
-              {/* Rest */}
               {rest.length > 0 && (
-                <div className="blog-grid" style={{ marginTop: "3rem" }}>
-                  {rest.map((post, i) => {
+                <div ref={gridRef} style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "1.5rem", marginTop: "3rem" }}>
+                  {rest.map((post) => {
                     const color = categoryColors[post.category?.name || ""] || "#0AFF9D";
                     return (
-                      <motion.div key={post.id} initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.07, duration: 0.45 }}>
-                        <Link href={`/blog/${post.slug}`} className="blog-card">
-                          <div className="blog-card__img" style={{ background: `linear-gradient(135deg, ${color}20, var(--color-bg-card))` }}>
-                            {post.featured_image ? <Image src={post.featured_image} alt={post.title} width={400} height={225} sizes="(max-width: 768px) 100vw, 33vw" style={{ objectFit: "cover", width: "100%", height: "100%" }} unoptimized /> : <div className="blog-card__img-placeholder" style={{ color }}>{post.category?.name?.[0] || "B"}</div>}
-                          </div>
-                          <div className="blog-card__body">
-                            <div className="blog-card__meta">
-                              <span className="blog-cat" style={{ color, background: `${color}18` }}>{post.category?.name || "General"}</span>
-                              <span className="blog-read">{post.reading_time} min</span>
+                      <Link
+                        key={post.id}
+                        href={`/blog/${post.slug}`}
+                        className="blog-card"
+                        style={{
+                          display: "flex",
+                          flexDirection: "column",
+                          background: "var(--color-bg-card)",
+                          border: "1px solid var(--color-border)",
+                          borderRadius: "var(--radius-lg)",
+                          overflow: "hidden",
+                          textDecoration: "none",
+                          transition: "border-color 0.3s, transform 0.3s, box-shadow 0.3s",
+                        }}
+                      >
+                        <div
+                          style={{
+                            height: "180px",
+                            overflow: "hidden",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            background: `linear-gradient(135deg, ${color}20, var(--color-bg-card))`,
+                          }}
+                        >
+                          {post.featured_image ? (
+                            <Image src={post.featured_image} alt={post.title} width={400} height={225} sizes="(max-width: 768px) 100vw, 33vw" style={{ objectFit: "cover", width: "100%", height: "100%" }} unoptimized />
+                          ) : (
+                            <div style={{ fontSize: "2.5rem", fontWeight: 800, opacity: 0.25, color }}>
+                              {post.category?.name?.[0] || "B"}
                             </div>
-                            <h3 className="blog-card__title">{post.title}</h3>
-                            <p className="blog-card__excerpt">{post.excerpt}</p>
-                            <div className="blog-card__footer">
-                              <span className="blog-date">{formatDate(post.published_at)}</span>
-                              <span className="blog-cta" style={{ color }}>Read →</span>
-                            </div>
+                          )}
+                        </div>
+                        <div style={{ padding: "1.25rem", display: "flex", flexDirection: "column", gap: "0.6rem", flex: 1 }}>
+                          <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
+                            <span style={{ fontSize: "0.65rem", fontWeight: 700, textTransform: "uppercase", color, background: `${color}18`, padding: "0.2rem 0.5rem", borderRadius: "100px" }}>
+                              {post.category?.name || "General"}
+                            </span>
+                            <span style={{ fontSize: "0.7rem", color: "var(--color-text-muted)" }}>{post.reading_time} min</span>
                           </div>
-                        </Link>
-                      </motion.div>
+                          <h3 style={{ fontSize: "0.9rem", fontWeight: 700, color: "var(--color-text-primary)", lineHeight: 1.4, flex: 1 }}>
+                            {post.title}
+                          </h3>
+                          <p style={{ fontSize: "0.78rem", color: "var(--color-text-secondary)", lineHeight: 1.6 }}>
+                            {post.excerpt}
+                          </p>
+                          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderTop: "1px solid var(--color-border)", paddingTop: "0.75rem" }}>
+                            <span style={{ fontSize: "0.7rem", color: "var(--color-text-muted)" }}>
+                              {formatDate(post.published_at)}
+                            </span>
+                            <span style={{ fontSize: "0.75rem", fontWeight: 600, color }}>Read →</span>
+                          </div>
+                        </div>
+                      </Link>
                     );
                   })}
                 </div>
@@ -199,44 +355,7 @@ export default function BlogClient({ initialPosts = [] }: BlogClientProps) {
       </section>
 
       <style>{`
-        .blog-controls { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
-        .blog-cats { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-        .blog-search { display: flex; align-items: center; gap: 0.5rem; background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 0.5rem 1rem; }
-        .blog-search svg { color: var(--color-text-muted); flex-shrink: 0; }
-        .blog-search input { background: transparent; border: none; outline: none; color: var(--color-text-primary); font-size: 0.875rem; width: 200px; }
-        .blog-featured { display: grid; grid-template-columns: 1fr 1fr; border-radius: var(--radius-xl); overflow: hidden; border: 1px solid var(--color-border); background: var(--color-bg-card); text-decoration: none; transition: border-color 0.3s, box-shadow 0.3s; }
-        .blog-featured:hover { border-color: var(--color-border-glow); box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
-        .blog-featured__img { min-height: 300px; overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center; }
-        .blog-featured__img img { width: 100%; height: 100%; object-fit: cover; }
-        .blog-featured__placeholder { font-size: 1.5rem; font-weight: 700; color: var(--color-text-muted); opacity: 0.3; }
-        .blog-featured__body { padding: 2.5rem; display: flex; flex-direction: column; justify-content: center; gap: 1rem; }
-        .blog-featured__badge { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-mint); background: rgba(10,255,157,0.1); padding: 0.2rem 0.75rem; border-radius: 100px; align-self: flex-start; }
-        .blog-featured__title { font-size: 1.4rem; font-weight: 800; color: var(--color-text-primary); line-height: 1.3; flex: 1; }
-        .blog-featured__excerpt { font-size: 0.9rem; color: var(--color-text-secondary); line-height: 1.7; }
-        .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-        .blog-card { display: flex; flex-direction: column; background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; text-decoration: none; transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s; }
-        .blog-card:hover { border-color: var(--color-border-glow); transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.25); }
-        .blog-card__img { height: 180px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-        .blog-card__img img { width: 100%; height: 100%; object-fit: cover; }
-        .blog-card__img-placeholder { font-size: 2.5rem; font-weight: 800; opacity: 0.25; }
-        .blog-card__body { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.6rem; flex: 1; }
-        .blog-card__meta { display: flex; align-items: center; gap: 0.6rem; }
-        .blog-cat { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; padding: 0.2rem 0.5rem; border-radius: 100px; }
-        .blog-read { font-size: 0.7rem; color: var(--color-text-muted); }
-        .blog-card__title { font-size: 0.9rem; font-weight: 700; color: var(--color-text-primary); line-height: 1.4; flex: 1; }
-        .blog-card__excerpt { font-size: 0.78rem; color: var(--color-text-secondary); line-height: 1.6; }
-        .blog-card__footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-border); padding-top: 0.75rem; }
-        .blog-date { font-size: 0.7rem; color: var(--color-text-muted); }
-        .blog-cta { font-size: 0.75rem; font-weight: 600; }
-        .blog-card-skeleton { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; }
-        .skeleton-img { height: 180px; animation: shimmer 1.5s infinite; background: var(--color-bg); }
-        .skeleton-body { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; }
-        .skeleton-line { height: 12px; background: var(--color-bg); border-radius: 6px; animation: shimmer 1.5s infinite; }
-        .skeleton-line.short { width: 40%; }
-        .skeleton-line.medium { width: 70%; }
         @keyframes shimmer { 0%,100%{ opacity:0.4 } 50%{ opacity:0.8 } }
-        @media(max-width: 900px) { .blog-featured { grid-template-columns: 1fr; } .blog-grid { grid-template-columns: 1fr 1fr; } }
-        @media(max-width: 600px) { .blog-grid { grid-template-columns: 1fr; } .blog-controls { flex-direction: column; align-items: flex-start; } }
       `}</style>
     </>
   );

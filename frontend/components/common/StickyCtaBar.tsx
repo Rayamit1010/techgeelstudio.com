@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
 
 const STORAGE_KEY = "sticky_cta_dismissed";
 const COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24 hours
@@ -27,12 +26,10 @@ export default function StickyCtaBar() {
 
   useEffect(() => {
     if (isDashboard) return;
-    // Check 24-hour cooldown
     const dismissed = localStorage.getItem(STORAGE_KEY);
     if (dismissed && Date.now() - parseInt(dismissed) < COOLDOWN_MS) return;
 
     const onScroll = () => {
-      // Show after scrolling past 500px (past hero section)
       if (window.scrollY > 500 && !visible) {
         setVisible(true);
       }
@@ -42,7 +39,7 @@ export default function StickyCtaBar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [visible, isDashboard]);
 
-  if (isDashboard) return null;
+  if (isDashboard || !visible) return null;
 
   const dismiss = () => {
     localStorage.setItem(STORAGE_KEY, Date.now().toString());
@@ -55,90 +52,94 @@ export default function StickyCtaBar() {
   };
 
   return (
-    <AnimatePresence>
-      {visible && (
-        <motion.div
-          initial={{ y: -56, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: -56, opacity: 0 }}
-          transition={{ duration: 0.35, ease: "easeOut" }}
-          style={{
-            position: "fixed",
-            top: 0,
-            left: 0,
-            right: 0,
-            zIndex: 9998,
-            height: "48px",
-            background: "linear-gradient(90deg, #7B2FFF 0%, #0AFF9D 100%)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: "12px",
-            padding: "0 16px",
-            boxShadow: "0 2px 16px rgba(123,47,255,0.4)",
-          }}
-        >
-          <span
-            style={{
-              fontSize: "13px",
-              fontWeight: 600,
-              color: "#fff",
-              whiteSpace: "nowrap",
-              overflow: "hidden",
-              textOverflow: "ellipsis",
-            }}
-          >
-            {message}
-          </span>
+    <div
+      style={{
+        position: "fixed",
+        top: 0,
+        left: 0,
+        right: 0,
+        zIndex: 9998,
+        height: "48px",
+        background: "linear-gradient(90deg, #7B2FFF 0%, #0AFF9D 100%)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: "12px",
+        padding: "0 16px",
+        boxShadow: "0 2px 16px rgba(123,47,255,0.4)",
+        animation: "slideDownSticky 0.35s ease-out",
+      }}
+    >
+      <span
+        style={{
+          fontSize: "13px",
+          fontWeight: 600,
+          color: "#fff",
+          whiteSpace: "nowrap",
+          overflow: "hidden",
+          textOverflow: "ellipsis",
+        }}
+      >
+        {message}
+      </span>
 
-          <button
-            onClick={openAudit}
-            style={{
-              flexShrink: 0,
-              background: "#fff",
-              color: "#7B2FFF",
-              border: "none",
-              borderRadius: "20px",
-              padding: "4px 16px",
-              fontSize: "12px",
-              fontWeight: 700,
-              cursor: "pointer",
-              whiteSpace: "nowrap",
-              transition: "transform 0.15s ease",
-            }}
-            onMouseEnter={(e) =>
-              ((e.currentTarget as HTMLButtonElement).style.transform =
-                "scale(1.05)")
-            }
-            onMouseLeave={(e) =>
-              ((e.currentTarget as HTMLButtonElement).style.transform =
-                "scale(1)")
-            }
-          >
-            Claim Now →
-          </button>
+      <button
+        onClick={openAudit}
+        style={{
+          flexShrink: 0,
+          background: "#fff",
+          color: "#7B2FFF",
+          border: "none",
+          borderRadius: "20px",
+          padding: "4px 16px",
+          fontSize: "12px",
+          fontWeight: 700,
+          cursor: "pointer",
+          whiteSpace: "nowrap",
+          transition: "transform 0.15s ease, box-shadow 0.15s ease",
+        }}
+        onMouseEnter={(e) => {
+          e.currentTarget.style.transform = "scale(1.05)";
+          e.currentTarget.style.boxShadow = "0 4px 12px rgba(255,255,255,0.2)";
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.transform = "scale(1)";
+          e.currentTarget.style.boxShadow = "none";
+        }}
+      >
+        Claim Now →
+      </button>
 
-          <button
-            onClick={dismiss}
-            aria-label="Dismiss"
-            style={{
-              flexShrink: 0,
-              background: "transparent",
-              border: "none",
-              color: "rgba(255,255,255,0.7)",
-              cursor: "pointer",
-              display: "flex",
-              alignItems: "center",
-              padding: "4px",
-              lineHeight: 1,
-            }}
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
-              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-            </svg>
-          </button>
-        </motion.div>
-      )}
-    </AnimatePresence>
+      <button
+        onClick={dismiss}
+        aria-label="Dismiss"
+        style={{
+          flexShrink: 0,
+          background: "transparent",
+          border: "none",
+          color: "rgba(255,255,255,0.7)",
+          cursor: "pointer",
+          display: "flex",
+          alignItems: "center",
+          padding: "4px",
+          lineHeight: 1,
+          transition: "color 0.2s ease",
+        }}
+        onMouseEnter={(e) => (e.currentTarget.style.color = "rgba(255,255,255,1)")}
+        onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(255,255,255,0.7)")}
+      >
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+
+      <style>{`
+        @keyframes slideDownSticky {
+          from { transform: translateY(-56px); opacity: 0; }
+          to { transform: translateY(0); opacity: 1; }
+        }
+      `}</style>
+    </div>
   );
 }
