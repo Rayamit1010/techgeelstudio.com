@@ -24,6 +24,7 @@ const quickLinks = [
   { href: "/blog", label: "Blog & Insights" },
   { href: "/pricing", label: "Pricing" },
   { href: "/free-audit", label: "Free Website Audit 🎯" },
+  { href: "/free-seo-checklist", label: "Free SEO Checklist 📋" },
   { href: "/resources", label: "Free Resources" },
   { href: "/industries", label: "Industries We Serve" },
   { href: "/careers", label: "Careers" },
