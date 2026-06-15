@@ -1,0 +1,19 @@
+# Treat binary assets as binary: never apply line-ending (CRLF) conversion,
+# which would corrupt them. Scoped to binary types only — text files keep
+# Git's default handling (no repo-wide renormalization).
+*.pdf   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.webp  binary
+*.ico   binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.otf   binary
+*.eot   binary
+*.mp4   binary
+*.webm  binary
+*.zip   binary
+*.pptx  binary
