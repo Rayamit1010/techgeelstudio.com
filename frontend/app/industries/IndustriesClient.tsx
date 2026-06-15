@@ -121,7 +121,9 @@ export default function IndustriesClient() {
                 <div className="ind-card__header">
                   <span className="ind-icon">{ind.icon}</span>
                   <div>
-                    <h2 className="ind-card__title">{ind.title}</h2>
+                    <h2 className="ind-card__title">
+                      <Link href={`/industries/${ind.slug}`}>{ind.title}</Link>
+                    </h2>
                     <p className="ind-card__subtitle" style={{ color: ind.color }}>{ind.subtitle}</p>
                   </div>
                 </div>
@@ -136,9 +138,14 @@ export default function IndustriesClient() {
                   </div>
                   <span className="ind-clients">{ind.clients}</span>
                 </div>
-                <Link href="/free-audit" className="ind-cta-link">
-                  Get Free {ind.title} Audit →
-                </Link>
+                <div className="ind-card__links">
+                  <Link href={`/industries/${ind.slug}`} className="ind-cta-link">
+                    See how we grow {ind.title} →
+                  </Link>
+                  <Link href="/free-audit" className="ind-audit-link">
+                    Get a free {ind.title} audit
+                  </Link>
+                </div>
               </div>
             ))}
           </div>
@@ -187,8 +194,13 @@ export default function IndustriesClient() {
         .ind-card__footer { display: flex; flex-direction: column; gap: 4px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 1rem; }
         .ind-stat { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--color-text-secondary); font-weight: 600; }
         .ind-clients { font-size: 0.78rem; color: var(--color-text-secondary); }
+        .ind-card__title a { color: inherit; text-decoration: none; transition: color 0.2s; }
+        .ind-card__title a:hover { color: #0AFF9D; }
+        .ind-card__links { display: flex; flex-direction: column; gap: 5px; }
         .ind-cta-link { font-size: 0.85rem; font-weight: 600; color: #0AFF9D; text-decoration: none; }
         .ind-cta-link:hover { text-decoration: underline; }
+        .ind-audit-link { font-size: 0.76rem; color: var(--color-text-secondary); text-decoration: none; }
+        .ind-audit-link:hover { color: var(--color-text-primary); text-decoration: underline; }
         .ind-cta-section { padding: 80px 0; }
         .ind-cta { text-align: center; max-width: 640px; margin: 0 auto; }
         .ind-cta h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); margin-bottom: 1rem; }
