@@ -433,8 +433,8 @@ export default function ExitIntentPopup() {
                       backgroundPosition: "right 0.9rem center",
                       paddingRight: "2.2rem",
                     }}
-                    onFocus={(e) => (e.style.borderColor = "rgba(10,255,157,0.45)")}
-                    onBlur={(e) => (e.style.borderColor = "rgba(255,255,255,0.11)")}
+                    onFocus={(e) => (e.currentTarget.style.borderColor = "rgba(10,255,157,0.45)")}
+                    onBlur={(e) => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.11)")}
                   >
                     <option value="">Select Service *</option>
                     {SERVICES.map((s) => (

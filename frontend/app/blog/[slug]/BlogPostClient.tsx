@@ -318,16 +318,9 @@ function FaqSection({ faqs }: { faqs: { question: string; answer: string }[] }) 
             </button>
             <>
               {openIdx === i && (
-                <motion.div
-                  key="ans"
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.22, ease: "easeInOut" }}
-                  style={{ overflow: "hidden" }}
-                >
+                <div style={{ overflow: "hidden" }}>
                   <div className="faq-a">{faq.answer}</div>
-                </motion.div>
+                </div>
               )}
             </>
           </div>

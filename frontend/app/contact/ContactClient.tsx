@@ -1,9 +1,9 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
+import { trackLeadFormSubmit, trackPhoneClick } from "@/lib/analytics";
 
 const services = ["SEO", "PPC / Google Ads", "Social Media Marketing", "Web Design", "Content Marketing", "Full-Service Package", "Not Sure Yet"];
-const budgets = ["Under ₹25,000/mo", "₹25K–₹50K/mo", "₹50K–₹1L/mo", "₹1L–₹3L/mo", "₹3L+/mo"];
 
 interface FormData {
   name: string;
@@ -22,10 +22,22 @@ export default function ContactClient() {
   const [turnstileToken, setTurnstileToken] = useState("");
 
   useGSAPWithRef(() => {
-    gsap.from("motion.div", {
+    gsap.from(".contact-form-col", {
       opacity: 0,
       x: -40,
       duration: 0.6,
+      ease: "power3.out",
+      scrollTrigger: {
+        trigger: sectionRef.current!,
+        start: "top 80%",
+        toggleActions: "play none none none",
+      },
+    });
+    gsap.from(".contact-info", {
+      opacity: 0,
+      x: 40,
+      duration: 0.6,
+      delay: 0.15,
       ease: "power3.out",
       scrollTrigger: {
         trigger: sectionRef.current!,
@@ -112,11 +124,7 @@ export default function ContactClient() {
         <div className="container">
           <div className="contact-grid">
             {/* Form */}
-            <motion.div
-              initial={{ opacity: 0, x: -40 }}
-              animate={isVisible ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.6 }}
-            >
+            <div className="contact-form-col">
               {status === "success" ? (
                 <div className="contact-success">
                   <div className="success-icon">✅</div>
@@ -153,7 +161,7 @@ export default function ContactClient() {
                   </div>
                   {/* Cloudflare Turnstile CAPTCHA */}
                   {TURNSTILE_SITE_KEY && (
-                    <div ref={turnstileRef} className="turnstile-wrap">
+                    <div className="turnstile-wrap">
                       <div
                         className="cf-turnstile"
                         data-sitekey={TURNSTILE_SITE_KEY}
@@ -182,12 +190,7 @@ export default function ContactClient() {
             </div>
 
             {/* Info sidebar */}
-            <motion.div
-              className="contact-info"
-              initial={{ opacity: 0, x: 40 }}
-              animate={isVisible ? { opacity: 1, x: 0 } : {}}
-              transition={{ delay: 0.15, duration: 0.6 }}
-            >
+            <div className="contact-info">
               <div className="info-card card">
                 <h3>What Happens Next?</h3>
                 <div className="steps">

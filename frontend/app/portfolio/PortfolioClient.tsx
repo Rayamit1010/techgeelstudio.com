@@ -201,12 +201,12 @@ export default function PortfolioClient() {
             {/* Grid */}
             <div className="case-grid">
               <>
-                {filteredCases.map((item, i) => {
+                {filteredCases.map((item) => {
                   const color = getCategoryColor(item.category);
                   const icon  = getCategoryIcon(item.category);
                   const catSafe = item.category || "?";
                   return (
-                    <motion.div key={item.id} layout initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} transition={{ delay: i * 0.06 }}>
+                    <div key={item.id}>
                       <div className="case-card">
                         <div className="case-card__img" style={{ background: `linear-gradient(135deg, ${color}20, var(--color-bg-card))` }}>
                           {item.featured_image
@@ -278,12 +278,12 @@ export default function PortfolioClient() {
             {/* Showcase grid */}
             <div className="ws-grid">
               <>
-                {filteredSites.map((site, i) => {
+                {filteredSites.map((site) => {
                   const color = getCategoryColor(site.category);
                   const techConf = TECH_CONFIG[site.technology] || { color: "#888", icon: "?" };
                   const device = getDevice(site.id);
                   return (
-                    <motion.div key={site.id} layout initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.95 }} transition={{ delay: i * 0.08, duration: 0.5 }} className="ws-card">
+                    <div key={site.id} className="ws-card">
 
                       {/* ── Device Preview Area ── */}
                       <div className="ws-card__device-area">
@@ -374,8 +374,8 @@ export default function PortfolioClient() {
       {/* ── Website Preview Modal ── */}
       <>
         {preview && (
-          <motion.div className="preview-modal" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={closePreview}>
-            <motion.div className="preview-modal__panel" initial={{ scale: 0.92, y: 30 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.92, y: 30 }} onClick={(e) => e.stopPropagation()}>
+          <div className="preview-modal" onClick={closePreview}>
+            <div className="preview-modal__panel" onClick={(e) => e.stopPropagation()}>
 
               {/* Modal header — browser chrome */}
               <div className="preview-modal__chrome">
@@ -441,7 +441,7 @@ export default function PortfolioClient() {
             </div>
           </div>
         )}
-      </AnimatePresence>
+      </>
 
       <style>{`
         /* ── Hero ── */
