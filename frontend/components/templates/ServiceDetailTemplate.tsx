@@ -176,6 +176,8 @@ interface ServiceDetailProps {
   featuredReads?: FeaturedRead[];
   /** Pass true when the parent page already injects its own Service/BreadcrumbList JSON-LD */
   hideSchemas?: boolean;
+  /** Optional long-form content blocks (adds SEO depth). Rendered after the process section. */
+  longForm?: { heading: string; body: string[] }[];
 }
 
 // ─── Schema Generator ─────────────────────────────────────────────────────────
@@ -216,7 +218,7 @@ function ServiceSchemas({ title, titleHighlight, subtitle, slug }: Pick<ServiceD
 // ─── Main Template ────────────────────────────────────────────────────────────
 export default function ServiceDetailTemplate({
   color, badge, title, titleHighlight, subtitle, heroStats, services, process, faq,
-  slug, proofItems = [], featuredReads = [], hideSchemas = false,
+  slug, proofItems = [], featuredReads = [], hideSchemas = false, longForm = [],
 }: ServiceDetailProps) {
   const heroRef          = useRef<HTMLElement>(null);
   const servicesSectionRef = useRef<HTMLElement>(null);
@@ -443,6 +445,25 @@ export default function ServiceDetailTemplate({
           </div>
         </div>
       </section>
+
+      {/* ── LONG-FORM CONTENT (SEO depth) ─────────────────────────────────── */}
+      {longForm.length > 0 && (
+        <section className="section-padding sdt-longform" style={{ background: "var(--color-bg)" }}>
+          <div className="container sdt-lf-wrap">
+            {longForm.map((blk) => (
+              <article key={blk.heading} className="sdt-lf-block">
+                <h2 className="sdt-lf-h">
+                  <span className="sdt-lf-bar" style={{ background: color }} />
+                  {blk.heading}
+                </h2>
+                {blk.body.map((para, i) => (
+                  <p key={i} className="sdt-lf-p">{para}</p>
+                ))}
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* ── PROOF ─────────────────────────────────────────────────────────── */}
       {hasProofContent && (
@@ -973,6 +994,19 @@ export default function ServiceDetailTemplate({
         .sdt-faq-item--open .sdt-faq-icon { transform: rotate(45deg); }
         .sdt-faq-a { overflow: hidden; }
         .sdt-faq-a p { padding: 0 0 1.3rem; font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.8; }
+
+        /* ── LONG-FORM CONTENT ─────────────────────────────────────────── */
+        .sdt-lf-wrap { max-width: 820px; }
+        .sdt-lf-block { margin-bottom: 2.25rem; }
+        .sdt-lf-block:last-child { margin-bottom: 0; }
+        .sdt-lf-h {
+          display: flex; align-items: center; gap: 0.7rem;
+          font-size: clamp(1.2rem, 2.3vw, 1.55rem); font-weight: 800;
+          line-height: 1.3; margin-bottom: 0.9rem; color: var(--color-text-primary);
+        }
+        .sdt-lf-bar { width: 4px; height: 1.1em; border-radius: 2px; flex-shrink: 0; }
+        .sdt-lf-p { font-size: 0.97rem; color: var(--color-text-secondary); line-height: 1.85; margin-bottom: 0.9rem; }
+        .sdt-lf-p:last-child { margin-bottom: 0; }
 
         /* ── RESPONSIVE ────────────────────────────────────────────────── */
         @media (max-width: 900px) {
