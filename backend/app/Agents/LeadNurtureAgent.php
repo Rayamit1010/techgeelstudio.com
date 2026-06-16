@@ -31,8 +31,13 @@ class LeadNurtureAgent extends BaseAgent
                 now()->subHours($minHours),
             ])
             ->where(function ($q) {
+                // Include leads with no notes yet, or notes that show neither a prior
+                // auto-nurture nor a lead-magnet welcome (those are already handled).
                 $q->whereNull('notes')
-                  ->orWhere('notes', 'not like', '%[auto-nurtured]%');
+                  ->orWhere(function ($q2) {
+                      $q2->where('notes', 'not like', '%[auto-nurtured]%')
+                         ->where('notes', 'not like', '%[lead-magnet-welcome%');
+                  });
             })
             ->whereNotNull('email')
             ->limit($maxRun)

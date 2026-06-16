@@ -61,7 +61,7 @@ class LeadController extends Controller
         $referer = $request->header('Referer', '');
         $referer = filter_var($referer, FILTER_SANITIZE_URL) ?: '';
         $data['source_page'] = substr($referer, 0, 500);
-        $data['source_type'] = in_array($request->input('source_type'), ['contact_form','chatbot','audit_form','free_audit','whatsapp','referral','landing_page','organic'])
+        $data['source_type'] = in_array($request->input('source_type'), ['contact_form','chatbot','audit_form','free_audit','whatsapp','referral','landing_page','organic','seo_checklist','lead_magnet'])
             ? $request->input('source_type')
             : 'contact_form';
         $data['status']      = 'new';
@@ -102,10 +102,89 @@ class LeadController extends Controller
             \Illuminate\Support\Facades\Log::error('Lead email failed', ['error' => $e->getMessage()]);
         }
 
+        // Lead-magnet downloaders get an instant welcome email that re-delivers the asset.
+        // We tag the lead so the generic LeadNurtureAgent doesn't also send a follow-up;
+        // the FollowUpSequencerAgent still runs its D+1..D+30 drip on top of this.
+        if (in_array($lead->source_type, ['seo_checklist', 'lead_magnet'], true)) {
+            try {
+                $this->sendLeadMagnetWelcome($lead);
+                $lead->update([
+                    'notes' => trim(($lead->notes ?? '') . ' [lead-magnet-welcome:' . now()->toDateTimeString() . ']'),
+                ]);
+            } catch (\Throwable $e) {
+                \Illuminate\Support\Facades\Log::error('Lead-magnet welcome email failed', [
+                    'lead_id' => $lead->id,
+                    'error'   => $e->getMessage(),
+                ]);
+            }
+        }
+
         return response()->json([
             'message' => 'Thank you! We will reach out within 2 hours.',
             'lead_id' => $lead->id,
         ], 201);
+    }
+
+    /**
+     * Instant, on-brand welcome email for lead-magnet downloaders.
+     * Re-delivers the asset (in case the on-page download was missed), sets
+     * expectations, and offers a soft next step. Static HTML — fast and reliable,
+     * no AI call in the request path. Maps the source_type to the right asset.
+     */
+    private function sendLeadMagnetWelcome(Lead $lead): void
+    {
+        $name = explode(' ', trim((string) $lead->name))[0] ?: 'there';
+
+        // Asset per lead magnet — extendable as more magnets are added.
+        $assets = [
+            'seo_checklist' => [
+                'label' => 'the 50-Point SEO Audit Checklist',
+                'url'   => 'https://techgeekstudio.com/resources/seo-audit-checklist.pdf',
+            ],
+        ];
+        $asset = $assets[$lead->source_type] ?? [
+            'label' => 'your free resource',
+            'url'   => 'https://techgeekstudio.com/free-seo-checklist',
+        ];
+        $assetLabel = $asset['label'];
+        $assetUrl   = $asset['url'];
+
+        $html = <<<HTML
+<!DOCTYPE html><html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;padding:0;background:#0D0D1F;font-family:'Segoe UI',Arial,sans-serif;">
+<div style="max-width:600px;margin:0 auto;padding:40px 20px;">
+  <div style="text-align:center;margin-bottom:24px;">
+    <span style="color:#7B2FFF;font-family:monospace">&lt;</span>
+    <span style="color:#F0F0FF;font-weight:800;font-size:1.1rem">TechGeek</span>
+    <span style="color:#7B2FFF;font-family:monospace">/&gt;</span>
+    <span style="color:#0AFF9D;font-family:monospace;font-size:.88rem"> Studio</span>
+  </div>
+  <div style="background:#13132a;border:1px solid rgba(123,47,255,.25);border-radius:14px;padding:28px;color:#C0C0DC;line-height:1.7;font-size:.94rem;">
+    <p style="margin-top:0">Hi {$name},</p>
+    <p>Thanks for grabbing <strong style="color:#F0F0FF">{$assetLabel}</strong>! In case your download did not start, here it is again:</p>
+    <div style="margin:22px 0;">
+      <a href="{$assetUrl}" style="display:inline-block;background:linear-gradient(135deg,#7B2FFF,#0AFF9D);color:#fff;text-decoration:none;padding:12px 24px;border-radius:8px;font-weight:700;font-size:.9rem">⬇ Download your checklist</a>
+    </div>
+    <p>Work through it section by section and tick off what you already have — the gaps you find are your roadmap. Most sites we review fail 15–20 of these checks, and each one is a ranking and revenue opportunity.</p>
+    <p>Over the next couple of weeks we will share a few genuinely useful tips to help you act on it. And if you would rather we ran the audit for you — free — just hit reply or use the button below.</p>
+    <div style="margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.06);">
+      <a href="https://techgeekstudio.com/free-audit" style="display:inline-block;background:rgba(10,255,157,.12);border:1px solid rgba(10,255,157,.35);color:#0AFF9D;text-decoration:none;padding:11px 22px;border-radius:8px;font-weight:700;font-size:.87rem">Get a free professional audit →</a>
+      &nbsp;&nbsp;
+      <a href="https://wa.me/919354223369" style="display:inline-block;background:#1B5E20;color:#fff;text-decoration:none;padding:11px 22px;border-radius:8px;font-weight:700;font-size:.87rem">WhatsApp us</a>
+    </div>
+  </div>
+  <p style="text-align:center;color:#444;font-size:.74rem;margin-top:16px">
+    TechGeekStudio · <a href="https://techgeekstudio.com" style="color:#0AFF9D">techgeekstudio.com</a>
+  </p>
+</div></body></html>
+HTML;
+
+        Mail::html($html, function ($mail) use ($lead) {
+            $mail->to($lead->email, $lead->name)
+                 ->subject('Your free SEO Audit Checklist — TechGeekStudio')
+                 ->from(config('mail.from.address', 'hello@techgeekstudio.com'), 'TechGeekStudio');
+        });
     }
 
     /** Dashboard: Aggregated stats for the dashboard overview */
