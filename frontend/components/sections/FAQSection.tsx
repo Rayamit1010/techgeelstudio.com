@@ -73,11 +73,11 @@ export default function FAQSection({ pageSlug, title, subtitle, faqs: faqsProp }
                       {isOpen ? "−" : "+"}
                     </span>
                   </button>
-                  {isOpen && (
-                    <div className="faq-answer">
-                      <p>{faq.answer}</p>
-                    </div>
-                  )}
+                  {/* Always rendered (collapsed via CSS) so the answer text is in the DOM,
+                      indexable, and matches the FAQPage schema. */}
+                  <div className={`faq-answer ${isOpen ? "faq-answer--open" : ""}`} aria-hidden={!isOpen}>
+                    <p>{faq.answer}</p>
+                  </div>
                 </div>
               );
             })}
@@ -100,11 +100,11 @@ export default function FAQSection({ pageSlug, title, subtitle, faqs: faqsProp }
                       {isOpen ? "−" : "+"}
                     </span>
                   </button>
-                  {isOpen && (
-                    <div className="faq-answer">
-                      <p>{faq.answer}</p>
-                    </div>
-                  )}
+                  {/* Always rendered (collapsed via CSS) so the answer text is in the DOM,
+                      indexable, and matches the FAQPage schema. */}
+                  <div className={`faq-answer ${isOpen ? "faq-answer--open" : ""}`} aria-hidden={!isOpen}>
+                    <p>{faq.answer}</p>
+                  </div>
                 </div>
               );
             })}
@@ -164,10 +164,17 @@ export default function FAQSection({ pageSlug, title, subtitle, faqs: faqsProp }
           text-align: center;
         }
         .faq-answer {
-          padding: 0 1.5rem 1.25rem 0;
-          animation: faq-fade 0.2s ease;
+          max-height: 0;
+          overflow: hidden;
+          opacity: 0;
+          transition: max-height 0.3s ease, opacity 0.2s ease;
+        }
+        .faq-answer--open {
+          max-height: 1500px;
+          opacity: 1;
         }
         .faq-answer p {
+          padding: 0 1.5rem 1.25rem 0;
           font-size: 0.9rem;
           color: var(--color-text-secondary);
           line-height: 1.75;

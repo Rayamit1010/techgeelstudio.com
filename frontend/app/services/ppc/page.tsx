@@ -78,6 +78,66 @@ export default function PpcServicePage() {
         ]}
         faq={[]}
         slug="ppc"
+        longForm={[
+          {
+            heading: "What Separates Profitable PPC From Wasted Budget",
+            body: [
+              "Paid advertising is the fastest way to generate leads and sales — and the fastest way to burn money if it is run badly. The difference between profitable PPC and wasted budget is rarely the platform or the bid; it is the system around the ads. Profitable accounts are built on clean conversion tracking, tight account structure, disciplined search-term management, and relentless creative testing. Without those, even a generous budget quietly leaks into irrelevant clicks.",
+              "Our PPC management starts by auditing exactly where your money is going today. We find the wasted spend — broad keywords with no intent, missing negative keywords, untracked conversions, and underperforming ad groups — before we touch the budget. Cutting waste is usually the single biggest lever we pull in the first month, and it costs nothing extra: the same spend simply works harder.",
+              "From there, every rupee is measured against the outcome that matters to your business, whether that is return on ad spend for an e-commerce store or cost per qualified lead for a service business. We do not optimize for clicks or impressions — we optimize for revenue and pipeline.",
+            ],
+          },
+          {
+            heading: "Account Structure and Conversion Tracking Come First",
+            body: [
+              "Most underperforming accounts share two root problems: messy structure and broken tracking. If campaigns are disorganized, the algorithm cannot learn efficiently and your budget spreads thin across the wrong searches. If conversion tracking is incomplete or double-counting, every optimization decision after that is based on bad data.",
+              "We rebuild the account around clear, intent-themed campaigns and ad groups, then implement comprehensive conversion tracking through Google Tag Manager — form submissions, calls, WhatsApp clicks, purchases, and meaningful micro-conversions. Accurate tracking is the foundation that lets smart bidding actually work, because the algorithm can only optimize toward conversions it can see.",
+              "With structure and tracking right, the account becomes a system that compounds: clean data feeds better bidding, better bidding finds more of the right customers, and a tighter structure keeps spend focused on the searches that convert.",
+            ],
+          },
+          {
+            heading: "Google Search, Shopping, and Performance Max",
+            body: [
+              "Google is where intent lives — people actively searching for what you sell. We build search campaigns around high-intent keywords with careful negative-keyword sculpting so you stop paying for searches that will never convert. Ad copy is tested continuously, and landing pages are aligned to the promise of the ad to protect Quality Score and conversion rate.",
+              "For e-commerce, Google Shopping and Performance Max turn your product feed into a powerful sales channel. We optimize the feed itself — titles, attributes, and imagery — because feed quality drives Shopping performance more than bids do. We then use Performance Max strategically, with the right asset groups and audience signals, rather than handing Google a blank cheque and hoping for the best.",
+            ],
+          },
+          {
+            heading: "Meta, YouTube, and the Full Funnel",
+            body: [
+              "Search captures existing demand; Meta and YouTube create it. We use Meta Ads (Facebook and Instagram) to reach the right audiences with scroll-stopping creative, then build retargeting funnels that re-engage people who visited your site or interacted with your brand but did not convert. Warm audiences convert several times more efficiently than cold traffic, so a well-built retargeting layer is often the highest-ROAS part of an account.",
+              "YouTube extends reach for brand awareness and direct response, and across every platform we coordinate the funnel so awareness, consideration, and conversion campaigns reinforce each other instead of competing for the same budget.",
+            ],
+          },
+          {
+            heading: "Creative Testing Is the Real Growth Lever",
+            body: [
+              "Once tracking and structure are solid, creative becomes the biggest driver of performance — especially on Meta, where the algorithm is excellent at distribution but can only work with the creative you give it. We run systematic A/B tests on hooks, angles, formats, and calls to action, retire losers quickly, and scale winners. This is a rhythm, not a one-time setup: the best-performing ad today will fatigue, and a disciplined testing pipeline is what keeps results climbing.",
+              "We treat ad copy and creative as a core deliverable, not an afterthought, producing and iterating on the assets that move click-through and conversion rates rather than just managing bids on stale ads.",
+            ],
+          },
+          {
+            heading: "Bidding, Budgets, and Scaling Profitably",
+            body: [
+              "Smart bidding strategies — Target CPA, Target ROAS, and Maximize Conversions — are powerful when they are fed clean data and the right signals. We choose the strategy that fits each campaign's goal and maturity, layer in audience signals, and adjust as the account accumulates conversion data. Scaling is done deliberately: we increase budget on proven winners while protecting efficiency, rather than doubling spend overnight and resetting the learning phase.",
+              "We also advise honestly on budget. Starting too small starves the algorithm of the data it needs to optimize, while spreading budget across too many campaigns dilutes results. On a free account review we will recommend a realistic budget for your goals and margins before you commit a rupee.",
+            ],
+          },
+          {
+            heading: "Reporting You Can Actually Act On",
+            body: [
+              "You get a live dashboard showing spend, clicks, conversions, cost per acquisition, and ROAS where applicable, plus a clear bi-weekly report that explains what changed, what we learned, and what we are doing next. We focus on the metrics tied to your business outcome — qualified leads, sales, and return on ad spend — not vanity numbers like impressions.",
+              "PPC is never finished; it is a continuous cycle of testing, learning, and reallocating budget toward what works. Our job is to make that cycle disciplined and transparent, so your paid media becomes a predictable, scalable engine for growth rather than a monthly gamble.",
+            ],
+          },
+          {
+            heading: "Remarketing That Turns Lost Visitors Into Customers",
+            body: [
+              "Most people do not convert on their first visit — they get distracted, comparison-shop, or simply are not ready to buy. Remarketing keeps your brand in front of those warm prospects across Google Display, YouTube, and Meta, and it is consistently one of the most cost-effective parts of a paid account because you are re-engaging people who already know you. We segment audiences by how they interacted — cart abandoners, pricing-page visitors, past customers — and tailor the message and offer to each, so the ad feels relevant rather than repetitive.",
+              "Layered correctly on top of search and prospecting campaigns, remarketing lifts the efficiency of the entire account: it recovers revenue that would otherwise be lost, shortens the path from first click to conversion, and squeezes more return from the traffic your other campaigns already paid to generate.",
+            ],
+          },
+        ]}
         {...serviceProofContent.ppc}
       />
       <FAQSection pageSlug="services/ppc" title="PPC & Google Ads FAQs" subtitle="Everything you need to know about our PPC management, ROAS expectations, and ad platforms." />
