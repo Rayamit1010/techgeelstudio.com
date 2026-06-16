@@ -60,6 +60,14 @@ jobs:
           NEXT_PUBLIC_BACKEND_URL: ${{ secrets.NEXT_PUBLIC_BACKEND_URL }}
           NEXT_PUBLIC_SITE_URL: https://techgeekstudio.com
           REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
+          # Security + marketing pixels — add the values as GitHub repo secrets to
+          # activate. Unset secrets resolve to empty, so the tags stay dormant.
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ secrets.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
+          NEXT_PUBLIC_META_PIXEL_ID: ${{ secrets.NEXT_PUBLIC_META_PIXEL_ID }}
+          NEXT_PUBLIC_GOOGLE_ADS_ID: ${{ secrets.NEXT_PUBLIC_GOOGLE_ADS_ID }}
+          NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL: ${{ secrets.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL }}
+          NEXT_PUBLIC_LINKEDIN_PARTNER_ID: ${{ secrets.NEXT_PUBLIC_LINKEDIN_PARTNER_ID }}
+          NEXT_PUBLIC_LINKEDIN_CONVERSION_ID: ${{ secrets.NEXT_PUBLIC_LINKEDIN_CONVERSION_ID }}
 
       # ── 5. Python + Paramiko ─────────────────────────────────────────────────
       - name: Setup Python
