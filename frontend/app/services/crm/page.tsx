@@ -77,6 +77,78 @@ const data = {
   ],
   faq: [],
   slug: "crm",
+  longForm: [
+    {
+      heading: "A CRM Your Team Will Actually Use",
+      body: [
+        "A CRM is only valuable if your team uses it, and most do not — because they are bloated, generic, and built around the software vendor's idea of how you should work rather than how you actually do. The result is half-entered data, abandoned pipelines, and decisions made on gut feel instead of facts. We build CRMs around your real process, so using the system is the path of least resistance rather than an extra chore.",
+        "When the CRM fits how your team sells and serves customers, adoption follows naturally — and a CRM that is actually used becomes the single source of truth that makes your whole revenue operation faster and smarter.",
+      ],
+    },
+    {
+      heading: "Why Off-the-Shelf CRMs Often Fall Short",
+      body: [
+        "Generic CRM platforms try to be everything to everyone, which means they are rarely a great fit for anyone. You pay for features you never touch, fight the software to model your own workflow, and still end up exporting to spreadsheets for the reports you really need. Per-user pricing also punishes you for growing your team.",
+        "A custom CRM flips that equation: you get exactly the fields, pipelines, automations, and reports your business needs, nothing you do not, and full ownership without escalating per-seat costs. For many growing businesses, a tailored system pays for itself in adoption and efficiency alone.",
+      ],
+    },
+    {
+      heading: "Custom CRM Built Around Your Process",
+      body: [
+        "We start by mapping how your business actually works — how leads arrive, how they are qualified, what stages a deal moves through, who does what, and where things currently break down. Then we design a CRM that mirrors that process, with the right stages, fields, and permissions, so the system reinforces good habits instead of fighting them.",
+        "Because it is built around your workflow rather than a template, the CRM removes friction at every step — capturing data automatically where possible, prompting the next action, and giving each role exactly the view they need to do their job well.",
+      ],
+    },
+    {
+      heading: "Pipeline, Lead Scoring, and Automation",
+      body: [
+        "At the heart of the CRM is a clear pipeline that shows exactly where every deal and lead stands. We add lead scoring so your team focuses on the prospects most likely to convert, and automation that handles the repetitive work — assigning leads, sending follow-ups, creating tasks, and updating records — so nothing slips through the cracks and your team spends time selling rather than doing admin.",
+        "Automated, scored, and well-organized pipelines mean faster follow-up, fewer lost leads, and a sales process that runs consistently regardless of how busy your team gets.",
+      ],
+    },
+    {
+      heading: "Integrations That Connect Your Stack",
+      body: [
+        "A CRM that lives in isolation creates double entry and blind spots. We integrate yours with the tools you already use — your website and lead forms, email, calendar, accounting and invoicing, marketing platforms, and support systems — so data flows automatically and everyone works from the same up-to-date information.",
+        "Where a standard connector does not exist, we build custom integrations through APIs. The goal is a connected operation where a lead captured on your site flows straight into the pipeline, triggers the right follow-up, and is visible to everyone who needs it.",
+      ],
+    },
+    {
+      heading: "WhatsApp, Email, and Multi-Channel Communication",
+      body: [
+        "In India especially, customers expect to be reached on WhatsApp, not just email. We build communication directly into the CRM — WhatsApp, email, and SMS — with templates, sequences, and automation so your team can engage prospects and customers on their preferred channel without leaving the system. Every conversation is logged against the contact, giving you a complete history at a glance.",
+        "Multi-channel communication built into the CRM means faster responses, consistent messaging, and no more scattered conversations across personal phones and inboxes that disappear when someone leaves.",
+      ],
+    },
+    {
+      heading: "Dashboards and Reporting You Can Trust",
+      body: [
+        "A CRM should answer the questions leaders actually ask: where is revenue coming from, which channels and salespeople perform, where do deals stall, and what is the forecast. We build dashboards and reports tailored to your business so you can see performance in real time and make decisions based on facts rather than guesswork.",
+        "Because the reporting is built on a CRM your team actually uses, the numbers are trustworthy — turning your CRM from a record-keeping tool into a genuine decision-making engine.",
+      ],
+    },
+    {
+      heading: "Data Security and Access Control",
+      body: [
+        "Your customer data is one of your most valuable assets, and we treat it that way. Custom CRMs are built with role-based access control so each team member sees only what they should, encryption to protect data at rest and in transit, audit trails, and secure hosting. You retain full ownership and control of your data rather than handing it to a third-party platform.",
+        "For businesses handling sensitive information or operating under data-protection obligations, this control and security is often a decisive advantage over generic cloud CRMs.",
+      ],
+    },
+    {
+      heading: "Onboarding, Training, and Adoption",
+      body: [
+        "The best CRM fails if the team does not adopt it, so we treat onboarding as part of the build, not an afterthought. We migrate your existing data cleanly, train your team on the workflows that matter to them, provide documentation, and support you through the transition until the CRM is genuinely embedded in daily work.",
+        "We also stay available after handover for changes and improvements, because a CRM should evolve with your business. The outcome is not just software delivered, but a system your team relies on to sell and serve better every day.",
+      ],
+    },
+    {
+      heading: "A CRM That Grows With Your Business",
+      body: [
+        "Your business will not look the same in two years, and your CRM should not hold you back when it changes. Because we build custom, your system can evolve with you — new pipelines for a new product line, additional automations as your team scales, fresh integrations as your tools change, and new reports as the questions leadership asks get sharper. You are never stuck waiting for a vendor to ship a feature or paying more per seat just to keep growing.",
+        "This adaptability is the long-term payoff of a tailored CRM: it bends to fit your business instead of forcing your business to bend around it, protecting your investment and your team's productivity as you scale.",
+      ],
+    },
+  ],
   ...serviceProofContent.crm,
 };
 
