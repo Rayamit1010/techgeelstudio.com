@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { trackLeadFormSubmit } from "@/lib/analytics";
+import TurnstileWidget from "@/components/common/TurnstileWidget";
 
 const PDF_PATH = "/resources/seo-audit-checklist.pdf";
 
@@ -27,6 +28,7 @@ export default function FreeSeoChecklistClient() {
   const [form, setForm] = useState({ name: "", email: "", website: "", business: "" });
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [error, setError] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -43,6 +45,7 @@ export default function FreeSeoChecklistClient() {
           message: `Lead magnet: 50-Point SEO Checklist${form.website ? ` — site: ${form.website}` : ""}`,
           source_type: "seo_checklist",
           service_interest: "SEO Checklist (Lead Magnet)",
+          turnstile_token: turnstileToken,
         }),
       });
       if (!res.ok) throw new Error("Submission failed");
@@ -125,6 +128,7 @@ export default function FreeSeoChecklistClient() {
                         <option>Other</option>
                       </select>
                     </div>
+                    <TurnstileWidget onToken={setTurnstileToken} />
                     {error && <p className="sc-error">{error}</p>}
                     <button type="submit" className="btn btn-primary sc-submit" disabled={status === "loading"}>
                       {status === "loading" ? "Preparing your download..." : "⬇ Get the Free Checklist"}

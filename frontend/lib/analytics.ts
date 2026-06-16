@@ -8,12 +8,38 @@ declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void;
     dataLayer?: unknown[];
+    fbq?: (...args: unknown[]) => void;
+    lintrk?: (...args: unknown[]) => void;
   }
 }
 
 function track(eventName: string, params?: Record<string, string | number | boolean>) {
   if (typeof window !== "undefined" && typeof window.gtag === "function") {
     window.gtag("event", eventName, params ?? {});
+  }
+}
+
+/**
+ * Fire a "lead" conversion to every configured ad pixel (Meta, Google Ads,
+ * LinkedIn). Each branch is a safe no-op unless that pixel is loaded and its
+ * env is configured — see components/common/MarketingTags.tsx.
+ */
+function fireLeadConversions(value = 1): void {
+  if (typeof window === "undefined") return;
+
+  // Meta Pixel — standard "Lead" event
+  if (typeof window.fbq === "function") {
+    window.fbq("track", "Lead", { value, currency: "INR" });
+  }
+  // Google Ads — needs a conversion label "AW-XXXXX/label"
+  const adsLabel = process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL;
+  if (adsLabel && typeof window.gtag === "function") {
+    window.gtag("event", "conversion", { send_to: adsLabel, value, currency: "INR" });
+  }
+  // LinkedIn — needs a numeric conversion id
+  const liConversion = process.env.NEXT_PUBLIC_LINKEDIN_CONVERSION_ID;
+  if (liConversion && typeof window.lintrk === "function") {
+    window.lintrk("track", { conversion_id: Number(liConversion) });
   }
 }
 
@@ -33,6 +59,7 @@ export function trackLeadFormSubmit(source: string, service?: string, budget?: s
     service_interest: service ?? "unknown",
     budget_range: budget ?? "unknown",
   });
+  fireLeadConversions();
 }
 
 /** Fire when phone number is clicked */
@@ -71,6 +98,7 @@ export function trackAuditRequest(source: string) {
     value: 1,
     currency: "INR",
   });
+  fireLeadConversions();
 }
 
 /** Fire when pricing page CTA is clicked */

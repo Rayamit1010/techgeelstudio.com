@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { trackAuditRequest } from "@/lib/analytics";
+import TurnstileWidget from "@/components/common/TurnstileWidget";
 
 const auditChecks = [
   { icon: "🔍", title: "SEO Health Score", desc: "Technical SEO, meta tags, schema markup, crawlability" },
@@ -21,6 +22,7 @@ export default function FreeAuditClient() {
   const [form, setForm] = useState({ name: "", email: "", website: "", phone: "", business: "" });
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [error, setError] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -39,6 +41,7 @@ export default function FreeAuditClient() {
           message: `Website Audit Request for: ${form.website}`,
           source_type: "audit_form",
           service_interest: "Free Website Audit",
+          turnstile_token: turnstileToken,
         }),
       });
       if (!res.ok) throw new Error("Submission failed");
@@ -124,6 +127,7 @@ export default function FreeAuditClient() {
                         </select>
                       </div>
                     </div>
+                    <TurnstileWidget onToken={setTurnstileToken} />
                     {error && <p className="fa-error">{error}</p>}
                     <button type="submit" className="btn btn-primary fa-submit" disabled={status === "loading"}>
                       {status === "loading" ? "Sending..." : "🚀 Get My Free Audit →"}

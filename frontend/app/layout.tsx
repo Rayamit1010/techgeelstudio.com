@@ -15,6 +15,7 @@ import MobileBottomNav from "@/components/common/MobileBottomNav";
 import { AuthProvider } from "@/contexts/AuthContext";
 import WhatsAppButton from "@/components/common/WhatsAppButton";
 import ScrollTracker from "@/components/common/ScrollTracker";
+import MarketingTags from "@/components/common/MarketingTags";
 
 // ── Self-hosted fonts via next/font (no external network request at runtime) ──
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -227,6 +228,8 @@ export default function RootLayout({
           gtag('js', new Date());
           gtag('config', '${GA_ID}', { page_path: window.location.pathname });
         `}</Script>
+        {/* Marketing / conversion pixels — each env-gated, renders nothing until configured */}
+        <MarketingTags />
       </body>
     </html>
   );
