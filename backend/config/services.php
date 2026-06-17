@@ -119,4 +119,19 @@ return [
         'property_id' => env('GOOGLE_ANALYTICS_PROPERTY_ID', ''),
     ],
 
+    // =============================================
+    // PAYMENTS — one-time. Razorpay for INR, Stripe for international.
+    // Keys are managed from the dashboard API-keys settings.
+    // =============================================
+    'razorpay' => [
+        'key_id'         => env('RAZORPAY_KEY_ID'),
+        'key_secret'     => env('RAZORPAY_KEY_SECRET'),
+        'webhook_secret' => env('RAZORPAY_WEBHOOK_SECRET'),
+    ],
+
+    'stripe' => [
+        'secret'         => env('STRIPE_SECRET_KEY'),
+        'webhook_secret' => env('STRIPE_WEBHOOK_SECRET'),
+    ],
+
 ];

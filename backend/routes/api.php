@@ -17,6 +17,7 @@ use App\Http\Controllers\Api\SettingsController;
 use App\Http\Controllers\Api\AgentController;
 use App\Http\Controllers\Api\WhatsappController;
 use App\Http\Controllers\Api\GoogleOAuthController;
+use App\Http\Controllers\Api\PaymentController;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
@@ -77,6 +78,15 @@ Route::get('/gsc/callback', [GoogleOAuthController::class, 'callback']);
 // GA4 OAuth callback (public — Google redirects here after user authorization)
 Route::get('/dashboard/analytics/ga4/callback', [AnalyticsController::class, 'ga4Callback']);
 
+// Payments — one-time (Razorpay for INR, Stripe otherwise). Order creation and
+// Razorpay verify are rate-limited; webhooks are public but signature-verified
+// inside the controller.
+Route::post('/payments/create-order',     [PaymentController::class, 'createOrder'])->middleware('throttle:10,1');
+Route::post('/payments/verify',           [PaymentController::class, 'verifyRazorpay'])->middleware('throttle:20,1');
+Route::get('/payments/{payment}/status',  [PaymentController::class, 'status'])->middleware('throttle:60,1');
+Route::post('/payments/webhook/razorpay', [PaymentController::class, 'razorpayWebhook']);
+Route::post('/payments/webhook/stripe',   [PaymentController::class, 'stripeWebhook']);
+
 // =============================================
 // PROTECTED ROUTES (Sanctum token required)
 // =============================================
@@ -94,6 +104,9 @@ Route::middleware(['auth:sanctum', \App\Http\Middleware\AuditDashboardActions::c
     Route::post('/auth/2fa/disable',                           [TwoFactorController::class, 'disable']);
     Route::get('/auth/2fa/recovery-codes',                     [TwoFactorController::class, 'recoveryCodes']);
     Route::post('/auth/2fa/recovery-codes/regenerate',         [TwoFactorController::class, 'regenerateRecoveryCodes']);
+
+    // Dashboard — Payments
+    Route::get('/dashboard/payments', [PaymentController::class, 'index']);
 
     // Dashboard — Page Content
     Route::prefix('dashboard/pages')->group(function () {
