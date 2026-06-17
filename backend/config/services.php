@@ -134,4 +134,13 @@ return [
         'webhook_secret' => env('STRIPE_WEBHOOK_SECRET'),
     ],
 
+    // =============================================
+    // META — Conversions API (server-side events). pixel_id matches the
+    // browser NEXT_PUBLIC_META_PIXEL_ID; capi_token from Events Manager.
+    // =============================================
+    'meta' => [
+        'pixel_id'   => env('META_PIXEL_ID'),
+        'capi_token' => env('META_CAPI_TOKEN'),
+    ],
+
 ];

@@ -288,6 +288,20 @@ class PaymentController extends Controller
         } catch (\Throwable $e) {
             Log::warning('Payment admin notify failed', ['payment_id' => $payment->id, 'error' => $e->getMessage()]);
         }
+
+        // Server-side Meta Purchase event (no-ops unless CAPI is configured).
+        try {
+            app(\App\Services\MetaCapiService::class)->track('Purchase', [
+                'email'       => $payment->customer_email,
+                'phone'       => $payment->customer_phone,
+                'custom_data' => [
+                    'value'    => round($payment->amount / 100, 2),
+                    'currency' => $payment->currency,
+                ],
+            ]);
+        } catch (\Throwable $e) {
+            Log::warning('Meta CAPI purchase failed', ['payment_id' => $payment->id, 'error' => $e->getMessage()]);
+        }
     }
 
     /** GET /api/payments/{id}/status — frontend poll after redirect. */

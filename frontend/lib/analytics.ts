@@ -27,10 +27,10 @@ function track(eventName: string, params?: Record<string, string | number | bool
 function fireLeadConversions(value = 1): void {
   if (typeof window === "undefined") return;
 
-  // Meta Pixel — standard "Lead" event
-  if (typeof window.fbq === "function") {
-    window.fbq("track", "Lead", { value, currency: "INR" });
-  }
+  // Meta "Lead" conversions are sent SERVER-SIDE via the Conversions API
+  // (backend MetaCapiService) for reliability, so we intentionally do NOT fire a
+  // browser fbq "Lead" here — that would double-count. The browser Pixel still
+  // handles PageView/reach via MarketingTags.tsx.
   // Google Ads — needs a conversion label "AW-XXXXX/label"
   const adsLabel = process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL;
   if (adsLabel && typeof window.gtag === "function") {

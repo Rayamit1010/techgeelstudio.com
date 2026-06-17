@@ -250,6 +250,21 @@ const CATEGORIES: Category[] = [
     ],
   },
   {
+    label: "📣 Marketing & Tracking",
+    color: "#1877F2",
+    integrations: [
+      {
+        id: "meta-capi", name: "Meta Conversions API", icon: "📣",
+        desc: "Server-side Lead & Purchase events to Meta (Facebook/Instagram)",
+        docs: "https://www.facebook.com/events_manager2/",
+        fields: [
+          { key: "META_PIXEL_ID",   label: "Pixel ID",              placeholder: "1234567890", secret: false },
+          { key: "META_CAPI_TOKEN", label: "Conversions API Token", placeholder: "•••",        secret: true  },
+        ],
+      },
+    ],
+  },
+  {
     label: "🛡️ Security & CAPTCHA",
     color: "#00BFFF",
     integrations: [

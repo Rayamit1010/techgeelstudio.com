@@ -119,6 +119,23 @@ class LeadController extends Controller
             }
         }
 
+        // Server-side Meta "Lead" conversion (no-ops unless CAPI is configured).
+        try {
+            app(\App\Services\MetaCapiService::class)->track('Lead', [
+                'email'            => $lead->email,
+                'phone'            => $lead->phone,
+                'ip'               => $request->ip(),
+                'user_agent'       => $request->userAgent(),
+                'event_source_url' => $lead->source_page ?? null,
+                'custom_data'      => ['content_name' => $lead->service_interest ?? 'lead'],
+            ]);
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::warning('Meta CAPI lead failed', [
+                'lead_id' => $lead->id,
+                'error'   => $e->getMessage(),
+            ]);
+        }
+
         return response()->json([
             'message' => 'Thank you! We will reach out within 2 hours.',
             'lead_id' => $lead->id,

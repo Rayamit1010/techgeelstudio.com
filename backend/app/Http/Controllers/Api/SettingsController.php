@@ -84,6 +84,10 @@ class SettingsController extends Controller
         'STRIPE_SECRET_KEY',
         'STRIPE_WEBHOOK_SECRET',
 
+        // ── Marketing / Conversions API ───────────────────────────────────────
+        'META_PIXEL_ID',
+        'META_CAPI_TOKEN',
+
         // ── Security / CAPTCHA ────────────────────────────────────────────────
         'CLOUDFLARE_TURNSTILE_SITE_KEY',
         'CLOUDFLARE_TURNSTILE_SECRET_KEY',
