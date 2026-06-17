@@ -233,8 +233,9 @@ const CATEGORIES: Category[] = [
         desc: "Accept payments on invoices — Indian payment gateway",
         docs: "https://dashboard.razorpay.com/app/keys",
         fields: [
-          { key: "RAZORPAY_KEY_ID",     label: "Key ID",     placeholder: "rzp_live_•••", secret: false },
-          { key: "RAZORPAY_KEY_SECRET", label: "Key Secret", placeholder: "•••",          secret: true  },
+          { key: "RAZORPAY_KEY_ID",         label: "Key ID",         placeholder: "rzp_live_•••", secret: false },
+          { key: "RAZORPAY_KEY_SECRET",     label: "Key Secret",     placeholder: "•••",          secret: true  },
+          { key: "RAZORPAY_WEBHOOK_SECRET", label: "Webhook Secret", placeholder: "•••",          secret: true  },
         ],
       },
       {
