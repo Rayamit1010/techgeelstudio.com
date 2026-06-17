@@ -1,26 +1,40 @@
 "use client";
 import Link from "next/link";
 
-const resources = [
+interface ResourceItem {
+  category: string;
+  color: string;
+  icon: string;
+  title: string;
+  desc: string;
+  type: string;
+  pages: string;
+  cta: string;
+  href?: string; // when set, links to a live tool/page instead of the placeholder download
+}
+
+const resources: ResourceItem[] = [
   {
     category: "SEO",
     color: "#0AFF9D",
     icon: "🔍",
-    title: "The 2025 Technical SEO Checklist",
-    desc: "87-point checklist covering Core Web Vitals, schema markup, crawlability, site architecture, and international SEO. Updated for Google's latest algorithm.",
+    title: "The 50-Point SEO Audit Checklist",
+    desc: "The exact framework our team runs before any engagement — technical SEO, on-page, content, links, local, and conversion — with a self-scoring guide. Printable PDF.",
     type: "PDF Checklist",
-    pages: "24 pages",
-    cta: "Download Free",
+    pages: "2 pages",
+    cta: "Get it free",
+    href: "/free-seo-checklist",
   },
   {
     category: "PPC",
     color: "#7B2FFF",
     icon: "📊",
-    title: "Google Ads Optimization Framework",
-    desc: "The exact campaign structure, bid strategy, and quality score optimization framework we use to achieve 8× ROAS for our clients. Includes 15 fill-in templates.",
-    type: "Template Pack",
-    pages: "18 templates",
-    cta: "Download Free",
+    title: "PPC Budget Calculator & Template",
+    desc: "Plan your Google & Meta ad budget in seconds: recommended channel split, estimated clicks and leads, and your cost per lead. Download a personalised plan.",
+    type: "Free Tool",
+    pages: "Instant",
+    cta: "Use the tool",
+    href: "/free-ppc-budget-template",
   },
   {
     category: "AI & Automation",
@@ -137,13 +151,23 @@ export default function ResourcesClient() {
                 </div>
                 <div className="res-card__footer">
                   <span className="res-pages">{r.pages}</span>
-                  <button
-                    className="res-download-btn"
-                    style={{ borderColor: r.color, color: r.color }}
-                    onClick={() => handleDownload(r.title)}
-                  >
-                    {r.cta} ↓
-                  </button>
+                  {r.href ? (
+                    <Link
+                      href={r.href}
+                      className="res-download-btn"
+                      style={{ borderColor: r.color, color: r.color }}
+                    >
+                      {r.cta} →
+                    </Link>
+                  ) : (
+                    <button
+                      className="res-download-btn"
+                      style={{ borderColor: r.color, color: r.color }}
+                      onClick={() => handleDownload(r.title)}
+                    >
+                      {r.cta} ↓
+                    </button>
+                  )}
                 </div>
               </div>
             ))}
