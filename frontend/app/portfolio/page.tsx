@@ -4,7 +4,7 @@ import FAQSection from "@/components/sections/FAQSection";
 import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 
 export const metadata: Metadata = {
-  title: "Portfolio & Results | Real Client Growth Stories | TechGeekStudio",
+  title: "Portfolio & Results | Client Growth Stories | TechGeekStudio",
   description: "Browse TechGeekStudio's portfolio of SEO, PPC, social media, and web design results. Real metrics, real clients, real growth across 50+ campaigns.",
   alternates: { canonical: "https://techgeekstudio.com/portfolio" },
   openGraph: {

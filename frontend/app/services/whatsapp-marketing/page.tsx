@@ -4,7 +4,7 @@ import FAQSection from "@/components/sections/FAQSection";
 import { serviceProofContent } from "@/lib/proof-data";
 
 export const metadata: Metadata = {
-  title: "WhatsApp Marketing Services India | Business API & Automation",
+  title: "WhatsApp Marketing India | Business API & Automation",
   description: "WhatsApp Business API marketing for Indian businesses. Broadcast campaigns, automated sequences, cart recovery, and customer support — all on India's #1 messaging app.",
   alternates: { canonical: "https://techgeekstudio.com/services/whatsapp-marketing" },
   keywords: "whatsapp marketing india, whatsapp business api india, whatsapp automation india, whatsapp marketing agency india, whatsapp campaigns india",

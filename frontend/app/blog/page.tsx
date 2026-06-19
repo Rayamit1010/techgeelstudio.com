@@ -7,7 +7,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://techgeekstudio.com
 const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || SITE_URL;
 
 export const metadata: Metadata = {
-  title: "Digital Marketing Blog | SEO, Ads & AI Insights | TechGeekStudio",
+  title: "Digital Marketing Blog | SEO, Ads & AI | TechGeekStudio",
   description: "Tactical guides, case studies, and AI marketing insights from TechGeekStudio's growth team. Updated weekly. No fluff — just what actually drives rankings and revenue.",
   alternates: { canonical: "https://techgeekstudio.com/blog" },
   openGraph: {
