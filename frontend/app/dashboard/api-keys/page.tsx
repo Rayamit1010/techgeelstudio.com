@@ -653,7 +653,7 @@ function AddCustomKey({
       borderRadius: 12, padding: "18px 20px", display: "flex", flexDirection: "column", gap: 12,
     }}>
       <div style={{ fontWeight: 700, fontSize: 14, color: "#ccc" }}>➕ Add Custom Key</div>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 12 }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
           <label style={{ fontSize: 11, fontWeight: 600, color: "#888" }}>Key Name (ENV format)</label>
           <input

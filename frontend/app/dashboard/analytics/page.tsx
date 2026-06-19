@@ -319,7 +319,7 @@ function Ga4Section({ data, source, message, onConnect, days }: { data: Ga4Data 
   const fmtDur = (s: number) => s >= 60 ? `${Math.floor(s / 60)}m ${s % 60}s` : `${s}s`;
   return (
     <div>
-      <div className="an-gsc-kpi" style={{ gridTemplateColumns: "repeat(5,1fr)" }}>
+      <div className="an-gsc-kpi" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))" }}>
         {[
           { label: "Page Views", value: t.page_views.toLocaleString(), color: "#0AFF9D" },
           { label: "Sessions", value: t.sessions.toLocaleString(), color: "#7B2FFF" },

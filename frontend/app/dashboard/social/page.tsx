@@ -370,7 +370,7 @@ export default function SocialMediaAiPage() {
             </select>
 
             <label style={labelStyle}>Platforms</label>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: ".4rem", marginBottom: "1rem" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: ".4rem", marginBottom: "1rem" }}>
               {PLATFORMS.map(p => {
                 const active = selectedPlatforms.includes(p.key);
                 return (
