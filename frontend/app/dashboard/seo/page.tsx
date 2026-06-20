@@ -2027,7 +2027,7 @@ export default function SeoAutopilotPage() {
 
           {/* Health Score Widget */}
           {seoHealth && (
-            <div style={{ display: "grid", gridTemplateColumns: "200px 1fr", gap: "1.25rem", alignItems: "start" }}>
+            <div className="dash-sidebar-2col" style={{ gap: "1.25rem", alignItems: "start" }}>
               {/* Score circle */}
               <div className="card" style={{ textAlign: "center", padding: "1.5rem" }}>
                 <div style={{
