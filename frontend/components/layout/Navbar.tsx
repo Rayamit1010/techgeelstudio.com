@@ -260,6 +260,7 @@ export default function Navbar() {
         ref={menuRef}
         className={`mobile-menu ${menuOpen ? "mobile-menu--open" : ""}`}
         aria-hidden={!menuOpen}
+        inert={!menuOpen}
         role="dialog"
         aria-modal="true"
         aria-label="Navigation menu"

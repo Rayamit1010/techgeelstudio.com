@@ -46,7 +46,7 @@ export default function MidPageCta({ heading, sub, primaryLabel, primaryHref, wa
             onClick={() => trackWhatsAppClick("mid_page_cta")}
             style={{
               display: "inline-flex", alignItems: "center", gap: "8px",
-              background: "#25D366", color: "#fff", padding: "13px 22px",
+              background: "#15803D", color: "#fff", padding: "13px 22px",
               borderRadius: "8px", textDecoration: "none", fontWeight: 600, fontSize: "0.9rem",
             }}
           >

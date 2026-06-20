@@ -245,6 +245,7 @@ export default function CtaBanner() {
                   </span>
                   <select
                     className="cf-input cf-select"
+                    aria-label="Select a service"
                     value={form.service}
                     onChange={(e) => setForm({ ...form, service: e.target.value })}
                   >
