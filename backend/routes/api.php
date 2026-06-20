@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\ChatbotController;
 use App\Http\Controllers\Api\EmailAutomationController;
 use App\Http\Controllers\Api\InvoiceController;
 use App\Http\Controllers\Api\LeadController;
+use App\Http\Controllers\Api\NewsletterController;
 use App\Http\Controllers\Api\PageContentController;
 use App\Http\Controllers\Api\PortfolioController;
 use App\Http\Controllers\Api\SeoController;
@@ -64,6 +65,10 @@ Route::get('/portfolio/{slug}',   [PortfolioController::class, 'show']);
 
 // Contact form lead submission — rate-limited to 10/minute per IP
 Route::post('/leads', [LeadController::class, 'store'])->middleware('throttle:10,1');
+
+// Newsletter — public opt-in (throttled) + one-click HMAC-token unsubscribe
+Route::post('/subscribe',   [NewsletterController::class, 'subscribe'])->middleware('throttle:10,1');
+Route::get('/unsubscribe',  [NewsletterController::class, 'unsubscribe'])->middleware('throttle:30,1');
 
 // Chatbot — rate-limited to 10/minute per IP
 Route::post('/chatbot/message', [ChatbotController::class, 'message'])->middleware('throttle:10,1');

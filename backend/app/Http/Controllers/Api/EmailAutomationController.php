@@ -23,7 +23,7 @@ class EmailAutomationController extends Controller
             'subject'      => 'required|string|max:255',
             'html_body'    => 'required|string',
             'text_body'    => 'nullable|string',
-            'segment'      => 'nullable|string|in:all,chatbot,contact_form,qualified,converted',
+            'segment'      => 'nullable|string|in:all,chatbot,contact_form,newsletter,qualified,converted',
             'scheduled_at' => 'nullable|date',
         ]);
 
@@ -46,7 +46,7 @@ class EmailAutomationController extends Controller
             'subject'      => 'sometimes|string|max:255',
             'html_body'    => 'sometimes|string',
             'text_body'    => 'sometimes|nullable|string',
-            'segment'      => 'sometimes|string|in:all,chatbot,contact_form,qualified,converted',
+            'segment'      => 'sometimes|string|in:all,chatbot,contact_form,newsletter,qualified,converted',
             'status'       => 'sometimes|string|in:draft,scheduled,cancelled',
             'scheduled_at' => 'sometimes|nullable|date',
         ]);
@@ -77,12 +77,14 @@ class EmailAutomationController extends Controller
             ], 409);
         }
 
-        // Count recipients so the caller gets an estimate up-front
-        $q = Lead::whereNotNull('email');
+        // Count recipients so the caller gets an estimate up-front.
+        // Unsubscribed leads are never contacted (compliance).
+        $q = Lead::whereNotNull('email')->whereNull('unsubscribed_at');
 
         switch ($campaign->segment) {
             case 'chatbot':
             case 'contact_form':
+            case 'newsletter':
                 $q->where('source_type', $campaign->segment);
                 break;
             case 'qualified':

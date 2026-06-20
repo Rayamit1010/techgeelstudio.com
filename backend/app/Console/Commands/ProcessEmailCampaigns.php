@@ -50,12 +50,14 @@ class ProcessEmailCampaigns extends Command
 
     private function processBatch(EmailCampaign $campaign, int $batchSize): void
     {
-        // Build the same segment query used when dispatching
-        $q = Lead::whereNotNull('email')->orderBy('id');
+        // Build the same segment query used when dispatching.
+        // Unsubscribed leads are never contacted (compliance).
+        $q = Lead::whereNotNull('email')->whereNull('unsubscribed_at')->orderBy('id');
 
         switch ($campaign->segment) {
             case 'chatbot':
             case 'contact_form':
+            case 'newsletter':
                 $q->where('source_type', $campaign->segment);
                 break;
             case 'qualified':
@@ -84,8 +86,13 @@ class ProcessEmailCampaigns extends Command
         foreach ($leads as $lead) {
             try {
                 $html = str_replace(
-                    ['{{name}}', '{{email}}', '{{company}}'],
-                    [$lead->name ?? '', $lead->email, $lead->company ?? ''],
+                    ['{{name}}', '{{email}}', '{{company}}', '{{unsubscribe}}'],
+                    [
+                        $lead->name ?? '',
+                        $lead->email,
+                        $lead->company ?? '',
+                        \App\Http\Controllers\Api\NewsletterController::unsubscribeUrl($lead->email),
+                    ],
                     $campaign->html_body
                 );
 

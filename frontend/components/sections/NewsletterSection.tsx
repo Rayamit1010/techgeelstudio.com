@@ -10,11 +10,12 @@ export default function NewsletterSection() {
     if (!email.includes("@")) return;
     setStatus("loading");
     try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL || ""}/api/contact`, {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL || ""}/api/subscribe`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, type: "newsletter", subject: "Newsletter Subscription" }),
+        body: JSON.stringify({ email }),
       });
+      // 201 (new) and 200 (already subscribed / re-subscribed) both count as success.
       setStatus(res.ok ? "success" : "error");
     } catch {
       setStatus("error");

@@ -5,7 +5,7 @@ import { useAuth } from "@/contexts/AuthContext";
 // ─── Types ───────────────────────────────────────────────────────────────────
 
 type CampaignStatus = "draft" | "scheduled" | "queued" | "sending" | "sent" | "cancelled";
-type Segment = "all" | "chatbot" | "contact_form" | "qualified" | "converted";
+type Segment = "all" | "chatbot" | "contact_form" | "newsletter" | "qualified" | "converted";
 
 interface Campaign {
   id: number;
@@ -44,9 +44,10 @@ const STATUS_BG: Record<CampaignStatus, string> = {
 };
 const SEGMENT_LABELS: Record<Segment, string> = {
   all: "All Leads", chatbot: "Chatbot Leads", contact_form: "Contact Form",
+  newsletter: "Newsletter Subscribers",
   qualified: "Qualified Leads", converted: "Converted Clients",
 };
-const SEGMENTS: Segment[] = ["all", "chatbot", "contact_form", "qualified", "converted"];
+const SEGMENTS: Segment[] = ["all", "chatbot", "contact_form", "newsletter", "qualified", "converted"];
 
 function fmtDate(iso: string | null) {
   if (!iso) return "—";
