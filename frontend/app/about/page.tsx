@@ -4,7 +4,7 @@ import FAQSection from "@/components/sections/FAQSection";
 import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 
 export const metadata: Metadata = {
-  title: "About TechGeekStudio | AI Marketing Agency, Founded 2020",
+  title: "About Us | AI Marketing Agency, Founded 2020",
   description: "TechGeekStudio was founded in 2020 to give SMBs enterprise-grade AI marketing. Meet the team behind 50+ brand growth stories across India and globally.",
   alternates: { canonical: "https://techgeekstudio.com/about" },
   openGraph: {

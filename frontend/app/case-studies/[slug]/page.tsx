@@ -14,7 +14,7 @@ const caseStudyMeta: Record<string, {
   og: string;
 }> = {
   "d2c-skincare-revenue-growth": {
-    title: "340% Revenue Growth for D2C Skincare Brand | TechGeekStudio",
+    title: "340% Revenue Growth for D2C Skincare Brand",
     description: "How TechGeekStudio helped a D2C skincare brand achieve 340% revenue growth with Shopify, CRM integration, and WhatsApp automation.",
     keyword: "d2c shopify ecommerce growth india",
     result: "340% Revenue Growth",
@@ -23,7 +23,7 @@ const caseStudyMeta: Record<string, {
     og: "/og/portfolio.png",
   },
   "real-estate-saas-lead-generation": {
-    title: "8× ROAS Real Estate Lead Generation Case Study | TechGeekStudio",
+    title: "8× ROAS Real Estate Lead Generation Case Study",
     description: "How we drove CPL from ₹4,200 to ₹680 and achieved 8× ROAS for a real estate SaaS platform using Google Ads and conversion optimisation.",
     keyword: "real estate digital marketing india",
     result: "8× ROAS, CPL ₹4,200 → ₹680",
@@ -32,7 +32,7 @@ const caseStudyMeta: Record<string, {
     og: "/og/ppc.png",
   },
   "b2b-saas-pipeline-growth": {
-    title: "754% MQL Growth for B2B SaaS Startup | TechGeekStudio",
+    title: "754% MQL Growth for B2B SaaS Startup",
     description: "Marketing automation and AI-powered retention helped this B2B SaaS startup achieve 754% MQL growth and a full sales pipeline rebuild in 8 months.",
     keyword: "b2b saas marketing automation india",
     result: "754% MQL Growth",
@@ -41,7 +41,7 @@ const caseStudyMeta: Record<string, {
     og: "/og/ai-automation.png",
   },
   "ecommerce-fashion-brand-seo": {
-    title: "85K Monthly Organic Visitors for Fashion Brand | TechGeekStudio",
+    title: "85K Monthly Organic Visitors for Fashion Brand",
     description: "From zero SEO presence to 85,000 monthly organic visitors in 9 months for an Indian fashion e-commerce brand through content and technical SEO.",
     keyword: "ecommerce seo india fashion brand",
     result: "0 → 85,000 Monthly Organic Visitors",
@@ -50,7 +50,7 @@ const caseStudyMeta: Record<string, {
     og: "/og/seo.png",
   },
   "healthcare-clinic-local-seo": {
-    title: "3× Clinic Bookings via Local SEO | TechGeekStudio",
+    title: "3× Clinic Bookings via Local SEO",
     description: "Local SEO and Google Business Profile optimisation strategy that tripled clinic bookings for a multi-city healthcare chain across India.",
     keyword: "local seo healthcare india",
     result: "3× Clinic Bookings",
@@ -59,7 +59,7 @@ const caseStudyMeta: Record<string, {
     og: "/og/seo.png",
   },
   "automotive-ppc-campaign": {
-    title: "12× Ad ROI for Luxury Car Detailing | TechGeekStudio",
+    title: "12× Ad ROI for Luxury Car Detailing",
     description: "Google Ads management and conversion rate optimisation achieving 12× ROI for a premium car detailing and automotive services brand in India.",
     keyword: "google ads automotive india",
     result: "12× Ad ROI",
@@ -76,7 +76,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const m = caseStudyMeta[slug] ?? {
-    title: "Case Study | TechGeekStudio",
+    title: "Case Study",
     description: "A TechGeekStudio client success story — real results, real growth.",
     keyword: "digital marketing case study india",
     result: "", industry: "", service: "",

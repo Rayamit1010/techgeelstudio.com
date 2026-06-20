@@ -5,7 +5,7 @@ import CareersClient from "./CareersClient";
 const SITE = "https://techgeekstudio.com";
 
 export const metadata: Metadata = {
-  title: "Careers at TechGeekStudio | Join Our AI-Powered Team",
+  title: "Careers | Join Our AI-Powered Team",
   description: "Build the future of AI-powered digital marketing with TechGeekStudio. Open roles in SEO, PPC, AI/ML, web development, and design. Remote-first culture.",
   alternates: { canonical: "https://techgeekstudio.com/careers" },
   openGraph: {

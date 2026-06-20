@@ -3,7 +3,7 @@ import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 import IndustriesClient from "./IndustriesClient";
 
 export const metadata: Metadata = {
-  title: "Industries We Serve | Digital Marketing | TechGeekStudio",
+  title: "Industries We Serve | Digital Marketing",
   description: "TechGeekStudio delivers AI-powered digital marketing and technology solutions tailored for real estate, e-commerce, healthcare, SaaS, education, and more.",
   alternates: { canonical: "https://techgeekstudio.com/industries" },
   openGraph: {

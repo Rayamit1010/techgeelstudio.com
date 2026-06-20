@@ -5,7 +5,7 @@ import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 const SITE = "https://techgeekstudio.com";
 
 export const metadata: Metadata = {
-  title: "Free Website SEO Audit | TechGeekStudio — Instant Analysis",
+  title: "Free Website SEO Audit | Instant Analysis",
   description: "Get a free, in-depth audit of your website's SEO, speed, UX, and conversion potential. AI-powered analysis with actionable insights delivered in 24 hours.",
   keywords: "free seo audit, free website audit india, free seo analysis, website performance audit",
   alternates: { canonical: `${SITE}/free-audit` },

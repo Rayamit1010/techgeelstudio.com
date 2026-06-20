@@ -23,7 +23,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   return {
-    title: "Case Study | TechGeekStudio",
+    title: "Case Study",
     description: "Detailed case study showing real results delivered by TechGeekStudio.",
     alternates: { canonical: `https://techgeekstudio.com/portfolio/${slug}` },
     openGraph: {
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     },
     twitter: {
       card: "summary_large_image",
-      title: "Case Study | TechGeekStudio",
+      title: "Case Study",
       description: "Detailed case study showing real results delivered by TechGeekStudio.",
       images: ["https://techgeekstudio.com/og/portfolio.png"],
     },

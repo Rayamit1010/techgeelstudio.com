@@ -5,7 +5,7 @@ import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 const SITE = "https://techgeekstudio.com";
 
 export const metadata: Metadata = {
-  title: "Free SEO Audit Checklist (50-Point PDF) | TechGeekStudio",
+  title: "Free SEO Audit Checklist (50-Point PDF)",
   description: "Download our free 50-point SEO audit checklist — the exact framework we use before client engagements. Technical SEO, on-page, content, links, local SEO & conversion. Instant PDF.",
   keywords: "free seo checklist, seo audit checklist pdf, seo checklist 2026, website seo checklist, on-page seo checklist",
   alternates: { canonical: `${SITE}/free-seo-checklist` },

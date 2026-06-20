@@ -5,7 +5,7 @@ import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 const SITE = "https://techgeekstudio.com";
 
 export const metadata: Metadata = {
-  title: "Free PPC Budget Calculator & Template | TechGeekStudio",
+  title: "Free PPC Budget Calculator & Template",
   description:
     "Free PPC budget calculator for Google & Meta Ads. Enter your budget, CPC and conversion rate to get a recommended channel split, estimated leads, and cost per lead — then download the plan.",
   keywords: "ppc budget calculator, google ads budget calculator, ppc budget template, meta ads budget, cost per lead calculator",

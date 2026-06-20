@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import CheckoutSuccessClient from "./CheckoutSuccessClient";
 
 export const metadata: Metadata = {
-  title: "Payment Confirmation | TechGeekStudio",
+  title: "Payment Confirmation",
   description: "Your payment confirmation.",
   robots: { index: false, follow: false },
 };
