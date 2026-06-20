@@ -79,15 +79,20 @@ export default function BlogPreview({ initialPosts = [] }: BlogPreviewProps) {
           toggleActions: "play none none none",
         },
       });
-      gsap.from(".blog-card", {
-        opacity: 0, y: 50, duration: 0.55, ease: "power3.out",
-        stagger: { amount: 0.35 },
-        scrollTrigger: {
-          trigger: sectionRef.current!,
-          start: "top 72%",
-          toggleActions: "play none none none",
-        },
-      });
+      // Only animate once the real cards are in the DOM (skip during the
+      // loading/skeleton state to avoid a "GSAP target not found" warning).
+      const cards = sectionRef.current?.querySelectorAll(".blog-card");
+      if (cards && cards.length) {
+        gsap.from(cards, {
+          opacity: 0, y: 50, duration: 0.55, ease: "power3.out",
+          stagger: { amount: 0.35 },
+          scrollTrigger: {
+            trigger: sectionRef.current!,
+            start: "top 72%",
+            toggleActions: "play none none none",
+          },
+        });
+      }
     },
     sectionRef,
     [loading] // re-run when posts load

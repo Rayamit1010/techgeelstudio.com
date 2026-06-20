@@ -59,6 +59,9 @@ DirectoryIndex index.html
   RewriteRule ^social-media-marketing/?$     /services/social-media/ [R=301,L]
   RewriteRule ^social-media-agency/?$        /services/social-media/ [R=301,L]
   RewriteRule ^web-design-services/?$        /services/web-design/ [R=301,L]
+
+  # City name aliases (modern spelling -> existing slug)
+  RewriteRule ^locations/bengaluru/?$        /locations/bangalore/ [R=301,L]
   RewriteRule ^website-design-india/?$       /services/web-design/ [R=301,L]
   RewriteRule ^content-marketing-services/?$ /services/content-marketing/ [R=301,L]
   RewriteRule ^graphic-design-services/?$    /services/graphic-design/ [R=301,L]
