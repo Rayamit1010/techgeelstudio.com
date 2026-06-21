@@ -83,6 +83,12 @@ class ProcessEmailCampaigns extends Command
         $sent   = 0;
         $failed = 0;
 
+        // Add open + click tracking once per campaign (before per-recipient tokens).
+        $trackedHtml = \App\Http\Controllers\Api\EmailTrackController::injectTracking(
+            $campaign->html_body,
+            $campaign->id
+        );
+
         foreach ($leads as $lead) {
             try {
                 $html = str_replace(
@@ -93,7 +99,7 @@ class ProcessEmailCampaigns extends Command
                         $lead->company ?? '',
                         \App\Http\Controllers\Api\NewsletterController::unsubscribeUrl($lead->email),
                     ],
-                    $campaign->html_body
+                    $trackedHtml
                 );
 
                 Mail::html($html, function ($mail) use ($lead, $campaign) {

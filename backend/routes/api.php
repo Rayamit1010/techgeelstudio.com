@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\BlogController;
 use App\Http\Controllers\Api\TwoFactorController;
 use App\Http\Controllers\Api\ChatbotController;
 use App\Http\Controllers\Api\EmailAutomationController;
+use App\Http\Controllers\Api\EmailTrackController;
 use App\Http\Controllers\Api\InvoiceController;
 use App\Http\Controllers\Api\LeadController;
 use App\Http\Controllers\Api\NewsletterController;
@@ -69,6 +70,10 @@ Route::post('/leads', [LeadController::class, 'store'])->middleware('throttle:10
 // Newsletter — public opt-in (throttled) + one-click HMAC-token unsubscribe
 Route::post('/subscribe',   [NewsletterController::class, 'subscribe'])->middleware('throttle:10,1');
 Route::get('/unsubscribe',  [NewsletterController::class, 'unsubscribe'])->middleware('throttle:30,1');
+
+// Email campaign open/click tracking — public (hit from recipients' inboxes)
+Route::get('/email/track/open/{id}', [EmailTrackController::class, 'open'])->where('id', '[0-9]+')->middleware('throttle:240,1');
+Route::get('/email/track/click',     [EmailTrackController::class, 'click'])->middleware('throttle:240,1');
 
 // Chatbot — rate-limited to 10/minute per IP
 Route::post('/chatbot/message', [ChatbotController::class, 'message'])->middleware('throttle:10,1');
