@@ -35,6 +35,7 @@ class FollowUpSequencerAgent extends BaseAgent
         $pauseStatuses = explode(',', $this->cfg('pause_statuses', 'won,lost,spam'));
 
         $leads = Lead::whereNotNull('email')
+            ->whereNull('unsubscribed_at')   // never contact opted-out leads
             ->whereNotIn('status', $pauseStatuses)
             ->where('created_at', '>=', now()->subDays(35))
             ->where(function ($q) {

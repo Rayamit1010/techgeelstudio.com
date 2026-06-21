@@ -34,6 +34,7 @@ class StaleLeadReactivationAgent extends BaseAgent
                   ->orWhere('notes', 'not like', '%[auto-reactivated]%');
             })
             ->whereNotNull('email')
+            ->whereNull('unsubscribed_at')   // never contact opted-out leads
             ->limit($maxRun)
             ->get();
 

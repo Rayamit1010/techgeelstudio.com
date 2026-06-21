@@ -40,6 +40,7 @@ class LeadNurtureAgent extends BaseAgent
                   });
             })
             ->whereNotNull('email')
+            ->whereNull('unsubscribed_at')   // never contact opted-out leads
             ->limit($maxRun)
             ->get();
 
