@@ -61,7 +61,7 @@ class LeadController extends Controller
         $referer = $request->header('Referer', '');
         $referer = filter_var($referer, FILTER_SANITIZE_URL) ?: '';
         $data['source_page'] = substr($referer, 0, 500);
-        $data['source_type'] = in_array($request->input('source_type'), ['contact_form','chatbot','audit_form','free_audit','whatsapp','referral','landing_page','organic','seo_checklist','lead_magnet','ppc_budget_template'])
+        $data['source_type'] = in_array($request->input('source_type'), ['contact_form','chatbot','audit_form','free_audit','whatsapp','referral','landing_page','organic','seo_checklist','lead_magnet','ppc_budget_template','website_audit'])
             ? $request->input('source_type')
             : 'contact_form';
         $data['status']      = 'new';

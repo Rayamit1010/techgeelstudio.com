@@ -98,6 +98,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/free-audit`,    lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/free-seo-checklist`, lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.85 },
     { url: `${SITE_URL}/free-ppc-budget-template`, lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.85 },
+    { url: `${SITE_URL}/free-website-audit`, lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/case-studies`,  lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.85 },
     { url: `${SITE_URL}/industries`,    lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/testimonials`,  lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.75 },

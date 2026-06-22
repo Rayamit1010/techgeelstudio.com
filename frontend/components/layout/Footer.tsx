@@ -24,6 +24,7 @@ const quickLinks = [
   { href: "/blog", label: "Blog & Insights" },
   { href: "/pricing", label: "Pricing" },
   { href: "/free-audit", label: "Free Website Audit 🎯" },
+  { href: "/free-website-audit", label: "Instant Audit Tool ⚡" },
   { href: "/free-seo-checklist", label: "Free SEO Checklist 📋" },
   { href: "/free-ppc-budget-template", label: "Free PPC Calculator 🧮" },
   { href: "/resources", label: "Free Resources" },

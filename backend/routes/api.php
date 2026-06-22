@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\AuditController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BlogController;
 use App\Http\Controllers\Api\TwoFactorController;
@@ -70,6 +71,9 @@ Route::post('/leads', [LeadController::class, 'store'])->middleware('throttle:10
 // Newsletter — public opt-in (throttled) + one-click HMAC-token unsubscribe
 Route::post('/subscribe',   [NewsletterController::class, 'subscribe'])->middleware('throttle:10,1');
 Route::get('/unsubscribe',  [NewsletterController::class, 'unsubscribe'])->middleware('throttle:30,1');
+
+// AI Website Audit — public on-demand on-page audit (SSRF-guarded, tightly throttled)
+Route::post('/audit', [AuditController::class, 'analyze'])->middleware('throttle:6,1');
 
 // Email campaign open/click tracking — public (hit from recipients' inboxes)
 Route::get('/email/track/open/{id}', [EmailTrackController::class, 'open'])->where('id', '[0-9]+')->middleware('throttle:240,1');
