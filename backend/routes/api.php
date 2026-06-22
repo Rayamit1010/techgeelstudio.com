@@ -157,6 +157,14 @@ Route::middleware(['auth:sanctum', \App\Http\Middleware\AuditDashboardActions::c
         Route::put('/{lead}',    [LeadController::class, 'update']);
         Route::delete('/{lead}', [LeadController::class, 'destroy']);
     });
+
+    // Dashboard — Newsletter subscribers
+    Route::prefix('dashboard/subscribers')->group(function () {
+        Route::get('/export',             [NewsletterController::class, 'export']);
+        Route::get('/stats',              [NewsletterController::class, 'dashboardStats']);
+        Route::get('/',                   [NewsletterController::class, 'dashboardIndex']);
+        Route::post('/{lead}/unsubscribe', [NewsletterController::class, 'adminUnsubscribe']);
+    });
     // Lead scoring
     Route::post('/dashboard/leads/{lead}/score', function (\App\Models\Lead $lead) {
         $scorer = app(\App\Services\LeadScoringService::class);

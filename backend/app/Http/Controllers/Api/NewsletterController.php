@@ -132,6 +132,101 @@ class NewsletterController extends Controller
         return self::API_BASE . '/unsubscribe?email=' . urlencode($email) . '&token=' . self::token($email);
     }
 
+    // ─── Dashboard (auth-protected) ──────────────────────────────────────────
+
+    /** Dashboard: paginated newsletter subscribers, with search + status filter. */
+    public function dashboardIndex(Request $request): JsonResponse
+    {
+        $q = Lead::where('source_type', 'newsletter');
+
+        $status = $request->query('status');
+        if ($status === 'active') {
+            $q->whereNull('unsubscribed_at');
+        } elseif ($status === 'unsubscribed') {
+            $q->whereNotNull('unsubscribed_at');
+        }
+
+        if ($s = $request->query('search')) {
+            $q->where(function ($w) use ($s) {
+                $w->where('email', 'like', "%{$s}%")->orWhere('name', 'like', "%{$s}%");
+            });
+        }
+
+        $limit = min((int) $request->get('limit', 100), 500);
+        return response()->json(
+            $q->latest()->paginate($limit, ['id', 'name', 'email', 'source_page', 'unsubscribed_at', 'created_at'])
+        );
+    }
+
+    /** Dashboard: subscriber counts. */
+    public function dashboardStats(): JsonResponse
+    {
+        $base  = Lead::where('source_type', 'newsletter');
+        $total = (clone $base)->count();
+        $unsub = (clone $base)->whereNotNull('unsubscribed_at')->count();
+        $week  = (clone $base)->where('created_at', '>=', now()->startOfWeek())->count();
+
+        return response()->json([
+            'total'        => $total,
+            'active'       => $total - $unsub,
+            'unsubscribed' => $unsub,
+            'this_week'    => $week,
+        ]);
+    }
+
+    /** Dashboard: admin marks a subscriber as unsubscribed. */
+    public function adminUnsubscribe(Lead $lead): JsonResponse
+    {
+        if ($lead->source_type !== 'newsletter') {
+            return response()->json(['message' => 'Not a newsletter subscriber'], 422);
+        }
+        if (is_null($lead->unsubscribed_at)) {
+            $lead->update(['unsubscribed_at' => now()]);
+        }
+        return response()->json(['message' => 'Subscriber unsubscribed', 'id' => $lead->id]);
+    }
+
+    /** Dashboard: export subscribers as CSV. */
+    public function export(): \Symfony\Component\HttpFoundation\StreamedResponse
+    {
+        $headers = [
+            'Content-Type'        => 'text/csv',
+            'Content-Disposition' => 'attachment; filename="subscribers-' . now()->format('Y-m-d') . '.csv"',
+        ];
+
+        return response()->stream(function () {
+            $fp = fopen('php://output', 'w');
+            fputcsv($fp, ['ID', 'Name', 'Email', 'Status', 'Subscribed At', 'Source']);
+
+            Lead::where('source_type', 'newsletter')
+                ->latest('id')
+                ->limit(50000)
+                ->cursor()
+                ->each(function (Lead $l) use ($fp) {
+                    fputcsv($fp, [
+                        $l->id,
+                        $this->csvSafe($l->name),
+                        $this->csvSafe($l->email),
+                        $l->unsubscribed_at ? 'unsubscribed' : 'active',
+                        $l->created_at?->format('Y-m-d H:i'),
+                        $this->csvSafe($l->source_page),
+                    ]);
+                });
+
+            fclose($fp);
+        }, 200, $headers);
+    }
+
+    /** Escape values that could trigger formula injection in spreadsheet apps. */
+    private function csvSafe(?string $value): string
+    {
+        if ($value === null || $value === '') return '';
+        if (in_array($value[0], ['=', '+', '-', '@', "\t", "\r"], true)) {
+            return "'" . $value;
+        }
+        return $value;
+    }
+
     private function sendWelcome(Lead $lead): void
     {
         $name  = explode(' ', trim((string) $lead->name))[0] ?: 'there';
