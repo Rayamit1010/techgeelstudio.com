@@ -3,6 +3,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\EmailCampaign;
+use App\Models\EmailEvent;
 use App\Models\Lead;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -134,6 +135,39 @@ class EmailAutomationController extends Controller
             Log::error('[EmailAuto] Welcome email failed: ' . $e->getMessage());
             return response()->json(['message' => 'Email failed: ' . $e->getMessage()], 500);
         }
+    }
+
+    /**
+     * Engagement report for a campaign: unique opens/clicks, open/click rates,
+     * and a per-link click breakdown (driven by the email_events log).
+     */
+    public function report(EmailCampaign $campaign): JsonResponse
+    {
+        $sent = (int) $campaign->sent_count;
+
+        $uniqueOpens = EmailEvent::where('campaign_id', $campaign->id)
+            ->where('type', 'open')->whereNotNull('lead_id')
+            ->distinct('lead_id')->count('lead_id');
+
+        $uniqueClicks = EmailEvent::where('campaign_id', $campaign->id)
+            ->where('type', 'click')->whereNotNull('lead_id')
+            ->distinct('lead_id')->count('lead_id');
+
+        $links = EmailEvent::where('campaign_id', $campaign->id)
+            ->where('type', 'click')->whereNotNull('url')
+            ->selectRaw('url, COUNT(*) as clicks, COUNT(DISTINCT lead_id) as unique_clicks')
+            ->groupBy('url')->orderByDesc('clicks')->limit(20)->get();
+
+        return response()->json([
+            'sent'          => $sent,
+            'opens_total'   => (int) $campaign->open_count,
+            'opens_unique'  => $uniqueOpens,
+            'clicks_total'  => (int) $campaign->click_count,
+            'clicks_unique' => $uniqueClicks,
+            'open_rate'     => $sent > 0 ? round($uniqueOpens / $sent * 100, 1) : 0,
+            'click_rate'    => $sent > 0 ? round($uniqueClicks / $sent * 100, 1) : 0,
+            'links'         => $links,
+        ]);
     }
 
     public function stats(): JsonResponse

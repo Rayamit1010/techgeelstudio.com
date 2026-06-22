@@ -92,12 +92,13 @@ class ProcessEmailCampaigns extends Command
         foreach ($leads as $lead) {
             try {
                 $html = str_replace(
-                    ['{{name}}', '{{email}}', '{{company}}', '{{unsubscribe}}'],
+                    ['{{name}}', '{{email}}', '{{company}}', '{{unsubscribe}}', '{{rid}}'],
                     [
                         $lead->name ?? '',
                         $lead->email,
                         $lead->company ?? '',
                         \App\Http\Controllers\Api\NewsletterController::unsubscribeUrl($lead->email),
+                        \App\Http\Controllers\Api\EmailTrackController::recipientParam($campaign->id, $lead->id),
                     ],
                     $trackedHtml
                 );

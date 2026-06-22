@@ -287,6 +287,7 @@ Route::middleware(['auth:sanctum', \App\Http\Middleware\AuditDashboardActions::c
         Route::post('/welcome',        [EmailAutomationController::class, 'sendWelcome']);
         Route::get('/',                [EmailAutomationController::class, 'index']);
         Route::post('/',               [EmailAutomationController::class, 'store']);
+        Route::get('/{campaign}/report', [EmailAutomationController::class, 'report']);
         Route::get('/{campaign}',      [EmailAutomationController::class, 'show']);
         Route::put('/{campaign}',      [EmailAutomationController::class, 'update']);
         Route::delete('/{campaign}',   [EmailAutomationController::class, 'destroy']);
