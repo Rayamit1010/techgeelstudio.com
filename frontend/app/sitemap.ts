@@ -3,6 +3,7 @@ export const dynamic = "force-static";
 import type { MetadataRoute } from "next";
 import { getAllCitySlugs } from "@/lib/location-data";
 import { getAllIndustrySlugs } from "@/lib/industry-data";
+import { getAllProgParams } from "@/lib/programmatic-data";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://techgeekstudio.com";
 const API_BASE_URL = process.env.NEXT_PUBLIC_BACKEND_URL || SITE_URL;
@@ -136,6 +137,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.75,
   }));
 
+  // ── Programmatic service × city pages ────────────────────────────────────
+  const serviceCityPages: MetadataRoute.Sitemap = getAllProgParams().map(({ service, city }) => ({
+    url: `${SITE_URL}/services/${service}/${city}`,
+    lastModified: STATIC_DATES.services,
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
+
   // ── Blog posts (dynamic, from API) ───────────────────────────────────────
   let blogPages: MetadataRoute.Sitemap = [];
   try {
@@ -188,6 +197,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...servicePages,
     ...locationPages,
     ...industryPages,
+    ...serviceCityPages,
     ...blogPages,
     ...portfolioPages,
   ];
