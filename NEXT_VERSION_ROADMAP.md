@@ -35,6 +35,8 @@
 
 Legend — Impact / Effort: **H**igh / **M**edium / **L**ow.
 
+> **✅ Shipped this cycle (June 2026):** native email marketing platform (subscribe/unsubscribe, weekly AI digest, open/click + unique tracking, re-engagement/sunset agent, subscriber dashboard) · programmatic SEO engine (**128** service×city pages) · AI Website Audit tool (SSRF-hardened) · site-wide responsive padding pass. Rows below marked ✅ are done.
+
 ### P0 — do first (high impact, mostly unblocks existing work)
 | # | Item | Impact | Effort | Notes |
 |---|---|---|---|---|
@@ -45,10 +47,10 @@ Legend — Impact / Effort: **H**igh / **M**edium / **L**ow.
 ### P1 — growth surface (the big SEO bet)
 | # | Item | Impact | Effort | Notes |
 |---|---|---|---|---|
-| 4 | **Programmatic service × location pages** (`/seo/mumbai`, `/ppc/bangalore`, …) | H | H | 18 services × 16 cities = ~280 long-tail pages from a data+template engine (reuse the location/industry pattern). Biggest organic lever. |
+| 4 | ✅ **Programmatic service × location pages** (`/services/seo/mumbai`, …) | H | H | **DONE** — 8 services × 16 cities = 128 pages live via a data+template engine. Scales further by adding services/cities. |
 | 5 | **Content hub / pillar clusters** (10–15 cornerstone guides, interlinked) | H | M | Tame the blog into topic clusters; raises topical authority. |
 | 6 | **`hreflang` + region targeting** for international location pages (Dubai/NY/London/etc.) | M | M | These pages exist but lack region signals. |
-| 7 | **Lead magnet #3–#5** (e.g. "Website Audit Tool", "ROI Calculator", "Content Calendar") | M | M | The 2 existing ones convert; add more entry points. |
+| 7 | 🟡 **Lead magnet #3–#5** (ROI Calculator, Content Calendar, …) | M | M | Audit tool shipped (#11). 2 more would add entry points. |
 
 ### P2 — conversion & product
 | # | Item | Impact | Effort | Notes |
@@ -56,14 +58,14 @@ Legend — Impact / Effort: **H**igh / **M**edium / **L**ow.
 | 8 | **A/B testing framework** (hero, CTAs, pricing) | H | M | Currently zero experimentation. Even a lightweight flag-based split test pays back. |
 | 9 | **Client portal** — clients log in to see live reports, invoices, deliverables | H | H | Extends the existing dashboard/auth; turns the site into a retained-client product. |
 | 10 | **Self-serve onboarding** — connect the (built) payments to an intake → kickoff flow | M | M | Decide first: deposit vs first-month vs proposal (see Open Questions). |
-| 11 | **Live "AI Website Audit" tool** — paste a URL → real on-page/CWV report → gated full report | H | M | Ships the AI brand promise; strong lead magnet; reuses backend SEO agents. |
+| 11 | ✅ **Live "AI Website Audit" tool** — paste a URL → on-page report → gated full report | H | M | **DONE** — live at `/free-website-audit`, SSRF-hardened, lead-gated. |
 | 12 | **Booking / calendar integration** (Cal.com / Google Calendar) on CTAs | M | L | Reduce "contact form → email → schedule" friction to one step. |
 
 ### P3 — polish & platform
 | # | Item | Impact | Effort | Notes |
 |---|---|---|---|---|
 | 13 | Chatbot v2 — lead scoring + booking + handoff | M | M | Chatbot works; add qualification + calendar. |
-| 14 | Newsletter + lifecycle email beyond the agent follow-ups | M | M | NewsletterComposerAgent exists; productize it. |
+| 14 | ✅ Newsletter + lifecycle email | M | M | **DONE** — full native email platform (digest, tracking, re-engagement, subscriber dashboard). |
 | 15 | Image CDN / next-gen formats audit, edge caching | L | M | Already fast; marginal CWV gains. |
 | 16 | Dark/light theme toggle + reduced-motion polish | L | L | Nice-to-have. |
 
