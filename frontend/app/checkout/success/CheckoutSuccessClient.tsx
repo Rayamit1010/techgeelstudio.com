@@ -84,7 +84,7 @@ export default function CheckoutSuccessClient() {
       </div>
 
       <style>{`
-        .cs-wrap { padding: 120px 0; background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-dark) 100%); min-height: 70vh; }
+        .cs-wrap { padding: clamp(88px, 11vw, 120px) 0; background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-dark) 100%); min-height: 70vh; }
         .cs-inner { max-width: 560px; text-align: center; }
         .cs-inner h1 { font-size: clamp(1.6rem, 3vw, 2.3rem); margin: 1.25rem 0 0.75rem; }
         .cs-inner p { color: var(--color-text-secondary); line-height: 1.7; }

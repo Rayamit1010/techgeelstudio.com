@@ -167,14 +167,14 @@ export default function IndustriesClient() {
       </section>
 
       <style>{`
-        .ind-hero { padding: 100px 0 60px; background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-dark) 100%); text-align: center; }
+        .ind-hero { padding: clamp(80px, 10vw, 100px) 0 clamp(40px, 6vw, 60px); background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-dark) 100%); text-align: center; }
         .ind-hero h1 { font-size: clamp(2rem, 4vw, 3.2rem); margin: 0.75rem 0 1.25rem; }
         .ind-hero__sub { font-size: 1.05rem; color: var(--color-text-secondary); max-width: 560px; margin: 0 auto 2.5rem; line-height: 1.7; }
         .ind-hero__stats { display: flex; justify-content: center; gap: 2.5rem; flex-wrap: wrap; }
         .ind-hero__stats > div { text-align: center; }
         .ind-hero__stats span { display: block; font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 900; color: #0AFF9D; }
         .ind-hero__stats label { font-size: 0.8rem; color: var(--color-text-secondary); }
-        .ind-grid-section { padding: 80px 0; }
+        .ind-grid-section { padding: clamp(56px, 8vw, 80px) 0; }
         .ind-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.5rem; }
         @media (max-width: 720px) { .ind-grid { grid-template-columns: 1fr; } }
         .ind-card {
@@ -201,7 +201,7 @@ export default function IndustriesClient() {
         .ind-cta-link:hover { text-decoration: underline; }
         .ind-audit-link { font-size: 0.76rem; color: var(--color-text-secondary); text-decoration: none; }
         .ind-audit-link:hover { color: var(--color-text-primary); text-decoration: underline; }
-        .ind-cta-section { padding: 80px 0; }
+        .ind-cta-section { padding: clamp(56px, 8vw, 80px) 0; }
         .ind-cta { text-align: center; max-width: 640px; margin: 0 auto; }
         .ind-cta h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); margin-bottom: 1rem; }
         .ind-cta p { color: var(--color-text-secondary); font-size: 1rem; margin-bottom: 2rem; line-height: 1.6; }

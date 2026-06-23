@@ -252,7 +252,7 @@ export default function CaseStudyDetailClient({ slug }: { slug: string }) {
       </section>
 
       <style>{`
-        .csd-hero { padding: 100px 0 60px; background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-dark) 100%); }
+        .csd-hero { padding: clamp(80px, 10vw, 100px) 0 clamp(40px, 6vw, 60px); background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-dark) 100%); }
         .csd-breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--color-text-secondary); margin-bottom: 1.5rem; }
         .csd-breadcrumb a { color: var(--color-text-secondary); text-decoration: none; } .csd-breadcrumb a:hover { color: #0AFF9D; }
         .csd-breadcrumb span { color: rgba(255,255,255,0.2); }
@@ -267,7 +267,7 @@ export default function CaseStudyDetailClient({ slug }: { slug: string }) {
         .csd-result-metric { display: block; font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; line-height: 1; margin-bottom: 0.4rem; }
         .csd-result-label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--color-text-primary); margin-bottom: 0.4rem; }
         .csd-result-desc { font-size: 0.8rem; color: var(--color-text-secondary); margin: 0; }
-        .csd-content { padding: 80px 0; }
+        .csd-content { padding: clamp(56px, 8vw, 80px) 0; }
         .csd-content__grid { display: grid; grid-template-columns: 1fr 320px; gap: 4rem; align-items: start; }
         @media (max-width: 900px) { .csd-content__grid { grid-template-columns: 1fr; } }
         .csd-main { display: flex; flex-direction: column; gap: 3rem; }

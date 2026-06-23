@@ -211,10 +211,10 @@ export default function ResourcesClient() {
       </section>
 
       <style>{`
-        .res-hero { padding: 100px 0 60px; background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-dark) 100%); text-align: center; }
+        .res-hero { padding: clamp(80px, 10vw, 100px) 0 clamp(40px, 6vw, 60px); background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-dark) 100%); text-align: center; }
         .res-hero h1 { font-size: clamp(2rem, 4vw, 3.2rem); margin: 0.75rem 0 1.25rem; }
         .res-hero__sub { font-size: 1.05rem; color: var(--color-text-secondary); max-width: 540px; margin: 0 auto; line-height: 1.7; }
-        .res-section { padding: 80px 0; }
+        .res-section { padding: clamp(56px, 8vw, 80px) 0; }
         .res-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
         @media (max-width: 680px) { .res-grid { grid-template-columns: 1fr; } }
         .res-card {

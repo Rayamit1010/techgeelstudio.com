@@ -86,7 +86,7 @@ export default function TestimonialsClient() {
       </section>
 
       <style>{`
-        .tm-hero { padding: 100px 0 60px; background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-dark) 100%); text-align: center; }
+        .tm-hero { padding: clamp(80px, 10vw, 100px) 0 clamp(40px, 6vw, 60px); background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-dark) 100%); text-align: center; }
         .tm-hero h1 { font-size: clamp(2.2rem, 4vw, 3.2rem); margin: 0.75rem 0 1.25rem; }
         .tm-hero__sub { font-size: 1.05rem; color: var(--color-text-secondary); max-width: 540px; margin: 0 auto 2.5rem; line-height: 1.7; }
         .tm-hero__trust { display: flex; justify-content: center; gap: 2.5rem; flex-wrap: wrap; }
@@ -94,7 +94,7 @@ export default function TestimonialsClient() {
         .tm-trust-badge strong { display: block; font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 900; color: #0AFF9D; }
         .tm-trust-badge span { display: block; font-size: 0.8rem; color: var(--color-text-secondary); }
         .tm-stars { color: #FFB800; font-size: 1.1rem; display: block; margin-bottom: 2px; }
-        .tm-section { padding: 80px 0; }
+        .tm-section { padding: clamp(56px, 8vw, 80px) 0; }
         .tm-grid { columns: 3; column-gap: 1.5rem; }
         @media (max-width: 960px) { .tm-grid { columns: 2; } }
         @media (max-width: 600px) { .tm-grid { columns: 1; } }
@@ -114,7 +114,7 @@ export default function TestimonialsClient() {
         .tm-text { font-size: 0.88rem; color: var(--color-text-secondary); line-height: 1.7; margin: 0; font-style: italic; }
         .tm-highlight { display: flex; align-items: center; gap: 8px; background: rgba(10,255,157,0.06); border: 1px solid rgba(10,255,157,0.15); border-radius: 8px; padding: 8px 12px; font-size: 0.78rem; font-weight: 600; color: #0AFF9D; }
         .tm-category-tag { font-size: 0.7rem; background: rgba(123,47,255,0.1); border: 1px solid rgba(123,47,255,0.2); color: #B490FF; border-radius: 20px; padding: 3px 10px; align-self: flex-start; }
-        .tm-cta-section { padding: 80px 0; }
+        .tm-cta-section { padding: clamp(56px, 8vw, 80px) 0; }
         .tm-cta { text-align: center; max-width: 540px; margin: 0 auto; }
         .tm-cta h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); margin-bottom: 1rem; }
         .tm-cta p { color: var(--color-text-secondary); font-size: 1rem; margin-bottom: 2rem; }

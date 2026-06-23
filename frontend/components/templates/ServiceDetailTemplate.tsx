@@ -578,7 +578,7 @@ export default function ServiceDetailTemplate({
         /* ── HERO ──────────────────────────────────────────────────────── */
         .sdt-hero-section {
           position: relative;
-          padding: 6rem 0 5rem;
+          padding: clamp(80px, 8vw, 6rem) 0 clamp(3rem, 6vw, 5rem);
           background: var(--color-bg-dark);
           overflow: hidden;
         }

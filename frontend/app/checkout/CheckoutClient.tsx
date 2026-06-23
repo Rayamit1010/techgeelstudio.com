@@ -198,7 +198,7 @@ export default function CheckoutClient() {
       </div>
 
       <style>{`
-        .co-wrap { padding: 100px 0 80px; background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-dark) 100%); min-height: 70vh; }
+        .co-wrap { padding: clamp(80px, 10vw, 100px) 0 clamp(48px, 7vw, 80px); background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-dark) 100%); min-height: 70vh; }
         .co-grid { display: grid; grid-template-columns: 1fr 440px; gap: 4rem; align-items: start; }
         @media (max-width: 960px) { .co-grid { grid-template-columns: 1fr; gap: 2.5rem; } }
         .co-summary h1 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); margin: 0.75rem 0 1.5rem; }

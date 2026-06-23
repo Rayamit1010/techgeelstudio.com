@@ -163,7 +163,7 @@ export default function FreeAuditClient() {
 
       <style>{`
         .fa-hero {
-          padding: 100px 0 80px;
+          padding: clamp(80px, 10vw, 100px) 0 clamp(48px, 7vw, 80px);
           background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-dark) 100%);
         }
         .fa-hero__inner {
@@ -217,7 +217,7 @@ export default function FreeAuditClient() {
         .fa-success__icon { font-size: 3rem; margin-bottom: 1rem; }
         .fa-success h3 { font-size: 1.5rem; margin-bottom: 0.75rem; color: #0AFF9D; }
         .fa-success p { color: var(--color-text-secondary); line-height: 1.6; }
-        .fa-social { padding: 60px 0; }
+        .fa-social { padding: clamp(44px, 7vw, 60px) 0; }
         .fa-social__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
         @media (max-width: 640px) { .fa-social__grid { grid-template-columns: 1fr; } }
         .fa-testimonial {

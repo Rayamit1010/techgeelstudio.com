@@ -198,7 +198,7 @@ export default function PpcBudgetClient() {
       </section>
 
       <style>{`
-        .pb-wrap { padding: 90px 0 70px; background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-dark) 100%); }
+        .pb-wrap { padding: clamp(80px, 9vw, 90px) 0 clamp(44px, 6vw, 70px); background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-dark) 100%); }
         .pb-hero { text-align: center; max-width: 680px; }
         .pb-hero h1 { font-size: clamp(2rem, 4vw, 3rem); margin: 0.75rem 0 1rem; }
         .pb-sub { color: var(--color-text-secondary); line-height: 1.7; font-size: 1.05rem; }
