@@ -22,6 +22,7 @@ const quickLinks = [
   { href: "/case-studies", label: "Case Studies" },
   { href: "/portfolio", label: "Our Portfolio" },
   { href: "/blog", label: "Blog & Insights" },
+  { href: "/guides", label: "Guides 📚" },
   { href: "/pricing", label: "Pricing" },
   { href: "/free-audit", label: "Free Website Audit 🎯" },
   { href: "/free-website-audit", label: "Instant Audit Tool ⚡" },
