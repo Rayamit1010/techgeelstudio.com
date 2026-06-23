@@ -167,7 +167,7 @@ export default function TrustedBySection() {
 
       <style>{`
         .trusted-by-v2 {
-          padding: 56px 0;
+          padding: clamp(40px, 6vw, 64px) 0;
           background: var(--color-bg-card);
           border-top:    1px solid rgba(255,255,255,0.04);
           border-bottom: 1px solid rgba(255,255,255,0.04);

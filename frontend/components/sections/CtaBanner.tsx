@@ -288,7 +288,7 @@ export default function CtaBanner() {
       <style>{`
         .cta-banner {
           position: relative;
-          padding: 7rem 0;
+          padding: clamp(64px, 9vw, 112px) 0;
           background: linear-gradient(135deg, #050510 0%, #0D0525 50%, #050510 100%);
           overflow: hidden;
         }

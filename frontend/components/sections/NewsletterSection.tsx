@@ -74,7 +74,7 @@ export default function NewsletterSection() {
         </div>
       </div>
       <style>{`
-        .nl-section { padding: 80px 0; }
+        .nl-section { padding: clamp(56px, 8vw, 96px) 0; }
         .nl-card {
           display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
           align-items: center;
