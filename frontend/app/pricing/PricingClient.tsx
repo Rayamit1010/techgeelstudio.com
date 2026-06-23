@@ -3,6 +3,8 @@ import { useState, useRef } from "react";
 import Link from "next/link";
 import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
 import CtaBanner from "@/components/sections/CtaBanner";
+import { useExperiment } from "@/components/common/Experiment";
+import { trackExperimentClick } from "@/lib/analytics";
 
 type BillingCycle = "monthly" | "annual";
 
@@ -292,6 +294,10 @@ export default function PricingClient() {
   const heroRef = useRef<HTMLElement>(null);
   const plansRef = useRef<HTMLElement>(null);
 
+  // A/B test: pricing plan CTA copy (results in GA4).
+  const pricingCta     = useExperiment("pricing_cta", ["control", "v1"]);
+  const pricingCtaText = pricingCta === "v1" ? "Start Free Consultation →" : "Get Started →";
+
   useGSAPWithRef(
     () => {
       gsap.from(".pricing-hero", {
@@ -481,6 +487,7 @@ export default function PricingClient() {
                 </div>
                 <Link
                   href="/contact"
+                  onClick={() => trackExperimentClick("pricing_cta", pricingCta)}
                   style={{
                     width: "100%",
                     textAlign: "center",
@@ -496,7 +503,7 @@ export default function PricingClient() {
                     transition: "all 0.2s",
                   }}
                 >
-                  Get Started →
+                  {pricingCtaText}
                 </Link>
               </div>
             ))}

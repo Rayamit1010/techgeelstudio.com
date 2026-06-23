@@ -38,4 +38,6 @@ Append `?exp_<name>=<variant>` to any URL, e.g.
 `/?exp_hero_primary_cta=v1` forces the `v1` hero CTA for you.
 
 ## Live experiments
-- `hero_primary_cta` — homepage hero primary button copy: `control` = "Get Free Audit", `v1` = "Claim My Free Audit".
+- `hero_primary_cta` — homepage hero primary button: `control` = "Get Free Audit", `v1` = "Claim My Free Audit".
+- `pricing_cta` — pricing plan CTAs: `control` = "Get Started →", `v1` = "Start Free Consultation →".
+- `cta_banner_cta` — global CTA-banner submit button (on most pages): `control` = "Get My Growth Audit →", `v1` = "Book My Free Strategy Call →". Conversion event: `lead_submit`.
