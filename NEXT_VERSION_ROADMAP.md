@@ -48,14 +48,14 @@ Legend — Impact / Effort: **H**igh / **M**edium / **L**ow.
 | # | Item | Impact | Effort | Notes |
 |---|---|---|---|---|
 | 4 | ✅ **Programmatic service × location pages** (`/services/seo/mumbai`, …) | H | H | **DONE** — 8 services × 16 cities = 128 pages live via a data+template engine. Scales further by adding services/cities. |
-| 5 | **Content hub / pillar clusters** (10–15 cornerstone guides, interlinked) | H | M | Tame the blog into topic clusters; raises topical authority. |
+| 5 | 🟡 **Content hub / pillar clusters** | H | M | **STARTED** — `/guides` hub + 7 educational pillar guides live (interlinked, top-of-funnel). Add more guides to deepen clusters. |
 | 6 | **`hreflang` + region targeting** for international location pages (Dubai/NY/London/etc.) | M | M | These pages exist but lack region signals. |
 | 7 | 🟡 **Lead magnet #3–#5** (ROI Calculator, Content Calendar, …) | M | M | Audit tool shipped (#11). 2 more would add entry points. |
 
 ### P2 — conversion & product
 | # | Item | Impact | Effort | Notes |
 |---|---|---|---|---|
-| 8 | **A/B testing framework** (hero, CTAs, pricing) | H | M | Currently zero experimentation. Even a lightweight flag-based split test pays back. |
+| 8 | ✅ **A/B testing framework** (hero, CTAs, pricing) | H | M | **DONE** — flag-based engine + 3 live experiments (hero, pricing, global CTA), results to GA4. See `EXPERIMENTS.md`. |
 | 9 | **Client portal** — clients log in to see live reports, invoices, deliverables | H | H | Extends the existing dashboard/auth; turns the site into a retained-client product. |
 | 10 | **Self-serve onboarding** — connect the (built) payments to an intake → kickoff flow | M | M | Decide first: deposit vs first-month vs proposal (see Open Questions). |
 | 11 | ✅ **Live "AI Website Audit" tool** — paste a URL → on-page report → gated full report | H | M | **DONE** — live at `/free-website-audit`, SSRF-hardened, lead-gated. |

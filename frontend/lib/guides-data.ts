@@ -305,6 +305,200 @@ export const GUIDES: Guide[] = [
     ],
     relatedGuides: ["google-ads-for-beginners", "content-marketing-strategy"],
   },
+  {
+    slug: "local-seo-guide",
+    title: "Local SEO: A Complete Guide for Small Businesses",
+    category: "SEO",
+    excerpt: "How to get your business found by nearby customers — Google Business Profile, local rankings, reviews and the signals that actually move the needle.",
+    readingTime: 8,
+    updated: "2026-06-20",
+    intro:
+      "When someone searches \"near me\" or for a service in your city, local SEO decides whether your business shows up. For any company that serves a geographic area — a clinic, a shop, an agency — it's often the highest-ROI marketing you can do. This guide covers the essentials.",
+    sections: [
+      {
+        id: "what-is-local-seo",
+        heading: "What local SEO is",
+        body: [
+          "Local SEO is the practice of optimising your online presence to rank for location-based searches — the map pack and local results Google shows for queries with local intent. It overlaps with regular SEO but adds signals specific to place: proximity, your Google Business Profile, reviews and local citations.",
+        ],
+      },
+      {
+        id: "gbp",
+        heading: "Claim and optimise your Google Business Profile",
+        body: [
+          "Your Google Business Profile (GBP) is the single most important local asset — it powers the map pack and the panel that appears when people search your name. Claim it, verify it, and fill in every field.",
+          "The highest-impact GBP steps:",
+        ],
+        list: [
+          "Accurate name, address and phone (NAP) — exactly consistent everywhere.",
+          "The right primary category, plus relevant secondary categories.",
+          "Real photos, hours, services and a keyword-aware description.",
+          "Regular posts and prompt replies to questions and reviews.",
+        ],
+      },
+      {
+        id: "reviews",
+        heading: "Make reviews a system",
+        body: [
+          "Reviews are both a ranking factor and the biggest driver of whether someone chooses you. Don't leave them to chance — build a simple, consistent process to ask every happy customer, and respond to every review (positive and negative) professionally.",
+          "Quantity, recency, and your responses all matter. A steady trickle of genuine reviews beats a one-time burst.",
+        ],
+      },
+      {
+        id: "citations",
+        heading: "Build consistent local citations",
+        body: [
+          "Citations are mentions of your business NAP on directories and local sites. Search engines use them to confirm your business is real and located where you say. Get listed on the major directories with identical NAP details — inconsistencies (old addresses, different phone formats) actively hurt you.",
+        ],
+      },
+      {
+        id: "local-pages",
+        heading: "Create location-relevant pages",
+        body: [
+          "If you serve multiple areas, dedicated, genuinely useful pages for each location help you rank for \"[service] in [city]\" searches. The key word is useful — each page should have real, area-specific content, not the same text with the city name swapped.",
+        ],
+      },
+    ],
+    faqs: [
+      { question: "How long does local SEO take to work?", answer: "Google Business Profile optimisations can show effects within weeks, while building reviews, citations and local authority compounds over a few months. Local SEO is usually faster to move than national SEO because there's less competition for any given area." },
+      { question: "Is Google Business Profile free?", answer: "Yes, creating and managing a Google Business Profile is completely free, and it's the foundation of local SEO. There's no paid tier needed to rank in the map pack." },
+      { question: "Do reviews really affect rankings?", answer: "Yes. Review quantity, quality, recency and your responses are local ranking signals — and they heavily influence click-through and conversion, so they pay off twice." },
+    ],
+    related: [
+      { label: "SEO Services", href: "/services/seo" },
+      { label: "Locations We Serve", href: "/locations" },
+      { label: "Free Website Audit Tool", href: "/free-website-audit" },
+    ],
+    relatedGuides: ["how-to-do-keyword-research", "content-marketing-strategy"],
+  },
+  {
+    slug: "email-marketing-guide",
+    title: "Email Marketing: How to Build a List That Converts",
+    category: "Content",
+    excerpt: "Email remains the highest-ROI channel in marketing. Here's how to build a list of the right people and send emails they actually open and act on.",
+    readingTime: 7,
+    updated: "2026-06-20",
+    intro:
+      "Despite every new channel, email consistently delivers some of the best returns in marketing — because you own the audience and reach them directly. This guide covers how to grow a quality list and turn it into a reliable source of repeat business.",
+    sections: [
+      {
+        id: "why-email",
+        heading: "Why email still wins",
+        body: [
+          "Unlike social or search, your email list is an audience you own — no algorithm sits between you and them. That direct line, sent to people who already raised their hand, is why email routinely outperforms other channels on return per rupee.",
+        ],
+      },
+      {
+        id: "build-list",
+        heading: "Build the list the right way",
+        body: [
+          "Never buy lists — they tank deliverability and trust. Grow an opt-in list by offering something genuinely valuable in exchange for an email: a useful checklist, calculator, guide or discount.",
+          "High-converting list-building tactics:",
+        ],
+        list: [
+          "A clear lead magnet (e.g. a checklist or template) tied to your audience's problem.",
+          "Simple signup forms on high-traffic pages — ask for as little as possible.",
+          "A welcome email that delivers value immediately and sets expectations.",
+        ],
+      },
+      {
+        id: "segment",
+        heading: "Segment and personalise",
+        body: [
+          "Sending everyone the same email wastes your best asset. Group subscribers by what they care about — what they signed up for, what they've bought, how engaged they are — and tailor your sends. Relevant emails get opened; generic blasts get ignored or unsubscribed.",
+        ],
+      },
+      {
+        id: "deliverability",
+        heading: "Protect your deliverability",
+        body: [
+          "An email that lands in spam may as well not exist. Keep your list clean, make unsubscribing easy and instant, and re-engage or remove people who stop opening. Good list hygiene keeps you in the inbox and protects your sender reputation.",
+        ],
+      },
+      {
+        id: "value",
+        heading: "Lead with value, not constant selling",
+        body: [
+          "The fastest way to kill a list is to only ever sell. Mix genuinely useful content — tips, insights, stories — with your offers. When you've consistently helped, your occasional promotions land far better.",
+        ],
+      },
+    ],
+    faqs: [
+      { question: "How often should I email my list?", answer: "Consistency matters more than frequency. A reliable weekly or fortnightly email that people look forward to beats sporadic bursts. Watch your open and unsubscribe rates and adjust to what your audience responds to." },
+      { question: "What's a good open rate?", answer: "It varies by industry, but many lists see open rates somewhere around 20–35%. Focus on improving your own baseline through better subject lines, segmentation and list hygiene rather than chasing a benchmark." },
+      { question: "Do I need an expensive email platform?", answer: "Not to start. The fundamentals — a clean opt-in list, a welcome email, consistent value and easy unsubscribe — matter far more than the tool. Choose a platform that handles deliverability well and grow into its features." },
+    ],
+    related: [
+      { label: "Content Marketing Services", href: "/services/content-marketing" },
+      { label: "Free SEO Checklist", href: "/free-seo-checklist" },
+      { label: "Talk to Us", href: "/contact" },
+    ],
+    relatedGuides: ["content-marketing-strategy", "high-converting-landing-page"],
+  },
+  {
+    slug: "high-converting-landing-page",
+    title: "How to Build a High-Converting Landing Page",
+    category: "Conversion",
+    excerpt: "A landing page has one job: turn a visitor into a lead or sale. Here's the anatomy of pages that convert — and the mistakes that quietly cost you.",
+    readingTime: 6,
+    updated: "2026-06-20",
+    intro:
+      "Whether you're running ads or sending email traffic, where people land decides whether the effort pays off. A focused landing page can multiply your results from the exact same traffic. This guide breaks down what makes one convert.",
+    sections: [
+      {
+        id: "one-goal",
+        heading: "One page, one goal",
+        body: [
+          "The defining feature of a landing page is focus: it exists to drive a single action. Strip away the main navigation and competing links so there's nothing to do but the one thing you want. Every element should support that goal or be removed.",
+        ],
+      },
+      {
+        id: "headline",
+        heading: "Nail the headline and offer",
+        body: [
+          "Your headline must instantly answer \"what's in it for me?\". Lead with the outcome or benefit, matched to whatever the visitor clicked to get here — if your ad promised a free audit, the headline should reinforce exactly that. Message match builds trust and stops bounces.",
+        ],
+      },
+      {
+        id: "proof",
+        heading: "Back it up with proof",
+        body: [
+          "Claims need evidence. Place trust signals close to your call-to-action where hesitation peaks:",
+        ],
+        list: [
+          "Testimonials and real results from similar customers.",
+          "Client logos, ratings or recognisable names.",
+          "Guarantees or risk-reversal that lower perceived risk.",
+          "Clear contact details so you look real and reachable.",
+        ],
+      },
+      {
+        id: "cta",
+        heading: "Make the call-to-action obvious",
+        body: [
+          "One primary CTA, repeated, with specific copy. \"Get my free audit\" beats \"Submit\". Make the button visually prominent and remove friction in the form behind it — ask only for what you genuinely need at this stage.",
+        ],
+      },
+      {
+        id: "speed-mobile",
+        heading: "Be fast and flawless on mobile",
+        body: [
+          "Most traffic is mobile, and every second of load time costs conversions. A landing page that's slow or awkward on a phone leaks the very leads you paid to attract. Test it on a real device before you send traffic.",
+        ],
+      },
+    ],
+    faqs: [
+      { question: "How is a landing page different from a homepage?", answer: "A homepage serves many audiences and goals; a landing page serves one. It removes navigation and distractions to focus the visitor on a single action, which is why it converts campaign traffic far better than sending people to the homepage." },
+      { question: "Should each campaign have its own landing page?", answer: "Ideally yes. Matching the page to the specific ad or offer (message match) lifts conversion significantly. At minimum, group similar campaigns onto tightly themed pages rather than a generic catch-all." },
+      { question: "How do I know if my landing page is good?", answer: "Measure its conversion rate and A/B test the high-impact elements — headline, CTA, layout. Let real visitor behaviour, not opinion, tell you what works." },
+    ],
+    related: [
+      { label: "Web Design & Development", href: "/services/web-design" },
+      { label: "Free Website Audit Tool", href: "/free-website-audit" },
+      { label: "PPC & Google Ads Management", href: "/services/ppc" },
+    ],
+    relatedGuides: ["improve-website-conversion-rate", "google-ads-for-beginners"],
+  },
 ];
 
 export function getGuide(slug: string): Guide | undefined {
