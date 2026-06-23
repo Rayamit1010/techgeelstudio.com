@@ -19,6 +19,16 @@ function track(eventName: string, params?: Record<string, string | number | bool
   }
 }
 
+/** A/B test exposure — fire once when a visitor first sees an experiment variant. */
+export function trackExperimentView(experiment: string, variant: string): void {
+  track("experiment_view", { experiment, variant });
+}
+
+/** A/B test conversion — fire when a visitor acts on an experiment (e.g. clicks the tested CTA). */
+export function trackExperimentClick(experiment: string, variant: string, action = "cta_click"): void {
+  track(action, { experiment, variant });
+}
+
 /**
  * Fire a "lead" conversion to every configured ad pixel (Meta, Google Ads,
  * LinkedIn). Each branch is a safe no-op unless that pixel is loaded and its

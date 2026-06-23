@@ -3,6 +3,8 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
+import { useExperiment } from "@/components/common/Experiment";
+import { trackExperimentClick } from "@/lib/analytics";
 
 const EarthGlobe = dynamic(() => import("./EarthGlobe"), { ssr: false, loading: () => null });
 
@@ -66,6 +68,10 @@ export default function HeroSection() {
   const [displayed, setDisplayed] = useState("");
   const [typing,    setTyping]    = useState(true);
   const [isDesktop, setIsDesktop] = useState(false);
+
+  // A/B test: primary hero CTA copy (results in GA4 via experiment_view / cta_click).
+  const heroCta     = useExperiment("hero_primary_cta", ["control", "v1"]);
+  const heroCtaText = heroCta === "v1" ? "Claim My Free Audit" : "Get Free Audit";
 
   useEffect(() => {
     const check = () => setIsDesktop(window.innerWidth >= 768);
@@ -304,9 +310,13 @@ export default function HeroSection() {
           {/* CTAs */}
           <div className="hero__ctas">
             {/* Primary CTA: direct link — always works, no JS dependency */}
-            <Link href="/free-audit" className="hero__btn-primary">
+            <Link
+              href="/free-audit"
+              className="hero__btn-primary"
+              onClick={() => trackExperimentClick("hero_primary_cta", heroCta)}
+            >
               <span className="hero__btn-shimmer" />
-              Get Free Audit
+              {heroCtaText}
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
