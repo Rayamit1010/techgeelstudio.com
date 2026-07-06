@@ -32,6 +32,7 @@ const quickLinks = [
   { href: "/industries", label: "Industries We Serve" },
   { href: "/careers", label: "Careers" },
   { href: "/partners", label: "Partner Program" },
+  { href: "/portal/login", label: "Client Login 🔐" },
   { href: "/contact", label: "Contact Us" },
 ];
 

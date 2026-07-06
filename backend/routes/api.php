@@ -2,6 +2,9 @@
 
 use App\Http\Controllers\Api\AuditController;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\ClientAuthController;
+use App\Http\Controllers\Api\ClientAdminController;
+use App\Http\Controllers\Api\ClientPortalController;
 use App\Http\Controllers\Api\BlogController;
 use App\Http\Controllers\Api\TwoFactorController;
 use App\Http\Controllers\Api\ChatbotController;
@@ -75,6 +78,18 @@ Route::get('/unsubscribe',  [NewsletterController::class, 'unsubscribe'])->middl
 // AI Website Audit — public on-demand on-page audit (SSRF-guarded, tightly throttled)
 Route::post('/audit', [AuditController::class, 'analyze'])->middleware('throttle:6,1');
 
+// ── Client Portal ─────────────────────────────────────────────────────────────
+// Public login (throttled); everything else requires a client token + the
+// EnsureClient gate (an admin token can never reach these routes).
+Route::post('/client/login', [ClientAuthController::class, 'login'])->middleware('throttle:10,1');
+Route::middleware(['auth:sanctum', \App\Http\Middleware\EnsureClient::class])->prefix('client')->group(function () {
+    Route::get('/me',            [ClientAuthController::class, 'me']);
+    Route::post('/logout',       [ClientAuthController::class, 'logout']);
+    Route::get('/overview',      [ClientPortalController::class, 'overview']);
+    Route::get('/invoices',      [ClientPortalController::class, 'invoices']);
+    Route::get('/invoices/{id}', [ClientPortalController::class, 'invoice'])->where('id', '[0-9]+');
+});
+
 // Email campaign open/click tracking — public (hit from recipients' inboxes)
 Route::get('/email/track/open/{id}', [EmailTrackController::class, 'open'])->where('id', '[0-9]+')->middleware('throttle:240,1');
 Route::get('/email/track/click',     [EmailTrackController::class, 'click'])->middleware('throttle:240,1');
@@ -105,7 +120,7 @@ Route::post('/payments/webhook/stripe',   [PaymentController::class, 'stripeWebh
 // PROTECTED ROUTES (Sanctum token required)
 // =============================================
 
-Route::middleware(['auth:sanctum', \App\Http\Middleware\AuditDashboardActions::class])->group(function () {
+Route::middleware(['auth:sanctum', \App\Http\Middleware\EnsureAdmin::class, \App\Http\Middleware\AuditDashboardActions::class])->group(function () {
 
     // Auth
     Route::post('/auth/logout', [AuthController::class, 'logout']);
@@ -160,6 +175,14 @@ Route::middleware(['auth:sanctum', \App\Http\Middleware\AuditDashboardActions::c
         Route::get('/{lead}',    [LeadController::class, 'show']);
         Route::put('/{lead}',    [LeadController::class, 'update']);
         Route::delete('/{lead}', [LeadController::class, 'destroy']);
+    });
+
+    // Dashboard — Client-portal accounts (admin provisioning)
+    Route::prefix('dashboard/clients')->group(function () {
+        Route::get('/',           [ClientAdminController::class, 'index']);
+        Route::post('/',          [ClientAdminController::class, 'store']);
+        Route::put('/{client}',   [ClientAdminController::class, 'update']);
+        Route::delete('/{client}',[ClientAdminController::class, 'destroy']);
     });
 
     // Dashboard — Newsletter subscribers
