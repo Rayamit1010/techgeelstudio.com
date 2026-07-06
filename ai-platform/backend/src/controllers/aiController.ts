@@ -1,0 +1,62 @@
+import { Request, Response } from 'express';
+import { detectIntent } from '../services/aiOrchestrator';
+import { geminiService } from '../services/geminiService';
+import { openaiService } from '../services/openaiService';
+import { storageService } from '../services/storageService';
+import { v4 as uuidv4 } from 'uuid';
+import { query } from '../config/database';
+
+export const aiController = {
+  detectIntent(req: Request, res: Response): void {
+    const { message } = req.body;
+    const intent = detectIntent(message || '');
+    res.json({ intent });
+  },
+
+  listModels(_req: Request, res: Response): void {
+    res.json({
+      models: [
+        { id: 'gpt-4o', provider: 'openai', name: 'GPT-4o', description: 'Most capable OpenAI model', costPer1k: '$0.005' },
+        { id: 'gpt-4o-mini', provider: 'openai', name: 'GPT-4o Mini', description: 'Fast and affordable', costPer1k: '$0.00015' },
+        { id: 'claude-sonnet-4-5', provider: 'anthropic', name: 'Claude Sonnet', description: 'Best for coding & reasoning', costPer1k: '$0.003' },
+        { id: 'claude-haiku-4-5-20251001', provider: 'anthropic', name: 'Claude Haiku', description: 'Fast Claude model', costPer1k: '$0.00025' },
+        { id: 'gemini-1.5-pro', provider: 'gemini', name: 'Gemini 1.5 Pro', description: 'Multimodal powerhouse', costPer1k: '$0.00125' },
+        { id: 'gemini-1.5-flash', provider: 'gemini', name: 'Gemini 1.5 Flash', description: 'Fast multimodal', costPer1k: '$0.000075' },
+      ],
+    });
+  },
+
+  async generateImage(req: Request, res: Response): Promise<void> {
+    const userId = req.userId!;
+    const { prompt, style = 'photorealistic', width = 1024, height = 1024 } = req.body;
+
+    // For now use DALL-E (Gemini image gen via API is limited)
+    const imageUrl = await openaiService.generateImage(
+      `${prompt}. Style: ${style}.`,
+      '1024x1024'
+    );
+
+    // Save to DB
+    const { rows } = await query(
+      `INSERT INTO generated_images (id, user_id, prompt, style, url, width, height, model, cost_credits)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, 'dall-e-3', 10) RETURNING *`,
+      [uuidv4(), userId, prompt, style, imageUrl, width, height]
+    );
+
+    res.json({ image: rows[0] });
+  },
+
+  async analyzeImage(req: Request, res: Response): Promise<void> {
+    const { imageBase64, mimeType = 'image/jpeg', prompt = 'Describe this image in detail' } = req.body;
+    const analysis = await geminiService.analyzeImage(imageBase64, mimeType, prompt);
+    res.json({ analysis });
+  },
+
+  async listGeneratedImages(req: Request, res: Response): Promise<void> {
+    const { rows } = await query(
+      'SELECT * FROM generated_images WHERE user_id = $1 ORDER BY created_at DESC LIMIT 50',
+      [req.userId]
+    );
+    res.json({ images: rows });
+  },
+};
