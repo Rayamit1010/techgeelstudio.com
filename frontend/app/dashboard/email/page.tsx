@@ -179,6 +179,7 @@ function CampaignPanel({
   const [report, setReport] = useState<CampaignReport | null>(null);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- resetting report when there's nothing to fetch is intentional
     if (!token || campaign.sent_count <= 0) { setReport(null); return; }
     fetch(`${backend}/api/dashboard/email/${campaign.id}/report`, { headers: { Authorization: `Bearer ${token}` } })
       .then(r => (r.ok ? r.json() : null))
