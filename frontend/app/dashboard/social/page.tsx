@@ -331,7 +331,7 @@ export default function SocialMediaAiPage() {
 
       {/* ─── GENERATE TAB ───────────────────────────────────────────────── */}
       {tab === "generate" && (
-        <div style={{ display: "grid", gridTemplateColumns: "minmax(280px, 380px) 1fr", gap: "1.5rem" }}>
+        <div className="dash-compose-2col" style={{ gap: "1.5rem" }}>
           {/* Form panel */}
           <div className="card" style={{ padding: "1.5rem", height: "fit-content", position: "sticky", top: "1rem" }}>
             <h3 style={{ fontSize: "1rem", fontWeight: 700, marginBottom: "1rem" }}>Campaign Setup</h3>
@@ -370,7 +370,7 @@ export default function SocialMediaAiPage() {
             </select>
 
             <label style={labelStyle}>Platforms</label>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: ".4rem", marginBottom: "1rem" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: ".4rem", marginBottom: "1rem" }}>
               {PLATFORMS.map(p => {
                 const active = selectedPlatforms.includes(p.key);
                 return (

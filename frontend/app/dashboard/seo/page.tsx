@@ -1349,7 +1349,7 @@ export default function SeoAutopilotPage() {
                   <span className="strat-badge">{siteAnalysis.business_model.replace(/_/g, " ")}</span>
                 </div>
                 <p style={{ fontSize: "0.85rem", color: "var(--color-text-secondary)", lineHeight: 1.7, marginBottom: "1.25rem" }}>{siteAnalysis.summary}</p>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "1rem" }}>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "1rem" }}>
                   {[
                     { label: "Primary Services",   items: siteAnalysis.primary_services,   color: "#0AFF9D" },
                     { label: "Secondary Services",  items: siteAnalysis.secondary_services,  color: "#7B2FFF" },
@@ -1366,7 +1366,7 @@ export default function SeoAutopilotPage() {
                   ))}
                 </div>
               </div>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1.25rem" }}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "1.25rem" }}>
                 <div className="card" style={{ padding: "1.25rem" }}>
                   <div className="add-kw-title" style={{ marginBottom: "0.75rem" }}>Key Pages to Optimize</div>
                   {siteAnalysis.key_pages.map((p) => (
@@ -2027,7 +2027,7 @@ export default function SeoAutopilotPage() {
 
           {/* Health Score Widget */}
           {seoHealth && (
-            <div style={{ display: "grid", gridTemplateColumns: "200px 1fr", gap: "1.25rem", alignItems: "start" }}>
+            <div className="dash-sidebar-2col" style={{ gap: "1.25rem", alignItems: "start" }}>
               {/* Score circle */}
               <div className="card" style={{ textAlign: "center", padding: "1.5rem" }}>
                 <div style={{

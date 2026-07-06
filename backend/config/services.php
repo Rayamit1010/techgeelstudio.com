@@ -119,4 +119,28 @@ return [
         'property_id' => env('GOOGLE_ANALYTICS_PROPERTY_ID', ''),
     ],
 
+    // =============================================
+    // PAYMENTS — one-time. Razorpay for INR, Stripe for international.
+    // Keys are managed from the dashboard API-keys settings.
+    // =============================================
+    'razorpay' => [
+        'key_id'         => env('RAZORPAY_KEY_ID'),
+        'key_secret'     => env('RAZORPAY_KEY_SECRET'),
+        'webhook_secret' => env('RAZORPAY_WEBHOOK_SECRET'),
+    ],
+
+    'stripe' => [
+        'secret'         => env('STRIPE_SECRET_KEY'),
+        'webhook_secret' => env('STRIPE_WEBHOOK_SECRET'),
+    ],
+
+    // =============================================
+    // META — Conversions API (server-side events). pixel_id matches the
+    // browser NEXT_PUBLIC_META_PIXEL_ID; capi_token from Events Manager.
+    // =============================================
+    'meta' => [
+        'pixel_id'   => env('META_PIXEL_ID'),
+        'capi_token' => env('META_CAPI_TOKEN'),
+    ],
+
 ];

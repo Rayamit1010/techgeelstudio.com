@@ -1,6 +1,8 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
 import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
+import { useExperiment } from "@/components/common/Experiment";
+import { trackExperimentClick } from "@/lib/analytics";
 
 const SERVICES = [
   "SEO Optimization",
@@ -48,6 +50,10 @@ export default function CtaBanner() {
 
   const [form, setForm] = useState({ name: "", email: "", phone: "", service: "" });
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+
+  // A/B test: CTA-banner submit button copy (results in GA4; conversion = lead submit).
+  const ctaBtn     = useExperiment("cta_banner_cta", ["control", "v1"]);
+  const ctaBtnText = ctaBtn === "v1" ? "Book My Free Strategy Call →" : "Get My Growth Audit →";
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -109,6 +115,7 @@ export default function CtaBanner() {
       if (res.ok) {
         setStatus("success");
         setForm({ name: "", email: "", phone: "", service: "" });
+        trackExperimentClick("cta_banner_cta", ctaBtn, "lead_submit");
       } else {
         setStatus("error");
       }
@@ -245,6 +252,7 @@ export default function CtaBanner() {
                   </span>
                   <select
                     className="cf-input cf-select"
+                    aria-label="Select a service"
                     value={form.service}
                     onChange={(e) => setForm({ ...form, service: e.target.value })}
                   >
@@ -272,7 +280,7 @@ export default function CtaBanner() {
                     Submitting...
                   </span>
                 ) : (
-                  <>Get My Growth Audit →</>
+                  <>{ctaBtnText}</>
                 )}
               </button>
 
@@ -287,7 +295,7 @@ export default function CtaBanner() {
       <style>{`
         .cta-banner {
           position: relative;
-          padding: 7rem 0;
+          padding: clamp(64px, 9vw, 112px) 0;
           background: linear-gradient(135deg, #050510 0%, #0D0525 50%, #050510 100%);
           overflow: hidden;
         }

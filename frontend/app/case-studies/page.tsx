@@ -3,7 +3,7 @@ import CaseStudiesClient from "./CaseStudiesClient";
 import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 
 export const metadata: Metadata = {
-  title: "Case Studies | TechGeekStudio — Real Results, Real Clients",
+  title: "Case Studies | Real Results, Real Clients",
   description: "Explore how TechGeekStudio helped businesses achieve 3–8× growth through AI-powered SEO, PPC, automation, and web development.",
   alternates: { canonical: "https://techgeekstudio.com/case-studies" },
   openGraph: {

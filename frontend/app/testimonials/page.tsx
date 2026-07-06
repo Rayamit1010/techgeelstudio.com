@@ -3,7 +3,7 @@ import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 import TestimonialsClient from "./TestimonialsClient";
 
 export const metadata: Metadata = {
-  title: "Client Testimonials | TechGeekStudio — What Our Clients Say",
+  title: "Client Testimonials | What Our Clients Say",
   description: "Read what 500+ satisfied clients say about TechGeekStudio's digital marketing, AI automation, and web development services. Real reviews, real results.",
   alternates: { canonical: "https://techgeekstudio.com/testimonials" },
   openGraph: {

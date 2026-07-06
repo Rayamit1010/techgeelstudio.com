@@ -161,12 +161,12 @@ export default function CareersClient() {
       </section>
 
       <style>{`
-        .car-hero { padding: 100px 0 60px; background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-dark) 100%); }
+        .car-hero { padding: clamp(80px, 10vw, 100px) 0 clamp(40px, 6vw, 60px); background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-dark) 100%); }
         .car-hero h1 { font-size: clamp(2rem, 4vw, 3.2rem); margin: 0.75rem 0 1.25rem; max-width: 760px; line-height: 1.15; }
         .car-hero__sub { font-size: 1.05rem; color: var(--color-text-secondary); max-width: 560px; line-height: 1.7; margin-bottom: 2rem; }
         .car-hero__badges { display: flex; flex-wrap: wrap; gap: 0.75rem; }
         .car-hero__badges span { font-size: 0.85rem; font-weight: 600; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 6px 16px; color: var(--color-text-secondary); }
-        .car-perks-section { padding: 80px 0 60px; }
+        .car-perks-section { padding: clamp(56px, 8vw, 80px) 0 clamp(40px, 6vw, 60px); }
         .car-section-title { font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 2.5rem; }
         .car-perks-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
         @media (max-width: 760px) { .car-perks-grid { grid-template-columns: repeat(2, 1fr); } }

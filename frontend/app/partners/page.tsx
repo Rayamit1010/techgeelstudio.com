@@ -3,7 +3,7 @@ import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 import PartnersClient from "./PartnersClient";
 
 export const metadata: Metadata = {
-  title: "Our Partners | TechGeekStudio — Technology & Agency Partners",
+  title: "Our Partners | Technology & Agency Partners",
   description: "TechGeekStudio partners with leading technology platforms, tools, and agencies to deliver best-in-class digital marketing and AI solutions.",
   alternates: { canonical: "https://techgeekstudio.com/partners" },
   openGraph: {

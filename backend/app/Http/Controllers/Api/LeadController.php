@@ -61,7 +61,7 @@ class LeadController extends Controller
         $referer = $request->header('Referer', '');
         $referer = filter_var($referer, FILTER_SANITIZE_URL) ?: '';
         $data['source_page'] = substr($referer, 0, 500);
-        $data['source_type'] = in_array($request->input('source_type'), ['contact_form','chatbot','audit_form','free_audit','whatsapp','referral','landing_page','organic','seo_checklist','lead_magnet'])
+        $data['source_type'] = in_array($request->input('source_type'), ['contact_form','chatbot','audit_form','free_audit','whatsapp','referral','landing_page','organic','seo_checklist','lead_magnet','ppc_budget_template','website_audit'])
             ? $request->input('source_type')
             : 'contact_form';
         $data['status']      = 'new';
@@ -105,7 +105,7 @@ class LeadController extends Controller
         // Lead-magnet downloaders get an instant welcome email that re-delivers the asset.
         // We tag the lead so the generic LeadNurtureAgent doesn't also send a follow-up;
         // the FollowUpSequencerAgent still runs its D+1..D+30 drip on top of this.
-        if (in_array($lead->source_type, ['seo_checklist', 'lead_magnet'], true)) {
+        if (in_array($lead->source_type, ['seo_checklist', 'lead_magnet', 'ppc_budget_template'], true)) {
             try {
                 $this->sendLeadMagnetWelcome($lead);
                 $lead->update([
@@ -117,6 +117,23 @@ class LeadController extends Controller
                     'error'   => $e->getMessage(),
                 ]);
             }
+        }
+
+        // Server-side Meta "Lead" conversion (no-ops unless CAPI is configured).
+        try {
+            app(\App\Services\MetaCapiService::class)->track('Lead', [
+                'email'            => $lead->email,
+                'phone'            => $lead->phone,
+                'ip'               => $request->ip(),
+                'user_agent'       => $request->userAgent(),
+                'event_source_url' => $lead->source_page ?? null,
+                'custom_data'      => ['content_name' => $lead->service_interest ?? 'lead'],
+            ]);
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::warning('Meta CAPI lead failed', [
+                'lead_id' => $lead->id,
+                'error'   => $e->getMessage(),
+            ]);
         }
 
         return response()->json([
@@ -140,6 +157,10 @@ class LeadController extends Controller
             'seo_checklist' => [
                 'label' => 'the 50-Point SEO Audit Checklist',
                 'url'   => 'https://techgeekstudio.com/resources/seo-audit-checklist.pdf',
+            ],
+            'ppc_budget_template' => [
+                'label' => 'your PPC Budget Calculator & Plan',
+                'url'   => 'https://techgeekstudio.com/free-ppc-budget-template',
             ],
         ];
         $asset = $assets[$lead->source_type] ?? [
@@ -180,9 +201,9 @@ class LeadController extends Controller
 </div></body></html>
 HTML;
 
-        Mail::html($html, function ($mail) use ($lead) {
+        Mail::html($html, function ($mail) use ($lead, $assetLabel) {
             $mail->to($lead->email, $lead->name)
-                 ->subject('Your free SEO Audit Checklist — TechGeekStudio')
+                 ->subject('Here is ' . $assetLabel . ' — TechGeekStudio')
                  ->from(config('mail.from.address', 'hello@techgeekstudio.com'), 'TechGeekStudio');
         });
     }

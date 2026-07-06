@@ -3,7 +3,7 @@ import PricingClient from "./PricingClient";
 import FAQSection from "@/components/sections/FAQSection";
 
 export const metadata: Metadata = {
-  title: "Pricing Plans | Digital Marketing Packages from ₹25,000/mo | TechGeekStudio",
+  title: "Pricing Plans | Digital Marketing Packages",
   description: "Transparent digital marketing pricing — Starter at ₹25K, Growth at ₹55K, Scale at ₹1.2L/month. No hidden fees, no lock-in. See what's included in each plan.",
   alternates: { canonical: "https://techgeekstudio.com/pricing" },
   openGraph: {

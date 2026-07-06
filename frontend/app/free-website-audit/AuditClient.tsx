@@ -1,0 +1,209 @@
+"use client";
+import { useState } from "react";
+
+interface Check { category: string; label: string; status: "pass" | "warn" | "fail"; detail: string }
+interface Report {
+  url: string; score: number; grade: string;
+  counts: { pass: number; warn: number; fail: number };
+  checks: Check[]; title: string; summary: string;
+}
+
+const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "";
+const FREE_CHECKS = 3;
+
+const STATUS_META: Record<Check["status"], { color: string; bg: string; icon: string }> = {
+  pass: { color: "#0AFF9D", bg: "rgba(10,255,157,0.1)", icon: "✓" },
+  warn: { color: "#FFB800", bg: "rgba(255,184,0,0.1)", icon: "!" },
+  fail: { color: "#FF3CAC", bg: "rgba(255,60,172,0.1)", icon: "✕" },
+};
+
+function gradeColor(score: number) {
+  if (score >= 75) return "#0AFF9D";
+  if (score >= 50) return "#FFB800";
+  return "#FF3CAC";
+}
+
+export default function AuditClient() {
+  const [url, setUrl] = useState("");
+  const [phase, setPhase] = useState<"idle" | "loading" | "done">("idle");
+  const [report, setReport] = useState<Report | null>(null);
+  const [error, setError] = useState("");
+
+  const [unlocked, setUnlocked] = useState(false);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+
+  const runAudit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!url.trim()) return;
+    setPhase("loading"); setError(""); setReport(null); setUnlocked(false);
+    try {
+      const res = await fetch(`${BACKEND}/api/audit`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url: url.trim() }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data?.message || "Something went wrong. Please try another URL.");
+        setPhase("idle");
+        return;
+      }
+      setReport(data);
+      setPhase("done");
+    } catch {
+      setError("We couldn't reach the audit service. Please try again in a moment.");
+      setPhase("idle");
+    }
+  };
+
+  const unlock = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email.includes("@") || !name.trim() || !report) return;
+    setSubmitting(true);
+    try {
+      await fetch(`${BACKEND}/api/leads`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          source_type: "website_audit",
+          message: `Requested full website audit for ${report.url} (score ${report.score}/100).`,
+        }),
+      });
+    } catch {
+      /* even if lead capture hiccups, don't block the user from their report */
+    } finally {
+      setUnlocked(true);
+      setSubmitting(false);
+    }
+  };
+
+  const visibleChecks = report ? (unlocked ? report.checks : report.checks.slice(0, FREE_CHECKS)) : [];
+  const hiddenCount = report ? report.checks.length - FREE_CHECKS : 0;
+
+  return (
+    <main className="aud-wrap">
+      <header className="aud-hero">
+        <span className="aud-badge">⚡ Free · Instant · AI-Powered</span>
+        <h1>Free <span className="aud-grad">AI Website Audit</span></h1>
+        <p className="aud-sub">Paste any website URL and get an instant SEO health score with a prioritised list of fixes — in seconds.</p>
+
+        <form onSubmit={runAudit} className="aud-form">
+          <input
+            type="text"
+            inputMode="url"
+            placeholder="yourwebsite.com"
+            value={url}
+            onChange={(e) => setUrl(e.target.value)}
+            className="aud-input"
+            aria-label="Website URL to audit"
+          />
+          <button type="submit" className="aud-btn" disabled={phase === "loading"}>
+            {phase === "loading" ? "Analyzing…" : "Audit my site →"}
+          </button>
+        </form>
+        {error && <p className="aud-error">{error}</p>}
+        {phase === "loading" && <p className="aud-hint">Fetching your page and running checks…</p>}
+      </header>
+
+      {report && phase === "done" && (
+        <section className="aud-report">
+          {/* Score */}
+          <div className="aud-scorecard">
+            <div className="aud-score-ring" style={{ borderColor: gradeColor(report.score) }}>
+              <div className="aud-score-num" style={{ color: gradeColor(report.score) }}>{report.score}</div>
+              <div className="aud-score-grade">Grade {report.grade}</div>
+            </div>
+            <div className="aud-score-meta">
+              <p className="aud-score-url">{report.url}</p>
+              <div className="aud-counts">
+                <span style={{ color: "#0AFF9D" }}>✓ {report.counts.pass} passed</span>
+                <span style={{ color: "#FFB800" }}>! {report.counts.warn} to improve</span>
+                <span style={{ color: "#FF3CAC" }}>✕ {report.counts.fail} critical</span>
+              </div>
+              <p className="aud-summary">{report.summary}</p>
+            </div>
+          </div>
+
+          {/* Checks */}
+          <div className="aud-checks">
+            {visibleChecks.map((c, i) => {
+              const m = STATUS_META[c.status];
+              return (
+                <div key={i} className="aud-check" style={{ borderColor: `${m.color}33` }}>
+                  <span className="aud-check-icon" style={{ color: m.color, background: m.bg }}>{m.icon}</span>
+                  <div>
+                    <div className="aud-check-label">{c.label} <span className="aud-check-cat">{c.category}</span></div>
+                    <div className="aud-check-detail">{c.detail}</div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Gate */}
+          {!unlocked && hiddenCount > 0 && (
+            <div className="aud-gate">
+              <h3>Unlock your full report</h3>
+              <p>See all {report.checks.length} checks and exactly how to fix the {hiddenCount} hidden items. We&apos;ll email you a copy.</p>
+              <form onSubmit={unlock} className="aud-gate-form">
+                <input type="text" placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)} required className="aud-input" aria-label="Your name" />
+                <input type="email" placeholder="you@company.com" value={email} onChange={(e) => setEmail(e.target.value)} required className="aud-input" aria-label="Your email" />
+                <button type="submit" className="aud-btn" disabled={submitting}>{submitting ? "Unlocking…" : "Unlock full report →"}</button>
+              </form>
+              <p className="aud-privacy">🔒 No spam. Unsubscribe anytime.</p>
+            </div>
+          )}
+
+          {/* CTA after unlock */}
+          {unlocked && (
+            <div className="aud-cta">
+              <h3>Want us to fix these for you?</h3>
+              <p>Our team can implement every fix above and turn your site into a lead-generating machine.</p>
+              <a href="/contact" className="aud-btn">Get a free strategy call →</a>
+            </div>
+          )}
+        </section>
+      )}
+
+      <style>{`
+        .aud-wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; color: var(--color-text-primary); }
+        .aud-hero { text-align: center; padding: 1.5rem 0 1rem; }
+        .aud-badge { display: inline-block; background: rgba(10,255,157,0.1); color: #0AFF9D; border: 1px solid rgba(10,255,157,0.25); border-radius: 100px; padding: 0.3rem 0.9rem; font-size: 0.78rem; font-weight: 700; margin-bottom: 1rem; }
+        .aud-hero h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 0.75rem; }
+        .aud-grad { background: linear-gradient(135deg, #7B2FFF, #0AFF9D); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .aud-sub { font-size: clamp(1rem, 2vw, 1.15rem); color: var(--color-text-secondary); max-width: 600px; margin: 0 auto 1.75rem; line-height: 1.6; }
+        .aud-form { display: flex; gap: 0.6rem; max-width: 560px; margin: 0 auto; flex-wrap: wrap; }
+        .aud-input { flex: 1; min-width: 200px; background: rgba(255,255,255,0.05); border: 1px solid var(--color-border, rgba(255,255,255,0.15)); border-radius: 10px; padding: 0.85rem 1rem; color: var(--color-text-primary); font-size: 0.95rem; outline: none; }
+        .aud-input:focus { border-color: #7B2FFF; }
+        .aud-btn { background: linear-gradient(135deg, #7B2FFF, #0AFF9D); color: #fff; border: none; border-radius: 10px; padding: 0.85rem 1.5rem; font-weight: 700; font-size: 0.95rem; cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-block; }
+        .aud-btn:disabled { opacity: 0.6; cursor: default; }
+        .aud-error { color: #FF3CAC; font-size: 0.88rem; margin: 1rem auto 0; max-width: 560px; }
+        .aud-hint { color: var(--color-text-muted); font-size: 0.85rem; margin-top: 1rem; }
+        .aud-report { margin-top: 2.5rem; }
+        .aud-scorecard { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; background: var(--color-bg-card, rgba(255,255,255,0.03)); border: 1px solid var(--color-border, rgba(255,255,255,0.08)); border-radius: 16px; padding: 1.5rem; margin-bottom: 1.5rem; }
+        .aud-score-ring { flex-shrink: 0; width: 110px; height: 110px; border-radius: 50%; border: 5px solid; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .aud-score-num { font-size: 2.4rem; font-weight: 800; line-height: 1; }
+        .aud-score-grade { font-size: 0.72rem; color: var(--color-text-secondary); margin-top: 0.2rem; }
+        .aud-score-meta { flex: 1; min-width: 240px; }
+        .aud-score-url { font-weight: 700; word-break: break-all; margin: 0 0 0.5rem; }
+        .aud-counts { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.75rem; }
+        .aud-summary { font-size: 0.9rem; line-height: 1.6; color: var(--color-text-secondary); margin: 0; }
+        .aud-checks { display: grid; gap: 0.6rem; }
+        .aud-check { display: flex; gap: 0.85rem; align-items: flex-start; background: var(--color-bg-card, rgba(255,255,255,0.03)); border: 1px solid; border-radius: 12px; padding: 0.9rem 1rem; }
+        .aud-check-icon { flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; }
+        .aud-check-label { font-weight: 600; font-size: 0.92rem; }
+        .aud-check-cat { font-size: 0.68rem; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-left: 0.4rem; }
+        .aud-check-detail { font-size: 0.83rem; color: var(--color-text-secondary); line-height: 1.55; margin-top: 0.2rem; }
+        .aud-gate, .aud-cta { text-align: center; margin-top: 1.5rem; background: linear-gradient(135deg, rgba(123,47,255,0.1), rgba(10,255,157,0.06)); border: 1px solid rgba(123,47,255,0.25); border-radius: 16px; padding: 1.75rem 1.5rem; }
+        .aud-gate h3, .aud-cta h3 { font-size: 1.25rem; margin: 0 0 0.5rem; }
+        .aud-gate p, .aud-cta p { font-size: 0.9rem; color: var(--color-text-secondary); margin: 0 0 1.25rem; }
+        .aud-gate-form { display: flex; gap: 0.6rem; max-width: 520px; margin: 0 auto; flex-wrap: wrap; }
+        .aud-privacy { font-size: 0.75rem; color: var(--color-text-muted); margin: 0.9rem 0 0; }
+      `}</style>
+    </main>
+  );
+}

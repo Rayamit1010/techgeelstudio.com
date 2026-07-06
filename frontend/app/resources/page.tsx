@@ -3,7 +3,7 @@ import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 import ResourcesClient from "./ResourcesClient";
 
 export const metadata: Metadata = {
-  title: "Free Resources | TechGeekStudio — Guides, Templates & Tools",
+  title: "Free Resources | Guides, Templates & Tools",
   description: "Free digital marketing guides, SEO checklists, PPC templates, AI automation playbooks, and growth frameworks from TechGeekStudio's expert team.",
   alternates: { canonical: "https://techgeekstudio.com/resources" },
   openGraph: {

@@ -80,8 +80,13 @@ class SettingsController extends Controller
         // ── Payments ──────────────────────────────────────────────────────────
         'RAZORPAY_KEY_ID',
         'RAZORPAY_KEY_SECRET',
+        'RAZORPAY_WEBHOOK_SECRET',
         'STRIPE_SECRET_KEY',
         'STRIPE_WEBHOOK_SECRET',
+
+        // ── Marketing / Conversions API ───────────────────────────────────────
+        'META_PIXEL_ID',
+        'META_CAPI_TOKEN',
 
         // ── Security / CAPTCHA ────────────────────────────────────────────────
         'CLOUDFLARE_TURNSTILE_SITE_KEY',

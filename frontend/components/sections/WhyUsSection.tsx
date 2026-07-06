@@ -219,7 +219,7 @@ export default function WhyUsSection() {
                 {adv.icon}
               </div>
               <div className="why-card-content">
-                <h4 className="why-card-title">{adv.title}</h4>
+                <h3 className="why-card-title">{adv.title}</h3>
                 <p className="why-card-desc">{adv.desc}</p>
               </div>
               {/* Hover accent border left */}

@@ -4,7 +4,7 @@ import FAQSection from "@/components/sections/FAQSection";
 import { serviceProofContent } from "@/lib/proof-data";
 
 export const metadata: Metadata = {
-  title: "Local SEO Services India | Rank on Google Maps & Near Me Searches",
+  title: "Local SEO Services India | Rank on Google Maps",
   description: "Local SEO services that get your business ranking on Google Maps, Google My Business, and 'near me' searches across India. More walk-ins, more calls, more bookings.",
   alternates: { canonical: "https://techgeekstudio.com/services/local-seo" },
   keywords: "local seo services india, local seo agency india, google my business optimization india, local search optimization, near me seo india",

@@ -233,8 +233,9 @@ const CATEGORIES: Category[] = [
         desc: "Accept payments on invoices — Indian payment gateway",
         docs: "https://dashboard.razorpay.com/app/keys",
         fields: [
-          { key: "RAZORPAY_KEY_ID",     label: "Key ID",     placeholder: "rzp_live_•••", secret: false },
-          { key: "RAZORPAY_KEY_SECRET", label: "Key Secret", placeholder: "•••",          secret: true  },
+          { key: "RAZORPAY_KEY_ID",         label: "Key ID",         placeholder: "rzp_live_•••", secret: false },
+          { key: "RAZORPAY_KEY_SECRET",     label: "Key Secret",     placeholder: "•••",          secret: true  },
+          { key: "RAZORPAY_WEBHOOK_SECRET", label: "Webhook Secret", placeholder: "•••",          secret: true  },
         ],
       },
       {
@@ -244,6 +245,21 @@ const CATEGORIES: Category[] = [
         fields: [
           { key: "STRIPE_SECRET_KEY",      label: "Secret Key",      placeholder: "sk_live_•••",  secret: true },
           { key: "STRIPE_WEBHOOK_SECRET",  label: "Webhook Secret",  placeholder: "whsec_•••",    secret: true },
+        ],
+      },
+    ],
+  },
+  {
+    label: "📣 Marketing & Tracking",
+    color: "#1877F2",
+    integrations: [
+      {
+        id: "meta-capi", name: "Meta Conversions API", icon: "📣",
+        desc: "Server-side Lead & Purchase events to Meta (Facebook/Instagram)",
+        docs: "https://www.facebook.com/events_manager2/",
+        fields: [
+          { key: "META_PIXEL_ID",   label: "Pixel ID",              placeholder: "1234567890", secret: false },
+          { key: "META_CAPI_TOKEN", label: "Conversions API Token", placeholder: "•••",        secret: true  },
         ],
       },
     ],
@@ -637,7 +653,7 @@ function AddCustomKey({
       borderRadius: 12, padding: "18px 20px", display: "flex", flexDirection: "column", gap: 12,
     }}>
       <div style={{ fontWeight: 700, fontSize: 14, color: "#ccc" }}>➕ Add Custom Key</div>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 12 }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
           <label style={{ fontSize: 11, fontWeight: 600, color: "#888" }}>Key Name (ENV format)</label>
           <input

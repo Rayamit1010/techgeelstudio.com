@@ -3,19 +3,23 @@
 namespace App\Agents;
 
 use App\Models\Blog;
+use App\Models\EmailCampaign;
+use App\Models\Lead;
 use App\Services\AiProviderService;
-use App\Services\HumanToneContentService;
-use Illuminate\Support\Facades\Mail;
 
 /**
  * NewsletterComposerAgent — AGENT-07
  *
- * Runs weekly (Monday mornings). Composes an email newsletter from the latest
- * published blog posts, stores an HTML draft, and optionally auto-sends it.
+ * Runs weekly (Monday mornings). Composes an AI-written newsletter from the
+ * latest published blog posts and creates an EmailCampaign targeting the
+ * 'newsletter' segment. The hardened ProcessEmailCampaigns cron then handles
+ * batched, unsubscribe-aware delivery (replacing the {{unsubscribe}} token per
+ * recipient) — a single sending path for all outbound email.
  *
  * Config keys:
- *   auto_send         — immediately dispatch (default: false = save as draft)
- *   recipient_list    — comma-separated emails (default: internal report email)
+ *   auto_send         — true: queue for immediate send to subscribers.
+ *                       false (default): create a draft in the dashboard for
+ *                       one-click human review & send.
  *   blogs_to_feature  — number of blogs to include (default: 3)
  *   newsletter_name   — newsletter title for branding (default: "Growth Dispatch")
  */
@@ -26,7 +30,6 @@ class NewsletterComposerAgent extends BaseAgent
     protected function run(): AgentResult
     {
         $autoSend       = (bool) $this->cfg('auto_send', false);
-        $recipientList  = $this->cfg('recipient_list', config('mail.from.address', 'hello@techgeekstudio.com'));
         $blogsToFeature = (int)  $this->cfg('blogs_to_feature', 3);
         $newsletterName = $this->cfg('newsletter_name', 'Growth Dispatch');
 
@@ -56,39 +59,52 @@ class NewsletterComposerAgent extends BaseAgent
 
         $ai   = app(AiProviderService::class);
         $html = $this->composeNewsletter($ai, $blogs, $newsletterName);
+        $week = now()->format('d M Y');
 
-        if ($autoSend) {
-            $recipients = array_filter(array_map('trim', explode(',', $recipientList)));
-            $week       = now()->format('d M Y');
+        // How many opted-in subscribers will this reach?
+        $subscriberCount = Lead::where('source_type', 'newsletter')
+            ->whereNull('unsubscribed_at')
+            ->whereNotNull('email')
+            ->count();
 
-            try {
-                foreach ($recipients as $email) {
-                    Mail::html($html, function ($mail) use ($email, $newsletterName, $week) {
-                        $mail->to($email)
-                             ->subject("{$newsletterName} — Week of {$week}")
-                             ->from(config('mail.from.address', 'hello@techgeekstudio.com'), 'TechGeekStudio');
-                    });
-                }
-                $this->info('Newsletter sent', ['recipients' => count($recipients), 'blogs' => $blogs->count()]);
-                return AgentResult::success(
-                    "Newsletter sent to " . count($recipients) . " recipient(s) featuring {$blogs->count()} articles",
-                    ['recipients' => count($recipients), 'blogs' => $blogs->count()]
-                );
-            } catch (\Throwable $e) {
-                return AgentResult::failure('Newsletter send failed: ' . $e->getMessage());
-            }
+        // Compose into an EmailCampaign and let ProcessEmailCampaigns deliver it
+        // (batched, throttled, unsubscribe-aware, {{unsubscribe}} token replaced
+        // per recipient). Never auto-queue an empty send — fall back to a draft.
+        $willQueue = $autoSend && $subscriberCount > 0;
+
+        $campaign = EmailCampaign::create([
+            'name'       => "{$newsletterName} — Week of {$week}",
+            'subject'    => "{$newsletterName} — Week of {$week}",
+            'html_body'  => $html,
+            'segment'    => 'newsletter',
+            'status'     => $willQueue ? 'queued' : 'draft',
+            'sent_count' => 0,
+        ]);
+
+        if ($willQueue) {
+            $this->success('Newsletter queued for subscribers', [
+                'campaign_id' => $campaign->id,
+                'subscribers' => $subscriberCount,
+                'blogs'       => $blogs->count(),
+            ]);
+            return AgentResult::success(
+                "Newsletter queued (#{$campaign->id}) to ~{$subscriberCount} subscriber(s), featuring {$blogs->count()} articles",
+                ['campaign_id' => $campaign->id, 'subscribers' => $subscriberCount, 'mode' => 'queued']
+            );
         }
 
-        // Draft mode — store HTML in a log for human review
-        $this->success('Newsletter draft composed', [
-            'blogs'         => $blogs->count(),
-            'blog_titles'   => $blogs->pluck('title')->toArray(),
-            'preview_chars' => strlen($html),
+        $reason = $subscriberCount === 0 ? 'no subscribers yet' : 'auto_send=false';
+        $this->success('Newsletter draft created', [
+            'campaign_id' => $campaign->id,
+            'subscribers' => $subscriberCount,
+            'blogs'       => $blogs->count(),
+            'blog_titles' => $blogs->pluck('title')->toArray(),
         ]);
 
         return AgentResult::success(
-            "Newsletter draft composed with {$blogs->count()} articles (auto_send=false, review in logs)",
-            ['blogs' => $blogs->count(), 'mode' => 'draft']
+            "Newsletter draft #{$campaign->id} created ({$reason}) — review & send from the dashboard. "
+            . "{$blogs->count()} articles, ~{$subscriberCount} subscriber(s)",
+            ['campaign_id' => $campaign->id, 'mode' => 'draft']
         );
     }
 
@@ -185,7 +201,7 @@ CARD;
     <p style="color:#444;font-size:.73rem;">
       TechGeekStudio · Mumbai, India ·
       <a href="https://techgeekstudio.com" style="color:#0AFF9D">techgeekstudio.com</a><br>
-      <a href="https://techgeekstudio.com/unsubscribe" style="color:#444">Unsubscribe</a> ·
+      <a href="{{unsubscribe}}" style="color:#444">Unsubscribe</a> ·
       <a href="https://techgeekstudio.com/blog" style="color:#444">All Articles</a>
     </p>
   </div>

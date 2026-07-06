@@ -124,10 +124,10 @@ export default function PartnersClient() {
       </section>
 
       <style>{`
-        .pt-hero { padding: 100px 0 60px; background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-dark) 100%); }
+        .pt-hero { padding: clamp(80px, 10vw, 100px) 0 clamp(40px, 6vw, 60px); background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-dark) 100%); }
         .pt-hero h1 { font-size: clamp(2rem, 3.5vw, 3rem); margin: 0.75rem 0 1.25rem; max-width: 720px; line-height: 1.15; }
         .pt-hero__sub { font-size: 1.05rem; color: var(--color-text-secondary); max-width: 560px; line-height: 1.7; }
-        .pt-grid-section { padding: 80px 0; }
+        .pt-grid-section { padding: clamp(56px, 8vw, 80px) 0; }
         .pt-group { margin-bottom: 3.5rem; }
         .pt-group__title { font-size: 1rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-secondary); border-left: 3px solid; padding-left: 12px; margin-bottom: 1.5rem; }
         .pt-items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }

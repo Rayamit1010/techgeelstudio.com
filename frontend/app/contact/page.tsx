@@ -4,7 +4,7 @@ import FAQSection from "@/components/sections/FAQSection";
 import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 
 export const metadata: Metadata = {
-  title: "Contact TechGeekStudio | Free SEO Audit & Growth Consultation",
+  title: "Contact Us | Free SEO Audit & Consultation",
   description: "Talk to our team about your SEO, paid media, or AI automation goals. Get a free site audit and 30-minute strategy call — no commitment required.",
   alternates: { canonical: "https://techgeekstudio.com/contact" },
   openGraph: {

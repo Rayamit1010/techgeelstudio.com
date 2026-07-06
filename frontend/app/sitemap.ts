@@ -3,6 +3,8 @@ export const dynamic = "force-static";
 import type { MetadataRoute } from "next";
 import { getAllCitySlugs } from "@/lib/location-data";
 import { getAllIndustrySlugs } from "@/lib/industry-data";
+import { getAllProgParams } from "@/lib/programmatic-data";
+import { getAllGuideSlugs } from "@/lib/guides-data";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://techgeekstudio.com";
 const API_BASE_URL = process.env.NEXT_PUBLIC_BACKEND_URL || SITE_URL;
@@ -96,6 +98,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // New pages (May 2026)
     { url: `${SITE_URL}/free-audit`,    lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/free-seo-checklist`, lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.85 },
+    { url: `${SITE_URL}/free-ppc-budget-template`, lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.85 },
+    { url: `${SITE_URL}/free-website-audit`, lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/guides`, lastModified: STATIC_DATES.newPages, changeFrequency: "weekly", priority: 0.85 },
     { url: `${SITE_URL}/case-studies`,  lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.85 },
     { url: `${SITE_URL}/industries`,    lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/testimonials`,  lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.75 },
@@ -133,6 +138,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: STATIC_DATES.newPages,
     changeFrequency: "monthly" as const,
     priority: 0.75,
+  }));
+
+  // ── Content hub guides ───────────────────────────────────────────────────
+  const guidePages: MetadataRoute.Sitemap = getAllGuideSlugs().map((slug) => ({
+    url: `${SITE_URL}/guides/${slug}`,
+    lastModified: STATIC_DATES.newPages,
+    changeFrequency: "monthly" as const,
+    priority: 0.75,
+  }));
+
+  // ── Programmatic service × city pages ────────────────────────────────────
+  const serviceCityPages: MetadataRoute.Sitemap = getAllProgParams().map(({ service, city }) => ({
+    url: `${SITE_URL}/services/${service}/${city}`,
+    lastModified: STATIC_DATES.services,
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
   }));
 
   // ── Blog posts (dynamic, from API) ───────────────────────────────────────
@@ -187,6 +208,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...servicePages,
     ...locationPages,
     ...industryPages,
+    ...guidePages,
+    ...serviceCityPages,
     ...blogPages,
     ...portfolioPages,
   ];

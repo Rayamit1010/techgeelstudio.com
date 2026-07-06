@@ -4,7 +4,7 @@ import CtaBanner from "@/components/sections/CtaBanner";
 import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 
 export const metadata: Metadata = {
-  title: "Digital Marketing Agency Locations | India & Global | TechGeekStudio",
+  title: "Digital Marketing Agency Locations",
   description: "TechGeekStudio serves clients across Mumbai, Delhi, Noida, Bangalore, Dubai, New York, Singapore, and 10+ more cities. Find your local digital marketing expert.",
   keywords: ["digital marketing agency locations", "digital marketing India", "digital marketing Dubai", "digital marketing London", "digital marketing New York"],
   alternates: { canonical: "https://techgeekstudio.com/locations" },

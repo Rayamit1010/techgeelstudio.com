@@ -3,6 +3,8 @@ import { useState, useRef } from "react";
 import Link from "next/link";
 import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
 import CtaBanner from "@/components/sections/CtaBanner";
+import { useExperiment } from "@/components/common/Experiment";
+import { trackExperimentClick } from "@/lib/analytics";
 
 type BillingCycle = "monthly" | "annual";
 
@@ -135,7 +137,7 @@ function ROICalculator() {
             padding: "2.5rem",
           }}
         >
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "2rem", marginBottom: "2.5rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "2rem", marginBottom: "2.5rem" }}>
             <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
               <label style={{ fontSize: "0.8rem", fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase", color: "var(--color-text-secondary)" }}>
                 Current Monthly Revenue
@@ -210,7 +212,7 @@ function ROICalculator() {
             </div>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "1.5rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1.5rem" }}>
             <div
               style={{
                 background: "rgba(255,255,255,0.04)",
@@ -291,6 +293,10 @@ export default function PricingClient() {
   const [billing, setBilling] = useState<BillingCycle>("monthly");
   const heroRef = useRef<HTMLElement>(null);
   const plansRef = useRef<HTMLElement>(null);
+
+  // A/B test: pricing plan CTA copy (results in GA4).
+  const pricingCta     = useExperiment("pricing_cta", ["control", "v1"]);
+  const pricingCtaText = pricingCta === "v1" ? "Start Free Consultation →" : "Get Started →";
 
   useGSAPWithRef(
     () => {
@@ -404,7 +410,7 @@ export default function PricingClient() {
 
       <section className="section-padding" style={{ background: "var(--color-bg)" }} ref={plansRef}>
         <div className="container">
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "1.5rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1.5rem" }}>
             {plans.map((plan) => (
               <div
                 key={plan.name}
@@ -481,6 +487,7 @@ export default function PricingClient() {
                 </div>
                 <Link
                   href="/contact"
+                  onClick={() => trackExperimentClick("pricing_cta", pricingCta)}
                   style={{
                     width: "100%",
                     textAlign: "center",
@@ -496,7 +503,7 @@ export default function PricingClient() {
                     transition: "all 0.2s",
                   }}
                 >
-                  Get Started →
+                  {pricingCtaText}
                 </Link>
               </div>
             ))}

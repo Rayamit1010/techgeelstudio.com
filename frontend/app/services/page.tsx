@@ -4,7 +4,7 @@ import CtaBanner from "@/components/sections/CtaBanner";
 import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 
 export const metadata: Metadata = {
-  title: "Digital Marketing Services India | SEO, PPC & AI | TechGeekStudio",
+  title: "Digital Marketing Services | SEO, PPC & AI",
   description: "Explore full-stack digital marketing services — SEO, Google Ads, social media, content, AI automation, and web design. Built for Indian businesses ready to scale.",
   alternates: { canonical: "https://techgeekstudio.com/services" },
   openGraph: {

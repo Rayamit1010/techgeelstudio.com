@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getCityData, getAllCitySlugs } from "@/lib/location-data";
+import { PROG_SERVICES } from "@/lib/programmatic-data";
 import FAQSection from "@/components/sections/FAQSection";
 import CtaBanner from "@/components/sections/CtaBanner";
 
@@ -433,6 +434,38 @@ export default async function LocationPage({ params }: Props) {
           </div>
         </section>
       )}
+
+      {/* Specialised, city-specific service pages */}
+      <section style={{ padding: "clamp(48px,7vw,72px) 0", borderBottom: "1px solid var(--color-border)" }}>
+        <div className="container">
+          <span className="section-label">Services in {data.name}</span>
+          <h2 style={{ fontSize: "clamp(1.5rem,3vw,2.1rem)", fontWeight: 800, margin: "1rem 0 1.5rem", maxWidth: 620 }}>
+            Explore our services for {data.name} businesses
+          </h2>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "1rem" }}>
+            {PROG_SERVICES.map((svc) => (
+              <Link
+                key={svc.slug}
+                href={`/services/${svc.slug}/${data.slug}`}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "0.75rem",
+                  padding: "1rem 1.25rem",
+                  borderRadius: "var(--radius-lg)",
+                  border: `1px solid ${accentColor}22`,
+                  background: `${accentColor}08`,
+                  textDecoration: "none",
+                  color: "var(--color-text-primary)",
+                }}
+              >
+                <span style={{ fontSize: "1.4rem" }}>{svc.emoji}</span>
+                <span style={{ fontWeight: 600, fontSize: "0.92rem" }}>{svc.label} in {data.name}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* ─── SERVICES ──────────────────────────────────────────────────────────── */}
       <section

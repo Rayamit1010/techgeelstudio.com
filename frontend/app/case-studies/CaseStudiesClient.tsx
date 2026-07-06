@@ -174,7 +174,7 @@ export default function CaseStudiesClient() {
       </section>
 
       <style>{`
-        .cs-hero { padding: 100px 0 60px; background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-dark) 100%); }
+        .cs-hero { padding: clamp(80px, 10vw, 100px) 0 clamp(40px, 6vw, 60px); background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-dark) 100%); }
         .cs-hero__inner { text-align: center; }
         .cs-hero__inner h1 { font-size: clamp(2.2rem, 4.5vw, 3.5rem); margin: 0.75rem 0 1.25rem; }
         .cs-hero__sub { font-size: 1.1rem; color: var(--color-text-secondary); max-width: 540px; margin: 0 auto 2.5rem; line-height: 1.7; }
@@ -182,7 +182,7 @@ export default function CaseStudiesClient() {
         .cs-stat { text-align: center; }
         .cs-stat span { display: block; font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 900; color: #0AFF9D; line-height: 1; }
         .cs-stat label { font-size: 0.8rem; color: var(--color-text-secondary); margin-top: 4px; display: block; }
-        .cs-grid-section { padding: 80px 0; }
+        .cs-grid-section { padding: clamp(56px, 8vw, 80px) 0; }
         .cs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 1.75rem; }
         @media (max-width: 768px) { .cs-grid { grid-template-columns: 1fr; } }
         .cs-card {
@@ -210,7 +210,7 @@ export default function CaseStudiesClient() {
         .cs-industry { font-size: 0.78rem; color: var(--color-text-secondary); }
         .cs-read-more { font-size: 0.85rem; font-weight: 600; color: #0AFF9D; text-decoration: none; transition: gap 0.2s; }
         .cs-read-more:hover { text-decoration: underline; }
-        .cs-cta-section { padding: 80px 0; }
+        .cs-cta-section { padding: clamp(56px, 8vw, 80px) 0; }
         .cs-cta { text-align: center; max-width: 600px; margin: 0 auto; }
         .cs-cta h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); margin-bottom: 1rem; }
         .cs-cta p { color: var(--color-text-secondary); font-size: 1.05rem; margin-bottom: 2rem; line-height: 1.6; }

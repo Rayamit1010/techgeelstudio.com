@@ -435,7 +435,7 @@ export default function GscPage() {
 
             {coverage && (
               <>
-                <div className="gsc-kpi-grid" style={{ gridTemplateColumns: "repeat(3,1fr)" }}>
+                <div className="gsc-kpi-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}>
                   <KpiCard label="Indexed Pages (90d)"    value={fmt(coverage.indexed_pages_90d)} color="#0AFF9D" />
                   <KpiCard label="Active Pages (28d)"     value={fmt(coverage.active_pages_28d)}  color="#7B2FFF" />
                   <KpiCard label="Total Clicks (90d)"     value={fmt(coverage.total_clicks_90d)}  color="#FF3CAC" />

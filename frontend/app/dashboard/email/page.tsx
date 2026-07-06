@@ -5,7 +5,7 @@ import { useAuth } from "@/contexts/AuthContext";
 // ─── Types ───────────────────────────────────────────────────────────────────
 
 type CampaignStatus = "draft" | "scheduled" | "queued" | "sending" | "sent" | "cancelled";
-type Segment = "all" | "chatbot" | "contact_form" | "qualified" | "converted";
+type Segment = "all" | "chatbot" | "contact_form" | "newsletter" | "qualified" | "converted";
 
 interface Campaign {
   id: number;
@@ -31,6 +31,17 @@ interface EmailStats {
   total_leads: number;
 }
 
+interface CampaignReport {
+  sent: number;
+  opens_total: number;
+  opens_unique: number;
+  clicks_total: number;
+  clicks_unique: number;
+  open_rate: number;
+  click_rate: number;
+  links: { url: string; clicks: number; unique_clicks: number }[];
+}
+
 // ─── Constants ───────────────────────────────────────────────────────────────
 
 const STATUS_COLOR: Record<CampaignStatus, string> = {
@@ -44,9 +55,10 @@ const STATUS_BG: Record<CampaignStatus, string> = {
 };
 const SEGMENT_LABELS: Record<Segment, string> = {
   all: "All Leads", chatbot: "Chatbot Leads", contact_form: "Contact Form",
+  newsletter: "Newsletter Subscribers",
   qualified: "Qualified Leads", converted: "Converted Clients",
 };
-const SEGMENTS: Segment[] = ["all", "chatbot", "contact_form", "qualified", "converted"];
+const SEGMENTS: Segment[] = ["all", "chatbot", "contact_form", "newsletter", "qualified", "converted"];
 
 function fmtDate(iso: string | null) {
   if (!iso) return "—";
@@ -153,15 +165,27 @@ function CampaignModal({
 // ─── Campaign Detail Panel ────────────────────────────────────────────────────
 
 function CampaignPanel({
-  campaign, onClose, onDispatch, onEdit, onDelete,
+  campaign, onClose, onDispatch, onEdit, onDelete, backend, token,
 }: {
   campaign: Campaign;
   onClose: () => void;
   onDispatch: () => void;
   onEdit: () => void;
   onDelete: () => void;
+  backend: string;
+  token: string | null;
 }) {
   const canDispatch = ["draft", "scheduled"].includes(campaign.status);
+  const [report, setReport] = useState<CampaignReport | null>(null);
+
+  useEffect(() => {
+    if (!token || campaign.sent_count <= 0) { setReport(null); return; }
+    fetch(`${backend}/api/dashboard/email/${campaign.id}/report`, { headers: { Authorization: `Bearer ${token}` } })
+      .then(r => (r.ok ? r.json() : null))
+      .then(setReport)
+      .catch(() => setReport(null));
+  }, [campaign.id, campaign.sent_count, backend, token]);
+
   return (
     <div className="em-detail card">
       <div className="em-detail-head">
@@ -205,6 +229,29 @@ function CampaignPanel({
             </div>
           ))}
         </div>
+
+        {/* Engagement report (once sent) */}
+        {report && (
+          <div className="em-detail-section">
+            <div className="em-detail-section-title">Engagement</div>
+            <div className="em-metrics">
+              <div className="em-metric-box"><div className="em-metric-val" style={{ color: "#7B2FFF" }}>{report.opens_unique}</div><div className="em-metric-lbl">Unique Opens</div></div>
+              <div className="em-metric-box"><div className="em-metric-val" style={{ color: "#7B2FFF" }}>{report.open_rate}%</div><div className="em-metric-lbl">Open Rate</div></div>
+              <div className="em-metric-box"><div className="em-metric-val" style={{ color: "#FF3CAC" }}>{report.clicks_unique}</div><div className="em-metric-lbl">Unique Clicks</div></div>
+              <div className="em-metric-box"><div className="em-metric-val" style={{ color: "#FF3CAC" }}>{report.click_rate}%</div><div className="em-metric-lbl">Click Rate</div></div>
+            </div>
+            {report.links.length > 0 && (
+              <div style={{ marginTop: "0.75rem", display: "flex", flexDirection: "column", gap: "0.4rem" }}>
+                {report.links.map((l, i) => (
+                  <div key={i} style={{ display: "flex", justifyContent: "space-between", gap: "1rem", fontSize: "0.78rem", padding: "0.45rem 0.65rem", background: "rgba(255,255,255,0.03)", borderRadius: 6 }}>
+                    <span style={{ color: "var(--color-text-secondary)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{l.url}</span>
+                    <span style={{ color: "var(--color-text-muted)", whiteSpace: "nowrap" }}>{l.clicks} clicks · {l.unique_clicks} uniq</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Body preview */}
         <div className="em-detail-section">
@@ -415,6 +462,8 @@ export default function EmailCampaignsPage() {
         {selected && !editing && (
           <CampaignPanel
             campaign={selected}
+            backend={BACKEND}
+            token={token}
             onClose={() => setSelected(null)}
             onDispatch={() => handleDispatch(selected)}
             onEdit={() => setEditing(selected)}

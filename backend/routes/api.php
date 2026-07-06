@@ -1,12 +1,15 @@
 <?php
 
+use App\Http\Controllers\Api\AuditController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BlogController;
 use App\Http\Controllers\Api\TwoFactorController;
 use App\Http\Controllers\Api\ChatbotController;
 use App\Http\Controllers\Api\EmailAutomationController;
+use App\Http\Controllers\Api\EmailTrackController;
 use App\Http\Controllers\Api\InvoiceController;
 use App\Http\Controllers\Api\LeadController;
+use App\Http\Controllers\Api\NewsletterController;
 use App\Http\Controllers\Api\PageContentController;
 use App\Http\Controllers\Api\PortfolioController;
 use App\Http\Controllers\Api\SeoController;
@@ -17,6 +20,7 @@ use App\Http\Controllers\Api\SettingsController;
 use App\Http\Controllers\Api\AgentController;
 use App\Http\Controllers\Api\WhatsappController;
 use App\Http\Controllers\Api\GoogleOAuthController;
+use App\Http\Controllers\Api\PaymentController;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
@@ -64,6 +68,17 @@ Route::get('/portfolio/{slug}',   [PortfolioController::class, 'show']);
 // Contact form lead submission — rate-limited to 10/minute per IP
 Route::post('/leads', [LeadController::class, 'store'])->middleware('throttle:10,1');
 
+// Newsletter — public opt-in (throttled) + one-click HMAC-token unsubscribe
+Route::post('/subscribe',   [NewsletterController::class, 'subscribe'])->middleware('throttle:10,1');
+Route::get('/unsubscribe',  [NewsletterController::class, 'unsubscribe'])->middleware('throttle:30,1');
+
+// AI Website Audit — public on-demand on-page audit (SSRF-guarded, tightly throttled)
+Route::post('/audit', [AuditController::class, 'analyze'])->middleware('throttle:6,1');
+
+// Email campaign open/click tracking — public (hit from recipients' inboxes)
+Route::get('/email/track/open/{id}', [EmailTrackController::class, 'open'])->where('id', '[0-9]+')->middleware('throttle:240,1');
+Route::get('/email/track/click',     [EmailTrackController::class, 'click'])->middleware('throttle:240,1');
+
 // Chatbot — rate-limited to 10/minute per IP
 Route::post('/chatbot/message', [ChatbotController::class, 'message'])->middleware('throttle:10,1');
 
@@ -76,6 +91,15 @@ Route::get('/gsc/callback', [GoogleOAuthController::class, 'callback']);
 
 // GA4 OAuth callback (public — Google redirects here after user authorization)
 Route::get('/dashboard/analytics/ga4/callback', [AnalyticsController::class, 'ga4Callback']);
+
+// Payments — one-time (Razorpay for INR, Stripe otherwise). Order creation and
+// Razorpay verify are rate-limited; webhooks are public but signature-verified
+// inside the controller.
+Route::post('/payments/create-order',     [PaymentController::class, 'createOrder'])->middleware('throttle:10,1');
+Route::post('/payments/verify',           [PaymentController::class, 'verifyRazorpay'])->middleware('throttle:20,1');
+Route::get('/payments/{payment}/status',  [PaymentController::class, 'status'])->middleware('throttle:60,1');
+Route::post('/payments/webhook/razorpay', [PaymentController::class, 'razorpayWebhook']);
+Route::post('/payments/webhook/stripe',   [PaymentController::class, 'stripeWebhook']);
 
 // =============================================
 // PROTECTED ROUTES (Sanctum token required)
@@ -94,6 +118,9 @@ Route::middleware(['auth:sanctum', \App\Http\Middleware\AuditDashboardActions::c
     Route::post('/auth/2fa/disable',                           [TwoFactorController::class, 'disable']);
     Route::get('/auth/2fa/recovery-codes',                     [TwoFactorController::class, 'recoveryCodes']);
     Route::post('/auth/2fa/recovery-codes/regenerate',         [TwoFactorController::class, 'regenerateRecoveryCodes']);
+
+    // Dashboard — Payments
+    Route::get('/dashboard/payments', [PaymentController::class, 'index']);
 
     // Dashboard — Page Content
     Route::prefix('dashboard/pages')->group(function () {
@@ -133,6 +160,14 @@ Route::middleware(['auth:sanctum', \App\Http\Middleware\AuditDashboardActions::c
         Route::get('/{lead}',    [LeadController::class, 'show']);
         Route::put('/{lead}',    [LeadController::class, 'update']);
         Route::delete('/{lead}', [LeadController::class, 'destroy']);
+    });
+
+    // Dashboard — Newsletter subscribers
+    Route::prefix('dashboard/subscribers')->group(function () {
+        Route::get('/export',             [NewsletterController::class, 'export']);
+        Route::get('/stats',              [NewsletterController::class, 'dashboardStats']);
+        Route::get('/',                   [NewsletterController::class, 'dashboardIndex']);
+        Route::post('/{lead}/unsubscribe', [NewsletterController::class, 'adminUnsubscribe']);
     });
     // Lead scoring
     Route::post('/dashboard/leads/{lead}/score', function (\App\Models\Lead $lead) {
@@ -256,6 +291,7 @@ Route::middleware(['auth:sanctum', \App\Http\Middleware\AuditDashboardActions::c
         Route::post('/welcome',        [EmailAutomationController::class, 'sendWelcome']);
         Route::get('/',                [EmailAutomationController::class, 'index']);
         Route::post('/',               [EmailAutomationController::class, 'store']);
+        Route::get('/{campaign}/report', [EmailAutomationController::class, 'report']);
         Route::get('/{campaign}',      [EmailAutomationController::class, 'show']);
         Route::put('/{campaign}',      [EmailAutomationController::class, 'update']);
         Route::delete('/{campaign}',   [EmailAutomationController::class, 'destroy']);

@@ -236,6 +236,9 @@ abstract class BaseAgent
 
             // ── AGENT-18: Performance Anomaly Detector ────────────────
             new \App\Agents\AnomalyDetectorAgent(),
+
+            // ── AGENT-19: Subscriber Re-engagement & Sunset ───────────
+            new \App\Agents\SubscriberReengagementAgent(),
         ];
     }
 
