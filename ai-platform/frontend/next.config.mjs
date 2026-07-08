@@ -1,12 +1,11 @@
-import type { NextConfig } from 'next';
-
-const nextConfig: NextConfig = {
+/** @type {import('next').NextConfig} */
+const nextConfig = {
   images: {
-    domains: ['lh3.googleusercontent.com', 'oaidalleapiprodscus.blob.core.windows.net', process.env.AWS_CDN_DOMAIN || 'localhost'],
     remotePatterns: [
       { protocol: 'https', hostname: '**.amazonaws.com' },
       { protocol: 'https', hostname: '**.r2.cloudflarestorage.com' },
       { protocol: 'https', hostname: 'oaidalleapiprodscus.blob.core.windows.net' },
+      { protocol: 'https', hostname: 'lh3.googleusercontent.com' },
     ],
   },
   async rewrites() {
