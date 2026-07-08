@@ -56,7 +56,7 @@ Legend — Impact / Effort: **H**igh / **M**edium / **L**ow.
 | # | Item | Impact | Effort | Notes |
 |---|---|---|---|---|
 | 8 | ✅ **A/B testing framework** (hero, CTAs, pricing) | H | M | **DONE** — flag-based engine + 3 live experiments (hero, pricing, global CTA), results to GA4. See `EXPERIMENTS.md`. |
-| 9 | 🟡 **Client portal** | H | H | **PHASE 1 LIVE** — clients log in at `/portal` to see scoped invoices, project status & overview (read-only). Bidirectional admin/client token isolation. Next: admin UI to provision clients + reports/documents. |
+| 9 | ✅ **Client portal** | H | H | **LIVE** — `/portal`: scoped invoices, project status, overview + **documents/reports** (private storage, scoped download). Admin `/dashboard/clients` to provision accounts + upload docs. Bidirectional admin/client token isolation. |
 | 10 | **Self-serve onboarding** — connect the (built) payments to an intake → kickoff flow | M | M | Decide first: deposit vs first-month vs proposal (see Open Questions). |
 | 11 | ✅ **Live "AI Website Audit" tool** — paste a URL → on-page report → gated full report | H | M | **DONE** — live at `/free-website-audit`, SSRF-hardened, lead-gated. |
 | 12 | **Booking / calendar integration** (Cal.com / Google Calendar) on CTAs | M | L | Reduce "contact form → email → schedule" friction to one step. |
