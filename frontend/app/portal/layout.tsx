@@ -28,6 +28,7 @@ function PortalChrome({ children }: { children: ReactNode }) {
             <nav className="cp-nav">
               <Link href="/portal" className={pathname === "/portal" ? "active" : ""}>Overview</Link>
               <Link href="/portal/invoices" className={pathname?.startsWith("/portal/invoices") ? "active" : ""}>Invoices</Link>
+              <Link href="/portal/documents" className={pathname?.startsWith("/portal/documents") ? "active" : ""}>Documents</Link>
             </nav>
             <span className="cp-user">{client?.name}</span>
             <button onClick={handleLogout} className="cp-logout">Log out</button>

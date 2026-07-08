@@ -14,6 +14,8 @@ interface Client {
   invoice_count: number;
 }
 
+interface Doc { id: number; title: string; category: string; file_name: string; file_size: number; created_at: string }
+
 const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "";
 
 function fmtDate(d: string | null) {
@@ -32,7 +34,54 @@ export default function ClientsPage() {
   const [toast, setToast] = useState<{ msg: string; ok: boolean } | null>(null);
   const [busyId, setBusyId] = useState<number | null>(null);
 
+  // Per-client document manager
+  const [docClient, setDocClient] = useState<Client | null>(null);
+  const [docs, setDocs] = useState<Doc[]>([]);
+  const [docLoading, setDocLoading] = useState(false);
+  const [docForm, setDocForm] = useState({ title: "", category: "report" });
+  const [docFile, setDocFile] = useState<File | null>(null);
+  const [uploading, setUploading] = useState(false);
+
   const flash = (msg: string, ok = true) => { setToast({ msg, ok }); setTimeout(() => setToast(null), 3500); };
+
+  const loadDocs = useCallback(async (clientId: number) => {
+    if (!token) return;
+    setDocLoading(true);
+    try {
+      const res = await fetch(`${BACKEND}/api/dashboard/clients/${clientId}/documents`, { headers: { Authorization: `Bearer ${token}` } });
+      if (res.ok) setDocs(await res.json());
+    } finally {
+      setDocLoading(false);
+    }
+  }, [token]);
+
+  const openDocs = (c: Client) => { setDocClient(c); setDocs([]); loadDocs(c.id); };
+
+  const uploadDoc = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!token || !docClient || !docFile) return;
+    setUploading(true);
+    try {
+      const fd = new FormData();
+      fd.append("title", docForm.title);
+      fd.append("category", docForm.category);
+      fd.append("file", docFile);
+      const res = await fetch(`${BACKEND}/api/dashboard/clients/${docClient.id}/documents`, {
+        method: "POST", headers: { Authorization: `Bearer ${token}` }, body: fd,
+      });
+      const data = await res.json();
+      if (res.ok) { flash("Document uploaded."); setDocForm({ title: "", category: "report" }); setDocFile(null); loadDocs(docClient.id); }
+      else { const err = data?.errors ? Object.values(data.errors).flat().join(" ") : data?.message; flash(err || "Upload failed.", false); }
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const deleteDoc = async (docId: number) => {
+    if (!token || !docClient || !confirm("Delete this document? The client will no longer see it.")) return;
+    const res = await fetch(`${BACKEND}/api/dashboard/clients/${docClient.id}/documents/${docId}`, { method: "DELETE", headers: { Authorization: `Bearer ${token}` } });
+    if (res.ok) { flash("Document deleted."); loadDocs(docClient.id); }
+  };
 
   const load = useCallback(async () => {
     if (!token) return;
@@ -165,6 +214,7 @@ export default function ClientsPage() {
                     <td>{fmtDate(c.last_login_at)}</td>
                     <td><span className="cl-badge" style={c.status === "active" ? { color: "#0AFF9D", background: "rgba(10,255,157,0.12)" } : { color: "#FF3CAC", background: "rgba(255,60,172,0.12)" }}>{c.status}</span></td>
                     <td className="cl-actions">
+                      <button className="cl-act" onClick={() => openDocs(c)}>Docs</button>
                       <button className="cl-act" disabled={busyId === c.id} onClick={() => toggleStatus(c)}>{c.status === "active" ? "Suspend" : "Activate"}</button>
                       <button className="cl-act" disabled={busyId === c.id} onClick={() => resetPassword(c)}>Reset PW</button>
                       <button className="cl-act cl-act-danger" disabled={busyId === c.id} onClick={() => remove(c)}>Delete</button>
@@ -175,6 +225,40 @@ export default function ClientsPage() {
             </table>
           )}
       </div>
+
+      {/* Per-client documents modal */}
+      {docClient && (
+        <div className="cl-overlay" onClick={(e) => { if (e.target === e.currentTarget) setDocClient(null); }}>
+          <div className="cl-modal">
+            <div className="cl-modal-head">
+              <h3>Documents — {docClient.name}</h3>
+              <button className="cl-x" onClick={() => setDocClient(null)} aria-label="Close">×</button>
+            </div>
+            <p className="cl-hint">Files you upload here appear in this client&apos;s portal under Documents. Stored privately — only this client can download them.</p>
+            <form className="cl-doc-form" onSubmit={uploadDoc}>
+              <input className="cl-input" placeholder="Document title *" value={docForm.title} onChange={(e) => setDocForm({ ...docForm, title: e.target.value })} required />
+              <select className="cl-input" value={docForm.category} onChange={(e) => setDocForm({ ...docForm, category: e.target.value })}>
+                <option value="report">Report</option>
+                <option value="contract">Contract</option>
+                <option value="invoice">Invoice</option>
+                <option value="other">Other</option>
+              </select>
+              <input className="cl-input" type="file" onChange={(e) => setDocFile(e.target.files?.[0] || null)} required />
+              <button type="submit" className="cl-btn cl-btn-primary" disabled={uploading || !docFile}>{uploading ? "Uploading…" : "Upload"}</button>
+            </form>
+            <div className="cl-doc-list">
+              {docLoading ? <p className="cl-hint">Loading…</p>
+                : !docs.length ? <p className="cl-hint">No documents shared yet.</p>
+                : docs.map((d) => (
+                  <div key={d.id} className="cl-doc-row">
+                    <span className="cl-doc-name">{d.title} <em>({d.category}) · {d.file_name}</em></span>
+                    <button className="cl-act cl-act-danger" onClick={() => deleteDoc(d.id)}>Delete</button>
+                  </div>
+                ))}
+            </div>
+          </div>
+        </div>
+      )}
 
       {toast && <div className="cl-toast" style={{ borderColor: toast.ok ? "#0AFF9D" : "#FF3CAC" }}>{toast.msg}</div>}
 
@@ -211,7 +295,17 @@ export default function ClientsPage() {
         .cl-act:hover:not(:disabled) { border-color: var(--color-mint, #0AFF9D); color: var(--color-text-primary); }
         .cl-act-danger:hover:not(:disabled) { border-color: #FF3CAC; color: #FF3CAC; }
         .cl-act:disabled { opacity: 0.5; cursor: default; }
-        .cl-toast { position: fixed; bottom: 1.5rem; right: 1.5rem; background: var(--color-bg-card); border: 1px solid; border-radius: 10px; padding: 0.85rem 1.25rem; font-size: 0.85rem; max-width: 360px; box-shadow: 0 12px 40px rgba(0,0,0,0.4); z-index: 100; }
+        .cl-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: flex; align-items: flex-start; justify-content: center; padding: 5vh 1rem; z-index: 200; overflow-y: auto; }
+        .cl-modal { width: 100%; max-width: 560px; background: var(--color-bg-dark, #0D0D1F); border: 1px solid var(--color-border); border-radius: 14px; padding: 1.5rem; }
+        .cl-modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+        .cl-modal-head h3 { margin: 0; font-size: 1.1rem; }
+        .cl-x { background: none; border: none; color: var(--color-text-secondary); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+        .cl-doc-form { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin: 1rem 0 1.25rem; }
+        .cl-doc-form .cl-btn { grid-column: 1 / -1; }
+        .cl-doc-list { display: grid; gap: 0.5rem; }
+        .cl-doc-row { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: 8px; padding: 0.6rem 0.85rem; font-size: 0.85rem; }
+        .cl-doc-name em { color: var(--color-text-muted); font-style: normal; font-size: 0.78rem; }
+        .cl-toast { position: fixed; bottom: 1.5rem; right: 1.5rem; background: var(--color-bg-card); border: 1px solid; border-radius: 10px; padding: 0.85rem 1.25rem; font-size: 0.85rem; max-width: 360px; box-shadow: 0 12px 40px rgba(0,0,0,0.4); z-index: 300; }
       `}</style>
     </div>
   );

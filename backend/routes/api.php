@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\AuditController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\ClientAuthController;
 use App\Http\Controllers\Api\ClientAdminController;
+use App\Http\Controllers\Api\ClientDocumentController;
 use App\Http\Controllers\Api\ClientPortalController;
 use App\Http\Controllers\Api\BlogController;
 use App\Http\Controllers\Api\TwoFactorController;
@@ -88,6 +89,8 @@ Route::middleware(['auth:sanctum', \App\Http\Middleware\EnsureClient::class])->p
     Route::get('/overview',      [ClientPortalController::class, 'overview']);
     Route::get('/invoices',      [ClientPortalController::class, 'invoices']);
     Route::get('/invoices/{id}', [ClientPortalController::class, 'invoice'])->where('id', '[0-9]+');
+    Route::get('/documents',              [ClientDocumentController::class, 'clientIndex']);
+    Route::get('/documents/{id}/download',[ClientDocumentController::class, 'clientDownload'])->where('id', '[0-9]+');
 });
 
 // Email campaign open/click tracking — public (hit from recipients' inboxes)
@@ -183,6 +186,10 @@ Route::middleware(['auth:sanctum', \App\Http\Middleware\EnsureAdmin::class, \App
         Route::post('/',          [ClientAdminController::class, 'store']);
         Route::put('/{client}',   [ClientAdminController::class, 'update']);
         Route::delete('/{client}',[ClientAdminController::class, 'destroy']);
+        // Documents shared with a client
+        Route::get('/{client}/documents',              [ClientDocumentController::class, 'adminIndex']);
+        Route::post('/{client}/documents',             [ClientDocumentController::class, 'adminStore']);
+        Route::delete('/{client}/documents/{document}',[ClientDocumentController::class, 'adminDestroy']);
     });
 
     // Dashboard — Newsletter subscribers
