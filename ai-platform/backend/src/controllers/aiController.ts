@@ -59,4 +59,31 @@ export const aiController = {
     );
     res.json({ images: rows });
   },
+
+  async generateVideo(req: Request, res: Response): Promise<void> {
+    const userId = req.userId!;
+    const { prompt, type = 'text-to-video', duration = 5 } = req.body;
+
+    // Gemini Veo video generation is asynchronous and gated. We record the
+    // request as 'processing' and return immediately; a worker/webhook would
+    // later update status + url. This keeps the API contract honest.
+    const { rows } = await query(
+      `INSERT INTO generated_videos (id, user_id, prompt, type, duration_seconds, model, status, cost_credits)
+       VALUES (gen_random_uuid(), $1, $2, $3, $4, 'gemini-veo', 'processing', 50) RETURNING *`,
+      [userId, prompt, type, duration]
+    );
+
+    res.status(202).json({
+      video: rows[0],
+      message: 'Video generation started. Poll GET /ai/videos for status updates.',
+    });
+  },
+
+  async listGeneratedVideos(req: Request, res: Response): Promise<void> {
+    const { rows } = await query(
+      'SELECT * FROM generated_videos WHERE user_id = $1 ORDER BY created_at DESC LIMIT 50',
+      [req.userId]
+    );
+    res.json({ videos: rows });
+  },
 };
