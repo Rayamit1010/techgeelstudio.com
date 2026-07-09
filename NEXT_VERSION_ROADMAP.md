@@ -48,7 +48,7 @@ Legend — Impact / Effort: **H**igh / **M**edium / **L**ow.
 | # | Item | Impact | Effort | Notes |
 |---|---|---|---|---|
 | 4 | ✅ **Programmatic service × location pages** (`/services/seo/mumbai`, …) | H | H | **DONE** — 8 services × 16 cities = 128 pages live via a data+template engine. Scales further by adding services/cities. |
-| 5 | 🟡 **Content hub / pillar clusters** | H | M | **STARTED** — `/guides` hub + 7 educational pillar guides live (interlinked, top-of-funnel). Add more guides to deepen clusters. |
+| 5 | 🟡 **Content hub / pillar clusters** | H | M | **STARTED** — `/guides` hub + 10 educational pillar guides live (interlinked, top-of-funnel). Add more guides to deepen clusters. |
 | 6 | **`hreflang` + region targeting** for international location pages (Dubai/NY/London/etc.) | M | M | These pages exist but lack region signals. |
 | 7 | 🟡 **Lead magnet #3–#5** (ROI Calculator, Content Calendar, …) | M | M | Audit tool shipped (#11). 2 more would add entry points. |
 
