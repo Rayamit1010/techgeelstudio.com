@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const url = `https://techgeekstudio.com/industries/${data.slug}`;
   return {
-    title: `Digital Marketing for ${data.name} | TechGeekStudio`,
+    title: `Digital Marketing for ${data.name}`,
     description: data.metaDescription,
     alternates: { canonical: url },
     openGraph: {

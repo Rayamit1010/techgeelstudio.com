@@ -13,6 +13,12 @@ DirectoryIndex index.html
   Header always set X-XSS-Protection "1; mode=block"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # Force HTTPS for a year (site is HTTPS-only). Safe: no rendering impact.
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+  # Conservative CSP: hardens base-uri / plugins / clickjacking WITHOUT restricting
+  # scripts, styles, images or connections (so it cannot break the app). A full
+  # script-src policy should be rolled out via a CDN in report-only mode first.
+  Header always set Content-Security-Policy "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
 
   # Cache static assets aggressively (1 year)
   <FilesMatch "\.(js|css|woff2?|ttf|eot|svg|png|jpg|jpeg|gif|webp|avif|ico)$">
