@@ -44,7 +44,9 @@ interface BlogPreviewProps {
 export default function BlogPreview({ initialPosts = [] }: BlogPreviewProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const [posts, setPosts] = useState<BlogPost[]>(() => initialPosts.slice(0, 3));
-  const [loading, setLoading] = useState(true);
+  // Non-loading when the server already provided posts → real post links render
+  // in the static HTML (crawlable) instead of empty skeletons.
+  const [loading, setLoading] = useState(initialPosts.length === 0);
 
   // Always fetch live from API on mount — initialPosts is from build time and
   // won't include posts published after the last deploy.

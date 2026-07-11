@@ -47,7 +47,10 @@ function formatDate(d: string | null | undefined): string {
 
 export default function BlogClient({ initialPosts = [] }: BlogClientProps) {
   const [posts, setPosts] = useState<BlogPost[]>(initialPosts);
-  const [loading, setLoading] = useState(true);
+  // Start non-loading when the server already provided posts, so the SSR/static
+  // HTML renders real, crawlable post links (not skeletons). The client fetch
+  // below still runs to refresh with the latest.
+  const [loading, setLoading] = useState(initialPosts.length === 0);
   const [activeCategory, setActiveCategory] = useState("All");
   const [search, setSearch] = useState("");
   const heroRef = useRef<HTMLDivElement>(null);

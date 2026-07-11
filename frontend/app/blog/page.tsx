@@ -43,8 +43,10 @@ const collectionSchema = {
 
 async function getInitialPosts() {
   try {
+    // Must be build-resolvable for the static export (no-store stays empty at
+    // build → the list wouldn't be in the crawlable HTML). Rebuilt daily via CI.
     const res = await fetch(`${BACKEND}/api/blogs?status=published&limit=20`, {
-      cache: "no-store",
+      next: { revalidate: 3600 },
     });
     if (!res.ok) return [];
     const data = await res.json();

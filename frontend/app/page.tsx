@@ -96,7 +96,6 @@ async function getHomePreviewPosts(): Promise<HomePreviewPost[]> {
 
   try {
     const response = await fetch(`${backend}/api/blogs?status=published&limit=3`, {
-      cache: "no-store",
       next: { revalidate: 300 },
     });
 

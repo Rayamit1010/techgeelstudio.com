@@ -1,12 +1,9 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import dynamic from "next/dynamic";
 import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
 import { useExperiment } from "@/components/common/Experiment";
 import { trackExperimentClick } from "@/lib/analytics";
-
-const EarthGlobe = dynamic(() => import("./EarthGlobe"), { ssr: false, loading: () => null });
 
 const proofPoints = [
   {
@@ -67,18 +64,11 @@ export default function HeroSection() {
   const [phraseIdx, setPhraseIdx] = useState(0);
   const [displayed, setDisplayed] = useState("");
   const [typing,    setTyping]    = useState(true);
-  const [isDesktop, setIsDesktop] = useState(false);
 
   // A/B test: primary hero CTA copy (results in GA4 via experiment_view / cta_click).
   const heroCta     = useExperiment("hero_primary_cta", ["control", "v1"]);
   const heroCtaText = heroCta === "v1" ? "Claim My Free Audit" : "Get Free Audit";
 
-  useEffect(() => {
-    const check = () => setIsDesktop(window.innerWidth >= 768);
-    check();
-    window.addEventListener("resize", check, { passive: true });
-    return () => window.removeEventListener("resize", check);
-  }, []);
 
   // Typewriter effect
   useEffect(() => {
@@ -430,9 +420,8 @@ export default function HeroSection() {
               <div className="hv-ring hv-ring--2"><div className="hv-ring-dot hv-ring-dot--2" /></div>
               <div className="hv-ring hv-ring--3"><div className="hv-ring-dot hv-ring-dot--3" /></div>
 
-              {/* Earth Globe — Three.js WebGL real sphere (desktop only) */}
+              {/* Central AI-orb visual (globe removed — was a heavy three.js WebGL asset) */}
               <div className="earth">
-                {isDesktop && <EarthGlobe />}
                 <div className="earth-atmo"/>
               </div>
             </div>
