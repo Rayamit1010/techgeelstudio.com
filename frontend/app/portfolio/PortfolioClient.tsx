@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import CtaBanner from "@/components/sections/CtaBanner";
 
 /* ── Types ── */
@@ -13,6 +14,30 @@ interface PortfolioItem {
   featured_image: string | null;
   results_summary: string | null;
   tags: string[] | null;
+}
+
+/* Map a raw API portfolio item (service_type slug, challenge, thumbnail…) onto
+   the shape the cards render. Shared by the server-fetched initial data and the
+   client-side refresh fallback. */
+const SERVICE_TYPE_MAP: Record<string, string> = {
+  seo: "SEO", ppc: "PPC", "social-media": "Social Media", "web-design": "Web Design",
+  "content-marketing": "Content Marketing", "graphic-design": "Web Design", shopify: "Shopify",
+  "app-development": "App Development", crm: "AI & Automation", "cms-development": "Web Design",
+  "ui-ux": "Web Design", "ai-agents": "AI & Automation", "ai-automation": "AI & Automation", "ai-marketing": "SEO",
+};
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function normalizeItem(raw: any): PortfolioItem {
+  const serviceType = raw.service_type || raw.category || "";
+  return {
+    id: raw.id,
+    slug: raw.slug,
+    title: raw.title,
+    short_description: raw.short_description || raw.challenge?.slice(0, 130) || "",
+    category: SERVICE_TYPE_MAP[serviceType] || raw.category || "SEO",
+    featured_image: raw.featured_image || raw.thumbnail || raw.hero_image || null,
+    results_summary: raw.results_summary || null,
+    tags: raw.tags || [],
+  };
 }
 
 interface WebsiteShowcase {
@@ -111,8 +136,15 @@ const CASE_FILTERS  = ["All", "SEO", "PPC", "Social Media", "Web Design", "Conte
 const SITE_FILTERS  = ["All", ...Object.keys(CATEGORY_CONFIG)];
 
 /* ── Component ── */
-export default function PortfolioClient() {
-  const [cases, setCases]       = useState<PortfolioItem[]>([]);
+interface PortfolioClientProps {
+  initialCases?: PortfolioItem[] | null;
+}
+
+export default function PortfolioClient({ initialCases }: PortfolioClientProps) {
+  // Seed from server-fetched cases so the case studies render in the static
+  // HTML (crawlable) instead of an empty grid that fills in only after a
+  // client-side fetch.
+  const [cases, setCases]       = useState<PortfolioItem[]>(initialCases && initialCases.length ? initialCases : FALLBACK_CASES);
   const [caseFilter, setCaseFilter] = useState("All");
   const [siteFilter, setSiteFilter] = useState("All");
   const [bizFilter, setBizFilter]   = useState("All");
@@ -123,16 +155,20 @@ export default function PortfolioClient() {
   const [iframeError, setIframeError]   = useState(false);
   const websites = DEMO_WEBSITES;
 
+  // Skip the client fetch when the server already provided cases (avoids an
+  // empty-grid flash / overwriting good SSR data). Runs only as a fallback when
+  // the build-time fetch came back empty.
   useEffect(() => {
+    if (initialCases && initialCases.length > 0) return;
     const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "";
     fetch(`${BACKEND}/api/portfolio`)
       .then((r) => r.json())
       .then((data) => {
         const list = data?.data || data;
-        setCases(Array.isArray(list) && list.length ? list : FALLBACK_CASES);
+        setCases(Array.isArray(list) && list.length ? list.map(normalizeItem) : FALLBACK_CASES);
       })
       .catch(() => setCases(FALLBACK_CASES));
-  }, []);
+  }, [initialCases]);
 
   const openPreview = useCallback((site: WebsiteShowcase) => {
     setPreview(site);
@@ -206,8 +242,7 @@ export default function PortfolioClient() {
                   const icon  = getCategoryIcon(item.category);
                   const catSafe = item.category || "?";
                   return (
-                    <div key={item.id}>
-                      <div className="case-card">
+                    <Link key={item.id} href={`/portfolio/${item.slug}/`} className="case-card" style={{ display: "block", textDecoration: "none", color: "inherit" }}>
                         <div className="case-card__img" style={{ background: `linear-gradient(135deg, ${color}20, var(--color-bg-card))` }}>
                           {item.featured_image
                             ? <Image src={item.featured_image} alt={item.title} width={400} height={300} sizes="(max-width: 768px) 100vw, 33vw" style={{ objectFit: "cover", width: "100%", height: "100%" }} unoptimized />
@@ -236,8 +271,7 @@ export default function PortfolioClient() {
                             <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/></svg>
                           </div>
                         </div>
-                      </div>
-                    </div>
+                    </Link>
                   );
                 })}
               </>
