@@ -79,7 +79,7 @@ export default function TestimonialsClient() {
             <p>Join 500+ businesses that chose TechGeekStudio for real, measurable growth.</p>
             <div className="tm-cta__btns">
               <Link href="/free-audit" className="btn btn-primary">Get Free Audit 🎯</Link>
-              <Link href="/case-studies" className="btn btn-outline">See Case Studies</Link>
+              <Link href="/portfolio" className="btn btn-outline">See Case Studies</Link>
             </div>
           </div>
         </div>

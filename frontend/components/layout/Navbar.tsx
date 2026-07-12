@@ -33,7 +33,6 @@ const navLinks = [
   { href: "/about", label: "About" },
   { href: "/services", label: "Services", hasDropdown: true },
   { href: "/portfolio", label: "Portfolio" },
-  { href: "/case-studies", label: "Results" },
   { href: "/blog", label: "Blog" },
   { href: "/pricing", label: "Pricing" },
   { href: "/contact", label: "Contact", isContact: true },

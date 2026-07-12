@@ -101,19 +101,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/free-ppc-budget-template`, lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.85 },
     { url: `${SITE_URL}/free-website-audit`, lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/guides`, lastModified: STATIC_DATES.newPages, changeFrequency: "weekly", priority: 0.85 },
-    { url: `${SITE_URL}/case-studies`,  lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.85 },
     { url: `${SITE_URL}/industries`,    lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/testimonials`,  lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.75 },
     { url: `${SITE_URL}/resources`,     lastModified: STATIC_DATES.newPages, changeFrequency: "weekly",  priority: 0.75 },
     { url: `${SITE_URL}/careers`,       lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/partners`,      lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.65 },
-    // Case study detail pages
-    { url: `${SITE_URL}/case-studies/d2c-skincare-revenue-growth`,      lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.75 },
-    { url: `${SITE_URL}/case-studies/real-estate-saas-lead-generation`, lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.75 },
-    { url: `${SITE_URL}/case-studies/b2b-saas-pipeline-growth`,         lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.75 },
-    { url: `${SITE_URL}/case-studies/ecommerce-fashion-brand-seo`,      lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.75 },
-    { url: `${SITE_URL}/case-studies/healthcare-clinic-local-seo`,      lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.75 },
-    { url: `${SITE_URL}/case-studies/automotive-ppc-campaign`,          lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.75 },
   ];
 
   // ── Service pages ────────────────────────────────────────────────────────

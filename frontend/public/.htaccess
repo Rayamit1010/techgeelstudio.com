@@ -89,13 +89,11 @@ DirectoryIndex index.html
   RewriteRule ^digital-marketing-services/?$ /services/ [R=301,L]
   RewriteRule ^our-services/?$               /services/ [R=301,L]
 
-  # ── Case study short-slug → full-slug (301) ─────────────────
-  RewriteRule ^case-studies/d2c-skincare/?$          /case-studies/d2c-skincare-revenue-growth/ [R=301,L]
-  RewriteRule ^case-studies/real-estate-saas/?$      /case-studies/real-estate-saas-lead-generation/ [R=301,L]
-  RewriteRule ^case-studies/b2b-saas/?$              /case-studies/b2b-saas-pipeline-growth/ [R=301,L]
-  RewriteRule ^case-studies/ecommerce-fashion/?$     /case-studies/ecommerce-fashion-brand-seo/ [R=301,L]
-  RewriteRule ^case-studies/healthcare-clinic/?$     /case-studies/healthcare-clinic-local-seo/ [R=301,L]
-  RewriteRule ^case-studies/automotive-ppc/?$        /case-studies/automotive-ppc-campaign/ [R=301,L]
+  # ── /case-studies consolidated into /portfolio (301) ────────
+  # The case-studies section was merged into the stronger, API-driven
+  # /portfolio hub. Blanket-redirect the hub + every old detail/short/stale
+  # slug to /portfolio/ so all ranking equity consolidates there.
+  RewriteRule ^case-studies(/.*)?$                   /portfolio/ [R=301,L]
 
   # ── Blog URL migration: /blogs/:slug → /blog/:slug (301) ────
   RewriteRule ^blogs/([^/]+)/?$  /blog/$1/ [R=301,L]
@@ -129,11 +127,6 @@ DirectoryIndex index.html
   RewriteRule ^blog/ui-ux-design-agency-india-complete-guide-2026-7vUg/?$ /blog/ui-ux-design-agency-india-complete-guide-2026-iaJm/ [R=301,L]
   RewriteRule ^blog/web-design-company-india-complete-guide-2026-Drb6/?$ /blog/web-design-company-india-complete-guide-2026-EvII/ [R=301,L]
   RewriteRule ^blog/website-development-company-delhi-complete-guide-2026-pEA4/?$ /blog/website-development-company-delhi-complete-guide-2026-3b6E/ [R=301,L]
-
-  # ── Stale case study slugs → current canonical (301) ────────────────────
-  RewriteRule ^case-studies/b2b-saas-seo-pipeline-growth/?$ /case-studies/b2b-saas-pipeline-growth/ [R=301,L]
-  RewriteRule ^case-studies/d2c-skincare-seo-1433-percent-traffic/?$ /case-studies/d2c-skincare-revenue-growth/ [R=301,L]
-  RewriteRule ^case-studies/real-estate-ppc-8x-roas/?$ /case-studies/real-estate-saas-lead-generation/ [R=301,L]
 
   # ── Soft 404 fix: blog page without 4-char suffix → correct slug (301) ──
   RewriteRule ^blog/web-development-company-near-me-complete-guide-2026/?$ /blog/web-development-company-near-me-complete-guide-2026-mivG/ [R=301,L]

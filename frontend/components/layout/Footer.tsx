@@ -19,7 +19,6 @@ const services = [
 
 const quickLinks = [
   { href: "/about", label: "About Us" },
-  { href: "/case-studies", label: "Case Studies" },
   { href: "/portfolio", label: "Our Portfolio" },
   { href: "/blog", label: "Blog & Insights" },
   { href: "/guides", label: "Guides 📚" },
