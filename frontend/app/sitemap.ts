@@ -203,7 +203,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Backend unavailable — portfolio pages excluded from sitemap
   }
 
-  return [
+  const all: MetadataRoute.Sitemap = [
     ...staticPages,
     ...servicePages,
     ...locationPages,
@@ -213,4 +213,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...blogPages,
     ...portfolioPages,
   ];
+
+  // Emit canonical (trailing-slash) URLs so the sitemap matches the
+  // <link rel="canonical"> tags and the trailingSlash:true routing — never
+  // pointing Google at a non-canonical form (incl. the homepage, whose
+  // canonical renders as ".../").
+  return all.map((entry) => ({
+    ...entry,
+    url: entry.url.endsWith("/") ? entry.url : `${entry.url}/`,
+  }));
 }
