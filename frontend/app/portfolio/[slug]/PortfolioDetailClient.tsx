@@ -2,46 +2,104 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import DOMPurify from "isomorphic-dompurify";
 import CtaBanner from "@/components/sections/CtaBanner";
 
-interface PortfolioItem {
+/* Shape of /api/portfolio/{slug} → { item: {...} } */
+export interface PortfolioItem {
   id: number;
   slug: string;
   title: string;
-  short_description: string;
-  full_description: string | null;
-  category: string;
-  featured_image: string | null;
-  results_summary: string | null;
-  tags: string[] | null;
   client_name: string | null;
-  project_url: string | null;
+  industry: string | null;
+  service_type: string | null;
+  duration: string | null;
+  results_metrics: { label: string; value: string }[] | string | null;
+  thumbnail: string | null;
+  hero_image: string | null;
+  challenge: string | null;
+  strategy: string | null;
+  execution: string | null;
+  results_detail: string | null;
+  testimonial: { text: string; author?: string; name?: string; role?: string; position?: string } | string | null;
+  tags: string[] | null;
+  seo_title?: string | null;
+  seo_description?: string | null;
   created_at: string;
+  updated_at?: string;
 }
 
-const categoryColors: Record<string, string> = {
-  SEO: "#0AFF9D",
-  PPC: "#7B2FFF",
-  "Social Media": "#FF3CAC",
-  "Web Design": "#0AFF9D",
-  "Content Marketing": "#7B2FFF",
+const SERVICE_TYPE_MAP: Record<string, { name: string; color: string }> = {
+  "seo":               { name: "SEO", color: "#0AFF9D" },
+  "ppc":               { name: "PPC", color: "#7B2FFF" },
+  "social-media":      { name: "Social Media", color: "#FF3CAC" },
+  "web-design":        { name: "Web Design", color: "#0AFF9D" },
+  "content-marketing": { name: "Content Marketing", color: "#7B2FFF" },
+  "shopify":           { name: "Shopify", color: "#0AFF9D" },
+  "app-development":   { name: "App Development", color: "#FF3CAC" },
+  "ai-automation":     { name: "AI & Automation", color: "#7B2FFF" },
+  "ai-agents":         { name: "AI & Automation", color: "#7B2FFF" },
+  "local-seo":         { name: "Local SEO", color: "#0AFF9D" },
 };
 
-export default function PortfolioDetailClient({ slug }: { slug: string }) {
-  const [item, setItem] = useState<PortfolioItem | null>(null);
-  const [loading, setLoading] = useState(true);
+function parseMetrics(raw: PortfolioItem["results_metrics"]): { label: string; value: string }[] {
+  if (!raw) return [];
+  if (Array.isArray(raw)) return raw;
+  try {
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
 
+function parseTestimonial(raw: PortfolioItem["testimonial"]): { text: string; author: string } | null {
+  if (!raw) return null;
+  let obj: { text?: string; author?: string; name?: string } | null;
+  if (typeof raw === "string") {
+    try { obj = JSON.parse(raw); } catch { return { text: raw, author: "" }; }
+  } else {
+    obj = raw;
+  }
+  if (!obj?.text) return null;
+  return { text: obj.text, author: obj.author || obj.name || "" };
+}
+
+/* Plain-text fields use \n for paragraph breaks */
+function Paragraphs({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/\n+/).map((p, i) => p.trim() && <p key={i}>{p.trim()}</p>)}
+    </>
+  );
+}
+
+interface Props {
+  slug: string;
+  /* Server-fetched at build time so the full case study renders in the static
+     HTML (crawlable + visible before JS). */
+  initialItem?: PortfolioItem | null;
+}
+
+export default function PortfolioDetailClient({ slug, initialItem = null }: Props) {
+  const [item, setItem] = useState<PortfolioItem | null>(initialItem);
+  const [loading, setLoading] = useState(!initialItem);
+
+  // Refresh live on mount (initialItem is from build time). Keep server data
+  // if the live fetch fails rather than blanking the page.
   useEffect(() => {
     const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "";
     fetch(`${BACKEND}/api/portfolio/${slug}`)
       .then((r) => r.json())
-      .then((data) => setItem(data?.data || data))
-      .catch(() => setItem(null))
+      .then((data) => {
+        const fresh = data?.item || data?.data;
+        if (fresh?.title) setItem(fresh);
+      })
+      .catch(() => {})
       .finally(() => setLoading(false));
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [slug]);
 
-  if (loading) {
+  if (loading && !item) {
     return (
       <div className="container" style={{ padding: "8rem 0", textAlign: "center" }}>
         <div className="skeleton-line" style={{ width: "60%", height: 40, margin: "0 auto 1rem", borderRadius: 8 }} />
@@ -60,14 +118,22 @@ export default function PortfolioDetailClient({ slug }: { slug: string }) {
     );
   }
 
-  const color = categoryColors[item.category] || "#0AFF9D";
+  const svc = SERVICE_TYPE_MAP[item.service_type || ""] || { name: item.service_type || "Digital Marketing", color: "#0AFF9D" };
+  const color = svc.color;
+  const metrics = parseMetrics(item.results_metrics);
+  const testimonial = parseTestimonial(item.testimonial);
+  const image = item.hero_image || item.thumbnail;
+
+  const sections: { heading: string; body: string | null }[] = [
+    { heading: "The Challenge", body: item.challenge },
+    { heading: "Our Strategy", body: item.strategy },
+    { heading: "Execution", body: item.execution },
+    { heading: "The Results", body: item.results_detail },
+  ];
 
   return (
     <>
-      <section
-        className="section-padding"
-        style={{ background: "var(--color-bg-dark)" }}
-      >
+      <section className="section-padding" style={{ background: "var(--color-bg-dark)" }}>
         <div className="container" style={{ maxWidth: 900 }}>
           <div style={{ marginBottom: "1rem" }}>
             <Link href="/portfolio" style={{ color: "var(--color-text-muted)", fontSize: "0.875rem", textDecoration: "none" }}>
@@ -75,16 +141,27 @@ export default function PortfolioDetailClient({ slug }: { slug: string }) {
             </Link>
           </div>
           <div style={{ display: "flex", gap: "0.75rem", alignItems: "center", marginBottom: "1.5rem", flexWrap: "wrap" }}>
-            <span className="pf-detail-cat" style={{ color, background: `${color}18` }}>{item.category}</span>
+            <span className="pf-detail-cat" style={{ color, background: `${color}18` }}>{svc.name}</span>
             {(item.tags || []).map((t) => <span key={t} className="pf-detail-tag">{t}</span>)}
           </div>
           <h1 style={{ fontSize: "clamp(1.75rem,3.5vw,2.75rem)", fontWeight: 800, lineHeight: 1.2 }}>{item.title}</h1>
-          <p style={{ fontSize: "1.1rem", color: "var(--color-text-secondary)", marginTop: "1rem", lineHeight: 1.7, maxWidth: 700 }}>{item.short_description}</p>
 
-          {item.results_summary && (
-            <div className="pf-detail-results" style={{ borderColor: `${color}30`, background: `${color}08`, marginTop: "2rem" }}>
-              <div className="pf-detail-results__label">Results Achieved</div>
-              <div className="pf-detail-results__value">{item.results_summary}</div>
+          {/* Client / industry / duration meta */}
+          <div className="pf-detail-meta">
+            {item.client_name && <div><span className="pf-detail-meta__label">Client</span><span>{item.client_name}</span></div>}
+            {item.industry && <div><span className="pf-detail-meta__label">Industry</span><span>{item.industry}</span></div>}
+            {item.duration && <div><span className="pf-detail-meta__label">Timeline</span><span>{item.duration}</span></div>}
+          </div>
+
+          {/* Headline result metrics */}
+          {metrics.length > 0 && (
+            <div className="pf-detail-metrics">
+              {metrics.map((m) => (
+                <div key={m.label} className="pf-detail-metric" style={{ borderColor: `${color}30`, background: `${color}08` }}>
+                  <div className="pf-detail-metric__value" style={{ color }}>{m.value}</div>
+                  <div className="pf-detail-metric__label">{m.label}</div>
+                </div>
+              ))}
             </div>
           )}
         </div>
@@ -92,22 +169,26 @@ export default function PortfolioDetailClient({ slug }: { slug: string }) {
 
       <section className="section-padding" style={{ background: "var(--color-bg)" }}>
         <div className="container" style={{ maxWidth: 900 }}>
-          {item.featured_image && (
+          {image && (
             <div className="pf-detail-img">
-              <Image src={item.featured_image} alt={item.title} width={900} height={500} priority sizes="(max-width: 900px) 100vw, 900px" style={{ objectFit: "cover", width: "100%", height: "auto", borderRadius: "var(--radius-xl)" }} unoptimized />
+              <Image src={image} alt={item.title} width={900} height={500} priority sizes="(max-width: 900px) 100vw, 900px" style={{ objectFit: "cover", width: "100%", height: "auto", borderRadius: "var(--radius-xl)" }} unoptimized />
             </div>
           )}
-          {item.full_description ? (
-            <div className="pf-detail-content" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(item.full_description) }} />
-          ) : (
-            <div className="pf-detail-content">
-              <h2>About This Project</h2>
-              <p>{item.short_description}</p>
-              {item.client_name && <p><strong>Client:</strong> {item.client_name}</p>}
-              {item.project_url && (
-                <p><strong>Live Project:</strong> <a href={item.project_url} target="_blank" rel="noopener noreferrer" style={{ color }}>{item.project_url}</a></p>
-              )}
-            </div>
+
+          <div className="pf-detail-content">
+            {sections.map(({ heading, body }) => body && (
+              <div key={heading}>
+                <h2>{heading}</h2>
+                <Paragraphs text={body} />
+              </div>
+            ))}
+          </div>
+
+          {testimonial && (
+            <blockquote className="pf-detail-quote" style={{ borderColor: `${color}40` }}>
+              <p>&ldquo;{testimonial.text}&rdquo;</p>
+              {testimonial.author && <footer>— {testimonial.author}</footer>}
+            </blockquote>
           )}
         </div>
       </section>
@@ -117,18 +198,23 @@ export default function PortfolioDetailClient({ slug }: { slug: string }) {
       <style>{`
         .pf-detail-cat { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.3rem 0.75rem; border-radius: 100px; }
         .pf-detail-tag { font-size: 0.75rem; color: var(--color-text-muted); background: var(--color-bg-card); border: 1px solid var(--color-border); padding: 0.2rem 0.6rem; border-radius: 100px; }
-        .pf-detail-results { padding: 1.5rem 2rem; border: 1px solid; border-radius: var(--radius-lg); }
-        .pf-detail-results__label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-text-muted); margin-bottom: 0.4rem; }
-        .pf-detail-results__value { font-size: 1.1rem; font-weight: 700; color: var(--color-text-primary); }
+        .pf-detail-meta { display: flex; gap: 2.5rem; flex-wrap: wrap; margin-top: 1.5rem; }
+        .pf-detail-meta > div { display: flex; flex-direction: column; gap: 0.2rem; }
+        .pf-detail-meta__label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-text-muted); }
+        .pf-detail-meta > div > span:last-child { font-weight: 600; color: var(--color-text-primary); }
+        .pf-detail-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-top: 2rem; }
+        .pf-detail-metric { padding: 1.25rem 1.5rem; border: 1px solid; border-radius: var(--radius-lg); }
+        .pf-detail-metric__value { font-size: 1.5rem; font-weight: 800; }
+        .pf-detail-metric__label { font-size: 0.8rem; color: var(--color-text-secondary); margin-top: 0.25rem; }
         .pf-detail-img { border-radius: var(--radius-xl); overflow: hidden; margin-bottom: 3rem; }
         .pf-detail-img img { width: 100%; height: auto; }
         .pf-detail-content { line-height: 1.9; color: var(--color-text-secondary); }
         .pf-detail-content h2 { font-size: 1.5rem; font-weight: 700; color: var(--color-text-primary); margin: 2.5rem 0 1rem; }
-        .pf-detail-content h3 { font-size: 1.2rem; font-weight: 700; color: var(--color-text-primary); margin: 2rem 0 0.75rem; }
+        .pf-detail-content h2:first-child { margin-top: 0; }
         .pf-detail-content p { margin-bottom: 1.25rem; }
-        .pf-detail-content a { color: var(--color-mint); }
-        .pf-detail-content ul, .pf-detail-content ol { padding-left: 1.5rem; margin-bottom: 1.25rem; }
-        .pf-detail-content li { margin-bottom: 0.5rem; }
+        .pf-detail-quote { margin: 3rem 0 0; padding: 1.75rem 2rem; border-left: 3px solid; background: var(--color-bg-card); border-radius: var(--radius-lg); }
+        .pf-detail-quote p { font-size: 1.05rem; line-height: 1.8; color: var(--color-text-primary); font-style: italic; margin-bottom: 0.75rem; }
+        .pf-detail-quote footer { font-size: 0.85rem; color: var(--color-text-muted); }
       `}</style>
     </>
   );
