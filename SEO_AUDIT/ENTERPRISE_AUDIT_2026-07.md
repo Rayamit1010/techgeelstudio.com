@@ -33,9 +33,9 @@
 - **Expected improvement:** 8 unique-titled, fully-crawlable, high-conversion proof pages; internal-link equity from the hub now lands on real content.
 - **Time:** done (verify in build below) · **Priority:** P0
 
-### C2. Zero off-site authority (backlinks / PR / citations)
+### C2. Zero off-site authority (backlinks / PR / citations) — **CONFIRMED WITH GSC DATA**
 - **Severity:** Critical
-- **Evidence:** no link-building artifacts anywhere in repo/process; GSC shows rankings consistent with a no-authority domain. (I have no Ahrefs/Moz access — **run GSC → Links report and export referring domains to confirm the exact count**; expectation: near zero.)
+- **Evidence (GSC → Links, read 2026-07-12):** **6 total external links** from 5 sites — scamadviser.com ×2 (auto-generated checker page), behance.net ×1 and pinterest.com ×1 (own profiles), jacofallthings.com ×1, weboworld.com ×1. **Zero earned editorial links.** Internal links healthy (630, sane distribution).
 - **Why it hurts:** links remain the dominant differentiator for commercial-intent SERPs. Competitors ranking for "digital marketing agency Mumbai" have hundreds of referring domains.
 - **Fix:** systematic link program — see 90-day plan §Backlinks. Realistic target: 10–15 quality referring domains/quarter via digital PR (original data studies from your own agent/audit-tool datasets), niche directories (Clutch, GoodFirms, DesignRush, Sortlist), guest posts, HARO/Qwoted.
 - **Impact:** without this, nothing else on this list produces rankings for money terms. · **Priority:** P0 (business) · **Time:** ongoing, 4–6 h/week
@@ -62,8 +62,9 @@
 - **Severity:** High
 - **Evidence:** main-content (chrome-stripped) similarity measured on built HTML: `seo/mumbai` vs `seo/delhi` **68.3%**, `ppc/mumbai` vs `ppc/sydney` **62.6%** (~650 words main content each). Corroborated by GSC: 16 crawled-not-indexed + large alternate-canonical bucket. Contrast: `/locations/*` pages are well-differentiated (34.7%).
 - **Why it hurts:** Google indexes a handful and ignores the rest; at worst the pattern reads as doorway pages (spam policy).
-- **Fix:** deepen per-city uniqueness in `lib/programmatic-data.ts` rendering: city-specific FAQs, local market stats, neighborhood/industry references from the existing `CityData` rich profiles, per-city proof snippets. Target ≤45% cross-city similarity. Start with the 2 services × 4 cities that have any impressions (check GSC → Performance → Pages).
-- **Expected improvement:** 30–80 additional indexed local pages over 2–3 months. · **Priority:** P1 · **Time:** ~6–10 h content engineering
+- **Reassessment on code inspection:** the template already renders substantial per-city content (`marketInsight`, `whyUs`, 3 `localChallenges`, `commercialHubs`, `industries`, `stats`) — the sameness lives in the service-level blocks and templated FAQs, and the similarity metric partly reflects shared vocabulary rather than true duplication. **Shipped in this audit:** each page now also blends 3 hand-written city-specific FAQs (rotated per service so a city's 8 pages differ) — real unique content on all 128 pages at zero authoring cost.
+- **Honest reprioritization:** with 6 total backlinks, Google won't index 128 local pages *however unique they are* — authority (C2) is the binding constraint. Deep hand-written differentiation is deferred until the domain has links; template-spinning to game similarity would itself look like doorway behavior.
+- **Expected improvement:** modest indexation gains now; revisit after referring domains ≥20. · **Priority:** P2 (demoted below C2/C3) · **Time:** quick win done; deep pass deferred
 
 ### H2. E-E-A-T: no authors, no entity, thin trust signals
 - **Severity:** High

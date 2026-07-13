@@ -64,7 +64,18 @@ export default async function ServiceCityPage({ params }: Props) {
   const { service: s, city: c } = page;
 
   const url = `${PROG_SITE}/services/${s.slug}/${c.slug}`;
-  const faqs = progFaqs(s, c);
+  // Blend the templated service×city FAQs with the city's hand-written ones
+  // (real unique content per city). Rotate which city FAQs each service shows
+  // so a city's 8 service pages don't all repeat the same three.
+  const cityFaqs = c.faqs || [];
+  const faqOffset = Math.max(0, PROG_SERVICES.findIndex((x) => x.slug === s.slug));
+  const pickedCityFaqs = cityFaqs.length
+    ? Array.from(
+        { length: Math.min(3, cityFaqs.length) },
+        (_, i) => cityFaqs[(faqOffset + i) % cityFaqs.length],
+      )
+    : [];
+  const faqs = [...progFaqs(s, c), ...pickedCityFaqs];
   const priceNum = s.priceFrom.replace(/[^\d]/g, "");
 
   // ── Internal link mesh ────────────────────────────────────────────────────
