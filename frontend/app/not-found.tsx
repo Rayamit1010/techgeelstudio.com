@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "404 — Page Not Found | TechGeekStudio",
+  // absolute → root layout's "%s | TechGeekStudio" template isn't appended (avoids double-brand)
+  title: { absolute: "404 — Page Not Found | TechGeekStudio" },
   description:
     "The page you're looking for doesn't exist or has been moved. Explore our services or head back home.",
   robots: { index: false, follow: false },
