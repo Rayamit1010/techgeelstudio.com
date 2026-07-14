@@ -2,6 +2,7 @@
 import { useReducer, useEffect, useRef, useCallback, useState } from "react";
 import { usePathname } from "next/navigation";
 import { chatbot, leads, type ChatResponse } from "@/lib/api";
+import { trackChatbotLead } from "@/lib/analytics";
 
 const WA_NUMBER = "919354223369";
 const WA_PREFILL = encodeURIComponent(
@@ -416,6 +417,9 @@ export default function ChatWidget() {
           source_type: "chatbot",
         });
       }, 2));
+
+      // GA4 conversion — chatbot successfully captured a lead
+      trackChatbotLead();
 
       dispatch({ type: "ADD", msg: mkMsg("bot",
         `🎉 Thanks, **${final.name}**! We've got your details and someone from our team will reach out within 2 hours. You can also WhatsApp us at +91 93542 23369 for a faster response!`,

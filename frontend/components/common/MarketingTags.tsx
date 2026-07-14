@@ -8,6 +8,9 @@ import Script from "next/script";
  *   NEXT_PUBLIC_GOOGLE_ADS_ID        — Google Ads (AW-XXXXXXXXX); reuses the
  *                                      gtag.js already loaded for GA4
  *   NEXT_PUBLIC_LINKEDIN_PARTNER_ID  — LinkedIn Insight Tag
+ *   NEXT_PUBLIC_CLARITY_ID           — Microsoft Clarity (free heatmaps +
+ *                                      session replay). Get the 10-char id at
+ *                                      clarity.microsoft.com → project → Settings.
  *
  * Conversion events for these pixels are fired from lib/analytics.ts on the
  * same actions that already report to GA4 (lead form, audit request, etc.).
@@ -15,6 +18,9 @@ import Script from "next/script";
 const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || "";
 const GOOGLE_ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || "";
 const LINKEDIN_PARTNER_ID = process.env.NEXT_PUBLIC_LINKEDIN_PARTNER_ID || "";
+// Public Clarity project id (safe to commit — it ships in the page source
+// anyway, like the GA4 id). Override via env if you ever rotate projects.
+const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID || "xm6bumnalq";
 
 export default function MarketingTags() {
   return (
@@ -79,6 +85,17 @@ export default function MarketingTags() {
             />
           </noscript>
         </>
+      )}
+
+      {/* ── Microsoft Clarity (heatmaps + session replay) ── */}
+      {CLARITY_ID && (
+        <Script id="ms-clarity" strategy="afterInteractive">{`
+          (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          })(window, document, "clarity", "script", "${CLARITY_ID}");
+        `}</Script>
       )}
     </>
   );
