@@ -95,9 +95,12 @@ DirectoryIndex index.html
   # slug to /portfolio/ so all ranking equity consolidates there.
   RewriteRule ^case-studies(/.*)?$                   /portfolio/ [R=301,L]
 
-  # ── Blog URL migration: /blogs/:slug → /blog/:slug (301) ────
-  RewriteRule ^blogs/([^/]+)/?$  /blog/$1/ [R=301,L]
-  RewriteRule ^blogs/?$           /blog/ [R=301,L]
+  # ── Old WordPress /blogs/* → new /blog/ hub (301) ──────────
+  # The WP posts were NOT migrated 1:1 (new content has entirely different
+  # slugs), so slug-preserving redirects landed on a noindexed placeholder, and
+  # /blogs/category/* wasn't caught at all → 404. Consolidate every old blog URL
+  # — index, posts, and categories — straight to the blog hub.
+  RewriteRule ^blogs(/.*)?$      /blog/ [R=301,L]
 
   # ── Blog duplicate → canonical (301): consolidate orphaned duplicate pages ──
   RewriteRule ^blog/ai-agent-development-company-india-complete-guide-2026-xpWU/?$ /blog/ai-agent-development-company-india-complete-guide-2026-BAD7/ [R=301,L]
@@ -177,6 +180,14 @@ DirectoryIndex index.html
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{DOCUMENT_ROOT}/%{REQUEST_URI}.html -f
   RewriteRule ^(.*)$ /$1.html [L]
+
+  # ── Removed/renamed portfolio detail slugs → hub (301) ──
+  # Only reached when no static page exists for the slug (valid slugs are
+  # served by the static rules above with [L]). Fixes old case-study slugs like
+  # /portfolio/b2b-saas-seo-pipeline/ that would otherwise 404.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^portfolio/[^/]+/?$ /portfolio/ [R=301,L]
 
   # ── Blog post SPA fallback (dynamic slugs not pre-built) ──
   RewriteCond %{REQUEST_URI} ^/blog/[^/]+/?$
