@@ -67,16 +67,16 @@ const localBusinessSchema = {
   paymentAccepted: "Cash, Credit Card, Bank Transfer, UPI",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Mumbai",
-    addressLocality: "Mumbai",
-    addressRegion: "Maharashtra",
-    postalCode: "400001",
+    streetAddress: "E-23, Harijan Basti",
+    addressLocality: "Delhi",
+    addressRegion: "Delhi",
+    postalCode: "110096",
     addressCountry: "IN",
   },
   geo: {
     "@type": "GeoCoordinates",
-    latitude: 19.07609,
-    longitude: 72.877426,
+    latitude: 28.6063,
+    longitude: 77.3152,
   },
   openingHoursSpecification: [
     {

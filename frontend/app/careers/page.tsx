@@ -35,7 +35,7 @@ const jobPostingSchema = {
   },
   "jobLocation": {
     "@type": "Place",
-    "address": { "@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Delhi", "addressCountry": "IN" },
   },
   "employmentType": ["FULL_TIME", "CONTRACTOR"],
   "workHours": "Remote / Flexible",

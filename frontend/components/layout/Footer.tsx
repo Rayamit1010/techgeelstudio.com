@@ -121,7 +121,7 @@ export default function Footer() {
             <ul className="footer__contact-list">
               <li>
                 <span className="footer__contact-icon">📍</span>
-                <span>Mumbai, India (Remote-first)</span>
+                <span>Delhi, India (Remote-first)</span>
               </li>
               <li>
                 <span className="footer__contact-icon">✉️</span>

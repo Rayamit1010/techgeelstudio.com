@@ -43,7 +43,7 @@ const sections = [
   },
   {
     title: "9. Governing Law",
-    content: `These terms are governed by the laws of India. Any disputes shall be subject to the exclusive jurisdiction of the courts of Mumbai, Maharashtra.`,
+    content: `These terms are governed by the laws of India. Any disputes shall be subject to the exclusive jurisdiction of the courts of Delhi.`,
   },
   {
     title: "10. Contact",

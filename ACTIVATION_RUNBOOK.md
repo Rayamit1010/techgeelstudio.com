@@ -39,7 +39,7 @@ Without this, none of the automation (lead nurture, follow-ups, blog autopilot) 
 2. Test mail sending: on the server run `php artisan mail:test you@youremail.com` → expect an inbox/spam delivery. If it errors, fix the `MAIL_*` values it names.
 
 ## 3. 🟢 Google Business Profile (⏱ 20 min)
-1. **business.google.com** → create/claim the TechGeekStudio profile (Mumbai).
+1. **business.google.com** → create/claim the TechGeekStudio profile (**Delhi** — must match the Facebook Page address: E-23, Harijan Basti, Delhi 110096; if you don't serve walk-in customers there, set it up as a **service-area business** and hide the street address).
 2. Complete: category (Marketing agency), services, hours, photos, description.
 3. Add the website URL and start collecting reviews (Task #12).
 
