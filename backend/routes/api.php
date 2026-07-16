@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AuditController;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\GoogleReviewsController;
 use App\Http\Controllers\Api\ClientAuthController;
 use App\Http\Controllers\Api\ClientAdminController;
 use App\Http\Controllers\Api\ClientDocumentController;
@@ -68,6 +69,9 @@ Route::get('/blogs/categories',   [BlogController::class, 'categories']);
 Route::get('/blogs/{slug}',       [BlogController::class, 'show']);
 Route::get('/portfolio',          [PortfolioController::class, 'index']);
 Route::get('/portfolio/{slug}',   [PortfolioController::class, 'show']);
+// Live Google reviews (server-side cached 6h; returns configured:false until
+// GOOGLE_PLACES_API_KEY + GOOGLE_PLACE_ID are set).
+Route::get('/google-reviews',     [GoogleReviewsController::class, 'index']);
 
 // Contact form lead submission — rate-limited to 10/minute per IP
 Route::post('/leads', [LeadController::class, 'store'])->middleware('throttle:10,1');

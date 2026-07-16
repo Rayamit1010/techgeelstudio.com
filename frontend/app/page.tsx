@@ -7,6 +7,7 @@ import ProcessSection from "@/components/sections/ProcessSection";
 import StatsSection from "@/components/sections/StatsSection";
 import PricingTeaser from "@/components/sections/PricingTeaser";
 import PortfolioPreview from "@/components/sections/PortfolioPreview";
+import GoogleReviews from "@/components/sections/GoogleReviews";
 import TestimonialsSection from "@/components/sections/TestimonialsSection";
 import BlogPreview from "@/components/sections/BlogPreview";
 import ServiceAreasSection from "@/components/sections/ServiceAreasSection";
@@ -142,6 +143,8 @@ export default async function HomePage() {
         primaryHref="/free-audit"
         waText="Hi Amit, I want a free audit of my website."
       />
+      {/* Real Google reviews — renders nothing until the GBP has reviews */}
+      <GoogleReviews />
       <TestimonialsSection />
       <BlogPreview initialPosts={previewPosts} />
       <ServiceAreasSection />
