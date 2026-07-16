@@ -64,7 +64,10 @@ export default function TrustedBySection() {
 
       /* ── Header stats counter ───────────────────────────────── */
       const statNums = sectionRef.current?.querySelectorAll<HTMLElement>(".tb-stat-num");
-      const targetVals = [500, 98, 15];
+      // Honest, verifiable numbers only: 12 client sites + 8 case studies shown
+      // in /portfolio = 20+ projects; 16 cities; 12+ industries. (No inflated
+      // "500+/98%" claims — over-claiming destroys trust with real buyers.)
+      const targetVals = [20, 16, 12];
       statNums?.forEach((el, i) => {
         const proxy = { val: 0 };
         gsap.to(proxy, {
@@ -73,8 +76,8 @@ export default function TrustedBySection() {
           ease: "power2.out",
           delay: i * 0.12,
           scrollTrigger: { trigger: sectionRef.current, start: "top 85%", toggleActions: "play none none none" },
-          onUpdate() { el.textContent = Math.round(proxy.val) + (i === 1 ? "%" : "+"); },
-          onComplete() { el.textContent = targetVals[i] + (i === 1 ? "%" : "+"); },
+          onUpdate() { el.textContent = Math.round(proxy.val) + "+"; },
+          onComplete() { el.textContent = targetVals[i] + "+"; },
         });
       });
 
@@ -116,11 +119,14 @@ export default function TrustedBySection() {
         <div className="tb-left">
           <p className="tb-eyebrow">Trusted by growth-focused brands</p>
           <p className="tb-sub">12+ industries · India, US, UAE & beyond</p>
+          <a href="/portfolio" style={{ display: "inline-block", marginTop: "0.6rem", color: "#0AFF9D", fontSize: "0.85rem", fontWeight: 600, textDecoration: "none" }}>
+            See the real client sites we&apos;ve built →
+          </a>
         </div>
         <div className="tb-stats">
           {[
             { label: "Projects" },
-            { label: "Retention" },
+            { label: "Cities" },
             { label: "Industries" },
           ].map(({ label }) => (
             <div key={label} className="tb-stat">
