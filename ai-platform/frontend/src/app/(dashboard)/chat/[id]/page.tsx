@@ -28,8 +28,8 @@ export default function ChatPage() {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, streamingContent]);
 
-  const handleSend = (content: string) => {
-    sendMessage(content, id);
+  const handleSend = (content: string, provider?: string, model?: string) => {
+    sendMessage(content, id, provider, model);
   };
 
   return (

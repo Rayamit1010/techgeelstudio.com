@@ -3,6 +3,7 @@ import { useState, useRef, useEffect } from 'react';
 import { Send, Square, Paperclip, Sparkles } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useChatStore } from '@/store/chatStore';
+import { ModelSelector, ModelOption } from './ModelSelector';
 
 const SUGGESTIONS = [
   'Write a Python function to sort a list of objects by multiple fields',
@@ -20,6 +21,7 @@ interface ChatInputProps {
 export function ChatInput({ onSend, disabled }: ChatInputProps) {
   const { isStreaming } = useChatStore();
   const [content, setContent] = useState('');
+  const [selectedModel, setSelectedModel] = useState<ModelOption>({ id: 'auto', label: 'Auto Route', provider: 'auto', hint: '', dot: '' });
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
@@ -31,7 +33,8 @@ export function ChatInput({ onSend, disabled }: ChatInputProps) {
 
   const handleSend = () => {
     if (!content.trim() || isStreaming || disabled) return;
-    onSend(content.trim());
+    const provider = selectedModel.provider === 'auto' ? undefined : selectedModel.provider;
+    onSend(content.trim(), provider, selectedModel.model);
     setContent('');
     if (textareaRef.current) textareaRef.current.style.height = 'auto';
   };
@@ -59,34 +62,27 @@ export function ChatInput({ onSend, disabled }: ChatInputProps) {
         </div>
       )}
 
-      <div className="flex items-end gap-2 bg-gray-900 border border-white/10 rounded-xl p-3">
-        <button className="text-gray-500 hover:text-gray-300 p-1 flex-shrink-0 self-end">
-          <Paperclip className="w-4 h-4" />
-        </button>
+      <div className="bg-gray-900 border border-white/10 rounded-xl p-3">
+        <div className="flex items-end gap-2">
+          <button className="text-gray-500 hover:text-gray-300 p-1 flex-shrink-0 self-end">
+            <Paperclip className="w-4 h-4" />
+          </button>
 
-        <textarea
-          ref={textareaRef}
-          value={content}
-          onChange={(e) => setContent(e.target.value)}
-          onKeyDown={handleKeyDown}
-          placeholder="Message TechGeekStudio AI... (Shift+Enter for newline)"
-          rows={1}
-          className="flex-1 bg-transparent text-white text-sm resize-none focus:outline-none placeholder-gray-600 min-h-[24px]"
-        />
-
-        <div className="flex items-center gap-1 flex-shrink-0 self-end">
-          {content && !isStreaming && (
-            <div className="flex items-center gap-1 text-xs text-gray-500 mr-2">
-              <Sparkles className="w-3 h-3" />
-              <span>Auto-route</span>
-            </div>
-          )}
+          <textarea
+            ref={textareaRef}
+            value={content}
+            onChange={(e) => setContent(e.target.value)}
+            onKeyDown={handleKeyDown}
+            placeholder="Message TechGeekStudio AI... (Shift+Enter for newline)"
+            rows={1}
+            className="flex-1 bg-transparent text-white text-sm resize-none focus:outline-none placeholder-gray-600 min-h-[24px]"
+          />
 
           <button
             onClick={handleSend}
             disabled={!content.trim() || isStreaming || disabled}
             className={cn(
-              'w-8 h-8 rounded-lg flex items-center justify-center transition-colors',
+              'w-8 h-8 rounded-lg flex items-center justify-center transition-colors flex-shrink-0 self-end',
               content.trim() && !isStreaming
                 ? 'bg-indigo-600 hover:bg-indigo-500 text-white'
                 : 'bg-gray-700 text-gray-500 cursor-not-allowed'
@@ -94,6 +90,14 @@ export function ChatInput({ onSend, disabled }: ChatInputProps) {
           >
             {isStreaming ? <Square className="w-3.5 h-3.5" /> : <Send className="w-3.5 h-3.5" />}
           </button>
+        </div>
+
+        <div className="flex items-center justify-between mt-2.5 pt-2.5 border-t border-white/5">
+          <ModelSelector value={selectedModel.id} onChange={setSelectedModel} />
+          <div className="flex items-center gap-1 text-xs text-gray-500">
+            <Sparkles className="w-3 h-3" />
+            <span>{selectedModel.provider === 'auto' ? 'Smart routing on' : `Forced: ${selectedModel.label}`}</span>
+          </div>
         </div>
       </div>
 

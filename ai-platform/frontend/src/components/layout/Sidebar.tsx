@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   MessageSquare, Image, Video, Code2, Search, BarChart3,
-  Settings, CreditCard, Home, Plus, ChevronLeft, Zap, Shield
+  Settings, CreditCard, Home, Plus, ChevronLeft, Zap, Shield,
+  Scale, TrendingUp, Cpu
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAuthStore } from '@/store/authStore';
@@ -18,6 +19,9 @@ const NAV_ITEMS = [
   { label: 'Code Assistant', href: '/code-assistant', icon: Code2 },
   { label: 'SEO Agent', href: '/agents/seo', icon: Search },
   { label: 'Marketing Agent', href: '/agents/marketing', icon: BarChart3 },
+  { label: 'Development Agent', href: '/agents/development', icon: Cpu },
+  { label: 'Legal Agent', href: '/agents/legal', icon: Scale },
+  { label: 'Finance Agent', href: '/agents/finance', icon: TrendingUp },
   { label: 'Settings', href: '/settings', icon: Settings },
   { label: 'Billing', href: '/billing', icon: CreditCard },
 ];

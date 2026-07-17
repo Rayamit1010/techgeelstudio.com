@@ -16,8 +16,8 @@ export default function NewChatPage() {
     setMessages([]);
   }, [setMessages]);
 
-  const handleSend = (content: string) => {
-    startNewChat(content);
+  const handleSend = (content: string, provider?: string, model?: string) => {
+    startNewChat(content, provider, model);
   };
 
   return (
