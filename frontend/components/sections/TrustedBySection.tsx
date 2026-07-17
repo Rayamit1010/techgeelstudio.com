@@ -1,5 +1,6 @@
 "use client";
 import { useRef } from "react";
+import Link from "next/link";
 import { useGSAPWithRef, gsap, ScrollTrigger } from "@/hooks/useGSAP";
 
 if (typeof window !== "undefined") {
@@ -119,9 +120,9 @@ export default function TrustedBySection() {
         <div className="tb-left">
           <p className="tb-eyebrow">Trusted by growth-focused brands</p>
           <p className="tb-sub">12+ industries · India, US, UAE & beyond</p>
-          <a href="/portfolio" style={{ display: "inline-block", marginTop: "0.6rem", color: "#0AFF9D", fontSize: "0.85rem", fontWeight: 600, textDecoration: "none" }}>
+          <Link href="/portfolio" style={{ display: "inline-block", marginTop: "0.6rem", color: "#0AFF9D", fontSize: "0.85rem", fontWeight: 600, textDecoration: "none" }}>
             See the real client sites we&apos;ve built →
-          </a>
+          </Link>
         </div>
         <div className="tb-stats">
           {[
