@@ -84,6 +84,19 @@ nothing until you provide a token. To turn it on:
 That's it — the next daily run also posts to Threads. Cap is 500 chars (auto-trimmed).
 Set `SKIP_THREADS=1` to opt out of a single run.
 
+## Add LinkedIn (optional — best B2B channel)
+Posts to a LinkedIn **Company Page**. Unlike the others, LinkedIn uploads the
+image *bytes* (init upload → PUT → create post) and posts as an org URN.
+
+1. Create a LinkedIn developer app, request the **Community Management API** /
+   `w_organization_social`, and get an access token authorized for your Page.
+2. Add GitHub secret `LINKEDIN_TOKEN` and variable `LINKEDIN_ORG_ID` (numeric org id).
+   Optional `LINKEDIN_VERSION` (defaults to a recent `YYYYMM`).
+
+Env-gated like the rest — inert until both are set. `SKIP_LINKEDIN=1` to opt out.
+Note: LinkedIn tokens expire ~60 days (refresh needed); this is untested until a
+token exists, so do one manual `workflow_dispatch` run to confirm on activation.
+
 ## Files
 - `topics.js` — trending-topic selection (Trends RSS + AI + fallback bank)
 - `render.js` — pro creative generator (embedded Poppins in `fonts/`, JPEG out)

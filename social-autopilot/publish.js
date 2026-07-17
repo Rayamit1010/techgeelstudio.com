@@ -137,4 +137,57 @@ async function postThreads(imageUrl, text) {
   return pub.id;
 }
 
-module.exports = { resolveTargets, uploadImage, postFacebook, postInstagram, postThreads };
+/* -------------------------------------------------------------- LinkedIn --- */
+// Posts an image to a LinkedIn Organization (Company Page). Needs an access
+// token with w_organization_social + the numeric org id. Env-gated.
+// Flow: initialize image upload → PUT the bytes → create the post.
+const LI_BASE = "https://api.linkedin.com/rest";
+const LI_VERSION = process.env.LINKEDIN_VERSION || "202405";
+
+// LinkedIn "commentary" is Little-Text-Format: escape reserved chars that would
+// 422 the request or trigger accidental formatting. Leave # and @ for tags.
+function liEscape(s) {
+  return String(s).replace(/[\\<>~_|{}()\[\]*]/g, (m) => "\\" + m);
+}
+
+async function postLinkedIn(localPath, text) {
+  const token = process.env.LINKEDIN_TOKEN;
+  const orgId = process.env.LINKEDIN_ORG_ID;
+  if (!token || !orgId) return null; // not configured → skip
+  const author = `urn:li:organization:${orgId}`;
+  const base = { Authorization: `Bearer ${token}`, "LinkedIn-Version": LI_VERSION, "X-Restli-Protocol-Version": "2.0.0" };
+
+  // 1) initialize the image upload
+  const initRes = await fetch(`${LI_BASE}/images?action=initializeUpload`, {
+    method: "POST",
+    headers: { ...base, "Content-Type": "application/json" },
+    body: JSON.stringify({ initializeUploadRequest: { owner: author } }),
+  });
+  const init = await initRes.json().catch(() => ({}));
+  if (!initRes.ok) throw new Error(`LinkedIn init upload ${initRes.status}: ${JSON.stringify(init).slice(0, 300)}`);
+  const { uploadUrl, image: imageUrn } = init.value || {};
+  if (!uploadUrl || !imageUrn) throw new Error("LinkedIn init: missing uploadUrl/image");
+
+  // 2) upload the image bytes
+  const up = await fetch(uploadUrl, { method: "PUT", headers: { Authorization: `Bearer ${token}` }, body: fs.readFileSync(localPath) });
+  if (!up.ok) throw new Error(`LinkedIn image upload ${up.status}`);
+
+  // 3) create the post
+  const res = await fetch(`${LI_BASE}/posts`, {
+    method: "POST",
+    headers: { ...base, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      author,
+      commentary: liEscape(text),
+      visibility: "PUBLIC",
+      distribution: { feedDistribution: "MAIN_FEED", targetEntities: [], thirdPartyDistributionChannels: [] },
+      content: { media: { title: "TechGeekStudio", id: imageUrn } },
+      lifecycleState: "PUBLISHED",
+      isReshareDisabledByAuthor: false,
+    }),
+  });
+  if (!res.ok) throw new Error(`LinkedIn create post ${res.status}: ${(await res.text()).slice(0, 300)}`);
+  return res.headers.get("x-restli-id") || "posted";
+}
+
+module.exports = { resolveTargets, uploadImage, postFacebook, postInstagram, postThreads, postLinkedIn };

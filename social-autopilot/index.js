@@ -18,11 +18,12 @@ const path = require("path");
 const fs = require("fs");
 const { getTodayTopic } = require("./topics");
 const { renderPost } = require("./render");
-const { resolveTargets, uploadImage, postFacebook, postInstagram, postThreads } = require("./publish");
+const { resolveTargets, uploadImage, postFacebook, postInstagram, postThreads, postLinkedIn } = require("./publish");
 
 const DRY_RUN = process.env.DRY_RUN === "1";
 const SKIP_IG = process.env.SKIP_INSTAGRAM === "1";
 const SKIP_THREADS = process.env.SKIP_THREADS === "1";
+const SKIP_LINKEDIN = process.env.SKIP_LINKEDIN === "1";
 
 function log(...a) { console.log(`[${new Date().toISOString()}]`, ...a); }
 
@@ -85,7 +86,18 @@ function log(...a) { console.log(`[${new Date().toISOString()}]`, ...a); }
     }
   }
 
-  const posted = results.facebook || results.instagram || results.threads;
+  // LinkedIn — only if LINKEDIN_TOKEN + LINKEDIN_ORG_ID are configured.
+  if (!SKIP_LINKEDIN && process.env.LINKEDIN_TOKEN && process.env.LINKEDIN_ORG_ID) {
+    try {
+      results.linkedin = await postLinkedIn(localPath, topic.fullCaption);
+      log("✅ LinkedIn:", results.linkedin);
+    } catch (e) {
+      results.linkedinError = e.message;
+      log("❌ LinkedIn failed:", e.message);
+    }
+  }
+
+  const posted = results.facebook || results.instagram || results.threads || results.linkedin;
   if (!posted) throw new Error("Nothing published. FB: " + (results.facebookError || "-") + " | IG: " + (results.instagramError || "-"));
   log("Done.");
 })().catch((e) => {
