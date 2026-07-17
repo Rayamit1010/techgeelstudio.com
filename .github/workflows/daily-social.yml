@@ -48,7 +48,7 @@ jobs:
           SFTP_HOST: ${{ secrets.SFTP_HOST }}
           SFTP_PORT: ${{ secrets.SFTP_PORT }}
           SFTP_USER: ${{ secrets.SFTP_USER }}
-          SFTP_PASS: ${{ secrets.SFTP_PASS }}
+          SFTP_PASS: ${{ secrets.SFTP_PASSWORD }}
           REMOTE_SOCIAL_DIR: ${{ vars.REMOTE_SOCIAL_DIR }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
           SKIP_INSTAGRAM: ${{ inputs.skip_instagram && '1' || '' }}
