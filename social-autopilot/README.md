@@ -1,0 +1,80 @@
+# Social Autopilot — daily FB + Instagram posts
+
+Every day at **11:00 AM IST** a GitHub Action:
+
+1. Picks a **trending digital-marketing topic** (AI-generated, grounded in real
+   Google-Trends-India signals; falls back to a curated bank if the AI key is absent).
+2. Renders an on-brand **1080×1080 creative** (`sharp` + SVG — no browser).
+3. Uploads it to `techgeekstudio.com/social/` via SFTP (so it's a public URL).
+4. Publishes to the **Facebook Page** and the **linked Instagram Business account**
+   via the Graph API.
+
+No browser automation, no file pickers, no bot-defense walls — the supported, repeatable path.
+
+---
+
+## One-time setup (only you can do the credential parts)
+
+### 1. A long-lived Facebook token
+The API needs a token I can't generate (it requires a Facebook login).
+For a *permanent* automation, use a **System User token** (never expires):
+
+- Meta **Business Settings → Users → System Users → Add** → make it Admin
+- **Add Assets** → assign your Page (`Techgeekstudio.com`) with full control
+- **Generate new token** → select your app → permissions:
+  `pages_show_list`, `pages_manage_posts`, `pages_read_engagement`,
+  `instagram_basic`, `instagram_content_publish`, `business_management`
+- Copy the token.
+
+*(For a quick test instead, a short-lived token from
+[Graph API Explorer](https://developers.facebook.com/tools/explorer) works too.)*
+
+### 2. Link Instagram to the Page (required for IG posting)
+The Instagram account must be a **Business/Creator** account and **connected to the
+Facebook Page** (Meta Business Suite → Settings → Instagram accounts → Connect).
+Without this, Facebook still posts and Instagram is skipped automatically.
+
+### 3. Add GitHub repository secrets
+Repo → **Settings → Secrets and variables → Actions → New repository secret**:
+
+| Secret | Value |
+|---|---|
+| `FB_TOKEN` | the token from step 1 |
+| `SFTP_HOST` | same host the site deploys with (Hostinger SSH host) |
+| `SFTP_PORT` | `65002` |
+| `SFTP_USER` | same SFTP username as the deploy |
+| `SFTP_PASS` | same SFTP password as the deploy |
+| `OPENROUTER_API_KEY` | *(optional)* enables AI topic generation |
+
+Optional **Variables** (not secrets): `FB_PAGE_NAME` (default `techgeekstudio`),
+`REMOTE_SOCIAL_DIR` (default `/home/u604181275/domains/techgeekstudio.com/public_html/social`),
+`OPENROUTER_MODEL` (default `openai/gpt-4o-mini`).
+
+---
+
+## Test it before trusting it
+- **Actions → Daily Social Post → Run workflow** → tick **dry_run** → Run.
+  It renders + resolves the Page/IG but does **not** post. Check the logs.
+- Then run again with dry_run **off** to publish one real post.
+- Or Facebook-only: tick **skip_instagram**.
+
+## Run locally
+```bash
+cd social-autopilot
+npm install
+node topics.js                 # preview today's topic + caption
+node render.js "SEO" "Headline" "Subtext" out.png   # preview a creative
+DRY_RUN=1 FB_TOKEN=… node index.js                  # full dry run
+```
+
+## Change the time
+Edit the cron in [`.github/workflows/daily-social.yml`](../.github/workflows/daily-social.yml).
+`30 5 * * *` = 05:30 UTC = 11:00 IST. GitHub cron is always UTC.
+
+## Files
+- `topics.js` — trending-topic selection (Trends RSS + AI + fallback bank)
+- `render.js` — pro creative generator (embedded Poppins in `fonts/`, JPEG out)
+- `publish.js` — Facebook + Instagram Graph API + image hosting
+- `upload_image.py` — SFTP upload via paramiko (Node's ssh2 client hangs on
+  Hostinger's SSH; the CI workflow `pip install`s paramiko automatically)
+- `index.js` — daily orchestrator

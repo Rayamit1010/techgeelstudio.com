@@ -1,0 +1,19 @@
+{
+  "name": "tgs-social-autopilot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Daily trending-topic social posts to Facebook + Instagram for TechGeekStudio.",
+  "main": "index.js",
+  "scripts": {
+    "post": "node index.js",
+    "dry": "DRY_RUN=1 node index.js",
+    "topic": "node topics.js",
+    "render": "node render.js"
+  },
+  "dependencies": {
+    "sharp": "^0.33.5"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,55 @@
+name: Daily Social Post (FB + Instagram)
+
+# Trending-topic post to Facebook + Instagram, every day.
+# 05:30 UTC = 11:00 AM IST. Also runnable on demand (with a dry-run option).
+on:
+  schedule:
+    - cron: "30 5 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Render + resolve only, do not publish"
+        type: boolean
+        default: false
+      skip_instagram:
+        description: "Post to Facebook only"
+        type: boolean
+        default: false
+
+concurrency:
+  group: daily-social
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Node deps
+        working-directory: social-autopilot
+        run: npm ci || npm install
+
+      - name: Install paramiko (reliable SFTP upload)
+        run: python3 -m pip install --user paramiko
+
+      - name: Publish daily post
+        working-directory: social-autopilot
+        env:
+          FB_TOKEN: ${{ secrets.FB_TOKEN }}
+          PYTHON_BIN: python3
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
+          FB_PAGE_NAME: ${{ vars.FB_PAGE_NAME }}
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_PORT: ${{ secrets.SFTP_PORT }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          SFTP_PASS: ${{ secrets.SFTP_PASS }}
+          REMOTE_SOCIAL_DIR: ${{ vars.REMOTE_SOCIAL_DIR }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+          SKIP_INSTAGRAM: ${{ inputs.skip_instagram && '1' || '' }}
+        run: node index.js

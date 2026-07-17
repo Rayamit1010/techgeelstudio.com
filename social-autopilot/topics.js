@@ -1,0 +1,254 @@
+/**
+ * topics.js — pick the day's topic.
+ *
+ * Strategy (best-effort, always returns something usable):
+ *   1. Pull real trending search terms in India (Google Trends daily RSS).
+ *   2. Ask the AI (OpenRouter) to turn that + the date into ONE on-brand
+ *      digital-marketing post (headline / subtext / caption / hashtags).
+ *   3. If the AI key is missing or the call fails, fall back to a curated bank
+ *      that rotates by date so posts never repeat within the same fortnight.
+ */
+
+const AI_KEY = process.env.OPENROUTER_API_KEY || process.env.AI_KEY;
+const AI_MODEL = process.env.OPENROUTER_MODEL || "openai/gpt-4o-mini";
+
+const WA = "+91 93542 23369";
+const AUDIT = "techgeekstudio.com/free-audit";
+
+/* ---------------------------------------------------------------- trends --- */
+
+async function fetchIndiaTrends() {
+  try {
+    const res = await fetch("https://trends.google.com/trends/trendingsearches/daily/rss?geo=IN", {
+      headers: { "User-Agent": "Mozilla/5.0" },
+    });
+    if (!res.ok) return [];
+    const xml = await res.text();
+    const titles = [...xml.matchAll(/<title>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?<\/title>/g)]
+      .map((m) => m[1].trim())
+      .filter((t) => t && !/Daily Search Trends/i.test(t));
+    return titles.slice(0, 12);
+  } catch {
+    return [];
+  }
+}
+
+/* -------------------------------------------------------------------- AI --- */
+
+async function generateWithAI(trends) {
+  if (!AI_KEY) return null;
+  const today = new Date().toISOString().slice(0, 10);
+  const trendLine = trends.length ? `Trending in India today: ${trends.join(", ")}.` : "";
+
+  const system =
+    "You are the social media strategist for TechGeekStudio, an AI-powered digital " +
+    "marketing agency in Delhi, India serving small and medium Indian businesses. " +
+    "You write punchy, credible educational posts (never spammy) that build authority.";
+
+  const user =
+    `Today is ${today}. ${trendLine}\n\n` +
+    "Create ONE Facebook + Instagram post about a CURRENTLY RELEVANT topic in digital " +
+    "marketing, SEO, AI for business, Google/Meta ads, web design, or social media that " +
+    "helps Indian SMBs grow. Prefer a genuinely timely angle; only tie to the trending " +
+    "terms above if there is a natural marketing link.\n\n" +
+    "Return STRICT JSON (no markdown) with keys:\n" +
+    '  "category": 1-3 word label for a pill (e.g. "SEO", "AI Marketing", "Google Ads")\n' +
+    '  "headline": <= 42 chars, bold hook, Title Case, NO emoji\n' +
+    '  "subtext":  <= 58 chars, supporting line, NO emoji\n' +
+    '  "caption":  140-320 chars, engaging, 2-4 emoji, real value, ' +
+    `ends with a CTA to a free website audit at ${AUDIT} and WhatsApp ${WA}\n` +
+    '  "hashtags": array of 6-10 relevant hashtags (each starting with #)';
+
+  try {
+    const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${AI_KEY}`,
+        "Content-Type": "application/json",
+        "HTTP-Referer": "https://techgeekstudio.com",
+        "X-Title": "TechGeekStudio Social Autopilot",
+      },
+      body: JSON.stringify({
+        model: AI_MODEL,
+        temperature: 0.9,
+        response_format: { type: "json_object" },
+        messages: [
+          { role: "system", content: system },
+          { role: "user", content: user },
+        ],
+      }),
+    });
+    if (!res.ok) {
+      console.warn("AI call failed:", res.status, (await res.text()).slice(0, 200));
+      return null;
+    }
+    const data = await res.json();
+    const raw = data?.choices?.[0]?.message?.content;
+    if (!raw) return null;
+    const obj = JSON.parse(raw);
+    if (!obj.headline || !obj.caption) return null;
+    obj.category = obj.category || "Digital Marketing";
+    obj.subtext = obj.subtext || "";
+    obj.hashtags = Array.isArray(obj.hashtags) ? obj.hashtags : [];
+    obj._source = "ai";
+    return obj;
+  } catch (e) {
+    console.warn("AI generation error:", e.message);
+    return null;
+  }
+}
+
+/* ------------------------------------------------------------ fallback ----- */
+
+const BANK = [
+  {
+    category: "AI Marketing",
+    headline: "Google's AI Overviews Are Rewriting Search",
+    subtext: "If you're not optimizing for AI, you're invisible.",
+    caption:
+      "🔎 Google now answers with AI before showing links — and most business sites aren't built for it. If your pages don't clearly answer real questions, AI skips you.\n\n🎁 Want to know where you stand? Get a FREE website + SEO audit — we'll show you exactly what to fix.",
+    hashtags: ["#SEO", "#AISearch", "#DigitalMarketing", "#GoogleSEO", "#SmallBusinessIndia", "#DelhiBusiness"],
+  },
+  {
+    category: "Local SEO",
+    headline: "90% of Buyers Check Google Before They Call",
+    subtext: "Is your business the one they find first?",
+    caption:
+      "📍 Before anyone calls you, they Google you. If a competitor ranks above you locally, that lead is theirs — not yours.\n\nWe fix local visibility so you show up when it matters. 🎁 Grab a FREE audit and see your local ranking gaps.",
+    hashtags: ["#LocalSEO", "#GoogleMyBusiness", "#SmallBusiness", "#LeadGeneration", "#DelhiNCR", "#Marketing"],
+  },
+  {
+    category: "Google Ads",
+    headline: "Your Ad Budget Is Leaking. Here's Where.",
+    subtext: "Most SMBs waste 40% of ad spend on the wrong clicks.",
+    caption:
+      "💸 Running Google Ads but not seeing leads? You're likely paying for clicks that never convert — wrong keywords, no negatives, weak landing pages.\n\nWe plug the leaks so every rupee works harder. 🎁 Free audit of your current ads — no obligation.",
+    hashtags: ["#GoogleAds", "#PPC", "#DigitalMarketing", "#ROI", "#LeadGen", "#SmallBusinessIndia"],
+  },
+  {
+    category: "Web Design",
+    headline: "A Slow Website Is a Silent Salesperson Quitting",
+    subtext: "53% of visitors leave if a page takes over 3 seconds.",
+    caption:
+      "⚡ Every extra second your site takes to load costs you customers — and Google ranks you lower for it.\n\nFast, modern, mobile-first sites convert more. 🎁 Get a FREE speed + design audit and see what's costing you leads.",
+    hashtags: ["#WebDesign", "#WebsiteSpeed", "#UX", "#ConversionRate", "#DigitalMarketing", "#DelhiBusiness"],
+  },
+  {
+    category: "AI Agents",
+    headline: "Your Business Can Reply to Leads at 2 AM",
+    subtext: "AI agents that qualify and book — while you sleep.",
+    caption:
+      "🤖 Missed enquiries = missed revenue. An AI agent answers instantly, qualifies the lead, and books the meeting — 24/7, no extra staff.\n\nWe build them for Indian SMBs. 🎁 Want one for your business? Start with a free consult.",
+    hashtags: ["#AIAgents", "#Automation", "#LeadGeneration", "#AIforBusiness", "#SmallBusiness", "#Delhi"],
+  },
+  {
+    category: "Content",
+    headline: "One Good Blog Can Outrank a Year of Ads",
+    subtext: "Content compounds. Ads stop the moment you do.",
+    caption:
+      "📝 Ads bring traffic while you pay. Great content brings traffic for years — for free. The businesses winning on Google are the ones answering their customers' questions first.\n\n🎁 Not sure what to write? Our free audit maps your top content gaps.",
+    hashtags: ["#ContentMarketing", "#SEO", "#BloggingTips", "#InboundMarketing", "#DigitalMarketing", "#India"],
+  },
+  {
+    category: "Social Media",
+    headline: "Posting Daily but Getting No Leads?",
+    subtext: "Reach means nothing without a path to a sale.",
+    caption:
+      "📲 Likes feel good, but they don't pay bills. If your social posts don't guide people toward an enquiry, you're building an audience you can't sell to.\n\nWe turn feeds into funnels. 🎁 Free audit of your current social + website flow.",
+    hashtags: ["#SocialMediaMarketing", "#SMM", "#LeadGeneration", "#Branding", "#DigitalMarketing", "#DelhiBusiness"],
+  },
+  {
+    category: "Conversion",
+    headline: "Traffic Isn't the Problem. Your Page Is.",
+    subtext: "Turning 2% of visitors into 4% doubles your sales.",
+    caption:
+      "📈 Getting visitors but no calls? The leak is usually the landing page — unclear offer, weak CTA, no trust signals.\n\nSmall fixes, big lift. 🎁 Get a FREE conversion audit and see exactly what to change first.",
+    hashtags: ["#CRO", "#ConversionOptimization", "#WebDesign", "#Marketing", "#LeadGen", "#SmallBusinessIndia"],
+  },
+  {
+    category: "Reputation",
+    headline: "Reviews Are the New Storefront Window",
+    subtext: "88% trust online reviews as much as a friend.",
+    caption:
+      "⭐ Before buying, people read your reviews. A handful of great ones can outsell the fanciest ad. No reviews (or bad ones) quietly kills conversions.\n\nWe help you earn and showcase them. 🎁 Free audit of your online reputation.",
+    hashtags: ["#OnlineReviews", "#Reputation", "#LocalSEO", "#Trust", "#DigitalMarketing", "#DelhiNCR"],
+  },
+  {
+    category: "AI Marketing",
+    headline: "Do More With the Same Team Using AI",
+    subtext: "Automate the busywork. Keep the human touch.",
+    caption:
+      "🚀 AI won't replace your team — but a competitor using AI might. Automate follow-ups, content, and reporting so your people focus on customers.\n\nWe set it up end-to-end. 🎁 Book a free strategy call to see what's automatable.",
+    hashtags: ["#AI", "#MarketingAutomation", "#Productivity", "#AIforBusiness", "#SmallBusiness", "#India"],
+  },
+  {
+    category: "Mobile",
+    headline: "Most of Your Customers Are on a Phone",
+    subtext: "If your site breaks on mobile, so does your revenue.",
+    caption:
+      "📱 Over 70% of Indian web traffic is mobile. If your site is hard to use on a phone — tiny text, broken buttons — you're losing buyers before they even read your offer.\n\n🎁 Free mobile + speed audit. See what your customers actually see.",
+    hashtags: ["#MobileFirst", "#WebDesign", "#UX", "#SEO", "#DigitalMarketing", "#DelhiBusiness"],
+  },
+  {
+    category: "Email",
+    headline: "Your Old Leads Are Worth More Than New Ones",
+    subtext: "Email still returns ₹36 for every ₹1 spent.",
+    caption:
+      "📧 Chasing only new leads while ignoring the ones who already know you? A simple email sequence revives dormant enquiries and repeat buyers.\n\nWe automate it for you. 🎁 Free audit of your lead follow-up gaps.",
+    hashtags: ["#EmailMarketing", "#MarketingAutomation", "#LeadNurturing", "#ROI", "#SmallBusiness", "#India"],
+  },
+  {
+    category: "Branding",
+    headline: "People Buy From Brands They Recognize",
+    subtext: "Consistency beats cleverness, every single time.",
+    caption:
+      "🎨 A random logo here, different colors there — inconsistent branding makes even a great business look small. Recognition builds trust, and trust closes sales.\n\n🎁 Get a free brand + website audit and see where you're losing consistency.",
+    hashtags: ["#Branding", "#BrandStrategy", "#WebDesign", "#Marketing", "#SmallBusinessIndia", "#Delhi"],
+  },
+  {
+    category: "Analytics",
+    headline: "If You Can't Measure It, You're Guessing",
+    subtext: "Most businesses can't tell which lead came from where.",
+    caption:
+      "📊 Spending on ads and SEO but can't say what's working? Without tracking, you're flying blind — and cutting the wrong budget.\n\nWe set up proper analytics so every rupee is accountable. 🎁 Free tracking audit to start.",
+    hashtags: ["#Analytics", "#DataDriven", "#GoogleAnalytics", "#Marketing", "#ROI", "#DelhiBusiness"],
+  },
+];
+
+function fromBank() {
+  const day = Math.floor(Date.now() / 86400000); // days since epoch
+  const t = { ...BANK[day % BANK.length], _source: "bank" };
+  return t;
+}
+
+/* ------------------------------------------------------------ assemble ----- */
+
+function buildCaption(t) {
+  let caption = (t.caption || "").trim();
+  const tags = (t.hashtags || []).join(" ").trim();
+  const hasCTA = /techgeekstudio\.com|free-?audit/i.test(caption);
+  if (!hasCTA) caption += `\n\n👉 Free audit: ${AUDIT}  📲 WhatsApp: ${WA}`;
+  if (tags && !caption.includes("#")) caption += `\n\n${tags}`;
+  else if (tags && caption.split("#").length < 3) caption += `\n\n${tags}`;
+  return caption;
+}
+
+async function getTodayTopic() {
+  const trends = await fetchIndiaTrends();
+  const ai = await generateWithAI(trends);
+  const t = ai || fromBank();
+  t.trends = trends;
+  t.fullCaption = buildCaption(t);
+  return t;
+}
+
+module.exports = { getTodayTopic, fetchIndiaTrends, fromBank };
+
+if (require.main === module) {
+  getTodayTopic().then((t) => {
+    console.log("source:", t._source);
+    console.log("trends:", t.trends);
+    console.log(JSON.stringify({ category: t.category, headline: t.headline, subtext: t.subtext }, null, 2));
+    console.log("\n--- caption ---\n" + t.fullCaption);
+  });
+}

@@ -1,0 +1,101 @@
+/**
+ * publish.js — host the image on our own domain, then post to Facebook + Instagram.
+ *
+ * Instagram's Graph API only accepts a PUBLIC image URL (no binary upload), so we
+ * SFTP the day's PNG into public_html/social/ first — same server + credentials the
+ * site already deploys with — then both networks post by that URL.
+ *
+ * Only ONE token is needed (a Page or System-User token). We auto-resolve the Page
+ * id, the Page access token, and the linked Instagram account from it.
+ */
+
+const fs = require("fs");
+const path = require("path");
+
+const GRAPH = "https://graph.facebook.com/v21.0";
+
+/* ------------------------------------------------------------ Graph helper - */
+
+async function graph(pathname, params, method = "GET") {
+  const url = new URL(GRAPH + pathname);
+  const body = new URLSearchParams(params);
+  const opts = { method };
+  if (method === "GET") url.search = body.toString();
+  else opts.body = body;
+  const res = await fetch(url, opts);
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || json.error) {
+    const e = json.error || {};
+    throw new Error(`Graph ${method} ${pathname} → ${res.status}: ${e.message || JSON.stringify(json)}`);
+  }
+  return json;
+}
+
+/** From any token, find the target Page (+ its page token + linked IG account). */
+async function resolveTargets(token, pageNameMatch = "techgeekstudio") {
+  const me = await graph("/me/accounts", { access_token: token, limit: "100" });
+  const pages = me.data || [];
+  if (!pages.length) throw new Error("Token manages no Pages (needs pages_show_list + admin on the Page).");
+
+  let page = pages.find((p) => (p.name || "").toLowerCase().includes(pageNameMatch.toLowerCase()));
+  if (!page && pages.length === 1) page = pages[0];
+  if (!page) throw new Error(`No page matched "${pageNameMatch}". Pages: ${pages.map((p) => p.name).join(", ")}`);
+
+  const pageToken = page.access_token;
+  if (!pageToken) throw new Error("No Page token returned — add pages_manage_posts permission.");
+
+  let igUserId = null;
+  try {
+    const ig = await graph(`/${page.id}`, { fields: "instagram_business_account", access_token: pageToken });
+    igUserId = ig?.instagram_business_account?.id || null;
+  } catch { /* IG optional */ }
+
+  return { pageId: page.id, pageName: page.name, pageToken, igUserId };
+}
+
+/* --------------------------------------------------------------- SFTP ------ */
+
+async function uploadImage(localPath, remoteName) {
+  // Upload via Python/paramiko. The Node ssh2 client hangs on Hostinger's SSH
+  // key-exchange, so we shell out to a tiny paramiko script (creds via env).
+  const { execFileSync } = require("child_process");
+  const py = process.env.PYTHON_BIN || "python3";
+  const script = path.join(__dirname, "upload_image.py");
+  if (!process.env.SFTP_HOST || !process.env.SFTP_USER || !process.env.SFTP_PASS)
+    throw new Error("SFTP_HOST / SFTP_USER / SFTP_PASS not set.");
+  const out = execFileSync(py, [script, localPath, remoteName], { encoding: "utf8" }).trim();
+  const url = out.split("\n").filter(Boolean).pop().trim();
+  if (!/^https?:\/\//.test(url)) throw new Error("upload_image.py did not return a URL:\n" + out);
+  return url;
+}
+
+/* ------------------------------------------------------------- posting ----- */
+
+async function postFacebook({ pageId, pageToken }, imageUrl, message) {
+  const out = await graph(`/${pageId}/photos`, {
+    url: imageUrl,
+    message,
+    published: "true",
+    access_token: pageToken,
+  }, "POST");
+  return out.post_id || out.id;
+}
+
+async function postInstagram({ igUserId, pageToken }, imageUrl, caption) {
+  if (!igUserId) throw new Error("No Instagram Business account linked to the Page.");
+  // 1) create container
+  const container = await graph(`/${igUserId}/media`, {
+    image_url: imageUrl,
+    caption,
+    access_token: pageToken,
+  }, "POST");
+  // 2) give IG a moment to fetch the image, then publish
+  await new Promise((r) => setTimeout(r, 6000));
+  const pub = await graph(`/${igUserId}/media_publish`, {
+    creation_id: container.id,
+    access_token: pageToken,
+  }, "POST");
+  return pub.id;
+}
+
+module.exports = { resolveTargets, uploadImage, postFacebook, postInstagram };
