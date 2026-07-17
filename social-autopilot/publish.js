@@ -98,4 +98,43 @@ async function postInstagram({ igUserId, pageToken }, imageUrl, caption) {
   return pub.id;
 }
 
-module.exports = { resolveTargets, uploadImage, postFacebook, postInstagram };
+/* --------------------------------------------------------------- Threads --- */
+// Threads has its own API host + token (graph.threads.net; scopes
+// threads_basic + threads_content_publish). Env-gated: no THREADS_TOKEN = skip.
+const THREADS = "https://graph.threads.net/v1.0";
+
+async function threadsCall(pathname, params, method = "GET") {
+  const url = new URL(THREADS + pathname);
+  const body = new URLSearchParams(params);
+  const opts = { method };
+  if (method === "GET") url.search = body.toString();
+  else opts.body = body;
+  const res = await fetch(url, opts);
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || json.error) {
+    const e = json.error || {};
+    throw new Error(`Threads ${method} ${pathname} → ${res.status}: ${e.message || JSON.stringify(json)}`);
+  }
+  return json;
+}
+
+async function postThreads(imageUrl, text) {
+  const token = process.env.THREADS_TOKEN;
+  if (!token) return null; // not configured → skip silently
+  let userId = process.env.THREADS_USER_ID;
+  if (!userId) userId = (await threadsCall("/me", { fields: "id", access_token: token })).id;
+  // Threads caps a post at 500 characters.
+  const capped = text.length > 500 ? text.slice(0, 497).trimEnd() + "…" : text;
+  // 1) create container
+  const container = await threadsCall(`/${userId}/threads`, {
+    media_type: "IMAGE", image_url: imageUrl, text: capped, access_token: token,
+  }, "POST");
+  // 2) let Threads fetch the image, then publish
+  await new Promise((r) => setTimeout(r, 6000));
+  const pub = await threadsCall(`/${userId}/threads_publish`, {
+    creation_id: container.id, access_token: token,
+  }, "POST");
+  return pub.id;
+}
+
+module.exports = { resolveTargets, uploadImage, postFacebook, postInstagram, postThreads };

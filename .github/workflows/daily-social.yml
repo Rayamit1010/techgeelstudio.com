@@ -41,6 +41,8 @@ jobs:
         working-directory: social-autopilot
         env:
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_USER_ID: ${{ vars.THREADS_USER_ID }}
           PYTHON_BIN: python3
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}

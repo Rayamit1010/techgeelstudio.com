@@ -18,10 +18,11 @@ const path = require("path");
 const fs = require("fs");
 const { getTodayTopic } = require("./topics");
 const { renderPost } = require("./render");
-const { resolveTargets, uploadImage, postFacebook, postInstagram } = require("./publish");
+const { resolveTargets, uploadImage, postFacebook, postInstagram, postThreads } = require("./publish");
 
 const DRY_RUN = process.env.DRY_RUN === "1";
 const SKIP_IG = process.env.SKIP_INSTAGRAM === "1";
+const SKIP_THREADS = process.env.SKIP_THREADS === "1";
 
 function log(...a) { console.log(`[${new Date().toISOString()}]`, ...a); }
 
@@ -73,7 +74,18 @@ function log(...a) { console.log(`[${new Date().toISOString()}]`, ...a); }
     log("⚠️  No Instagram account linked — skipped. Link one in Meta Business Suite.");
   }
 
-  const posted = results.facebook || results.instagram;
+  // Threads — only if a THREADS_TOKEN is configured (its own API + token).
+  if (!SKIP_THREADS && process.env.THREADS_TOKEN) {
+    try {
+      results.threads = await postThreads(imageUrl, topic.fullCaption);
+      log("✅ Threads:", results.threads);
+    } catch (e) {
+      results.threadsError = e.message;
+      log("❌ Threads failed:", e.message);
+    }
+  }
+
+  const posted = results.facebook || results.instagram || results.threads;
   if (!posted) throw new Error("Nothing published. FB: " + (results.facebookError || "-") + " | IG: " + (results.instagramError || "-"));
   log("Done.");
 })().catch((e) => {

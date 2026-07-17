@@ -71,6 +71,19 @@ DRY_RUN=1 FB_TOKEN=… node index.js                  # full dry run
 Edit the cron in [`.github/workflows/daily-social.yml`](../.github/workflows/daily-social.yml).
 `30 5 * * *` = 05:30 UTC = 11:00 IST. GitHub cron is always UTC.
 
+## Add Threads (optional — reuses the whole pipeline)
+Threads has its own API host + token (`graph.threads.net`; scopes `threads_basic`,
+`threads_content_publish`). The code is already wired and **env-gated** — it does
+nothing until you provide a token. To turn it on:
+
+1. In the Meta app (which already has the "Access the Threads API" use case),
+   generate a **Threads access token** for the connected Threads account.
+2. Add GitHub secret `THREADS_TOKEN` (and optionally variable `THREADS_USER_ID`;
+   if omitted it's resolved from the token via `/me`).
+
+That's it — the next daily run also posts to Threads. Cap is 500 chars (auto-trimmed).
+Set `SKIP_THREADS=1` to opt out of a single run.
+
 ## Files
 - `topics.js` — trending-topic selection (Trends RSS + AI + fallback bank)
 - `render.js` — pro creative generator (embedded Poppins in `fonts/`, JPEG out)
