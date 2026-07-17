@@ -13,6 +13,25 @@ The site, schema, and sitemap already exist; Google just needs the sitemap point
 3. (Optional) **URL Inspection** → paste the homepage → **Request indexing**.
 - Full sitemap URL: `https://techgeekstudio.com/sitemap.xml`
 
+## 1b. 🟢 Reclaim the index from the old WordPress site (⏱ 30 min setup, then 5 min/week)
+This is almost certainly the **single biggest reason the site isn't getting leads**: Google may still be indexing the *old WordPress pages*, so the new site's authority is split/hidden. No code change fixes this — it's a GSC operation. The migration plumbing is already done for you (see the reassurance box), so this is just diagnosis + nudging.
+
+**A. Diagnose (what does Google actually have?)**
+1. In Google, search `site:techgeekstudio.com` — skim the results. Old-looking URLs (e.g. `/seo-services`, `/blogs/...`, `/?p=123`, `/category/...`) = stale WordPress index still present.
+2. In GSC → **Indexing → Pages**: read "Why pages aren't indexed." Note counts for *Page with redirect*, *Duplicate*, *Crawled – not indexed*, *Not found (404)*.
+3. In GSC → **URL Inspection**: paste 2–3 top money pages (`/`, `/services/seo/`, `/services/ppc/`) and confirm each says "URL is on Google" with the **canonical = the trailing-slash URL**. If not indexed → **Request indexing**.
+
+**✅ Already handled in code (don't redo):** every old WordPress URL 301-redirects to its new equivalent (verified live: `/seo-services`→`/services/seo/`, `/blogs/x`→`/blog/x/`, `/category/*`→`/blog/`, `?p=`→`/`, `www`→non-www, `http`→`https`), the sitemap lists all 339 canonical trailing-slash URLs, `robots.txt` allows crawling, and `/blog` + `/portfolio` now render their content server-side so Google can see it. You do **not** need to add redirects or edit files.
+
+**B. Reclaim (nudge Google — do once, then monitor)**
+1. GSC → **Sitemaps** → confirm `sitemap.xml` shows "Success" with ~339 discovered URLs (resubmit if it's older than these changes).
+2. GSC → **URL Inspection → Request indexing** for your ~10 priority pages: `/`, `/services/seo/`, `/services/ppc/`, `/services/web-design/`, `/pricing/`, `/contact/`, `/portfolio/`, `/blog/`, and your 2 top city pages (e.g. `/locations/mumbai/`, `/services/seo/mumbai/`). (GSC limits manual requests/day — spread over 2 days if needed.)
+3. **Do NOT use the Removals tool on old WordPress URLs.** They 301 to new pages, so Google transfers their ranking equity automatically — removing them throws that away. Only "remove" genuinely dead duplicates that return 404/410.
+
+**C. Monitor (5 min/week for ~6–8 weeks)**
+- GSC → **Pages**: *Page with redirect* should climb (old URLs collapsing into 301s) while *Indexed* pages rise toward ~339. *Duplicate/Crawled-not-indexed* should shrink.
+- **Timeline: reindexing takes weeks, not days.** Don't resubmit the sitemap repeatedly or re-request the same URLs daily — it doesn't speed anything up. Check weekly; expect the old→new transition to mostly settle within ~2 months.
+
 ## 2. 🟢 Verify the production cron (email automation + SEO agents) (⏱ 10 min)
 Without this, none of the automation (lead nurture, follow-ups, blog autopilot) runs.
 1. hPanel → **Cron Jobs** → ensure this exists (every minute):
@@ -20,7 +39,7 @@ Without this, none of the automation (lead nurture, follow-ups, blog autopilot) 
 2. Test mail sending: on the server run `php artisan mail:test you@youremail.com` → expect an inbox/spam delivery. If it errors, fix the `MAIL_*` values it names.
 
 ## 3. 🟢 Google Business Profile (⏱ 20 min)
-1. **business.google.com** → create/claim the TechGeekStudio profile (Mumbai).
+1. **business.google.com** → create/claim the TechGeekStudio profile (**Delhi** — must match the Facebook Page address: E-23, Harijan Basti, Delhi 110096; if you don't serve walk-in customers there, set it up as a **service-area business** and hide the street address).
 2. Complete: category (Marketing agency), services, hours, photos, description.
 3. Add the website URL and start collecting reviews (Task #12).
 

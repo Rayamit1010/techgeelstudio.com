@@ -1,9 +1,78 @@
 "use client";
 import React, { useRef, useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
 import CtaBanner from "@/components/sections/CtaBanner";
 import type { FeaturedRead, ProofCard } from "@/lib/proof-data";
+
+// ─── Programmatic city cross-links ────────────────────────────────────────────
+// Services that have /services/[slug]/[city] programmatic pages, plus the 16
+// cities they cover. Kept as a small local constant so the heavy location-data
+// module isn't pulled into every service page's client bundle. Keep in sync with
+// lib/programmatic-data (PROG_SERVICES) and lib/location-data (CITIES).
+const PROG_SERVICE_NAMES: Record<string, string> = {
+  "seo": "SEO",
+  "ppc": "PPC",
+  "social-media": "Social Media",
+  "web-design": "Web Design",
+  "content-marketing": "Content Marketing",
+  "shopify": "Shopify",
+  "app-development": "App Development",
+  "graphic-design": "Graphic Design",
+};
+const PROG_CITIES: { slug: string; name: string }[] = [
+  { slug: "mumbai", name: "Mumbai" }, { slug: "delhi", name: "Delhi" },
+  { slug: "bangalore", name: "Bangalore" }, { slug: "hyderabad", name: "Hyderabad" },
+  { slug: "chennai", name: "Chennai" }, { slug: "pune", name: "Pune" },
+  { slug: "ahmedabad", name: "Ahmedabad" }, { slug: "kolkata", name: "Kolkata" },
+  { slug: "noida", name: "Noida" }, { slug: "dubai", name: "Dubai" },
+  { slug: "new-york", name: "New York" }, { slug: "toronto", name: "Toronto" },
+  { slug: "london", name: "London" }, { slug: "frankfurt", name: "Frankfurt" },
+  { slug: "singapore", name: "Singapore" }, { slug: "sydney", name: "Sydney" },
+];
+
+/** Internal-linking section: links a service page to its /services/[slug]/[city]
+ *  variants (a second, keyword-relevant crawl path in addition to the /locations
+ *  hub). Renders only for services that actually have programmatic city pages. */
+function ServiceCities({ slug: slugProp }: { slug?: string }) {
+  // The `slug` prop is set inconsistently across the service pages, so fall back
+  // to deriving it from the pathname (/services/<slug>) — reliable for all pages.
+  const pathname = usePathname();
+  const fromPath = pathname?.match(/^\/services\/([^/]+)\/?$/)?.[1];
+  const slug = slugProp || fromPath;
+  if (!slug || !PROG_SERVICE_NAMES[slug]) return null;
+  const name = PROG_SERVICE_NAMES[slug];
+  return (
+    <section className="section-padding" style={{ background: "var(--color-bg-card)", borderTop: "1px solid var(--color-border)" }}>
+      <div className="container">
+        <div style={{ textAlign: "center", maxWidth: 640, margin: "0 auto 2rem" }}>
+          <span className="section-label">Local Coverage</span>
+          <h2 style={{ fontSize: "clamp(1.4rem,3vw,2rem)", fontWeight: 800, margin: "0.75rem 0" }}>{name} Services by City</h2>
+          <p style={{ color: "var(--color-text-secondary)", lineHeight: 1.7 }}>
+            We deliver {name} to businesses across India and key global hubs — explore a location near you.
+          </p>
+        </div>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "0.6rem", justifyContent: "center", maxWidth: 940, margin: "0 auto" }}>
+          {PROG_CITIES.map((c) => (
+            <Link
+              key={c.slug}
+              href={`/services/${slug}/${c.slug}/`}
+              style={{
+                display: "inline-block", padding: "0.5rem 1rem", borderRadius: 100,
+                border: "1px solid var(--color-border)", background: "var(--color-bg)",
+                color: "var(--color-text-secondary)", textDecoration: "none",
+                fontSize: "0.85rem", fontWeight: 600,
+              }}
+            >
+              {name} in {c.name}
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 // ─── Stat Counter ─────────────────────────────────────────────────────────────
 function StatCounter({ value, label, color }: { value: string; label: string; color: string }) {
@@ -571,6 +640,8 @@ export default function ServiceDetailTemplate({
           ))}
         </div>
       </section>
+
+      <ServiceCities slug={slug} />
 
       <CtaBanner />
 

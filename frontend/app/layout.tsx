@@ -123,16 +123,16 @@ const ORGANISATION_SCHEMA = {
       "email": "hello@techgeekstudio.com",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Mumbai",
-        "addressLocality": "Mumbai",
-        "addressRegion": "Maharashtra",
-        "postalCode": "400001",
+        "streetAddress": "E-23, Harijan Basti",
+        "addressLocality": "Delhi",
+        "addressRegion": "Delhi",
+        "postalCode": "110096",
         "addressCountry": "IN",
       },
       "geo": {
         "@type": "GeoCoordinates",
-        "latitude": 19.076090,
-        "longitude": 72.877426,
+        "latitude": 28.6063,
+        "longitude": 77.3152,
       },
       "openingHoursSpecification": [
         {
@@ -155,7 +155,7 @@ const ORGANISATION_SCHEMA = {
         "https://www.linkedin.com/company/techgeekstudio",
         "https://www.instagram.com/techgeekstudio",
         "https://twitter.com/techgeekstudio",
-        "https://www.facebook.com/techgeekstudio",
+        "https://www.facebook.com/profile.php?id=61591901880669",
       ],
     },
     {

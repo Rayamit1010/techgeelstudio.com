@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
@@ -43,7 +44,7 @@ const sections = [
   },
   {
     title: "9. Governing Law",
-    content: `These terms are governed by the laws of India. Any disputes shall be subject to the exclusive jurisdiction of the courts of Mumbai, Maharashtra.`,
+    content: `These terms are governed by the laws of India. Any disputes shall be subject to the exclusive jurisdiction of the courts of Delhi.`,
   },
   {
     title: "10. Contact",
@@ -54,6 +55,10 @@ const sections = [
 export default function TermsPage() {
   return (
     <>
+      <BreadcrumbSchema items={[
+        { name: "Home", url: "https://techgeekstudio.com" },
+        { name: "Terms of Service", url: "https://techgeekstudio.com/terms" },
+      ]} />
       <style>{`
         .legal-page { max-width: 800px; margin: 0 auto; padding: 6rem 1.5rem 4rem; }
         .legal-page h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 800; margin-bottom: .5rem; }

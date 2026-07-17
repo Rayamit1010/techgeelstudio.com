@@ -13,6 +13,12 @@ DirectoryIndex index.html
   Header always set X-XSS-Protection "1; mode=block"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # Force HTTPS for a year (site is HTTPS-only). Safe: no rendering impact.
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+  # Conservative CSP: hardens base-uri / plugins / clickjacking WITHOUT restricting
+  # scripts, styles, images or connections (so it cannot break the app). A full
+  # script-src policy should be rolled out via a CDN in report-only mode first.
+  Header always set Content-Security-Policy "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
 
   # Cache static assets aggressively (1 year)
   <FilesMatch "\.(js|css|woff2?|ttf|eot|svg|png|jpg|jpeg|gif|webp|avif|ico)$">
@@ -83,17 +89,18 @@ DirectoryIndex index.html
   RewriteRule ^digital-marketing-services/?$ /services/ [R=301,L]
   RewriteRule ^our-services/?$               /services/ [R=301,L]
 
-  # ── Case study short-slug → full-slug (301) ─────────────────
-  RewriteRule ^case-studies/d2c-skincare/?$          /case-studies/d2c-skincare-revenue-growth/ [R=301,L]
-  RewriteRule ^case-studies/real-estate-saas/?$      /case-studies/real-estate-saas-lead-generation/ [R=301,L]
-  RewriteRule ^case-studies/b2b-saas/?$              /case-studies/b2b-saas-pipeline-growth/ [R=301,L]
-  RewriteRule ^case-studies/ecommerce-fashion/?$     /case-studies/ecommerce-fashion-brand-seo/ [R=301,L]
-  RewriteRule ^case-studies/healthcare-clinic/?$     /case-studies/healthcare-clinic-local-seo/ [R=301,L]
-  RewriteRule ^case-studies/automotive-ppc/?$        /case-studies/automotive-ppc-campaign/ [R=301,L]
+  # ── /case-studies consolidated into /portfolio (301) ────────
+  # The case-studies section was merged into the stronger, API-driven
+  # /portfolio hub. Blanket-redirect the hub + every old detail/short/stale
+  # slug to /portfolio/ so all ranking equity consolidates there.
+  RewriteRule ^case-studies(/.*)?$                   /portfolio/ [R=301,L]
 
-  # ── Blog URL migration: /blogs/:slug → /blog/:slug (301) ────
-  RewriteRule ^blogs/([^/]+)/?$  /blog/$1/ [R=301,L]
-  RewriteRule ^blogs/?$           /blog/ [R=301,L]
+  # ── Old WordPress /blogs/* → new /blog/ hub (301) ──────────
+  # The WP posts were NOT migrated 1:1 (new content has entirely different
+  # slugs), so slug-preserving redirects landed on a noindexed placeholder, and
+  # /blogs/category/* wasn't caught at all → 404. Consolidate every old blog URL
+  # — index, posts, and categories — straight to the blog hub.
+  RewriteRule ^blogs(/.*)?$      /blog/ [R=301,L]
 
   # ── Blog duplicate → canonical (301): consolidate orphaned duplicate pages ──
   RewriteRule ^blog/ai-agent-development-company-india-complete-guide-2026-xpWU/?$ /blog/ai-agent-development-company-india-complete-guide-2026-BAD7/ [R=301,L]
@@ -123,11 +130,6 @@ DirectoryIndex index.html
   RewriteRule ^blog/ui-ux-design-agency-india-complete-guide-2026-7vUg/?$ /blog/ui-ux-design-agency-india-complete-guide-2026-iaJm/ [R=301,L]
   RewriteRule ^blog/web-design-company-india-complete-guide-2026-Drb6/?$ /blog/web-design-company-india-complete-guide-2026-EvII/ [R=301,L]
   RewriteRule ^blog/website-development-company-delhi-complete-guide-2026-pEA4/?$ /blog/website-development-company-delhi-complete-guide-2026-3b6E/ [R=301,L]
-
-  # ── Stale case study slugs → current canonical (301) ────────────────────
-  RewriteRule ^case-studies/b2b-saas-seo-pipeline-growth/?$ /case-studies/b2b-saas-pipeline-growth/ [R=301,L]
-  RewriteRule ^case-studies/d2c-skincare-seo-1433-percent-traffic/?$ /case-studies/d2c-skincare-revenue-growth/ [R=301,L]
-  RewriteRule ^case-studies/real-estate-ppc-8x-roas/?$ /case-studies/real-estate-saas-lead-generation/ [R=301,L]
 
   # ── Soft 404 fix: blog page without 4-char suffix → correct slug (301) ──
   RewriteRule ^blog/web-development-company-near-me-complete-guide-2026/?$ /blog/web-development-company-near-me-complete-guide-2026-mivG/ [R=301,L]
@@ -178,6 +180,14 @@ DirectoryIndex index.html
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{DOCUMENT_ROOT}/%{REQUEST_URI}.html -f
   RewriteRule ^(.*)$ /$1.html [L]
+
+  # ── Removed/renamed portfolio detail slugs → hub (301) ──
+  # Only reached when no static page exists for the slug (valid slugs are
+  # served by the static rules above with [L]). Fixes old case-study slugs like
+  # /portfolio/b2b-saas-seo-pipeline/ that would otherwise 404.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^portfolio/[^/]+/?$ /portfolio/ [R=301,L]
 
   # ── Blog post SPA fallback (dynamic slugs not pre-built) ──
   RewriteCond %{REQUEST_URI} ^/blog/[^/]+/?$

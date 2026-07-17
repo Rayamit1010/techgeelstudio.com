@@ -160,7 +160,7 @@ export default function IndustriesClient() {
             <p>Our frameworks adapt to any sector. If your business has customers, we can help you get more of them.</p>
             <div className="ind-cta__btns">
               <Link href="/contact" className="btn btn-primary">Talk to a Specialist</Link>
-              <Link href="/case-studies" className="btn btn-outline">See Our Work</Link>
+              <Link href="/portfolio" className="btn btn-outline">See Our Work</Link>
             </div>
           </div>
         </div>

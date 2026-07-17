@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!data) return { title: "Location Not Found" };
 
   return {
-    title: `Digital Marketing Agency ${data.name} | SEO & PPC | TechGeekStudio`,
+    title: `Digital Marketing Agency in ${data.name}`,
     description: `${data.heroSubline} Trusted by businesses in ${data.name}. Get a free digital marketing consultation today.`,
     keywords: [
       `digital marketing agency ${data.name}`,

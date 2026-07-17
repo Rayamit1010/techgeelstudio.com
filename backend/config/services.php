@@ -14,6 +14,14 @@ return [
     |
     */
 
+    // Google Places — powers the live Google reviews block on the site.
+    // key: Google Cloud key with "Places API" enabled (server-side only).
+    // place_id: the Google Business Profile's Place ID.
+    'google_places' => [
+        'key'      => env('GOOGLE_PLACES_API_KEY'),
+        'place_id' => env('GOOGLE_PLACE_ID'),
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],

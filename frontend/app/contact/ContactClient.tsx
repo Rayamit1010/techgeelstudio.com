@@ -85,7 +85,7 @@ export default function ContactClient() {
   const contactInfo = [
     { icon: "📧", label: "Email", value: "hello@techgeekstudio.com", href: "mailto:hello@techgeekstudio.com", onClick: undefined },
     { icon: "📱", label: "Phone / WhatsApp", value: "+91 93542 23369", href: "tel:+919354223369", onClick: () => trackPhoneClick("contact_page") },
-    { icon: "📍", label: "Location", value: "Mumbai, India (Remote-first)", href: "#", onClick: undefined },
+    { icon: "📍", label: "Location", value: "Delhi, India (Remote-first)", href: "#", onClick: undefined },
     { icon: "🕐", label: "Response Time", value: "Within 2 hours", href: "#", onClick: undefined },
   ];
 

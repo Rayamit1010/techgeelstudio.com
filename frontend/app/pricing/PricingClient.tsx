@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
 import CtaBanner from "@/components/sections/CtaBanner";
 import { useExperiment } from "@/components/common/Experiment";
-import { trackExperimentClick } from "@/lib/analytics";
+import { trackExperimentClick, trackPricingCTA } from "@/lib/analytics";
 
 type BillingCycle = "monthly" | "annual";
 
@@ -487,7 +487,7 @@ export default function PricingClient() {
                 </div>
                 <Link
                   href="/contact"
-                  onClick={() => trackExperimentClick("pricing_cta", pricingCta)}
+                  onClick={() => { trackPricingCTA(plan.name); trackExperimentClick("pricing_cta", pricingCta); }}
                   style={{
                     width: "100%",
                     textAlign: "center",

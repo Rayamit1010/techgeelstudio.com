@@ -7,6 +7,7 @@ import ProcessSection from "@/components/sections/ProcessSection";
 import StatsSection from "@/components/sections/StatsSection";
 import PricingTeaser from "@/components/sections/PricingTeaser";
 import PortfolioPreview from "@/components/sections/PortfolioPreview";
+import GoogleReviews from "@/components/sections/GoogleReviews";
 import TestimonialsSection from "@/components/sections/TestimonialsSection";
 import BlogPreview from "@/components/sections/BlogPreview";
 import ServiceAreasSection from "@/components/sections/ServiceAreasSection";
@@ -67,16 +68,16 @@ const localBusinessSchema = {
   paymentAccepted: "Cash, Credit Card, Bank Transfer, UPI",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Mumbai",
-    addressLocality: "Mumbai",
-    addressRegion: "Maharashtra",
-    postalCode: "400001",
+    streetAddress: "E-23, Harijan Basti",
+    addressLocality: "Delhi",
+    addressRegion: "Delhi",
+    postalCode: "110096",
     addressCountry: "IN",
   },
   geo: {
     "@type": "GeoCoordinates",
-    latitude: 19.07609,
-    longitude: 72.877426,
+    latitude: 28.6063,
+    longitude: 77.3152,
   },
   openingHoursSpecification: [
     {
@@ -96,7 +97,6 @@ async function getHomePreviewPosts(): Promise<HomePreviewPost[]> {
 
   try {
     const response = await fetch(`${backend}/api/blogs?status=published&limit=3`, {
-      cache: "no-store",
       next: { revalidate: 300 },
     });
 
@@ -143,6 +143,8 @@ export default async function HomePage() {
         primaryHref="/free-audit"
         waText="Hi Amit, I want a free audit of my website."
       />
+      {/* Real Google reviews — renders nothing until the GBP has reviews */}
+      <GoogleReviews />
       <TestimonialsSection />
       <BlogPreview initialPosts={previewPosts} />
       <ServiceAreasSection />

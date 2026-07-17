@@ -499,6 +499,181 @@ export const GUIDES: Guide[] = [
     ],
     relatedGuides: ["improve-website-conversion-rate", "google-ads-for-beginners"],
   },
+  {
+    slug: "technical-seo-basics",
+    title: "Technical SEO Basics: A Beginner's Checklist",
+    category: "SEO",
+    excerpt: "The behind-the-scenes fundamentals that let search engines crawl, understand and reward your site — explained without the jargon.",
+    readingTime: 7,
+    updated: "2026-06-20",
+    intro:
+      "You can have the best content in your market and still not rank if search engines can't crawl, render and trust your site. Technical SEO is the foundation everything else sits on. This checklist covers the essentials every site should get right.",
+    sections: [
+      {
+        id: "crawlability",
+        heading: "Make sure search engines can crawl and index you",
+        body: [
+          "Before you can rank, Google has to find and store your pages. Two files control this: robots.txt (what crawlers are allowed to access) and your XML sitemap (the list of pages you want indexed). Misconfigure robots.txt and you can accidentally block your whole site.",
+          "Check that important pages aren't set to noindex, aren't blocked in robots.txt, and appear in your sitemap — which should be submitted in Google Search Console.",
+        ],
+      },
+      {
+        id: "speed",
+        heading: "Get your Core Web Vitals in order",
+        body: [
+          "Page experience is a ranking factor, and slow pages lose both rankings and conversions. Google measures three Core Web Vitals — loading (LCP), interactivity (INP) and visual stability (CLS).",
+          "Common wins:",
+        ],
+        list: [
+          "Compress and correctly size images (they're usually the biggest culprit).",
+          "Reduce and defer non-critical JavaScript.",
+          "Reserve space for images/embeds so the layout doesn't jump.",
+          "Use caching and a good host.",
+        ],
+      },
+      {
+        id: "mobile",
+        heading: "Be genuinely mobile-friendly",
+        body: [
+          "Google indexes the mobile version of your site first. If your mobile experience is cramped, slow, or missing content that's on desktop, your rankings suffer. Test key pages on a real phone, not just a resized browser.",
+        ],
+      },
+      {
+        id: "https-structure",
+        heading: "Secure, clean URLs and structure",
+        body: [
+          "Serve everything over HTTPS, use readable URLs, and give your site a logical hierarchy so both users and crawlers understand how pages relate. A flat, sensible structure with strong internal linking spreads authority to the pages that matter.",
+        ],
+      },
+      {
+        id: "schema",
+        heading: "Help Google understand with structured data",
+        body: [
+          "Schema.org markup (JSON-LD) tells search engines exactly what a page is — an article, a product, an FAQ, a local business. It doesn't directly boost rankings, but it unlocks rich results (stars, FAQs, prices) that lift click-through rates. Add the schema types that fit your content.",
+        ],
+      },
+    ],
+    faqs: [
+      { question: "Do I need to be technical to do technical SEO?", answer: "The basics — checking indexing, compressing images, adding schema — are approachable for most site owners, especially on modern platforms. Deeper issues (render-blocking resources, crawl budget, JavaScript SEO) are where a specialist earns their keep." },
+      { question: "What's the single most impactful technical fix?", answer: "It depends on the site, but for most businesses it's page speed (Core Web Vitals) and making sure important pages are actually indexable. A fast, crawlable site is the baseline everything else builds on." },
+      { question: "How do I check my site's technical health?", answer: "Google Search Console (indexing + Core Web Vitals) and a quick on-page audit are the fastest starting points. Our free website audit tool flags many of these issues automatically." },
+    ],
+    related: [
+      { label: "SEO Services", href: "/services/seo" },
+      { label: "Free Website Audit Tool", href: "/free-website-audit" },
+      { label: "Free SEO Checklist", href: "/free-seo-checklist" },
+    ],
+    relatedGuides: ["how-to-do-keyword-research", "improve-website-conversion-rate"],
+  },
+  {
+    slug: "retargeting-ads-guide",
+    title: "Retargeting Ads: How to Win Back Lost Visitors",
+    category: "PPC",
+    excerpt: "Most people don't buy on their first visit. Retargeting brings them back — here's how to set it up without annoying your audience.",
+    readingTime: 6,
+    updated: "2026-06-20",
+    intro:
+      "The vast majority of first-time visitors leave without converting. Retargeting (also called remarketing) shows ads to people who've already visited your site, keeping you top-of-mind until they're ready to act. Done well, it's one of the highest-ROI ad tactics there is.",
+    sections: [
+      {
+        id: "what-is-retargeting",
+        heading: "What retargeting is and why it works",
+        body: [
+          "Retargeting serves ads specifically to people who have already interacted with your brand — visited a page, added to cart, watched a video. Because these people already know you, they convert at far higher rates and lower cost than cold audiences.",
+          "It works because buying decisions take time and multiple touches. Retargeting supplies those touches at low cost.",
+        ],
+      },
+      {
+        id: "setup",
+        heading: "Set up your tracking first",
+        body: [
+          "Retargeting depends on a pixel/tag on your site (Meta Pixel, Google Ads tag) that builds audiences of your visitors. Install it early — audiences only include people tracked from the day the pixel goes live, so the sooner it's on, the bigger your remarketing pool.",
+        ],
+      },
+      {
+        id: "segment",
+        heading: "Segment by intent",
+        body: [
+          "Not all visitors are equal. Someone who reached checkout is far warmer than someone who bounced off a blog post. Build separate audiences and tailor the message and budget to each:",
+        ],
+        list: [
+          "Cart/checkout abandoners — your hottest audience; a reminder or small incentive often closes them.",
+          "Product/service page viewers — show the specific thing they looked at.",
+          "General visitors — softer brand and value-led messaging.",
+        ],
+      },
+      {
+        id: "frequency",
+        heading: "Cap frequency and refresh creative",
+        body: [
+          "The fastest way to make retargeting backfire is to show the same ad to the same person dozens of times. Set frequency caps, exclude people who've already converted, and rotate creative so it stays fresh rather than becoming wallpaper.",
+        ],
+      },
+    ],
+    faqs: [
+      { question: "How soon should I start retargeting?", answer: "Install your tracking pixel today, even before you run ads — it starts building your audience immediately. You generally need a minimum audience size before campaigns can run, so the earlier the pixel is live, the sooner you can launch." },
+      { question: "Isn't retargeting creepy?", answer: "It can be if overdone. With sensible frequency caps, converted-customer exclusions and genuinely useful messaging, it feels like a helpful reminder rather than stalking. Restraint is what separates effective retargeting from annoying." },
+      { question: "What budget does retargeting need?", answer: "Usually a modest share of your total ad spend, because the audiences are small and warm. It's typically the most efficient part of a paid-media mix on a cost-per-conversion basis." },
+    ],
+    related: [
+      { label: "PPC & Google Ads Management", href: "/services/ppc" },
+      { label: "Free PPC Budget Calculator", href: "/free-ppc-budget-template" },
+      { label: "Social Media Marketing", href: "/services/social-media" },
+    ],
+    relatedGuides: ["google-ads-for-beginners", "reduce-cost-per-click"],
+  },
+  {
+    slug: "reduce-cost-per-click",
+    title: "How to Lower Your Cost Per Click (Without Losing Volume)",
+    category: "PPC",
+    excerpt: "Paying too much per click quietly kills ad profitability. These levers cut your CPC while keeping — or growing — the traffic that converts.",
+    readingTime: 6,
+    updated: "2026-06-20",
+    intro:
+      "Every rupee you shave off your cost per click (CPC) is a rupee that goes toward more clicks or more profit. But cutting CPC blindly can also cut the traffic that actually converts. This guide covers how to lower CPC the right way — by earning cheaper clicks, not just chasing them.",
+    sections: [
+      {
+        id: "quality-score",
+        heading: "Raise your Quality Score",
+        body: [
+          "On Google Ads, your cost is your bid divided (roughly) by your Quality Score — Google's rating of how relevant and useful your ad and landing page are. A higher Quality Score literally lowers what you pay for the same position. It's the single biggest lever on CPC.",
+          "Improve it by tightening the match between keyword → ad → landing page, so each ad group is laser-focused on one theme.",
+        ],
+      },
+      {
+        id: "negatives",
+        heading: "Cut waste with negative keywords",
+        body: [
+          "You're often paying for searches that will never convert — wrong intent, wrong audience, freebie-seekers. Negative keywords stop your ads showing for those terms, so your budget concentrates on clicks that can actually pay off. Review your search-terms report regularly and add negatives.",
+        ],
+      },
+      {
+        id: "targeting",
+        heading: "Refine targeting and long-tail keywords",
+        body: [
+          "Broad, high-competition head terms are expensive. More specific long-tail keywords usually cost less per click and convert better because the intent is clearer. Layer in location, schedule and audience targeting so you're only paying to reach people likely to buy.",
+        ],
+      },
+      {
+        id: "landing-pages",
+        heading: "Fix the landing page, not just the bid",
+        body: [
+          "A faster, more relevant landing page improves Quality Score (lowering CPC) and conversion rate (lowering cost per acquisition) at the same time. Often the cheapest way to improve ad economics isn't in the ad account at all — it's the page the click lands on.",
+        ],
+      },
+    ],
+    faqs: [
+      { question: "Will lowering CPC reduce my traffic?", answer: "Not if you do it through Quality Score, negatives and better targeting — those cut wasteful spend while keeping (or improving) the clicks that convert. Simply slashing bids, on the other hand, can reduce volume; that's why the how matters." },
+      { question: "What's a good cost per click?", answer: "It varies enormously by industry and competition, so there's no universal number. Focus on cost per conversion and return on ad spend rather than CPC alone — a higher CPC that converts well beats a cheap click that never buys." },
+      { question: "How quickly can I lower my CPC?", answer: "Adding negative keywords and tightening ad groups can show effects within a week or two. Quality Score and landing-page improvements compound over a few weeks as the account gathers data." },
+    ],
+    related: [
+      { label: "PPC & Google Ads Management", href: "/services/ppc" },
+      { label: "Free PPC Budget Calculator", href: "/free-ppc-budget-template" },
+      { label: "Free Website Audit Tool", href: "/free-website-audit" },
+    ],
+    relatedGuides: ["google-ads-for-beginners", "high-converting-landing-page"],
+  },
 ];
 
 export function getGuide(slug: string): Guide | undefined {
