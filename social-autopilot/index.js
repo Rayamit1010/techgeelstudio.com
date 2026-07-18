@@ -27,6 +27,18 @@ const SKIP_LINKEDIN = process.env.SKIP_LINKEDIN === "1";
 
 function log(...a) { console.log(`[${new Date().toISOString()}]`, ...a); }
 
+// Append markdown to the GitHub Actions run summary (no-op when run locally).
+function stepSummary(md) {
+  const f = process.env.GITHUB_STEP_SUMMARY;
+  if (f) { try { fs.appendFileSync(f, md + "\n"); } catch { /* ignore */ } }
+}
+
+function statusRow(name, id, err, link) {
+  if (id) return `| ${name} | ✅ ${link ? `[view post](${link})` : "posted"} |`;
+  if (err) return `| ${name} | ❌ ${String(err).replace(/\|/g, "/").slice(0, 90)} |`;
+  return `| ${name} | — not configured / skipped |`;
+}
+
 (async () => {
   // 1) Topic
   const topic = await getTodayTopic();
@@ -40,6 +52,11 @@ function log(...a) { console.log(`[${new Date().toISOString()}]`, ...a); }
 
   if (DRY_RUN) {
     log("DRY_RUN=1 — not publishing. Caption below:\n" + topic.fullCaption);
+    stepSummary(
+      `## 🧪 Daily Social Post — DRY RUN (${date})\n\n` +
+      `**Topic:** ${topic.headline} · _${topic.category}_ (source: ${topic._source})\n\n` +
+      "```\n" + topic.fullCaption + "\n```\n\n_Creative rendered OK; publishing skipped._"
+    );
     return;
   }
 
@@ -98,6 +115,18 @@ function log(...a) { console.log(`[${new Date().toISOString()}]`, ...a); }
   }
 
   const posted = results.facebook || results.instagram || results.threads || results.linkedin;
+
+  stepSummary(
+    `## 📣 Daily Social Post — ${date}\n\n` +
+    `**Topic:** ${topic.headline} · _${topic.category}_ (source: ${topic._source})\n\n` +
+    `![creative](${imageUrl})\n\n` +
+    `| Network | Result |\n|---|---|\n` +
+    statusRow("Facebook", results.facebook, results.facebookError, results.facebook ? `https://www.facebook.com/${results.facebook}` : null) + "\n" +
+    statusRow("Instagram", results.instagram, results.instagramError) + "\n" +
+    (process.env.THREADS_TOKEN ? statusRow("Threads", results.threads, results.threadsError) + "\n" : "") +
+    (process.env.LINKEDIN_TOKEN && process.env.LINKEDIN_ORG_ID ? statusRow("LinkedIn", results.linkedin, results.linkedinError) + "\n" : "")
+  );
+
   if (!posted) throw new Error("Nothing published. FB: " + (results.facebookError || "-") + " | IG: " + (results.instagramError || "-"));
   log("Done.");
 })().catch((e) => {
