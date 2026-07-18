@@ -176,10 +176,14 @@ export interface StreamChunk {
   error?: string;
 }
 
+type AppUser = User;
+
 declare global {
   namespace Express {
+    // Merge our User shape into Passport's Express.User so req.user is fully typed
+    // eslint-disable-next-line @typescript-eslint/no-empty-object-type
+    interface User extends AppUser {}
     interface Request {
-      user?: User;
       userId?: string;
     }
   }

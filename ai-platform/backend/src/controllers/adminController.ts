@@ -4,10 +4,10 @@ import { query } from '../config/database';
 export const adminController = {
   async getDashboard(_req: Request, res: Response): Promise<void> {
     const [users, revenue, apiCalls, activeSubscriptions] = await Promise.all([
-      query('SELECT COUNT(*) as count FROM users'),
-      query(`SELECT COALESCE(SUM(amount),0) as total FROM transactions WHERE type='subscription_payment' AND created_at > NOW() - INTERVAL '30 days'`),
-      query(`SELECT COUNT(*) as count FROM ai_usage_logs WHERE created_at > NOW() - INTERVAL '24 hours'`),
-      query(`SELECT COUNT(*) as count FROM subscriptions WHERE status='active'`),
+      query<{ count: string }>('SELECT COUNT(*) as count FROM users'),
+      query<{ total: string }>(`SELECT COALESCE(SUM(amount),0) as total FROM transactions WHERE type='subscription_payment' AND created_at > NOW() - INTERVAL '30 days'`),
+      query<{ count: string }>(`SELECT COUNT(*) as count FROM ai_usage_logs WHERE created_at > NOW() - INTERVAL '24 hours'`),
+      query<{ count: string }>(`SELECT COUNT(*) as count FROM subscriptions WHERE status='active'`),
     ]);
 
     res.json({

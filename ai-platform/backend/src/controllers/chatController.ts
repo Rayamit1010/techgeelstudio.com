@@ -70,7 +70,7 @@ export const chatController = {
   },
 
   async sendMessage(req: Request, res: Response): Promise<void> {
-    const { id: chatId } = req.params;
+    const chatId = String(req.params.id);
     const userId = req.userId!;
     const { content, provider, model } = req.body;
 

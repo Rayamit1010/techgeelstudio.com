@@ -46,7 +46,7 @@ export const openaiService = {
       size,
       quality: 'standard',
     });
-    const url = response.data[0]?.url;
+    const url = response.data?.[0]?.url;
     if (!url) throw new Error('No image URL in response');
     return url;
   },
