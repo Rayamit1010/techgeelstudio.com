@@ -213,6 +213,118 @@ const BANK = [
       "📊 Spending on ads and SEO but can't say what's working? Without tracking, you're flying blind — and cutting the wrong budget.\n\nWe set up proper analytics so every rupee is accountable. 🎁 Free tracking audit to start.",
     hashtags: ["#Analytics", "#DataDriven", "#GoogleAnalytics", "#Marketing", "#ROI", "#DelhiBusiness"],
   },
+  {
+    category: "WhatsApp",
+    headline: "Your Customers Are on WhatsApp. Are You?",
+    subtext: "98% of messages get read — most within minutes.",
+    caption:
+      "💬 Email gets ignored. WhatsApp gets read. Indian buyers expect to chat before they buy — and the businesses that reply fast on WhatsApp win the sale.\n\nWe set up WhatsApp automation that qualifies and books leads for you. 🎁 Free audit of your enquiry flow.",
+    hashtags: ["#WhatsAppMarketing", "#WhatsAppBusiness", "#LeadGeneration", "#Automation", "#SmallBusinessIndia", "#Delhi"],
+  },
+  {
+    category: "Video",
+    headline: "Reels Reach 5x More People Than Photos",
+    subtext: "Short video is the cheapest reach you're not using.",
+    caption:
+      "🎬 The algorithm is pushing short video hard — and businesses posting Reels are getting reach that photos simply can't touch anymore.\n\nYou don't need a studio, just a system. 🎁 Free audit of your content mix and what to post next.",
+    hashtags: ["#Reels", "#VideoMarketing", "#InstagramReels", "#SocialMediaMarketing", "#ContentStrategy", "#India"],
+  },
+  {
+    category: "Lead Gen",
+    headline: "Reply in 5 Minutes or Lose the Lead",
+    subtext: "Waiting an hour can cut conversion by 10x.",
+    caption:
+      "⏱️ A lead who fills your form is hot for minutes, not hours. Reply in 5 minutes and you're far more likely to close. Most businesses take a day — and lose them to whoever answered first.\n\nWe automate instant replies. 🎁 Free audit of your response speed.",
+    hashtags: ["#LeadGeneration", "#SalesTips", "#Automation", "#SmallBusiness", "#DigitalMarketing", "#DelhiNCR"],
+  },
+  {
+    category: "Google Maps",
+    headline: "Show Up on Google Maps or Stay Invisible",
+    subtext: "'Near me' searches bring ready-to-buy customers.",
+    caption:
+      "🗺️ When someone searches your service 'near me', Google shows a map — not websites. No Google Business Profile means you're invisible for the searches most likely to buy.\n\nWe set it up and optimize it. 🎁 Free local visibility audit.",
+    hashtags: ["#GoogleMaps", "#LocalSEO", "#GoogleBusinessProfile", "#NearMe", "#SmallBusinessIndia", "#Delhi"],
+  },
+  {
+    category: "Trust",
+    headline: "Customers Judge You by Your Website",
+    subtext: "75% decide your credibility from design alone.",
+    caption:
+      "🧐 Before they ever call, buyers judge you by your website — and most decide if you're credible from the design alone. An outdated site quietly sends customers to competitors.\n\n🎁 Free design + trust audit. See the first impression you're making.",
+    hashtags: ["#WebDesign", "#BrandTrust", "#WebDevelopment", "#UX", "#DigitalMarketing", "#DelhiBusiness"],
+  },
+  {
+    category: "Ads",
+    headline: "97% Leave Without Buying. Bring Them Back.",
+    subtext: "Retargeting turns 'just looking' into customers.",
+    caption:
+      "🔁 Almost everyone leaves your site without buying the first time — that's normal. What costs you is never following up. Retargeting ads gently bring them back until they're ready.\n\nWe set it up right. 🎁 Free audit of your ad funnel.",
+    hashtags: ["#Retargeting", "#MetaAds", "#GoogleAds", "#ConversionRate", "#DigitalMarketing", "#India"],
+  },
+  {
+    category: "Seasonal",
+    headline: "Festive Sales Are Won Weeks in Advance",
+    subtext: "The brands that plan early own the season.",
+    caption:
+      "🪔 Indian buyers spend big around festivals — but the businesses that win started their campaigns weeks earlier. Last-minute ads cost more and convert less.\n\nWe build festive campaigns that are ready before the rush. 🎁 Free campaign planning session.",
+    hashtags: ["#FestiveMarketing", "#DiwaliMarketing", "#SeasonalCampaign", "#DigitalMarketing", "#SmallBusinessIndia", "#Delhi"],
+  },
+  {
+    category: "Social Proof",
+    headline: "Nobody Wants to Be Your First Customer",
+    subtext: "Proof from others sells better than any pitch.",
+    caption:
+      "🙌 People trust other customers more than they trust your ad. A few real testimonials, case studies and reviews can lift conversions more than doubling your ad spend.\n\nWe help you collect and show them. 🎁 Free proof + trust audit.",
+    hashtags: ["#SocialProof", "#Testimonials", "#Marketing", "#ConversionRate", "#SmallBusiness", "#DelhiNCR"],
+  },
+  {
+    category: "SEO",
+    headline: "Rank for What Customers Actually Type",
+    subtext: "Specific searches bring buyers, not browsers.",
+    caption:
+      "🔑 Chasing the one big keyword everyone competes for? The money is in specific searches — 'affordable X in Delhi' — where the buyer already knows what they want.\n\nWe find and target them. 🎁 Free keyword + ranking audit for your business.",
+    hashtags: ["#SEO", "#KeywordResearch", "#LocalSEO", "#GoogleSEO", "#DigitalMarketing", "#India"],
+  },
+  {
+    category: "Strategy",
+    headline: "Stop Splitting Your Budget Evenly",
+    subtext: "One channel usually drives most of your leads.",
+    caption:
+      "🎯 Spreading a small budget thin across every platform is why it feels like nothing works. Usually one or two channels drive most of your leads — pour your budget there.\n\nWe find your winners with data. 🎁 Free marketing audit to see what's actually working.",
+    hashtags: ["#MarketingStrategy", "#ROI", "#DigitalMarketing", "#SmallBusiness", "#Delhi", "#Growth"],
+  },
+  {
+    category: "Automation",
+    headline: "A Website That Answers While You Work",
+    subtext: "An AI chatbot never misses a midnight enquiry.",
+    caption:
+      "🤖 Visitors have questions at all hours — and a silent website loses them. An AI chatbot answers instantly, captures the lead and books the call, even at 2 AM.\n\nWe build them for Indian businesses. 🎁 Free audit of your website's enquiry flow.",
+    hashtags: ["#Chatbot", "#AIforBusiness", "#Automation", "#LeadGeneration", "#WebDesign", "#DelhiBusiness"],
+  },
+  {
+    category: "SEO",
+    headline: "Your Competitor Is Outranking You Right Now",
+    subtext: "Know exactly why — then take the traffic.",
+    caption:
+      "🔍 If a competitor ranks above you on Google, it isn't luck — it's specific things they've done that you can do better. Once you see the gaps, you can close them.\n\nWe map it out for you. 🎁 Free competitor + SEO gap audit.",
+    hashtags: ["#SEO", "#CompetitorAnalysis", "#DigitalMarketing", "#GoogleRanking", "#SmallBusinessIndia", "#Delhi"],
+  },
+  {
+    category: "Personal Brand",
+    headline: "People Follow Founders, Not Logos",
+    subtext: "Your face builds trust a company page can't.",
+    caption:
+      "👤 The fastest-growing Indian brands have a founder who shows up online. People connect with a person, not a logo — and that trust turns into customers.\n\nWe help founders build a magnetic presence. 🎁 Free personal-brand + content audit.",
+    hashtags: ["#PersonalBranding", "#FounderBrand", "#LinkedInMarketing", "#ContentStrategy", "#India", "#Entrepreneur"],
+  },
+  {
+    category: "AI Marketing",
+    headline: "AI Can Write. It Can't Strategize.",
+    subtext: "Tools are cheap. Knowing what to post is the edge.",
+    caption:
+      "✍️ Everyone has ChatGPT now — so generic AI content is everywhere and it all sounds the same. The businesses winning use AI for speed but keep a human strategy that actually converts.\n\nWe blend both. 🎁 Free content + strategy audit.",
+    hashtags: ["#AIMarketing", "#ContentStrategy", "#DigitalMarketing", "#AIforBusiness", "#SmallBusiness", "#DelhiNCR"],
+  },
 ];
 
 function fromBank() {
