@@ -3,8 +3,9 @@
  *
  * Design system: dark editorial layout, real Poppins typography (embedded, so it
  * renders identically locally and on CI — no system fonts), atmospheric glows +
- * fine grain for depth, restrained mint accent, and an automatic big-stat
- * treatment when a headline leads with a number. Exports JPEG (Instagram-ready).
+ * fine grain for depth, and an automatic big-stat treatment when a headline leads
+ * with a number. Three accent THEMES rotate by day so the feed reads as a designed
+ * series, not one template on repeat. Exports JPEG (Instagram-ready).
  */
 
 const fs = require("fs");
@@ -21,7 +22,42 @@ const W = 1080, H = 1080, M = 90;             // canvas + left/right margin
 const CW = W - M * 2;                          // content width (900)
 const INK = "#F4F5FF";                         // near-white text
 const MUTE = "#9BA0BF";                        // muted text
-const MINT = "#0AFF9D";
+
+/* Three on-brand accent themes. accent = readable highlight on dark; ctaInk =
+   text color on the accent CTA; stat = big-number gradient stops; glowA/B/C =
+   atmospheric radial glows; deco = corner decoration. Rotated daily. */
+const THEMES = [
+  { // Editorial — mint
+    accent: "#0AFF9D", ctaInk: "#04120C",
+    stat: ["#FFFFFF", "#CFF9E8", "#0AFF9D"],
+    glowA: { cx: "86%", cy: "10%", r: "60%", c: "#7B2FFF", o: 0.55 },
+    glowB: { cx: "6%", cy: "96%", r: "52%", c: "#0AFF9D", o: 0.26 },
+    glowC: { cx: "100%", cy: "64%", r: "34%", c: "#FF3CAC", o: 0.16 },
+    deco:
+      `<circle cx="905" cy="150" r="360" fill="none" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1.5"/>` +
+      `<circle cx="905" cy="150" r="250" fill="none" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1.5"/>`,
+  },
+  { // Bold — pink
+    accent: "#FF3CAC", ctaInk: "#1A0410",
+    stat: ["#FFFFFF", "#FFD9EC", "#FF3CAC"],
+    glowA: { cx: "88%", cy: "8%", r: "58%", c: "#FF3CAC", o: 0.42 },
+    glowB: { cx: "4%", cy: "98%", r: "54%", c: "#7B2FFF", o: 0.30 },
+    glowC: { cx: "98%", cy: "70%", r: "32%", c: "#0AFF9D", o: 0.14 },
+    deco:
+      `<line x1="742" y1="0" x2="1080" y2="330" stroke="#FF3CAC" stroke-opacity="0.20" stroke-width="2"/>` +
+      `<line x1="852" y1="0" x2="1080" y2="228" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1.5"/>`,
+  },
+  { // Spotlight — violet
+    accent: "#A78BFA", ctaInk: "#12061F",
+    stat: ["#FFFFFF", "#E5DBFF", "#A78BFA"],
+    glowA: { cx: "84%", cy: "12%", r: "62%", c: "#7B2FFF", o: 0.58 },
+    glowB: { cx: "8%", cy: "94%", r: "50%", c: "#0AFF9D", o: 0.20 },
+    glowC: { cx: "100%", cy: "56%", r: "34%", c: "#FF3CAC", o: 0.14 },
+    deco:
+      `<circle cx="130" cy="1015" r="430" fill="none" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1.5"/>` +
+      `<circle cx="958" cy="122" r="150" fill="none" stroke="#A78BFA" stroke-opacity="0.16" stroke-width="2"/>`,
+  },
+];
 
 /* ---- embed fonts once (distinct families so weight matching is unambiguous) -- */
 const FDIR = path.join(__dirname, "fonts");
@@ -29,8 +65,6 @@ const b64 = (f) => fs.readFileSync(path.join(FDIR, f)).toString("base64");
 let FONT_CSS = null;
 function fontCss() {
   if (FONT_CSS) return FONT_CSS;
-  // librsvg only applies an @font-face if it carries a matching font-weight
-  // descriptor; the utility classes then set family + weight together.
   FONT_CSS = `
     @font-face{font-family:'PopXB';font-weight:800;src:url('data:font/ttf;base64,${b64("Poppins-ExtraBold.ttf")}') format('truetype');}
     @font-face{font-family:'PopSB';font-weight:800;src:url('data:font/ttf;base64,${b64("Poppins-SemiBold.ttf")}') format('truetype');}
@@ -64,8 +98,8 @@ function wrap(text, maxChars, maxLines) {
   return lines;
 }
 
-/** Render wrapped headline lines; last word of the last line gets the mint accent. */
-function headline(lines, x, y0, fs, lh) {
+/** Render wrapped headline lines; last word of the last line gets the accent. */
+function headline(lines, x, y0, fs, lh, accent) {
   return lines.map((line, i) => {
     const y = y0 + i * lh;
     const common = `x="${x}" y="${y}" class="xb" font-size="${fs}" letter-spacing="-1"`;
@@ -73,15 +107,29 @@ function headline(lines, x, y0, fs, lh) {
       const words = line.split(" ");
       if (words.length > 1) {
         const last = words.pop();
-        return `<text ${common} fill="${INK}">${esc(words.join(" ") + " ")}<tspan fill="${MINT}">${esc(last)}</tspan></text>`;
+        return `<text ${common} fill="${INK}">${esc(words.join(" ") + " ")}<tspan fill="${accent}">${esc(last)}</tspan></text>`;
       }
-      return `<text ${common} fill="${MINT}">${esc(line)}</text>`;
+      return `<text ${common} fill="${accent}">${esc(line)}</text>`;
     }
     return `<text ${common} fill="${INK}">${esc(line)}</text>`;
   }).join("\n  ");
 }
 
-async function renderPost(t, outPath) {
+function glow(id, g) {
+  return `<radialGradient id="${id}" cx="${g.cx}" cy="${g.cy}" r="${g.r}">` +
+    `<stop offset="0%" stop-color="${g.c}" stop-opacity="${g.o}"/>` +
+    `<stop offset="55%" stop-color="${g.c}" stop-opacity="${(g.o * 0.18).toFixed(3)}"/>` +
+    `<stop offset="100%" stop-color="#050510" stop-opacity="0"/></radialGradient>`;
+}
+
+/**
+ * @param {object} t  { category, headline, subtext }
+ * @param {string} outPath
+ * @param {number} [themeIndex]  override theme (default: rotates by day)
+ */
+async function renderPost(t, outPath, themeIndex) {
+  const th = THEMES[(themeIndex ?? Math.floor(Date.now() / 86400000)) % THEMES.length];
+  const accent = th.accent;
   const category = (t.category || "Digital Marketing").toUpperCase();
 
   // Detect a leading stat ("90%", "5", "3x", "$4.4T") for a hero-number layout.
@@ -103,7 +151,7 @@ async function renderPost(t, outPath) {
     const restY0 = statY + 78;
     hero =
       `<text x="${M}" y="${statY}" class="xb" font-size="${statFs}" letter-spacing="-4" fill="url(#statGrad)">${esc(stat)}</text>\n  ` +
-      headline(restLines, M, restY0, rFs, rLh);
+      headline(restLines, M, restY0, rFs, rLh, accent);
     subTop = restY0 + (restLines.length - 1) * rLh + 74;
   } else {
     const lines = wrap(t.headline || "", 16, 4);
@@ -112,7 +160,7 @@ async function renderPost(t, outPath) {
     let lh = Math.round(fs * 1.05);
     while (lines.length * lh > 470 && fs > 50) { fs -= 3; lh = Math.round(fs * 1.05); }
     const y0 = 372;
-    hero = headline(lines, M, y0, fs, lh);
+    hero = headline(lines, M, y0, fs, lh, accent);
     subTop = y0 + (lines.length - 1) * lh + 76;
   }
 
@@ -128,20 +176,14 @@ async function renderPost(t, outPath) {
   const svg = `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <style>${fontCss()}</style>
-    <radialGradient id="gV" cx="86%" cy="10%" r="60%">
-      <stop offset="0%" stop-color="#7B2FFF" stop-opacity="0.55"/><stop offset="55%" stop-color="#7B2FFF" stop-opacity="0.10"/><stop offset="100%" stop-color="#050510" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="gM" cx="6%" cy="96%" r="52%">
-      <stop offset="0%" stop-color="${MINT}" stop-opacity="0.26"/><stop offset="100%" stop-color="#050510" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="gP" cx="100%" cy="64%" r="34%">
-      <stop offset="0%" stop-color="#FF3CAC" stop-opacity="0.16"/><stop offset="100%" stop-color="#050510" stop-opacity="0"/>
-    </radialGradient>
+    ${glow("gA", th.glowA)}
+    ${glow("gB", th.glowB)}
+    ${glow("gC", th.glowC)}
     <linearGradient id="statGrad" x1="0" y1="0" x2="0.2" y2="1">
-      <stop offset="0%" stop-color="#FFFFFF"/><stop offset="55%" stop-color="#CFF9E8"/><stop offset="100%" stop-color="${MINT}"/>
+      <stop offset="0%" stop-color="${th.stat[0]}"/><stop offset="55%" stop-color="${th.stat[1]}"/><stop offset="100%" stop-color="${th.stat[2]}"/>
     </linearGradient>
     <linearGradient id="mono" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="${MINT}"/><stop offset="100%" stop-color="#7B2FFF"/>
+      <stop offset="0%" stop-color="#0AFF9D"/><stop offset="100%" stop-color="#7B2FFF"/>
     </linearGradient>
     <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" result="n"/>
       <feColorMatrix in="n" type="saturate" values="0"/>
@@ -149,11 +191,10 @@ async function renderPost(t, outPath) {
   </defs>
 
   <rect width="${W}" height="${H}" fill="#050510"/>
-  <circle cx="905" cy="150" r="360" fill="none" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1.5"/>
-  <circle cx="905" cy="150" r="250" fill="none" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1.5"/>
-  <rect width="${W}" height="${H}" fill="url(#gV)"/>
-  <rect width="${W}" height="${H}" fill="url(#gM)"/>
-  <rect width="${W}" height="${H}" fill="url(#gP)"/>
+  ${th.deco}
+  <rect width="${W}" height="${H}" fill="url(#gA)"/>
+  <rect width="${W}" height="${H}" fill="url(#gB)"/>
+  <rect width="${W}" height="${H}" fill="url(#gC)"/>
   <rect width="${W}" height="${H}" filter="url(#grain)"/>
 
   <!-- brand lockup -->
@@ -163,7 +204,7 @@ async function renderPost(t, outPath) {
   <text x="${M + 83}" y="141" class="md" font-size="14.5" letter-spacing="3.2" fill="${MUTE}">AI-POWERED DIGITAL MARKETING</text>
 
   <!-- kicker -->
-  <text x="${W - M}" y="112" class="sb" font-size="19" letter-spacing="2.5" text-anchor="end" fill="${MINT}">${esc(category)}</text>
+  <text x="${W - M}" y="112" class="sb" font-size="19" letter-spacing="2.5" text-anchor="end" fill="${accent}">${esc(category)}</text>
   <text x="${W - M}" y="140" class="md" font-size="14.5" letter-spacing="2.5" text-anchor="end" fill="${MUTE}">INSIGHT · TECHGEEKSTUDIO.COM</text>
 
   <!-- top divider -->
@@ -179,8 +220,8 @@ async function renderPost(t, outPath) {
   <line x1="${M}" y1="912" x2="${W - M}" y2="912" stroke="#FFFFFF" stroke-opacity="0.11" stroke-width="1"/>
   <text x="${M}" y="972" class="sb" font-size="25" fill="${INK}">techgeekstudio.com</text>
   <text x="${M}" y="1000" class="md" font-size="16" letter-spacing="0.5" fill="${MUTE}">Free Website &amp; SEO Audit · 24-Hour Delivery</text>
-  <rect x="${ctaX}" y="946" width="${ctaW}" height="60" rx="30" fill="${MINT}"/>
-  <text x="${ctaX + ctaW / 2}" y="984" class="sb" font-size="23" text-anchor="middle" fill="#04120C">${esc(cta)}</text>
+  <rect x="${ctaX}" y="946" width="${ctaW}" height="60" rx="30" fill="${accent}"/>
+  <text x="${ctaX + ctaW / 2}" y="984" class="sb" font-size="23" text-anchor="middle" fill="${th.ctaInk}">${esc(cta)}</text>
 </svg>`;
 
   await sharp(Buffer.from(svg)).jpeg({ quality: 92, chromaSubsampling: "4:4:4" }).toFile(outPath);
@@ -190,9 +231,10 @@ async function renderPost(t, outPath) {
 module.exports = { renderPost };
 
 if (require.main === module) {
-  const [category, headline, subtext, out] = process.argv.slice(2);
+  const [category, headline, subtext, out, theme] = process.argv.slice(2);
   renderPost(
     { category: category || "Local SEO", headline: headline || "90% of Buyers Check Google Before They Call", subtext: subtext || "Is your business the one they find first?" },
-    out || "sample.jpg"
+    out || "sample.jpg",
+    theme !== undefined ? Number(theme) : undefined
   ).then((p) => console.log("rendered:", p));
 }
