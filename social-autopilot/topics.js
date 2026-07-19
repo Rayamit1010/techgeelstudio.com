@@ -47,17 +47,22 @@ async function generateWithAI(trends) {
 
   const user =
     `Today is ${today}. ${trendLine}\n\n` +
-    "Create ONE Facebook + Instagram post about a CURRENTLY RELEVANT topic in digital " +
-    "marketing, SEO, AI for business, Google/Meta ads, web design, or social media that " +
-    "helps Indian SMBs grow. Prefer a genuinely timely angle; only tie to the trending " +
-    "terms above if there is a natural marketing link.\n\n" +
-    "Return STRICT JSON (no markdown) with keys:\n" +
-    '  "category": 1-3 word label for a pill (e.g. "SEO", "AI Marketing", "Google Ads")\n' +
-    '  "headline": <= 42 chars, bold hook, Title Case, NO emoji\n' +
-    '  "subtext":  <= 58 chars, supporting line, NO emoji\n' +
-    '  "caption":  140-320 chars, engaging, 2-4 emoji, real value, ' +
-    `ends with a CTA to a free website audit at ${AUDIT} and WhatsApp ${WA}\n` +
-    '  "hashtags": array of 6-10 relevant hashtags (each starting with #)';
+    "Write ONE scroll-stopping Facebook + Instagram post that helps a busy Indian SMB " +
+    "owner grow. Pick a specific, useful angle from: SEO, local search / Google Maps, " +
+    "Google or Meta ads, web design & speed, AI agents & automation, content, social media, " +
+    "email, online reviews, WhatsApp, or conversion. Rotate the angle day to day and avoid " +
+    "generic advice or clichés. Only tie to the trending terms above if there's a natural " +
+    "marketing link.\n\n" +
+    "Voice: concrete, credible, no hype, no jargon. Lead the HEADLINE with a striking number " +
+    "or stat whenever it's natural (e.g. '73% of Buyers…', '3x More Leads…') — it makes the " +
+    "creative punchier; otherwise use a bold contrarian hook.\n\n" +
+    "Return STRICT JSON (no markdown), keys:\n" +
+    '  "category": 1-3 word pill label (e.g. "Local SEO", "AI Marketing", "Google Ads")\n' +
+    '  "headline": <= 46 chars, Title Case, NO emoji, punchy\n' +
+    '  "subtext":  <= 58 chars, one supporting line, NO emoji\n' +
+    '  "caption":  150-320 chars, 2-4 emoji, one concrete insight then a soft CTA, ' +
+    `ending with a free website audit at ${AUDIT} and WhatsApp ${WA}\n` +
+    '  "hashtags": 6-9 hashtags each starting with #, mixing niche + local (Delhi/India)';
 
   try {
     const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
