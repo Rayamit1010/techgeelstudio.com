@@ -131,5 +131,16 @@ function statusRow(name, id, err, link) {
   log("Done.");
 })().catch((e) => {
   console.error("FATAL:", e.message);
-  process.exit(1);
+  stepSummary(
+    `## ❌ Daily Social Post — failed\n\n` +
+    "```\n" + e.message + "\n```\n\n" +
+    (/API access blocked/i.test(e.message)
+      ? "_Meta has restricted this app's API access (code 200). Check **Required actions** " +
+        "in the [app dashboard](https://developers.facebook.com/apps/1972127376788888/dashboard/) " +
+        "— usually business verification or an appeal. Regenerating the token will not help._"
+      : "_See the step log above for details._")
+  );
+  // exitCode (not exit()) so pending handles unwind — process.exit() here tripped
+  // a libuv assertion on Windows and masked the real error.
+  process.exitCode = 1;
 });
