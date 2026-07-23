@@ -13,10 +13,13 @@ const fs = require("fs");
 const path = require("path");
 
 const GRAPH = "https://graph.facebook.com/v21.0";
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-/* ------------------------------------------------------------ Graph helper - */
+/* ------------------------------------------------------------ Graph helper -
+   Retries transient Meta 5xx errors (which mean the request did not complete,
+   so re-issuing is safe — no double-post) with a short backoff. */
 
-async function graph(pathname, params, method = "GET") {
+async function graph(pathname, params, method = "GET", attempt = 1) {
   const url = new URL(GRAPH + pathname);
   const body = new URLSearchParams(params);
   const opts = { method };
@@ -25,6 +28,10 @@ async function graph(pathname, params, method = "GET") {
   const res = await fetch(url, opts);
   const json = await res.json().catch(() => ({}));
   if (!res.ok || json.error) {
+    if (res.status >= 500 && attempt < 3) {
+      await sleep(attempt * 4000);
+      return graph(pathname, params, method, attempt + 1);
+    }
     const e = json.error || {};
     throw new Error(`Graph ${method} ${pathname} → ${res.status}: ${e.message || JSON.stringify(json)}`);
   }
@@ -103,7 +110,7 @@ async function postInstagram({ igUserId, pageToken }, imageUrl, caption) {
 // threads_basic + threads_content_publish). Env-gated: no THREADS_TOKEN = skip.
 const THREADS = "https://graph.threads.net/v1.0";
 
-async function threadsCall(pathname, params, method = "GET") {
+async function threadsCall(pathname, params, method = "GET", attempt = 1) {
   const url = new URL(THREADS + pathname);
   const body = new URLSearchParams(params);
   const opts = { method };
@@ -112,6 +119,10 @@ async function threadsCall(pathname, params, method = "GET") {
   const res = await fetch(url, opts);
   const json = await res.json().catch(() => ({}));
   if (!res.ok || json.error) {
+    if (res.status >= 500 && attempt < 3) {
+      await sleep(attempt * 4000);
+      return threadsCall(pathname, params, method, attempt + 1);
+    }
     const e = json.error || {};
     throw new Error(`Threads ${method} ${pathname} → ${res.status}: ${e.message || JSON.stringify(json)}`);
   }
