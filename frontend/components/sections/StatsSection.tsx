@@ -118,7 +118,7 @@ export default function StatsSection() {
         const numEl = card.querySelector<HTMLElement>(".stat-num");
         const barFill = card.querySelector<HTMLElement>(".stat-bar-fill");
 
-        if (numEl) {
+        if (numEl && stat.value > 0) {
           const proxy = { val: 0 };
           gsap.to(proxy, {
             val: stat.value,
@@ -216,7 +216,7 @@ export default function StatsSection() {
                   className="stat-num"
                   style={{ color: s.color }}
                 >
-                  {s.prefix}0{s.suffix}
+                  {s.value > 0 ? `${s.prefix}${s.value}${s.suffix}` : `${s.prefix}${s.suffix}`}
                 </span>
               </div>
 
@@ -246,7 +246,7 @@ export default function StatsSection() {
         {/* Bottom banner */}
         <div className="stats-cta-strip">
           <span className="stats-cta-text">
-            Join 500+ brands growing with AI-powered digital marketing
+            Join growth-focused brands scaling with AI-powered digital marketing
           </span>
           <a href="/contact" className="btn btn-primary">
             Start Your Growth Audit →

@@ -129,7 +129,7 @@ export default function ResourcesClient() {
           <span className="section-label">Free Resources</span>
           <h1>Tools & Templates to <span className="gradient-text-mint">Grow Faster</span></h1>
           <p className="res-hero__sub">
-            Everything we&apos;ve learned from 500+ projects — distilled into free, actionable frameworks you can use today.
+            Everything we&apos;ve learned across 20+ projects — distilled into free, actionable frameworks you can use today.
           </p>
         </div>
       </section>

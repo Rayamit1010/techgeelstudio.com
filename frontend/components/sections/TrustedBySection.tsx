@@ -125,12 +125,12 @@ export default function TrustedBySection() {
         </div>
         <div className="tb-stats">
           {[
-            { label: "Projects" },
-            { label: "Cities" },
-            { label: "Industries" },
-          ].map(({ label }) => (
+            { label: "Projects", value: 20 },
+            { label: "Cities", value: 16 },
+            { label: "Industries", value: 12 },
+          ].map(({ label, value }) => (
             <div key={label} className="tb-stat">
-              <span className="tb-stat-num">0</span>
+              <span className="tb-stat-num">{value}+</span>
               <span className="tb-stat-label">{label}</span>
             </div>
           ))}

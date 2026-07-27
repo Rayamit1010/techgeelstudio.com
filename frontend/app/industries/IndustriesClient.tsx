@@ -105,7 +105,7 @@ export default function IndustriesClient() {
           </p>
           <div className="ind-hero__stats">
             <div><span>8+</span><label>Industries Served</label></div>
-            <div><span>500+</span><label>Projects Completed</label></div>
+            <div><span>20+</span><label>Projects Completed</label></div>
             <div><span>15+</span><label>Cities Covered</label></div>
             <div><span>6 Yrs</span><label>Deep Experience</label></div>
           </div>

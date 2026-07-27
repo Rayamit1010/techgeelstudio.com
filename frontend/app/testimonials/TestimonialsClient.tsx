@@ -34,7 +34,7 @@ export default function TestimonialsClient() {
               <span>Average Rating</span>
             </div>
             <div className="tm-trust-badge">
-              <strong>500+</strong>
+              <strong>20+</strong>
               <span>Projects Delivered</span>
             </div>
             <div className="tm-trust-badge">
@@ -76,7 +76,7 @@ export default function TestimonialsClient() {
         <div className="container">
           <div className="tm-cta">
             <h2>Ready to Write Your <span className="gradient-text-mint">Success Story?</span></h2>
-            <p>Join 500+ businesses that chose TechGeekStudio for real, measurable growth.</p>
+            <p>Join the growing list of businesses that chose TechGeekStudio for real, measurable growth.</p>
             <div className="tm-cta__btns">
               <Link href="/free-audit" className="btn btn-primary">Get Free Audit 🎯</Link>
               <Link href="/portfolio" className="btn btn-outline">See Case Studies</Link>
