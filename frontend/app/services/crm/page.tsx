@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 
 const data = {
   hideSchemas: true,
-  color: "#FF3CAC",
+  color: "#7C3AED",
   badge: "CRM Development",
   title: "CRM Systems That",
   titleHighlight: "Close More Deals.",

@@ -71,7 +71,7 @@ export default function LoginPage() {
   if (loading) return null;
 
   const statusColor =
-    backendStatus === "online" ? "#0AFF9D" : backendStatus === "offline" ? "#ff4444" : "#ffaa00";
+    backendStatus === "online" ? "#2563EB" : backendStatus === "offline" ? "#ff4444" : "#ffaa00";
   const statusLabel =
     backendStatus === "online" ? "Server online" : backendStatus === "offline" ? "Server offline" : "Checking…";
 
@@ -196,8 +196,8 @@ export default function LoginPage() {
         .status-label { font-weight: 600; }
         .retry-btn { background: none; border: none; cursor: pointer; color: var(--color-text-muted); font-size: 1rem; padding: 0 0.25rem; line-height: 1; transition: color 0.2s; }
         .retry-btn:hover { color: var(--color-mint); }
-        .fill-btn { background: rgba(10,255,157,0.1); border: 1px solid rgba(10,255,157,0.3); color: var(--color-mint); font-size: 0.7rem; padding: 0.2em 0.6em; border-radius: 4px; cursor: pointer; transition: background 0.2s; }
-        .fill-btn:hover { background: rgba(10,255,157,0.2); }
+        .fill-btn { background: rgba(37,99,235,0.1); border: 1px solid rgba(37,99,235,0.3); color: var(--color-mint); font-size: 0.7rem; padding: 0.2em 0.6em; border-radius: 4px; cursor: pointer; transition: background 0.2s; }
+        .fill-btn:hover { background: rgba(37,99,235,0.2); }
       `}</style>
     </div>
   );

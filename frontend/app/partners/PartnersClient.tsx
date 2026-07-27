@@ -4,7 +4,7 @@ import Link from "next/link";
 const partners = [
   {
     category: "Search & Advertising",
-    color: "#0AFF9D",
+    color: "#2563EB",
     items: [
       { name: "Google Partner", desc: "Certified Google Ads Partner — Premium Badge status. Managing ₹5Cr+ in annual ad spend across search, display, shopping, and YouTube.", badge: "Certified Partner" },
       { name: "Meta Business Partner", desc: "Meta Business Partner with expertise in Facebook Ads, Instagram Ads, and WhatsApp Business API integration.", badge: "Business Partner" },
@@ -13,7 +13,7 @@ const partners = [
   },
   {
     category: "E-Commerce Platforms",
-    color: "#7B2FFF",
+    color: "#4338CA",
     items: [
       { name: "Shopify Partners", desc: "Shopify Expert Partner — custom theme development, app integrations, and full-store builds for D2C and B2B brands.", badge: "Expert Partner" },
       { name: "WooCommerce", desc: "Certified WooCommerce developer with 50+ store builds. Custom plugins, payment integrations, and performance optimization.", badge: "Certified Dev" },
@@ -22,7 +22,7 @@ const partners = [
   },
   {
     category: "AI & Technology",
-    color: "#FF3CAC",
+    color: "#7C3AED",
     items: [
       { name: "OpenAI API Partner", desc: "Building production AI agents and automation systems using GPT-4, Assistants API, and fine-tuning capabilities.", badge: "API Partner" },
       { name: "Anthropic Claude", desc: "Deploying Claude-powered solutions for enterprise content generation, customer support AI, and complex reasoning tasks.", badge: "Integration Partner" },
@@ -31,7 +31,7 @@ const partners = [
   },
   {
     category: "Analytics & Automation",
-    color: "#0AFF9D",
+    color: "#2563EB",
     items: [
       { name: "HubSpot Solutions Partner", desc: "HubSpot CRM implementation, marketing automation, and sales pipeline configuration for SMB and enterprise clients.", badge: "Solutions Partner" },
       { name: "Zoho Partner", desc: "Zoho CRM, Zoho Campaigns, and Zoho One implementation — preferred for Indian SMB clients looking for affordable CRM.", badge: "Authorised Partner" },
@@ -134,7 +134,7 @@ export default function PartnersClient() {
         @media (max-width: 900px) { .pt-items { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 560px) { .pt-items { grid-template-columns: 1fr; } }
         .pt-item { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 16px; padding: 1.5rem; transition: border-color 0.25s, transform 0.25s; }
-        .pt-item:hover { transform: translateY(-3px); border-color: rgba(10,255,157,0.2); }
+        .pt-item:hover { transform: translateY(-3px); border-color: rgba(37,99,235,0.2); }
         .pt-item__header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
         .pt-item__name { font-size: 1rem; font-weight: 700; color: var(--color-text-primary); margin: 0; }
         .pt-badge { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; border: 1px solid; border-radius: 20px; padding: 2px 10px; white-space: nowrap; }
@@ -143,12 +143,12 @@ export default function PartnersClient() {
         .pt-section-title { font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 0.75rem; }
         .pt-stack-desc { color: var(--color-text-secondary); font-size: 0.95rem; margin-bottom: 2rem; }
         .pt-stack-grid { display: flex; flex-wrap: wrap; gap: 1rem; }
-        .pt-stack-item { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 8px 16px; transition: border-color 0.2s; }
-        .pt-stack-item:hover { border-color: rgba(10,255,157,0.2); }
+        .pt-stack-item { display: flex; align-items: center; gap: 8px; background: rgba(15,23,42,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 8px 16px; transition: border-color 0.2s; }
+        .pt-stack-item:hover { border-color: rgba(37,99,235,0.2); }
         .pt-stack-icon { font-size: 1rem; }
         .pt-stack-name { font-size: 0.875rem; font-weight: 600; color: var(--color-text-primary); }
         .pt-join-section { padding: 0 0 80px; }
-        .pt-join-card { display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: start; background: rgba(10,255,157,0.04); border: 1px solid rgba(10,255,157,0.15); border-radius: 24px; padding: 3rem; }
+        .pt-join-card { display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: start; background: rgba(37,99,235,0.04); border: 1px solid rgba(37,99,235,0.15); border-radius: 24px; padding: 3rem; }
         @media (max-width: 760px) { .pt-join-card { grid-template-columns: 1fr; } }
         .pt-join-content h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 0.75rem; }
         .pt-join-content p { color: var(--color-text-secondary); line-height: 1.7; margin-bottom: 1.5rem; }

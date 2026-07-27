@@ -50,7 +50,7 @@ export default function GoogleAdsServicePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <ServiceDetailTemplate
         hideSchemas={true}
-        color="#7B2FFF"
+        color="#4338CA"
         badge="Google Ads Management"
         title="Google Ads That"
         titleHighlight="Actually Convert."

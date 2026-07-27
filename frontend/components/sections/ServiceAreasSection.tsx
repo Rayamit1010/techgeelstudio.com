@@ -203,7 +203,7 @@ export default function ServiceAreasSection() {
       <style>{`
         .areas-section {
           padding: var(--section-padding) 0;
-          background: linear-gradient(180deg, var(--color-bg-dark) 0%, rgba(123,47,255,0.04) 50%, var(--color-bg-dark) 100%);
+          background: linear-gradient(180deg, var(--color-bg-dark) 0%, rgba(67,56,202,0.04) 50%, var(--color-bg-dark) 100%);
           position: relative;
           overflow: hidden;
         }
@@ -215,7 +215,7 @@ export default function ServiceAreasSection() {
           transform: translate(-50%, -50%);
           width: 800px;
           height: 800px;
-          background: radial-gradient(circle, rgba(10,255,157,0.04) 0%, transparent 60%);
+          background: radial-gradient(circle, rgba(37,99,235,0.04) 0%, transparent 60%);
           pointer-events: none;
         }
         .areas-stats {
@@ -262,7 +262,7 @@ export default function ServiceAreasSection() {
           transition: border-color 0.2s, transform 0.2s;
         }
         .areas-region:hover {
-          border-color: rgba(10,255,157,0.3);
+          border-color: rgba(37,99,235,0.3);
           transform: translateY(-2px);
         }
         .areas-region__header {
@@ -294,7 +294,7 @@ export default function ServiceAreasSection() {
           transition: background 0.15s;
           cursor: default;
         }
-        .city-chip:hover { background: rgba(10,255,157,0.05); }
+        .city-chip:hover { background: rgba(37,99,235,0.05); }
         .city-flag { font-size: 1rem; flex-shrink: 0; }
         .city-name {
           font-size: 0.8rem;
@@ -309,8 +309,8 @@ export default function ServiceAreasSection() {
         }
         .areas-seo-text {
           padding: 1.25rem 1.5rem;
-          background: rgba(10,255,157,0.03);
-          border: 1px solid rgba(10,255,157,0.12);
+          background: rgba(37,99,235,0.03);
+          border: 1px solid rgba(37,99,235,0.12);
           border-radius: var(--radius-lg);
           margin-bottom: 2rem;
           font-size: 0.8rem;

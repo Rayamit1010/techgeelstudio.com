@@ -50,7 +50,7 @@ export default function LocalSeoPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <ServiceDetailTemplate
         hideSchemas={true}
-        color="#0AFF9D"
+        color="#2563EB"
         badge="Local SEO"
         title="Rank Where Your"
         titleHighlight="Customers Search Locally."

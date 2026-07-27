@@ -44,7 +44,7 @@ const breadcrumbJsonLd = {
 
 const data = {
   hideSchemas: true,
-  color: "#7B2FFF",
+  color: "#4338CA",
   badge: "App Development",
   title: "Mobile Apps That",
   titleHighlight: "Users Actually Love.",

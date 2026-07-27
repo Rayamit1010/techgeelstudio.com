@@ -7,18 +7,18 @@ if (typeof window !== "undefined") {
 }
 
 const clients = [
-  { name: "Opulent Echoes",      category: "Jewellery",       color: "#0AFF9D" },
-  { name: "Monk & Mei",          category: "Luxury Fashion",  color: "#7B2FFF" },
-  { name: "AutoNexus",           category: "Automotive",      color: "#FF3CAC" },
-  { name: "Label Iris",          category: "Designer Wear",   color: "#0AFF9D" },
-  { name: "Fine Silver Jewels",  category: "Jewellery",       color: "#7B2FFF" },
-  { name: "ShiftKey Labs",       category: "EdTech",          color: "#FF3CAC" },
-  { name: "Let's Blujam",        category: "Hospitality",     color: "#0AFF9D" },
-  { name: "SkillzRevo",          category: "Ed-Tech",         color: "#7B2FFF" },
-  { name: "Montrose Pet Clinic", category: "Healthcare",      color: "#FF3CAC" },
-  { name: "Nobarr",              category: "Fashion",         color: "#0AFF9D" },
-  { name: "Healsyns",            category: "Supplements",     color: "#7B2FFF" },
-  { name: "Lammer",              category: "Outdoor Apparel", color: "#FF3CAC" },
+  { name: "Opulent Echoes",      category: "Jewellery",       color: "#2563EB" },
+  { name: "Monk & Mei",          category: "Luxury Fashion",  color: "#4338CA" },
+  { name: "AutoNexus",           category: "Automotive",      color: "#7C3AED" },
+  { name: "Label Iris",          category: "Designer Wear",   color: "#2563EB" },
+  { name: "Fine Silver Jewels",  category: "Jewellery",       color: "#4338CA" },
+  { name: "ShiftKey Labs",       category: "EdTech",          color: "#7C3AED" },
+  { name: "Let's Blujam",        category: "Hospitality",     color: "#2563EB" },
+  { name: "SkillzRevo",          category: "Ed-Tech",         color: "#4338CA" },
+  { name: "Montrose Pet Clinic", category: "Healthcare",      color: "#7C3AED" },
+  { name: "Nobarr",              category: "Fashion",         color: "#2563EB" },
+  { name: "Healsyns",            category: "Supplements",     color: "#4338CA" },
+  { name: "Lammer",              category: "Outdoor Apparel", color: "#7C3AED" },
 ];
 
 // Row 1 = all clients, Row 2 = clients in reverse order
@@ -105,7 +105,7 @@ export default function TrustedBySection() {
         <div className="tb-left">
           <p className="tb-eyebrow">Trusted by growth-focused brands</p>
           <p className="tb-sub">12+ industries · India, US, UAE & beyond</p>
-          <a href="/portfolio" style={{ display: "inline-block", marginTop: "0.6rem", color: "#0AFF9D", fontSize: "0.85rem", fontWeight: 600, textDecoration: "none" }}>
+          <a href="/portfolio" style={{ display: "inline-block", marginTop: "0.6rem", color: "#2563EB", fontSize: "0.85rem", fontWeight: 600, textDecoration: "none" }}>
             See the real client sites we&apos;ve built →
           </a>
         </div>
@@ -161,8 +161,8 @@ export default function TrustedBySection() {
         .trusted-by-v2 {
           padding: clamp(40px, 6vw, 64px) 0;
           background: var(--color-bg-card);
-          border-top:    1px solid rgba(255,255,255,0.04);
-          border-bottom: 1px solid rgba(255,255,255,0.04);
+          border-top:    1px solid rgba(15,23,42,0.03);
+          border-bottom: 1px solid rgba(15,23,42,0.03);
           overflow: hidden;
         }
 
@@ -190,7 +190,7 @@ export default function TrustedBySection() {
         .tb-stat-num {
           font-family: var(--font-display);
           font-size: 1.35rem; font-weight: 900;
-          color: #0AFF9D; line-height: 1; letter-spacing: -0.03em;
+          color: #2563EB; line-height: 1; letter-spacing: -0.03em;
         }
         .tb-stat-label { font-size: 0.65rem; color: var(--color-text-muted); font-weight: 600; }
 
@@ -215,7 +215,7 @@ export default function TrustedBySection() {
         .tb-chip {
           display: inline-flex; align-items: center; gap: 8px;
           padding: 0.65rem 1.25rem;
-          background: rgba(255,255,255,0.04);
+          background: rgba(15,23,42,0.03);
           border: 1px solid rgba(255,255,255,0.08);
           border-radius: 100px;
           flex-shrink: 0;

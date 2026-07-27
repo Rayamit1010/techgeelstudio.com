@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 
 const data = {
   hideSchemas: true,
-  color: "#0AFF9D",
+  color: "#2563EB",
   badge: "AI Automation",
   title: "Automate Everything.",
   titleHighlight: "Scale Without Limits.",

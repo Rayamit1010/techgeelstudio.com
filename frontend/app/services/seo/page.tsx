@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 
 const seoData = {
   hideSchemas: true,
-  color: "#0AFF9D",
+  color: "#2563EB",
   badge: "SEO Services",
   title: "Improve Search Visibility.",
   titleHighlight: "Win Better Demand.",

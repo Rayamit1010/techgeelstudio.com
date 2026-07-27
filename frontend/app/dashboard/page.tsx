@@ -144,13 +144,13 @@ function StatCard({
 }
 
 const quickActions = [
-  { label: "Write Blog Post", desc: "AI-assisted SEO content", href: "/dashboard/blogs/new", color: "#0AFF9D", icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> },
-  { label: "View Leads", desc: "Manage & convert prospects", href: "/dashboard/leads", color: "#FF3CAC", icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> },
+  { label: "Write Blog Post", desc: "AI-assisted SEO content", href: "/dashboard/blogs/new", color: "#2563EB", icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> },
+  { label: "View Leads", desc: "Manage & convert prospects", href: "/dashboard/leads", color: "#7C3AED", icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> },
   { label: "Social Media AI", desc: "Generate & schedule posts", href: "/dashboard/social", color: "#E1306C", icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> },
-  { label: "AI Studio", desc: "Generate copy & ads", href: "/dashboard/ai-studio", color: "#7B2FFF", icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg> },
-  { label: "SEO Autopilot", desc: "Keyword tracking", href: "/dashboard/seo", color: "#0AFF9D", icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> },
+  { label: "AI Studio", desc: "Generate copy & ads", href: "/dashboard/ai-studio", color: "#4338CA", icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg> },
+  { label: "SEO Autopilot", desc: "Keyword tracking", href: "/dashboard/seo", color: "#2563EB", icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> },
   { label: "Invoices", desc: "Billing & payments", href: "/dashboard/invoices", color: "#FFB800", icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg> },
-  { label: "AI Agents", desc: "Autonomous background agents", href: "/dashboard/agents", color: "#0AFF9D", icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="12" y1="16" x2="12" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg> },
+  { label: "AI Agents", desc: "Autonomous background agents", href: "/dashboard/agents", color: "#2563EB", icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="12" y1="16" x2="12" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg> },
 ];
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -168,12 +168,12 @@ function timeAgo(dateStr: string): string {
 
 function statusColor(status?: string): string {
   switch ((status || "").toLowerCase()) {
-    case "new": return "#0AFF9D";
-    case "contacted": return "#7B2FFF";
+    case "new": return "#2563EB";
+    case "contacted": return "#4338CA";
     case "qualified": return "#FFB800";
-    case "converted": return "#0AFF9D";
-    case "closed": return "#0AFF9D";
-    default: return "#8B8BAE";
+    case "converted": return "#2563EB";
+    case "closed": return "#2563EB";
+    default: return "#475569";
   }
 }
 
@@ -195,7 +195,7 @@ function getInitials(name: string): string {
   return name.split(" ").map(n => n[0]).join("").toUpperCase().slice(0, 2);
 }
 
-const AVATAR_COLORS = ["#7B2FFF", "#0AFF9D", "#FF3CAC", "#FFB800", "#5B8FF9", "#FF7A45"];
+const AVATAR_COLORS = ["#4338CA", "#2563EB", "#7C3AED", "#FFB800", "#5B8FF9", "#FF7A45"];
 function avatarColor(name: string): string {
   let h = 0;
   for (let i = 0; i < name.length; i++) h = (h + name.charCodeAt(i)) % AVATAR_COLORS.length;
@@ -220,10 +220,10 @@ function buildWeeklyBars(trend: { date: string; total: number }[], todayExtra = 
 function computePipeline(allLeads: { status?: string }[]): PipelineStage[] {
   const total = allLeads.length || 1;
   const stages: { label: string; color: string; key: string }[] = [
-    { label: "New", color: "#0AFF9D", key: "new" },
-    { label: "Contacted", color: "#7B2FFF", key: "contacted" },
+    { label: "New", color: "#2563EB", key: "new" },
+    { label: "Contacted", color: "#4338CA", key: "contacted" },
     { label: "Qualified", color: "#FFB800", key: "qualified" },
-    { label: "Converted", color: "#0AFF9D", key: "converted" },
+    { label: "Converted", color: "#2563EB", key: "converted" },
     { label: "Lost", color: "#555577", key: "lost" },
   ];
   return stages.map(s => {
@@ -360,10 +360,10 @@ export default function DashboardPage() {
 
   // Default pipeline (shown while loading)
   const displayPipeline: PipelineStage[] = pipeline.length > 0 ? pipeline : [
-    { label: "New",       color: "#0AFF9D", count: 0, pct: 0 },
-    { label: "Contacted", color: "#7B2FFF", count: 0, pct: 0 },
+    { label: "New",       color: "#2563EB", count: 0, pct: 0 },
+    { label: "Contacted", color: "#4338CA", count: 0, pct: 0 },
     { label: "Qualified", color: "#FFB800", count: 0, pct: 0 },
-    { label: "Converted", color: "#0AFF9D", count: 0, pct: 0 },
+    { label: "Converted", color: "#2563EB", count: 0, pct: 0 },
     { label: "Lost",      color: "#555577", count: 0, pct: 0 },
   ];
 
@@ -392,13 +392,13 @@ export default function DashboardPage() {
 
       {/* Stat Cards */}
       <div className="dp-stats-grid">
-        <StatCard loading={statsLoading} label="Total Leads" value={stats?.totalLeads ?? null} sub={`+${stats?.newLeadsToday ?? 0} today`} color="#0AFF9D" href="/dashboard/leads"
+        <StatCard loading={statsLoading} label="Total Leads" value={stats?.totalLeads ?? null} sub={`+${stats?.newLeadsToday ?? 0} today`} color="#2563EB" href="/dashboard/leads"
           trend={{ value: 12, positive: true }} sparkData={weeklyData}
           icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>} />
-        <StatCard loading={statsLoading} label="Blog Posts" value={stats?.totalBlogs ?? null} sub={`${stats?.publishedBlogs ?? 0} published`} color="#7B2FFF" href="/dashboard/blogs"
+        <StatCard loading={statsLoading} label="Blog Posts" value={stats?.totalBlogs ?? null} sub={`${stats?.publishedBlogs ?? 0} published`} color="#4338CA" href="/dashboard/blogs"
           trend={{ value: 8, positive: true }}
           icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>} />
-        <StatCard loading={statsLoading} label="Portfolio Items" value={stats?.totalPortfolio ?? null} sub="Active case studies" color="#FF3CAC" href="/dashboard/portfolio"
+        <StatCard loading={statsLoading} label="Portfolio Items" value={stats?.totalPortfolio ?? null} sub="Active case studies" color="#7C3AED" href="/dashboard/portfolio"
           trend={{ value: 5, positive: true }}
           icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>} />
         <StatCard loading={statsLoading} label="Chat Sessions" value={stats?.chatSessions ?? null} sub="Chatbot interactions" color="#FFB800" href="/dashboard/leads"
@@ -434,8 +434,8 @@ export default function DashboardPage() {
             </div>
           </div>
           <div className="dp-chart-footer">
-            <span className="dp-metric"><span className="dp-metric-dot" style={{ background: "#0AFF9D" }} />New today: <b>{stats?.newLeadsToday ?? 0}</b></span>
-            <span className="dp-metric"><span className="dp-metric-dot" style={{ background: "#7B2FFF" }} />Total: <b>{stats?.totalLeads ?? 0}</b></span>
+            <span className="dp-metric"><span className="dp-metric-dot" style={{ background: "#2563EB" }} />New today: <b>{stats?.newLeadsToday ?? 0}</b></span>
+            <span className="dp-metric"><span className="dp-metric-dot" style={{ background: "#4338CA" }} />Total: <b>{stats?.totalLeads ?? 0}</b></span>
           </div>
         </div>
 
@@ -544,8 +544,8 @@ export default function DashboardPage() {
                   <span
                     className="dp-blog-status"
                     style={{
-                      background: blog.status === "published" ? "rgba(10,255,157,.12)" : "rgba(255,184,0,.1)",
-                      color: blog.status === "published" ? "#0AFF9D" : "#FFB800",
+                      background: blog.status === "published" ? "rgba(37,99,235,.12)" : "rgba(255,184,0,.1)",
+                      color: blog.status === "published" ? "#2563EB" : "#FFB800",
                     }}
                   >
                     {blog.status === "published" ? "Live" : "Draft"}
@@ -584,7 +584,7 @@ export default function DashboardPage() {
             {agentSummary.recentRuns.length === 0 ? (
               <div className="dp-agents-empty">No agent runs yet — agents will fire automatically via cron.</div>
             ) : agentSummary.recentRuns.map((run) => {
-              const sc = run.status === "success" ? "#0AFF9D" : run.status === "failed" ? "#FF3CAC" : run.status === "running" ? "#7B2FFF" : "#8888AA";
+              const sc = run.status === "success" ? "#2563EB" : run.status === "failed" ? "#7C3AED" : run.status === "running" ? "#4338CA" : "#8888AA";
               return (
                 <div key={run.key} className="dp-agent-run-row">
                   <div className="dp-agent-dot" style={{ background: sc, boxShadow: `0 0 6px ${sc}66` }} />
@@ -655,7 +655,7 @@ export default function DashboardPage() {
                   { name: "SEO Autopilot", ok: systemStatus.seoAutopilot.ok, detail: systemStatus.seoAutopilot.label },
                 ].map((s) => (
                   <div key={s.name} className="dp-status-row">
-                    <div className="dp-status-dot" style={{ background: s.ok ? "#0AFF9D" : "#ff6060", boxShadow: `0 0 6px ${s.ok ? "rgba(10,255,157,0.6)" : "rgba(255,96,96,0.6)"}` }} />
+                    <div className="dp-status-dot" style={{ background: s.ok ? "#2563EB" : "#ff6060", boxShadow: `0 0 6px ${s.ok ? "rgba(37,99,235,0.6)" : "rgba(255,96,96,0.6)"}` }} />
                     <div style={{ flex: 1 }}>
                       <div className="dp-status-label">{s.name}</div>
                       <div className="dp-status-value">{s.detail}</div>
@@ -681,7 +681,7 @@ export default function DashboardPage() {
         .stat-card__top{display:flex;align-items:center;justify-content:space-between;margin-bottom:0.4rem}
         .stat-card__icon{width:36px;height:36px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;flex-shrink:0}
         .stat-trend{display:flex;align-items:center;gap:2px;font-size:0.72rem;font-weight:700;padding:0.15rem 0.45rem;border-radius:100px}
-        .stat-trend.up{color:#0AFF9D;background:rgba(10,255,157,0.12)}
+        .stat-trend.up{color:#2563EB;background:rgba(37,99,235,0.12)}
         .stat-trend.down{color:#ff6060;background:rgba(255,96,96,0.12)}
         .stat-card__value{font-family:var(--font-display);font-size:2.2rem;font-weight:800;line-height:1}
         .stat-card__label{font-size:0.78rem;font-weight:600;color:var(--color-text-primary)}
@@ -703,8 +703,8 @@ export default function DashboardPage() {
         .dp-bar-wrap{display:flex;align-items:flex-end;gap:6px;height:120px;padding:0 4px}
         .dp-bar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
         .dp-bar-val{font-size:0.62rem;color:var(--color-text-muted);font-weight:600}
-        .dp-bar{width:100%;border-radius:3px 3px 0 0;background:rgba(123,47,255,0.25);transition:height 0.6s cubic-bezier(.4,0,.2,1);min-height:4px}
-        .dp-bar.today{background:var(--color-mint);box-shadow:0 0 12px rgba(10,255,157,0.4)}
+        .dp-bar{width:100%;border-radius:3px 3px 0 0;background:rgba(67,56,202,0.25);transition:height 0.6s cubic-bezier(.4,0,.2,1);min-height:4px}
+        .dp-bar.today{background:var(--color-mint);box-shadow:0 0 12px rgba(37,99,235,0.4)}
         .dp-chart-footer{display:flex;gap:1.5rem;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--color-border)}
         .dp-metric{display:flex;align-items:center;gap:0.4rem;font-size:0.78rem;color:var(--color-text-secondary)}
         .dp-metric-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
@@ -741,7 +741,7 @@ export default function DashboardPage() {
         .dp-blog-row{display:flex;align-items:center;gap:0.75rem;padding:0.625rem 0;border-bottom:1px solid var(--color-border);text-decoration:none;transition:background .15s;border-radius:0;margin:0 -0.25rem;padding-left:0.25rem;padding-right:0.25rem}
         .dp-blog-row:hover{background:rgba(255,255,255,.03)}
         .dp-blog-row:last-of-type{border-bottom:none}
-        .dp-blog-icon{width:30px;height:30px;border-radius:var(--radius-md);background:rgba(123,47,255,.12);color:#7B2FFF;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+        .dp-blog-icon{width:30px;height:30px;border-radius:var(--radius-md);background:rgba(67,56,202,.12);color:#4338CA;display:flex;align-items:center;justify-content:center;flex-shrink:0}
         .dp-blog-info{flex:1;min-width:0}
         .dp-blog-title{font-size:0.82rem;font-weight:600;color:var(--color-text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
         .dp-blog-time{font-size:0.68rem;color:var(--color-text-muted);margin-top:1px}
@@ -765,7 +765,7 @@ export default function DashboardPage() {
         .dp-pipeline-empty{font-size:0.78rem;color:var(--color-text-muted);text-align:center;padding:0.75rem 0}
         .dp-pipeline-skeleton{height:20px;background:var(--color-bg);border-radius:4px;animation:shimmer 1.5s ease-in-out infinite}
         .dp-status-overall{font-size:0.68rem;font-weight:700;padding:0.2rem 0.6rem;border-radius:100px;white-space:nowrap}
-        .dp-status-overall.ok{background:rgba(10,255,157,0.12);color:#0AFF9D}
+        .dp-status-overall.ok{background:rgba(37,99,235,0.12);color:#2563EB}
         .dp-status-overall.warn{background:rgba(255,184,0,0.12);color:#FFB800}
         .dp-status-list{display:flex;flex-direction:column}
         .dp-status-row{display:flex;align-items:center;gap:0.875rem;padding:0.75rem 0;border-bottom:1px solid var(--color-border)}
@@ -774,15 +774,15 @@ export default function DashboardPage() {
         .dp-status-label{font-size:0.75rem;color:var(--color-text-muted)}
         .dp-status-value{font-size:0.8rem;font-weight:600;color:var(--color-text-primary);margin-top:0.1rem}
         .dp-status-badge{font-size:0.65rem;font-weight:700;padding:0.15rem 0.5rem;border-radius:100px;flex-shrink:0}
-        .dp-status-badge.ok{background:rgba(10,255,157,0.12);color:#0AFF9D}
+        .dp-status-badge.ok{background:rgba(37,99,235,0.12);color:#2563EB}
         .dp-status-badge.err{background:rgba(255,96,96,0.12);color:#ff6060}
         .dp-status-skeleton{height:48px;background:var(--color-bg);border-radius:var(--radius-md);margin-bottom:0.5rem;animation:shimmer 1.5s ease-in-out infinite}
 
         /* ─── Agent Activity Strip ─── */
         .dp-agents-strip{padding:1.25rem 1.5rem;margin-bottom:1.75rem}
-        .dp-agents-badge{font-size:0.65rem;font-weight:700;padding:0.15rem 0.55rem;border-radius:100px;background:rgba(10,255,157,0.12);color:#0AFF9D;white-space:nowrap}
-        .dp-agents-badge.err{background:rgba(255,60,172,0.12);color:#FF3CAC}
-        .dp-agents-badge.run{background:rgba(123,47,255,0.12);color:#7B2FFF}
+        .dp-agents-badge{font-size:0.65rem;font-weight:700;padding:0.15rem 0.55rem;border-radius:100px;background:rgba(37,99,235,0.12);color:#2563EB;white-space:nowrap}
+        .dp-agents-badge.err{background:rgba(124,58,237,0.12);color:#7C3AED}
+        .dp-agents-badge.run{background:rgba(67,56,202,0.12);color:#4338CA}
         .dp-agents-runs{display:flex;flex-direction:column;gap:0}
         .dp-agents-empty{font-size:0.78rem;color:var(--color-text-muted);padding:0.75rem 0;text-align:center}
         .dp-agent-run-row{display:flex;align-items:center;gap:0.75rem;padding:0.55rem 0;border-bottom:1px solid var(--color-border)}

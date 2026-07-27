@@ -185,10 +185,10 @@ export default async function GuidePage({ params }: Props) {
         .gd-wrap { color: var(--color-text-primary); }
         .gd-crumbs { max-width: 1080px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; font-size: 0.8rem; color: var(--color-text-muted); padding: 1.25rem 1.25rem 0; }
         .gd-crumbs a { color: var(--color-text-secondary); text-decoration: none; }
-        .gd-crumbs a:hover { color: #0AFF9D; }
+        .gd-crumbs a:hover { color: #2563EB; }
         .gd-crumb-current { color: var(--color-text-primary); }
         .gd-head { max-width: 1080px; margin: 0 auto; padding: 1.5rem 1.25rem 1rem; }
-        .gd-badge { display: inline-block; background: rgba(123,47,255,0.12); color: #7B2FFF; border: 1px solid rgba(123,47,255,0.3); border-radius: 100px; padding: 0.3rem 0.9rem; font-size: 0.75rem; font-weight: 700; margin-bottom: 1rem; }
+        .gd-badge { display: inline-block; background: rgba(67,56,202,0.12); color: #4338CA; border: 1px solid rgba(67,56,202,0.3); border-radius: 100px; padding: 0.3rem 0.9rem; font-size: 0.75rem; font-weight: 700; margin-bottom: 1rem; }
         .gd-head h1 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); line-height: 1.15; margin: 0 0 1rem; }
         .gd-excerpt { font-size: clamp(1rem, 2vw, 1.2rem); color: var(--color-text-secondary); line-height: 1.6; max-width: 720px; margin: 0 0 0.75rem; }
         .gd-meta { font-size: 0.82rem; color: var(--color-text-muted); margin: 0; }
@@ -198,7 +198,7 @@ export default async function GuidePage({ params }: Props) {
         .gd-toc-title { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-muted); font-weight: 700; margin: 0 0 0.75rem; }
         .gd-toc ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; border-left: 2px solid var(--color-border, rgba(255,255,255,0.1)); }
         .gd-toc a { display: block; padding-left: 0.9rem; color: var(--color-text-secondary); text-decoration: none; font-size: 0.85rem; line-height: 1.4; }
-        .gd-toc a:hover { color: #0AFF9D; }
+        .gd-toc a:hover { color: #2563EB; }
         .gd-article { max-width: 720px; }
         .gd-intro { font-size: 1.1rem; line-height: 1.8; color: var(--color-text-secondary); margin: 0 0 2rem; }
         .gd-section { margin-bottom: 2rem; scroll-margin-top: 90px; }
@@ -210,23 +210,23 @@ export default async function GuidePage({ params }: Props) {
         .gd-faq-item { background: var(--color-bg-card, rgba(255,255,255,0.03)); border: 1px solid var(--color-border, rgba(255,255,255,0.08)); border-radius: 12px; padding: 0.4rem 1.1rem; }
         .gd-faq-item summary { cursor: pointer; font-weight: 600; padding: 0.7rem 0; font-size: 0.95rem; list-style: none; }
         .gd-faq-item summary::-webkit-details-marker { display: none; }
-        .gd-faq-item summary::after { content: "+"; float: right; color: #0AFF9D; font-weight: 800; }
+        .gd-faq-item summary::after { content: "+"; float: right; color: #2563EB; font-weight: 800; }
         .gd-faq-item[open] summary::after { content: "−"; }
         .gd-faq-item p { font-size: 0.9rem; line-height: 1.7; color: var(--color-text-secondary); margin: 0 0 0.8rem; }
-        .gd-related { margin-top: 2.5rem; background: linear-gradient(135deg, rgba(123,47,255,0.1), rgba(10,255,157,0.06)); border: 1px solid rgba(123,47,255,0.25); border-radius: 16px; padding: 1.5rem; }
+        .gd-related { margin-top: 2.5rem; background: linear-gradient(135deg, rgba(67,56,202,0.1), rgba(37,99,235,0.06)); border: 1px solid rgba(67,56,202,0.25); border-radius: 16px; padding: 1.5rem; }
         .gd-related h2 { font-size: 1.2rem; margin: 0 0 0.5rem; }
         .gd-related p { font-size: 0.9rem; color: var(--color-text-secondary); margin: 0 0 1rem; }
         .gd-related-links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
         .gd-related-link { background: rgba(255,255,255,0.05); border: 1px solid var(--color-border, rgba(255,255,255,0.12)); border-radius: 8px; padding: 0.6rem 1rem; font-size: 0.85rem; font-weight: 600; color: var(--color-text-primary); text-decoration: none; }
-        .gd-related-link:hover { border-color: #0AFF9D; color: #0AFF9D; }
+        .gd-related-link:hover { border-color: #2563EB; color: #2563EB; }
         .gd-more { max-width: 1080px; margin: 3rem auto 0; padding: 0 1.25rem; }
         .gd-more h2 { font-size: 1.4rem; margin: 0 0 1.25rem; }
         .gd-more-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
         .gd-more-card { display: flex; flex-direction: column; gap: 0.5rem; background: var(--color-bg-card, rgba(255,255,255,0.03)); border: 1px solid var(--color-border, rgba(255,255,255,0.08)); border-radius: 14px; padding: 1.25rem; text-decoration: none; transition: border-color 0.2s, transform 0.2s; }
-        .gd-more-card:hover { border-color: #0AFF9D; transform: translateY(-3px); }
-        .gd-more-cat { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: #7B2FFF; font-weight: 700; }
+        .gd-more-card:hover { border-color: #2563EB; transform: translateY(-3px); }
+        .gd-more-cat { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: #4338CA; font-weight: 700; }
         .gd-more-title { font-size: 1rem; font-weight: 700; color: var(--color-text-primary); line-height: 1.4; }
-        .gd-more-read { font-size: 0.8rem; color: #0AFF9D; font-weight: 600; }
+        .gd-more-read { font-size: 0.8rem; color: #2563EB; font-weight: 600; }
       `}</style>
     </>
   );

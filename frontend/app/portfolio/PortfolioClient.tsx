@@ -54,14 +54,14 @@ interface WebsiteShowcase {
 
 /* ── Category config ── */
 const CATEGORY_CONFIG: Record<string, { color: string; icon: string }> = {
-  "SEO":               { color: "#0AFF9D", icon: "🔍" },
-  "PPC":               { color: "#7B2FFF", icon: "📣" },
-  "Social Media":      { color: "#FF3CAC", icon: "📱" },
-  "Web Design":        { color: "#0AFF9D", icon: "🌐" },
-  "Content Marketing": { color: "#7B2FFF", icon: "✍️" },
-  "App Development":   { color: "#FF3CAC", icon: "📲" },
-  "Shopify":           { color: "#0AFF9D", icon: "🛍️" },
-  "AI & Automation":   { color: "#7B2FFF", icon: "🤖" },
+  "SEO":               { color: "#2563EB", icon: "🔍" },
+  "PPC":               { color: "#4338CA", icon: "📣" },
+  "Social Media":      { color: "#7C3AED", icon: "📱" },
+  "Web Design":        { color: "#2563EB", icon: "🌐" },
+  "Content Marketing": { color: "#4338CA", icon: "✍️" },
+  "App Development":   { color: "#7C3AED", icon: "📲" },
+  "Shopify":           { color: "#2563EB", icon: "🛍️" },
+  "AI & Automation":   { color: "#4338CA", icon: "🤖" },
 };
 
 /* ── Fallback case studies ── */
@@ -81,7 +81,7 @@ const TECH_CONFIG: Record<string, { color: string; icon: string }> = {
   "Laravel":      { color: "#FF2D20", icon: "LV" },
   "React":        { color: "#61DAFB", icon: "RE" },
   "Next.js":      { color: "#FFFFFF", icon: "NX" },
-  "Custom Code":  { color: "#0AFF9D", icon: "</>" },
+  "Custom Code":  { color: "#2563EB", icon: "</>" },
   "Wix":          { color: "#FAAD4D", icon: "WX" },
   "Webflow":      { color: "#4353FF", icon: "WF" },
   "PHP":          { color: "#777BB4", icon: "PHP" },
@@ -93,43 +93,43 @@ const BIZ_CATEGORIES = ["All", "Real Estate", "E-Commerce", "Technology", "Educa
 /* ── Real client website showcase ── */
 const DEMO_WEBSITES: WebsiteShowcase[] = [
   // ── Real Estate ──
-  { id: 1,  name: "Ganga Developers",       url: "https://gangadevelopers.in",          description: "Premium real estate developer in Gurugram — luxury residential projects.", category: "Web Design",      tags: ["Real Estate", "Gurugram"],       color: "#0AFF9D", technology: "WordPress",   businessCategory: "Real Estate" },
-  { id: 2,  name: "ROF Developers",         url: "https://rofdevelopers.in",            description: "Leading Gurgaon developer — affordable luxury homes and commercial spaces.", category: "Web Design",      tags: ["Real Estate", "Builder"],        color: "#0AFF9D", technology: "WordPress",   businessCategory: "Real Estate" },
-  { id: 3,  name: "ROF Gurugram",           url: "https://rofgurugram.in",              description: "ROF Group Gurugram projects — modern living spaces and smart townships.", category: "SEO",              tags: ["Real Estate", "SEO"],            color: "#0AFF9D", technology: "WordPress",   businessCategory: "Real Estate" },
-  { id: 4,  name: "Smartworld India",       url: "https://smartworldindia.com",         description: "Smartworld Developers — next-gen residential and commercial properties.", category: "Web Design",      tags: ["Real Estate", "Premium"],        color: "#0AFF9D", technology: "WordPress",   businessCategory: "Real Estate" },
-  { id: 5,  name: "Smartworld Developers",  url: "https://smartworld-developers.in",    description: "Official Smartworld brand site — luxury projects across Gurgaon sectors.", category: "Web Design",      tags: ["Real Estate", "Builder"],        color: "#0AFF9D", technology: "WordPress",   businessCategory: "Real Estate" },
-  { id: 6,  name: "M3M Antalya Hills",      url: "https://m3mantalyahills.in",          description: "M3M Antalya Hills Gurugram — Turkish-inspired luxury villas and apartments.", category: "Web Design",      tags: ["Real Estate", "Luxury"],         color: "#0AFF9D", technology: "WordPress",   businessCategory: "Real Estate" },
-  { id: 7,  name: "M3M New Launch",         url: "https://m3mnewlaunch.co.in",          description: "M3M Group new project launches — latest residential and commercial offerings.", category: "SEO",              tags: ["Real Estate", "Launch"],         color: "#0AFF9D", technology: "WordPress",   businessCategory: "Real Estate" },
-  { id: 8,  name: "M3M The Line",           url: "https://m3m-theline.in",              description: "M3M The Line Sector 72 — iconic commercial hub in the heart of Gurgaon.", category: "Web Design",      tags: ["Real Estate", "Commercial"],     color: "#0AFF9D", technology: "HTML/CSS",    businessCategory: "Real Estate" },
+  { id: 1,  name: "Ganga Developers",       url: "https://gangadevelopers.in",          description: "Premium real estate developer in Gurugram — luxury residential projects.", category: "Web Design",      tags: ["Real Estate", "Gurugram"],       color: "#2563EB", technology: "WordPress",   businessCategory: "Real Estate" },
+  { id: 2,  name: "ROF Developers",         url: "https://rofdevelopers.in",            description: "Leading Gurgaon developer — affordable luxury homes and commercial spaces.", category: "Web Design",      tags: ["Real Estate", "Builder"],        color: "#2563EB", technology: "WordPress",   businessCategory: "Real Estate" },
+  { id: 3,  name: "ROF Gurugram",           url: "https://rofgurugram.in",              description: "ROF Group Gurugram projects — modern living spaces and smart townships.", category: "SEO",              tags: ["Real Estate", "SEO"],            color: "#2563EB", technology: "WordPress",   businessCategory: "Real Estate" },
+  { id: 4,  name: "Smartworld India",       url: "https://smartworldindia.com",         description: "Smartworld Developers — next-gen residential and commercial properties.", category: "Web Design",      tags: ["Real Estate", "Premium"],        color: "#2563EB", technology: "WordPress",   businessCategory: "Real Estate" },
+  { id: 5,  name: "Smartworld Developers",  url: "https://smartworld-developers.in",    description: "Official Smartworld brand site — luxury projects across Gurgaon sectors.", category: "Web Design",      tags: ["Real Estate", "Builder"],        color: "#2563EB", technology: "WordPress",   businessCategory: "Real Estate" },
+  { id: 6,  name: "M3M Antalya Hills",      url: "https://m3mantalyahills.in",          description: "M3M Antalya Hills Gurugram — Turkish-inspired luxury villas and apartments.", category: "Web Design",      tags: ["Real Estate", "Luxury"],         color: "#2563EB", technology: "WordPress",   businessCategory: "Real Estate" },
+  { id: 7,  name: "M3M New Launch",         url: "https://m3mnewlaunch.co.in",          description: "M3M Group new project launches — latest residential and commercial offerings.", category: "SEO",              tags: ["Real Estate", "Launch"],         color: "#2563EB", technology: "WordPress",   businessCategory: "Real Estate" },
+  { id: 8,  name: "M3M The Line",           url: "https://m3m-theline.in",              description: "M3M The Line Sector 72 — iconic commercial hub in the heart of Gurgaon.", category: "Web Design",      tags: ["Real Estate", "Commercial"],     color: "#2563EB", technology: "HTML/CSS",    businessCategory: "Real Estate" },
 
   // ── E-Commerce (Shopify) ──
-  { id: 9,  name: "Opulent Echoes",         url: "https://opulentechoes.com",           description: "Luxury lifestyle e-commerce — curated fashion, accessories and home decor.", category: "Shopify",         tags: ["Fashion", "Lifestyle"],          color: "#0AFF9D", technology: "Shopify",     businessCategory: "E-Commerce" },
-  { id: 10, name: "Monk & Mei",              url: "https://monkandmei.com",              description: "Women's luxury ethnic wear — 48-hour worldwide delivery, wedding & occasion wear.", category: "Shopify",         tags: ["Fashion", "Luxury"],             color: "#7B2FFF", technology: "Shopify",     businessCategory: "E-Commerce" },
-  { id: 11, name: "Fine Silver Jewels",     url: "https://finesilverjewels.com",        description: "925 certified silver jewellery boutique — bridal, festive & everyday pieces from Jaipur.", category: "Shopify",         tags: ["Jewelry", "Silver"],             color: "#0AFF9D", technology: "Shopify",     businessCategory: "E-Commerce" },
-  { id: 12, name: "Label Iris",             url: "https://labeliris.com",               description: "Made-to-order luxury prêt wear — contemporary co-ords, dresses & pant suits for women.", category: "Shopify",         tags: ["Fashion", "Designer"],           color: "#FF3CAC", technology: "Shopify",     businessCategory: "E-Commerce" },
+  { id: 9,  name: "Opulent Echoes",         url: "https://opulentechoes.com",           description: "Luxury lifestyle e-commerce — curated fashion, accessories and home decor.", category: "Shopify",         tags: ["Fashion", "Lifestyle"],          color: "#2563EB", technology: "Shopify",     businessCategory: "E-Commerce" },
+  { id: 10, name: "Monk & Mei",              url: "https://monkandmei.com",              description: "Women's luxury ethnic wear — 48-hour worldwide delivery, wedding & occasion wear.", category: "Shopify",         tags: ["Fashion", "Luxury"],             color: "#4338CA", technology: "Shopify",     businessCategory: "E-Commerce" },
+  { id: 11, name: "Fine Silver Jewels",     url: "https://finesilverjewels.com",        description: "925 certified silver jewellery boutique — bridal, festive & everyday pieces from Jaipur.", category: "Shopify",         tags: ["Jewelry", "Silver"],             color: "#2563EB", technology: "Shopify",     businessCategory: "E-Commerce" },
+  { id: 12, name: "Label Iris",             url: "https://labeliris.com",               description: "Made-to-order luxury prêt wear — contemporary co-ords, dresses & pant suits for women.", category: "Shopify",         tags: ["Fashion", "Designer"],           color: "#7C3AED", technology: "Shopify",     businessCategory: "E-Commerce" },
 
   // ── Automotive ──
-  { id: 13, name: "AutoNexus",              url: "https://autonexus.in",                description: "Premium car detailing, PPF & ceramic coating studio in Gurgaon — serving luxury cars.", category: "Web Design",      tags: ["Automotive", "Detailing"],       color: "#0AFF9D", technology: "WordPress",   businessCategory: "Automotive" },
-  { id: 14, name: "Detailing Bull",         url: "https://detailingbull.com",           description: "Professional car detailing services — ceramic coating, PPF and interior care.", category: "Web Design",      tags: ["Automotive", "Services"],        color: "#0AFF9D", technology: "WordPress",   businessCategory: "Automotive" },
+  { id: 13, name: "AutoNexus",              url: "https://autonexus.in",                description: "Premium car detailing, PPF & ceramic coating studio in Gurgaon — serving luxury cars.", category: "Web Design",      tags: ["Automotive", "Detailing"],       color: "#2563EB", technology: "WordPress",   businessCategory: "Automotive" },
+  { id: 14, name: "Detailing Bull",         url: "https://detailingbull.com",           description: "Professional car detailing services — ceramic coating, PPF and interior care.", category: "Web Design",      tags: ["Automotive", "Services"],        color: "#2563EB", technology: "WordPress",   businessCategory: "Automotive" },
 
   // ── Hospitality ──
-  { id: 22, name: "Let's Blujam",           url: "https://letsblujam.com",              description: "Curated luxury holiday villa rentals in Goa — private pools, Airbnb-listed, ₹5K–15K/night.", category: "Web Design",      tags: ["Hospitality", "Goa", "Villas"],  color: "#FF3CAC", technology: "WordPress",   businessCategory: "Hospitality" },
+  { id: 22, name: "Let's Blujam",           url: "https://letsblujam.com",              description: "Curated luxury holiday villa rentals in Goa — private pools, Airbnb-listed, ₹5K–15K/night.", category: "Web Design",      tags: ["Hospitality", "Goa", "Villas"],  color: "#7C3AED", technology: "WordPress",   businessCategory: "Hospitality" },
 
   // ── Healthcare ──
-  { id: 23, name: "Montrose Pet Clinic",    url: "https://montrosepetclinic.com",       description: "Full-service veterinary clinic in Beaumont, Alberta — built with Next.js for seamless bookings.", category: "Web Design",      tags: ["Healthcare", "Canada", "Vets"],  color: "#7B2FFF", technology: "Next.js",     businessCategory: "Healthcare" },
+  { id: 23, name: "Montrose Pet Clinic",    url: "https://montrosepetclinic.com",       description: "Full-service veterinary clinic in Beaumont, Alberta — built with Next.js for seamless bookings.", category: "Web Design",      tags: ["Healthcare", "Canada", "Vets"],  color: "#4338CA", technology: "Next.js",     businessCategory: "Healthcare" },
 
   // ── Technology ──
-  { id: 15, name: "ShiftKey Labs",          url: "https://shiftkeylabs.ca",             description: "Canadian tech innovation lab — software development and digital solutions.", category: "Web Design",      tags: ["IT Services", "Canada"],         color: "#0AFF9D", technology: "WordPress",   businessCategory: "Technology" },
-  { id: 16, name: "SkillzRevo",             url: "https://skillzrevo.com",              description: "Ed-tech platform revolutionizing skill development with interactive learning.", category: "App Development", tags: ["Ed-Tech", "Platform"],           color: "#FF3CAC", technology: "React",       businessCategory: "Education" },
+  { id: 15, name: "ShiftKey Labs",          url: "https://shiftkeylabs.ca",             description: "Canadian tech innovation lab — software development and digital solutions.", category: "Web Design",      tags: ["IT Services", "Canada"],         color: "#2563EB", technology: "WordPress",   businessCategory: "Technology" },
+  { id: 16, name: "SkillzRevo",             url: "https://skillzrevo.com",              description: "Ed-tech platform revolutionizing skill development with interactive learning.", category: "App Development", tags: ["Ed-Tech", "Platform"],           color: "#7C3AED", technology: "React",       businessCategory: "Education" },
 
   // ── Education ──
-  { id: 17, name: "Verma Driving School",   url: "https://vermadrivingschool.com.au",   description: "Australian driving school — professional driving lessons and license preparation.", category: "Web Design",      tags: ["Driving", "Australia"],          color: "#0AFF9D", technology: "WordPress",   businessCategory: "Education" },
-  { id: 18, name: "Craze Neurons",          url: "https://crazeneurons.com",            description: "Creative education platform — engaging learning experiences for curious minds.", category: "Web Design",      tags: ["Education", "Creative"],         color: "#0AFF9D", technology: "WordPress",   businessCategory: "Education" },
+  { id: 17, name: "Verma Driving School",   url: "https://vermadrivingschool.com.au",   description: "Australian driving school — professional driving lessons and license preparation.", category: "Web Design",      tags: ["Driving", "Australia"],          color: "#2563EB", technology: "WordPress",   businessCategory: "Education" },
+  { id: 18, name: "Craze Neurons",          url: "https://crazeneurons.com",            description: "Creative education platform — engaging learning experiences for curious minds.", category: "Web Design",      tags: ["Education", "Creative"],         color: "#2563EB", technology: "WordPress",   businessCategory: "Education" },
 
   // ── Finance ──
-  { id: 19, name: "Fin-Trench",             url: "https://fin-trench.com",              description: "Financial services and consulting — smart investment strategies and planning.", category: "Web Design",      tags: ["Finance", "Consulting"],         color: "#0AFF9D", technology: "WordPress",   businessCategory: "Finance" },
-  { id: 20, name: "LedgerPrime",            url: "https://ledgerprime.in",              description: "Professional accounting and bookkeeping services for businesses.", category: "Web Design",      tags: ["Accounting", "Bookkeeping"],     color: "#0AFF9D", technology: "HTML/CSS",    businessCategory: "Finance" },
-  { id: 21, name: "Dollars Accounting",     url: "https://dollarsaccounting.com",       description: "Expert accounting solutions — tax filing, auditing and financial management.", category: "Web Design",      tags: ["Accounting", "Tax"],             color: "#0AFF9D", technology: "HTML/CSS",    businessCategory: "Finance" },
+  { id: 19, name: "Fin-Trench",             url: "https://fin-trench.com",              description: "Financial services and consulting — smart investment strategies and planning.", category: "Web Design",      tags: ["Finance", "Consulting"],         color: "#2563EB", technology: "WordPress",   businessCategory: "Finance" },
+  { id: 20, name: "LedgerPrime",            url: "https://ledgerprime.in",              description: "Professional accounting and bookkeeping services for businesses.", category: "Web Design",      tags: ["Accounting", "Bookkeeping"],     color: "#2563EB", technology: "HTML/CSS",    businessCategory: "Finance" },
+  { id: 21, name: "Dollars Accounting",     url: "https://dollarsaccounting.com",       description: "Expert accounting solutions — tax filing, auditing and financial management.", category: "Web Design",      tags: ["Accounting", "Tax"],             color: "#2563EB", technology: "HTML/CSS",    businessCategory: "Finance" },
 ];
 
 const CASE_FILTERS  = ["All", "SEO", "PPC", "Social Media", "Web Design", "Content Marketing"];
@@ -191,7 +191,7 @@ export default function PortfolioClient({ initialCases }: PortfolioClientProps) 
 
   const getDevice = (id: number) => activeDevice[id] || "laptop";
 
-  const getCategoryColor = (cat: string) => CATEGORY_CONFIG[cat]?.color || "#0AFF9D";
+  const getCategoryColor = (cat: string) => CATEGORY_CONFIG[cat]?.color || "#2563EB";
   const getCategoryIcon  = (cat: string) => CATEGORY_CONFIG[cat]?.icon  || "🌐";
 
   return (
@@ -419,7 +419,7 @@ export default function PortfolioClient({ initialCases }: PortfolioClientProps) 
                   <span style={{ background: "#28C840" }} />
                 </div>
                 <div className="preview-modal__url">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0AFF9D" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                   {preview.url}
                 </div>
                 <div className="preview-modal__actions">
@@ -487,13 +487,13 @@ export default function PortfolioClient({ initialCases }: PortfolioClientProps) 
         .pf-tabs { display:flex; gap:0.5rem; flex-wrap:wrap; }
         .pf-tab { padding:0.6rem 1.4rem; border-radius:100px; border:1px solid var(--color-border); background:transparent; color:var(--color-text-secondary); cursor:pointer; font-size:0.9rem; font-weight:500; transition:all 0.2s; font-family:inherit; }
         .pf-tab--active { background:var(--color-mint); color:#000; border-color:var(--color-mint); font-weight:700; }
-        .pf-tab:not(.pf-tab--active):hover { color:#F0F0FF; border-color:rgba(255,255,255,0.2); }
+        .pf-tab:not(.pf-tab--active):hover { color:#0F172A; border-color:rgba(255,255,255,0.2); }
 
         /* ── Filters ── */
         .pf-filters { display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:2.5rem; }
         .filter-btn { padding:0.45rem 1.1rem; border-radius:100px; border:1px solid var(--color-border); background:transparent; color:var(--color-text-secondary); cursor:pointer; font-size:0.825rem; transition:all 0.2s; font-family:inherit; }
         .filter-btn.active { background:var(--color-mint); color:#000; border-color:var(--color-mint); font-weight:700; }
-        .filter-btn:hover:not(.active) { color:#F0F0FF; border-color:rgba(255,255,255,0.2); }
+        .filter-btn:hover:not(.active) { color:#0F172A; border-color:rgba(255,255,255,0.2); }
 
         /* ── Case studies grid ── */
         .case-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
@@ -518,21 +518,21 @@ export default function PortfolioClient({ initialCases }: PortfolioClientProps) 
 
         .ws-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1.75rem; }
         .ws-card { background:var(--color-bg-card); border:1px solid var(--color-border); border-radius:var(--radius-xl); overflow:hidden; transition:all 0.4s cubic-bezier(0.25,0.46,0.45,0.94); display:flex; flex-direction:column; }
-        .ws-card:hover { border-color:rgba(10,255,157,0.3); transform:translateY(-6px); box-shadow:0 24px 60px rgba(0,0,0,0.35),0 0 30px rgba(10,255,157,0.05); }
+        .ws-card:hover { border-color:rgba(37,99,235,0.3); transform:translateY(-6px); box-shadow:0 24px 60px rgba(0,0,0,0.35),0 0 30px rgba(37,99,235,0.05); }
 
         /* Device area */
-        .ws-card__device-area { position:relative; padding:2rem 2rem 0.5rem; display:flex; align-items:center; justify-content:center; background:linear-gradient(180deg,rgba(10,255,157,0.03) 0%,transparent 60%); min-height:260px; }
+        .ws-card__device-area { position:relative; padding:2rem 2rem 0.5rem; display:flex; align-items:center; justify-content:center; background:linear-gradient(180deg,rgba(37,99,235,0.03) 0%,transparent 60%); min-height:260px; }
 
         /* Device switcher */
         .ws-device-switcher { position:absolute; top:0.75rem; right:0.75rem; display:flex; gap:2px; background:rgba(0,0,0,0.3); border-radius:8px; padding:3px; z-index:5; backdrop-filter:blur(8px); }
         .ws-device-btn { background:transparent; border:none; cursor:pointer; color:var(--color-text-muted); padding:5px 8px; border-radius:6px; transition:all 0.2s; display:flex; align-items:center; }
-        .ws-device-btn--active { background:rgba(10,255,157,0.15); color:#0AFF9D; }
+        .ws-device-btn--active { background:rgba(37,99,235,0.15); color:#2563EB; }
         .ws-device-btn:hover:not(.ws-device-btn--active) { color:var(--color-text-primary); }
 
         /* ── Laptop Mockup ── */
         .ws-laptop { width:100%; max-width:420px; }
         .ws-laptop__screen { border:2px solid #333; border-bottom:none; border-radius:10px 10px 0 0; overflow:hidden; background:#111; }
-        .ws-laptop__bar { display:flex; align-items:center; gap:8px; padding:6px 10px; background:#1a1a1a; border-bottom:1px solid #2a2a2a; }
+        .ws-laptop__bar { display:flex; align-items:center; gap:8px; padding:6px 10px; background:#F1F5F9; border-bottom:1px solid #2a2a2a; }
         .ws-laptop__dots { display:flex; gap:4px; }
         .ws-laptop__dots span { width:7px; height:7px; border-radius:50%; background:#333; }
         .ws-laptop__dots span:nth-child(1) { background:#FF5F57; }
@@ -541,7 +541,7 @@ export default function PortfolioClient({ initialCases }: PortfolioClientProps) 
         .ws-laptop__url { flex:1; font-size:0.55rem; color:#666; font-family:var(--font-mono); background:#111; padding:2px 8px; border-radius:4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
         .ws-laptop__viewport { position:relative; width:100%; height:200px; overflow:hidden; }
         .ws-laptop__viewport iframe { position:absolute; top:0; left:0; width:1280px; height:900px; transform:scale(0.328); transform-origin:0 0; border:none; pointer-events:none; animation:wsScroll 12s ease-in-out infinite alternate; }
-        .ws-laptop__base { height:14px; background:linear-gradient(180deg,#2a2a2a,#1a1a1a); border-radius:0 0 4px 4px; border:2px solid #333; border-top:1px solid #444; position:relative; }
+        .ws-laptop__base { height:14px; background:linear-gradient(180deg,#2a2a2a,#F1F5F9); border-radius:0 0 4px 4px; border:2px solid #333; border-top:1px solid #444; position:relative; }
         .ws-laptop__base::before { content:""; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:60px; height:4px; background:#444; border-radius:4px; }
 
         /* ── Mobile Mockup ── */
@@ -568,28 +568,28 @@ export default function PortfolioClient({ initialCases }: PortfolioClientProps) 
 
         /* Actions */
         .ws-card__actions { display:flex; gap:0.6rem; margin-top:auto; padding-top:0.75rem; }
-        .ws-btn-detail { flex:1; display:flex; align-items:center; justify-content:center; gap:6px; padding:0.55rem 1rem; background:rgba(10,255,157,0.08); border:1px solid rgba(10,255,157,0.25); border-radius:var(--radius-md); color:#0AFF9D; font-size:0.8rem; font-weight:600; cursor:pointer; font-family:inherit; transition:all 0.2s; }
-        .ws-btn-detail:hover { background:rgba(10,255,157,0.15); border-color:rgba(10,255,157,0.4); transform:translateY(-1px); }
+        .ws-btn-detail { flex:1; display:flex; align-items:center; justify-content:center; gap:6px; padding:0.55rem 1rem; background:rgba(37,99,235,0.08); border:1px solid rgba(37,99,235,0.25); border-radius:var(--radius-md); color:#2563EB; font-size:0.8rem; font-weight:600; cursor:pointer; font-family:inherit; transition:all 0.2s; }
+        .ws-btn-detail:hover { background:rgba(37,99,235,0.15); border-color:rgba(37,99,235,0.4); transform:translateY(-1px); }
         .ws-btn-visit { flex:1; display:flex; align-items:center; justify-content:center; gap:6px; padding:0.55rem 1rem; background:transparent; border:1px solid; border-radius:var(--radius-md); font-size:0.8rem; font-weight:600; cursor:pointer; text-decoration:none; transition:all 0.2s; white-space:nowrap; }
         .ws-btn-visit:hover { opacity:0.8; transform:translateY(-1px); }
 
         /* ── Preview modal ── */
         .preview-modal { position:fixed; inset:0; background:rgba(0,0,0,0.85); backdrop-filter:blur(8px); z-index:2000; display:flex; align-items:center; justify-content:center; padding:1rem; }
-        .preview-modal__panel { width:100%; max-width:1100px; max-height:92vh; background:#0D0D1F; border:1px solid rgba(123,47,255,0.3); border-radius:var(--radius-xl); display:flex; flex-direction:column; overflow:hidden; box-shadow:0 40px 120px rgba(0,0,0,0.7); }
+        .preview-modal__panel { width:100%; max-width:1100px; max-height:92vh; background:#FFFFFF; border:1px solid rgba(67,56,202,0.3); border-radius:var(--radius-xl); display:flex; flex-direction:column; overflow:hidden; box-shadow:0 40px 120px rgba(0,0,0,0.7); }
         .preview-modal__chrome { display:flex; align-items:center; gap:1rem; padding:10px 16px; background:rgba(255,255,255,0.03); border-bottom:1px solid var(--color-border); flex-shrink:0; }
-        .preview-modal__url { flex:1; display:flex; align-items:center; gap:6px; background:rgba(255,255,255,0.04); border-radius:6px; padding:5px 10px; font-size:0.72rem; color:#8B8BAE; font-family:var(--font-mono); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+        .preview-modal__url { flex:1; display:flex; align-items:center; gap:6px; background:rgba(15,23,42,0.03); border-radius:6px; padding:5px 10px; font-size:0.72rem; color:#475569; font-family:var(--font-mono); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
         .preview-modal__actions { display:flex; align-items:center; gap:0.75rem; flex-shrink:0; }
         .preview-modal__goto { display:flex; align-items:center; gap:5px; font-size:0.78rem; font-weight:600; text-decoration:none; transition:opacity 0.2s; }
         .preview-modal__goto:hover { opacity:0.8; }
         .preview-modal__close { background:rgba(255,255,255,0.06); border:1px solid var(--color-border); border-radius:6px; width:28px; height:28px; cursor:pointer; color:var(--color-text-muted); font-size:0.875rem; display:flex; align-items:center; justify-content:center; transition:all 0.2s; }
-        .preview-modal__close:hover { color:#F0F0FF; border-color:rgba(255,255,255,0.2); }
-        .preview-modal__body { flex:1; position:relative; min-height:0; background:#050510; }
-        .preview-modal__loading,.preview-modal__blocked { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.75rem; z-index:2; background:#050510; text-align:center; padding:2rem; }
+        .preview-modal__close:hover { color:#0F172A; border-color:rgba(255,255,255,0.2); }
+        .preview-modal__body { flex:1; position:relative; min-height:0; background:#F8F9FA; }
+        .preview-modal__loading,.preview-modal__blocked { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.75rem; z-index:2; background:#F8F9FA; text-align:center; padding:2rem; }
         .preview-modal__loading p { font-size:0.9rem; font-weight:600; }
         .preview-modal__loading span { font-size:0.75rem; color:var(--color-text-muted); max-width:360px; }
         .preview-modal__blocked h3 { font-size:1.1rem; font-weight:700; }
         .preview-modal__blocked p { font-size:0.85rem; color:var(--color-text-secondary); max-width:360px; }
-        .preview-spinner { width:36px; height:36px; border:3px solid rgba(10,255,157,0.15); border-top-color:#0AFF9D; border-radius:50%; animation:spin 0.9s linear infinite; }
+        .preview-spinner { width:36px; height:36px; border:3px solid rgba(37,99,235,0.15); border-top-color:#2563EB; border-radius:50%; animation:spin 0.9s linear infinite; }
         @keyframes spin { to { transform:rotate(360deg); } }
         .preview-iframe { width:100%; height:100%; border:none; display:block; opacity:0; transition:opacity 0.3s; min-height:500px; }
         .preview-iframe--loaded { opacity:1; }

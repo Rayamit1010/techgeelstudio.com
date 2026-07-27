@@ -91,7 +91,7 @@ export default function TestimonialsClient() {
         .tm-hero__sub { font-size: 1.05rem; color: var(--color-text-secondary); max-width: 540px; margin: 0 auto 2.5rem; line-height: 1.7; }
         .tm-hero__trust { display: flex; justify-content: center; gap: 2.5rem; flex-wrap: wrap; }
         .tm-trust-badge { text-align: center; }
-        .tm-trust-badge strong { display: block; font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 900; color: #0AFF9D; }
+        .tm-trust-badge strong { display: block; font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 900; color: #2563EB; }
         .tm-trust-badge span { display: block; font-size: 0.8rem; color: var(--color-text-secondary); }
         .tm-stars { color: #FFB800; font-size: 1.1rem; display: block; margin-bottom: 2px; }
         .tm-section { padding: clamp(56px, 8vw, 80px) 0; }
@@ -105,15 +105,15 @@ export default function TestimonialsClient() {
           display: flex; flex-direction: column; gap: 1rem;
           transition: border-color 0.25s, transform 0.25s;
         }
-        .tm-card:hover { transform: translateY(-3px); border-color: rgba(10,255,157,0.2); }
+        .tm-card:hover { transform: translateY(-3px); border-color: rgba(37,99,235,0.2); }
         .tm-card__header { display: flex; align-items: center; gap: 12px; }
-        .tm-avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #7B2FFF, #0AFF9D); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.82rem; color: #000; flex-shrink: 0; }
+        .tm-avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #4338CA, #2563EB); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.82rem; color: #000; flex-shrink: 0; }
         .tm-name { display: block; font-size: 0.9rem; font-weight: 700; color: var(--color-text-primary); }
         .tm-role { display: block; font-size: 0.75rem; color: var(--color-text-secondary); }
         .tm-rating { color: #FFB800; font-size: 0.85rem; margin-left: auto; flex-shrink: 0; }
         .tm-text { font-size: 0.88rem; color: var(--color-text-secondary); line-height: 1.7; margin: 0; font-style: italic; }
-        .tm-highlight { display: flex; align-items: center; gap: 8px; background: rgba(10,255,157,0.06); border: 1px solid rgba(10,255,157,0.15); border-radius: 8px; padding: 8px 12px; font-size: 0.78rem; font-weight: 600; color: #0AFF9D; }
-        .tm-category-tag { font-size: 0.7rem; background: rgba(123,47,255,0.1); border: 1px solid rgba(123,47,255,0.2); color: #B490FF; border-radius: 20px; padding: 3px 10px; align-self: flex-start; }
+        .tm-highlight { display: flex; align-items: center; gap: 8px; background: rgba(37,99,235,0.06); border: 1px solid rgba(37,99,235,0.15); border-radius: 8px; padding: 8px 12px; font-size: 0.78rem; font-weight: 600; color: #2563EB; }
+        .tm-category-tag { font-size: 0.7rem; background: rgba(67,56,202,0.1); border: 1px solid rgba(67,56,202,0.2); color: #B490FF; border-radius: 20px; padding: 3px 10px; align-self: flex-start; }
         .tm-cta-section { padding: clamp(56px, 8vw, 80px) 0; }
         .tm-cta { text-align: center; max-width: 540px; margin: 0 auto; }
         .tm-cta h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); margin-bottom: 1rem; }

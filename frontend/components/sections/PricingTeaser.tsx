@@ -10,7 +10,7 @@ const plans = [
     period: "/month",
     tagline: "For startups getting off the ground",
     highlight: false,
-    accent: "#0AFF9D",
+    accent: "#2563EB",
     features: ["SEO (10 keywords)", "Google Ads (up to ₹30K ad spend)", "Social media (2 platforms)", "Monthly report + account manager"],
     cta: "Get Started",
     href: "/pricing",
@@ -21,7 +21,7 @@ const plans = [
     period: "/month",
     tagline: "Most popular for scaling brands",
     highlight: true,
-    accent: "#7B2FFF",
+    accent: "#4338CA",
     features: ["SEO + Google & Meta Ads", "Social media (3 platforms, 20 posts)", "4 content blogs/month", "Bi-weekly strategy calls", "Live performance dashboard", "Priority WhatsApp support"],
     cta: "Scale My Business",
     href: "/pricing",
@@ -32,7 +32,7 @@ const plans = [
     period: "/month",
     tagline: "Full-stack growth across every channel",
     highlight: false,
-    accent: "#FF3CAC",
+    accent: "#7C3AED",
     features: ["Full SEO suite", "All paid platforms", "AI SEO Autopilot", "12 content blogs/month", "Web design updates included", "Weekly executive reviews"],
     cta: "Go Full-Stack",
     href: "/pricing",
@@ -176,14 +176,14 @@ export default function PricingTeaser() {
         }
         .pt-card:hover { transform: translateY(-4px); }
         .pt-card--featured {
-          background: linear-gradient(135deg, rgba(10,255,157,0.06) 0%, rgba(123,47,255,0.04) 100%);
-          box-shadow: 0 0 0 1px var(--pt-glow, #0AFF9D), 0 16px 48px rgba(10,255,157,0.12);
+          background: linear-gradient(135deg, rgba(37,99,235,0.06) 0%, rgba(67,56,202,0.04) 100%);
+          box-shadow: 0 0 0 1px var(--pt-glow, #2563EB), 0 16px 48px rgba(37,99,235,0.12);
         }
 
         .pt-badge-popular {
           position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
-          background: linear-gradient(90deg, #0AFF9D, #7B2FFF);
-          color: #050510; font-size: 0.65rem; font-weight: 800;
+          background: linear-gradient(90deg, #2563EB, #4338CA);
+          color: #F8F9FA; font-size: 0.65rem; font-weight: 800;
           letter-spacing: 0.07em; text-transform: uppercase;
           padding: 4px 14px; border-radius: 100px;
           white-space: nowrap;
@@ -207,15 +207,15 @@ export default function PricingTeaser() {
           font-family: var(--font-display); letter-spacing: -0.01em;
         }
         .pt-cta--primary {
-          background: linear-gradient(135deg, #0AFF9D, #7B2FFF);
-          color: #050510;
+          background: linear-gradient(135deg, #2563EB, #4338CA);
+          color: #F8F9FA;
         }
-        .pt-cta--primary:hover { box-shadow: 0 0 24px rgba(10,255,157,0.3); transform: translateY(-1px); }
+        .pt-cta--primary:hover { box-shadow: 0 0 24px rgba(37,99,235,0.3); transform: translateY(-1px); }
         .pt-cta--ghost {
           background: transparent;
           border: 1px solid;
         }
-        .pt-cta--ghost:hover { background: rgba(255,255,255,0.04); }
+        .pt-cta--ghost:hover { background: rgba(15,23,42,0.03); }
 
         .pt-footnote { text-align: center; color: var(--color-text-muted); font-size: 0.82rem; margin-top: 1.75rem; }
 

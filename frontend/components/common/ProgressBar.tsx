@@ -33,9 +33,9 @@ export default function ProgressBar() {
       <div
         style={{
           height: "100%",
-          background: "linear-gradient(90deg, #7B2FFF, #0AFF9D)",
+          background: "linear-gradient(90deg, #4338CA, #2563EB)",
           width: `${progress}%`,
-          boxShadow: "0 0 8px #0AFF9D88",
+          boxShadow: "0 0 8px #2563EB88",
         }}
       />
     </div>

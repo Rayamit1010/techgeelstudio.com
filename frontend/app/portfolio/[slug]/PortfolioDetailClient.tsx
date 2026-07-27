@@ -29,16 +29,16 @@ export interface PortfolioItem {
 }
 
 const SERVICE_TYPE_MAP: Record<string, { name: string; color: string }> = {
-  "seo":               { name: "SEO", color: "#0AFF9D" },
-  "ppc":               { name: "PPC", color: "#7B2FFF" },
-  "social-media":      { name: "Social Media", color: "#FF3CAC" },
-  "web-design":        { name: "Web Design", color: "#0AFF9D" },
-  "content-marketing": { name: "Content Marketing", color: "#7B2FFF" },
-  "shopify":           { name: "Shopify", color: "#0AFF9D" },
-  "app-development":   { name: "App Development", color: "#FF3CAC" },
-  "ai-automation":     { name: "AI & Automation", color: "#7B2FFF" },
-  "ai-agents":         { name: "AI & Automation", color: "#7B2FFF" },
-  "local-seo":         { name: "Local SEO", color: "#0AFF9D" },
+  "seo":               { name: "SEO", color: "#2563EB" },
+  "ppc":               { name: "PPC", color: "#4338CA" },
+  "social-media":      { name: "Social Media", color: "#7C3AED" },
+  "web-design":        { name: "Web Design", color: "#2563EB" },
+  "content-marketing": { name: "Content Marketing", color: "#4338CA" },
+  "shopify":           { name: "Shopify", color: "#2563EB" },
+  "app-development":   { name: "App Development", color: "#7C3AED" },
+  "ai-automation":     { name: "AI & Automation", color: "#4338CA" },
+  "ai-agents":         { name: "AI & Automation", color: "#4338CA" },
+  "local-seo":         { name: "Local SEO", color: "#2563EB" },
 };
 
 function parseMetrics(raw: PortfolioItem["results_metrics"]): { label: string; value: string }[] {
@@ -118,7 +118,7 @@ export default function PortfolioDetailClient({ slug, initialItem = null }: Prop
     );
   }
 
-  const svc = SERVICE_TYPE_MAP[item.service_type || ""] || { name: item.service_type || "Digital Marketing", color: "#0AFF9D" };
+  const svc = SERVICE_TYPE_MAP[item.service_type || ""] || { name: item.service_type || "Digital Marketing", color: "#2563EB" };
   const color = svc.color;
   const metrics = parseMetrics(item.results_metrics);
   const testimonial = parseTestimonial(item.testimonial);

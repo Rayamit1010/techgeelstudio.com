@@ -111,7 +111,7 @@ export default function ContactClient() {
               </a>
               <a
                 href="tel:+919354223369"
-                style={{ display:"inline-flex", alignItems:"center", gap:"8px", border:"1.5px solid #0AFF9D", color:"#0AFF9D", padding:"12px 20px", borderRadius:"8px", textDecoration:"none", fontWeight:600, fontSize:"0.95rem" }}
+                style={{ display:"inline-flex", alignItems:"center", gap:"8px", border:"1.5px solid #2563EB", color:"#2563EB", padding:"12px 20px", borderRadius:"8px", textDecoration:"none", fontWeight:600, fontSize:"0.95rem" }}
               >
                 📞 +91 93542 23369
               </a>
@@ -278,14 +278,14 @@ export default function ContactClient() {
         .info-card h3, .info-card h4 { font-weight: 700; margin-bottom: 1.25rem; }
         .steps { display: flex; flex-direction: column; gap: 1rem; }
         .step { display: flex; gap: 1rem; align-items: flex-start; }
-        .step-num { width: 28px; height: 28px; min-width: 28px; border-radius: 50%; background: rgba(10,255,157,0.15); color: #0AFF9D; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; }
+        .step-num { width: 28px; height: 28px; min-width: 28px; border-radius: 50%; background: rgba(37,99,235,0.15); color: #2563EB; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; }
         .step-text { font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.5; padding-top: 0.3rem; }
         .contact-detail { display: flex; gap: 1rem; align-items: flex-start; padding: 0.75rem 0; border-bottom: 1px solid var(--color-border); text-decoration: none; }
         .contact-detail:last-child { border-bottom: none; }
         .detail-icon { font-size: 1.2rem; flex-shrink: 0; }
         .detail-label { font-size: 0.7rem; color: var(--color-text-muted); }
         .detail-value { font-size: 0.875rem; color: var(--color-text-primary); margin-top: 0.1rem; }
-        .trust-big { font-family: var(--font-display); font-size: 3rem; font-weight: 800; color: #0AFF9D; line-height: 1; }
+        .trust-big { font-family: var(--font-display); font-size: 3rem; font-weight: 800; color: #2563EB; line-height: 1; }
         .trust-text { font-size: 0.875rem; color: var(--color-text-secondary); margin-top: 0.5rem; }
         .quick-connect-links { display: flex; flex-direction: column; gap: 0.75rem; }
         .quick-link { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; text-decoration: none; border: 1px solid; transition: background 0.2s; }
@@ -294,8 +294,8 @@ export default function ContactClient() {
         .quick-link > div span { font-size: 0.75rem; color: var(--color-text-secondary); }
         .quick-link--whatsapp { border-color: rgba(37,211,102,0.25); background: rgba(37,211,102,0.05); }
         .quick-link--whatsapp:hover { background: rgba(37,211,102,0.1); }
-        .quick-link--calendly { border-color: rgba(10,255,157,0.2); background: rgba(10,255,157,0.04); }
-        .quick-link--calendly:hover { background: rgba(10,255,157,0.08); }
+        .quick-link--calendly { border-color: rgba(37,99,235,0.2); background: rgba(37,99,235,0.04); }
+        .quick-link--calendly:hover { background: rgba(37,99,235,0.08); }
         @media(max-width: 1024px) { .contact-grid { grid-template-columns: 1fr; } }
         @media(max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
       `}</style>

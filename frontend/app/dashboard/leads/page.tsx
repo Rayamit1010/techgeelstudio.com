@@ -22,15 +22,15 @@ interface Lead {
 }
 
 const PRIORITY_COLOR: Record<string, string> = {
-  urgent: "#FF3CAC", high: "#FFB800", normal: "#7B2FFF", low: "#555577",
+  urgent: "#7C3AED", high: "#FFB800", normal: "#4338CA", low: "#555577",
 };
 
 const STATUS_COLORS: Record<string, string> = {
-  new: "#0AFF9D", contacted: "#7B2FFF", qualified: "#FFB800", converted: "#0AFF9D", lost: "#666",
+  new: "#2563EB", contacted: "#4338CA", qualified: "#FFB800", converted: "#2563EB", lost: "#666",
 };
 const STATUS_BG: Record<string, string> = {
-  new: "rgba(10,255,157,0.12)", contacted: "rgba(123,47,255,0.12)", qualified: "rgba(255,184,0,0.12)",
-  converted: "rgba(10,255,157,0.12)", lost: "rgba(102,102,102,0.12)",
+  new: "rgba(37,99,235,0.12)", contacted: "rgba(67,56,202,0.12)", qualified: "rgba(255,184,0,0.12)",
+  converted: "rgba(37,99,235,0.12)", lost: "rgba(102,102,102,0.12)",
 };
 const SOURCE_LABELS: Record<string, string> = {
   contact_form: "Contact Form", chatbot: "Chatbot", audit_form: "Audit Form",
@@ -159,7 +159,7 @@ export default function LeadsPage() {
     <div className="dash-page">
       {/* Toast */}
       {toast && (
-        <div style={{ position:"fixed",bottom:"1.5rem",right:"1.5rem",zIndex:9000,padding:"0.75rem 1.25rem",borderRadius:10,fontSize:"0.82rem",fontWeight:600,backdropFilter:"blur(8px)",border:`1px solid ${toast.ok?"rgba(10,255,157,0.4)":"rgba(255,60,172,0.4)"}`,background:toast.ok?"rgba(10,255,157,0.15)":"rgba(255,60,172,0.15)",color:toast.ok?"#0AFF9D":"#FF3CAC",animation:"lcFadeUp .2s ease" }}>
+        <div style={{ position:"fixed",bottom:"1.5rem",right:"1.5rem",zIndex:9000,padding:"0.75rem 1.25rem",borderRadius:10,fontSize:"0.82rem",fontWeight:600,backdropFilter:"blur(8px)",border:`1px solid ${toast.ok?"rgba(37,99,235,0.4)":"rgba(124,58,237,0.4)"}`,background:toast.ok?"rgba(37,99,235,0.15)":"rgba(124,58,237,0.15)",color:toast.ok?"#2563EB":"#7C3AED",animation:"lcFadeUp .2s ease" }}>
           {toast.msg}
         </div>
       )}
@@ -167,9 +167,9 @@ export default function LeadsPage() {
       {/* Confirm delete dialog */}
       {confirmDelete && (
         <div style={{ position:"fixed",inset:0,background:"rgba(0,0,0,0.7)",zIndex:2000,display:"flex",alignItems:"center",justifyContent:"center",padding:"1rem" }} onClick={() => setConfirmDelete(null)}>
-          <div style={{ background:"var(--color-bg-card)",border:"1px solid rgba(255,60,172,0.3)",borderRadius:"var(--radius-xl)",padding:"2rem",maxWidth:420,width:"100%",textAlign:"center",display:"flex",flexDirection:"column",gap:"1rem" }} onClick={e => e.stopPropagation()}>
-            <div style={{ width:48,height:48,borderRadius:"50%",background:"rgba(255,60,172,0.1)",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto" }}>
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF3CAC" strokeWidth="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6M9 6V4h6v2"/></svg>
+          <div style={{ background:"var(--color-bg-card)",border:"1px solid rgba(124,58,237,0.3)",borderRadius:"var(--radius-xl)",padding:"2rem",maxWidth:420,width:"100%",textAlign:"center",display:"flex",flexDirection:"column",gap:"1rem" }} onClick={e => e.stopPropagation()}>
+            <div style={{ width:48,height:48,borderRadius:"50%",background:"rgba(124,58,237,0.1)",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto" }}>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" strokeWidth="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6M9 6V4h6v2"/></svg>
             </div>
             <div>
               <div style={{ fontWeight:700,fontSize:"1rem",marginBottom:"0.4rem" }}>Delete this lead?</div>
@@ -179,7 +179,7 @@ export default function LeadsPage() {
             </div>
             <div style={{ display:"flex",gap:"0.6rem",justifyContent:"center" }}>
               <button className="btn btn-outline" style={{ fontSize:"0.85rem" }} onClick={() => setConfirmDelete(null)}>Cancel</button>
-              <button style={{ padding:"0.5rem 1.25rem",borderRadius:"var(--radius-md)",border:"none",background:"#FF3CAC",color:"#fff",fontWeight:700,fontSize:"0.85rem",cursor:"pointer" }} onClick={confirmDeleteLead}>Delete</button>
+              <button style={{ padding:"0.5rem 1.25rem",borderRadius:"var(--radius-md)",border:"none",background:"#7C3AED",color:"#fff",fontWeight:700,fontSize:"0.85rem",cursor:"pointer" }} onClick={confirmDeleteLead}>Delete</button>
             </div>
           </div>
         </div>
@@ -216,11 +216,11 @@ export default function LeadsPage() {
         {[
           { label: "Total Leads", value: stats.total, color: "var(--color-text-primary)", bg: "var(--color-bg)",
             icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> },
-          { label: "New Leads", value: stats.new, color: "#0AFF9D", bg: "rgba(10,255,157,0.1)",
+          { label: "New Leads", value: stats.new, color: "#2563EB", bg: "rgba(37,99,235,0.1)",
             icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg> },
           { label: "Qualified", value: stats.qualified, color: "#FFB800", bg: "rgba(255,184,0,0.1)",
             icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> },
-          { label: "Converted", value: stats.converted, color: "#7B2FFF", bg: "rgba(123,47,255,0.1)",
+          { label: "Converted", value: stats.converted, color: "#4338CA", bg: "rgba(67,56,202,0.1)",
             icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> },
         ].map(s => (
           <div key={s.label} className="lcrm-stat-card card">
@@ -475,20 +475,20 @@ export default function LeadsPage() {
         .lcrm-table tr:last-child td{border-bottom:none}
         .lead-row{cursor:pointer;transition:background 0.15s}
         .lead-row:hover td{background:rgba(255,255,255,0.02)}
-        .row-selected td{background:rgba(10,255,157,0.04)!important}
+        .row-selected td{background:rgba(37,99,235,0.04)!important}
         .lead-name{font-weight:600;color:var(--color-text-primary);font-size:0.875rem}
         .lead-email{font-size:0.75rem;color:var(--color-text-muted);margin-top:0.1rem}
         .lead-company{font-size:0.7rem;color:var(--color-text-muted);margin-top:0.05rem;opacity:0.7}
         .muted-cell{color:var(--color-text-muted);font-size:0.8rem}
-        .src-badge{font-size:0.68rem;background:rgba(123,47,255,0.08);border:1px solid rgba(123,47,255,0.2);padding:0.15rem 0.5rem;border-radius:100px;color:#9B6FFF;white-space:nowrap}
+        .src-badge{font-size:0.68rem;background:rgba(67,56,202,0.08);border:1px solid rgba(67,56,202,0.2);padding:0.15rem 0.5rem;border-radius:100px;color:#9B6FFF;white-space:nowrap}
         .status-pill{display:inline-flex;align-items:center;gap:0.3rem;font-size:0.7rem;font-weight:700;padding:0.2rem 0.55rem;border-radius:100px;text-transform:capitalize;white-space:nowrap}
         .status-dot-xs{width:5px;height:5px;border-radius:50%;flex-shrink:0}
         .tbl-skel{height:13px;background:var(--color-bg);border-radius:4px;animation:shimmer 1.5s infinite}
         .score-chip{font-family:var(--font-mono);font-size:0.78rem;font-weight:800}
         .view-btn{width:26px;height:26px;border-radius:4px;border:1px solid var(--color-border);background:transparent;cursor:pointer;color:var(--color-text-muted);display:flex;align-items:center;justify-content:center;transition:all 0.15s;text-decoration:none}
-        .view-btn:hover{border-color:var(--color-mint);color:var(--color-mint);background:rgba(10,255,157,0.08)}
+        .view-btn:hover{border-color:var(--color-mint);color:var(--color-mint);background:rgba(37,99,235,0.08)}
         .del-btn{width:26px;height:26px;border-radius:4px;border:1px solid var(--color-border);background:transparent;cursor:pointer;color:var(--color-text-muted);display:flex;align-items:center;justify-content:center;transition:all 0.15s}
-        .del-btn:hover{border-color:#FF3CAC;color:#FF3CAC;background:rgba(255,60,172,0.08)}
+        .del-btn:hover{border-color:#7C3AED;color:#7C3AED;background:rgba(124,58,237,0.08)}
         .del-btn:disabled{opacity:0.4;cursor:not-allowed}
         .mini-spin{width:10px;height:10px;border:2px solid rgba(255,255,255,0.2);border-top-color:currentColor;border-radius:50%;animation:spin 0.6s linear infinite}
         .leads-empty{display:flex;flex-direction:column;align-items:center;gap:0.25rem;padding:4rem 2rem;color:var(--color-text-secondary);text-align:center}
@@ -500,15 +500,15 @@ export default function LeadsPage() {
         .panel-name{font-weight:700;font-size:1rem;margin-bottom:0.4rem;color:var(--color-text-primary)}
         .panel-close{background:transparent;border:none;cursor:pointer;color:var(--color-text-muted);padding:0.2rem;display:flex;align-items:center;border-radius:var(--radius-sm);transition:color 0.15s}
         .panel-close:hover{color:var(--color-text-primary)}
-        .panel-view-btn{display:inline-flex;align-items:center;gap:0.3rem;font-size:0.68rem;font-weight:700;color:var(--color-mint);text-decoration:none;padding:0.2rem 0.5rem;border-radius:var(--radius-sm);border:1px solid rgba(10,255,157,0.25);transition:all 0.15s}
-        .panel-view-btn:hover{background:rgba(10,255,157,0.08)}
+        .panel-view-btn{display:inline-flex;align-items:center;gap:0.3rem;font-size:0.68rem;font-weight:700;color:var(--color-mint);text-decoration:none;padding:0.2rem 0.5rem;border-radius:var(--radius-sm);border:1px solid rgba(37,99,235,0.25);transition:all 0.15s}
+        .panel-view-btn:hover{background:rgba(37,99,235,0.08)}
         .panel-body{flex:1;overflow-y:auto;padding:1.25rem;display:flex;flex-direction:column;gap:1rem}
         .panel-body::-webkit-scrollbar{width:3px}
         .panel-body::-webkit-scrollbar-thumb{background:var(--color-border);border-radius:2px}
         .panel-actions{display:flex;gap:0.5rem;flex-wrap:wrap}
         .qact-btn{display:flex;align-items:center;gap:0.4rem;padding:0.4rem 0.75rem;border-radius:var(--radius-md);border:1px solid var(--color-border);background:var(--color-bg);color:var(--color-text-secondary);font-size:0.75rem;font-weight:600;text-decoration:none;cursor:pointer;transition:all 0.2s}
-        .qact-btn.email:hover{border-color:#0AFF9D;color:#0AFF9D;background:rgba(10,255,157,0.05)}
-        .qact-btn.phone:hover{border-color:#7B2FFF;color:#7B2FFF;background:rgba(123,47,255,0.05)}
+        .qact-btn.email:hover{border-color:#2563EB;color:#2563EB;background:rgba(37,99,235,0.05)}
+        .qact-btn.phone:hover{border-color:#4338CA;color:#4338CA;background:rgba(67,56,202,0.05)}
         .qact-btn.whatsapp:hover{border-color:#25D366;color:#25D366;background:rgba(37,211,102,0.05)}
         .info-rows{display:flex;flex-direction:column}
         .info-row{display:flex;justify-content:space-between;align-items:center;padding:0.45rem 0;border-bottom:1px solid var(--color-border)}
@@ -524,8 +524,8 @@ export default function LeadsPage() {
         .status-opt.active{font-weight:700}
         .notes-area{width:100%;padding:0.6rem 0.75rem;background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-md);color:var(--color-text-primary);font-size:0.8rem;resize:vertical;outline:none;font-family:inherit;line-height:1.5;box-sizing:border-box;transition:border-color 0.2s}
         .notes-area:focus{border-color:var(--color-mint)}
-        .delete-lead-btn{width:100%;padding:0.6rem;border-radius:var(--radius-md);border:1px solid rgba(255,60,172,0.25);background:transparent;color:#FF3CAC;cursor:pointer;font-size:0.8rem;font-weight:600;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:0.4rem}
-        .delete-lead-btn:hover{background:rgba(255,60,172,0.08);border-color:#FF3CAC}
+        .delete-lead-btn{width:100%;padding:0.6rem;border-radius:var(--radius-md);border:1px solid rgba(124,58,237,0.25);background:transparent;color:#7C3AED;cursor:pointer;font-size:0.8rem;font-weight:600;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:0.4rem}
+        .delete-lead-btn:hover{background:rgba(124,58,237,0.08);border-color:#7C3AED}
         .delete-lead-btn:disabled{opacity:0.4;cursor:not-allowed}
         @media(max-width:1200px){.lead-panel{width:280px;min-width:280px}}
         @media(max-width:1000px){.lead-panel{display:none}}

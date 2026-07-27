@@ -76,9 +76,9 @@ export default function CtaBanner() {
       const { width, height } = canvas;
       ctx.clearRect(0, 0, width, height);
       const orbs = [
-        { x: 0.15 + 0.1 * Math.sin(t * 0.5), y: 0.4 + 0.2 * Math.cos(t * 0.3), r: 0.4, color: "rgba(10,255,157,0.10)" },
-        { x: 0.75 + 0.1 * Math.cos(t * 0.4), y: 0.5 + 0.15 * Math.sin(t * 0.6), r: 0.35, color: "rgba(123,47,255,0.13)" },
-        { x: 0.5 + 0.15 * Math.sin(t * 0.7), y: 0.15 + 0.1 * Math.cos(t * 0.5), r: 0.22, color: "rgba(255,60,172,0.08)" },
+        { x: 0.15 + 0.1 * Math.sin(t * 0.5), y: 0.4 + 0.2 * Math.cos(t * 0.3), r: 0.4, color: "rgba(37,99,235,0.10)" },
+        { x: 0.75 + 0.1 * Math.cos(t * 0.4), y: 0.5 + 0.15 * Math.sin(t * 0.6), r: 0.35, color: "rgba(67,56,202,0.13)" },
+        { x: 0.5 + 0.15 * Math.sin(t * 0.7), y: 0.15 + 0.1 * Math.cos(t * 0.5), r: 0.22, color: "rgba(124,58,237,0.08)" },
       ];
       orbs.forEach((orb) => {
         const grd = ctx.createRadialGradient(
@@ -154,7 +154,7 @@ export default function CtaBanner() {
               "Dedicated account manager",
             ].map((item) => (
               <li key={item} className="cta-trust-item">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0AFF9D" strokeWidth="2.5">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2.5">
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
                 <span>{item}</span>
@@ -296,7 +296,7 @@ export default function CtaBanner() {
         .cta-banner {
           position: relative;
           padding: clamp(64px, 9vw, 112px) 0;
-          background: linear-gradient(135deg, #050510 0%, #0D0525 50%, #050510 100%);
+          background: linear-gradient(135deg, #F8F9FA 0%, #EEF2FF 50%, #F8F9FA 100%);
           overflow: hidden;
         }
         .cta-canvas {
@@ -321,8 +321,8 @@ export default function CtaBanner() {
         .cta-badge {
           display: inline-flex; align-items: center; gap: 0.5rem;
           padding: 0.4rem 1.25rem;
-          background: rgba(10,255,157,0.08); border: 1px solid rgba(10,255,157,0.25);
-          border-radius: 100px; font-size: 0.8rem; color: #0AFF9D; font-weight: 500;
+          background: rgba(37,99,235,0.08); border: 1px solid rgba(37,99,235,0.25);
+          border-radius: 100px; font-size: 0.8rem; color: #2563EB; font-weight: 500;
           width: fit-content;
         }
         .cta-headline {
@@ -354,7 +354,7 @@ export default function CtaBanner() {
 
         /* RIGHT — Form */
         .cta-form-wrap {
-          background: rgba(255,255,255,0.04);
+          background: rgba(15,23,42,0.03);
           border: 1px solid rgba(255,255,255,0.1);
           border-radius: 24px;
           backdrop-filter: blur(20px);
@@ -384,8 +384,8 @@ export default function CtaBanner() {
           transition: border-color 0.2s, box-shadow 0.2s;
         }
         .cf-field:focus-within {
-          border-color: rgba(10,255,157,0.4);
-          box-shadow: 0 0 0 3px rgba(10,255,157,0.08);
+          border-color: rgba(37,99,235,0.4);
+          box-shadow: 0 0 0 3px rgba(37,99,235,0.08);
         }
         .cf-field__icon {
           display: flex; align-items: center; justify-content: center;
@@ -403,8 +403,8 @@ export default function CtaBanner() {
           appearance: none; -webkit-appearance: none;
           cursor: pointer;
         }
-        .cf-select option { background: #0D0525; color: #fff; }
-        .cf-error { font-size: 0.8rem; color: #FF3CAC; padding: 0; margin: -0.5rem 0 0; }
+        .cf-select option { background: #EEF2FF; color: #fff; }
+        .cf-error { font-size: 0.8rem; color: #7C3AED; padding: 0; margin: -0.5rem 0 0; }
         .cf-submit {
           width: 100%; justify-content: center;
           padding: 0.95rem 1.5rem;

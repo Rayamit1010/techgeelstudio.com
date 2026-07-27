@@ -16,22 +16,22 @@ interface Blog {
 }
 
 const STATUS_COLORS: Record<string, string> = {
-  published: "#0AFF9D",
-  draft: "#7B2FFF",
+  published: "#2563EB",
+  draft: "#4338CA",
   archived: "#666",
   ai_review: "#FFB800",
 };
 const STATUS_BG: Record<string, string> = {
-  published: "rgba(10,255,157,0.12)",
-  draft: "rgba(123,47,255,0.12)",
+  published: "rgba(37,99,235,0.12)",
+  draft: "rgba(67,56,202,0.12)",
   archived: "rgba(102,102,102,0.12)",
   ai_review: "rgba(255,184,0,0.12)",
 };
 
 function toneColor(score: number) {
-  if (score >= 70) return "#0AFF9D";
+  if (score >= 70) return "#2563EB";
   if (score >= 40) return "#FFB800";
-  return "#FF3CAC";
+  return "#7C3AED";
 }
 
 export default function BlogManagerPage() {
@@ -99,7 +99,7 @@ export default function BlogManagerPage() {
   return (
     <div className="dash-page">
       {toast && (
-        <div style={{ position:"fixed",bottom:"1.5rem",right:"1.5rem",zIndex:9000,padding:"0.75rem 1.25rem",borderRadius:10,fontSize:"0.82rem",fontWeight:600,backdropFilter:"blur(8px)",border:`1px solid ${toast.ok?"rgba(10,255,157,0.4)":"rgba(255,60,172,0.4)"}`,background:toast.ok?"rgba(10,255,157,0.15)":"rgba(255,60,172,0.15)",color:toast.ok?"#0AFF9D":"#FF3CAC" }}>
+        <div style={{ position:"fixed",bottom:"1.5rem",right:"1.5rem",zIndex:9000,padding:"0.75rem 1.25rem",borderRadius:10,fontSize:"0.82rem",fontWeight:600,backdropFilter:"blur(8px)",border:`1px solid ${toast.ok?"rgba(37,99,235,0.4)":"rgba(124,58,237,0.4)"}`,background:toast.ok?"rgba(37,99,235,0.15)":"rgba(124,58,237,0.15)",color:toast.ok?"#2563EB":"#7C3AED" }}>
           {toast.msg}
         </div>
       )}
@@ -118,8 +118,8 @@ export default function BlogManagerPage() {
       <div className="bm-stats-row">
         {[
           { label: "All Posts", key: "all", color: "var(--color-text-primary)", bg: "var(--color-bg)", icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg> },
-          { label: "Published", key: "published", color: "#0AFF9D", bg: "rgba(10,255,157,0.1)", icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> },
-          { label: "Drafts", key: "draft", color: "#7B2FFF", bg: "rgba(123,47,255,0.1)", icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> },
+          { label: "Published", key: "published", color: "#2563EB", bg: "rgba(37,99,235,0.1)", icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> },
+          { label: "Drafts", key: "draft", color: "#4338CA", bg: "rgba(67,56,202,0.1)", icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> },
           { label: "AI Review", key: "ai_review", color: "#FFB800", bg: "rgba(255,184,0,0.1)", icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> },
           { label: "Archived", key: "archived", color: "#888", bg: "rgba(136,136,136,0.1)", icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg> },
         ].map(s => (
@@ -308,8 +308,8 @@ export default function BlogManagerPage() {
         .bm-date-cell{font-size:0.78rem;color:var(--color-text-muted);white-space:nowrap}
         .tbl-actions{display:flex;gap:0.4rem;justify-content:flex-end}
         .tbl-btn{width:28px;height:28px;border-radius:var(--radius-sm);border:1px solid var(--color-border);background:transparent;cursor:pointer;color:var(--color-text-secondary);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:all 0.2s}
-        .tbl-btn:hover{border-color:var(--color-mint);color:var(--color-mint);background:rgba(10,255,157,0.08)}
-        .tbl-btn.danger:hover{border-color:#FF3CAC;color:#FF3CAC;background:rgba(255,60,172,0.08)}
+        .tbl-btn:hover{border-color:var(--color-mint);color:var(--color-mint);background:rgba(37,99,235,0.08)}
+        .tbl-btn.danger:hover{border-color:#7C3AED;color:#7C3AED;background:rgba(124,58,237,0.08)}
         .tbl-btn:disabled{opacity:0.4;cursor:not-allowed}
         .mini-spin{width:11px;height:11px;border:2px solid rgba(255,255,255,0.2);border-top-color:currentColor;border-radius:50%;animation:spin 0.6s linear infinite}
         @keyframes spin{to{transform:rotate(360deg)}}

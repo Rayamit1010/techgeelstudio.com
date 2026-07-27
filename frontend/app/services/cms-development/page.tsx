@@ -44,7 +44,7 @@ const breadcrumbJsonLd = {
 
 const data = {
   hideSchemas: true,
-  color: "#0AFF9D",
+  color: "#2563EB",
   badge: "CMS Development",
   title: "Content Systems That",
   titleHighlight: "Scale With You.",

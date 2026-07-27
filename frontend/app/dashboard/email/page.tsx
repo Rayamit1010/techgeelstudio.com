@@ -45,13 +45,13 @@ interface CampaignReport {
 // ─── Constants ───────────────────────────────────────────────────────────────
 
 const STATUS_COLOR: Record<CampaignStatus, string> = {
-  draft: "#666688", scheduled: "#7B2FFF", queued: "#FFB800",
-  sending: "#0AFF9D", sent: "#0AFF9D", cancelled: "#FF3CAC",
+  draft: "#666688", scheduled: "#4338CA", queued: "#FFB800",
+  sending: "#2563EB", sent: "#2563EB", cancelled: "#7C3AED",
 };
 const STATUS_BG: Record<CampaignStatus, string> = {
-  draft: "rgba(102,102,136,0.1)", scheduled: "rgba(123,47,255,0.12)",
-  queued: "rgba(255,184,0,0.12)", sending: "rgba(10,255,157,0.12)",
-  sent: "rgba(10,255,157,0.08)", cancelled: "rgba(255,60,172,0.12)",
+  draft: "rgba(102,102,136,0.1)", scheduled: "rgba(67,56,202,0.12)",
+  queued: "rgba(255,184,0,0.12)", sending: "rgba(37,99,235,0.12)",
+  sent: "rgba(37,99,235,0.08)", cancelled: "rgba(124,58,237,0.12)",
 };
 const SEGMENT_LABELS: Record<Segment, string> = {
   all: "All Leads", chatbot: "Chatbot Leads", contact_form: "Contact Form",
@@ -219,9 +219,9 @@ function CampaignPanel({
         {/* Metrics */}
         <div className="em-metrics">
           {[
-            { label: "Emails Sent", value: campaign.sent_count, color: "#0AFF9D" },
-            { label: "Opens", value: campaign.open_count, color: "#7B2FFF" },
-            { label: "Clicks", value: campaign.click_count, color: "#FF3CAC" },
+            { label: "Emails Sent", value: campaign.sent_count, color: "#2563EB" },
+            { label: "Opens", value: campaign.open_count, color: "#4338CA" },
+            { label: "Clicks", value: campaign.click_count, color: "#7C3AED" },
           ].map(m => (
             <div key={m.label} className="em-metric-box">
               <div className="em-metric-val" style={{ color: m.color }}>{m.value}</div>
@@ -235,10 +235,10 @@ function CampaignPanel({
           <div className="em-detail-section">
             <div className="em-detail-section-title">Engagement</div>
             <div className="em-metrics">
-              <div className="em-metric-box"><div className="em-metric-val" style={{ color: "#7B2FFF" }}>{report.opens_unique}</div><div className="em-metric-lbl">Unique Opens</div></div>
-              <div className="em-metric-box"><div className="em-metric-val" style={{ color: "#7B2FFF" }}>{report.open_rate}%</div><div className="em-metric-lbl">Open Rate</div></div>
-              <div className="em-metric-box"><div className="em-metric-val" style={{ color: "#FF3CAC" }}>{report.clicks_unique}</div><div className="em-metric-lbl">Unique Clicks</div></div>
-              <div className="em-metric-box"><div className="em-metric-val" style={{ color: "#FF3CAC" }}>{report.click_rate}%</div><div className="em-metric-lbl">Click Rate</div></div>
+              <div className="em-metric-box"><div className="em-metric-val" style={{ color: "#4338CA" }}>{report.opens_unique}</div><div className="em-metric-lbl">Unique Opens</div></div>
+              <div className="em-metric-box"><div className="em-metric-val" style={{ color: "#4338CA" }}>{report.open_rate}%</div><div className="em-metric-lbl">Open Rate</div></div>
+              <div className="em-metric-box"><div className="em-metric-val" style={{ color: "#7C3AED" }}>{report.clicks_unique}</div><div className="em-metric-lbl">Unique Clicks</div></div>
+              <div className="em-metric-box"><div className="em-metric-val" style={{ color: "#7C3AED" }}>{report.click_rate}%</div><div className="em-metric-lbl">Click Rate</div></div>
             </div>
             {report.links.length > 0 && (
               <div style={{ marginTop: "0.75rem", display: "flex", flexDirection: "column", gap: "0.4rem" }}>
@@ -385,9 +385,9 @@ export default function EmailCampaignsPage() {
       {/* Stats */}
       <div className="em-stats">
         {[
-          { label: "Total Campaigns", value: stats?.total_campaigns ?? "—", color: "#F0F0FF", bg: "rgba(255,255,255,0.04)", icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> },
-          { label: "Sent Campaigns", value: stats?.sent_campaigns ?? "—", color: "#0AFF9D", bg: "rgba(10,255,157,0.1)", icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><polyline points="20 6 9 17 4 12"/></svg> },
-          { label: "Total Emails Sent", value: stats?.total_sent?.toLocaleString() ?? "—", color: "#7B2FFF", bg: "rgba(123,47,255,0.1)", icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> },
+          { label: "Total Campaigns", value: stats?.total_campaigns ?? "—", color: "#0F172A", bg: "rgba(15,23,42,0.03)", icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> },
+          { label: "Sent Campaigns", value: stats?.sent_campaigns ?? "—", color: "#2563EB", bg: "rgba(37,99,235,0.1)", icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><polyline points="20 6 9 17 4 12"/></svg> },
+          { label: "Total Emails Sent", value: stats?.total_sent?.toLocaleString() ?? "—", color: "#4338CA", bg: "rgba(67,56,202,0.1)", icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> },
           { label: "Total Leads in DB", value: stats?.total_leads?.toLocaleString() ?? "—", color: "#FFB800", bg: "rgba(255,184,0,0.1)", icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg> },
         ].map(s => (
           <div key={s.label} className="em-stat-card card">
@@ -483,8 +483,8 @@ export default function EmailCampaignsPage() {
 
       <style>{`
         .em-root{position:relative;padding-bottom:2rem}
-        .em-toast{position:fixed;bottom:2rem;right:2rem;background:#0AFF9D;color:#000;font-weight:700;font-size:0.8rem;padding:0.6rem 1.2rem;border-radius:var(--radius-md);z-index:9999;animation:fadeUp 0.2s ease}
-        .em-toast-err{background:#FF3CAC;color:#fff}
+        .em-toast{position:fixed;bottom:2rem;right:2rem;background:#2563EB;color:#000;font-weight:700;font-size:0.8rem;padding:0.6rem 1.2rem;border-radius:var(--radius-md);z-index:9999;animation:fadeUp 0.2s ease}
+        .em-toast-err{background:#7C3AED;color:#fff}
         @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 
         .em-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.75rem;gap:1rem;flex-wrap:wrap}
@@ -505,10 +505,10 @@ export default function EmailCampaignsPage() {
         .em-table tr:last-child td{border-bottom:none}
         .em-row{cursor:pointer;transition:background 0.15s}
         .em-row:hover td{background:rgba(255,255,255,0.02)}
-        .em-row-sel td{background:rgba(123,47,255,0.06)!important}
+        .em-row-sel td{background:rgba(67,56,202,0.06)!important}
         .em-camp-name{font-weight:600;color:var(--color-text-primary);font-size:0.88rem}
         .em-camp-subject{font-size:0.73rem;color:var(--color-text-muted);margin-top:0.1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:260px}
-        .em-seg-badge{font-size:0.68rem;background:rgba(123,47,255,0.08);border:1px solid rgba(123,47,255,0.2);padding:0.15rem 0.5rem;border-radius:100px;color:#9B6FFF;white-space:nowrap}
+        .em-seg-badge{font-size:0.68rem;background:rgba(67,56,202,0.08);border:1px solid rgba(67,56,202,0.2);padding:0.15rem 0.5rem;border-radius:100px;color:#9B6FFF;white-space:nowrap}
         .em-status-pill{display:inline-flex;align-items:center;font-size:0.7rem;font-weight:700;padding:0.2rem 0.55rem;border-radius:100px;text-transform:capitalize;white-space:nowrap}
         .em-num-cell{font-family:var(--font-mono);font-size:0.8rem;font-weight:700;color:var(--color-text-primary)}
         .em-date-cell{font-size:0.75rem;color:var(--color-text-muted);white-space:nowrap}
@@ -540,8 +540,8 @@ export default function EmailCampaignsPage() {
         .em-body-preview{font-size:0.7rem;color:var(--color-text-secondary);background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:0.75rem;max-height:180px;overflow-y:auto;line-height:1.5}
         .em-body-preview::-webkit-scrollbar{width:3px}
         .em-detail-actions{display:flex;gap:0.5rem;flex-wrap:wrap;padding-top:0.25rem}
-        .em-del-btn{display:inline-flex;align-items:center;gap:0.35rem;padding:0.5rem 0.875rem;border-radius:var(--radius-md);border:1px solid rgba(255,60,172,0.25);background:transparent;color:#FF3CAC;cursor:pointer;font-size:0.78rem;font-weight:600;transition:all 0.2s}
-        .em-del-btn:hover{background:rgba(255,60,172,0.08);border-color:#FF3CAC}
+        .em-del-btn{display:inline-flex;align-items:center;gap:0.35rem;padding:0.5rem 0.875rem;border-radius:var(--radius-md);border:1px solid rgba(124,58,237,0.25);background:transparent;color:#7C3AED;cursor:pointer;font-size:0.78rem;font-weight:600;transition:all 0.2s}
+        .em-del-btn:hover{background:rgba(124,58,237,0.08);border-color:#7C3AED}
 
         /* Modal */
         .em-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(4px);z-index:500;display:flex;align-items:center;justify-content:center;padding:1rem}

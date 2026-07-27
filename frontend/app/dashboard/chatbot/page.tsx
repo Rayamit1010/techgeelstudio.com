@@ -173,11 +173,11 @@ export default function ChatbotInboxPage() {
       {/* Stats */}
       <div className="cb-stats">
         {[
-          { label: "Total Conversations", value: statsTotal, color: "#F0F0FF", bg: "rgba(255,255,255,0.04)",
+          { label: "Total Conversations", value: statsTotal, color: "#0F172A", bg: "rgba(15,23,42,0.03)",
             icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> },
-          { label: "Leads Captured", value: convs.filter(c => c.lead_captured).length, color: "#0AFF9D", bg: "rgba(10,255,157,0.1)",
+          { label: "Leads Captured", value: convs.filter(c => c.lead_captured).length, color: "#2563EB", bg: "rgba(37,99,235,0.1)",
             icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg> },
-          { label: "Capture Rate (this page)", value: `${captureRate}%`, color: "#7B2FFF", bg: "rgba(123,47,255,0.1)",
+          { label: "Capture Rate (this page)", value: `${captureRate}%`, color: "#4338CA", bg: "rgba(67,56,202,0.1)",
             icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg> },
           { label: "Avg. Messages / Session", value: convs.length > 0 ? (convs.reduce((s, c) => s + (c.messages?.length ?? 0), 0) / convs.length).toFixed(1) : "—", color: "#FFB800", bg: "rgba(255,184,0,0.1)",
             icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg> },
@@ -281,13 +281,13 @@ export default function ChatbotInboxPage() {
         .cb-table tr:last-child td{border-bottom:none}
         .cb-row{cursor:pointer;transition:background 0.15s}
         .cb-row:hover td{background:rgba(255,255,255,0.02)}
-        .cb-row-sel td{background:rgba(123,47,255,0.06)!important}
+        .cb-row-sel td{background:rgba(67,56,202,0.06)!important}
         .cb-id-cell{color:var(--color-text-muted);font-size:0.75rem;width:40px}
-        .cb-session-chip{font-family:var(--font-mono);font-size:0.72rem;background:rgba(123,47,255,0.1);padding:0.15rem 0.5rem;border-radius:4px;color:#9B6FFF}
+        .cb-session-chip{font-family:var(--font-mono);font-size:0.72rem;background:rgba(67,56,202,0.1);padding:0.15rem 0.5rem;border-radius:4px;color:#9B6FFF}
         .cb-url-cell{color:var(--color-text-muted);font-size:0.78rem;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
         .cb-count-cell{font-family:var(--font-mono);font-size:0.8rem;font-weight:700;color:var(--color-text-primary);text-align:center}
         .cb-time-cell{color:var(--color-text-muted);font-size:0.75rem;white-space:nowrap}
-        .cb-yes-badge{font-size:0.68rem;font-weight:700;color:#0AFF9D;background:rgba(10,255,157,0.1);padding:0.18rem 0.5rem;border-radius:100px}
+        .cb-yes-badge{font-size:0.68rem;font-weight:700;color:#2563EB;background:rgba(37,99,235,0.1);padding:0.18rem 0.5rem;border-radius:100px}
         .cb-no-badge{font-size:0.68rem;color:var(--color-text-muted)}
         .cb-skel{height:12px;background:var(--color-bg);border-radius:4px;animation:shimmer 1.5s infinite}
         .cb-empty{display:flex;flex-direction:column;align-items:center;gap:0.4rem;padding:3.5rem 2rem;color:var(--color-text-secondary);text-align:center}
@@ -305,7 +305,7 @@ export default function ChatbotInboxPage() {
         .cb-panel-title{font-weight:700;font-size:0.95rem;color:var(--color-text-primary)}
         .cb-panel-sub{font-size:0.72rem;color:var(--color-text-muted);margin-top:0.25rem;display:flex;align-items:center;gap:0.35rem;flex-wrap:wrap}
         .cb-dot{opacity:0.4}
-        .cb-lead-badge{font-size:0.65rem;font-weight:800;color:#0AFF9D;background:rgba(10,255,157,0.12);padding:0.18rem 0.55rem;border-radius:100px;white-space:nowrap}
+        .cb-lead-badge{font-size:0.65rem;font-weight:800;color:#2563EB;background:rgba(37,99,235,0.12);padding:0.18rem 0.55rem;border-radius:100px;white-space:nowrap}
         .cb-close-btn{background:transparent;border:none;cursor:pointer;color:var(--color-text-muted);padding:0.2rem;display:flex;align-items:center;border-radius:var(--radius-sm);transition:color 0.15s;flex-shrink:0}
         .cb-close-btn:hover{color:var(--color-text-primary)}
         .cb-transcript{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:0.75rem}
@@ -317,8 +317,8 @@ export default function ChatbotInboxPage() {
         .cb-msg-assistant{align-items:flex-start}
         .cb-msg-role{font-size:0.65rem;font-weight:700;color:var(--color-text-muted);text-transform:uppercase;letter-spacing:0.06em}
         .cb-msg-text{font-size:0.8rem;line-height:1.55;padding:0.6rem 0.875rem;border-radius:12px;max-width:90%;margin:0}
-        .cb-msg-user .cb-msg-text{background:rgba(123,47,255,0.18);color:var(--color-text-primary);border-bottom-right-radius:3px}
-        .cb-msg-assistant .cb-msg-text{background:rgba(10,255,157,0.08);color:var(--color-text-primary);border-bottom-left-radius:3px;border:1px solid rgba(10,255,157,0.12)}
+        .cb-msg-user .cb-msg-text{background:rgba(67,56,202,0.18);color:var(--color-text-primary);border-bottom-right-radius:3px}
+        .cb-msg-assistant .cb-msg-text{background:rgba(37,99,235,0.08);color:var(--color-text-primary);border-bottom-left-radius:3px;border:1px solid rgba(37,99,235,0.12)}
         .cb-panel-foot{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:0.75rem 1.25rem;border-top:1px solid var(--color-border);font-size:0.68rem;color:var(--color-text-muted)}
         .cb-lead-link{color:var(--color-mint);font-weight:700;text-decoration:none;margin-left:auto}
         .cb-lead-link:hover{text-decoration:underline}

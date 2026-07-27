@@ -44,7 +44,7 @@ const breadcrumbJsonLd = {
 
 const data = {
   hideSchemas: true,
-  color: "#FF3CAC",
+  color: "#7C3AED",
   badge: "Graphic Design",
   title: "Design That",
   titleHighlight: "Speaks Before You Do.",

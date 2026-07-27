@@ -5,10 +5,10 @@ import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
 import CtaBanner from "@/components/sections/CtaBanner";
 
 const stats = [
-  { value: "SEO", label: "Search Systems", color: "#0AFF9D" },
-  { value: "PPC", label: "Paid Growth", color: "#7B2FFF" },
-  { value: "CRO", label: "Conversion Focus", color: "#FF3CAC" },
-  { value: "AI", label: "Workflow Support", color: "#0AFF9D" },
+  { value: "SEO", label: "Search Systems", color: "#2563EB" },
+  { value: "PPC", label: "Paid Growth", color: "#4338CA" },
+  { value: "CRO", label: "Conversion Focus", color: "#7C3AED" },
+  { value: "AI", label: "Workflow Support", color: "#2563EB" },
 ];
 
 const values = [
@@ -21,9 +21,9 @@ const values = [
 ];
 
 const team = [
-  { name: "Rahul Sharma", role: "Founder & CEO", avatar: "RS", color: "#0AFF9D", bio: "Growth strategist focused on practical SEO, paid acquisition, and conversion systems." },
-  { name: "Priya Nair", role: "Head of SEO", avatar: "PN", color: "#7B2FFF", bio: "SEO strategist focused on technical cleanup and measurable search visibility." },
-  { name: "Arjun Mehta", role: "Head of Paid Media", avatar: "AM", color: "#FF3CAC", bio: "Paid media specialist focused on cleaner tracking and lead quality." },
+  { name: "Rahul Sharma", role: "Founder & CEO", avatar: "RS", color: "#2563EB", bio: "Growth strategist focused on practical SEO, paid acquisition, and conversion systems." },
+  { name: "Priya Nair", role: "Head of SEO", avatar: "PN", color: "#4338CA", bio: "SEO strategist focused on technical cleanup and measurable search visibility." },
+  { name: "Arjun Mehta", role: "Head of Paid Media", avatar: "AM", color: "#7C3AED", bio: "Paid media specialist focused on cleaner tracking and lead quality." },
 ];
 
 export default function AboutClient() {

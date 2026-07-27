@@ -56,7 +56,7 @@ export default function Template({ children }: { children: React.ReactNode }) {
           inset: 0;
           z-index: 9999;
           pointer-events: none;
-          background: linear-gradient(135deg, #0AFF9D 0%, #7B2FFF 50%, #FF3CAC 100%);
+          background: linear-gradient(135deg, #2563EB 0%, #4338CA 50%, #7C3AED 100%);
           will-change: clip-path;
         }
       `}</style>

@@ -48,7 +48,7 @@ export default function ContentMarketingServicePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <ServiceDetailTemplate
         hideSchemas={true}
-        color="#7B2FFF"
+        color="#4338CA"
         badge="Content Marketing"
         title="Content That Ranks."
         titleHighlight="Content That Sells."

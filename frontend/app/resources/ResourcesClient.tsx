@@ -16,7 +16,7 @@ interface ResourceItem {
 const resources: ResourceItem[] = [
   {
     category: "SEO",
-    color: "#0AFF9D",
+    color: "#2563EB",
     icon: "🔍",
     title: "The 50-Point SEO Audit Checklist",
     desc: "The exact framework our team runs before any engagement — technical SEO, on-page, content, links, local, and conversion — with a self-scoring guide. Printable PDF.",
@@ -27,7 +27,7 @@ const resources: ResourceItem[] = [
   },
   {
     category: "PPC",
-    color: "#7B2FFF",
+    color: "#4338CA",
     icon: "📊",
     title: "PPC Budget Calculator & Template",
     desc: "Plan your Google & Meta ad budget in seconds: recommended channel split, estimated clicks and leads, and your cost per lead. Download a personalised plan.",
@@ -38,7 +38,7 @@ const resources: ResourceItem[] = [
   },
   {
     category: "AI & Automation",
-    color: "#FF3CAC",
+    color: "#7C3AED",
     icon: "🤖",
     title: "AI Automation Playbook for SMBs",
     desc: "Step-by-step guide to automating lead capture, follow-up, customer support, and reporting using AI tools — without needing a developer.",
@@ -48,7 +48,7 @@ const resources: ResourceItem[] = [
   },
   {
     category: "Content Marketing",
-    color: "#0AFF9D",
+    color: "#2563EB",
     icon: "✍️",
     title: "Content Strategy Blueprint",
     desc: "The exact framework for building a content calendar that drives organic traffic. Includes keyword clustering, content briefs, and internal linking strategy.",
@@ -58,7 +58,7 @@ const resources: ResourceItem[] = [
   },
   {
     category: "Conversion Rate",
-    color: "#7B2FFF",
+    color: "#4338CA",
     icon: "🎯",
     title: "Landing Page Conversion Audit Checklist",
     desc: "50-point checklist for auditing any landing page. Covers headline clarity, trust signals, CTA placement, form UX, mobile optimization, and page speed.",
@@ -68,7 +68,7 @@ const resources: ResourceItem[] = [
   },
   {
     category: "E-Commerce",
-    color: "#FF3CAC",
+    color: "#7C3AED",
     icon: "🛒",
     title: "Shopify Store Launch Checklist",
     desc: "Everything you need before going live: product pages, checkout optimization, trust badges, email flows, tracking setup, and SEO foundations.",
@@ -78,7 +78,7 @@ const resources: ResourceItem[] = [
   },
   {
     category: "Analytics",
-    color: "#0AFF9D",
+    color: "#2563EB",
     icon: "📈",
     title: "GA4 Dashboard Templates",
     desc: "Pre-built Looker Studio templates for e-commerce, SaaS, and service businesses. Import and get clarity on your traffic, leads, and revenue in minutes.",
@@ -88,7 +88,7 @@ const resources: ResourceItem[] = [
   },
   {
     category: "Social Media",
-    color: "#7B2FFF",
+    color: "#4338CA",
     icon: "📱",
     title: "Social Media Content Calendar 2025",
     desc: "12-month social media calendar with 365 post ideas, optimal posting times, platform-specific format guidelines, and hashtag research frameworks.",
@@ -98,7 +98,7 @@ const resources: ResourceItem[] = [
   },
   {
     category: "Lead Generation",
-    color: "#FF3CAC",
+    color: "#7C3AED",
     icon: "🧲",
     title: "The Cold Outreach Playbook",
     desc: "Email sequences, LinkedIn message scripts, and WhatsApp templates that get responses. Includes A/B tested subject lines and CTAs across 15 industries.",
@@ -223,7 +223,7 @@ export default function ResourcesClient() {
           display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;
           transition: border-color 0.25s, transform 0.25s;
         }
-        .res-card:hover { transform: translateY(-3px); border-color: rgba(10,255,157,0.2); }
+        .res-card:hover { transform: translateY(-3px); border-color: rgba(37,99,235,0.2); }
         .res-card__top { display: flex; flex-direction: column; gap: 0.75rem; }
         .res-cat-row { display: flex; align-items: center; gap: 8px; }
         .res-icon { font-size: 1.2rem; }
@@ -238,7 +238,7 @@ export default function ResourcesClient() {
         .res-guides-section { padding: 0 0 80px; }
         .res-guides-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
         .res-guides-header h2 { font-size: 1.75rem; }
-        .res-see-all { font-size: 0.875rem; font-weight: 600; color: #0AFF9D; text-decoration: none; }
+        .res-see-all { font-size: 0.875rem; font-weight: 600; color: #2563EB; text-decoration: none; }
         .res-guides-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
         @media (max-width: 640px) { .res-guides-grid { grid-template-columns: 1fr; } }
         .res-guide-card {
@@ -247,14 +247,14 @@ export default function ResourcesClient() {
           border-radius: 14px; padding: 1.25rem; text-decoration: none;
           transition: border-color 0.2s;
         }
-        .res-guide-card:hover { border-color: rgba(123,47,255,0.3); }
+        .res-guide-card:hover { border-color: rgba(67,56,202,0.3); }
         .res-guide-icon { font-size: 1.4rem; flex-shrink: 0; }
         .res-guide-title { font-size: 0.92rem; font-weight: 600; color: var(--color-text-primary); margin: 0 0 0.5rem; line-height: 1.4; }
         .res-guide-meta { display: flex; align-items: center; gap: 0.75rem; }
-        .res-guide-tag { font-size: 0.7rem; background: rgba(123,47,255,0.1); border: 1px solid rgba(123,47,255,0.2); color: #B490FF; border-radius: 20px; padding: 2px 8px; }
+        .res-guide-tag { font-size: 0.7rem; background: rgba(67,56,202,0.1); border: 1px solid rgba(67,56,202,0.2); color: #B490FF; border-radius: 20px; padding: 2px 8px; }
         .res-guide-time { font-size: 0.72rem; color: var(--color-text-secondary); }
         .res-cta-section { padding: 0 0 80px; }
-        .res-cta { text-align: center; max-width: 520px; margin: 0 auto; padding: 3rem; background: rgba(10,255,157,0.04); border: 1px solid rgba(10,255,157,0.15); border-radius: 24px; }
+        .res-cta { text-align: center; max-width: 520px; margin: 0 auto; padding: 3rem; background: rgba(37,99,235,0.04); border: 1px solid rgba(37,99,235,0.15); border-radius: 24px; }
         .res-cta h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 0.75rem; }
         .res-cta p { color: var(--color-text-secondary); margin-bottom: 1.75rem; }
       `}</style>

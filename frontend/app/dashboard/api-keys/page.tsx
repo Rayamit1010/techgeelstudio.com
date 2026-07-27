@@ -28,7 +28,7 @@ interface Category {
 const CATEGORIES: Category[] = [
   {
     label: "🧠 AI Providers",
-    color: "#7B2FFF",
+    color: "#4338CA",
     integrations: [
       {
         id: "anthropic", name: "Claude (Anthropic)", icon: "🧠",
@@ -166,7 +166,7 @@ const CATEGORIES: Category[] = [
   },
   {
     label: "📊 Analytics & SEO",
-    color: "#0AFF9D",
+    color: "#2563EB",
     integrations: [
       {
         id: "gsc", name: "Google Search Console", icon: "🔍",
@@ -226,7 +226,7 @@ const CATEGORIES: Category[] = [
   },
   {
     label: "💳 Payments",
-    color: "#FF3CAC",
+    color: "#7C3AED",
     integrations: [
       {
         id: "razorpay", name: "Razorpay", icon: "💳",
@@ -348,8 +348,8 @@ const CATEGORIES: Category[] = [
 
 /* ─── Helpers ────────────────────────────────────────────────── */
 const isSet = (v: string | undefined) => !!v && v.trim() !== "";
-const NEON  = "#0AFF9D";
-const RED   = "#FF3CAC";
+const NEON  = "#2563EB";
+const RED   = "#7C3AED";
 
 /* ─── Sub-components ─────────────────────────────────────────── */
 function EyeIcon({ open }: { open: boolean }) {
@@ -465,9 +465,9 @@ function IntegrationCard({
           {/* Status badge */}
           <span style={{
             fontSize: 11, fontWeight: 700, padding: "3px 8px", borderRadius: 100,
-            background: anySet ? "rgba(10,255,157,0.12)" : "rgba(255,60,172,0.1)",
+            background: anySet ? "rgba(37,99,235,0.12)" : "rgba(124,58,237,0.1)",
             color: anySet ? NEON : RED,
-            border: `1px solid ${anySet ? "rgba(10,255,157,0.3)" : "rgba(255,60,172,0.25)"}`,
+            border: `1px solid ${anySet ? "rgba(37,99,235,0.3)" : "rgba(124,58,237,0.25)"}`,
           }}>
             {anySet ? "✓ Set" : "Not Set"}
           </span>
@@ -500,8 +500,8 @@ function IntegrationCard({
               {confirmClear ? (
                 <div style={{ display: "flex", gap: 4 }}>
                   <button onClick={handleClear} disabled={clearing} style={{
-                    padding: "4px 10px", background: "rgba(255,60,172,0.15)",
-                    border: "1px solid rgba(255,60,172,0.4)", borderRadius: 7,
+                    padding: "4px 10px", background: "rgba(124,58,237,0.15)",
+                    border: "1px solid rgba(124,58,237,0.4)", borderRadius: 7,
                     color: RED, cursor: "pointer", fontSize: 11, fontWeight: 700,
                   }}>
                     {clearing ? "…" : "Confirm"}
@@ -514,8 +514,8 @@ function IntegrationCard({
               ) : (
                 <button onClick={() => setConfirmClear(true)} title="Clear all keys for this integration" style={{
                   display: "flex", alignItems: "center", padding: "4px 8px",
-                  background: "none", border: "1px solid rgba(255,60,172,0.2)",
-                  borderRadius: 7, color: "#FF3CAC88", cursor: "pointer",
+                  background: "none", border: "1px solid rgba(124,58,237,0.2)",
+                  borderRadius: 7, color: "#7C3AED88", cursor: "pointer",
                   transition: "all 0.2s",
                 }}>
                   <TrashIcon />
@@ -598,7 +598,7 @@ function IntegrationCard({
             </button>
             <button onClick={handleSave} disabled={saving} style={{
               padding: "6px 18px",
-              background: saving ? "rgba(10,255,157,0.15)" : `linear-gradient(135deg, ${catColor}cc, ${catColor}88)`,
+              background: saving ? "rgba(37,99,235,0.15)" : `linear-gradient(135deg, ${catColor}cc, ${catColor}88)`,
               border: `1px solid ${catColor}66`, borderRadius: 8,
               color: "#fff", cursor: saving ? "not-allowed" : "pointer",
               fontSize: 13, fontWeight: 700, transition: "all 0.2s",
@@ -639,7 +639,7 @@ function AddCustomKey({
     <button onClick={() => setOpen(true)} style={{
       display: "flex", alignItems: "center", gap: 8,
       padding: "10px 20px",
-      background: "rgba(255,255,255,0.04)", border: "1px dashed rgba(255,255,255,0.15)",
+      background: "rgba(15,23,42,0.03)", border: "1px dashed rgba(255,255,255,0.15)",
       borderRadius: 10, color: "#888", cursor: "pointer", fontSize: 13, fontWeight: 600,
       transition: "all 0.2s", width: "fit-content",
     }}>
@@ -698,7 +698,7 @@ function AddCustomKey({
           borderRadius: 8, color: "#888", cursor: "pointer", fontSize: 13,
         }}>Cancel</button>
         <button onClick={save} disabled={saving} style={{
-          padding: "6px 18px", background: "rgba(10,255,157,0.15)", border: "1px solid rgba(10,255,157,0.4)",
+          padding: "6px 18px", background: "rgba(37,99,235,0.15)", border: "1px solid rgba(37,99,235,0.4)",
           borderRadius: 8, color: NEON, cursor: "pointer", fontSize: 13, fontWeight: 700,
         }}>
           {saving ? "Saving…" : "💾 Save Key"}
@@ -796,8 +796,8 @@ export default function ApiKeysPage() {
         <div style={{
           position: "fixed", top: 20, right: 24, zIndex: 9999,
           padding: "12px 20px", borderRadius: 10,
-          background: toast.ok ? "rgba(10,255,157,0.15)" : "rgba(255,60,172,0.15)",
-          border: `1px solid ${toast.ok ? "rgba(10,255,157,0.4)" : "rgba(255,60,172,0.4)"}`,
+          background: toast.ok ? "rgba(37,99,235,0.15)" : "rgba(124,58,237,0.15)",
+          border: `1px solid ${toast.ok ? "rgba(37,99,235,0.4)" : "rgba(124,58,237,0.4)"}`,
           color: toast.ok ? NEON : RED, fontWeight: 700, fontSize: 13,
           boxShadow: "0 8px 32px rgba(0,0,0,0.4)",
           animation: "slideIn 0.3s ease",
@@ -822,7 +822,7 @@ export default function ApiKeysPage() {
       {/* Info banner */}
       <div style={{
         display: "flex", gap: 12, padding: "12px 16px",
-        background: "rgba(10,255,157,0.04)", border: "1px solid rgba(10,255,157,0.15)",
+        background: "rgba(37,99,235,0.04)", border: "1px solid rgba(37,99,235,0.15)",
         borderRadius: 10, marginBottom: 32, fontSize: 12, color: "#666", lineHeight: 1.6,
       }}>
         <span style={{ fontSize: 18 }}>🔐</span>

@@ -87,10 +87,10 @@ export default function Footer() {
           {/* Column 1: Brand */}
           <div className="footer__col footer__col--brand">
             <Link href="/" className="footer__logo">
-              <span className="mono" style={{ color: "#7B2FFF" }}>&lt;</span>
+              <span className="mono" style={{ color: "#4338CA" }}>&lt;</span>
               <span style={{ fontFamily: "var(--font-syne,'Syne',sans-serif)", fontWeight: 800 }}>TechGeek</span>
-              <span className="mono" style={{ color: "#7B2FFF" }}>/&gt;</span>
-              <span style={{ fontFamily: "var(--font-mono,'JetBrains Mono',monospace)", color: "#0AFF9D", fontSize: "0.85rem", marginLeft: 4 }}>Studio</span>
+              <span className="mono" style={{ color: "#4338CA" }}>/&gt;</span>
+              <span style={{ fontFamily: "var(--font-mono,'JetBrains Mono',monospace)", color: "#2563EB", fontSize: "0.85rem", marginLeft: 4 }}>Studio</span>
             </Link>
             <p className="footer__desc">
               AI-assisted SEO, PPC, content, and conversion support for Indian brands that need cleaner pipeline and sharper reporting.
@@ -163,8 +163,8 @@ export default function Footer() {
 
       <style>{`
         .footer {
-          background: #0D0D1F;
-          border-top: 1px solid rgba(123,47,255,0.2);
+          background: #FFFFFF;
+          border-top: 1px solid rgba(67,56,202,0.2);
           padding: 80px 0 0;
           position: relative;
           overflow: hidden;
@@ -174,7 +174,7 @@ export default function Footer() {
           position: absolute;
           bottom: 0; left: -20%;
           width: 600px; height: 400px;
-          background: radial-gradient(circle, rgba(123,47,255,0.08), transparent 70%);
+          background: radial-gradient(circle, rgba(67,56,202,0.08), transparent 70%);
           pointer-events: none;
         }
         .footer__grid {
@@ -200,7 +200,7 @@ export default function Footer() {
         .footer__desc {
           font-size: 0.875rem;
           line-height: 1.7;
-          color: #8B8BAE;
+          color: #475569;
           margin-bottom: 1.5rem;
         }
         .footer__social { display: flex; gap: 12px; }
@@ -210,43 +210,43 @@ export default function Footer() {
           justify-content: center;
           width: 36px; height: 36px;
           border-radius: 8px;
-          background: rgba(255,255,255,0.04);
-          border: 1px solid rgba(123,47,255,0.2);
-          color: #8B8BAE;
+          background: rgba(15,23,42,0.03);
+          border: 1px solid rgba(67,56,202,0.2);
+          color: #475569;
           transition: all 0.2s;
           text-decoration: none;
         }
-        .footer__social-link:hover { color: #0AFF9D; border-color: #0AFF9D; background: rgba(10,255,157,0.05); }
+        .footer__social-link:hover { color: #2563EB; border-color: #2563EB; background: rgba(37,99,235,0.05); }
         .footer__heading {
           font-size: 0.75rem;
           font-weight: 700;
           letter-spacing: 0.1em;
           text-transform: uppercase;
-          color: #F0F0FF;
+          color: #0F172A;
           margin-bottom: 1.25rem;
           font-family: 'JetBrains Mono', monospace;
         }
         .footer__links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
         .footer__link {
-          color: #8B8BAE;
+          color: #475569;
           text-decoration: none;
           font-size: 0.875rem;
           transition: color 0.2s;
         }
-        .footer__link:hover { color: #0AFF9D; }
+        .footer__link:hover { color: #2563EB; }
         .footer__contact-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-        .footer__contact-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 0.875rem; color: #8B8BAE; }
+        .footer__contact-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 0.875rem; color: #475569; }
         .footer__contact-icon { flex-shrink: 0; }
         .footer__bottom {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          border-top: 1px solid rgba(123,47,255,0.1);
+          border-top: 1px solid rgba(67,56,202,0.1);
           padding: 1.5rem 0;
           gap: 1rem;
           flex-wrap: wrap;
         }
-        .footer__copy { font-size: 0.8rem; color: #8B8BAE; }
+        .footer__copy { font-size: 0.8rem; color: #475569; }
         .footer__legal { display: flex; gap: 1.5rem; }
         @media (max-width: 900px) {
           .footer__grid { grid-template-columns: 1fr 1fr; }

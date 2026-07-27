@@ -48,7 +48,7 @@ export default function SocialMediaServicePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <ServiceDetailTemplate
         hideSchemas={true}
-        color="#FF3CAC"
+        color="#7C3AED"
         badge="Social Media Marketing"
         title="Followers Don't Pay Bills."
         titleHighlight="Revenue Does."

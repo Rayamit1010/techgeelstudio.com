@@ -12,15 +12,15 @@ const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "";
 const FREE_CHECKS = 3;
 
 const STATUS_META: Record<Check["status"], { color: string; bg: string; icon: string }> = {
-  pass: { color: "#0AFF9D", bg: "rgba(10,255,157,0.1)", icon: "✓" },
+  pass: { color: "#2563EB", bg: "rgba(37,99,235,0.1)", icon: "✓" },
   warn: { color: "#FFB800", bg: "rgba(255,184,0,0.1)", icon: "!" },
-  fail: { color: "#FF3CAC", bg: "rgba(255,60,172,0.1)", icon: "✕" },
+  fail: { color: "#7C3AED", bg: "rgba(124,58,237,0.1)", icon: "✕" },
 };
 
 function gradeColor(score: number) {
-  if (score >= 75) return "#0AFF9D";
+  if (score >= 75) return "#2563EB";
   if (score >= 50) return "#FFB800";
-  return "#FF3CAC";
+  return "#7C3AED";
 }
 
 export default function AuditClient() {
@@ -120,9 +120,9 @@ export default function AuditClient() {
             <div className="aud-score-meta">
               <p className="aud-score-url">{report.url}</p>
               <div className="aud-counts">
-                <span style={{ color: "#0AFF9D" }}>✓ {report.counts.pass} passed</span>
+                <span style={{ color: "#2563EB" }}>✓ {report.counts.pass} passed</span>
                 <span style={{ color: "#FFB800" }}>! {report.counts.warn} to improve</span>
-                <span style={{ color: "#FF3CAC" }}>✕ {report.counts.fail} critical</span>
+                <span style={{ color: "#7C3AED" }}>✕ {report.counts.fail} critical</span>
               </div>
               <p className="aud-summary">{report.summary}</p>
             </div>
@@ -172,16 +172,16 @@ export default function AuditClient() {
       <style>{`
         .aud-wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; color: var(--color-text-primary); }
         .aud-hero { text-align: center; padding: 1.5rem 0 1rem; }
-        .aud-badge { display: inline-block; background: rgba(10,255,157,0.1); color: #0AFF9D; border: 1px solid rgba(10,255,157,0.25); border-radius: 100px; padding: 0.3rem 0.9rem; font-size: 0.78rem; font-weight: 700; margin-bottom: 1rem; }
+        .aud-badge { display: inline-block; background: rgba(37,99,235,0.1); color: #2563EB; border: 1px solid rgba(37,99,235,0.25); border-radius: 100px; padding: 0.3rem 0.9rem; font-size: 0.78rem; font-weight: 700; margin-bottom: 1rem; }
         .aud-hero h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 0.75rem; }
-        .aud-grad { background: linear-gradient(135deg, #7B2FFF, #0AFF9D); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .aud-grad { background: linear-gradient(135deg, #4338CA, #2563EB); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
         .aud-sub { font-size: clamp(1rem, 2vw, 1.15rem); color: var(--color-text-secondary); max-width: 600px; margin: 0 auto 1.75rem; line-height: 1.6; }
         .aud-form { display: flex; gap: 0.6rem; max-width: 560px; margin: 0 auto; flex-wrap: wrap; }
         .aud-input { flex: 1; min-width: 200px; background: rgba(255,255,255,0.05); border: 1px solid var(--color-border, rgba(255,255,255,0.15)); border-radius: 10px; padding: 0.85rem 1rem; color: var(--color-text-primary); font-size: 0.95rem; outline: none; }
-        .aud-input:focus { border-color: #7B2FFF; }
-        .aud-btn { background: linear-gradient(135deg, #7B2FFF, #0AFF9D); color: #fff; border: none; border-radius: 10px; padding: 0.85rem 1.5rem; font-weight: 700; font-size: 0.95rem; cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-block; }
+        .aud-input:focus { border-color: #4338CA; }
+        .aud-btn { background: linear-gradient(135deg, #4338CA, #2563EB); color: #fff; border: none; border-radius: 10px; padding: 0.85rem 1.5rem; font-weight: 700; font-size: 0.95rem; cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-block; }
         .aud-btn:disabled { opacity: 0.6; cursor: default; }
-        .aud-error { color: #FF3CAC; font-size: 0.88rem; margin: 1rem auto 0; max-width: 560px; }
+        .aud-error { color: #7C3AED; font-size: 0.88rem; margin: 1rem auto 0; max-width: 560px; }
         .aud-hint { color: var(--color-text-muted); font-size: 0.85rem; margin-top: 1rem; }
         .aud-report { margin-top: 2.5rem; }
         .aud-scorecard { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; background: var(--color-bg-card, rgba(255,255,255,0.03)); border: 1px solid var(--color-border, rgba(255,255,255,0.08)); border-radius: 16px; padding: 1.5rem; margin-bottom: 1.5rem; }
@@ -198,7 +198,7 @@ export default function AuditClient() {
         .aud-check-label { font-weight: 600; font-size: 0.92rem; }
         .aud-check-cat { font-size: 0.68rem; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-left: 0.4rem; }
         .aud-check-detail { font-size: 0.83rem; color: var(--color-text-secondary); line-height: 1.55; margin-top: 0.2rem; }
-        .aud-gate, .aud-cta { text-align: center; margin-top: 1.5rem; background: linear-gradient(135deg, rgba(123,47,255,0.1), rgba(10,255,157,0.06)); border: 1px solid rgba(123,47,255,0.25); border-radius: 16px; padding: 1.75rem 1.5rem; }
+        .aud-gate, .aud-cta { text-align: center; margin-top: 1.5rem; background: linear-gradient(135deg, rgba(67,56,202,0.1), rgba(37,99,235,0.06)); border: 1px solid rgba(67,56,202,0.25); border-radius: 16px; padding: 1.75rem 1.5rem; }
         .aud-gate h3, .aud-cta h3 { font-size: 1.25rem; margin: 0 0 0.5rem; }
         .aud-gate p, .aud-cta p { font-size: 0.9rem; color: var(--color-text-secondary); margin: 0 0 1.25rem; }
         .aud-gate-form { display: flex; gap: 0.6rem; max-width: 520px; margin: 0 auto; flex-wrap: wrap; }

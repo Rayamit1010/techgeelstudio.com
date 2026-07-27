@@ -11,7 +11,7 @@ type BillingCycle = "monthly" | "annual";
 const plans = [
   {
     name: "Starter",
-    color: "#0AFF9D",
+    color: "#2563EB",
     monthly: 25000,
     annual: 20000,
     badge: null,
@@ -28,7 +28,7 @@ const plans = [
   },
   {
     name: "Growth",
-    color: "#7B2FFF",
+    color: "#4338CA",
     monthly: 55000,
     annual: 45000,
     badge: "Most Popular",
@@ -47,7 +47,7 @@ const plans = [
   },
   {
     name: "Scale",
-    color: "#FF3CAC",
+    color: "#7C3AED",
     monthly: 120000,
     annual: 99000,
     badge: "Best ROI",
@@ -158,7 +158,7 @@ function ROICalculator() {
                   cursor: "pointer",
                 }}
               />
-              <span style={{ fontSize: "1.1rem", fontWeight: 800, color: "#0AFF9D" }}>{fmt(revenue)}/mo</span>
+              <span style={{ fontSize: "1.1rem", fontWeight: 800, color: "#2563EB" }}>{fmt(revenue)}/mo</span>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
               <label style={{ fontSize: "0.8rem", fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase", color: "var(--color-text-secondary)" }}>
@@ -180,7 +180,7 @@ function ROICalculator() {
                   cursor: "pointer",
                 }}
               />
-              <span style={{ fontSize: "1.1rem", fontWeight: 800, color: "#0AFF9D" }}>
+              <span style={{ fontSize: "1.1rem", fontWeight: 800, color: "#2563EB" }}>
                 {traffic.toLocaleString("en-IN")} visitors
               </span>
             </div>
@@ -188,14 +188,14 @@ function ROICalculator() {
               <label style={{ fontSize: "0.8rem", fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase", color: "var(--color-text-secondary)" }}>
                 Selected Plan
               </label>
-              <div style={{ display: "flex", gap: 0, background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "10px", overflow: "hidden" }}>
+              <div style={{ display: "flex", gap: 0, background: "rgba(15,23,42,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "10px", overflow: "hidden" }}>
                 {(["Starter", "Growth", "Scale"] as const).map((p) => (
                   <button
                     key={p}
                     onClick={() => setPlan(p)}
                     style={{
                       flex: 1,
-                      background: plan === p ? "#7B2FFF" : "transparent",
+                      background: plan === p ? "#4338CA" : "transparent",
                       border: "none",
                       padding: "10px",
                       fontSize: "0.85rem",
@@ -215,7 +215,7 @@ function ROICalculator() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1.5rem" }}>
             <div
               style={{
-                background: "rgba(255,255,255,0.04)",
+                background: "rgba(15,23,42,0.03)",
                 border: "1px solid rgba(255,255,255,0.08)",
                 borderRadius: "16px",
                 padding: "1.5rem",
@@ -228,7 +228,7 @@ function ROICalculator() {
               <span style={{ fontSize: "0.75rem", fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase", color: "var(--color-text-secondary)" }}>
                 Projected Traffic
               </span>
-              <span style={{ fontSize: "clamp(1.8rem, 3vw, 2.5rem)", fontWeight: 900, lineHeight: 1.1, color: "#0AFF9D" }}>
+              <span style={{ fontSize: "clamp(1.8rem, 3vw, 2.5rem)", fontWeight: 900, lineHeight: 1.1, color: "#2563EB" }}>
                 {projTraffic.toLocaleString("en-IN")}/mo
               </span>
               <span style={{ fontSize: "0.78rem", color: "var(--color-text-secondary)" }}>
@@ -237,7 +237,7 @@ function ROICalculator() {
             </div>
             <div
               style={{
-                background: "rgba(255,255,255,0.04)",
+                background: "rgba(15,23,42,0.03)",
                 border: "1px solid rgba(255,255,255,0.08)",
                 borderRadius: "16px",
                 padding: "1.5rem",
@@ -250,7 +250,7 @@ function ROICalculator() {
               <span style={{ fontSize: "0.75rem", fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase", color: "var(--color-text-secondary)" }}>
                 Projected Revenue
               </span>
-              <span style={{ fontSize: "clamp(1.8rem, 3vw, 2.5rem)", fontWeight: 900, lineHeight: 1.1, color: "#7B2FFF" }}>
+              <span style={{ fontSize: "clamp(1.8rem, 3vw, 2.5rem)", fontWeight: 900, lineHeight: 1.1, color: "#4338CA" }}>
                 {fmt(projRevenue)}/mo
               </span>
               <span style={{ fontSize: "0.78rem", color: "var(--color-text-secondary)" }}>
@@ -259,8 +259,8 @@ function ROICalculator() {
             </div>
             <div
               style={{
-                background: "rgba(255,60,172,0.04)",
-                border: "1px solid rgba(255,60,172,0.25)",
+                background: "rgba(124,58,237,0.04)",
+                border: "1px solid rgba(124,58,237,0.25)",
                 borderRadius: "16px",
                 padding: "1.5rem",
                 display: "flex",
@@ -272,7 +272,7 @@ function ROICalculator() {
               <span style={{ fontSize: "0.75rem", fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase", color: "var(--color-text-secondary)" }}>
                 6-Month ROI Estimate
               </span>
-              <span style={{ fontSize: "clamp(1.8rem, 3vw, 2.5rem)", fontWeight: 900, lineHeight: 1.1, color: "#FF3CAC" }}>
+              <span style={{ fontSize: "clamp(1.8rem, 3vw, 2.5rem)", fontWeight: 900, lineHeight: 1.1, color: "#7C3AED" }}>
                 {roi > 0 ? `${roi}%` : "Calculating..."}
               </span>
               <span style={{ fontSize: "0.78rem", color: "var(--color-text-secondary)" }}>
@@ -393,8 +393,8 @@ export default function PricingClient() {
                 Annual{" "}
                 <span
                   style={{
-                    background: billing === "annual" ? "rgba(0,0,0,0.2)" : "rgba(10,255,157,0.2)",
-                    color: billing === "annual" ? "#000" : "#0AFF9D",
+                    background: billing === "annual" ? "rgba(0,0,0,0.2)" : "rgba(37,99,235,0.2)",
+                    color: billing === "annual" ? "#000" : "#2563EB",
                     fontSize: "0.7rem",
                     padding: "0.15rem 0.5rem",
                     borderRadius: "100px",
@@ -458,7 +458,7 @@ export default function PricingClient() {
                     <span style={{ fontSize: "0.875rem", color: "var(--color-text-secondary)" }}>/mo</span>
                   </div>
                   {billing === "annual" && (
-                    <div style={{ fontSize: "0.75rem", color: "#0AFF9D", marginTop: "-0.5rem" }}>
+                    <div style={{ fontSize: "0.75rem", color: "#2563EB", marginTop: "-0.5rem" }}>
                       Save {formatINR((plan.monthly - plan.annual) * 12)}/year
                     </div>
                   )}
@@ -496,7 +496,7 @@ export default function PricingClient() {
                     fontWeight: 700,
                     fontSize: "0.875rem",
                     textDecoration: "none",
-                    background: plan.badge === "Most Popular" ? "linear-gradient(135deg, #0AFF9D, #7B2FFF)" : "transparent",
+                    background: plan.badge === "Most Popular" ? "linear-gradient(135deg, #2563EB, #4338CA)" : "transparent",
                     color: plan.badge === "Most Popular" ? "#000" : "inherit",
                     border: plan.badge === "Most Popular" ? "none" : `1px solid var(--color-border)`,
                     cursor: "pointer",

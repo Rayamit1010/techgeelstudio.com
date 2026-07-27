@@ -290,7 +290,7 @@ export default function SocialMediaAiPage() {
     <div style={{ padding: "1.5rem", maxWidth: 1400, margin: "0 auto" }}>
       <div style={{ marginBottom: "1.5rem" }}>
         <h1 style={{ fontSize: "1.75rem", fontWeight: 800, marginBottom: ".25rem", display: "flex", alignItems: "center", gap: ".75rem" }}>
-          <span style={{ background: "linear-gradient(135deg, #0AFF9D, #7B2FFF)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
+          <span style={{ background: "linear-gradient(135deg, #2563EB, #4338CA)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
             Social Media AI Manager
           </span>
         </h1>
@@ -316,8 +316,8 @@ export default function SocialMediaAiPage() {
               padding: ".75rem 1.25rem",
               background: "none",
               border: "none",
-              borderBottom: tab === t.key ? "2px solid #0AFF9D" : "2px solid transparent",
-              color: tab === t.key ? "#0AFF9D" : "var(--color-text-secondary, #aaa)",
+              borderBottom: tab === t.key ? "2px solid #2563EB" : "2px solid transparent",
+              color: tab === t.key ? "#2563EB" : "var(--color-text-secondary, #aaa)",
               fontSize: ".9rem",
               fontWeight: 600,
               cursor: "pointer",
@@ -380,7 +380,7 @@ export default function SocialMediaAiPage() {
                     onClick={() => togglePlatform(p.key)}
                     style={{
                       padding: ".55rem .65rem",
-                      background: active ? `${p.color}20` : "var(--color-bg-card, #1a1a2e)",
+                      background: active ? `${p.color}20` : "var(--color-bg-card, #F1F5F9)",
                       border: `1px solid ${active ? p.color : "var(--color-border, #2a2a3e)"}`,
                       borderRadius: 8,
                       color: active ? p.color : "var(--color-text-secondary, #aaa)",
@@ -401,7 +401,7 @@ export default function SocialMediaAiPage() {
             </div>
 
             {error && (
-              <div style={{ padding: ".75rem", background: "rgba(255,60,172,.1)", border: "1px solid rgba(255,60,172,.4)", borderRadius: 8, color: "#FF3CAC", fontSize: ".8rem", marginBottom: "1rem" }}>
+              <div style={{ padding: ".75rem", background: "rgba(124,58,237,.1)", border: "1px solid rgba(124,58,237,.4)", borderRadius: 8, color: "#7C3AED", fontSize: ".8rem", marginBottom: "1rem" }}>
                 {error}
               </div>
             )}
@@ -412,7 +412,7 @@ export default function SocialMediaAiPage() {
               style={{
                 width: "100%",
                 padding: ".875rem",
-                background: generating ? "#444" : "linear-gradient(135deg, #0AFF9D, #7B2FFF)",
+                background: generating ? "#444" : "linear-gradient(135deg, #2563EB, #4338CA)",
                 border: "none",
                 borderRadius: 8,
                 color: "#000",
@@ -475,9 +475,9 @@ export default function SocialMediaAiPage() {
           {/* Stats row */}
           {stats && (
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "1rem", marginBottom: "1.5rem" }}>
-              <StatCard label="Total Posts" value={stats.total} color="#0AFF9D" />
+              <StatCard label="Total Posts" value={stats.total} color="#2563EB" />
               <StatCard label="Drafts" value={stats.by_status.draft || 0} color="#888" />
-              <StatCard label="Scheduled" value={stats.by_status.scheduled || 0} color="#7B2FFF" />
+              <StatCard label="Scheduled" value={stats.by_status.scheduled || 0} color="#4338CA" />
               <StatCard label="Posted" value={stats.by_status.posted || 0} color="#FFB800" />
             </div>
           )}
@@ -567,10 +567,10 @@ export default function SocialMediaAiPage() {
           </button>
 
           {generatedReply && (
-            <div style={{ marginTop: "1.25rem", padding: "1rem", background: "rgba(10,255,157,0.06)", border: "1px solid rgba(10,255,157,0.3)", borderRadius: 8 }}>
-              <p style={{ fontSize: ".75rem", color: "#0AFF9D", fontWeight: 700, marginBottom: ".5rem" }}>SUGGESTED REPLY</p>
+            <div style={{ marginTop: "1.25rem", padding: "1rem", background: "rgba(37,99,235,0.06)", border: "1px solid rgba(37,99,235,0.3)", borderRadius: 8 }}>
+              <p style={{ fontSize: ".75rem", color: "#2563EB", fontWeight: 700, marginBottom: ".5rem" }}>SUGGESTED REPLY</p>
               <p style={{ fontSize: ".9rem", lineHeight: 1.6, marginBottom: ".75rem" }}>{generatedReply}</p>
-              <button onClick={() => copyToClipboard(generatedReply)} style={{ ...buttonStyle, width: "auto", padding: ".4rem .8rem", fontSize: ".8rem", background: "transparent", border: "1px solid #0AFF9D", color: "#0AFF9D" }}>
+              <button onClick={() => copyToClipboard(generatedReply)} style={{ ...buttonStyle, width: "auto", padding: ".4rem .8rem", fontSize: ".8rem", background: "transparent", border: "1px solid #2563EB", color: "#2563EB" }}>
                 📋 Copy
               </button>
             </div>
@@ -602,7 +602,7 @@ export default function SocialMediaAiPage() {
                   onClick={() => { setTopic(t); setTab("generate"); }}
                   style={{
                     padding: ".875rem 1rem",
-                    background: "var(--color-bg-card, #1a1a2e)",
+                    background: "var(--color-bg-card, #F1F5F9)",
                     border: "1px solid var(--color-border, #2a2a3e)",
                     borderRadius: 8,
                     color: "var(--color-text-primary, #fff)",
@@ -611,10 +611,10 @@ export default function SocialMediaAiPage() {
                     cursor: "pointer",
                     transition: "all .2s",
                   }}
-                  onMouseEnter={e => { e.currentTarget.style.borderColor = "#0AFF9D"; e.currentTarget.style.background = "rgba(10,255,157,0.05)"; }}
-                  onMouseLeave={e => { e.currentTarget.style.borderColor = "var(--color-border, #2a2a3e)"; e.currentTarget.style.background = "var(--color-bg-card, #1a1a2e)"; }}
+                  onMouseEnter={e => { e.currentTarget.style.borderColor = "#2563EB"; e.currentTarget.style.background = "rgba(37,99,235,0.05)"; }}
+                  onMouseLeave={e => { e.currentTarget.style.borderColor = "var(--color-border, #2a2a3e)"; e.currentTarget.style.background = "var(--color-bg-card, #F1F5F9)"; }}
                 >
-                  <span style={{ color: "#0AFF9D", fontWeight: 700, marginRight: ".5rem" }}>{i + 1}.</span>
+                  <span style={{ color: "#2563EB", fontWeight: 700, marginRight: ".5rem" }}>{i + 1}.</span>
                   {t}
                   <span style={{ float: "right", fontSize: ".7rem", color: "var(--color-text-muted, #888)" }}>→ Generate</span>
                 </button>
@@ -628,7 +628,7 @@ export default function SocialMediaAiPage() {
       {tab === "agent_drafts" && (
         <div>
           {draftsToast && (
-            <div style={{ position: "fixed", bottom: "1.5rem", right: "1.5rem", background: "rgba(10,255,157,0.15)", border: "1px solid rgba(10,255,157,0.4)", borderRadius: 10, padding: ".75rem 1.25rem", fontSize: ".82rem", fontWeight: 600, color: "#0AFF9D", zIndex: 1000 }}>
+            <div style={{ position: "fixed", bottom: "1.5rem", right: "1.5rem", background: "rgba(37,99,235,0.15)", border: "1px solid rgba(37,99,235,0.4)", borderRadius: 10, padding: ".75rem 1.25rem", fontSize: ".82rem", fontWeight: 600, color: "#2563EB", zIndex: 1000 }}>
               {draftsToast}
             </div>
           )}
@@ -661,7 +661,7 @@ export default function SocialMediaAiPage() {
                 const isExpanded = expandedDraft === draft.id;
                 const draftsObj = draft.drafts as Record<string, unknown>;
                 return (
-                  <div key={draft.id} className="card" style={{ padding: "1.25rem", border: "1px solid rgba(123,47,255,0.3)" }}>
+                  <div key={draft.id} className="card" style={{ padding: "1.25rem", border: "1px solid rgba(67,56,202,0.3)" }}>
                     {/* Header */}
                     <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "1rem", marginBottom: ".875rem" }}>
                       <div style={{ display: "flex", gap: ".875rem", alignItems: "flex-start", flex: 1, minWidth: 0 }}>
@@ -673,13 +673,13 @@ export default function SocialMediaAiPage() {
                             {draft.title}
                           </div>
                           <div style={{ display: "flex", gap: ".5rem", flexWrap: "wrap", alignItems: "center" }}>
-                            {draft.target_keyword && <span style={{ fontSize: ".65rem", background: "rgba(10,255,157,0.1)", color: "#0AFF9D", padding: "1px 8px", borderRadius: 100 }}>{draft.target_keyword}</span>}
+                            {draft.target_keyword && <span style={{ fontSize: ".65rem", background: "rgba(37,99,235,0.1)", color: "#2563EB", padding: "1px 8px", borderRadius: 100 }}>{draft.target_keyword}</span>}
                             {draft.generated_at && <span style={{ fontSize: ".65rem", color: "var(--color-text-muted, #888)" }}>Generated {new Date(draft.generated_at).toLocaleDateString()}</span>}
                           </div>
                         </div>
                       </div>
                       <div style={{ display: "flex", gap: ".5rem", flexShrink: 0 }}>
-                        <button onClick={() => approveDraft(draft.id)} style={{ padding: ".4rem 1rem", background: "rgba(10,255,157,0.15)", border: "1px solid rgba(10,255,157,0.4)", borderRadius: 7, color: "#0AFF9D", fontSize: ".78rem", fontWeight: 700, cursor: "pointer" }}>
+                        <button onClick={() => approveDraft(draft.id)} style={{ padding: ".4rem 1rem", background: "rgba(37,99,235,0.15)", border: "1px solid rgba(37,99,235,0.4)", borderRadius: 7, color: "#2563EB", fontSize: ".78rem", fontWeight: 700, cursor: "pointer" }}>
                           ✓ Approve
                         </button>
                         <button onClick={() => setExpandedDraft(isExpanded ? null : draft.id)} style={{ padding: ".4rem .75rem", background: "transparent", border: "1px solid var(--color-border, #2a2a3e)", borderRadius: 7, color: "var(--color-text-secondary, #aaa)", fontSize: ".78rem", cursor: "pointer" }}>
@@ -721,7 +721,7 @@ export default function SocialMediaAiPage() {
                           </div>
                         ))}
                         <div style={{ display: "flex", gap: ".75rem", justifyContent: "flex-end" }}>
-                          <button onClick={() => approveDraft(draft.id)} style={{ padding: ".5rem 1.5rem", background: "linear-gradient(135deg, #7B2FFF, #0AFF9D)", border: "none", borderRadius: 8, color: "#fff", fontSize: ".85rem", fontWeight: 700, cursor: "pointer" }}>
+                          <button onClick={() => approveDraft(draft.id)} style={{ padding: ".5rem 1.5rem", background: "linear-gradient(135deg, #4338CA, #2563EB)", border: "none", borderRadius: 8, color: "#fff", fontSize: ".85rem", fontWeight: 700, cursor: "pointer" }}>
                             ✓ Approve All Drafts
                           </button>
                           <button onClick={() => dismissDraft(draft.id)} style={{ padding: ".5rem 1rem", background: "transparent", border: "1px solid var(--color-border, #2a2a3e)", borderRadius: 8, color: "var(--color-text-muted, #888)", fontSize: ".82rem", cursor: "pointer" }}>
@@ -747,7 +747,7 @@ export default function SocialMediaAiPage() {
               {scheduleFor.platform} · {scheduleFor.topic.slice(0, 80)}
             </p>
             {scheduleFor.best_time_suggestion && (
-              <p style={{ fontSize: ".8rem", color: "#0AFF9D", marginBottom: ".75rem" }}>
+              <p style={{ fontSize: ".8rem", color: "#2563EB", marginBottom: ".75rem" }}>
                 💡 Recommended: {scheduleFor.best_time_suggestion}
               </p>
             )}
@@ -789,7 +789,7 @@ function VariationCard({ platform, platformColor, variation, onCopy }: { platfor
       <div style={{ fontSize: ".88rem", lineHeight: 1.6, whiteSpace: "pre-wrap", marginBottom: ".75rem", maxHeight: showFull ? "none" : 200, overflow: "hidden", position: "relative" }}>
         {variation.content}
         {!showFull && variation.content.length > 400 && (
-          <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: 60, background: "linear-gradient(transparent, var(--color-bg-card, #1a1a2e))" }} />
+          <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: 60, background: "linear-gradient(transparent, var(--color-bg-card, #F1F5F9))" }} />
         )}
       </div>
 
@@ -800,8 +800,8 @@ function VariationCard({ platform, platformColor, variation, onCopy }: { platfor
       )}
 
       {variation.cta && (
-        <div style={{ padding: ".5rem .75rem", background: "rgba(10,255,157,0.07)", border: "1px solid rgba(10,255,157,0.2)", borderRadius: 6, marginBottom: ".75rem" }}>
-          <span style={{ fontSize: ".65rem", color: "#0AFF9D", fontWeight: 700 }}>CTA · </span>
+        <div style={{ padding: ".5rem .75rem", background: "rgba(37,99,235,0.07)", border: "1px solid rgba(37,99,235,0.2)", borderRadius: 6, marginBottom: ".75rem" }}>
+          <span style={{ fontSize: ".65rem", color: "#2563EB", fontWeight: 700 }}>CTA · </span>
           <span style={{ fontSize: ".8rem" }}>{variation.cta}</span>
         </div>
       )}
@@ -817,7 +817,7 @@ function VariationCard({ platform, platformColor, variation, onCopy }: { platfor
       {variation.media_prompt && (
         <details style={{ fontSize: ".75rem", color: "var(--color-text-muted, #888)", marginTop: ".5rem" }}>
           <summary style={{ cursor: "pointer" }}>🎨 Media prompt</summary>
-          <p style={{ marginTop: ".5rem", padding: ".5rem", background: "rgba(123,47,255,0.06)", borderRadius: 4 }}>{variation.media_prompt}</p>
+          <p style={{ marginTop: ".5rem", padding: ".5rem", background: "rgba(67,56,202,0.06)", borderRadius: 4 }}>{variation.media_prompt}</p>
         </details>
       )}
 
@@ -833,7 +833,7 @@ function VariationCard({ platform, platformColor, variation, onCopy }: { platfor
 function PostCard({ post, onDelete, onSchedule, onMarkPosted, onCopy }: { post: SocialPost; onDelete: (id: number) => void; onSchedule: (p: SocialPost) => void; onMarkPosted: (id: number) => void; onCopy: (t: string) => void }) {
   const meta = PLATFORMS.find(p => p.key === post.platform);
   const color = meta?.color || "#888";
-  const statusColors: Record<string, string> = { draft: "#888", scheduled: "#7B2FFF", posted: "#0AFF9D", failed: "#FF3CAC" };
+  const statusColors: Record<string, string> = { draft: "#888", scheduled: "#4338CA", posted: "#2563EB", failed: "#7C3AED" };
   return (
     <div className="card" style={{ padding: "1.25rem", borderLeft: `3px solid ${color}` }}>
       <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: ".5rem", flexWrap: "wrap", gap: ".5rem" }}>
@@ -848,7 +848,7 @@ function PostCard({ post, onDelete, onSchedule, onMarkPosted, onCopy }: { post: 
           <button onClick={() => onCopy(post.content + (post.hashtags?.length ? "\n\n" + post.hashtags.join(" ") : ""))} title="Copy" style={iconBtnStyle}>📋</button>
           {post.status !== "posted" && <button onClick={() => onSchedule(post)} title="Schedule" style={iconBtnStyle}>📅</button>}
           {post.status === "scheduled" && <button onClick={() => onMarkPosted(post.id)} title="Mark posted" style={iconBtnStyle}>✅</button>}
-          <button onClick={() => onDelete(post.id)} title="Delete" style={{ ...iconBtnStyle, color: "#FF3CAC" }}>🗑</button>
+          <button onClick={() => onDelete(post.id)} title="Delete" style={{ ...iconBtnStyle, color: "#7C3AED" }}>🗑</button>
         </div>
       </div>
 
@@ -869,12 +869,12 @@ function PostCard({ post, onDelete, onSchedule, onMarkPosted, onCopy }: { post: 
       )}
 
       {post.scheduled_at && (
-        <p style={{ fontSize: ".72rem", color: "#7B2FFF" }}>
+        <p style={{ fontSize: ".72rem", color: "#4338CA" }}>
           📅 Scheduled for {new Date(post.scheduled_at).toLocaleString()}
         </p>
       )}
       {post.posted_at && (
-        <p style={{ fontSize: ".72rem", color: "#0AFF9D" }}>
+        <p style={{ fontSize: ".72rem", color: "#2563EB" }}>
           ✓ Posted {new Date(post.posted_at).toLocaleString()}
         </p>
       )}
@@ -898,6 +898,6 @@ function StatCard({ label, value, color }: { label: string; value: number; color
 
 // ─── Style constants ──────────────────────────────────────────────────────────
 const labelStyle: React.CSSProperties = { display: "block", fontSize: ".75rem", color: "var(--color-text-muted, #888)", marginBottom: ".4rem", marginTop: ".75rem", fontWeight: 600 };
-const inputStyle: React.CSSProperties = { width: "100%", padding: ".6rem .75rem", background: "var(--color-bg-card, #1a1a2e)", border: "1px solid var(--color-border, #2a2a3e)", borderRadius: 8, color: "var(--color-text-primary, #fff)", fontSize: ".85rem", marginBottom: ".5rem" };
-const buttonStyle: React.CSSProperties = { width: "100%", padding: ".75rem", background: "linear-gradient(135deg, #0AFF9D, #7B2FFF)", border: "none", borderRadius: 8, color: "#000", fontSize: ".88rem", fontWeight: 700, cursor: "pointer" };
+const inputStyle: React.CSSProperties = { width: "100%", padding: ".6rem .75rem", background: "var(--color-bg-card, #F1F5F9)", border: "1px solid var(--color-border, #2a2a3e)", borderRadius: 8, color: "var(--color-text-primary, #fff)", fontSize: ".85rem", marginBottom: ".5rem" };
+const buttonStyle: React.CSSProperties = { width: "100%", padding: ".75rem", background: "linear-gradient(135deg, #2563EB, #4338CA)", border: "none", borderRadius: 8, color: "#000", fontSize: ".88rem", fontWeight: 700, cursor: "pointer" };
 const iconBtnStyle: React.CSSProperties = { background: "transparent", border: "1px solid var(--color-border, #2a2a3e)", padding: ".3rem .55rem", borderRadius: 6, fontSize: ".85rem", cursor: "pointer" };

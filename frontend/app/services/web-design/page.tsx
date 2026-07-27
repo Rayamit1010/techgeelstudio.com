@@ -48,7 +48,7 @@ export default function WebDesignServicePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <ServiceDetailTemplate
         hideSchemas={true}
-        color="#0AFF9D"
+        color="#2563EB"
         badge="Web Design & Development"
         title="Websites That Convert."
         titleHighlight="Not Just Impress."

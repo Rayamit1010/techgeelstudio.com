@@ -17,11 +17,11 @@ interface BlogPost {
 }
 
 const categoryColors: Record<string, string> = {
-  SEO: "#0AFF9D",
-  PPC: "#7B2FFF",
-  "Social Media": "#FF3CAC",
-  "Web Design": "#0AFF9D",
-  "Content Marketing": "#7B2FFF",
+  SEO: "#2563EB",
+  PPC: "#4338CA",
+  "Social Media": "#7C3AED",
+  "Web Design": "#2563EB",
+  "Content Marketing": "#4338CA",
 };
 
 const fallbackPosts: BlogPost[] = [
@@ -133,7 +133,7 @@ export default function BlogPreview({ initialPosts = [] }: BlogPreviewProps) {
               ))
             : displayPosts.map((post) => {
                 const catName = post.category?.name || "Digital Marketing";
-                const catColor = categoryColors[catName] || "#0AFF9D";
+                const catColor = categoryColors[catName] || "#2563EB";
                 return (
                   <div key={post.id}>
                     <Link href={`/blog/${post.slug}`} className="blog-card">

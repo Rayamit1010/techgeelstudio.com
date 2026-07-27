@@ -67,8 +67,8 @@ interface RelatedPost {
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 const categoryColors: Record<string, string> = {
-  SEO: "#0AFF9D", PPC: "#7B2FFF", "Social Media": "#FF3CAC",
-  "Web Design": "#0AFF9D", "Content Marketing": "#7B2FFF",
+  SEO: "#2563EB", PPC: "#4338CA", "Social Media": "#7C3AED",
+  "Web Design": "#2563EB", "Content Marketing": "#4338CA",
 };
 
 const SKELETON_WIDTHS = ["72%", "84%", "66%", "91%", "77%", "69%", "88%", "74%"];
@@ -611,7 +611,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
     );
   }
 
-  const color = categoryColors[post.category?.name || ""] || "#0AFF9D";
+  const color = categoryColors[post.category?.name || ""] || "#2563EB";
   const { processed, toc } = processContent(post.content || `<p>${post.excerpt}</p>`);
   const [part1, part2] = splitAtMidpoint(processed);
   const tldrPoints = extractTldr(post.excerpt, post.tldr);
@@ -761,11 +761,11 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
               <div className="card be-sidebar-card" style={{ padding: "1.5rem", marginTop: 0 }}>
                 <h4>Our Services</h4>
                 {[
-                  { name: "SEO Services", href: "/services/seo", color: "#0AFF9D" },
-                  { name: "PPC Advertising", href: "/services/ppc", color: "#7B2FFF" },
-                  { name: "Social Media", href: "/services/social-media", color: "#FF3CAC" },
-                  { name: "Web Design", href: "/services/web-design", color: "#0AFF9D" },
-                  { name: "Content Marketing", href: "/services/content-marketing", color: "#7B2FFF" },
+                  { name: "SEO Services", href: "/services/seo", color: "#2563EB" },
+                  { name: "PPC Advertising", href: "/services/ppc", color: "#4338CA" },
+                  { name: "Social Media", href: "/services/social-media", color: "#7C3AED" },
+                  { name: "Web Design", href: "/services/web-design", color: "#2563EB" },
+                  { name: "Content Marketing", href: "/services/content-marketing", color: "#4338CA" },
                 ].map(s => (
                   <Link key={s.name} href={s.href} className="sidebar-service-link">
                     <span style={{ color: s.color }}>→</span> {s.name}
@@ -815,18 +815,18 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
         .blog-post-content ul, .blog-post-content ol { padding-left: 1.5rem; margin-bottom: 1.5rem; }
         .blog-post-content li { margin-bottom: .6rem; }
         .blog-post-content a { color: var(--color-mint); text-decoration: underline; }
-        .blog-post-content blockquote { border-left: 3px solid var(--color-mint); padding: 1rem 1.5rem; margin: 2rem 0; background: rgba(10,255,157,.05); border-radius: 0 var(--radius-md) var(--radius-md) 0; font-style: italic; }
+        .blog-post-content blockquote { border-left: 3px solid var(--color-mint); padding: 1rem 1.5rem; margin: 2rem 0; background: rgba(37,99,235,.05); border-radius: 0 var(--radius-md) var(--radius-md) 0; font-style: italic; }
         .blog-post-content code { background: var(--color-bg-card); padding: .2em .4em; border-radius: 4px; font-family: var(--font-mono); font-size: .875em; }
         .blog-post-content pre { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 1.5rem; overflow-x: auto; margin: 1.5rem 0; }
         .blog-post-content img { max-width: 100%; border-radius: var(--radius-md); margin: 1.5rem 0; }
         .blog-post-content strong { color: var(--color-text-primary); font-weight: 700; }
         /* Visual content block helpers — use these class names in your editor HTML */
-        .blog-post-content .tip-box { background: rgba(10,255,157,.06); border: 1px solid rgba(10,255,157,.25); border-radius: var(--radius-md); padding: 1rem 1.25rem; margin: 1.5rem 0; }
-        .blog-post-content .tip-box::before { content: "💡 Tip:"; display: block; color: #0AFF9D; font-weight: 700; font-size: .8rem; margin-bottom: .5rem; }
-        .blog-post-content .highlight-box { background: rgba(123,47,255,.07); border: 1px solid rgba(123,47,255,.25); border-radius: var(--radius-md); padding: 1rem 1.25rem; margin: 1.5rem 0; }
-        .blog-post-content .highlight-box::before { content: "⭐ Key Insight:"; display: block; color: #7B2FFF; font-weight: 700; font-size: .8rem; margin-bottom: .5rem; }
-        .blog-post-content .warn-box { background: rgba(255,60,172,.06); border: 1px solid rgba(255,60,172,.25); border-radius: var(--radius-md); padding: 1rem 1.25rem; margin: 1.5rem 0; }
-        .blog-post-content .warn-box::before { content: "⚠️ Note:"; display: block; color: #FF3CAC; font-weight: 700; font-size: .8rem; margin-bottom: .5rem; }
+        .blog-post-content .tip-box { background: rgba(37,99,235,.06); border: 1px solid rgba(37,99,235,.25); border-radius: var(--radius-md); padding: 1rem 1.25rem; margin: 1.5rem 0; }
+        .blog-post-content .tip-box::before { content: "💡 Tip:"; display: block; color: #2563EB; font-weight: 700; font-size: .8rem; margin-bottom: .5rem; }
+        .blog-post-content .highlight-box { background: rgba(67,56,202,.07); border: 1px solid rgba(67,56,202,.25); border-radius: var(--radius-md); padding: 1rem 1.25rem; margin: 1.5rem 0; }
+        .blog-post-content .highlight-box::before { content: "⭐ Key Insight:"; display: block; color: #4338CA; font-weight: 700; font-size: .8rem; margin-bottom: .5rem; }
+        .blog-post-content .warn-box { background: rgba(124,58,237,.06); border: 1px solid rgba(124,58,237,.25); border-radius: var(--radius-md); padding: 1rem 1.25rem; margin: 1.5rem 0; }
+        .blog-post-content .warn-box::before { content: "⚠️ Note:"; display: block; color: #7C3AED; font-weight: 700; font-size: .8rem; margin-bottom: .5rem; }
         .blog-post-content .example-box { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 1rem 1.25rem; margin: 1.5rem 0; }
         .blog-post-content .example-box::before { content: "📌 Example:"; display: block; color: var(--color-text-muted); font-weight: 700; font-size: .8rem; margin-bottom: .5rem; }
         .blog-post-content .step-box { counter-increment: step; background: var(--color-bg-card); border-left: 3px solid var(--color-mint); border-radius: 0 var(--radius-md) var(--radius-md) 0; padding: 1rem 1.25rem; margin: 1rem 0; }
@@ -839,9 +839,9 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
         .tldr-bullet { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; margin-top: .45rem; }
 
         /* ── Mid-content CTA ── */
-        .mid-cta { position: relative; background: linear-gradient(135deg, rgba(10,255,157,.07) 0%, rgba(123,47,255,.07) 100%); border: 1px solid rgba(10,255,157,.2); border-radius: var(--radius-xl); padding: 2rem 2.25rem; margin: 3rem 0; overflow: hidden; text-align: center; }
-        .mid-cta-glow { position: absolute; width: 300px; height: 300px; background: radial-gradient(circle, rgba(10,255,157,.12) 0%, transparent 70%); top: -100px; right: -100px; pointer-events: none; }
-        .mid-cta-badge { display: inline-block; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--color-mint); background: rgba(10,255,157,.12); border: 1px solid rgba(10,255,157,.25); border-radius: 100px; padding: .25rem .75rem; margin-bottom: .75rem; }
+        .mid-cta { position: relative; background: linear-gradient(135deg, rgba(37,99,235,.07) 0%, rgba(67,56,202,.07) 100%); border: 1px solid rgba(37,99,235,.2); border-radius: var(--radius-xl); padding: 2rem 2.25rem; margin: 3rem 0; overflow: hidden; text-align: center; }
+        .mid-cta-glow { position: absolute; width: 300px; height: 300px; background: radial-gradient(circle, rgba(37,99,235,.12) 0%, transparent 70%); top: -100px; right: -100px; pointer-events: none; }
+        .mid-cta-badge { display: inline-block; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--color-mint); background: rgba(37,99,235,.12); border: 1px solid rgba(37,99,235,.25); border-radius: 100px; padding: .25rem .75rem; margin-bottom: .75rem; }
         .mid-cta-title { font-size: 1.35rem; font-weight: 800; color: var(--color-text-primary); margin-bottom: .75rem; }
         .mid-cta-desc { font-size: .925rem; color: var(--color-text-secondary); line-height: 1.7; max-width: 520px; margin: 0 auto 1.5rem; }
         .mid-cta-actions { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; }
@@ -864,7 +864,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
         .faq-section { margin: 3rem 0; }
         .faq-list { display: flex; flex-direction: column; gap: .5rem; }
         .faq-item { border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; transition: border-color .2s; }
-        .faq-item.faq-open { border-color: rgba(10,255,157,.35); }
+        .faq-item.faq-open { border-color: rgba(37,99,235,.35); }
         .faq-q { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.25rem; background: transparent; border: none; cursor: pointer; color: var(--color-text-primary); font-size: .925rem; font-weight: 600; text-align: left; transition: background .2s; }
         .faq-q:hover { background: rgba(255,255,255,.03); }
         .faq-chevron { flex-shrink: 0; transition: transform .22s ease; }
@@ -922,7 +922,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
         .toc-link { display: flex; align-items: flex-start; gap: .5rem; padding: .3rem 1.25rem; font-size: .8rem; color: var(--color-text-muted); text-decoration: none; transition: color .2s, background .2s; line-height: 1.45; border-left: 2px solid transparent; margin-left: 0; }
         .toc-link:hover { color: var(--color-text-primary); background: rgba(255,255,255,.03); }
         .toc-h3 .toc-link { padding-left: 2rem; font-size: .78rem; }
-        .toc-active .toc-link { color: var(--color-mint); border-left-color: var(--color-mint); background: rgba(10,255,157,.04); }
+        .toc-active .toc-link { color: var(--color-mint); border-left-color: var(--color-mint); background: rgba(37,99,235,.04); }
         .toc-num { font-variant-numeric: tabular-nums; color: var(--color-text-muted); flex-shrink: 0; font-size: .7rem; margin-top: .1rem; }
 
         /* ── Sidebar ── */

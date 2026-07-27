@@ -9,12 +9,12 @@ if (typeof window !== "undefined") {
 }
 
 const services = [
-  { href: "/services/seo",              title: "SEO Services",          desc: "Improve qualified search visibility with technical SEO, content strategy, and authority building.",             color: "#0AFF9D", num: "01" },
-  { href: "/services/ppc",              title: "PPC & Google Ads",      desc: "Data-driven paid campaigns with AI bid optimization for maximum ROAS across Google and Meta.",                  color: "#7B2FFF", num: "02" },
-  { href: "/services/social-media",     title: "Social Media Marketing",desc: "Build audience, drive engagement, and convert followers into customers across all platforms.",                  color: "#FF3CAC", num: "03" },
-  { href: "/services/web-design",       title: "Web Design & Dev",      desc: "High-converting websites and landing pages built for speed, SEO, and beautiful UX.",                           color: "#0AFF9D", num: "04" },
-  { href: "/services/content-marketing",title: "Content Marketing",     desc: "AI-written, human-refined content that ranks, educates, and drives qualified traffic.",                         color: "#7B2FFF", num: "05" },
-  { href: "/services",                  title: "Analytics & Reporting", desc: "Real-time dashboards, weekly reports, and AI-powered insights that actually make sense.",                       color: "#FF3CAC", num: "06" },
+  { href: "/services/seo",              title: "SEO Services",          desc: "Improve qualified search visibility with technical SEO, content strategy, and authority building.",             color: "#2563EB", num: "01" },
+  { href: "/services/ppc",              title: "PPC & Google Ads",      desc: "Data-driven paid campaigns with AI bid optimization for maximum ROAS across Google and Meta.",                  color: "#4338CA", num: "02" },
+  { href: "/services/social-media",     title: "Social Media Marketing",desc: "Build audience, drive engagement, and convert followers into customers across all platforms.",                  color: "#7C3AED", num: "03" },
+  { href: "/services/web-design",       title: "Web Design & Dev",      desc: "High-converting websites and landing pages built for speed, SEO, and beautiful UX.",                           color: "#2563EB", num: "04" },
+  { href: "/services/content-marketing",title: "Content Marketing",     desc: "AI-written, human-refined content that ranks, educates, and drives qualified traffic.",                         color: "#4338CA", num: "05" },
+  { href: "/services",                  title: "Analytics & Reporting", desc: "Real-time dashboards, weekly reports, and AI-powered insights that actually make sense.",                       color: "#7C3AED", num: "06" },
 ];
 
 const icons = [
@@ -315,8 +315,8 @@ export default function ServicesGrid() {
         }
         .sg-all-link:hover {
           background: rgba(255,255,255,0.08);
-          border-color: rgba(10,255,157,0.3);
-          color: #0AFF9D;
+          border-color: rgba(37,99,235,0.3);
+          color: #2563EB;
           gap: 12px;
         }
 

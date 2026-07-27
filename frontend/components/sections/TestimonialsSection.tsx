@@ -12,7 +12,7 @@ const testimonials = [
       "TechGeekStudio rebuilt our entire digital funnel — SEO, WhatsApp automation, and a custom CRM. Revenue tripled in 8 months and our support team went from drowning in tickets to handling almost nothing manually.",
     result: "3× revenue in 8 months",
     avatar: "N",
-    accent: "#0AFF9D",
+    accent: "#2563EB",
   },
   {
     name: "Priya Mehta",
@@ -23,7 +23,7 @@ const testimonials = [
       "Our cost-per-lead dropped from ₹4,200 to under ₹700 after they restructured our Google Ads campaigns and landing pages. The AI lead scoring alone saves my team 20 hours every week.",
     result: "CPL ₹4,200 → ₹680",
     avatar: "P",
-    accent: "#7B2FFF",
+    accent: "#4338CA",
   },
   {
     name: "Ravi Kumar",
@@ -34,7 +34,7 @@ const testimonials = [
       "We went from 40 MQLs a month to over 300 in under 6 months. They didn't just run ads — they fixed our onboarding, built an AI retention engine, and now we actually know what's working.",
     result: "7.5× MQL growth",
     avatar: "R",
-    accent: "#FF3CAC",
+    accent: "#7C3AED",
   },
   {
     name: "Sunita Patel",
@@ -45,7 +45,7 @@ const testimonials = [
       "I was skeptical at first. The SEO content strategy alone added 12,000 monthly organic visitors in 4 months. The team is data-first and doesn't waste your time with vanity metrics.",
     result: "+12,000 organic visitors / month",
     avatar: "S",
-    accent: "#0AFF9D",
+    accent: "#2563EB",
   },
   {
     name: "Arjun Desai",
@@ -56,7 +56,7 @@ const testimonials = [
       "We'd tried two agencies before. TechGeekStudio was different — they started with a full audit, fixed our tracking first, then ran paid. Our ROAS went from 1.8 to 6.4 within 90 days.",
     result: "ROAS 1.8 → 6.4",
     avatar: "A",
-    accent: "#7B2FFF",
+    accent: "#4338CA",
   },
   {
     name: "Deepika Rao",
@@ -67,7 +67,7 @@ const testimonials = [
       "From near-zero to ₹18L/month in 5 months. The combination of content SEO, Instagram strategy, and automated WhatsApp follow-ups is genuinely what got us there.",
     result: "₹0 → ₹18L/month revenue",
     avatar: "D",
-    accent: "#FF3CAC",
+    accent: "#7C3AED",
   },
 ];
 
@@ -164,7 +164,7 @@ export default function TestimonialsSection() {
             <div className="tst-featured__author">
               <div
                 className="tst-avatar tst-avatar--lg"
-                style={{ background: testimonials[active].accent, color: "#050510" }}
+                style={{ background: testimonials[active].accent, color: "#F8F9FA" }}
               >
                 {testimonials[active].avatar}
               </div>
@@ -230,7 +230,7 @@ export default function TestimonialsSection() {
             >
               <div
                 className="tst-avatar tst-avatar--sm"
-                style={{ background: t.accent, color: "#050510" }}
+                style={{ background: t.accent, color: "#F8F9FA" }}
               >
                 {t.avatar}
               </div>
@@ -266,14 +266,14 @@ export default function TestimonialsSection() {
         .tst-featured::before {
           content: '';
           position: absolute; inset: 0;
-          background: linear-gradient(135deg, rgba(10,255,157,0.04) 0%, rgba(123,47,255,0.03) 100%);
+          background: linear-gradient(135deg, rgba(37,99,235,0.04) 0%, rgba(67,56,202,0.03) 100%);
           pointer-events: none;
         }
         .tst-featured__quote-mark {
           font-family: Georgia, serif;
           font-size: 6rem;
           line-height: 1;
-          color: rgba(10,255,157,0.18);
+          color: rgba(37,99,235,0.18);
           position: absolute;
           top: 1rem; left: 2rem;
           pointer-events: none;
@@ -337,7 +337,7 @@ export default function TestimonialsSection() {
           display: flex; align-items: center; justify-content: center;
           cursor: pointer; transition: all 0.2s;
         }
-        .tst-nav__btn:hover { border-color: var(--color-primary); color: var(--color-primary); background: rgba(10,255,157,0.06); }
+        .tst-nav__btn:hover { border-color: var(--color-primary); color: var(--color-primary); background: rgba(37,99,235,0.06); }
         .tst-dots { display: flex; gap: 6px; align-items: center; }
         .tst-dot {
           width: 7px; height: 7px; border-radius: 50%;
@@ -361,7 +361,7 @@ export default function TestimonialsSection() {
           cursor: pointer; transition: all 0.2s;
           text-align: left;
         }
-        .tst-thumb:hover { border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.04); }
+        .tst-thumb:hover { border-color: rgba(255,255,255,0.2); background: rgba(15,23,42,0.03); }
         .tst-thumb--active { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
         .tst-thumb__body { min-width: 0; }
         .tst-thumb__name { font-size: 0.75rem; font-weight: 700; color: var(--color-text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

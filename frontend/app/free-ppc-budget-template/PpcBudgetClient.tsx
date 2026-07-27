@@ -11,16 +11,16 @@ type Goal = "leads" | "sales";
 // Recommended channel allocation by primary goal (sums to 100).
 const SPLITS: Record<Goal, { name: string; pct: number; color: string }[]> = {
   leads: [
-    { name: "Google Search", pct: 50, color: "#0AFF9D" },
-    { name: "Meta (FB/IG)", pct: 25, color: "#7B2FFF" },
-    { name: "Remarketing", pct: 15, color: "#FF3CAC" },
+    { name: "Google Search", pct: 50, color: "#2563EB" },
+    { name: "Meta (FB/IG)", pct: 25, color: "#4338CA" },
+    { name: "Remarketing", pct: 15, color: "#7C3AED" },
     { name: "Performance Max", pct: 10, color: "#FFB800" },
   ],
   sales: [
-    { name: "Performance Max / Shopping", pct: 40, color: "#0AFF9D" },
-    { name: "Meta (FB/IG)", pct: 30, color: "#7B2FFF" },
+    { name: "Performance Max / Shopping", pct: 40, color: "#2563EB" },
+    { name: "Meta (FB/IG)", pct: 30, color: "#4338CA" },
     { name: "Google Search", pct: 20, color: "#FFB800" },
-    { name: "Remarketing", pct: 10, color: "#FF3CAC" },
+    { name: "Remarketing", pct: 10, color: "#7C3AED" },
   ],
 };
 
@@ -208,15 +208,15 @@ export default function PpcBudgetClient() {
         .pb-inputs h2, .pb-results h2 { font-size: 1.15rem; margin: 0 0 1.25rem; }
         .pb-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 1.1rem; }
         .pb-field label { font-size: 0.8rem; font-weight: 600; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.04em; }
-        .pb-field input { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 11px 14px; color: var(--color-text-primary); font-size: 1rem; outline: none; }
-        .pb-field input:focus { border-color: #0AFF9D; }
+        .pb-field input { background: rgba(15,23,42,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 11px 14px; color: var(--color-text-primary); font-size: 1rem; outline: none; }
+        .pb-field input:focus { border-color: #2563EB; }
         .pb-hint { font-size: 0.72rem; color: var(--color-text-muted); }
         .pb-toggle { display: flex; gap: 0.5rem; }
         .pb-toggle button { flex: 1; padding: 0.6rem; border-radius: 10px; border: 1px solid var(--color-border); background: transparent; color: var(--color-text-secondary); cursor: pointer; font-size: 0.85rem; font-family: inherit; }
         .pb-toggle button.active { background: var(--color-mint); color: #000; border-color: var(--color-mint); font-weight: 700; }
         .pb-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 1.5rem; }
-        .pb-metric { background: rgba(10,255,157,0.05); border: 1px solid rgba(10,255,157,0.15); border-radius: 12px; padding: 1rem; text-align: center; }
-        .pb-metric__v { display: block; font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; color: #0AFF9D; }
+        .pb-metric { background: rgba(37,99,235,0.05); border: 1px solid rgba(37,99,235,0.15); border-radius: 12px; padding: 1rem; text-align: center; }
+        .pb-metric__v { display: block; font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; color: #2563EB; }
         .pb-metric__l { font-size: 0.7rem; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.04em; }
         .pb-split__head { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-secondary); margin-bottom: 0.9rem; }
         .pb-split__row { margin-bottom: 0.9rem; }
@@ -227,18 +227,18 @@ export default function PpcBudgetClient() {
         .pb-csv { width: 100%; margin-top: 0.5rem; }
         .pb-disc { font-size: 0.72rem; color: var(--color-text-muted); text-align: center; margin: 0.75rem 0 0; }
         .pb-lead { margin-top: 2.5rem; }
-        .pb-lead__card { background: rgba(123,47,255,0.06); border: 1px solid rgba(123,47,255,0.2); border-radius: 20px; padding: 2.25rem; max-width: 680px; margin: 0 auto; text-align: center; }
+        .pb-lead__card { background: rgba(67,56,202,0.06); border: 1px solid rgba(67,56,202,0.2); border-radius: 20px; padding: 2.25rem; max-width: 680px; margin: 0 auto; text-align: center; }
         .pb-lead__card h2 { font-size: clamp(1.3rem, 2.5vw, 1.7rem); margin: 0 0 0.6rem; }
         .pb-lead__card p { color: var(--color-text-secondary); line-height: 1.6; }
         .pb-form { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; margin-top: 1.25rem; }
         .pb-form input { flex: 1; min-width: 200px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 12px 14px; color: var(--color-text-primary); font-size: 0.92rem; outline: none; }
-        .pb-form input:focus { border-color: #7B2FFF; }
+        .pb-form input:focus { border-color: #4338CA; }
         .pb-form button { white-space: nowrap; }
-        .pb-error { color: #FF3CAC; font-size: 0.85rem; margin-top: 0.5rem; }
+        .pb-error { color: #7C3AED; font-size: 0.85rem; margin-top: 0.5rem; }
         .pb-note { font-size: 0.75rem; color: var(--color-text-muted); margin-top: 0.9rem; }
-        .pb-note a { color: #0AFF9D; }
+        .pb-note a { color: #2563EB; }
         .pb-success__icon { font-size: 3rem; }
-        .pb-success h3 { font-size: 1.4rem; margin: 0.75rem 0; color: #0AFF9D; }
+        .pb-success h3 { font-size: 1.4rem; margin: 0.75rem 0; color: #2563EB; }
       `}</style>
     </main>
   );

@@ -89,7 +89,7 @@ export default function CheckoutSuccessClient() {
         .cs-inner h1 { font-size: clamp(1.6rem, 3vw, 2.3rem); margin: 1.25rem 0 0.75rem; }
         .cs-inner p { color: var(--color-text-secondary); line-height: 1.7; }
         .cs-icon { font-size: 3.5rem; }
-        .cs-spinner { width: 44px; height: 44px; margin: 0 auto; border: 4px solid rgba(10,255,157,0.15); border-top-color: #0AFF9D; border-radius: 50%; animation: cs-spin 0.9s linear infinite; }
+        .cs-spinner { width: 44px; height: 44px; margin: 0 auto; border: 4px solid rgba(37,99,235,0.15); border-top-color: #2563EB; border-radius: 50%; animation: cs-spin 0.9s linear infinite; }
         @keyframes cs-spin { to { transform: rotate(360deg); } }
         .cs-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
       `}</style>

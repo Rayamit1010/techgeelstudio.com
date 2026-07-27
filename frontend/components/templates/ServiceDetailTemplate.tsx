@@ -667,7 +667,7 @@ export default function ServiceDetailTemplate({
         .sdt-orb--2 {
           width: 380px; height: 380px;
           bottom: -100px; left: 5%;
-          background: rgba(123,47,255,0.1);
+          background: rgba(67,56,202,0.1);
           animation: sdt-orb2 18s ease-in-out infinite;
         }
         .sdt-orb--3 {

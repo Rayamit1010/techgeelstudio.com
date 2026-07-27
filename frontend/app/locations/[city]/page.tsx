@@ -117,13 +117,13 @@ export default async function LocationPage({ params }: Props) {
   };
 
   const regionColors: Record<string, string> = {
-    india: "#0AFF9D",
-    "middle-east": "#7B2FFF",
-    "usa-canada": "#FF3CAC",
-    europe: "#0AFF9D",
-    "asia-pacific": "#7B2FFF",
+    india: "#2563EB",
+    "middle-east": "#4338CA",
+    "usa-canada": "#7C3AED",
+    europe: "#2563EB",
+    "asia-pacific": "#4338CA",
   };
-  const accentColor = regionColors[data.region] || "#0AFF9D";
+  const accentColor = regionColors[data.region] || "#2563EB";
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -552,7 +552,7 @@ export default async function LocationPage({ params }: Props) {
             {/* Testimonial */}
             <div
               style={{
-                background: `linear-gradient(135deg, ${accentColor}08, rgba(123,47,255,0.05))`,
+                background: `linear-gradient(135deg, ${accentColor}08, rgba(67,56,202,0.05))`,
                 border: `1px solid ${accentColor}20`,
                 borderRadius: "var(--radius-xl)",
                 padding: "2.5rem",

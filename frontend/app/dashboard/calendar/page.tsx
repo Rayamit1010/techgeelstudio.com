@@ -21,9 +21,9 @@ interface CalEvent {
 
 // ─── Config ──────────────────────────────────────────────────────────────────
 const TYPE_CFG: Record<EventType, { color: string; bg: string; label: string; icon: string }> = {
-  blog:   { color: "#0AFF9D", bg: "rgba(10,255,157,0.15)",  label: "Blog",   icon: "📝" },
-  email:  { color: "#7B2FFF", bg: "rgba(123,47,255,0.15)", label: "Email",  icon: "📧" },
-  social: { color: "#FF3CAC", bg: "rgba(255,60,172,0.15)", label: "Social", icon: "📣" },
+  blog:   { color: "#2563EB", bg: "rgba(37,99,235,0.15)",  label: "Blog",   icon: "📝" },
+  email:  { color: "#4338CA", bg: "rgba(67,56,202,0.15)", label: "Email",  icon: "📧" },
+  social: { color: "#7C3AED", bg: "rgba(124,58,237,0.15)", label: "Social", icon: "📣" },
   lead:   { color: "#FFB800", bg: "rgba(255,184,0,0.15)",  label: "Lead",   icon: "👤" },
 };
 
@@ -308,7 +308,7 @@ export default function CalendarPage() {
       {/* Toast */}
       {toast && (
         <div className="cal-toast">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0AFF9D" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg>
           {toast}
         </div>
       )}
@@ -419,7 +419,7 @@ export default function CalendarPage() {
           position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 1100;
           display: flex; align-items: center; gap: 0.5rem;
           padding: 0.7rem 1.25rem; border-radius: 10px;
-          background: rgba(10,255,157,0.12); border: 1px solid rgba(10,255,157,0.3);
+          background: rgba(37,99,235,0.12); border: 1px solid rgba(37,99,235,0.3);
           color: var(--color-text-primary); font-size: 0.875rem;
           backdrop-filter: blur(12px); animation: cal-fadein 0.25s ease;
         }
@@ -454,14 +454,14 @@ export default function CalendarPage() {
           background: none; border: 1px solid var(--color-border);
           color: var(--color-text-secondary); cursor: pointer; transition: all 0.2s;
         }
-        .cal-nav__btn:hover { border-color: rgba(10,255,157,0.4); color: #0AFF9D; }
+        .cal-nav__btn:hover { border-color: rgba(37,99,235,0.4); color: #2563EB; }
         .cal-nav__label { font-size: 0.975rem; font-weight: 700; color: var(--color-text-primary); min-width: 180px; text-align: center; letter-spacing: -0.01em; }
         .cal-nav__today {
           font-size: 0.75rem; font-weight: 600; padding: 5px 12px;
           border-radius: 100px; border: 1px solid var(--color-border);
           background: none; color: var(--color-text-secondary); cursor: pointer; transition: all 0.2s;
         }
-        .cal-nav__today:hover { border-color: rgba(10,255,157,0.4); color: #0AFF9D; }
+        .cal-nav__today:hover { border-color: rgba(37,99,235,0.4); color: #2563EB; }
 
         .cal-filters { display: flex; gap: 0.5rem; flex-wrap: wrap; flex: 1; justify-content: center; }
         .cal-chip {
@@ -479,14 +479,14 @@ export default function CalendarPage() {
           padding: 6px 14px; font-size: 0.78rem; font-weight: 600;
           background: none; border: none; color: var(--color-text-muted); cursor: pointer; transition: all 0.2s;
         }
-        .cal-vbtn--on { background: rgba(10,255,157,0.1); color: #0AFF9D; }
+        .cal-vbtn--on { background: rgba(37,99,235,0.1); color: #2563EB; }
         .cal-add-btn {
           display: flex; align-items: center; gap: 5px;
           font-size: 0.78rem; font-weight: 700; padding: 7px 14px;
-          background: rgba(10,255,157,0.1); border: 1px solid rgba(10,255,157,0.3);
-          border-radius: 10px; color: #0AFF9D; text-decoration: none; transition: all 0.2s;
+          background: rgba(37,99,235,0.1); border: 1px solid rgba(37,99,235,0.3);
+          border-radius: 10px; color: #2563EB; text-decoration: none; transition: all 0.2s;
         }
-        .cal-add-btn:hover { background: rgba(10,255,157,0.18); }
+        .cal-add-btn:hover { background: rgba(37,99,235,0.18); }
 
         /* Grid wrapper */
         .cal-grid-wrap {
@@ -523,7 +523,7 @@ export default function CalendarPage() {
         }
         .cal-spinner {
           width: 20px; height: 20px; border-radius: 50%;
-          border: 2px solid rgba(10,255,157,0.2); border-top-color: #0AFF9D;
+          border: 2px solid rgba(37,99,235,0.2); border-top-color: #2563EB;
           animation: cal-spin 0.8s linear infinite;
         }
         @keyframes cal-spin { to { transform: rotate(360deg); } }
@@ -539,9 +539,9 @@ export default function CalendarPage() {
         .cal-cell:nth-child(7n) { border-right: none; }
         .cal-cell:hover { background: rgba(255,255,255,0.02); }
         .cal-cell--out { opacity: 0.35; }
-        .cal-cell--today { background: rgba(10,255,157,0.04); }
+        .cal-cell--today { background: rgba(37,99,235,0.04); }
         .cal-cell--today .cal-cell__day {
-          background: #0AFF9D; color: #050510 !important;
+          background: #2563EB; color: #F8F9FA !important;
           width: 24px; height: 24px; border-radius: 50%;
           display: flex; align-items: center; justify-content: center;
           font-weight: 800;
@@ -572,7 +572,7 @@ export default function CalendarPage() {
           background: none; border: none; cursor: pointer; padding: 1px 5px;
           transition: color 0.15s; text-align: left;
         }
-        .cal-ev-more:hover { color: #0AFF9D; }
+        .cal-ev-more:hover { color: #2563EB; }
 
         /* Event detail panel */
         .cal-panel {
@@ -625,7 +625,7 @@ export default function CalendarPage() {
         }
         .cal-legend__item { display: flex; align-items: center; gap: 6px; }
         .cal-legend__dot { width: 8px; height: 8px; border-radius: 50%; }
-        .cal-legend__dot--today { background: #0AFF9D; }
+        .cal-legend__dot--today { background: #2563EB; }
         .cal-legend__sep { width: 1px; height: 14px; background: var(--color-border); margin: 0 0.25rem; }
         .cal-legend__hint { color: var(--color-text-muted); font-size: 0.7rem; font-style: italic; margin-left: auto; }
 

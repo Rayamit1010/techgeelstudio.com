@@ -50,7 +50,7 @@ export default function EmailMarketingPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <ServiceDetailTemplate
         hideSchemas={true}
-        color="#FF3CAC"
+        color="#7C3AED"
         badge="Email Marketing"
         title="Email That Gets"
         titleHighlight="Opened, Clicked, Converted."

@@ -159,7 +159,7 @@ export default function QuickLinksSection() {
             style={{
               width: 3,
               height: 20,
-              background: "linear-gradient(180deg, #0AFF9D, #7B2FFF)",
+              background: "linear-gradient(180deg, #2563EB, #4338CA)",
               borderRadius: 2,
               flexShrink: 0,
             }}
@@ -194,10 +194,10 @@ export default function QuickLinksSection() {
                 padding: "7px 16px",
                 borderRadius: "var(--radius-sm)",
                 border: active === i
-                  ? "1px solid rgba(10,255,157,0.5)"
+                  ? "1px solid rgba(37,99,235,0.5)"
                   : "1px solid var(--color-border)",
                 background: active === i
-                  ? "rgba(10,255,157,0.08)"
+                  ? "rgba(37,99,235,0.08)"
                   : "transparent",
                 color: active === i
                   ? "var(--color-primary)"
@@ -213,7 +213,7 @@ export default function QuickLinksSection() {
               onMouseEnter={(e) => {
                 if (active !== i) {
                   (e.currentTarget as HTMLButtonElement).style.borderColor =
-                    "rgba(123,47,255,0.5)";
+                    "rgba(67,56,202,0.5)";
                   (e.currentTarget as HTMLButtonElement).style.color =
                     "var(--color-text-primary)";
                 }
@@ -237,7 +237,7 @@ export default function QuickLinksSection() {
           style={{
             height: 1,
             background:
-              "linear-gradient(90deg, rgba(10,255,157,0.3), rgba(123,47,255,0.2), transparent)",
+              "linear-gradient(90deg, rgba(37,99,235,0.3), rgba(67,56,202,0.2), transparent)",
             marginBottom: 20,
           }}
         />
@@ -269,7 +269,7 @@ export default function QuickLinksSection() {
               {i < tabs[active].links.length - 1 && (
                 <span
                   style={{
-                    color: "rgba(123,47,255,0.4)",
+                    color: "rgba(67,56,202,0.4)",
                     margin: "0 10px",
                     fontSize: "0.7rem",
                     userSelect: "none",

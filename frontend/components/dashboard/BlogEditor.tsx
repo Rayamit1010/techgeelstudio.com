@@ -549,7 +549,7 @@ export default function BlogEditor({ mode, initialData, onSuccess }: BlogEditorP
               <div className="form-group">
                 <label>
                   Meta Title
-                  <span className="char-count-inline" style={{ color: form.meta_title.length > 60 ? "#FF3CAC" : undefined }}>
+                  <span className="char-count-inline" style={{ color: form.meta_title.length > 60 ? "#7C3AED" : undefined }}>
                     {form.meta_title.length}/60
                   </span>
                 </label>
@@ -558,7 +558,7 @@ export default function BlogEditor({ mode, initialData, onSuccess }: BlogEditorP
               <div className="form-group">
                 <label>
                   Meta Description
-                  <span className="char-count-inline" style={{ color: form.meta_description.length > 160 ? "#FF3CAC" : undefined }}>
+                  <span className="char-count-inline" style={{ color: form.meta_description.length > 160 ? "#7C3AED" : undefined }}>
                     {form.meta_description.length}/160
                   </span>
                 </label>
@@ -584,7 +584,7 @@ export default function BlogEditor({ mode, initialData, onSuccess }: BlogEditorP
                   <span className="be-stat__label">Characters</span>
                 </div>
                 <div className="be-stat">
-                  <span className="be-stat__val" style={{ color: wordCount >= 800 ? "#0AFF9D" : "#FF3CAC" }}>
+                  <span className="be-stat__val" style={{ color: wordCount >= 800 ? "#2563EB" : "#7C3AED" }}>
                     {wordCount >= 800 ? "✓" : `${800 - wordCount}`}
                   </span>
                   <span className="be-stat__label">{wordCount >= 800 ? "SEO Ready" : "More for SEO"}</span>
@@ -605,8 +605,8 @@ export default function BlogEditor({ mode, initialData, onSuccess }: BlogEditorP
         .be-header-left { display:flex; align-items:center; gap:0.875rem; }
         .be-page-title { font-size:1.4rem; font-weight:800; margin:0; }
         .save-pill { font-size:0.75rem; font-weight:700; padding:0.2rem 0.6rem; border-radius:100px; }
-        .save-pill--ok { background:rgba(10,255,157,0.15); color:#0AFF9D; }
-        .save-pill--err { background:rgba(255,60,172,0.15); color:#FF3CAC; }
+        .save-pill--ok { background:rgba(37,99,235,0.15); color:#2563EB; }
+        .save-pill--err { background:rgba(124,58,237,0.15); color:#7C3AED; }
         .be-header-actions { display:flex; align-items:center; gap:0.625rem; flex-wrap:wrap; }
         .be-tab-toggle {
           display:flex; background:var(--color-bg-card); border:1px solid var(--color-border);
@@ -617,7 +617,7 @@ export default function BlogEditor({ mode, initialData, onSuccess }: BlogEditorP
 
         /* ── Preview ── */
         .be-preview-wrap { padding:3rem; max-width:860px; margin:0 auto; }
-        .be-preview-badge { display:inline-block; font-size:0.7rem; font-weight:700; color:var(--color-mint); background:rgba(10,255,157,0.1); border:1px solid rgba(10,255,157,0.25); border-radius:100px; padding:0.2rem 0.6rem; margin-bottom:1.5rem; }
+        .be-preview-badge { display:inline-block; font-size:0.7rem; font-weight:700; color:var(--color-mint); background:rgba(37,99,235,0.1); border:1px solid rgba(37,99,235,0.25); border-radius:100px; padding:0.2rem 0.6rem; margin-bottom:1.5rem; }
         .be-preview-hero-img { border-radius:var(--radius-xl); overflow:hidden; margin-bottom:2rem; max-height:400px; }
         .be-preview-hero-img img { width:100%; height:100%; object-fit:cover; }
         .be-preview-title { font-size:clamp(1.5rem,3vw,2.5rem); font-weight:800; margin-bottom:1rem; }
@@ -629,7 +629,7 @@ export default function BlogEditor({ mode, initialData, onSuccess }: BlogEditorP
         .blog-post-content h3 { font-size:1.2rem; font-weight:700; color:var(--color-text-primary); margin:2rem 0 0.75rem; }
         .blog-post-content p { margin-bottom:1.5rem; }
         .blog-post-content ul, .blog-post-content ol { padding-left:1.5rem; margin-bottom:1.5rem; }
-        .blog-post-content blockquote { border-left:3px solid var(--color-mint); padding:1rem 1.5rem; margin:2rem 0; background:rgba(10,255,157,0.05); border-radius:0 var(--radius-md) var(--radius-md) 0; }
+        .blog-post-content blockquote { border-left:3px solid var(--color-mint); padding:1rem 1.5rem; margin:2rem 0; background:rgba(37,99,235,0.05); border-radius:0 var(--radius-md) var(--radius-md) 0; }
         .blog-post-content code { background:var(--color-bg-card); padding:0.2em 0.4em; border-radius:4px; font-family:var(--font-mono); font-size:0.875em; }
         .blog-post-content pre { background:var(--color-bg-card); border:1px solid var(--color-border); border-radius:var(--radius-md); padding:1.5rem; overflow-x:auto; margin:1.5rem 0; }
 
@@ -644,13 +644,13 @@ export default function BlogEditor({ mode, initialData, onSuccess }: BlogEditorP
           padding:2.5rem 2rem; text-align:center; cursor:pointer;
           transition:border-color 0.2s, background 0.2s; display:flex; flex-direction:column; align-items:center; gap:0.5rem;
         }
-        .fi-dropzone:hover, .fi-dropzone--active { border-color:var(--color-mint); background:rgba(10,255,157,0.04); }
+        .fi-dropzone:hover, .fi-dropzone--active { border-color:var(--color-mint); background:rgba(37,99,235,0.04); }
         .fi-dropzone--uploading { pointer-events:none; opacity:0.7; }
         .fi-upload-icon { font-size:2rem; }
         .fi-upload-text { font-size:0.875rem; color:var(--color-text-secondary); margin:0; }
         .fi-upload-text span { color:var(--color-mint); font-weight:600; }
         .fi-upload-hint { font-size:0.75rem; color:var(--color-text-muted); margin:0; }
-        .fi-spinner { width:28px; height:28px; border:3px solid rgba(10,255,157,0.2); border-top-color:var(--color-mint); border-radius:50%; animation:spin 0.8s linear infinite; }
+        .fi-spinner { width:28px; height:28px; border:3px solid rgba(37,99,235,0.2); border-top-color:var(--color-mint); border-radius:50%; animation:spin 0.8s linear infinite; }
         @keyframes spin { to { transform:rotate(360deg); } }
         .fi-preview { position:relative; border-radius:var(--radius-xl); overflow:hidden; height:200px; }
         .fi-preview-img { width:100%; height:100%; object-fit:cover; }
@@ -658,14 +658,14 @@ export default function BlogEditor({ mode, initialData, onSuccess }: BlogEditorP
         .fi-preview:hover .fi-preview-overlay { opacity:1; }
         .fi-change-btn, .fi-remove-btn { padding:0.4rem 0.875rem; border-radius:var(--radius-md); font-size:0.8rem; font-weight:600; cursor:pointer; border:none; transition:opacity 0.2s; }
         .fi-change-btn { background:var(--color-mint); color:#000; }
-        .fi-remove-btn { background:rgba(255,60,172,0.8); color:#fff; }
+        .fi-remove-btn { background:rgba(124,58,237,0.8); color:#fff; }
         .fi-ai-btn {
           display:inline-flex; align-items:center; gap:0.375rem;
           padding:0.4rem 0.875rem; border-radius:var(--radius-md); font-size:0.8rem; font-weight:600;
-          cursor:pointer; border:1px solid rgba(10,255,157,0.5); background:rgba(10,255,157,0.12);
+          cursor:pointer; border:1px solid rgba(37,99,235,0.5); background:rgba(37,99,235,0.12);
           color:var(--color-mint); transition:all 0.2s; margin-top:0.625rem;
         }
-        .fi-ai-btn:hover:not(:disabled) { background:rgba(10,255,157,0.22); border-color:var(--color-mint); }
+        .fi-ai-btn:hover:not(:disabled) { background:rgba(37,99,235,0.22); border-color:var(--color-mint); }
         .fi-ai-btn:disabled { opacity:0.5; cursor:not-allowed; }
         .fi-ai-btn--overlay { margin-top:0; }
         .fi-spinner--sm { width:14px; height:14px; border-width:2px; display:inline-block; }
@@ -673,7 +673,7 @@ export default function BlogEditor({ mode, initialData, onSuccess }: BlogEditorP
         .fi-url-row { display:flex; gap:0.5rem; }
         .fi-url-input { flex:1; padding:0.5rem 0.75rem; background:var(--color-bg-card); border:1px solid var(--color-border); border-radius:var(--radius-md); color:var(--color-text-secondary); font-size:0.8rem; outline:none; }
         .fi-url-input:focus { border-color:var(--color-mint); }
-        .fi-error { font-size:0.75rem; color:#FF3CAC; margin:0; }
+        .fi-error { font-size:0.75rem; color:#7C3AED; margin:0; }
 
         /* ── Content area ── */
         .content-label-row { display:flex; justify-content:space-between; align-items:center; }
@@ -689,7 +689,7 @@ export default function BlogEditor({ mode, initialData, onSuccess }: BlogEditorP
         /* ── Form elements ── */
         .form-group { display:flex; flex-direction:column; gap:0.35rem; }
         .form-group label { font-size:0.75rem; font-weight:600; color:var(--color-text-secondary); display:flex; justify-content:space-between; align-items:center; }
-        .req { color:#FF3CAC; }
+        .req { color:#7C3AED; }
         .form-hint { font-size:0.7rem; font-weight:400; color:var(--color-text-muted); }
         .form-group input, .form-group select, .form-group textarea {
           padding:0.6rem 0.875rem; background:var(--color-bg-card); border:1px solid var(--color-border);
@@ -710,7 +710,7 @@ export default function BlogEditor({ mode, initialData, onSuccess }: BlogEditorP
         /* ── AI generator ── */
         .ai-generator { padding:1.25rem; }
         .ai-gen-header { display:flex; align-items:center; gap:0.75rem; margin-bottom:0.875rem; }
-        .ai-badge { font-size:0.78rem; font-weight:700; color:#0AFF9D; background:rgba(10,255,157,0.1); padding:0.25rem 0.75rem; border-radius:100px; }
+        .ai-badge { font-size:0.78rem; font-weight:700; color:#2563EB; background:rgba(37,99,235,0.1); padding:0.25rem 0.75rem; border-radius:100px; }
         .ai-model-badge { font-size:0.7rem; color:var(--color-text-muted); background:var(--color-bg); padding:0.2rem 0.6rem; border-radius:100px; border:1px solid var(--color-border); }
         .ai-gen-inputs { display:flex; gap:0.625rem; flex-wrap:wrap; }
         .ai-input { flex:1; min-width:150px; padding:0.6rem 0.875rem; background:var(--color-bg); border:1px solid var(--color-border); border-radius:var(--radius-md); color:var(--color-text-primary); font-size:0.875rem; outline:none; box-sizing:border-box; }
@@ -734,7 +734,7 @@ export default function BlogEditor({ mode, initialData, onSuccess }: BlogEditorP
 
         /* Misc */
         .dash-loading { display:flex; align-items:center; justify-content:center; min-height:50vh; }
-        .spinner { width:36px; height:36px; border:3px solid rgba(10,255,157,0.2); border-top-color:var(--color-mint); border-radius:50%; animation:spin 0.8s linear infinite; }
+        .spinner { width:36px; height:36px; border:3px solid rgba(37,99,235,0.2); border-top-color:var(--color-mint); border-radius:50%; animation:spin 0.8s linear infinite; }
 
         @media(max-width:1000px) {
           .be-layout { grid-template-columns:1fr; }

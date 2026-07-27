@@ -10,51 +10,51 @@ if (typeof window !== "undefined") {
 const stats = [
   {
     value: 90, suffix: " Days", prefix: "",
-    label: "First Results", color: "#0AFF9D",
+    label: "First Results", color: "#2563EB",
     icon: "🚀", desc: "Guaranteed roadmap delivery",
     barPct: 90,
-    gradient: "linear-gradient(135deg, rgba(10,255,157,0.18) 0%, rgba(10,255,157,0.04) 100%)",
-    glowColor: "rgba(10,255,157,0.25)",
+    gradient: "linear-gradient(135deg, rgba(37,99,235,0.18) 0%, rgba(37,99,235,0.04) 100%)",
+    glowColor: "rgba(37,99,235,0.25)",
   },
   {
     value: 14, suffix: "+", prefix: "",
-    label: "Services Offered", color: "#7B2FFF",
+    label: "Services Offered", color: "#4338CA",
     icon: "⚙️", desc: "SEO, Ads, Web, AI & more",
     barPct: 80,
-    gradient: "linear-gradient(135deg, rgba(123,47,255,0.18) 0%, rgba(123,47,255,0.04) 100%)",
-    glowColor: "rgba(123,47,255,0.25)",
+    gradient: "linear-gradient(135deg, rgba(67,56,202,0.18) 0%, rgba(67,56,202,0.04) 100%)",
+    glowColor: "rgba(67,56,202,0.25)",
   },
   {
     value: 16, suffix: "+", prefix: "",
-    label: "Cities in India", color: "#FF3CAC",
+    label: "Cities in India", color: "#7C3AED",
     icon: "📍", desc: "Mumbai, Delhi, Bangalore & more",
     barPct: 75,
-    gradient: "linear-gradient(135deg, rgba(255,60,172,0.18) 0%, rgba(255,60,172,0.04) 100%)",
-    glowColor: "rgba(255,60,172,0.25)",
+    gradient: "linear-gradient(135deg, rgba(124,58,237,0.18) 0%, rgba(124,58,237,0.04) 100%)",
+    glowColor: "rgba(124,58,237,0.25)",
   },
   {
     value: 0, suffix: " Lock-in", prefix: "No", // displayed as "No Lock-in"
-    label: "Cancel Anytime", color: "#0AFF9D",
+    label: "Cancel Anytime", color: "#2563EB",
     icon: "🔓", desc: "Month-to-month contracts",
     barPct: 100,
-    gradient: "linear-gradient(135deg, rgba(10,255,157,0.18) 0%, rgba(10,255,157,0.04) 100%)",
-    glowColor: "rgba(10,255,157,0.25)",
+    gradient: "linear-gradient(135deg, rgba(37,99,235,0.18) 0%, rgba(37,99,235,0.04) 100%)",
+    glowColor: "rgba(37,99,235,0.25)",
   },
   {
     value: 51, suffix: "+", prefix: "",
-    label: "Published Guides", color: "#7B2FFF",
+    label: "Published Guides", color: "#4338CA",
     icon: "📝", desc: "SEO & marketing content",
     barPct: 65,
-    gradient: "linear-gradient(135deg, rgba(123,47,255,0.18) 0%, rgba(123,47,255,0.04) 100%)",
-    glowColor: "rgba(123,47,255,0.25)",
+    gradient: "linear-gradient(135deg, rgba(67,56,202,0.18) 0%, rgba(67,56,202,0.04) 100%)",
+    glowColor: "rgba(67,56,202,0.25)",
   },
   {
     value: 24, suffix: "h", prefix: "",
-    label: "Response Time", color: "#FF3CAC",
+    label: "Response Time", color: "#7C3AED",
     icon: "⚡", desc: "Avg. first reply time",
     barPct: 85,
-    gradient: "linear-gradient(135deg, rgba(255,60,172,0.18) 0%, rgba(255,60,172,0.04) 100%)",
-    glowColor: "rgba(255,60,172,0.25)",
+    gradient: "linear-gradient(135deg, rgba(124,58,237,0.18) 0%, rgba(124,58,237,0.04) 100%)",
+    glowColor: "rgba(124,58,237,0.25)",
   },
 ];
 
@@ -249,7 +249,7 @@ export default function StatsSection() {
         /* Faint dot grid */
         .stats-grid-bg {
           position: absolute; inset: 0; pointer-events: none;
-          background-image: radial-gradient(circle, rgba(123,47,255,0.08) 1px, transparent 1px);
+          background-image: radial-gradient(circle, rgba(67,56,202,0.08) 1px, transparent 1px);
           background-size: 40px 40px;
           mask-image: radial-gradient(ellipse 70% 80% at 50% 50%, black 10%, transparent 70%);
           -webkit-mask-image: radial-gradient(ellipse 70% 80% at 50% 50%, black 10%, transparent 70%);
@@ -260,7 +260,7 @@ export default function StatsSection() {
           width: 800px; height: 800px;
           top: 50%; left: 50%; transform: translate(-50%, -50%);
           border-radius: 50%; filter: blur(120px);
-          background: radial-gradient(circle, rgba(123,47,255,0.09) 0%, rgba(10,255,157,0.04) 50%, transparent 70%);
+          background: radial-gradient(circle, rgba(67,56,202,0.09) 0%, rgba(37,99,235,0.04) 50%, transparent 70%);
         }
 
         /* ── Header ───────────────────────────────────────────────── */
@@ -318,7 +318,7 @@ export default function StatsSection() {
         /* Glow border top */
         .sc-glow-border {
           position: absolute; top: 0; left: 0; right: 0; height: 2px;
-          background: var(--accent, #0AFF9D);
+          background: var(--accent, #2563EB);
           border-radius: 2px 2px 0 0;
           opacity: 0; transition: opacity 0.3s ease;
         }

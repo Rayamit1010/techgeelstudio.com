@@ -162,13 +162,13 @@ export default function ExitIntentPopup() {
             maxHeight: "90vh",
             overflow: "hidden",
             overflowY: "auto",
-            background: "#0D0D14",
-            border: "1px solid rgba(10, 255, 157, 0.22)",
+            background: "#FFFFFF",
+            border: "1px solid rgba(37, 99, 235, 0.22)",
             borderRadius: "20px",
             padding: "2.25rem 2rem",
-            boxShadow: "0 32px 64px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(10, 255, 157, 0.06)",
+            boxShadow: "0 32px 64px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(37, 99, 235, 0.06)",
             scrollbarWidth: "thin",
-            scrollbarColor: "rgba(10,255,157,0.2) transparent",
+            scrollbarColor: "rgba(37,99,235,0.2) transparent",
             position: "relative",
           }}
         >
@@ -217,7 +217,7 @@ export default function ExitIntentPopup() {
                   width: "260px",
                   height: "260px",
                   pointerEvents: "none",
-                  background: "radial-gradient(circle, rgba(10,255,157,0.13) 0%, transparent 65%)",
+                  background: "radial-gradient(circle, rgba(37,99,235,0.13) 0%, transparent 65%)",
                 }}
               />
 
@@ -226,9 +226,9 @@ export default function ExitIntentPopup() {
                   display: "inline-flex",
                   alignItems: "center",
                   gap: "0.4rem",
-                  background: "rgba(10,255,157,0.09)",
-                  border: "1px solid rgba(10,255,157,0.25)",
-                  color: "#0AFF9D",
+                  background: "rgba(37,99,235,0.09)",
+                  border: "1px solid rgba(37,99,235,0.25)",
+                  color: "#2563EB",
                   fontSize: "0.68rem",
                   fontWeight: 700,
                   padding: "0.28rem 0.75rem",
@@ -238,7 +238,7 @@ export default function ExitIntentPopup() {
                   marginBottom: "0.9rem",
                 }}
               >
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="#0AFF9D">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="#2563EB">
                   <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
                 </svg>
                 Free Consultation — No Commitment
@@ -256,7 +256,7 @@ export default function ExitIntentPopup() {
                 Let&apos;s Grow Your<br />
                 <span
                   style={{
-                    background: "linear-gradient(135deg, #0AFF9D 0%, #7B2FFF 100%)",
+                    background: "linear-gradient(135deg, #2563EB 0%, #4338CA 100%)",
                     WebkitBackgroundClip: "text",
                     WebkitTextFillColor: "transparent",
                     backgroundClip: "text",
@@ -279,7 +279,7 @@ export default function ExitIntentPopup() {
                 ].map((item) => (
                   <li key={item} style={{ display: "flex", alignItems: "flex-start", gap: "0.5rem", fontSize: "0.815rem", color: "rgba(255,255,255,0.72)", lineHeight: 1.45 }}>
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0, marginTop: "1px" }}>
-                      <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="#0AFF9D" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                      <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="#2563EB" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                     {item}
                   </li>
@@ -320,7 +320,7 @@ export default function ExitIntentPopup() {
                       outline: "none",
                       transition: "border-color 0.2s",
                     }}
-                    onFocus={(e) => (e.target.style.borderColor = "rgba(10,255,157,0.45)")}
+                    onFocus={(e) => (e.target.style.borderColor = "rgba(37,99,235,0.45)")}
                     onBlur={(e) => (e.target.style.borderColor = "rgba(255,255,255,0.11)")}
                   />
                 </div>
@@ -357,7 +357,7 @@ export default function ExitIntentPopup() {
                       outline: "none",
                       transition: "border-color 0.2s",
                     }}
-                    onFocus={(e) => (e.target.style.borderColor = "rgba(10,255,157,0.45)")}
+                    onFocus={(e) => (e.target.style.borderColor = "rgba(37,99,235,0.45)")}
                     onBlur={(e) => (e.target.style.borderColor = "rgba(255,255,255,0.11)")}
                   />
                 </div>
@@ -393,7 +393,7 @@ export default function ExitIntentPopup() {
                       outline: "none",
                       transition: "border-color 0.2s",
                     }}
-                    onFocus={(e) => (e.target.style.borderColor = "rgba(10,255,157,0.45)")}
+                    onFocus={(e) => (e.target.style.borderColor = "rgba(37,99,235,0.45)")}
                     onBlur={(e) => (e.target.style.borderColor = "rgba(255,255,255,0.11)")}
                   />
                 </div>
@@ -433,7 +433,7 @@ export default function ExitIntentPopup() {
                       backgroundPosition: "right 0.9rem center",
                       paddingRight: "2.2rem",
                     }}
-                    onFocus={(e) => (e.currentTarget.style.borderColor = "rgba(10,255,157,0.45)")}
+                    onFocus={(e) => (e.currentTarget.style.borderColor = "rgba(37,99,235,0.45)")}
                     onBlur={(e) => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.11)")}
                   >
                     <option value="">Select Service *</option>
@@ -446,7 +446,7 @@ export default function ExitIntentPopup() {
                 </div>
 
                 {error && (
-                  <div style={{ fontSize: "0.78rem", color: "#FF3CAC", background: "rgba(255,60,172,0.08)", border: "1px solid rgba(255,60,172,0.2)", padding: "0.45rem 0.75rem", borderRadius: "8px" }} role="alert">
+                  <div style={{ fontSize: "0.78rem", color: "#7C3AED", background: "rgba(124,58,237,0.08)", border: "1px solid rgba(124,58,237,0.2)", padding: "0.45rem 0.75rem", borderRadius: "8px" }} role="alert">
                     {error}
                   </div>
                 )}
@@ -456,7 +456,7 @@ export default function ExitIntentPopup() {
                   style={{
                     width: "100%",
                     padding: "0.9rem 1.5rem",
-                    background: "linear-gradient(135deg, #0AFF9D 0%, #0AE88A 100%)",
+                    background: "linear-gradient(135deg, #2563EB 0%, #0AE88A 100%)",
                     color: "#000",
                     fontWeight: 800,
                     fontSize: "0.92rem",
@@ -498,10 +498,10 @@ export default function ExitIntentPopup() {
             </>
           ) : (
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: "0.9rem", padding: "0.75rem 0" }}>
-              <div style={{ width: "76px", height: "76px", borderRadius: "50%", background: "rgba(10,255,157,0.1)", border: "1px solid rgba(10,255,157,0.25)", display: "flex", alignItems: "center", justifyContent: "center" }} aria-hidden="true">
+              <div style={{ width: "76px", height: "76px", borderRadius: "50%", background: "rgba(37,99,235,0.1)", border: "1px solid rgba(37,99,235,0.25)", display: "flex", alignItems: "center", justifyContent: "center" }} aria-hidden="true">
                 <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
-                  <circle cx="12" cy="12" r="10" fill="#0AFF9D" fillOpacity="0.18" />
-                  <path d="M9 12l2 2 4-4" stroke="#0AFF9D" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                  <circle cx="12" cy="12" r="10" fill="#2563EB" fillOpacity="0.18" />
+                  <path d="M9 12l2 2 4-4" stroke="#2563EB" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </div>
               <h3 style={{ fontSize: "1.5rem", fontWeight: 800, color: "#fff", margin: 0 }}>Request Received! 🎉</h3>
@@ -513,7 +513,7 @@ export default function ExitIntentPopup() {
                 onClick={dismiss}
                 style={{
                   padding: "0.9rem 1.5rem",
-                  background: "linear-gradient(135deg, #0AFF9D 0%, #0AE88A 100%)",
+                  background: "linear-gradient(135deg, #2563EB 0%, #0AE88A 100%)",
                   color: "#000",
                   fontWeight: 800,
                   fontSize: "0.92rem",
@@ -536,7 +536,7 @@ export default function ExitIntentPopup() {
         }
         div::-webkit-scrollbar { width: 4px; }
         div::-webkit-scrollbar-track { background: transparent; }
-        div::-webkit-scrollbar-thumb { background: rgba(10,255,157,0.25); border-radius: 4px; }
+        div::-webkit-scrollbar-thumb { background: rgba(37,99,235,0.25); border-radius: 4px; }
       `}</style>
     </>
   );

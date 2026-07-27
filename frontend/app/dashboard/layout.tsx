@@ -443,7 +443,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         }
         .brand-icon-only {
           width: 36px; height: 36px; border-radius: var(--radius-md);
-          background: linear-gradient(135deg, rgba(10,255,157,0.2), rgba(123,47,255,0.2));
+          background: linear-gradient(135deg, rgba(37,99,235,0.2), rgba(67,56,202,0.2));
           display: flex; align-items: center; justify-content: center;
           color: var(--color-mint); font-weight: 800; font-size: 1rem;
           flex-shrink: 0; margin: 0 auto;
@@ -473,7 +473,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         }
         .dash-nav-item:hover { background: rgba(255,255,255,0.05); color: var(--color-text-primary); }
         .dash-nav-item.active {
-          background: rgba(10,255,157,0.1); color: var(--color-mint);
+          background: rgba(37,99,235,0.1); color: var(--color-mint);
           font-weight: 600;
         }
         .dash-nav-item.active::before {
@@ -495,9 +495,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         .dash-user { display: flex; align-items: center; gap: 0.65rem; flex: 1; min-width: 0; }
         .dash-user__avatar {
           width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
-          background: linear-gradient(135deg, rgba(10,255,157,0.3), rgba(123,47,255,0.3));
+          background: linear-gradient(135deg, rgba(37,99,235,0.3), rgba(67,56,202,0.3));
           color: var(--color-mint); display: flex; align-items: center; justify-content: center;
-          font-size: 0.68rem; font-weight: 800; border: 1px solid rgba(10,255,157,0.2);
+          font-size: 0.68rem; font-weight: 800; border: 1px solid rgba(37,99,235,0.2);
         }
         .dash-user__name { font-size: 0.78rem; font-weight: 600; color: var(--color-text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .dash-user__role { font-size: 0.62rem; color: var(--color-text-muted); text-transform: capitalize; margin-top: 0.05rem; }
@@ -559,7 +559,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         .notif-badge {
           position: absolute; top: -4px; right: -4px;
           width: 16px; height: 16px; border-radius: 50%;
-          background: #FF3CAC; color: #fff; font-size: 0.55rem; font-weight: 800;
+          background: #7C3AED; color: #fff; font-size: 0.55rem; font-weight: 800;
           display: flex; align-items: center; justify-content: center;
           border: 2px solid var(--color-bg-card);
         }
@@ -586,7 +586,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         }
         .notif-item:hover { background: rgba(255,255,255,0.03); }
         .notif-item:last-child { border-bottom: none; }
-        .notif-item.unread { background: rgba(10,255,157,0.03); }
+        .notif-item.unread { background: rgba(37,99,235,0.03); }
         .notif-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--color-mint); flex-shrink: 0; margin-top: 4px; }
         .notif-text { font-size: 0.78rem; color: var(--color-text-primary); line-height: 1.4; }
         .notif-time { font-size: 0.68rem; color: var(--color-text-muted); margin-top: 0.2rem; }
@@ -615,7 +615,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         /* ─── Spinner ─── */
         .spinner {
           width: 40px; height: 40px; border-radius: 50%;
-          border: 3px solid rgba(10,255,157,0.15); border-top-color: var(--color-mint);
+          border: 3px solid rgba(37,99,235,0.15); border-top-color: var(--color-mint);
           animation: spin 0.7s linear infinite;
         }
         @keyframes spin { to { transform: rotate(360deg); } }
@@ -663,17 +663,17 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         .bnav-item.bnav-fab {
           background: var(--color-mint); color: #000 !important;
           border-radius: 50%; width: 48px; height: 48px; margin-top: -12px;
-          padding: 0; justify-content: center; box-shadow: 0 4px 16px rgba(10,255,157,0.4);
+          padding: 0; justify-content: center; box-shadow: 0 4px 16px rgba(37,99,235,0.4);
         }
         .bnav-item.bnav-fab span { display: none; }
 
         /* ─── Light theme ─── */
         [data-dash-theme="light"] .dash-layout {
           --color-bg-dark: #F0F2F5; --color-bg-card: #FFFFFF; --color-bg: #EEEEF0;
-          --color-bg-glass: rgba(0,0,0,0.03); --color-text-primary: #1A1A2E;
+          --color-bg-glass: rgba(0,0,0,0.03); --color-text-primary: #F1F5F9;
           --color-text-secondary: #555577; --color-text-muted: #8888AA;
           --color-border: rgba(0,0,0,0.1); --color-mint: #059669;
-          --color-border-glow: rgba(5,150,105,0.3); background: #F0F2F5; color: #1A1A2E;
+          --color-border-glow: rgba(5,150,105,0.3); background: #F0F2F5; color: #F1F5F9;
         }
         [data-dash-theme="light"] .dash-sidebar { background: #FFFFFF; border-color: rgba(0,0,0,0.08); }
         [data-dash-theme="light"] .dash-topbar { background: #FFFFFF; border-color: rgba(0,0,0,0.08); }
@@ -690,8 +690,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         [data-dash-theme="light"] .dash-bottom-nav { background: rgba(255,255,255,0.95); border-color: rgba(0,0,0,0.1); }
         [data-dash-theme="light"] .bnav-fab { background: #059669 !important; }
         [data-dash-theme="light"] .card { background: #FFFFFF; border-color: rgba(0,0,0,0.08); }
-        [data-dash-theme="light"] .gradient-text-mint { background: linear-gradient(90deg, #059669, #7B2FFF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-        [data-dash-theme="light"] input, [data-dash-theme="light"] select, [data-dash-theme="light"] textarea { background: #F5F5F7 !important; border-color: rgba(0,0,0,0.12) !important; color: #1A1A2E !important; }
+        [data-dash-theme="light"] .gradient-text-mint { background: linear-gradient(90deg, #059669, #4338CA); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        [data-dash-theme="light"] input, [data-dash-theme="light"] select, [data-dash-theme="light"] textarea { background: #F5F5F7 !important; border-color: rgba(0,0,0,0.12) !important; color: #F1F5F9 !important; }
         [data-dash-theme="light"] input:focus, [data-dash-theme="light"] select:focus, [data-dash-theme="light"] textarea:focus { border-color: #059669 !important; }
         [data-dash-theme="light"] .tte-wrap { background: #FFFFFF; border-color: rgba(0,0,0,0.12); }
         [data-dash-theme="light"] .tte-editor-area { background: #FFFFFF; }
@@ -699,7 +699,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         [data-dash-theme="light"] .tte-toolbar-btn { background: #FFFFFF; border-color: rgba(0,0,0,0.12); color: #555577; }
         [data-dash-theme="light"] .tte-toolbar-btn:hover:not(:disabled) { border-color: #059669; color: #059669; }
         [data-dash-theme="light"] .tte-toolbar-btn--active { background: rgba(5,150,105,0.1); border-color: #059669; color: #059669; }
-        [data-dash-theme="light"] .btn-primary { background: linear-gradient(135deg, #059669, #7B2FFF); }
+        [data-dash-theme="light"] .btn-primary { background: linear-gradient(135deg, #059669, #4338CA); }
         [data-dash-theme="light"] .spinner { border-color: rgba(5,150,105,0.2); border-top-color: #059669; }
 
         /* Search button */
@@ -712,8 +712,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           font-size: 0.78rem;
         }
         .dash-search-btn:hover {
-          border-color: rgba(10,255,157,0.4); color: var(--color-text-primary);
-          background: rgba(10,255,157,0.04);
+          border-color: rgba(37,99,235,0.4); color: var(--color-text-primary);
+          background: rgba(37,99,235,0.04);
         }
         .dash-search-label { font-size: 0.78rem; }
         .dash-search-kbd {

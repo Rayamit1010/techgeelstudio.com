@@ -190,7 +190,7 @@ export default async function IndustryPage({ params }: Props) {
       {/* ─── MARKET INSIGHT ────────────────────────────────────────────────── */}
       <section style={{ background: "var(--color-bg-dark)", padding: "clamp(40px,6vw,60px) 0" }}>
         <div className="container">
-          <div style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "1.5rem", alignItems: "center", maxWidth: 920, padding: "1.75rem", borderRadius: "var(--radius-xl)", border: `1px solid ${accent}20`, background: `linear-gradient(135deg, ${accent}08, rgba(123,47,255,0.04))` }}>
+          <div style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "1.5rem", alignItems: "center", maxWidth: 920, padding: "1.75rem", borderRadius: "var(--radius-xl)", border: `1px solid ${accent}20`, background: `linear-gradient(135deg, ${accent}08, rgba(67,56,202,0.04))` }}>
             <div style={{ width: 48, height: 48, borderRadius: 12, background: `${accent}15`, border: `1px solid ${accent}30`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.5rem", flexShrink: 0 }}>📊</div>
             <div>
               <div style={{ fontSize: "0.72rem", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: accent, marginBottom: "0.5rem" }}>{data.name} Market Insight</div>
@@ -220,7 +220,7 @@ export default async function IndustryPage({ params }: Props) {
               </div>
             </div>
 
-            <div style={{ background: `linear-gradient(135deg, ${accent}08, rgba(123,47,255,0.05))`, border: `1px solid ${accent}20`, borderRadius: "var(--radius-xl)", padding: "2.5rem" }}>
+            <div style={{ background: `linear-gradient(135deg, ${accent}08, rgba(67,56,202,0.05))`, border: `1px solid ${accent}20`, borderRadius: "var(--radius-xl)", padding: "2.5rem" }}>
               <div style={{ fontSize: "3rem", color: accent, lineHeight: 1, marginBottom: "1rem", opacity: 0.6 }}>&ldquo;</div>
               <p style={{ fontSize: "1.05rem", lineHeight: 1.7, color: "var(--color-text-primary)", fontStyle: "italic", marginBottom: "1.5rem" }}>{data.testimonial.quote}</p>
               <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>

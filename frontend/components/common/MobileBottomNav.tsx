@@ -117,7 +117,7 @@ export default function MobileBottomNav() {
             z-index: 9990;
             height: 64px;
             background: rgba(5, 5, 16, 0.97);
-            border-top: 1px solid rgba(123, 47, 255, 0.2);
+            border-top: 1px solid rgba(67, 56, 202, 0.2);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             padding: 0 8px;
@@ -145,7 +145,7 @@ export default function MobileBottomNav() {
         }
         .mob-nav__item:hover,
         .mob-nav__item--active {
-          color: #0AFF9D;
+          color: #2563EB;
         }
         .mob-nav__item--active .mob-nav__icon {
           position: relative;
@@ -159,7 +159,7 @@ export default function MobileBottomNav() {
           width: 4px;
           height: 4px;
           border-radius: 50%;
-          background: #0AFF9D;
+          background: #2563EB;
         }
         .mob-nav__icon {
           position: relative;
@@ -178,7 +178,7 @@ export default function MobileBottomNav() {
           gap: 3px;
           flex: 1;
           padding: 6px 4px;
-          background: linear-gradient(135deg, #7B2FFF, #0AFF9D);
+          background: linear-gradient(135deg, #4338CA, #2563EB);
           border: none;
           border-radius: 16px;
           color: #fff;
@@ -186,19 +186,19 @@ export default function MobileBottomNav() {
           max-width: 64px;
           height: 52px;
           margin-bottom: 6px;
-          box-shadow: 0 4px 20px rgba(123, 47, 255, 0.5);
+          box-shadow: 0 4px 20px rgba(67, 56, 202, 0.5);
           transition: transform 0.15s ease, box-shadow 0.15s ease;
           overflow: hidden;
         }
         .mob-nav__cta:active {
           transform: scale(0.94);
-          box-shadow: 0 2px 12px rgba(123, 47, 255, 0.4);
+          box-shadow: 0 2px 12px rgba(67, 56, 202, 0.4);
         }
         .mob-nav__cta-ring {
           position: absolute;
           inset: -2px;
           border-radius: inherit;
-          background: linear-gradient(135deg, #7B2FFF, #0AFF9D);
+          background: linear-gradient(135deg, #4338CA, #2563EB);
           opacity: 0;
           animation: cta-pulse-ring 2.5s ease-out infinite;
         }

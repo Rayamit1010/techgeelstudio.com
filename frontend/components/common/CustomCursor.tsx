@@ -66,7 +66,7 @@ export default function CustomCursor() {
           position: fixed;
           top: 0; left: 0;
           width: 8px; height: 8px;
-          background: #0AFF9D;
+          background: #2563EB;
           border-radius: 50%;
           pointer-events: none;
           z-index: 99999;
@@ -77,7 +77,7 @@ export default function CustomCursor() {
           position: fixed;
           top: 0; left: 0;
           width: 40px; height: 40px;
-          border: 2px solid rgba(10,255,157,0.6);
+          border: 2px solid rgba(37,99,235,0.6);
           border-radius: 50%;
           pointer-events: none;
           z-index: 99998;
@@ -86,13 +86,13 @@ export default function CustomCursor() {
         }
         .cursor-ring--link {
           width: 56px; height: 56px;
-          border-color: rgba(10,255,157,0.9);
-          background: rgba(10,255,157,0.05);
+          border-color: rgba(37,99,235,0.9);
+          background: rgba(37,99,235,0.05);
         }
         .cursor-ring--view {
           width: 72px; height: 72px;
-          border-color: rgba(123,47,255,0.8);
-          background: rgba(123,47,255,0.08);
+          border-color: rgba(67,56,202,0.8);
+          background: rgba(67,56,202,0.08);
         }
         .cursor-ring--view::after {
           content: 'View';
@@ -101,7 +101,7 @@ export default function CustomCursor() {
           display: flex;
           align-items: center;
           justify-content: center;
-          color: #F0F0FF;
+          color: #0F172A;
           font-size: 11px;
           font-weight: 600;
           letter-spacing: 0.05em;

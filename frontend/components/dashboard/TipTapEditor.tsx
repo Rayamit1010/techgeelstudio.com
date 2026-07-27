@@ -238,7 +238,7 @@ export default function TipTapEditor({ content, onChange, placeholder }: TipTapE
           border: 1px solid var(--color-border);
           border-radius: var(--radius-md);
           overflow: hidden;
-          background: #0D0D1F;
+          background: #FFFFFF;
         }
 
         /* ── Toolbar (matches content-toolbar style from BlogEditor) ── */
@@ -270,13 +270,13 @@ export default function TipTapEditor({ content, onChange, placeholder }: TipTapE
           line-height: 1;
         }
         .tte-toolbar-btn:hover:not(:disabled) {
-          border-color: #0AFF9D;
-          color: #0AFF9D;
+          border-color: #2563EB;
+          color: #2563EB;
         }
         .tte-toolbar-btn--active {
-          background: rgba(10, 255, 157, 0.15);
-          border-color: #0AFF9D;
-          color: #0AFF9D;
+          background: rgba(37, 99, 235, 0.15);
+          border-color: #2563EB;
+          color: #2563EB;
         }
         .tte-toolbar-btn:disabled {
           opacity: 0.35;
@@ -296,7 +296,7 @@ export default function TipTapEditor({ content, onChange, placeholder }: TipTapE
         /* ── Editor area ── */
         .tte-editor-area {
           min-height: 420px;
-          background: #0D0D1F;
+          background: #FFFFFF;
           cursor: text;
         }
         .tte-editor-area .tiptap {
@@ -333,7 +333,7 @@ export default function TipTapEditor({ content, onChange, placeholder }: TipTapE
           color: var(--color-text-primary);
           margin: 2rem 0 0.75rem;
           padding-bottom: 0.4rem;
-          border-bottom: 1px solid rgba(10, 255, 157, 0.15);
+          border-bottom: 1px solid rgba(37, 99, 235, 0.15);
         }
         .tte-editor-area .tiptap h3 {
           font-size: 1.2rem;
@@ -345,17 +345,17 @@ export default function TipTapEditor({ content, onChange, placeholder }: TipTapE
         /* Links */
         .tte-editor-area .tiptap a,
         .tte-editor-area .tiptap .tte-link {
-          color: #7B2FFF;
+          color: #4338CA;
           text-decoration: underline;
-          text-decoration-color: rgba(123, 47, 255, 0.4);
+          text-decoration-color: rgba(67, 56, 202, 0.4);
           text-underline-offset: 2px;
           cursor: pointer;
           transition: color 0.15s;
         }
         .tte-editor-area .tiptap a:hover,
         .tte-editor-area .tiptap .tte-link:hover {
-          color: #0AFF9D;
-          text-decoration-color: rgba(10, 255, 157, 0.4);
+          color: #2563EB;
+          text-decoration-color: rgba(37, 99, 235, 0.4);
         }
 
         /* Lists */
@@ -379,10 +379,10 @@ export default function TipTapEditor({ content, onChange, placeholder }: TipTapE
         /* Blockquote */
         .tte-editor-area .tiptap blockquote,
         .tte-editor-area .tiptap .tte-blockquote {
-          border-left: 3px solid #0AFF9D;
+          border-left: 3px solid #2563EB;
           padding: 0.75rem 1.25rem;
           margin: 1.25rem 0;
-          background: rgba(10, 255, 157, 0.05);
+          background: rgba(37, 99, 235, 0.05);
           border-radius: 0 var(--radius-md) var(--radius-md) 0;
           color: var(--color-text-secondary);
           font-style: italic;
@@ -390,8 +390,8 @@ export default function TipTapEditor({ content, onChange, placeholder }: TipTapE
 
         /* Code (inline) */
         .tte-editor-area .tiptap code {
-          background: rgba(123, 47, 255, 0.12);
-          border: 1px solid rgba(123, 47, 255, 0.2);
+          background: rgba(67, 56, 202, 0.12);
+          border: 1px solid rgba(67, 56, 202, 0.2);
           padding: 0.15em 0.4em;
           border-radius: 4px;
           font-family: var(--font-mono);
@@ -447,13 +447,13 @@ export default function TipTapEditor({ content, onChange, placeholder }: TipTapE
 
         /* Selection */
         .tte-editor-area .tiptap ::selection {
-          background: rgba(123, 47, 255, 0.3);
+          background: rgba(67, 56, 202, 0.3);
         }
 
         /* Focus ring on wrapper */
         .tte-wrap:focus-within {
-          border-color: #0AFF9D;
-          box-shadow: 0 0 0 1px rgba(10, 255, 157, 0.15);
+          border-color: #2563EB;
+          box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.15);
         }
       `}</style>
     </div>

@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 const locationGroups = [
   {
     region: "🇮🇳 India",
-    color: "#0AFF9D",
+    color: "#2563EB",
     cities: [
       { slug: "mumbai", name: "Mumbai", desc: "India's financial capital" },
       { slug: "delhi", name: "Delhi", desc: "India's business hub" },
@@ -40,14 +40,14 @@ const locationGroups = [
   },
   {
     region: "🌍 Middle East",
-    color: "#7B2FFF",
+    color: "#4338CA",
     cities: [
       { slug: "dubai", name: "Dubai", desc: "UAE's digital economy leader" },
     ],
   },
   {
     region: "🌎 USA & Canada",
-    color: "#FF3CAC",
+    color: "#7C3AED",
     cities: [
       { slug: "new-york", name: "New York", desc: "World's largest ad market" },
       { slug: "toronto", name: "Toronto", desc: "Canada's business capital" },
@@ -55,7 +55,7 @@ const locationGroups = [
   },
   {
     region: "🌍 Europe",
-    color: "#0AFF9D",
+    color: "#2563EB",
     cities: [
       { slug: "london", name: "London", desc: "Europe's digital hub" },
       { slug: "frankfurt", name: "Frankfurt", desc: "Germany's financial centre" },
@@ -63,7 +63,7 @@ const locationGroups = [
   },
   {
     region: "🌏 Asia Pacific",
-    color: "#7B2FFF",
+    color: "#4338CA",
     cities: [
       { slug: "singapore", name: "Singapore", desc: "ASEAN's tech gateway" },
       { slug: "sydney", name: "Sydney", desc: "Australia's digital capital" },
@@ -97,7 +97,7 @@ export default function LocationsPage() {
               { value: "AI", label: "Workflow Support" },
             ].map((stat) => (
               <div key={stat.label}>
-                <div style={{ fontSize: "1.75rem", fontWeight: 800, color: "#0AFF9D" }}>{stat.value}</div>
+                <div style={{ fontSize: "1.75rem", fontWeight: 800, color: "#2563EB" }}>{stat.value}</div>
                 <div style={{ fontSize: "0.8rem", color: "var(--color-text-secondary)" }}>{stat.label}</div>
               </div>
             ))}

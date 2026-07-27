@@ -49,7 +49,7 @@ export default function PpcServicePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <ServiceDetailTemplate
         hideSchemas={true}
-        color="#7B2FFF"
+        color="#4338CA"
         badge="PPC & Paid Ads"
         title="Every Ad Rupee,"
         titleHighlight="Engineered for ROI."

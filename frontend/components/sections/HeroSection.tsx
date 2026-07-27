@@ -7,15 +7,15 @@ import { trackExperimentClick } from "@/lib/analytics";
 
 const proofPoints = [
   {
-    value: "SEO + PPC", label: "Primary Channels", color: "#0AFF9D",
+    value: "SEO + PPC", label: "Primary Channels", color: "#2563EB",
     icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>,
   },
   {
-    value: "90 Days", label: "Roadmap Horizon", color: "#7B2FFF",
+    value: "90 Days", label: "Roadmap Horizon", color: "#4338CA",
     icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>,
   },
   {
-    value: "Weekly", label: "Reporting Cadence", color: "#FF3CAC",
+    value: "Weekly", label: "Reporting Cadence", color: "#7C3AED",
     icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>,
   },
   {
@@ -32,11 +32,11 @@ const typewriterPhrases = [
 ];
 
 const METRIC_CARDS = [
-  { label: "Search Audit",   value: "SEO",    sub: "Intent + technical gaps",   color: "#0AFF9D", icon: "📈", cls: "hv-card--tl" },
-  { label: "Content Review", value: "Briefs", sub: "Human-edited AI support",   color: "#7B2FFF", icon: "🤖", cls: "hv-card--tr" },
-  { label: "Ads Review",     value: "PPC",    sub: "Waste + tracking gaps",     color: "#FF3CAC", icon: "💰", cls: "hv-card--ml" },
-  { label: "Lead Quality",   value: "CRO",    sub: "Forms + follow-up",         color: "#0AFF9D", icon: "🎯", cls: "hv-card--mr" },
-  { label: "Performance",    value: "CWV",    sub: "Core Web Vitals",           color: "#7B2FFF", icon: "⚡", cls: "hv-card--bl" },
+  { label: "Search Audit",   value: "SEO",    sub: "Intent + technical gaps",   color: "#2563EB", icon: "📈", cls: "hv-card--tl" },
+  { label: "Content Review", value: "Briefs", sub: "Human-edited AI support",   color: "#4338CA", icon: "🤖", cls: "hv-card--tr" },
+  { label: "Ads Review",     value: "PPC",    sub: "Waste + tracking gaps",     color: "#7C3AED", icon: "💰", cls: "hv-card--ml" },
+  { label: "Lead Quality",   value: "CRO",    sub: "Forms + follow-up",         color: "#2563EB", icon: "🎯", cls: "hv-card--mr" },
+  { label: "Performance",    value: "CWV",    sub: "Core Web Vitals",           color: "#4338CA", icon: "⚡", cls: "hv-card--bl" },
 ];
 
 const TICKER_ITEMS = [
@@ -223,7 +223,7 @@ export default function HeroSection() {
         if (p.y > canvas.height) p.y = 0;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(10,255,157,${p.opacity})`;
+        ctx.fillStyle = `rgba(37,99,235,${p.opacity})`;
         ctx.fill();
       }
       let connCount = 0;
@@ -237,7 +237,7 @@ export default function HeroSection() {
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(123,47,255,${(1 - d / 130) * 0.25})`;
+            ctx.strokeStyle = `rgba(67,56,202,${(1 - d / 130) * 0.25})`;
             ctx.lineWidth = 0.6;
             ctx.stroke();
             if (++connCount >= MAX_CONNECTIONS) break outer;
@@ -262,7 +262,7 @@ export default function HeroSection() {
       {/* Parallax Gradient Orbs — GSAP-animated via ref */}
       <div ref={orb1Ref} className="orb orb-violet" style={{ width: 700, height: 700, top: "-15%", right: "-8%", opacity: 0.55 }} />
       <div ref={orb2Ref} className="orb orb-mint"   style={{ width: 500, height: 500, bottom: "5%", left: "-8%", opacity: 0.35 }} />
-      <div ref={orb3Ref} className="orb"            style={{ width: 300, height: 300, top: "30%", left: "40%", background: "radial-gradient(circle, rgba(255,60,172,0.13), transparent)", borderRadius: "50%" }} />
+      <div ref={orb3Ref} className="orb"            style={{ width: 300, height: 300, top: "30%", left: "40%", background: "radial-gradient(circle, rgba(124,58,237,0.13), transparent)", borderRadius: "50%" }} />
 
       {/* ── Main Content Grid ── */}
       <div className="container hero__grid">
@@ -340,12 +340,12 @@ export default function HeroSection() {
             </span>
             <span className="hero__trust-dot" />
             <span className="hero__trust-item">
-              <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M13 4L6 11 3 8" stroke="#0AFF9D" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M13 4L6 11 3 8" stroke="#2563EB" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
               Free growth audit
             </span>
             <span className="hero__trust-dot" />
             <span className="hero__trust-item">
-              <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#7B2FFF" strokeWidth="1.5"/><path d="M8 5v3.5l2 1" stroke="#7B2FFF" strokeWidth="1.5" strokeLinecap="round"/></svg>
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#4338CA" strokeWidth="1.5"/><path d="M8 5v3.5l2 1" stroke="#4338CA" strokeWidth="1.5" strokeLinecap="round"/></svg>
               Results in 90 days
             </span>
           </div>
@@ -369,7 +369,7 @@ export default function HeroSection() {
           <div className="hero__proof">
             <div className="hero__proof-avatars">
               {["N","S","P","R"].map((l, i) => (
-                <div key={i} className="hero__avatar" style={{ background: ["#7B2FFF","#0AFF9D","#FF3CAC","#7B2FFF"][i], zIndex: 4 - i }}>
+                <div key={i} className="hero__avatar" style={{ background: ["#4338CA","#2563EB","#7C3AED","#4338CA"][i], zIndex: 4 - i }}>
                   {l}
                 </div>
               ))}
@@ -442,9 +442,9 @@ export default function HeroSection() {
             {/* SVG connection lines */}
             <svg className="hv-lines" viewBox="0 0 500 500" fill="none">
               <defs>
-                <linearGradient id="lg1" x1="0%"   y1="0%"   x2="100%" y2="100%"><stop offset="0%" stopColor="#0AFF9D" stopOpacity="0.6"/><stop offset="100%" stopColor="#0AFF9D" stopOpacity="0"/></linearGradient>
-                <linearGradient id="lg2" x1="100%" y1="0%"   x2="0%"   y2="100%"><stop offset="0%" stopColor="#7B2FFF" stopOpacity="0.5"/><stop offset="100%" stopColor="#7B2FFF" stopOpacity="0"/></linearGradient>
-                <linearGradient id="lg3" x1="0%"   y1="50%"  x2="100%" y2="50%"> <stop offset="0%" stopColor="#FF3CAC" stopOpacity="0.5"/><stop offset="100%" stopColor="#FF3CAC" stopOpacity="0"/></linearGradient>
+                <linearGradient id="lg1" x1="0%"   y1="0%"   x2="100%" y2="100%"><stop offset="0%" stopColor="#2563EB" stopOpacity="0.6"/><stop offset="100%" stopColor="#2563EB" stopOpacity="0"/></linearGradient>
+                <linearGradient id="lg2" x1="100%" y1="0%"   x2="0%"   y2="100%"><stop offset="0%" stopColor="#4338CA" stopOpacity="0.5"/><stop offset="100%" stopColor="#4338CA" stopOpacity="0"/></linearGradient>
+                <linearGradient id="lg3" x1="0%"   y1="50%"  x2="100%" y2="50%"> <stop offset="0%" stopColor="#7C3AED" stopOpacity="0.5"/><stop offset="100%" stopColor="#7C3AED" stopOpacity="0"/></linearGradient>
               </defs>
               <line x1="250" y1="250" x2="90"  y2="95"  stroke="url(#lg1)" strokeWidth="1" strokeDasharray="4 6" className="hv-line"/>
               <line x1="250" y1="250" x2="410" y2="95"  stroke="url(#lg2)" strokeWidth="1" strokeDasharray="4 6" className="hv-line hv-line--2"/>
@@ -480,7 +480,7 @@ export default function HeroSection() {
         .hero__bg-grid {
           position: absolute; inset: 0; pointer-events: none; z-index: 0;
           background-image:
-            radial-gradient(circle, rgba(10,255,157,0.12) 1px, transparent 1px);
+            radial-gradient(circle, rgba(37,99,235,0.12) 1px, transparent 1px);
           background-size: 44px 44px;
           mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 75%);
           -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 75%);
@@ -488,8 +488,8 @@ export default function HeroSection() {
 
         .hero__canvas { position: absolute; inset: 0; pointer-events: none; opacity: 0.4; z-index: 0; }
         .orb { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: 0; }
-        .orb-violet { background: radial-gradient(circle, rgba(123,47,255,0.5), transparent 70%); }
-        .orb-mint   { background: radial-gradient(circle, rgba(10,255,157,0.35), transparent 70%); }
+        .orb-violet { background: radial-gradient(circle, rgba(67,56,202,0.5), transparent 70%); }
+        .orb-mint   { background: radial-gradient(circle, rgba(37,99,235,0.35), transparent 70%); }
 
         /* ── Layout Grid ── */
         .hero__grid {
@@ -507,23 +507,23 @@ export default function HeroSection() {
           display: inline-flex; align-items: center; gap: 8px;
           margin-bottom: 1.5rem;
           font-size: 0.72rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
-          color: #0AFF9D;
-          background: rgba(10,255,157,0.08);
-          border: 1px solid rgba(10,255,157,0.25);
+          color: #2563EB;
+          background: rgba(37,99,235,0.08);
+          border: 1px solid rgba(37,99,235,0.25);
           border-radius: 100px; padding: 6px 14px;
           position: relative; overflow: hidden;
         }
         .hero__badge::after {
           content: ""; position: absolute; inset: 0;
-          background: linear-gradient(90deg, transparent 0%, rgba(10,255,157,0.15) 50%, transparent 100%);
+          background: linear-gradient(90deg, transparent 0%, rgba(37,99,235,0.15) 50%, transparent 100%);
           animation: badge-shimmer 3s ease-in-out infinite;
           transform: translateX(-100%);
         }
         @keyframes badge-shimmer { 0%{transform:translateX(-100%)} 60%,100%{transform:translateX(100%)} }
         .hero__badge-dot {
-          width: 6px; height: 6px; border-radius: 50%; background: #0AFF9D; flex-shrink: 0;
+          width: 6px; height: 6px; border-radius: 50%; background: #2563EB; flex-shrink: 0;
           animation: badge-pulse 2s ease-in-out infinite;
-          box-shadow: 0 0 6px #0AFF9D;
+          box-shadow: 0 0 6px #2563EB;
         }
         @keyframes badge-pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.5)} }
 
@@ -537,7 +537,7 @@ export default function HeroSection() {
           font-family: var(--font-display);
         }
         .hero__title-accent {
-          background: linear-gradient(135deg, #0AFF9D 0%, #7B2FFF 50%, #FF3CAC 100%);
+          background: linear-gradient(135deg, #2563EB 0%, #4338CA 50%, #7C3AED 100%);
           background-size: 200% auto;
           -webkit-background-clip: text;
           background-clip: text;
@@ -561,12 +561,12 @@ export default function HeroSection() {
           font-family: var(--font-display);
           letter-spacing: -0.01em;
         }
-        .hero__typewriter-text { color: #0AFF9D; }
+        .hero__typewriter-text { color: #2563EB; }
         .hero__cursor {
           display: inline-block; width: 2px; height: 1.1em;
-          background: #0AFF9D; margin-left: 2px; vertical-align: middle;
+          background: #2563EB; margin-left: 2px; vertical-align: middle;
           animation: blink 1s step-end infinite;
-          box-shadow: 0 0 8px #0AFF9D;
+          box-shadow: 0 0 8px #2563EB;
         }
         @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
 
@@ -585,16 +585,16 @@ export default function HeroSection() {
           position: relative; overflow: hidden;
           display: inline-flex; align-items: center; gap: 10px;
           padding: 0.85rem 1.75rem;
-          background: linear-gradient(135deg, #0AFF9D, #00d480);
+          background: linear-gradient(135deg, #2563EB, #00d480);
           color: #000; font-weight: 800; font-size: 0.95rem;
           border: none; border-radius: 12px; cursor: pointer;
-          box-shadow: 0 0 0 0 rgba(10,255,157,0.4), 0 4px 24px rgba(10,255,157,0.3);
+          box-shadow: 0 0 0 0 rgba(37,99,235,0.4), 0 4px 24px rgba(37,99,235,0.3);
           animation: cta-pulse 2.5s ease-out infinite;
           transition: transform 0.2s, box-shadow 0.2s;
           font-family: var(--font-display);
           letter-spacing: -0.01em;
         }
-        .hero__btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(10,255,157,0.45); }
+        .hero__btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(37,99,235,0.45); }
         .hero__btn-shimmer {
           position: absolute; inset: 0;
           background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
@@ -603,8 +603,8 @@ export default function HeroSection() {
         }
         @keyframes btn-shimmer { 0%{transform:translateX(-100%)} 50%,100%{transform:translateX(100%)} }
         @keyframes cta-pulse {
-          0%,100% { box-shadow: 0 4px 24px rgba(123,47,255,0.35); }
-          50%      { box-shadow: 0 4px 36px rgba(10,255,157,0.45), 0 0 0 6px rgba(10,255,157,0.08); }
+          0%,100% { box-shadow: 0 4px 24px rgba(67,56,202,0.35); }
+          50%      { box-shadow: 0 4px 36px rgba(37,99,235,0.45), 0 0 0 6px rgba(37,99,235,0.08); }
         }
 
         .hero__btn-ghost {
@@ -646,11 +646,11 @@ export default function HeroSection() {
         .hero__ticker-wrap { display: flex; align-items: center; gap: 10px; margin-bottom: 1.5rem; overflow: hidden; max-width: 100%; }
         .hero__ticker-live {
           display: flex; align-items: center; gap: 5px;
-          font-size: 0.6rem; font-weight: 700; color: #FF3CAC; letter-spacing: 0.08em; text-transform: uppercase; flex-shrink: 0;
-          background: rgba(255,60,172,0.1); border: 1px solid rgba(255,60,172,0.25);
+          font-size: 0.6rem; font-weight: 700; color: #7C3AED; letter-spacing: 0.08em; text-transform: uppercase; flex-shrink: 0;
+          background: rgba(124,58,237,0.1); border: 1px solid rgba(124,58,237,0.25);
           border-radius: 100px; padding: 3px 8px;
         }
-        .hero__ticker-dot { width: 5px; height: 5px; border-radius: 50%; background: #FF3CAC; animation: badge-pulse 1.2s ease-in-out infinite; }
+        .hero__ticker-dot { width: 5px; height: 5px; border-radius: 50%; background: #7C3AED; animation: badge-pulse 1.2s ease-in-out infinite; }
         .hero__ticker-track { flex: 1; overflow: hidden; mask-image: linear-gradient(90deg,transparent,black 8%,black 92%,transparent); -webkit-mask-image: linear-gradient(90deg,transparent,black 8%,black 92%,transparent); }
         .hero__ticker-inner { display: flex; white-space: nowrap; animation: ticker-scroll 32s linear infinite; }
         .hero__ticker-inner:hover { animation-play-state: paused; }
@@ -678,7 +678,7 @@ export default function HeroSection() {
         }
         .hero__stats::before {
           content:""; position:absolute; inset:0; border-radius:18px;
-          background: linear-gradient(135deg, rgba(10,255,157,0.06) 0%, rgba(123,47,255,0.04) 50%, rgba(255,60,172,0.03) 100%);
+          background: linear-gradient(135deg, rgba(37,99,235,0.06) 0%, rgba(67,56,202,0.04) 50%, rgba(124,58,237,0.03) 100%);
           pointer-events: none;
         }
         .hero-stat {
@@ -689,7 +689,7 @@ export default function HeroSection() {
           transition: background 0.2s ease;
         }
         .hero-stat:last-child { border-right: none; }
-        .hero-stat:hover { background: rgba(255,255,255,0.04); }
+        .hero-stat:hover { background: rgba(15,23,42,0.03); }
         .hero-stat:hover .hero-stat__icon-wrap {
           transform: scale(1.1);
           box-shadow: 0 0 14px color-mix(in srgb, var(--stat-color) 40%, transparent);
@@ -720,7 +720,7 @@ export default function HeroSection() {
         .hero__mc {
           display: flex; flex-direction: column; align-items: center; gap: 4px;
           padding: 0.85rem 0.5rem;
-          background: rgba(255,255,255,0.04);
+          background: rgba(15,23,42,0.03);
           border: 1px solid rgba(var(--mc-color, 255,255,255), 0.12);
           border-radius: 12px;
           border-color: color-mix(in srgb, var(--mc-color) 20%, transparent);
@@ -736,18 +736,18 @@ export default function HeroSection() {
 
         /* Central orb */
         .hv-orb-wrap { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 210px; height: 210px; }
-        .hv-glow--outer { position: absolute; inset: -90px; border-radius: 50%; background: radial-gradient(circle, rgba(30,100,200,0.28) 0%, rgba(10,255,157,0.06) 50%, transparent 70%); animation: orb-breathe 5s ease-in-out infinite; pointer-events: none; }
+        .hv-glow--outer { position: absolute; inset: -90px; border-radius: 50%; background: radial-gradient(circle, rgba(30,100,200,0.28) 0%, rgba(37,99,235,0.06) 50%, transparent 70%); animation: orb-breathe 5s ease-in-out infinite; pointer-events: none; }
         @keyframes orb-breathe { 0%,100%{transform:scale(1);opacity:0.7} 50%{transform:scale(1.12);opacity:1} }
 
         /* Orbital rings */
-        .hv-ring { position: absolute; inset: -40px; border-radius: 50%; border: 1.5px dashed rgba(10,255,157,0.22); animation: ring-spin 12s linear infinite; }
-        .hv-ring--2 { inset: -72px; border-color: rgba(123,47,255,0.18); animation-duration: 18s; animation-direction: reverse; }
-        .hv-ring--3 { inset: -106px; border-color: rgba(255,60,172,0.13); animation-duration: 24s; }
+        .hv-ring { position: absolute; inset: -40px; border-radius: 50%; border: 1.5px dashed rgba(37,99,235,0.22); animation: ring-spin 12s linear infinite; }
+        .hv-ring--2 { inset: -72px; border-color: rgba(67,56,202,0.18); animation-duration: 18s; animation-direction: reverse; }
+        .hv-ring--3 { inset: -106px; border-color: rgba(124,58,237,0.13); animation-duration: 24s; }
         @keyframes ring-spin { to { transform: rotate(360deg); } }
         .hv-ring-dot { position: absolute; border-radius: 50%; top: -4px; left: 50%; margin-left: -4px; width: 8px; height: 8px; }
-        .hv-ring-dot--1 { background: #0AFF9D; box-shadow: 0 0 10px #0AFF9D, 0 0 20px rgba(10,255,157,0.5); }
-        .hv-ring-dot--2 { width: 6px; height: 6px; top: -3px; margin-left: -3px; background: #7B2FFF; box-shadow: 0 0 10px #7B2FFF, 0 0 20px rgba(123,47,255,0.5); }
-        .hv-ring-dot--3 { width: 5px; height: 5px; top: -2.5px; margin-left: -2.5px; background: #FF3CAC; box-shadow: 0 0 8px #FF3CAC, 0 0 16px rgba(255,60,172,0.4); }
+        .hv-ring-dot--1 { background: #2563EB; box-shadow: 0 0 10px #2563EB, 0 0 20px rgba(37,99,235,0.5); }
+        .hv-ring-dot--2 { width: 6px; height: 6px; top: -3px; margin-left: -3px; background: #4338CA; box-shadow: 0 0 10px #4338CA, 0 0 20px rgba(67,56,202,0.5); }
+        .hv-ring-dot--3 { width: 5px; height: 5px; top: -2.5px; margin-left: -2.5px; background: #7C3AED; box-shadow: 0 0 8px #7C3AED, 0 0 16px rgba(124,58,237,0.4); }
 
         /* Earth — Three.js WebGL canvas */
         .earth { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; box-shadow: 0 0 50px rgba(20,80,200,0.60), 0 0 100px rgba(30,90,200,0.22), 0 0 180px rgba(15,60,180,0.10); border: 1px solid rgba(90,160,255,0.32); }
@@ -807,7 +807,7 @@ export default function HeroSection() {
 
         /* Scroll hint */
         .hero__scroll-hint { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--color-text-secondary); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; z-index: 3; }
-        .hero__scroll-line { width: 1.5px; height: 36px; background: linear-gradient(to bottom, #0AFF9D, transparent); animation: scroll-bounce 2s ease-in-out infinite; }
+        .hero__scroll-line { width: 1.5px; height: 36px; background: linear-gradient(to bottom, #2563EB, transparent); animation: scroll-bounce 2s ease-in-out infinite; }
         @keyframes scroll-bounce { 0%,100%{transform:scaleY(1);opacity:1} 50%{transform:scaleY(0.4);opacity:0.2} }
 
         /* ══ RESPONSIVE ══ */

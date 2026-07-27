@@ -9,28 +9,28 @@ if (typeof window !== "undefined") {
 
 const steps = [
   {
-    num: "01", color: "#0AFF9D",
+    num: "01", color: "#2563EB",
     title: "Discovery & Audit",   duration: "Week 1",
     desc: "Deep-dive audit of your current digital presence. Competitor analysis, keyword gap identification, technical SEO audit, ad account analysis, and audience research.",
     deliverables: ["Full SEO audit report", "Competitor matrix", "Keyword opportunity list", "Ad account health score"],
     icon: "🔍",
   },
   {
-    num: "02", color: "#7B2FFF",
+    num: "02", color: "#4338CA",
     title: "Strategy Blueprint",  duration: "Week 1–2",
     desc: "We build your 90-day growth blueprint using AI modeling to predict which channels will deliver the highest ROI for your specific business and audience.",
     deliverables: ["90-day growth roadmap", "Channel prioritization", "Budget allocation model", "KPI targets + benchmarks"],
     icon: "🗺️",
   },
   {
-    num: "03", color: "#FF3CAC",
+    num: "03", color: "#7C3AED",
     title: "Launch & Execute",    duration: "Week 2–4",
     desc: "Campaigns go live. Content calendar activates. Technical fixes deploy. Every channel fires in coordination for maximum compounding effect from day one.",
     deliverables: ["Campaigns live", "Content pipeline active", "Technical fixes deployed", "Tracking & analytics set up"],
     icon: "🚀",
   },
   {
-    num: "04", color: "#0AFF9D",
+    num: "04", color: "#2563EB",
     title: "Optimize & Scale",   duration: "Ongoing",
     desc: "AI continuously monitors performance. We A/B test, reallocate budget, refresh content, and expand winning strategies. Every week is better than the last.",
     deliverables: ["Weekly optimization report", "Monthly strategy review", "Quarterly scaling plan", "Real-time dashboard access"],
@@ -266,7 +266,7 @@ export default function ProcessSection() {
           position: absolute; width: 700px; height: 700px;
           top: 50%; left: 50%; transform: translate(-50%, -50%);
           border-radius: 50%; filter: blur(120px); pointer-events: none;
-          background: radial-gradient(circle, rgba(123,47,255,0.07) 0%, rgba(10,255,157,0.03) 50%, transparent 70%);
+          background: radial-gradient(circle, rgba(67,56,202,0.07) 0%, rgba(37,99,235,0.03) 50%, transparent 70%);
         }
 
         /* ── Header ──────────────────────────────────────────────── */
@@ -300,7 +300,7 @@ export default function ProcessSection() {
         }
         .ps-step-num:hover {
           transform: scale(1.1) rotateY(12deg);
-          box-shadow: 0 0 28px var(--step-color, #0AFF9D);
+          box-shadow: 0 0 28px var(--step-color, #2563EB);
         }
         .ps-step-icon { font-size: 1.3rem; line-height: 1; }
         .ps-step-label {

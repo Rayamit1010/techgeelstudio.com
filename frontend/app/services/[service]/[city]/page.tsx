@@ -281,19 +281,19 @@ export default async function ServiceCityPage({ params }: Props) {
         .pg-wrap { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1.25rem 0; color: var(--color-text-primary); }
         .pg-crumbs { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; font-size: 0.8rem; color: var(--color-text-muted); padding: 1rem 0; }
         .pg-crumbs a { color: var(--color-text-secondary); text-decoration: none; }
-        .pg-crumbs a:hover { color: var(--color-mint, #0AFF9D); }
+        .pg-crumbs a:hover { color: var(--color-mint, #2563EB); }
         .pg-crumb-current { color: var(--color-text-primary); }
         .pg-hero { padding: 1.5rem 0 2.5rem; }
-        .pg-badge { display: inline-block; background: rgba(10,255,157,0.1); color: #0AFF9D; border: 1px solid rgba(10,255,157,0.25); border-radius: 100px; padding: 0.3rem 0.9rem; font-size: 0.78rem; font-weight: 700; margin-bottom: 1rem; }
+        .pg-badge { display: inline-block; background: rgba(37,99,235,0.1); color: #2563EB; border: 1px solid rgba(37,99,235,0.25); border-radius: 100px; padding: 0.3rem 0.9rem; font-size: 0.78rem; font-weight: 700; margin-bottom: 1rem; }
         .pg-hero h1 { font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.1; margin: 0 0 1rem; }
-        .pg-grad { background: linear-gradient(135deg, #7B2FFF, #0AFF9D); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .pg-grad { background: linear-gradient(135deg, #4338CA, #2563EB); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
         .pg-sub { font-size: clamp(1rem, 2vw, 1.2rem); color: var(--color-text-secondary); max-width: 680px; line-height: 1.6; margin: 0 0 1.5rem; }
         .pg-cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
         .pg-btn { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 10px; font-weight: 700; font-size: 0.92rem; text-decoration: none; }
-        .pg-btn-primary { background: linear-gradient(135deg, #7B2FFF, #0AFF9D); color: #fff; }
+        .pg-btn-primary { background: linear-gradient(135deg, #4338CA, #2563EB); color: #fff; }
         .pg-btn-outline { border: 1px solid var(--color-border, rgba(255,255,255,0.15)); color: var(--color-text-primary); }
         .pg-price { font-size: 0.82rem; color: var(--color-text-muted); margin: 0; }
-        .pg-price strong { color: #0AFF9D; }
+        .pg-price strong { color: #2563EB; }
         .pg-section { padding: 2rem 0; border-top: 1px solid var(--color-border, rgba(255,255,255,0.08)); }
         .pg-section h2 { font-size: clamp(1.4rem, 3vw, 2rem); margin: 0 0 1.25rem; }
         .pg-lead { font-size: 1.05rem; line-height: 1.7; color: var(--color-text-secondary); margin: 0 0 1rem; }
@@ -305,28 +305,28 @@ export default async function ServiceCityPage({ params }: Props) {
         .pg-card p { font-size: 0.86rem; line-height: 1.6; color: var(--color-text-secondary); margin: 0; }
         .pg-steps { display: grid; gap: 1rem; }
         .pg-step { display: flex; gap: 1rem; align-items: flex-start; }
-        .pg-step-num { flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #7B2FFF, #0AFF9D); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+        .pg-step-num { flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #4338CA, #2563EB); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; }
         .pg-step h3 { font-size: 1rem; margin: 0 0 0.25rem; }
         .pg-step p { font-size: 0.88rem; color: var(--color-text-secondary); line-height: 1.6; margin: 0; }
         .pg-why { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.6rem; }
         .pg-why li { position: relative; padding-left: 1.6rem; font-size: 0.92rem; color: var(--color-text-secondary); line-height: 1.5; }
-        .pg-why li::before { content: "✓"; position: absolute; left: 0; color: #0AFF9D; font-weight: 800; }
+        .pg-why li::before { content: "✓"; position: absolute; left: 0; color: #2563EB; font-weight: 800; }
         .pg-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; }
         .pg-stat { background: var(--color-bg-card, rgba(255,255,255,0.03)); border: 1px solid var(--color-border, rgba(255,255,255,0.08)); border-radius: 14px; padding: 1.25rem; text-align: center; }
-        .pg-stat-v { font-size: 1.6rem; font-weight: 800; color: #0AFF9D; }
+        .pg-stat-v { font-size: 1.6rem; font-weight: 800; color: #2563EB; }
         .pg-stat-l { font-size: 0.78rem; color: var(--color-text-secondary); margin-top: 0.25rem; }
         .pg-faq { display: grid; gap: 0.75rem; }
         .pg-faq-item { background: var(--color-bg-card, rgba(255,255,255,0.03)); border: 1px solid var(--color-border, rgba(255,255,255,0.08)); border-radius: 12px; padding: 0.5rem 1.1rem; }
         .pg-faq-item summary { cursor: pointer; font-weight: 600; padding: 0.7rem 0; font-size: 0.95rem; list-style: none; }
         .pg-faq-item summary::-webkit-details-marker { display: none; }
-        .pg-faq-item summary::after { content: "+"; float: right; color: #0AFF9D; font-weight: 800; }
+        .pg-faq-item summary::after { content: "+"; float: right; color: #2563EB; font-weight: 800; }
         .pg-faq-item[open] summary::after { content: "−"; }
         .pg-faq-item p { font-size: 0.9rem; line-height: 1.7; color: var(--color-text-secondary); margin: 0 0 0.8rem; }
         .pg-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; }
         .pg-links h3 { font-size: 1rem; margin: 0 0 0.75rem; }
         .pg-links ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
         .pg-links a { color: var(--color-text-secondary); text-decoration: none; font-size: 0.88rem; }
-        .pg-links a:hover { color: #0AFF9D; }
+        .pg-links a:hover { color: #2563EB; }
       `}</style>
     </>
   );

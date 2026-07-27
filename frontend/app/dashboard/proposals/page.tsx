@@ -54,11 +54,11 @@ const SVC_TEMPLATES: ProposalLine[] = [
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 const STATUS_CFG: Record<ProposalStatus, { label: string; color: string; bg: string }> = {
-  draft:    { label: "Draft",    color: "#8B8BAE", bg: "rgba(139,139,174,.15)" },
-  sent:     { label: "Sent",     color: "#7B2FFF", bg: "rgba(123,47,255,.15)"  },
+  draft:    { label: "Draft",    color: "#475569", bg: "rgba(139,139,174,.15)" },
+  sent:     { label: "Sent",     color: "#4338CA", bg: "rgba(67,56,202,.15)"  },
   viewed:   { label: "Viewed",   color: "#FFB800", bg: "rgba(255,184,0,.15)"   },
-  accepted: { label: "Accepted", color: "#0AFF9D", bg: "rgba(10,255,157,.15)"  },
-  declined: { label: "Declined", color: "#FF3CAC", bg: "rgba(255,60,172,.15)"  },
+  accepted: { label: "Accepted", color: "#2563EB", bg: "rgba(37,99,235,.15)"  },
+  declined: { label: "Declined", color: "#7C3AED", bg: "rgba(124,58,237,.15)"  },
 };
 
 const fmt = (n: number) => `₹${n.toLocaleString("en-IN")}`;
@@ -128,7 +128,7 @@ function ProposalPanel({
           )}
           <div className="prop-meta-item">
             <span className="prop-meta-label">Total Value</span>
-            <span style={{ color: "#0AFF9D", fontWeight: 700 }}>{fmt(proposal.total)}</span>
+            <span style={{ color: "#2563EB", fontWeight: 700 }}>{fmt(proposal.total)}</span>
           </div>
         </div>
 
@@ -149,7 +149,7 @@ function ProposalPanel({
           ))}
           <div className="prop-total-row">
             <span>Total</span>
-            <span style={{ color: "#0AFF9D", fontWeight: 800, fontSize: "1.05rem" }}>{fmt(proposal.total)}</span>
+            <span style={{ color: "#2563EB", fontWeight: 800, fontSize: "1.05rem" }}>{fmt(proposal.total)}</span>
           </div>
         </div>
 
@@ -383,10 +383,10 @@ export default function ProposalsPage() {
       {/* Stats strip */}
       <div className="prop-stats">
         {[
-          { label: "Total Proposals",      value: stats.total,           color: "#F0F0FF" },
-          { label: "Pending",              value: stats.pending,         color: "#7B2FFF" },
-          { label: "Accepted",             value: stats.accepted,        color: "#0AFF9D" },
-          { label: "Acceptance Rate",      value: `${stats.rate}%`,      color: "#0AFF9D" },
+          { label: "Total Proposals",      value: stats.total,           color: "#0F172A" },
+          { label: "Pending",              value: stats.pending,         color: "#4338CA" },
+          { label: "Accepted",             value: stats.accepted,        color: "#2563EB" },
+          { label: "Acceptance Rate",      value: `${stats.rate}%`,      color: "#2563EB" },
           { label: "Pipeline Value",       value: fmt(stats.pipeline),   color: "#FFB800" },
         ].map(s => (
           <div key={s.label} className="prop-stat-card">
@@ -580,7 +580,7 @@ export default function ProposalsPage() {
                       </div>
                     ))}
                     <div className="prop-po-total">
-                      Total: <strong style={{ color: "#0AFF9D" }}>{fmt(formTotal)}</strong>
+                      Total: <strong style={{ color: "#2563EB" }}>{fmt(formTotal)}</strong>
                     </div>
                   </div>
                 )}
@@ -639,8 +639,8 @@ export default function ProposalsPage() {
           display: flex; align-items: center; gap: .5rem;
           animation: toastIn .2s ease; box-shadow: 0 8px 24px rgba(0,0,0,.4);
         }
-        .prop-toast--ok  { background: rgba(10,255,157,.12); border: 1px solid rgba(10,255,157,.3); color: #0AFF9D; }
-        .prop-toast--err { background: rgba(255,60,172,.12); border: 1px solid rgba(255,60,172,.3); color: #FF3CAC; }
+        .prop-toast--ok  { background: rgba(37,99,235,.12); border: 1px solid rgba(37,99,235,.3); color: #2563EB; }
+        .prop-toast--err { background: rgba(124,58,237,.12); border: 1px solid rgba(124,58,237,.3); color: #7C3AED; }
         @keyframes toastIn { from { opacity:0; transform: translateY(-8px); } to { opacity:1; transform: translateY(0); } }
 
         /* Header */
@@ -662,8 +662,8 @@ export default function ProposalsPage() {
           padding: .35rem .875rem; font-size: .8rem; font-weight: 500; color: var(--color-text-muted);
           cursor: pointer; transition: all .15s; display: flex; align-items: center; gap: .4rem;
         }
-        .prop-filter-tab:hover { border-color: rgba(10,255,157,.3); color: var(--color-text-primary); }
-        .prop-filter-tab.active { background: rgba(10,255,157,.1); border-color: rgba(10,255,157,.4); color: #0AFF9D; }
+        .prop-filter-tab:hover { border-color: rgba(37,99,235,.3); color: var(--color-text-primary); }
+        .prop-filter-tab.active { background: rgba(37,99,235,.1); border-color: rgba(37,99,235,.4); color: #2563EB; }
         .prop-tab-count { background: rgba(255,255,255,.08); border-radius: 100px; padding: 0 .45rem; font-size: .7rem; }
 
         /* Layout */
@@ -684,13 +684,13 @@ export default function ProposalsPage() {
         }
         .prop-list-row:last-child { border-bottom: none; }
         .prop-list-row:hover { background: rgba(255,255,255,.03); }
-        .prop-list-row.active { background: rgba(10,255,157,.05); border-left: 3px solid #0AFF9D; padding-left: calc(1.25rem - 3px); }
+        .prop-list-row.active { background: rgba(37,99,235,.05); border-left: 3px solid #2563EB; padding-left: calc(1.25rem - 3px); }
         .prop-row-client { font-size: .875rem; font-weight: 600; color: var(--color-text-primary); }
         .prop-row-email  { font-size: .75rem; color: var(--color-text-muted); margin-top: 2px; }
         .prop-row-services { display: flex; gap: .35rem; flex-wrap: wrap; }
-        .prop-service-chip { font-size: .68rem; padding: 2px 8px; background: rgba(123,47,255,.12); color: #9B6FFF; border-radius: 100px; white-space: nowrap; }
+        .prop-service-chip { font-size: .68rem; padding: 2px 8px; background: rgba(67,56,202,.12); color: #9B6FFF; border-radius: 100px; white-space: nowrap; }
         .prop-service-chip--more { background: rgba(255,255,255,.06); color: var(--color-text-muted); }
-        .prop-row-value { font-size: .875rem; font-weight: 700; color: #0AFF9D; white-space: nowrap; }
+        .prop-row-value { font-size: .875rem; font-weight: 700; color: #2563EB; white-space: nowrap; }
         .prop-row-date  { font-size: .78rem; color: var(--color-text-muted); white-space: nowrap; }
 
         .status-pill { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 100px; font-size: .72rem; font-weight: 700; white-space: nowrap; }
@@ -738,23 +738,23 @@ export default function ProposalsPage() {
         .prop-section-label { font-size: .65rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--color-text-muted); margin-bottom: .6rem; }
         .prop-actions-btns { display: flex; gap: .5rem; flex-wrap: wrap; }
         .prop-action-btn { font-size: .75rem; font-weight: 600; padding: .4rem .75rem; border-radius: 8px; border: 1px solid; cursor: pointer; transition: all .15s; background: transparent; }
-        .prop-action-btn--sent:hover     { background: rgba(123,47,255,.1);  } .prop-action-btn--sent     { color: #7B2FFF; border-color: rgba(123,47,255,.4);  }
+        .prop-action-btn--sent:hover     { background: rgba(67,56,202,.1);  } .prop-action-btn--sent     { color: #4338CA; border-color: rgba(67,56,202,.4);  }
         .prop-action-btn--viewed:hover   { background: rgba(255,184,0,.1);   } .prop-action-btn--viewed   { color: #FFB800; border-color: rgba(255,184,0,.4);   }
-        .prop-action-btn--accepted:hover { background: rgba(10,255,157,.1);  } .prop-action-btn--accepted { color: #0AFF9D; border-color: rgba(10,255,157,.4);  }
-        .prop-action-btn--declined:hover { background: rgba(255,60,172,.1);  } .prop-action-btn--declined { color: #FF3CAC; border-color: rgba(255,60,172,.4);  }
+        .prop-action-btn--accepted:hover { background: rgba(37,99,235,.1);  } .prop-action-btn--accepted { color: #2563EB; border-color: rgba(37,99,235,.4);  }
+        .prop-action-btn--declined:hover { background: rgba(124,58,237,.1);  } .prop-action-btn--declined { color: #7C3AED; border-color: rgba(124,58,237,.4);  }
         .prop-action-btn--draft:hover    { background: rgba(255,255,255,.05); color: var(--color-text-primary); } .prop-action-btn--draft { color: var(--color-text-muted); border-color: var(--color-border); }
 
         .prop-secondary { display: flex; gap: .5rem; flex-wrap: wrap; padding-top: .5rem; border-top: 1px solid var(--color-border); align-items: center; }
-        .prop-convert-btn { font-size: .78rem; font-weight: 600; padding: .4rem .875rem; border-radius: 8px; background: rgba(10,255,157,.1); color: #0AFF9D; border: 1px solid rgba(10,255,157,.3); text-decoration: none; cursor: pointer; transition: all .15s; }
-        .prop-convert-btn:hover { background: rgba(10,255,157,.18); }
+        .prop-convert-btn { font-size: .78rem; font-weight: 600; padding: .4rem .875rem; border-radius: 8px; background: rgba(37,99,235,.1); color: #2563EB; border: 1px solid rgba(37,99,235,.3); text-decoration: none; cursor: pointer; transition: all .15s; }
+        .prop-convert-btn:hover { background: rgba(37,99,235,.18); }
         .prop-print-btn  { font-size: .78rem; font-weight: 600; padding: .4rem .875rem; border-radius: 8px; background: transparent; color: var(--color-text-muted); border: 1px solid var(--color-border); cursor: pointer; transition: all .15s; }
         .prop-print-btn:hover { color: var(--color-text-primary); border-color: rgba(255,255,255,.2); }
         .prop-delete-btn { font-size: .78rem; font-weight: 600; padding: .4rem .875rem; border-radius: 8px; background: transparent; color: var(--color-text-muted); border: 1px solid var(--color-border); cursor: pointer; transition: all .15s; }
-        .prop-delete-btn:hover { color: #FF3CAC; border-color: rgba(255,60,172,.3); }
+        .prop-delete-btn:hover { color: #7C3AED; border-color: rgba(124,58,237,.3); }
         .prop-del-confirm { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
-        .prop-del-confirm span { font-size: .78rem; color: #FF3CAC; }
-        .prop-del-yes { font-size: .75rem; font-weight: 700; padding: .35rem .75rem; border-radius: 8px; background: rgba(255,60,172,.12); color: #FF3CAC; border: 1px solid rgba(255,60,172,.3); cursor: pointer; transition: all .15s; }
-        .prop-del-yes:hover { background: rgba(255,60,172,.2); }
+        .prop-del-confirm span { font-size: .78rem; color: #7C3AED; }
+        .prop-del-yes { font-size: .75rem; font-weight: 700; padding: .35rem .75rem; border-radius: 8px; background: rgba(124,58,237,.12); color: #7C3AED; border: 1px solid rgba(124,58,237,.3); cursor: pointer; transition: all .15s; }
+        .prop-del-yes:hover { background: rgba(124,58,237,.2); }
         .prop-del-no  { font-size: .75rem; padding: .35rem .75rem; border-radius: 8px; background: transparent; color: var(--color-text-muted); border: 1px solid var(--color-border); cursor: pointer; transition: all .15s; }
         .prop-del-no:hover { color: var(--color-text-primary); }
 
@@ -790,7 +790,7 @@ export default function ProposalsPage() {
           padding: .65rem .875rem; color: var(--color-text-primary); font-size: .875rem;
           outline: none; transition: border .2s; width: 100%; box-sizing: border-box; font-family: inherit;
         }
-        .prop-input:focus, .prop-select:focus, .prop-textarea:focus { border-color: rgba(10,255,157,.5); }
+        .prop-input:focus, .prop-select:focus, .prop-textarea:focus { border-color: rgba(37,99,235,.5); }
         .prop-textarea { resize: vertical; }
         .prop-select { cursor: pointer; }
 
@@ -800,17 +800,17 @@ export default function ProposalsPage() {
           position: relative; background: var(--color-bg); border: 1px solid var(--color-border);
           border-radius: 10px; padding: .75rem; cursor: pointer; transition: all .15s; user-select: none;
         }
-        .prop-svc-card:hover { border-color: rgba(123,47,255,.4); }
-        .prop-svc-card.picked { border-color: #0AFF9D; background: rgba(10,255,157,.06); }
+        .prop-svc-card:hover { border-color: rgba(67,56,202,.4); }
+        .prop-svc-card.picked { border-color: #2563EB; background: rgba(37,99,235,.06); }
         .prop-svc-check {
           position: absolute; top: 8px; right: 8px; width: 18px; height: 18px; border-radius: 50%;
-          background: #0AFF9D; color: #000; font-size: .65rem; font-weight: 800;
+          background: #2563EB; color: #000; font-size: .65rem; font-weight: 800;
           display: flex; align-items: center; justify-content: center;
           opacity: 0; transition: opacity .15s;
         }
         .prop-svc-card.picked .prop-svc-check { opacity: 1; }
         .prop-svc-name   { font-size: .78rem; font-weight: 600; color: var(--color-text-primary); margin-bottom: .3rem; line-height: 1.3; padding-right: 20px; }
-        .prop-svc-price  { font-size: .82rem; font-weight: 700; color: #0AFF9D; }
+        .prop-svc-price  { font-size: .82rem; font-weight: 700; color: #2563EB; }
         .prop-svc-period { font-size: .68rem; color: var(--color-text-muted); font-weight: 400; }
 
         /* Price overrides */
@@ -821,7 +821,7 @@ export default function ProposalsPage() {
         .prop-po-price-wrap { display: flex; align-items: center; gap: .3rem; flex-shrink: 0; }
         .prop-po-rupee  { font-size: .8rem; color: var(--color-text-muted); }
         .prop-po-input  { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: 6px; padding: .3rem .5rem; color: var(--color-text-primary); font-size: .8rem; width: 100px; outline: none; text-align: right; }
-        .prop-po-input:focus { border-color: rgba(10,255,157,.5); }
+        .prop-po-input:focus { border-color: rgba(37,99,235,.5); }
         .prop-po-period { font-size: .72rem; color: var(--color-text-muted); white-space: nowrap; }
         .prop-po-total { font-size: .82rem; font-weight: 700; color: var(--color-text-primary); text-align: right; margin-top: .25rem; padding-top: .625rem; border-top: 1px solid var(--color-border); }
 

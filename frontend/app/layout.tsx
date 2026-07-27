@@ -190,7 +190,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={fontClasses}>
       <head>
-        <meta name="theme-color" content="#030712" />
+        <meta name="theme-color" content="#F8F9FA" />
         {/* ── JSON-LD Structured Data ── */}
         <script
           type="application/ld+json"

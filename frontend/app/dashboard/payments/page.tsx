@@ -22,11 +22,11 @@ const CURRENCY_SYMBOL: Record<string, string> = {
   INR: "₹", USD: "$", EUR: "€", GBP: "£", AED: "AED ", AUD: "A$",
 };
 const STATUS_COLOR: Record<string, string> = {
-  paid: "#0AFF9D", created: "#7B2FFF", failed: "#FF3CAC", refunded: "#FFB800",
+  paid: "#2563EB", created: "#4338CA", failed: "#7C3AED", refunded: "#FFB800",
 };
 const STATUS_BG: Record<string, string> = {
-  paid: "rgba(10,255,157,0.12)", created: "rgba(123,47,255,0.12)",
-  failed: "rgba(255,60,172,0.12)", refunded: "rgba(255,184,0,0.12)",
+  paid: "rgba(37,99,235,0.12)", created: "rgba(67,56,202,0.12)",
+  failed: "rgba(124,58,237,0.12)", refunded: "rgba(255,184,0,0.12)",
 };
 const STATUS_OPTIONS = ["all", "paid", "created", "failed", "refunded"];
 
@@ -162,7 +162,7 @@ export default function PaymentsPage() {
         .pm-refresh:hover:not(:disabled) { border-color: var(--color-mint); }
         .pm-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
         .pm-stat { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; gap: 0.25rem; }
-        .pm-stat__v { font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; color: #0AFF9D; }
+        .pm-stat__v { font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; color: #2563EB; }
         .pm-stat__l { font-size: 0.75rem; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.05em; }
         .pm-filters { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
         .pm-fbtn { padding: 0.4rem 1rem; border-radius: 100px; border: 1px solid var(--color-border); background: transparent; color: var(--color-text-secondary); cursor: pointer; font-size: 0.8rem; }

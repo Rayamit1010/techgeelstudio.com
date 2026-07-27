@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 const services = [
   {
     slug: "seo",
-    color: "#0AFF9D",
+    color: "#2563EB",
     icon: (
       <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
@@ -37,7 +37,7 @@ const services = [
   },
   {
     slug: "ppc",
-    color: "#7B2FFF",
+    color: "#4338CA",
     icon: (
       <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>
@@ -50,7 +50,7 @@ const services = [
   },
   {
     slug: "social-media",
-    color: "#FF3CAC",
+    color: "#7C3AED",
     icon: (
       <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <path d="M17 2H7C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5z"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
@@ -63,7 +63,7 @@ const services = [
   },
   {
     slug: "web-design",
-    color: "#0AFF9D",
+    color: "#2563EB",
     icon: (
       <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/>
@@ -76,7 +76,7 @@ const services = [
   },
   {
     slug: "content-marketing",
-    color: "#7B2FFF",
+    color: "#4338CA",
     icon: (
       <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
@@ -89,7 +89,7 @@ const services = [
   },
   {
     slug: "graphic-design",
-    color: "#FF3CAC",
+    color: "#7C3AED",
     icon: (
       <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
@@ -102,7 +102,7 @@ const services = [
   },
   {
     slug: "shopify",
-    color: "#0AFF9D",
+    color: "#2563EB",
     icon: (
       <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
@@ -115,7 +115,7 @@ const services = [
   },
   {
     slug: "app-development",
-    color: "#7B2FFF",
+    color: "#4338CA",
     icon: (
       <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>
@@ -128,7 +128,7 @@ const services = [
   },
   {
     slug: "ui-ux",
-    color: "#FF3CAC",
+    color: "#7C3AED",
     icon: (
       <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
@@ -141,7 +141,7 @@ const services = [
   },
   {
     slug: "crm",
-    color: "#0AFF9D",
+    color: "#2563EB",
     icon: (
       <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
@@ -154,7 +154,7 @@ const services = [
   },
   {
     slug: "cms-development",
-    color: "#7B2FFF",
+    color: "#4338CA",
     icon: (
       <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
@@ -170,7 +170,7 @@ const services = [
 const aiServices = [
   {
     slug: "ai-automation",
-    color: "#0AFF9D",
+    color: "#2563EB",
     badge: "NEW",
     icon: (
       <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -184,7 +184,7 @@ const aiServices = [
   },
   {
     slug: "ai-agents",
-    color: "#7B2FFF",
+    color: "#4338CA",
     badge: "NEW",
     icon: (
       <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -198,7 +198,7 @@ const aiServices = [
   },
   {
     slug: "ai-marketing",
-    color: "#FF3CAC",
+    color: "#7C3AED",
     badge: "NEW",
     icon: (
       <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -234,10 +234,10 @@ export default function ServicesPage() {
       </section>
 
       {/* AI Services — Featured Section */}
-      <section className="section-padding" style={{ background: "linear-gradient(135deg, rgba(123,47,255,0.08) 0%, rgba(10,255,157,0.04) 100%)", borderBottom: "1px solid rgba(123,47,255,0.15)" }}>
+      <section className="section-padding" style={{ background: "linear-gradient(135deg, rgba(67,56,202,0.08) 0%, rgba(37,99,235,0.04) 100%)", borderBottom: "1px solid rgba(67,56,202,0.15)" }}>
         <div className="container">
           <div style={{ textAlign: "center", marginBottom: "3rem" }}>
-            <span className="section-label" style={{ color: "#7B2FFF" }}>🤖 New AI Services</span>
+            <span className="section-label" style={{ color: "#4338CA" }}>🤖 New AI Services</span>
             <h2 style={{ fontSize: "clamp(1.5rem,3vw,2.25rem)", fontWeight: 800, margin: "0.75rem 0 0.5rem" }}>
               The Future Is <span className="gradient-text-violet">AI-Powered</span>
             </h2>
@@ -313,7 +313,7 @@ export default function ServicesPage() {
         /* AI Services Grid */
         .ai-services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
         .ai-svc-card { background: var(--color-bg-card); border: 1px solid; border-radius: var(--radius-xl); padding: 2rem; text-decoration: none; display: flex; flex-direction: column; gap: 0.75rem; transition: transform 0.2s, box-shadow 0.2s; }
-        .ai-svc-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.3), 0 0 20px var(--ai-color, rgba(10,255,157,0.1)); }
+        .ai-svc-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.3), 0 0 20px var(--ai-color, rgba(37,99,235,0.1)); }
         .ai-svc-card__header { display: flex; align-items: flex-start; justify-content: space-between; }
         .ai-svc-icon { width: 60px; height: 60px; border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .ai-svc-badge { font-size: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.2rem 0.6rem; border-radius: 100px; }

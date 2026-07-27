@@ -64,10 +64,10 @@ export default function TermsPage() {
         .legal-page h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 800; margin-bottom: .5rem; }
         .legal-page .updated { font-size: .8rem; color: var(--color-text-muted, #666); margin-bottom: 3rem; }
         .legal-section { margin-bottom: 2rem; }
-        .legal-section h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: .75rem; color: var(--color-primary, #0AFF9D); }
+        .legal-section h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: .75rem; color: var(--color-primary, #2563EB); }
         .legal-section p { font-size: .95rem; line-height: 1.8; color: var(--color-text-secondary, #aaa); white-space: pre-line; }
         .legal-back { display: inline-flex; align-items: center; gap: .5rem; color: var(--color-text-muted, #666); font-size: .85rem; text-decoration: none; margin-bottom: 2rem; transition: color .2s; }
-        .legal-back:hover { color: var(--color-primary, #0AFF9D); }
+        .legal-back:hover { color: var(--color-primary, #2563EB); }
       `}</style>
 
       <div className="legal-page">

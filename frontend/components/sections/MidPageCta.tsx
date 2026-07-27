@@ -17,9 +17,9 @@ export default function MidPageCta({ heading, sub, primaryLabel, primaryHref, wa
 
   return (
     <section style={{
-      background: "linear-gradient(135deg, rgba(10,255,157,0.06) 0%, rgba(123,47,255,0.06) 100%)",
-      borderTop: "1px solid rgba(10,255,157,0.12)",
-      borderBottom: "1px solid rgba(10,255,157,0.12)",
+      background: "linear-gradient(135deg, rgba(37,99,235,0.06) 0%, rgba(67,56,202,0.06) 100%)",
+      borderTop: "1px solid rgba(37,99,235,0.12)",
+      borderBottom: "1px solid rgba(37,99,235,0.12)",
       padding: "48px 24px",
       textAlign: "center",
     }}>
@@ -33,8 +33,8 @@ export default function MidPageCta({ heading, sub, primaryLabel, primaryHref, wa
             href={primaryHref}
             style={{
               display: "inline-flex", alignItems: "center", gap: "8px",
-              background: "linear-gradient(135deg,#0AFF9D,#7B2FFF)",
-              color: "#050510", padding: "13px 28px", borderRadius: "8px",
+              background: "linear-gradient(135deg,#2563EB,#4338CA)",
+              color: "#F8F9FA", padding: "13px 28px", borderRadius: "8px",
               textDecoration: "none", fontWeight: 700, fontSize: "0.95rem",
             }}
           >

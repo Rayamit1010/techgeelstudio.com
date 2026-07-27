@@ -43,7 +43,7 @@ const breadcrumbJsonLd = {
 
 const data = {
   hideSchemas: true,
-  color: "#7B2FFF",
+  color: "#4338CA",
   badge: "AI Agents",
   title: "Build AI That",
   titleHighlight: "Works For You 24/7.",

@@ -14,8 +14,8 @@ interface Invoice {
 }
 interface Stats { total_invoiced: number; paid_amount: number; pending_amount: number; overdue_count: number; total_count: number; }
 
-const STATUS_COLOR: Record<string, string> = { draft: "#8B8BAE", sent: "#9B6FFF", paid: "#0AFF9D", overdue: "#ff6060", cancelled: "#666" };
-const STATUS_BG: Record<string, string> = { draft: "rgba(139,139,174,.15)", sent: "rgba(123,47,255,.15)", paid: "rgba(10,255,157,.15)", overdue: "rgba(255,96,96,.15)", cancelled: "rgba(102,102,102,.12)" };
+const STATUS_COLOR: Record<string, string> = { draft: "#475569", sent: "#9B6FFF", paid: "#2563EB", overdue: "#ff6060", cancelled: "#666" };
+const STATUS_BG: Record<string, string> = { draft: "rgba(139,139,174,.15)", sent: "rgba(67,56,202,.15)", paid: "rgba(37,99,235,.15)", overdue: "rgba(255,96,96,.15)", cancelled: "rgba(102,102,102,.12)" };
 
 function fmt(n: number): string { return "₹" + n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 function fmtDate(d?: string) { return d ? new Date(d).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : null; }
@@ -45,7 +45,7 @@ function StatusTimeline({ invoice }: { invoice: Invoice }) {
         return (
           <div key={step.key} className={`inv-tl-step${isPast ? " past" : ""}${isCurrent ? " current" : ""}`}>
             {i > 0 && <div className={`inv-tl-line${isPast ? " filled" : ""}`} />}
-            <div className="inv-tl-dot" style={isCurrent ? { background: STATUS_COLOR[step.key], borderColor: STATUS_COLOR[step.key] } : isPast ? { borderColor: "var(--color-mint)", background: "rgba(10,255,157,0.2)" } : {}}>
+            <div className="inv-tl-dot" style={isCurrent ? { background: STATUS_COLOR[step.key], borderColor: STATUS_COLOR[step.key] } : isPast ? { borderColor: "var(--color-mint)", background: "rgba(37,99,235,0.2)" } : {}}>
               {isCurrent ? step.icon : isPast ? <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><polyline points="20 6 9 17 4 12"/></svg> : step.icon}
             </div>
             <div className="inv-tl-info">
@@ -152,7 +152,7 @@ export default function InvoicesPage() {
   return (
     <div className="inv-page">
       {toast && (
-        <div style={{ position:"fixed",bottom:"1.5rem",right:"1.5rem",zIndex:9000,padding:"0.75rem 1.25rem",borderRadius:10,fontSize:"0.82rem",fontWeight:600,backdropFilter:"blur(8px)",border:`1px solid ${toast.ok?"rgba(10,255,157,0.4)":"rgba(255,60,172,0.4)"}`,background:toast.ok?"rgba(10,255,157,0.15)":"rgba(255,60,172,0.15)",color:toast.ok?"#0AFF9D":"#FF3CAC",animation:"fadeUp .2s ease" }}>
+        <div style={{ position:"fixed",bottom:"1.5rem",right:"1.5rem",zIndex:9000,padding:"0.75rem 1.25rem",borderRadius:10,fontSize:"0.82rem",fontWeight:600,backdropFilter:"blur(8px)",border:`1px solid ${toast.ok?"rgba(37,99,235,0.4)":"rgba(124,58,237,0.4)"}`,background:toast.ok?"rgba(37,99,235,0.15)":"rgba(124,58,237,0.15)",color:toast.ok?"#2563EB":"#7C3AED",animation:"fadeUp .2s ease" }}>
           {toast.msg}
         </div>
       )}
@@ -171,7 +171,7 @@ export default function InvoicesPage() {
       {stats && (
         <div className="inv-stats-grid">
           <div className="inv-stat-card card">
-            <div className="inv-stat-icon" style={{ background: "rgba(10,255,157,0.12)", color: "#0AFF9D" }}>
+            <div className="inv-stat-icon" style={{ background: "rgba(37,99,235,0.12)", color: "#2563EB" }}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
             </div>
             <div>
@@ -180,14 +180,14 @@ export default function InvoicesPage() {
             </div>
           </div>
           <div className="inv-stat-card card">
-            <div className="inv-stat-icon" style={{ background: "rgba(10,255,157,0.12)", color: "#0AFF9D" }}>
+            <div className="inv-stat-icon" style={{ background: "rgba(37,99,235,0.12)", color: "#2563EB" }}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
             </div>
             <div>
               <div className="inv-stat-label">Paid</div>
-              <div className="inv-stat-value" style={{ color: "#0AFF9D" }}>{fmt(stats.paid_amount)}</div>
+              <div className="inv-stat-value" style={{ color: "#2563EB" }}>{fmt(stats.paid_amount)}</div>
               <div className="inv-stat-progress">
-                <div style={{ width: `${paidPct}%`, background: "#0AFF9D" }} />
+                <div style={{ width: `${paidPct}%`, background: "#2563EB" }} />
               </div>
               <div className="inv-stat-pct">{paidPct}% collected</div>
             </div>
@@ -269,7 +269,7 @@ export default function InvoicesPage() {
                     {inv.client_company && <div style={{ fontSize: "0.72rem", color: "var(--color-text-muted)" }}>{inv.client_company}</div>}
                   </td>
                   <td>
-                    <span style={{ fontWeight: 700, color: "#0AFF9D", fontSize: "0.9rem" }}>{fmt(inv.total)}</span>
+                    <span style={{ fontWeight: 700, color: "#2563EB", fontSize: "0.9rem" }}>{fmt(inv.total)}</span>
                   </td>
                   <td>
                     <span className="inv-status-pill" style={{ color: STATUS_COLOR[inv.status], background: STATUS_BG[inv.status] }}>
@@ -291,7 +291,7 @@ export default function InvoicesPage() {
                         </button>
                       )}
                       {["draft", "sent"].includes(inv.status) && (
-                        <button className="table-action-btn" title="Mark paid" disabled={!!actionLoading} onClick={() => handleAction(inv, "paid")} style={{ color: "#0AFF9D", borderColor: "rgba(10,255,157,0.3)" }}>
+                        <button className="table-action-btn" title="Mark paid" disabled={!!actionLoading} onClick={() => handleAction(inv, "paid")} style={{ color: "#2563EB", borderColor: "rgba(37,99,235,0.3)" }}>
                           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
                         </button>
                       )}
@@ -503,13 +503,13 @@ export default function InvoicesPage() {
         .dash-table tr:last-child td { border-bottom:none; }
         .inv-row { cursor:pointer; transition:background 0.1s; }
         .inv-row:hover td { background:rgba(255,255,255,0.02); }
-        .inv-row.row-selected td { background:rgba(123,47,255,0.05) !important; }
+        .inv-row.row-selected td { background:rgba(67,56,202,0.05) !important; }
         .inv-num { font-weight:700; color:#9B6FFF; font-family:var(--font-mono,monospace); }
         .inv-status-pill { font-size:0.7rem; font-weight:700; padding:0.2rem 0.6rem; border-radius:100px; text-transform:capitalize; white-space:nowrap; display:inline-block; }
         .inv-row-actions { display:flex; gap:0.35rem; }
         .table-action-btn { width:28px; height:28px; border-radius:var(--radius-sm); border:1px solid var(--color-border); background:transparent; cursor:pointer; color:var(--color-text-secondary); display:flex; align-items:center; justify-content:center; text-decoration:none; transition:all 0.15s; flex-shrink:0; }
-        .table-action-btn:hover { border-color:var(--color-mint); color:var(--color-mint); background:rgba(10,255,157,0.08); }
-        .table-action-btn.danger:hover { border-color:#FF3CAC; color:#FF3CAC; background:rgba(255,60,172,0.08); }
+        .table-action-btn:hover { border-color:var(--color-mint); color:var(--color-mint); background:rgba(37,99,235,0.08); }
+        .table-action-btn.danger:hover { border-color:#7C3AED; color:#7C3AED; background:rgba(124,58,237,0.08); }
         .table-action-btn:disabled { opacity:0.4; cursor:not-allowed; }
 
         /* Overlay & Panel */
@@ -546,17 +546,17 @@ export default function InvoicesPage() {
 
         .inv-panel-totals { padding:1rem 1.5rem; border-bottom:1px solid var(--color-border); display:flex; flex-direction:column; gap:0.35rem; }
         .inv-total-row { display:flex; justify-content:space-between; font-size:0.82rem; color:var(--color-text-secondary); }
-        .inv-total-final { font-weight:800; color:#0AFF9D; font-size:1rem; padding-top:0.5rem; border-top:1px solid var(--color-border); margin-top:0.25rem; }
+        .inv-total-final { font-weight:800; color:#2563EB; font-size:1rem; padding-top:0.5rem; border-top:1px solid var(--color-border); margin-top:0.25rem; }
 
         .inv-panel-actions { padding:1.25rem 1.5rem; display:flex; flex-direction:column; gap:0.6rem; }
         .inv-act-primary,.inv-act-secondary,.inv-act-paid { display:flex; align-items:center; justify-content:center; gap:0.5rem; padding:0.7rem 1rem; border-radius:var(--radius-md); font-size:0.82rem; font-weight:700; cursor:pointer; text-decoration:none; transition:all 0.15s; border:none; }
-        .inv-act-primary { background:rgba(123,47,255,0.1); border:1px solid rgba(123,47,255,0.3); color:#9B6FFF; }
-        .inv-act-primary:hover { background:rgba(123,47,255,0.2); }
-        .inv-act-secondary { background:rgba(10,255,157,0.08); border:1px solid rgba(10,255,157,0.25); color:#0AFF9D; }
-        .inv-act-secondary:hover { background:rgba(10,255,157,0.15); }
+        .inv-act-primary { background:rgba(67,56,202,0.1); border:1px solid rgba(67,56,202,0.3); color:#9B6FFF; }
+        .inv-act-primary:hover { background:rgba(67,56,202,0.2); }
+        .inv-act-secondary { background:rgba(37,99,235,0.08); border:1px solid rgba(37,99,235,0.25); color:#2563EB; }
+        .inv-act-secondary:hover { background:rgba(37,99,235,0.15); }
         .inv-act-secondary:disabled,.inv-act-paid:disabled { opacity:0.5; cursor:not-allowed; }
-        .inv-act-paid { background:rgba(10,255,157,0.15); border:1px solid rgba(10,255,157,0.4); color:#0AFF9D; }
-        .inv-act-paid:hover { background:rgba(10,255,157,0.25); }
+        .inv-act-paid { background:rgba(37,99,235,0.15); border:1px solid rgba(37,99,235,0.4); color:#2563EB; }
+        .inv-act-paid:hover { background:rgba(37,99,235,0.25); }
 
         /* Create modal */
         .inv-create-modal { background:var(--color-bg-card); border:1px solid var(--color-border); border-radius:var(--radius-lg); width:100%; max-width:700px; max-height:92vh; overflow-y:auto; padding:1.5rem; animation:fadeDown 0.2s ease; }
@@ -565,15 +565,15 @@ export default function InvoicesPage() {
         .inv-field { display:flex; flex-direction:column; gap:0.35rem; }
         .inv-field label { font-size:0.75rem; font-weight:600; color:var(--color-text-primary); }
         .inv-input { background:var(--color-bg); border:1px solid var(--color-border); border-radius:var(--radius-md); padding:0.6rem 0.875rem; color:var(--color-text-primary); font-size:0.875rem; outline:none; width:100%; box-sizing:border-box; transition:border-color 0.15s; font-family:inherit; }
-        .inv-input:focus { border-color:rgba(123,47,255,0.5); }
+        .inv-input:focus { border-color:rgba(67,56,202,0.5); }
         .inv-items-section { margin-bottom:1.25rem; }
         .inv-items-head { display:grid; grid-template-columns:2fr 0.6fr 1fr 1fr 0.3fr; gap:0.5rem; font-size:0.67rem; font-weight:700; text-transform:uppercase; color:var(--color-text-muted); padding-bottom:0.4rem; border-bottom:1px solid var(--color-border); margin-bottom:0.5rem; }
         .inv-item-row { display:grid; grid-template-columns:2fr 0.6fr 1fr 1fr 0.3fr; gap:0.5rem; align-items:center; margin-bottom:0.5rem; }
-        .inv-amt { font-weight:700; color:#0AFF9D; font-size:0.85rem; }
+        .inv-amt { font-weight:700; color:#2563EB; font-size:0.85rem; }
         .inv-rm-item { background:transparent; border:1px solid rgba(255,96,96,0.2); color:#ff6060; border-radius:var(--radius-sm); padding:4px 8px; cursor:pointer; font-size:0.8rem; transition:all 0.15s; }
         .inv-rm-item:hover { background:rgba(255,96,96,0.08); border-color:#ff6060; }
-        .inv-add-item { background:rgba(123,47,255,0.08); border:1px solid rgba(123,47,255,0.2); color:#9B6FFF; border-radius:var(--radius-md); padding:0.45rem 1rem; cursor:pointer; font-size:0.8rem; font-weight:600; transition:all 0.15s; }
-        .inv-add-item:hover { background:rgba(123,47,255,0.15); }
+        .inv-add-item { background:rgba(67,56,202,0.08); border:1px solid rgba(67,56,202,0.2); color:#9B6FFF; border-radius:var(--radius-md); padding:0.45rem 1rem; cursor:pointer; font-size:0.8rem; font-weight:600; transition:all 0.15s; }
+        .inv-add-item:hover { background:rgba(67,56,202,0.15); }
         .inv-create-bottom { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:1.25rem; }
         .inv-create-extras { display:flex; flex-direction:column; gap:0.75rem; }
         .inv-preview-totals { background:var(--color-bg); border-radius:var(--radius-md); padding:1rem; display:flex; flex-direction:column; gap:0.35rem; }

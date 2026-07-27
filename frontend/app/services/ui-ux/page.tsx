@@ -44,7 +44,7 @@ const breadcrumbJsonLd = {
 
 const data = {
   hideSchemas: true,
-  color: "#7B2FFF",
+  color: "#4338CA",
   badge: "UI / UX Design",
   title: "Interfaces That",
   titleHighlight: "People Actually Want to Use.",
