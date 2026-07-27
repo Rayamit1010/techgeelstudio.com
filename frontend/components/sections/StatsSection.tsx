@@ -115,27 +115,10 @@ export default function StatsSection() {
       /* ── GSAP counter + bar fill for each card ─────────────── */
       cards.forEach((card, i) => {
         const stat = stats[i];
-        const numEl = card.querySelector<HTMLElement>(".stat-num");
         const barFill = card.querySelector<HTMLElement>(".stat-bar-fill");
 
-        if (numEl && stat.value > 0) {
-          const proxy = { val: 0 };
-          gsap.to(proxy, {
-            val: stat.value,
-            duration: 2.2,
-            ease: "power2.out",
-            delay: i * 0.07,
-            scrollTrigger: { trigger: card, start: "top 80%", toggleActions: "play none none none" },
-            onUpdate() {
-              const v = Math.round(proxy.val);
-              numEl.textContent = `${stat.prefix}${v.toLocaleString()}${stat.suffix}`;
-            },
-            onComplete() {
-              numEl.textContent = `${stat.prefix}${stat.value.toLocaleString()}${stat.suffix}`;
-            },
-          });
-        }
-
+        // Numbers render statically + honestly in the markup and fade in with
+        // the card — no JS number counter that can ever flash "0".
         if (barFill) {
           gsap.fromTo(
             barFill,

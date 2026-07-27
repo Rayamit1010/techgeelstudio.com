@@ -130,7 +130,7 @@ export default function Footer() {
             <ul className="footer__contact-list">
               <li>
                 <span className="footer__contact-icon">📍</span>
-                <span>Delhi, India (Remote-first)</span>
+                <span>E-23, Harijan Basti, Delhi 110096, India</span>
               </li>
               <li>
                 <span className="footer__contact-icon">✉️</span>
@@ -149,7 +149,10 @@ export default function Footer() {
 
         <div className="footer__bottom">
           <p className="footer__copy">
-            © {new Date().getFullYear()} TechGeekStudio. All rights reserved.
+            © {new Date().getFullYear()} TechGeekStudio. All rights reserved.<br />
+            <span style={{ opacity: 0.65, fontSize: "0.82em" }}>
+              Registered Office: E-23, Harijan Basti, Delhi 110096, India
+            </span>
           </p>
           <div className="footer__legal">
             <Link href="/privacy-policy" className="footer__link">Privacy Policy</Link>

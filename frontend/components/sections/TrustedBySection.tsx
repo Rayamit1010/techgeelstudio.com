@@ -62,24 +62,10 @@ export default function TrustedBySection() {
         }
       );
 
-      /* ── Header stats counter ───────────────────────────────── */
-      const statNums = sectionRef.current?.querySelectorAll<HTMLElement>(".tb-stat-num");
-      // Honest, verifiable numbers only: 12 client sites + 8 case studies shown
-      // in /portfolio = 20+ projects; 16 cities; 12+ industries. (No inflated
-      // "500+/98%" claims — over-claiming destroys trust with real buyers.)
-      const targetVals = [20, 16, 12];
-      statNums?.forEach((el, i) => {
-        const proxy = { val: 0 };
-        gsap.to(proxy, {
-          val: targetVals[i],
-          duration: 1.6,
-          ease: "power2.out",
-          delay: i * 0.12,
-          scrollTrigger: { trigger: sectionRef.current, start: "top 85%", toggleActions: "play none none none" },
-          onUpdate() { el.textContent = Math.round(proxy.val) + "+"; },
-          onComplete() { el.textContent = targetVals[i] + "+"; },
-        });
-      });
+      /* Header stats (20+/16+/12+) render statically in the markup and fade in
+         with the header below — no JS counter that can flash "0". Numbers are
+         honest: 12 client sites + 8 case studies = 20+ projects; 16 cities;
+         12+ industries. Never re-inflate to "500+/98%". */
 
       /* ── Section fade-in ────────────────────────────────────── */
       const headerEl = sectionRef.current?.querySelector(".trusted-header");
