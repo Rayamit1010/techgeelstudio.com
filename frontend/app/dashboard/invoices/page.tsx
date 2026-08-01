@@ -502,7 +502,7 @@ export default function InvoicesPage() {
         .dash-table td { padding:0.75rem 1rem; border-bottom:1px solid var(--color-border); vertical-align:middle; }
         .dash-table tr:last-child td { border-bottom:none; }
         .inv-row { cursor:pointer; transition:background 0.1s; }
-        .inv-row:hover td { background:rgba(255,255,255,0.02); }
+        .inv-row:hover td { background:rgba(15, 23, 42, 0.02); }
         .inv-row.row-selected td { background:rgba(67,56,202,0.05) !important; }
         .inv-num { font-weight:700; color:#9B6FFF; font-family:var(--font-mono,monospace); }
         .inv-status-pill { font-size:0.7rem; font-weight:700; padding:0.2rem 0.6rem; border-radius:100px; text-transform:capitalize; white-space:nowrap; display:inline-block; }

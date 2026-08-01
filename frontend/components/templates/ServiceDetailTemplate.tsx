@@ -169,7 +169,7 @@ function HeroGraphic({ color }: { color: string }) {
       {/* Center pulsing circle — GSAP handles scale+glow */}
       <div
         className="sdt-ring-center"
-        style={{ borderColor: `${color}60`, background: `rgba(13,13,31,0.9)` }}
+        style={{ borderColor: `${color}60`, background: `rgba(255,255,255,0.9)` }}
       >
         <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.8">
           <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
@@ -737,7 +737,7 @@ export default function ServiceDetailTemplate({
         }
         .sdt-graphic__grid {
           position: absolute; inset: 0;
-          background-image: radial-gradient(circle, rgba(255,255,255,0.07) 1px, transparent 1px);
+          background-image: radial-gradient(circle, rgba(15, 23, 42, 0.07) 1px, transparent 1px);
           background-size: 28px 28px;
           border-radius: 20px;
           mask-image: radial-gradient(ellipse at center, black 40%, transparent 78%);
@@ -787,8 +787,8 @@ export default function ServiceDetailTemplate({
         /* Metric cards */
         .sdt-metric-card {
           position: absolute;
-          background: rgba(13,13,31,0.88);
-          border: 1px solid rgba(255,255,255,0.08);
+          background: rgba(255,255,255,0.88);
+          border: 1px solid rgba(15, 23, 42, 0.08);
           border-radius: 12px;
           padding: 10px 14px;
           display: flex; flex-direction: column; gap: 3px;
@@ -831,8 +831,8 @@ export default function ServiceDetailTemplate({
         .sdt-grid-bg {
           position: absolute; inset: 0;
           background-image:
-            linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+            linear-gradient(rgba(15, 23, 42, 0.025) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(15, 23, 42, 0.025) 1px, transparent 1px);
           background-size: 40px 40px;
           pointer-events: none;
         }
@@ -853,7 +853,7 @@ export default function ServiceDetailTemplate({
           transition: border-color 0.3s, box-shadow 0.3s, transform 0.25s;
         }
         .sdt-service-card:hover {
-          border-color: rgba(255,255,255,0.12);
+          border-color: rgba(15, 23, 42, 0.12);
           box-shadow: 0 16px 48px rgba(0,0,0,0.3);
           transform: translateY(-4px);
         }
@@ -1010,7 +1010,7 @@ export default function ServiceDetailTemplate({
         .sdt-read-item {
           display: block;
           text-decoration: none;
-          background: rgba(255,255,255,0.02);
+          background: rgba(15, 23, 42, 0.02);
           border: 1px solid var(--color-border);
           border-radius: var(--radius-md);
           padding: 1rem;

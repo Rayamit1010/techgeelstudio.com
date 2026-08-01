@@ -181,7 +181,7 @@ export default function FreeAuditClient() {
         .fa-check-item strong { display: block; font-size: 0.95rem; color: var(--color-text-primary); margin-bottom: 2px; }
         .fa-check-item p { font-size: 0.82rem; color: var(--color-text-secondary); margin: 0; }
         .fa-form-card {
-          background: rgba(255,255,255,0.03);
+          background: rgba(15, 23, 42, 0.03);
           border: 1px solid rgba(67,56,202,0.2);
           border-radius: 24px;
           padding: 2.5rem 2rem;
@@ -200,7 +200,7 @@ export default function FreeAuditClient() {
         .fa-form__group label span { color: #7C3AED; }
         .fa-form__group input, .fa-form__group select {
           background: rgba(15,23,42,0.03);
-          border: 1px solid rgba(255,255,255,0.1);
+          border: 1px solid rgba(15, 23, 42, 0.1);
           border-radius: 10px;
           padding: 10px 14px;
           color: var(--color-text-primary);
@@ -221,8 +221,8 @@ export default function FreeAuditClient() {
         .fa-social__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
         @media (max-width: 640px) { .fa-social__grid { grid-template-columns: 1fr; } }
         .fa-testimonial {
-          background: rgba(255,255,255,0.03);
-          border: 1px solid rgba(255,255,255,0.07);
+          background: rgba(15, 23, 42, 0.03);
+          border: 1px solid rgba(15, 23, 42, 0.07);
           border-radius: 16px;
           padding: 1.75rem;
         }

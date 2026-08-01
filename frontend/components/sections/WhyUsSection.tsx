@@ -263,7 +263,7 @@ export default function WhyUsSection() {
         }
         .why-heading {
           font-size: clamp(1.75rem, 2.8vw, 2.5rem);
-          font-weight: 900; line-height: 1.15; letter-spacing: -0.03em;
+          font-weight: 700; line-height: 1.15; letter-spacing: -0.03em;
           font-family: var(--font-display);
         }
         .why-body {
@@ -275,7 +275,7 @@ export default function WhyUsSection() {
           position: relative;
           padding: 1.75rem 2rem;
           background: var(--color-bg-card);
-          border: 1px solid rgba(255,255,255,0.08);
+          border: 1px solid rgba(15, 23, 42, 0.08);
           border-radius: 20px;
           overflow: hidden;
           cursor: default;
@@ -300,7 +300,7 @@ export default function WhyUsSection() {
         }
         .why-stat-num {
           font-family: var(--font-display); font-size: 3.5rem;
-          font-weight: 900; letter-spacing: -0.04em; line-height: 1;
+          font-weight: 700; letter-spacing: -0.04em; line-height: 1;
           background: linear-gradient(135deg, #2563EB, #4338CA);
           -webkit-background-clip: text; -webkit-text-fill-color: transparent;
           background-clip: text;
@@ -335,7 +335,7 @@ export default function WhyUsSection() {
           display: flex; gap: 1rem;
           padding: 1.5rem 1.5rem 1.5rem 1.75rem;
           background: var(--color-bg-card);
-          border: 1px solid rgba(255,255,255,0.07);
+          border: 1px solid rgba(15, 23, 42, 0.07);
           border-radius: 18px;
           position: relative; overflow: hidden;
           cursor: default;

@@ -45,7 +45,7 @@ export const industryData: Record<string, IndustryData> = {
     slug: "real-estate",
     name: "Real Estate",
     icon: "🏢",
-    color: "#0AFF9D",
+    color: "#2563EB",
     badge: "Real Estate Marketing",
     metaTitle: "Digital Marketing for Real Estate | More Qualified Buyer Leads",
     metaDescription:
@@ -155,7 +155,7 @@ export const industryData: Record<string, IndustryData> = {
     slug: "ecommerce",
     name: "E-Commerce & D2C",
     icon: "🛒",
-    color: "#7B2FFF",
+    color: "#4338CA",
     badge: "E-Commerce & D2C Marketing",
     metaTitle: "Digital Marketing for E-Commerce & D2C | Scale Revenue Profitably",
     metaDescription:
@@ -265,7 +265,7 @@ export const industryData: Record<string, IndustryData> = {
     slug: "healthcare",
     name: "Healthcare & Clinics",
     icon: "🏥",
-    color: "#FF3CAC",
+    color: "#7C3AED",
     badge: "Healthcare Marketing",
     metaTitle: "Digital Marketing for Healthcare & Clinics | More Patients, Less Hassle",
     metaDescription:
@@ -375,7 +375,7 @@ export const industryData: Record<string, IndustryData> = {
     slug: "saas",
     name: "SaaS & Tech",
     icon: "⚙️",
-    color: "#0AFF9D",
+    color: "#2563EB",
     badge: "SaaS & Tech Marketing",
     metaTitle: "Digital Marketing for SaaS & Tech | Lower CAC, Higher LTV",
     metaDescription:
@@ -485,7 +485,7 @@ export const industryData: Record<string, IndustryData> = {
     slug: "education",
     name: "Education & EdTech",
     icon: "🎓",
-    color: "#7B2FFF",
+    color: "#4338CA",
     badge: "Education & EdTech Marketing",
     metaTitle: "Digital Marketing for Education & EdTech | More Enrollments, Lower CPA",
     metaDescription:
@@ -595,7 +595,7 @@ export const industryData: Record<string, IndustryData> = {
     slug: "automotive",
     name: "Automotive & Services",
     icon: "🚗",
-    color: "#FF3CAC",
+    color: "#7C3AED",
     badge: "Automotive Marketing",
     metaTitle: "Digital Marketing for Automotive & Services | Predictable Lead Flow",
     metaDescription:
@@ -705,7 +705,7 @@ export const industryData: Record<string, IndustryData> = {
     slug: "hospitality",
     name: "Hospitality & Travel",
     icon: "🏨",
-    color: "#0AFF9D",
+    color: "#2563EB",
     badge: "Hospitality & Travel Marketing",
     metaTitle: "Digital Marketing for Hospitality & Travel | More Direct Bookings",
     metaDescription:
@@ -815,7 +815,7 @@ export const industryData: Record<string, IndustryData> = {
     slug: "manufacturing",
     name: "Manufacturing & B2B",
     icon: "🏭",
-    color: "#7B2FFF",
+    color: "#4338CA",
     badge: "Manufacturing & B2B Marketing",
     metaTitle: "Digital Marketing for Manufacturing & B2B | Generate Leads at Scale",
     metaDescription:

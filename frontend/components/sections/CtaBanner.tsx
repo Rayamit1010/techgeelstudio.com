@@ -355,12 +355,12 @@ export default function CtaBanner() {
         /* RIGHT — Form */
         .cta-form-wrap {
           background: rgba(15,23,42,0.03);
-          border: 1px solid rgba(255,255,255,0.1);
+          border: 1px solid rgba(15, 23, 42, 0.1);
           border-radius: 24px;
           backdrop-filter: blur(20px);
           -webkit-backdrop-filter: blur(20px);
           overflow: hidden;
-          box-shadow: 0 32px 80px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06);
+          box-shadow: 0 32px 80px rgba(0,0,0,0.4), inset 0 1px 0 rgba(15, 23, 42, 0.06);
         }
         .cta-form {
           display: flex; flex-direction: column; gap: 1.25rem;
@@ -378,8 +378,8 @@ export default function CtaBanner() {
         .cf-field {
           position: relative;
           display: flex; align-items: center;
-          background: rgba(255,255,255,0.05);
-          border: 1px solid rgba(255,255,255,0.1);
+          background: rgba(15, 23, 42, 0.05);
+          border: 1px solid rgba(15, 23, 42, 0.1);
           border-radius: 12px;
           transition: border-color 0.2s, box-shadow 0.2s;
         }
@@ -390,7 +390,7 @@ export default function CtaBanner() {
         .cf-field__icon {
           display: flex; align-items: center; justify-content: center;
           width: 44px; flex-shrink: 0;
-          color: rgba(255,255,255,0.3);
+          color: rgba(15, 23, 42, 0.3);
         }
         .cf-input {
           flex: 1; background: transparent; border: none; outline: none;
@@ -398,12 +398,12 @@ export default function CtaBanner() {
           color: var(--color-text-primary);
           font-size: 0.9rem; font-family: var(--font-body);
         }
-        .cf-input::placeholder { color: rgba(255,255,255,0.3); }
+        .cf-input::placeholder { color: rgba(15, 23, 42, 0.3); }
         .cf-select {
           appearance: none; -webkit-appearance: none;
           cursor: pointer;
         }
-        .cf-select option { background: #EEF2FF; color: #fff; }
+        .cf-select option { background: #FFFFFF; color: #0F172A; }
         .cf-error { font-size: 0.8rem; color: #7C3AED; padding: 0; margin: -0.5rem 0 0; }
         .cf-submit {
           width: 100%; justify-content: center;

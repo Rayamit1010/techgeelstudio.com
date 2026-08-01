@@ -185,7 +185,7 @@ export default function SubscribersPage() {
         .sb-head h1 { font-size: 1.5rem; font-weight: 800; margin: 0; }
         .sb-head p { color: var(--color-text-secondary); font-size: 0.875rem; margin: 0.25rem 0 0; }
         .sb-head__actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-        .sb-btn { background: rgba(255,255,255,0.05); border: 1px solid var(--color-border); color: var(--color-text-primary); border-radius: 8px; padding: 0.5rem 1rem; font-size: 0.85rem; cursor: pointer; }
+        .sb-btn { background: rgba(15, 23, 42, 0.05); border: 1px solid var(--color-border); color: var(--color-text-primary); border-radius: 8px; padding: 0.5rem 1rem; font-size: 0.85rem; cursor: pointer; }
         .sb-btn:hover:not(:disabled) { border-color: var(--color-mint); }
         .sb-btn:disabled { opacity: 0.5; cursor: default; }
         .sb-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
@@ -196,7 +196,7 @@ export default function SubscribersPage() {
         .sb-filters { display: flex; gap: 0.5rem; flex-wrap: wrap; }
         .sb-fbtn { padding: 0.4rem 1rem; border-radius: 100px; border: 1px solid var(--color-border); background: transparent; color: var(--color-text-secondary); cursor: pointer; font-size: 0.8rem; }
         .sb-fbtn.active { background: var(--color-mint); color: #000; border-color: var(--color-mint); font-weight: 700; }
-        .sb-search { flex: 1; min-width: 200px; max-width: 320px; background: rgba(255,255,255,0.05); border: 1px solid var(--color-border); border-radius: 8px; padding: 0.5rem 0.85rem; color: var(--color-text-primary); font-size: 0.85rem; outline: none; }
+        .sb-search { flex: 1; min-width: 200px; max-width: 320px; background: rgba(15, 23, 42, 0.05); border: 1px solid var(--color-border); border-radius: 8px; padding: 0.5rem 0.85rem; color: var(--color-text-primary); font-size: 0.85rem; outline: none; }
         .sb-search:focus { border-color: var(--color-mint); }
         .sb-table-wrap { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: 12px; overflow-x: auto; }
         .sb-empty { padding: 3rem; text-align: center; color: var(--color-text-secondary); font-size: 0.9rem; }

@@ -704,7 +704,7 @@ export default function SocialMediaAiPage() {
                     {isExpanded && (
                       <div style={{ display: "flex", flexDirection: "column", gap: ".875rem" }}>
                         {Object.entries(draftsObj).filter(([k]) => k !== "raw").map(([platform, copy]) => (
-                          <div key={platform} style={{ background: "rgba(255,255,255,0.03)", border: "1px solid var(--color-border, #2a2a3e)", borderRadius: 10, padding: "1rem" }}>
+                          <div key={platform} style={{ background: "rgba(15, 23, 42, 0.03)", border: "1px solid var(--color-border, #2a2a3e)", borderRadius: 10, padding: "1rem" }}>
                             <div style={{ fontSize: ".7rem", fontWeight: 700, color: "var(--color-text-muted, #888)", textTransform: "uppercase", letterSpacing: ".08em", marginBottom: ".625rem" }}>
                               {platform}
                             </div>

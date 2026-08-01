@@ -739,7 +739,7 @@ export default function DashboardPage() {
         /* Recent Blogs */
         .dp-blogs-list{display:flex;flex-direction:column;gap:0}
         .dp-blog-row{display:flex;align-items:center;gap:0.75rem;padding:0.625rem 0;border-bottom:1px solid var(--color-border);text-decoration:none;transition:background .15s;border-radius:0;margin:0 -0.25rem;padding-left:0.25rem;padding-right:0.25rem}
-        .dp-blog-row:hover{background:rgba(255,255,255,.03)}
+        .dp-blog-row:hover{background:rgba(15, 23, 42, .03)}
         .dp-blog-row:last-of-type{border-bottom:none}
         .dp-blog-icon{width:30px;height:30px;border-radius:var(--radius-md);background:rgba(67,56,202,.12);color:#4338CA;display:flex;align-items:center;justify-content:center;flex-shrink:0}
         .dp-blog-info{flex:1;min-width:0}

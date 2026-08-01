@@ -91,7 +91,7 @@ export default function GuidesHubPage() {
         .gh-cat { max-width: 1080px; margin: 0 auto; padding: 1.5rem 1.25rem; }
         .gh-cat h2 { font-size: 1.4rem; margin: 0 0 1.25rem; }
         .gh-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
-        .gh-card { display: flex; flex-direction: column; gap: 0.6rem; background: var(--color-bg-card, rgba(255,255,255,0.03)); border: 1px solid var(--color-border, rgba(255,255,255,0.08)); border-radius: 16px; padding: 1.5rem; text-decoration: none; transition: border-color 0.2s, transform 0.2s; }
+        .gh-card { display: flex; flex-direction: column; gap: 0.6rem; background: var(--color-bg-card, rgba(15, 23, 42, 0.03)); border: 1px solid var(--color-border, rgba(15, 23, 42, 0.08)); border-radius: 16px; padding: 1.5rem; text-decoration: none; transition: border-color 0.2s, transform 0.2s; }
         .gh-card:hover { border-color: #2563EB; transform: translateY(-4px); }
         .gh-card-cat { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: #4338CA; font-weight: 700; }
         .gh-card-title { font-size: 1.1rem; font-weight: 700; color: var(--color-text-primary); line-height: 1.35; }

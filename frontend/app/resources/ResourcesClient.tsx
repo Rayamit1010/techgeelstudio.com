@@ -218,7 +218,7 @@ export default function ResourcesClient() {
         .res-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
         @media (max-width: 680px) { .res-grid { grid-template-columns: 1fr; } }
         .res-card {
-          background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+          background: rgba(15, 23, 42, 0.03); border: 1px solid rgba(15, 23, 42, 0.07);
           border-radius: 18px; padding: 1.75rem;
           display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;
           transition: border-color 0.25s, transform 0.25s;
@@ -228,13 +228,13 @@ export default function ResourcesClient() {
         .res-cat-row { display: flex; align-items: center; gap: 8px; }
         .res-icon { font-size: 1.2rem; }
         .res-category { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; }
-        .res-type { font-size: 0.7rem; color: var(--color-text-secondary); background: rgba(255,255,255,0.05); border-radius: 20px; padding: 2px 10px; margin-left: auto; }
+        .res-type { font-size: 0.7rem; color: var(--color-text-secondary); background: rgba(15, 23, 42, 0.05); border-radius: 20px; padding: 2px 10px; margin-left: auto; }
         .res-title { font-size: 1rem; font-weight: 700; color: var(--color-text-primary); line-height: 1.4; margin: 0; }
         .res-desc { font-size: 0.83rem; color: var(--color-text-secondary); line-height: 1.65; margin: 0; }
-        .res-card__footer { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 1rem; }
+        .res-card__footer { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(15, 23, 42, 0.05); padding-top: 1rem; }
         .res-pages { font-size: 0.78rem; color: var(--color-text-secondary); }
         .res-download-btn { background: transparent; border: 1px solid; border-radius: 8px; padding: 6px 16px; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: background 0.2s; }
-        .res-download-btn:hover { background: rgba(255,255,255,0.05); }
+        .res-download-btn:hover { background: rgba(15, 23, 42, 0.05); }
         .res-guides-section { padding: 0 0 80px; }
         .res-guides-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
         .res-guides-header h2 { font-size: 1.75rem; }
@@ -243,7 +243,7 @@ export default function ResourcesClient() {
         @media (max-width: 640px) { .res-guides-grid { grid-template-columns: 1fr; } }
         .res-guide-card {
           display: flex; align-items: flex-start; gap: 1rem;
-          background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06);
+          background: rgba(15, 23, 42, 0.02); border: 1px solid rgba(15, 23, 42, 0.06);
           border-radius: 14px; padding: 1.25rem; text-decoration: none;
           transition: border-color 0.2s;
         }
@@ -251,7 +251,7 @@ export default function ResourcesClient() {
         .res-guide-icon { font-size: 1.4rem; flex-shrink: 0; }
         .res-guide-title { font-size: 0.92rem; font-weight: 600; color: var(--color-text-primary); margin: 0 0 0.5rem; line-height: 1.4; }
         .res-guide-meta { display: flex; align-items: center; gap: 0.75rem; }
-        .res-guide-tag { font-size: 0.7rem; background: rgba(67,56,202,0.1); border: 1px solid rgba(67,56,202,0.2); color: #B490FF; border-radius: 20px; padding: 2px 8px; }
+        .res-guide-tag { font-size: 0.7rem; background: rgba(67,56,202,0.1); border: 1px solid rgba(67,56,202,0.2); color: #4338CA; border-radius: 20px; padding: 2px 8px; }
         .res-guide-time { font-size: 0.72rem; color: var(--color-text-secondary); }
         .res-cta-section { padding: 0 0 80px; }
         .res-cta { text-align: center; max-width: 520px; margin: 0 auto; padding: 3rem; background: rgba(37,99,235,0.04); border: 1px solid rgba(37,99,235,0.15); border-radius: 24px; }

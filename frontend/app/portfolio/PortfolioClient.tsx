@@ -487,13 +487,13 @@ export default function PortfolioClient({ initialCases }: PortfolioClientProps) 
         .pf-tabs { display:flex; gap:0.5rem; flex-wrap:wrap; }
         .pf-tab { padding:0.6rem 1.4rem; border-radius:100px; border:1px solid var(--color-border); background:transparent; color:var(--color-text-secondary); cursor:pointer; font-size:0.9rem; font-weight:500; transition:all 0.2s; font-family:inherit; }
         .pf-tab--active { background:var(--color-mint); color:#000; border-color:var(--color-mint); font-weight:700; }
-        .pf-tab:not(.pf-tab--active):hover { color:#0F172A; border-color:rgba(255,255,255,0.2); }
+        .pf-tab:not(.pf-tab--active):hover { color:#0F172A; border-color:rgba(15, 23, 42, 0.2); }
 
         /* ── Filters ── */
         .pf-filters { display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:2.5rem; }
         .filter-btn { padding:0.45rem 1.1rem; border-radius:100px; border:1px solid var(--color-border); background:transparent; color:var(--color-text-secondary); cursor:pointer; font-size:0.825rem; transition:all 0.2s; font-family:inherit; }
         .filter-btn.active { background:var(--color-mint); color:#000; border-color:var(--color-mint); font-weight:700; }
-        .filter-btn:hover:not(.active) { color:#0F172A; border-color:rgba(255,255,255,0.2); }
+        .filter-btn:hover:not(.active) { color:#0F172A; border-color:rgba(15, 23, 42, 0.2); }
 
         /* ── Case studies grid ── */
         .case-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
@@ -576,13 +576,13 @@ export default function PortfolioClient({ initialCases }: PortfolioClientProps) 
         /* ── Preview modal ── */
         .preview-modal { position:fixed; inset:0; background:rgba(0,0,0,0.85); backdrop-filter:blur(8px); z-index:2000; display:flex; align-items:center; justify-content:center; padding:1rem; }
         .preview-modal__panel { width:100%; max-width:1100px; max-height:92vh; background:#FFFFFF; border:1px solid rgba(67,56,202,0.3); border-radius:var(--radius-xl); display:flex; flex-direction:column; overflow:hidden; box-shadow:0 40px 120px rgba(0,0,0,0.7); }
-        .preview-modal__chrome { display:flex; align-items:center; gap:1rem; padding:10px 16px; background:rgba(255,255,255,0.03); border-bottom:1px solid var(--color-border); flex-shrink:0; }
+        .preview-modal__chrome { display:flex; align-items:center; gap:1rem; padding:10px 16px; background:rgba(15, 23, 42, 0.03); border-bottom:1px solid var(--color-border); flex-shrink:0; }
         .preview-modal__url { flex:1; display:flex; align-items:center; gap:6px; background:rgba(15,23,42,0.03); border-radius:6px; padding:5px 10px; font-size:0.72rem; color:#475569; font-family:var(--font-mono); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
         .preview-modal__actions { display:flex; align-items:center; gap:0.75rem; flex-shrink:0; }
         .preview-modal__goto { display:flex; align-items:center; gap:5px; font-size:0.78rem; font-weight:600; text-decoration:none; transition:opacity 0.2s; }
         .preview-modal__goto:hover { opacity:0.8; }
-        .preview-modal__close { background:rgba(255,255,255,0.06); border:1px solid var(--color-border); border-radius:6px; width:28px; height:28px; cursor:pointer; color:var(--color-text-muted); font-size:0.875rem; display:flex; align-items:center; justify-content:center; transition:all 0.2s; }
-        .preview-modal__close:hover { color:#0F172A; border-color:rgba(255,255,255,0.2); }
+        .preview-modal__close { background:rgba(15, 23, 42, 0.06); border:1px solid var(--color-border); border-radius:6px; width:28px; height:28px; cursor:pointer; color:var(--color-text-muted); font-size:0.875rem; display:flex; align-items:center; justify-content:center; transition:all 0.2s; }
+        .preview-modal__close:hover { color:#0F172A; border-color:rgba(15, 23, 42, 0.2); }
         .preview-modal__body { flex:1; position:relative; min-height:0; background:#F8F9FA; }
         .preview-modal__loading,.preview-modal__blocked { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.75rem; z-index:2; background:#F8F9FA; text-align:center; padding:2rem; }
         .preview-modal__loading p { font-size:0.9rem; font-weight:600; }

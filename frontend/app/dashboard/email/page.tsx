@@ -243,7 +243,7 @@ function CampaignPanel({
             {report.links.length > 0 && (
               <div style={{ marginTop: "0.75rem", display: "flex", flexDirection: "column", gap: "0.4rem" }}>
                 {report.links.map((l, i) => (
-                  <div key={i} style={{ display: "flex", justifyContent: "space-between", gap: "1rem", fontSize: "0.78rem", padding: "0.45rem 0.65rem", background: "rgba(255,255,255,0.03)", borderRadius: 6 }}>
+                  <div key={i} style={{ display: "flex", justifyContent: "space-between", gap: "1rem", fontSize: "0.78rem", padding: "0.45rem 0.65rem", background: "rgba(15, 23, 42, 0.03)", borderRadius: 6 }}>
                     <span style={{ color: "var(--color-text-secondary)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{l.url}</span>
                     <span style={{ color: "var(--color-text-muted)", whiteSpace: "nowrap" }}>{l.clicks} clicks · {l.unique_clicks} uniq</span>
                   </div>
@@ -504,7 +504,7 @@ export default function EmailCampaignsPage() {
         .em-table td{padding:0.8rem 1rem;border-bottom:1px solid var(--color-border);vertical-align:middle}
         .em-table tr:last-child td{border-bottom:none}
         .em-row{cursor:pointer;transition:background 0.15s}
-        .em-row:hover td{background:rgba(255,255,255,0.02)}
+        .em-row:hover td{background:rgba(15, 23, 42, 0.02)}
         .em-row-sel td{background:rgba(67,56,202,0.06)!important}
         .em-camp-name{font-weight:600;color:var(--color-text-primary);font-size:0.88rem}
         .em-camp-subject{font-size:0.73rem;color:var(--color-text-muted);margin-top:0.1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:260px}

@@ -271,7 +271,7 @@ export default function StatsSection() {
         .stats-section-label { display: block; margin-bottom: 1rem; }
         .stats-heading {
           font-size: clamp(1.9rem, 3.2vw, 2.8rem);
-          font-weight: 900;
+          font-weight: 700;
           letter-spacing: -0.03em;
           line-height: 1.15;
           font-family: var(--font-display);
@@ -295,7 +295,7 @@ export default function StatsSection() {
           position: relative;
           padding: 1.75rem 1.75rem 1.5rem;
           border-radius: 20px;
-          border: 1px solid rgba(255,255,255,0.07);
+          border: 1px solid rgba(15, 23, 42, 0.07);
           overflow: hidden;
           cursor: default;
           transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1),
@@ -342,7 +342,7 @@ export default function StatsSection() {
         .stat-num {
           font-family: var(--font-display);
           font-size: clamp(2rem, 3.5vw, 3rem);
-          font-weight: 900;
+          font-weight: 700;
           letter-spacing: -0.04em;
           line-height: 1;
           display: block;
@@ -359,7 +359,7 @@ export default function StatsSection() {
         .stat-bar-track {
           display: flex; align-items: center; gap: 0.75rem;
           height: 4px;
-          background: rgba(255,255,255,0.07);
+          background: rgba(15, 23, 42, 0.07);
           border-radius: 100px;
           overflow: visible;
           position: relative;
@@ -389,8 +389,8 @@ export default function StatsSection() {
           gap: 1.5rem;
           margin-top: clamp(2.5rem, 4vw, 4rem);
           padding: 1.5rem 2rem;
-          background: rgba(255,255,255,0.03);
-          border: 1px solid rgba(255,255,255,0.08);
+          background: rgba(15, 23, 42, 0.03);
+          border: 1px solid rgba(15, 23, 42, 0.08);
           border-radius: 16px;
           flex-wrap: wrap;
         }

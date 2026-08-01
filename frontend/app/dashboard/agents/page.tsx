@@ -775,7 +775,7 @@ export default function AgentsPage() {
         .agent-stat__val { font-size: 0.82rem; font-weight: 700; color: var(--color-text-primary); white-space: nowrap; }
         .agent-stat__label { font-size: 0.6rem; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 0.15rem; text-align: center; }
         .agent-card__summary {
-          font-size: 0.73rem; color: var(--color-text-muted); background: rgba(255,255,255,0.03);
+          font-size: 0.73rem; color: var(--color-text-muted); background: rgba(15, 23, 42, 0.03);
           border-radius: 6px; padding: 0.4rem 0.6rem; line-height: 1.4;
           white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
@@ -803,9 +803,9 @@ export default function AgentsPage() {
         .toggle-switch { position: relative; display: inline-flex; align-items: center; cursor: pointer; }
         .toggle-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
         .toggle-track {
-          width: 34px; height: 18px; background: rgba(255,255,255,0.1); border-radius: 9px;
+          width: 34px; height: 18px; background: rgba(15, 23, 42, 0.1); border-radius: 9px;
           transition: background 0.2s; position: relative;
-          border: 1px solid rgba(255,255,255,0.1);
+          border: 1px solid rgba(15, 23, 42, 0.1);
         }
         .toggle-switch input:checked + .toggle-track { background: rgba(37,99,235,0.3); border-color: rgba(37,99,235,0.5); }
         .toggle-thumb {
@@ -862,7 +862,7 @@ export default function AgentsPage() {
         .cfg-bool-track {
           position: relative; display: inline-flex; align-items: center;
           width: 38px; height: 20px; border-radius: 10px; flex-shrink: 0;
-          background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+          background: rgba(15, 23, 42, 0.08); border: 1px solid rgba(15, 23, 42, 0.12);
           transition: background 0.2s, border-color 0.2s;
         }
         .cfg-bool-track.on { background: rgba(37,99,235,0.25); border-color: rgba(37,99,235,0.5); }
@@ -906,7 +906,7 @@ export default function AgentsPage() {
           padding: 0.3rem 0.5rem; border-radius: 4px;
           font-size: 0.7rem; line-height: 1.4; transition: background 0.1s;
         }
-        .log-row:hover { background: rgba(255,255,255,0.03); }
+        .log-row:hover { background: rgba(15, 23, 42, 0.03); }
         .log-level { font-weight: 700; font-size: 0.62rem; letter-spacing: 0.04em; flex-shrink: 0; width: 52px; }
         .log-body { flex: 1; min-width: 0; color: var(--color-text-secondary); word-break: break-word; }
         .log-key { color: #4338CA; font-size: 0.65rem; }

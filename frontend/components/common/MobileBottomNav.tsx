@@ -116,7 +116,7 @@ export default function MobileBottomNav() {
             right: 0;
             z-index: 9990;
             height: 64px;
-            background: rgba(5, 5, 16, 0.97);
+            background: rgba(248, 249, 250, 0.97);
             border-top: 1px solid rgba(67, 56, 202, 0.2);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
@@ -138,7 +138,7 @@ export default function MobileBottomNav() {
           gap: 3px;
           flex: 1;
           padding: 8px 4px;
-          color: rgba(255, 255, 255, 0.4);
+          color: rgba(15, 23, 42, 0.55);
           text-decoration: none;
           transition: color 0.2s;
           min-width: 0;

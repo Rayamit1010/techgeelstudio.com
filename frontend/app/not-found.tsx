@@ -90,7 +90,7 @@ export default function NotFound() {
         }
         .four-o-four {
           font-size: clamp(7rem, 22vw, 16rem);
-          font-weight: 900;
+          font-weight: 700;
           line-height: 1;
           letter-spacing: -0.04em;
           color: transparent;

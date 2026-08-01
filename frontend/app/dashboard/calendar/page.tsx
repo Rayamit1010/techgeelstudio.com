@@ -470,7 +470,7 @@ export default function CalendarPage() {
           border-radius: 100px; border: 1px solid var(--color-border);
           background: none; color: var(--color-text-muted); cursor: pointer; transition: all 0.2s;
         }
-        .cal-chip:hover { border-color: rgba(255,255,255,0.2); color: var(--color-text-secondary); }
+        .cal-chip:hover { border-color: rgba(15, 23, 42, 0.2); color: var(--color-text-secondary); }
         .cal-chip__dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
 
         .cal-actions { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
@@ -537,7 +537,7 @@ export default function CalendarPage() {
           transition: background 0.15s;
         }
         .cal-cell:nth-child(7n) { border-right: none; }
-        .cal-cell:hover { background: rgba(255,255,255,0.02); }
+        .cal-cell:hover { background: rgba(15, 23, 42, 0.02); }
         .cal-cell--out { opacity: 0.35; }
         .cal-cell--today { background: rgba(37,99,235,0.04); }
         .cal-cell--today .cal-cell__day {
@@ -577,7 +577,7 @@ export default function CalendarPage() {
         /* Event detail panel */
         .cal-panel {
           position: fixed; inset: 0; z-index: 1000;
-          background: rgba(5,5,16,0.6); backdrop-filter: blur(6px);
+          background: rgba(248,249,250,0.6); backdrop-filter: blur(6px);
           display: flex; align-items: center; justify-content: center; padding: 1rem;
         }
         .cal-panel__box {

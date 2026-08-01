@@ -193,6 +193,12 @@ export default function HeroSection() {
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+    // Perf: skip the decorative particle animation on mobile and when the
+    // visitor prefers reduced motion. It's a full-window requestAnimationFrame
+    // loop with O(n²) connection work — real battery and main-thread cost on
+    // phones for a purely cosmetic background (the dot-grid + orbs remain).
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (window.innerWidth < 768 || reduceMotion) return;
     const resize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
     resize();
     type Particle = { x: number; y: number; vx: number; vy: number; r: number; opacity: number };
@@ -487,6 +493,9 @@ export default function HeroSection() {
         }
 
         .hero__canvas { position: absolute; inset: 0; pointer-events: none; opacity: 0.4; z-index: 0; }
+        /* Perf: the particle canvas is desktop-only (see the guarded effect). */
+        @media (max-width: 767px) { .hero__canvas { display: none; } }
+        @media (prefers-reduced-motion: reduce) { .hero__canvas { display: none; } }
         .orb { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: 0; }
         .orb-violet { background: radial-gradient(circle, rgba(67,56,202,0.5), transparent 70%); }
         .orb-mint   { background: radial-gradient(circle, rgba(37,99,235,0.35), transparent 70%); }
@@ -530,7 +539,7 @@ export default function HeroSection() {
         /* ── Title ── */
         .hero__title {
           font-size: clamp(2.5rem, 4.2vw, 4.6rem);
-          font-weight: 900;
+          font-weight: 700;
           line-height: 1.05;
           letter-spacing: -0.04em;
           margin-bottom: 1.1rem;
@@ -610,15 +619,15 @@ export default function HeroSection() {
         .hero__btn-ghost {
           display: inline-flex; align-items: center; gap: 8px;
           padding: 0.85rem 1.5rem;
-          background: rgba(255,255,255,0.05);
-          border: 1px solid rgba(255,255,255,0.15);
+          background: rgba(15, 23, 42, 0.05);
+          border: 1px solid rgba(15, 23, 42, 0.15);
           color: var(--color-text-primary);
           font-weight: 600; font-size: 0.9rem;
           border-radius: 12px; text-decoration: none;
           transition: all 0.2s; backdrop-filter: blur(8px);
           font-family: var(--font-display);
         }
-        .hero__btn-ghost:hover { border-color: rgba(255,255,255,0.35); background: rgba(255,255,255,0.09); transform: translateY(-1px); }
+        .hero__btn-ghost:hover { border-color: rgba(15, 23, 42, 0.35); background: rgba(15, 23, 42, 0.09); transform: translateY(-1px); }
 
         .hero__btn-whatsapp {
           display: inline-flex; align-items: center; gap: 7px;
@@ -640,7 +649,7 @@ export default function HeroSection() {
           margin-bottom: 1.25rem;
         }
         .hero__trust-item { display: flex; align-items: center; gap: 4px; font-size: 0.73rem; color: var(--color-text-secondary); font-weight: 500; }
-        .hero__trust-dot { width: 3px; height: 3px; border-radius: 50%; background: rgba(255,255,255,0.2); flex-shrink: 0; }
+        .hero__trust-dot { width: 3px; height: 3px; border-radius: 50%; background: rgba(15, 23, 42, 0.2); flex-shrink: 0; }
 
         /* ── Ticker ── */
         .hero__ticker-wrap { display: flex; align-items: center; gap: 10px; margin-bottom: 1.5rem; overflow: hidden; max-width: 100%; }
@@ -656,7 +665,7 @@ export default function HeroSection() {
         .hero__ticker-inner:hover { animation-play-state: paused; }
         @keyframes ticker-scroll { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
         .hero__ticker-item { font-size: 0.7rem; color: var(--color-text-secondary); padding: 0 2rem; position: relative; }
-        .hero__ticker-item::after { content:"·"; position:absolute; right:0; top:50%; transform:translateY(-50%); color:rgba(255,255,255,0.15); }
+        .hero__ticker-item::after { content:"·"; position:absolute; right:0; top:50%; transform:translateY(-50%); color:rgba(15, 23, 42, 0.15); }
 
         /* ── Social proof ── */
         .hero__proof { display: flex; align-items: center; gap: 12px; margin-bottom: 1.75rem; flex-wrap: wrap; }
@@ -670,8 +679,8 @@ export default function HeroSection() {
         .hero__stats {
           display: grid; grid-template-columns: repeat(4, 1fr);
           padding: 0;
-          background: rgba(255,255,255,0.03);
-          border: 1px solid rgba(255,255,255,0.09);
+          background: rgba(15, 23, 42, 0.03);
+          border: 1px solid rgba(15, 23, 42, 0.09);
           border-radius: 18px;
           backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
           position: relative; overflow: hidden;
@@ -684,7 +693,7 @@ export default function HeroSection() {
         .hero-stat {
           display: flex; align-items: center; gap: 0.7rem;
           padding: 1rem 1rem;
-          border-right: 1px solid rgba(255,255,255,0.07);
+          border-right: 1px solid rgba(15, 23, 42, 0.07);
           position: relative; cursor: default;
           transition: background 0.2s ease;
         }
@@ -709,13 +718,13 @@ export default function HeroSection() {
           line-height: 1.15; white-space: nowrap;
         }
         .hero-stat__label {
-          font-size: 0.62rem; color: rgba(255,255,255,0.38);
+          font-size: 0.62rem; color: rgba(15, 23, 42, 0.38);
           font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
 
         /* ── Mobile metric cards (only on mobile) ── */
         .hero__mobile-cards { display: none; margin-top: 1.75rem; }
-        .hero__mobile-cards-label { font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-text-muted, rgba(255,255,255,0.35)); margin-bottom: 0.75rem; }
+        .hero__mobile-cards-label { font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-text-muted, rgba(15, 23, 42, 0.35)); margin-bottom: 0.75rem; }
         .hero__mobile-cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
         .hero__mc {
           display: flex; flex-direction: column; align-items: center; gap: 4px;
@@ -776,10 +785,10 @@ export default function HeroSection() {
         .hv-card {
           position: absolute; z-index: 10;
           background: rgba(10,10,28,0.85);
-          border: 1px solid rgba(255,255,255,0.1);
+          border: 1px solid rgba(255, 255, 255, 0.1);
           border-radius: 14px; padding: 14px 16px;
           backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-          box-shadow: 0 16px 48px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.06);
+          box-shadow: 0 16px 48px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
           min-width: 128px; overflow: hidden;
           transition: transform 0.25s, box-shadow 0.25s;
         }
@@ -792,8 +801,8 @@ export default function HeroSection() {
         .hv-card__floater { position: relative; }
         .hv-card__icon  { font-size: 1.3rem; margin-bottom: 6px; }
         .hv-card__value { font-size: 1.4rem; font-weight: 800; font-family: var(--font-display); letter-spacing: -0.03em; line-height: 1; }
-        .hv-card__label { font-size: 0.65rem; font-weight: 600; color: var(--color-text-primary); margin-top: 4px; }
-        .hv-card__sub   { font-size: 0.58rem; color: var(--color-text-secondary); margin-top: 2px; }
+        .hv-card__label { font-size: 0.65rem; font-weight: 600; color: #F0F0FF; margin-top: 4px; }
+        .hv-card__sub   { font-size: 0.58rem; color: rgba(255, 255, 255, 0.6); margin-top: 2px; }
         .hv-card__glow  { position: absolute; inset: 0; pointer-events: none; }
 
         /* Connection lines */
@@ -837,8 +846,8 @@ export default function HeroSection() {
           .hero__btn-whatsapp { justify-content: center; width: 100%; }
           .hero__stats { grid-template-columns: repeat(2,1fr); }
           .hero-stat:nth-child(2) { border-right: none; }
-          .hero-stat:nth-child(3) { border-top: 1px solid rgba(255,255,255,0.07); }
-          .hero-stat:nth-child(4) { border-top: 1px solid rgba(255,255,255,0.07); border-right: none; }
+          .hero-stat:nth-child(3) { border-top: 1px solid rgba(15, 23, 42, 0.07); }
+          .hero-stat:nth-child(4) { border-top: 1px solid rgba(15, 23, 42, 0.07); border-right: none; }
           .hero-stat { padding: 0.75rem 0.85rem; gap: 0.6rem; }
           .hero-stat__icon-wrap { width: 32px; height: 32px; border-radius: 8px; }
           .hero-stat__value { font-size: 0.88rem; }

@@ -177,14 +177,14 @@ export default function AuditClient() {
         .aud-grad { background: linear-gradient(135deg, #4338CA, #2563EB); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
         .aud-sub { font-size: clamp(1rem, 2vw, 1.15rem); color: var(--color-text-secondary); max-width: 600px; margin: 0 auto 1.75rem; line-height: 1.6; }
         .aud-form { display: flex; gap: 0.6rem; max-width: 560px; margin: 0 auto; flex-wrap: wrap; }
-        .aud-input { flex: 1; min-width: 200px; background: rgba(255,255,255,0.05); border: 1px solid var(--color-border, rgba(255,255,255,0.15)); border-radius: 10px; padding: 0.85rem 1rem; color: var(--color-text-primary); font-size: 0.95rem; outline: none; }
+        .aud-input { flex: 1; min-width: 200px; background: rgba(15, 23, 42, 0.05); border: 1px solid var(--color-border, rgba(15, 23, 42, 0.15)); border-radius: 10px; padding: 0.85rem 1rem; color: var(--color-text-primary); font-size: 0.95rem; outline: none; }
         .aud-input:focus { border-color: #4338CA; }
         .aud-btn { background: linear-gradient(135deg, #4338CA, #2563EB); color: #fff; border: none; border-radius: 10px; padding: 0.85rem 1.5rem; font-weight: 700; font-size: 0.95rem; cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-block; }
         .aud-btn:disabled { opacity: 0.6; cursor: default; }
         .aud-error { color: #7C3AED; font-size: 0.88rem; margin: 1rem auto 0; max-width: 560px; }
         .aud-hint { color: var(--color-text-muted); font-size: 0.85rem; margin-top: 1rem; }
         .aud-report { margin-top: 2.5rem; }
-        .aud-scorecard { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; background: var(--color-bg-card, rgba(255,255,255,0.03)); border: 1px solid var(--color-border, rgba(255,255,255,0.08)); border-radius: 16px; padding: 1.5rem; margin-bottom: 1.5rem; }
+        .aud-scorecard { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; background: var(--color-bg-card, rgba(15, 23, 42, 0.03)); border: 1px solid var(--color-border, rgba(15, 23, 42, 0.08)); border-radius: 16px; padding: 1.5rem; margin-bottom: 1.5rem; }
         .aud-score-ring { flex-shrink: 0; width: 110px; height: 110px; border-radius: 50%; border: 5px solid; display: flex; flex-direction: column; align-items: center; justify-content: center; }
         .aud-score-num { font-size: 2.4rem; font-weight: 800; line-height: 1; }
         .aud-score-grade { font-size: 0.72rem; color: var(--color-text-secondary); margin-top: 0.2rem; }
@@ -193,7 +193,7 @@ export default function AuditClient() {
         .aud-counts { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.75rem; }
         .aud-summary { font-size: 0.9rem; line-height: 1.6; color: var(--color-text-secondary); margin: 0; }
         .aud-checks { display: grid; gap: 0.6rem; }
-        .aud-check { display: flex; gap: 0.85rem; align-items: flex-start; background: var(--color-bg-card, rgba(255,255,255,0.03)); border: 1px solid; border-radius: 12px; padding: 0.9rem 1rem; }
+        .aud-check { display: flex; gap: 0.85rem; align-items: flex-start; background: var(--color-bg-card, rgba(15, 23, 42, 0.03)); border: 1px solid; border-radius: 12px; padding: 0.9rem 1rem; }
         .aud-check-icon { flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; }
         .aud-check-label { font-weight: 600; font-size: 0.92rem; }
         .aud-check-cat { font-size: 0.68rem; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-left: 0.4rem; }

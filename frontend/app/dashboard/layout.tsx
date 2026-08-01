@@ -471,7 +471,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           font-size: 0.85rem; font-weight: 500; transition: all 0.15s;
           position: relative; white-space: nowrap; overflow: hidden;
         }
-        .dash-nav-item:hover { background: rgba(255,255,255,0.05); color: var(--color-text-primary); }
+        .dash-nav-item:hover { background: rgba(15, 23, 42, 0.05); color: var(--color-text-primary); }
         .dash-nav-item.active {
           background: rgba(37,99,235,0.1); color: var(--color-mint);
           font-weight: 600;
@@ -584,7 +584,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           padding: 0.75rem 1rem; border-bottom: 1px solid var(--color-border);
           transition: background 0.15s;
         }
-        .notif-item:hover { background: rgba(255,255,255,0.03); }
+        .notif-item:hover { background: rgba(15, 23, 42, 0.03); }
         .notif-item:last-child { border-bottom: none; }
         .notif-item.unread { background: rgba(37,99,235,0.03); }
         .notif-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--color-mint); flex-shrink: 0; margin-top: 4px; }

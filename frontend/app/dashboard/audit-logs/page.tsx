@@ -495,7 +495,7 @@ export default function AuditLogsPage() {
         .al-row td { padding: 0.625rem 1rem; border-bottom: 1px solid rgba(15,23,42,0.03); vertical-align: middle; }
         .al-row:last-child td { border-bottom: none; }
         .al-row-clickable { cursor: pointer; }
-        .al-row-clickable:hover td { background: rgba(255,255,255,0.02); }
+        .al-row-clickable:hover td { background: rgba(15, 23, 42, 0.02); }
         .al-row-expanded td { background: rgba(37,99,235,0.03); }
 
         /* Cells */
@@ -523,7 +523,7 @@ export default function AuditLogsPage() {
           display: inline-flex; align-items: center;
           font-size: 0.65rem; font-weight: 600; padding: 0.15rem 0.55rem;
           border-radius: 100px; white-space: nowrap; text-transform: capitalize;
-          background: rgba(255,255,255,0.06); color: var(--color-text-secondary);
+          background: rgba(15, 23, 42, 0.06); color: var(--color-text-secondary);
           border: 1px solid var(--color-border);
         }
 

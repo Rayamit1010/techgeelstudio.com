@@ -650,6 +650,48 @@ export default async function LocationPage({ params }: Props) {
         </div>
       </section>
 
+      {/* ─── FREE TOOLS & GUIDES (planning resources + internal links) ─────────── */}
+      <section style={{ padding: "clamp(48px,7vw,72px) 0", borderBottom: "1px solid var(--color-border)" }}>
+        <div className="container">
+          <span className="section-label">Free Resources</span>
+          <h2 style={{ fontSize: "clamp(1.5rem,3vw,2.1rem)", fontWeight: 800, margin: "1rem 0 0.5rem", maxWidth: 640 }}>
+            Plan your {data.name} growth with free tools
+          </h2>
+          <p style={{ color: "var(--color-text-secondary)", lineHeight: 1.7, margin: "0 0 1.75rem", maxWidth: 620 }}>
+            Practical calculators and guides to size the opportunity before you spend a rupee — no signup required.
+          </p>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: "1rem" }}>
+            {[
+              { href: "/tools/seo-roi-calculator", label: "SEO ROI Calculator", note: "Estimate returns on organic search" },
+              { href: "/tools/cost-per-lead-calculator", label: "Cost Per Lead Calculator", note: "Your CPL, CAC and ROAS" },
+              { href: "/tools/ad-budget-calculator", label: "Ad Budget Calculator", note: "Split Google vs Meta spend" },
+              { href: "/tools/ai-agent-savings-calculator", label: "AI Savings Calculator", note: "ROI of automating repetitive work" },
+              { href: "/guides/how-much-does-seo-cost-in-india", label: "How Much Does SEO Cost?", note: "Honest 2026 India pricing guide" },
+              { href: "/guides/seo-vs-ppc", label: "SEO vs PPC", note: "Which is right for your business" },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                style={{
+                  display: "flex", flexDirection: "column", gap: "0.35rem",
+                  padding: "1.1rem 1.25rem", borderRadius: "var(--radius-lg)",
+                  border: `1px solid ${accentColor}22`, background: `${accentColor}08`,
+                  textDecoration: "none", color: "var(--color-text-primary)",
+                }}
+              >
+                <span style={{ fontWeight: 700, fontSize: "0.95rem" }}>{item.label}</span>
+                <span style={{ fontSize: "0.8rem", color: "var(--color-text-secondary)" }}>{item.note}</span>
+                <span style={{ fontSize: "0.8rem", color: accentColor, fontWeight: 600, marginTop: "0.1rem" }}>Open →</span>
+              </Link>
+            ))}
+          </div>
+          <div style={{ display: "flex", gap: "1.25rem", flexWrap: "wrap", marginTop: "1.5rem" }}>
+            <Link href="/tools" style={{ color: accentColor, fontWeight: 600, fontSize: "0.9rem", textDecoration: "none" }}>All free tools →</Link>
+            <Link href="/guides" style={{ color: accentColor, fontWeight: 600, fontSize: "0.9rem", textDecoration: "none" }}>All guides →</Link>
+          </div>
+        </div>
+      </section>
+
       {/* ─── FAQ ───────────────────────────────────────────────────────────────── */}
       <FAQSection
         faqs={data.faqs ?? [

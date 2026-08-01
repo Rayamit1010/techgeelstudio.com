@@ -93,8 +93,8 @@ export default function NewsletterSection() {
         .nl-form__inner { display: flex; gap: 0.75rem; flex-wrap: wrap; }
         .nl-input {
           flex: 1; min-width: 200px;
-          background: rgba(255,255,255,0.06);
-          border: 1px solid rgba(255,255,255,0.12);
+          background: rgba(15, 23, 42, 0.06);
+          border: 1px solid rgba(15, 23, 42, 0.12);
           border-radius: 12px; padding: 12px 16px;
           color: var(--color-text-primary); font-size: 0.95rem;
           outline: none; transition: border-color 0.2s;

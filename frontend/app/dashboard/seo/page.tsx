@@ -1519,7 +1519,7 @@ export default function SeoAutopilotPage() {
                         <div className="add-kw-title" style={{ marginBottom: "0.5rem" }}>Supporting Content ({cluster.supporting_content.length} pieces)</div>
                         <div style={{ display: "flex", flexDirection: "column", gap: "0.4rem" }}>
                           {cluster.supporting_content.map((content, j) => (
-                            <div key={j} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.5rem 0.75rem", background: "rgba(255,255,255,0.02)", borderRadius: "6px", border: "1px solid var(--color-border)" }}>
+                            <div key={j} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.5rem 0.75rem", background: "rgba(15, 23, 42, 0.02)", borderRadius: "6px", border: "1px solid var(--color-border)" }}>
                               <div>
                                 <div style={{ fontSize: "0.8rem", fontWeight: 600 }}>{content.title}</div>
                                 <div style={{ fontSize: "0.7rem", color: "var(--color-text-muted)", marginTop: "0.15rem" }}>🎯 {content.keyword}</div>
@@ -1687,7 +1687,7 @@ export default function SeoAutopilotPage() {
         .dash-table{width:100%;border-collapse:collapse;font-size:0.875rem}
         .dash-table th{padding:0.875rem 1rem;text-align:left;font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--color-text-muted);border-bottom:1px solid var(--color-border);white-space:nowrap}
         .dash-table td{padding:0.75rem 1rem;border-bottom:1px solid var(--color-border);vertical-align:middle}
-        .dash-table tr:last-child td{border-bottom:none} .dash-table tr:hover td{background:rgba(255,255,255,0.015)}
+        .dash-table tr:last-child td{border-bottom:none} .dash-table tr:hover td{background:rgba(15, 23, 42, 0.015)}
         .kw-text{font-weight:600;font-size:0.85rem} .url-link{color:var(--color-text-muted);font-size:0.75rem;text-decoration:none} .url-link:hover{color:var(--color-mint)}
         .pos-badge{font-family:var(--font-display);font-size:0.9rem;font-weight:700} .change-badge{font-weight:700;font-size:0.8rem}
         .diff-bar-wrap{display:flex;align-items:center;gap:0.4rem} .diff-bar{width:50px;height:5px;background:var(--color-border);border-radius:100px;overflow:hidden} .diff-fill{height:100%;border-radius:100px}
@@ -1744,7 +1744,7 @@ export default function SeoAutopilotPage() {
         .plan-card{padding:1.25rem;display:flex;flex-direction:column;gap:0.5rem} .plan-week{font-size:0.68rem;font-weight:700;text-transform:uppercase;color:var(--color-text-muted);letter-spacing:.06em}
         .plan-title{font-weight:700;font-size:0.875rem;line-height:1.4} .plan-meta-row{display:flex;gap:0.4rem;flex-wrap:wrap;align-items:center}
         .plan-kw-tag{font-size:0.65rem;padding:0.1rem 0.45rem;background:rgba(67,56,202,0.1);border:1px solid rgba(67,56,202,0.2);color:#9B6FFF;border-radius:100px}
-        .plan-type{font-size:0.65rem;padding:0.1rem 0.45rem;background:rgba(255,255,255,0.05);border:1px solid var(--color-border);color:var(--color-text-muted);border-radius:100px}
+        .plan-type{font-size:0.65rem;padding:0.1rem 0.45rem;background:rgba(15, 23, 42, 0.05);border:1px solid var(--color-border);color:var(--color-text-muted);border-radius:100px}
         .plan-priority{font-size:0.65rem;padding:0.1rem 0.45rem;border-radius:100px;font-weight:700;text-transform:capitalize}
         .plan-diff-row{display:flex;align-items:center;gap:0.4rem} .plan-diff-row .diff-bar{flex:1}
         .plan-reason{font-size:0.75rem;color:var(--color-text-secondary);line-height:1.5;margin:0}
@@ -1758,7 +1758,7 @@ export default function SeoAutopilotPage() {
         .ap-kw-pills{display:flex;flex-wrap:wrap;gap:0.35rem;margin-top:0.35rem}
         .ap-pill{padding:0.25rem 0.6rem;border:1px solid var(--color-border);border-radius:100px;background:transparent;color:var(--color-text-secondary);font-size:0.7rem;cursor:pointer;transition:all 0.15s}
         .ap-pill.active,.ap-pill:hover{border-color:var(--color-mint);color:var(--color-mint);background:rgba(37,99,235,0.08)}
-        .ap-toggle-row{display:flex;align-items:flex-start;gap:0.75rem;cursor:pointer;padding:0.75rem;border:1px solid var(--color-border);border-radius:var(--radius-md);background:rgba(255,255,255,0.02)}
+        .ap-toggle-row{display:flex;align-items:flex-start;gap:0.75rem;cursor:pointer;padding:0.75rem;border:1px solid var(--color-border);border-radius:var(--radius-md);background:rgba(15, 23, 42, 0.02)}
         .ap-toggle-row input{margin-top:2px;accent-color:var(--color-mint);flex-shrink:0}
         .ap-toggle-row strong{font-size:0.85rem;display:block} .ap-toggle-desc{font-size:0.75rem;color:var(--color-text-muted)}
         .ap-info-note{font-size:0.75rem;color:var(--color-text-muted);padding:0.5rem 0.75rem;background:rgba(255,184,0,0.08);border:1px solid rgba(255,184,0,0.2);border-radius:var(--radius-md);margin-top:0.5rem}
@@ -1774,7 +1774,7 @@ export default function SeoAutopilotPage() {
         .ap-result-card{padding:1.75rem;display:flex;flex-direction:column;gap:0.75rem}
         .ap-result-status{font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
         .ap-result-title{font-size:1rem;font-weight:700;line-height:1.4}
-        .ap-result-metrics{display:flex;gap:1rem} .ap-metric{text-align:center;flex:1;background:rgba(255,255,255,0.03);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:0.75rem}
+        .ap-result-metrics{display:flex;gap:1rem} .ap-metric{text-align:center;flex:1;background:rgba(15, 23, 42, 0.03);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:0.75rem}
         .ap-result-note{font-size:0.8rem;color:var(--color-text-secondary)}
         /* On-page */
         .on-page-row{width:100%;text-align:left;padding:0.75rem;background:var(--color-bg-card);border:1px solid var(--color-border);border-radius:var(--radius-md);cursor:pointer;transition:all 0.15s}
@@ -1804,7 +1804,7 @@ export default function SeoAutopilotPage() {
         .ap2-pill{padding:0.3rem 0.7rem;border:1px solid var(--color-border);border-radius:100px;background:transparent;color:var(--color-text-muted);font-size:0.78rem;cursor:pointer;transition:all 0.15s;font-family:inherit}
         .ap2-pill.active{border-color:#2563EB;color:#2563EB;background:rgba(37,99,235,0.08)}
         .ap2-status-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:0 2rem 1.75rem}
-        .ap2-stat{background:rgba(255,255,255,0.03);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:1rem 1.25rem;text-align:center}
+        .ap2-stat{background:rgba(15, 23, 42, 0.03);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:1rem 1.25rem;text-align:center}
         .ap2-stat-val{font-size:1.5rem;font-weight:800;font-family:var(--font-display);color:var(--color-mint)}
         .ap2-stat-lbl{font-size:0.7rem;color:var(--color-text-muted);margin-top:0.25rem;text-transform:uppercase;letter-spacing:.04em}
         .ap2-run-card{padding:1.75rem 2rem}
@@ -1814,7 +1814,7 @@ export default function SeoAutopilotPage() {
         .ap2-steps{display:flex;flex-direction:column;gap:0.55rem;margin-top:1.5rem}
         .ap2-step{display:flex;align-items:flex-start;gap:0.65rem;font-size:0.82rem;color:var(--color-text-secondary)}
         .ap2-step-icon{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.6rem;flex-shrink:0;font-weight:700}
-        .ap2-step-pending{background:rgba(255,255,255,0.06);color:var(--color-text-muted)}
+        .ap2-step-pending{background:rgba(15, 23, 42, 0.06);color:var(--color-text-muted)}
         .ap2-step-success{background:#2563EB;color:#F8F9FA}
         .ap2-step-skipped{background:rgba(255,184,0,0.16);color:#FFB800;border:1px solid rgba(255,184,0,0.35)}
         .ap2-step-failed{background:#7C3AED;color:white}
@@ -2032,11 +2032,11 @@ export default function SeoAutopilotPage() {
               <div className="card" style={{ textAlign: "center", padding: "1.5rem" }}>
                 <div style={{
                   width: 120, height: 120, borderRadius: "50%", margin: "0 auto 1rem",
-                  background: `conic-gradient(${seoHealth.score >= 80 ? "#2563EB" : seoHealth.score >= 60 ? "#FFB800" : "#7C3AED"} ${seoHealth.score * 3.6}deg, rgba(255,255,255,0.06) 0deg)`,
+                  background: `conic-gradient(${seoHealth.score >= 80 ? "#2563EB" : seoHealth.score >= 60 ? "#FFB800" : "#7C3AED"} ${seoHealth.score * 3.6}deg, rgba(15, 23, 42, 0.06) 0deg)`,
                   display: "flex", alignItems: "center", justifyContent: "center",
                 }}>
                   <div style={{ width: 90, height: 90, borderRadius: "50%", background: "var(--color-bg-card)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-                    <span style={{ fontSize: "1.8rem", fontWeight: 900, color: "var(--color-text-primary)", lineHeight: 1 }}>{seoHealth.score}</span>
+                    <span style={{ fontSize: "1.8rem", fontWeight: 700, color: "var(--color-text-primary)", lineHeight: 1 }}>{seoHealth.score}</span>
                     <span style={{ fontSize: "0.6rem", color: "var(--color-text-muted)", textTransform: "uppercase", letterSpacing: "0.05em" }}>/ 100</span>
                   </div>
                 </div>
@@ -2068,7 +2068,7 @@ export default function SeoAutopilotPage() {
                           {issue > 0 ? `${issue} missing` : "✓ Complete"}
                         </span>
                       </div>
-                      <div style={{ background: "rgba(255,255,255,0.06)", borderRadius: 100, height: 6, overflow: "hidden" }}>
+                      <div style={{ background: "rgba(15, 23, 42, 0.06)", borderRadius: 100, height: 6, overflow: "hidden" }}>
                         <div style={{ width: `${rate}%`, height: "100%", background: rate >= 90 ? "#2563EB" : rate >= 60 ? "#FFB800" : "#7C3AED", borderRadius: 100, transition: "width 0.5s" }} />
                       </div>
                       <div style={{ display: "flex", justifyContent: "space-between", marginTop: 4, fontSize: "0.7rem", color: "var(--color-text-muted)" }}>

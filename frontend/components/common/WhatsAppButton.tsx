@@ -15,7 +15,7 @@ export default function WhatsAppButton() {
         target="_blank"
         rel="noopener noreferrer"
         className="whatsapp-fab"
-        aria-label="Chat on WhatsApp"
+        aria-label="Chat with us on WhatsApp"
         title="Chat with us on WhatsApp"
         onClick={() => trackWhatsAppClick("floating_button")}
       >
@@ -48,7 +48,8 @@ export default function WhatsAppButton() {
           transform: scale(1.06) translateY(-2px);
           box-shadow: 0 6px 28px rgba(37,211,102,0.60), 0 4px 12px rgba(0,0,0,0.3);
         }
-        .whatsapp-fab__label { white-space: nowrap; }
+        /* Dark label for WCAG AA contrast on the bright WhatsApp green (white failed at 1.98:1). */
+        .whatsapp-fab__label { white-space: nowrap; color: #06371F; font-weight: 700; }
         @keyframes wa-pulse {
           0%,100% { box-shadow: 0 4px 20px rgba(37,211,102,0.45), 0 0 0 0 rgba(37,211,102,0.4); }
           50% { box-shadow: 0 4px 20px rgba(37,211,102,0.45), 0 0 0 10px rgba(37,211,102,0); }

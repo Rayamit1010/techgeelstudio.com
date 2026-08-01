@@ -280,7 +280,7 @@ export default function ChatbotInboxPage() {
         .cb-table td{padding:0.7rem 1rem;border-bottom:1px solid var(--color-border);vertical-align:middle}
         .cb-table tr:last-child td{border-bottom:none}
         .cb-row{cursor:pointer;transition:background 0.15s}
-        .cb-row:hover td{background:rgba(255,255,255,0.02)}
+        .cb-row:hover td{background:rgba(15, 23, 42, 0.02)}
         .cb-row-sel td{background:rgba(67,56,202,0.06)!important}
         .cb-id-cell{color:var(--color-text-muted);font-size:0.75rem;width:40px}
         .cb-session-chip{font-family:var(--font-mono);font-size:0.72rem;background:rgba(67,56,202,0.1);padding:0.15rem 0.5rem;border-radius:4px;color:#9B6FFF}

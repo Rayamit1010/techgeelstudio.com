@@ -196,7 +196,7 @@ export default async function GuidePage({ params }: Props) {
         @media (max-width: 860px) { .gd-layout { grid-template-columns: 1fr; gap: 1rem; } .gd-toc { position: static !important; } }
         .gd-toc { position: sticky; top: 90px; }
         .gd-toc-title { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-muted); font-weight: 700; margin: 0 0 0.75rem; }
-        .gd-toc ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; border-left: 2px solid var(--color-border, rgba(255,255,255,0.1)); }
+        .gd-toc ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; border-left: 2px solid var(--color-border, rgba(15, 23, 42, 0.1)); }
         .gd-toc a { display: block; padding-left: 0.9rem; color: var(--color-text-secondary); text-decoration: none; font-size: 0.85rem; line-height: 1.4; }
         .gd-toc a:hover { color: #2563EB; }
         .gd-article { max-width: 720px; }
@@ -207,7 +207,7 @@ export default async function GuidePage({ params }: Props) {
         .gd-list { margin: 0 0 1rem; padding-left: 1.25rem; display: grid; gap: 0.5rem; }
         .gd-list li { font-size: 0.95rem; line-height: 1.6; color: var(--color-text-secondary); }
         .gd-faq { display: grid; gap: 0.75rem; }
-        .gd-faq-item { background: var(--color-bg-card, rgba(255,255,255,0.03)); border: 1px solid var(--color-border, rgba(255,255,255,0.08)); border-radius: 12px; padding: 0.4rem 1.1rem; }
+        .gd-faq-item { background: var(--color-bg-card, rgba(15, 23, 42, 0.03)); border: 1px solid var(--color-border, rgba(15, 23, 42, 0.08)); border-radius: 12px; padding: 0.4rem 1.1rem; }
         .gd-faq-item summary { cursor: pointer; font-weight: 600; padding: 0.7rem 0; font-size: 0.95rem; list-style: none; }
         .gd-faq-item summary::-webkit-details-marker { display: none; }
         .gd-faq-item summary::after { content: "+"; float: right; color: #2563EB; font-weight: 800; }
@@ -217,12 +217,12 @@ export default async function GuidePage({ params }: Props) {
         .gd-related h2 { font-size: 1.2rem; margin: 0 0 0.5rem; }
         .gd-related p { font-size: 0.9rem; color: var(--color-text-secondary); margin: 0 0 1rem; }
         .gd-related-links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-        .gd-related-link { background: rgba(255,255,255,0.05); border: 1px solid var(--color-border, rgba(255,255,255,0.12)); border-radius: 8px; padding: 0.6rem 1rem; font-size: 0.85rem; font-weight: 600; color: var(--color-text-primary); text-decoration: none; }
+        .gd-related-link { background: rgba(15, 23, 42, 0.05); border: 1px solid var(--color-border, rgba(15, 23, 42, 0.12)); border-radius: 8px; padding: 0.6rem 1rem; font-size: 0.85rem; font-weight: 600; color: var(--color-text-primary); text-decoration: none; }
         .gd-related-link:hover { border-color: #2563EB; color: #2563EB; }
         .gd-more { max-width: 1080px; margin: 3rem auto 0; padding: 0 1.25rem; }
         .gd-more h2 { font-size: 1.4rem; margin: 0 0 1.25rem; }
         .gd-more-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
-        .gd-more-card { display: flex; flex-direction: column; gap: 0.5rem; background: var(--color-bg-card, rgba(255,255,255,0.03)); border: 1px solid var(--color-border, rgba(255,255,255,0.08)); border-radius: 14px; padding: 1.25rem; text-decoration: none; transition: border-color 0.2s, transform 0.2s; }
+        .gd-more-card { display: flex; flex-direction: column; gap: 0.5rem; background: var(--color-bg-card, rgba(15, 23, 42, 0.03)); border: 1px solid var(--color-border, rgba(15, 23, 42, 0.08)); border-radius: 14px; padding: 1.25rem; text-decoration: none; transition: border-color 0.2s, transform 0.2s; }
         .gd-more-card:hover { border-color: #2563EB; transform: translateY(-3px); }
         .gd-more-cat { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: #4338CA; font-weight: 700; }
         .gd-more-title { font-size: 1rem; font-weight: 700; color: var(--color-text-primary); line-height: 1.4; }

@@ -274,7 +274,7 @@ export default function ProcessSection() {
         .section-subtitle { color: var(--color-text-secondary); max-width: 500px; margin: 1rem auto 0; }
         .process-heading {
           font-size: clamp(1.9rem, 3.2vw, 2.75rem);
-          font-weight: 900; letter-spacing: -0.03em; line-height: 1.15;
+          font-weight: 700; letter-spacing: -0.03em; line-height: 1.15;
           font-family: var(--font-display);
         }
 
@@ -324,7 +324,7 @@ export default function ProcessSection() {
         .ps-card-inner {
           position: relative;
           background: var(--color-bg-card);
-          border: 1px solid rgba(255,255,255,0.07);
+          border: 1px solid rgba(15, 23, 42, 0.07);
           border-radius: 20px;
           padding: 1.75rem 2rem;
           overflow: hidden;

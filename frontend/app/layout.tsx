@@ -5,7 +5,6 @@ import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import QuickLinksSection from "@/components/sections/QuickLinksSection";
-import CustomCursor from "@/components/common/CustomCursor";
 import SmoothScroll from "@/components/common/SmoothScroll";
 import ChatWidget from "@/components/chatbot/ChatWidget";
 import ExitIntentPopup from "@/components/common/ExitIntentPopup";
@@ -201,7 +200,6 @@ export default function RootLayout({
         {/* Skip navigation for keyboard/screen-reader users */}
         <a href="#main-content" className="skip-nav">Skip to main content</a>
         <AuthProvider>
-          <CustomCursor />
           <SmoothScroll>
             <ProgressBar />
             <StickyCtaBar />

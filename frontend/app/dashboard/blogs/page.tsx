@@ -281,7 +281,7 @@ export default function BlogManagerPage() {
         .bm-filters{display:flex;gap:0.4rem;flex-wrap:wrap}
         .filter-btn{display:flex;align-items:center;gap:0.4rem;padding:0.4rem 0.875rem;border-radius:100px;border:1px solid var(--color-border);background:transparent;color:var(--color-text-secondary);cursor:pointer;font-size:0.78rem;font-weight:500;transition:all 0.2s}
         .filter-btn.active{background:var(--color-mint);color:#000;border-color:var(--color-mint);font-weight:700}
-        .filter-count{background:rgba(255,255,255,0.15);border-radius:100px;padding:0 6px;font-size:0.68rem;min-width:18px;text-align:center;font-weight:700}
+        .filter-count{background:rgba(15, 23, 42, 0.15);border-radius:100px;padding:0 6px;font-size:0.68rem;min-width:18px;text-align:center;font-weight:700}
         .dash-search{display:flex;align-items:center;gap:0.5rem;background:var(--color-bg-card);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:0.5rem 0.875rem;transition:border-color 0.2s}
         .dash-search:focus-within{border-color:var(--color-mint)}
         .dash-search svg{color:var(--color-text-muted);flex-shrink:0}
@@ -293,7 +293,7 @@ export default function BlogManagerPage() {
         .bm-table th{padding:0.875rem 1rem;text-align:left;font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--color-text-muted);border-bottom:1px solid var(--color-border);white-space:nowrap}
         .bm-table td{padding:0.875rem 1rem;border-bottom:1px solid var(--color-border);vertical-align:middle}
         .bm-table tr:last-child td{border-bottom:none}
-        .bm-row:hover td{background:rgba(255,255,255,0.02)}
+        .bm-row:hover td{background:rgba(15, 23, 42, 0.02)}
         .bm-title-cell{max-width:260px}
         .bm-title{font-weight:600;color:var(--color-text-primary);text-decoration:none;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color 0.15s}
         .bm-title:hover{color:var(--color-mint)}
@@ -311,7 +311,7 @@ export default function BlogManagerPage() {
         .tbl-btn:hover{border-color:var(--color-mint);color:var(--color-mint);background:rgba(37,99,235,0.08)}
         .tbl-btn.danger:hover{border-color:#7C3AED;color:#7C3AED;background:rgba(124,58,237,0.08)}
         .tbl-btn:disabled{opacity:0.4;cursor:not-allowed}
-        .mini-spin{width:11px;height:11px;border:2px solid rgba(255,255,255,0.2);border-top-color:currentColor;border-radius:50%;animation:spin 0.6s linear infinite}
+        .mini-spin{width:11px;height:11px;border:2px solid rgba(15, 23, 42, 0.2);border-top-color:currentColor;border-radius:50%;animation:spin 0.6s linear infinite}
         @keyframes spin{to{transform:rotate(360deg)}}
         .tbl-skel{height:13px;background:var(--color-bg);border-radius:4px;animation:shimmer 1.5s infinite}
         @keyframes shimmer{0%,100%{opacity:.4}50%{opacity:.8}}

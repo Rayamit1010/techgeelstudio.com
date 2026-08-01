@@ -87,7 +87,7 @@ function BarChart({ data, color = "#2563EB", height = 120 }: {
             key={pct}
             x1={0} y1={height * (1 - pct)}
             x2={W} y2={height * (1 - pct)}
-            stroke="rgba(255,255,255,0.05)" strokeWidth={0.8}
+            stroke="rgba(15, 23, 42, 0.05)" strokeWidth={0.8}
           />
         ))}
         {data.map((d, i) => {
@@ -190,9 +190,9 @@ function ScoreMeter({ value, label, color = "#2563EB", size = 64 }: {
   return (
     <div className="an-score-meter">
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
-        <circle cx={cx} cy={cx} r={r} fill="none" stroke="rgba(255,255,255,0.07)" strokeWidth={sw} />
+        <circle cx={cx} cy={cx} r={r} fill="none" stroke="rgba(15, 23, 42, 0.07)" strokeWidth={sw} />
         <circle cx={cx} cy={cx} r={r} fill="none"
-          stroke={value !== null ? color : "rgba(255,255,255,0.1)"}
+          stroke={value !== null ? color : "rgba(15, 23, 42, 0.1)"}
           strokeWidth={sw}
           strokeDasharray={circ} strokeDashoffset={fill}
           strokeLinecap="round" transform={`rotate(-90 ${cx} ${cx})`} />
@@ -837,7 +837,7 @@ export default function AnalyticsPage() {
         .an-header-right { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap }
 
         /* ── Date pills ─────────────────────────────────────────────────── */
-        .an-date-pills { display: flex; gap: 0.2rem; background: rgba(255,255,255,0.03); border: 1px solid var(--color-border); border-radius: 8px; padding: 0.2rem }
+        .an-date-pills { display: flex; gap: 0.2rem; background: rgba(15, 23, 42, 0.03); border: 1px solid var(--color-border); border-radius: 8px; padding: 0.2rem }
         .an-date-pill { font-size: 0.72rem; font-weight: 600; padding: 0.28rem 0.65rem; border-radius: 6px; border: none; background: transparent; color: var(--color-text-muted); cursor: pointer; transition: all 0.15s; line-height: 1 }
         .an-date-pill:hover { color: var(--color-text-primary) }
         .an-date-pill.active { background: #2563EB; color: #F8F9FA }
@@ -903,7 +903,7 @@ export default function AnalyticsPage() {
         .an-hbar-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.45rem 0; border-bottom: 1px solid var(--color-border) }
         .an-hbar-row:last-child { border-bottom: none }
         .an-hbar-label { font-size: 0.75rem; color: var(--color-text-secondary); flex-shrink: 0; width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
-        .an-hbar-track { flex: 1; height: 7px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden }
+        .an-hbar-track { flex: 1; height: 7px; background: rgba(15, 23, 42, 0.05); border-radius: 4px; overflow: hidden }
         .an-hbar-fill { height: 100%; border-radius: 4px; transition: width 0.5s ease }
         .an-hbar-val { font-size: 0.75rem; font-weight: 700; font-family: var(--font-mono); flex-shrink: 0; min-width: 26px; text-align: right }
 
@@ -948,7 +948,7 @@ export default function AnalyticsPage() {
         .an-pages-table { width: 100%; border-collapse: collapse; font-size: 0.82rem }
         .an-pages-table th { padding: 0.6rem 0.875rem; text-align: left; font-size: 0.64rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--color-text-muted); border-bottom: 1px solid var(--color-border); white-space: nowrap }
         .an-pages-table td { padding: 0.65rem 0.875rem; border-bottom: 1px solid var(--color-border); vertical-align: middle; transition: background 0.12s }
-        .an-page-row:hover td { background: rgba(255,255,255,0.025) }
+        .an-page-row:hover td { background: rgba(15, 23, 42, 0.025) }
         .an-pages-table tr:last-child td { border-bottom: none }
         .an-page-rank { font-size: 0.7rem; font-weight: 700; color: var(--color-text-muted); text-align: center; font-family: var(--font-mono) }
         .an-page-url { color: var(--color-text-secondary); font-size: 0.78rem; max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
@@ -959,12 +959,12 @@ export default function AnalyticsPage() {
         .an-blog-list { display: flex; flex-direction: column }
         .an-blog-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.7rem 0; border-bottom: 1px solid var(--color-border); transition: background 0.12s }
         .an-blog-row:last-child { border-bottom: none }
-        .an-blog-row:hover { background: rgba(255,255,255,0.02); margin: 0 -0.5rem; padding-left: 0.5rem; padding-right: 0.5rem; border-radius: 4px }
+        .an-blog-row:hover { background: rgba(15, 23, 42, 0.02); margin: 0 -0.5rem; padding-left: 0.5rem; padding-right: 0.5rem; border-radius: 4px }
         .an-blog-rank-num { font-size: 0.68rem; font-weight: 700; font-family: var(--font-mono); color: var(--color-text-muted); min-width: 1.5rem; text-align: center; flex-shrink: 0 }
         .an-blog-info { display: flex; align-items: center; gap: 0.75rem; min-width: 0; flex: 1 }
         .an-blog-title { font-size: 0.83rem; font-weight: 500; color: var(--color-text-primary); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: color 0.15s }
         .an-blog-title:hover { color: var(--color-mint) }
-        .an-tone { font-size: 0.63rem; font-weight: 700; flex-shrink: 0; padding: 0.1rem 0.4rem; border-radius: 4px; background: rgba(255,255,255,0.05) }
+        .an-tone { font-size: 0.63rem; font-weight: 700; flex-shrink: 0; padding: 0.1rem 0.4rem; border-radius: 4px; background: rgba(15, 23, 42, 0.05) }
         .an-reading { font-size: 0.69rem; color: var(--color-text-muted); white-space: nowrap; flex-shrink: 0 }
 
         /* ── Responsive ─────────────────────────────────────────────────── */

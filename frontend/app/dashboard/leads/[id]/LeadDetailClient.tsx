@@ -107,7 +107,7 @@ function ScoreRing({ score, priority }: { score: number; priority: string }) {
   return (
     <div className="score-ring-wrap">
       <svg width="104" height="104" viewBox="0 0 104 104">
-        <circle cx="52" cy="52" r={r} fill="none" stroke="rgba(255,255,255,0.07)" strokeWidth="8" />
+        <circle cx="52" cy="52" r={r} fill="none" stroke="rgba(15, 23, 42, 0.07)" strokeWidth="8" />
         <circle
           cx="52" cy="52" r={r} fill="none"
           stroke={color} strokeWidth="8"
@@ -464,9 +464,9 @@ export default function LeadDetailClient() {
                 { label: "High-value service", done: ["ai agent","ai automation","app development","crm","shopify"].some(s => (lead.service_interest ?? "").toLowerCase().includes(s)), pts: "+15" },
               ].map(h => (
                 <div key={h.label} className="ld-score-hint-row">
-                  <span className="ld-hint-dot" style={{ background: h.done ? "#2563EB" : "rgba(255,255,255,0.15)" }} />
+                  <span className="ld-hint-dot" style={{ background: h.done ? "#2563EB" : "rgba(15, 23, 42, 0.15)" }} />
                   <span className="ld-hint-label" style={{ opacity: h.done ? 1 : 0.45 }}>{h.label}</span>
-                  <span className="ld-hint-pts" style={{ color: h.done ? "#2563EB" : "rgba(255,255,255,0.2)" }}>{h.pts}</span>
+                  <span className="ld-hint-pts" style={{ color: h.done ? "#2563EB" : "rgba(15, 23, 42, 0.2)" }}>{h.pts}</span>
                 </div>
               ))}
             </div>

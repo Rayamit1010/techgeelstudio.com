@@ -27,7 +27,7 @@ export default function MidPageCta({ heading, sub, primaryLabel, primaryHref, wa
         <h2 style={{ fontSize: "clamp(1.25rem,3vw,1.75rem)", fontWeight: 700, color: "#fff", marginBottom: "10px" }}>
           {heading}
         </h2>
-        <p style={{ color: "rgba(255,255,255,0.6)", marginBottom: "24px", fontSize: "1rem" }}>{sub}</p>
+        <p style={{ color: "rgba(15, 23, 42, 0.6)", marginBottom: "24px", fontSize: "1rem" }}>{sub}</p>
         <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap" }}>
           <Link
             href={primaryHref}
@@ -56,7 +56,7 @@ export default function MidPageCta({ heading, sub, primaryLabel, primaryHref, wa
             WhatsApp Now
           </a>
         </div>
-        <p style={{ fontSize: "0.78rem", color: "rgba(255,255,255,0.35)", marginTop: "14px" }}>
+        <p style={{ fontSize: "0.78rem", color: "rgba(15, 23, 42, 0.35)", marginTop: "14px" }}>
           No lock-in contracts · Free audit included · Response within 2 hours
         </p>
       </div>

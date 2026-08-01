@@ -466,7 +466,7 @@ export default function AIStudioPage() {
         .studio-history-list{display:flex;flex-direction:column;max-height:280px;overflow-y:auto}
         .studio-history-item{display:flex;align-items:center;gap:0.75rem;padding:0.625rem 1.25rem;cursor:pointer;transition:background .15s;border-bottom:1px solid var(--color-border)}
         .studio-history-item:last-child{border-bottom:none}
-        .studio-history-item:hover{background:rgba(255,255,255,.03)}
+        .studio-history-item:hover{background:rgba(15, 23, 42, .03)}
         .studio-history-item-icon{width:30px;height:30px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;flex-shrink:0}
         .studio-history-item-body{flex:1;min-width:0}
         .studio-history-item-label{font-size:0.82rem;font-weight:600;color:var(--color-text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -479,7 +479,7 @@ export default function AIStudioPage() {
         .studio-tools{display:flex;flex-direction:column;gap:0.5rem}
         .studio-tool-btn{display:flex;align-items:center;gap:0.75rem;padding:0.875rem 0.875rem;background:var(--color-bg-card);border:1px solid var(--color-border);border-radius:var(--radius-lg);cursor:pointer;text-align:left;transition:all 0.2s;width:100%;position:relative}
         .studio-tool-btn:hover{border-color:rgba(67,56,202,0.35);background:rgba(67,56,202,0.03)}
-        .studio-tool-btn.active{border-color:var(--tc,var(--color-mint));background:rgba(255,255,255,0.02)}
+        .studio-tool-btn.active{border-color:var(--tc,var(--color-mint));background:rgba(15, 23, 42, 0.02)}
         .studio-tool-icon{width:36px;height:36px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.2s}
         .studio-tool-body{flex:1;min-width:0;text-align:left}
         .studio-tool-title{font-size:0.82rem;font-weight:700;color:var(--color-text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

@@ -207,10 +207,10 @@ export default function CheckoutClient() {
         .co-trust li { font-size: 0.92rem; color: var(--color-text-secondary); }
         .co-help { font-size: 0.9rem; color: var(--color-text-secondary); }
         .co-help a { color: #2563EB; }
-        .co-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(67,56,202,0.25); border-radius: 20px; padding: 2.25rem 2rem; position: sticky; top: 100px; }
+        .co-card { background: rgba(15, 23, 42, 0.03); border: 1px solid rgba(67,56,202,0.25); border-radius: 20px; padding: 2.25rem 2rem; position: sticky; top: 100px; }
         .co-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 1rem; }
         .co-field label { font-size: 0.8rem; font-weight: 600; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.05em; }
-        .co-field input, .co-field select { background: rgba(15,23,42,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 11px 14px; color: var(--color-text-primary); font-size: 0.92rem; outline: none; transition: border-color 0.2s; }
+        .co-field input, .co-field select { background: rgba(15,23,42,0.03); border: 1px solid rgba(15, 23, 42, 0.1); border-radius: 10px; padding: 11px 14px; color: var(--color-text-primary); font-size: 0.92rem; outline: none; transition: border-color 0.2s; }
         .co-field input:focus, .co-field select:focus { border-color: #4338CA; }
         .co-field select option { background: #FFFFFF; }
         .co-row { display: grid; grid-template-columns: 1fr 130px; gap: 1rem; }

@@ -123,7 +123,7 @@ export default function PortalOverview() {
         .cp-h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin: 0 0 0.4rem; }
         .cp-lead { color: var(--color-text-secondary, #8888AA); margin: 0 0 2rem; }
         .cp-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; margin-bottom: 2.5rem; }
-        .cp-stat { background: var(--color-bg-card, rgba(255,255,255,0.03)); border: 1px solid var(--color-border, rgba(255,255,255,0.08)); border-radius: 14px; padding: 1.25rem; display: flex; flex-direction: column; gap: 0.25rem; }
+        .cp-stat { background: var(--color-bg-card, rgba(15, 23, 42, 0.03)); border: 1px solid var(--color-border, rgba(15, 23, 42, 0.08)); border-radius: 14px; padding: 1.25rem; display: flex; flex-direction: column; gap: 0.25rem; }
         .cp-stat-v { font-size: 1.6rem; font-weight: 800; }
         .cp-stat-l { font-size: 0.75rem; color: var(--color-text-secondary, #8888AA); text-transform: uppercase; letter-spacing: 0.05em; }
         .cp-section { margin-bottom: 2.5rem; }
@@ -131,10 +131,10 @@ export default function PortalOverview() {
         .cp-section h2 { font-size: 1.2rem; margin: 0 0 1rem; }
         .cp-section-head h2 { margin: 0; }
         .cp-viewall { color: #2563EB; text-decoration: none; font-size: 0.85rem; font-weight: 600; }
-        .cp-table-wrap { background: var(--color-bg-card, rgba(255,255,255,0.03)); border: 1px solid var(--color-border, rgba(255,255,255,0.08)); border-radius: 12px; overflow-x: auto; }
+        .cp-table-wrap { background: var(--color-bg-card, rgba(15, 23, 42, 0.03)); border: 1px solid var(--color-border, rgba(15, 23, 42, 0.08)); border-radius: 12px; overflow-x: auto; }
         .cp-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-        .cp-table th { text-align: left; padding: 0.8rem 1rem; color: var(--color-text-muted, #666); font-weight: 600; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--color-border, rgba(255,255,255,0.08)); }
-        .cp-table td { padding: 0.8rem 1rem; border-bottom: 1px solid var(--color-border, rgba(255,255,255,0.06)); }
+        .cp-table th { text-align: left; padding: 0.8rem 1rem; color: var(--color-text-muted, #666); font-weight: 600; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--color-border, rgba(15, 23, 42, 0.08)); }
+        .cp-table td { padding: 0.8rem 1rem; border-bottom: 1px solid var(--color-border, rgba(15, 23, 42, 0.06)); }
         .cp-table tr:last-child td { border-bottom: none; }
         .cp-mono { font-family: var(--font-mono, monospace); }
         .cp-badge { font-size: 0.75rem; font-weight: 700; text-transform: capitalize; }

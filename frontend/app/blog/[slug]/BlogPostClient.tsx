@@ -787,7 +787,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
         .blog-hero { position: relative; background: var(--color-bg-dark); overflow: hidden; }
         .blog-hero-img { position: relative; width: 100%; height: 420px; overflow: hidden; }
         .blog-hero-img img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-        .blog-hero-img__overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(5,5,16,.2) 0%, rgba(5,5,16,.87) 100%); }
+        .blog-hero-img__overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(248,249,250,.2) 0%, rgba(248,249,250,.87) 100%); }
         .blog-hero-content { padding: 4rem 0 3rem; max-width: 860px; }
         .blog-hero-content--over-img { position: relative; margin-top: -180px; z-index: 2; padding-top: 2rem; }
         .back-link { color: var(--color-text-muted); font-size: .875rem; text-decoration: none; transition: color .2s; display: inline-flex; align-items: center; gap: .3rem; }
@@ -866,7 +866,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
         .faq-item { border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; transition: border-color .2s; }
         .faq-item.faq-open { border-color: rgba(37,99,235,.35); }
         .faq-q { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.25rem; background: transparent; border: none; cursor: pointer; color: var(--color-text-primary); font-size: .925rem; font-weight: 600; text-align: left; transition: background .2s; }
-        .faq-q:hover { background: rgba(255,255,255,.03); }
+        .faq-q:hover { background: rgba(15, 23, 42, .03); }
         .faq-chevron { flex-shrink: 0; transition: transform .22s ease; }
         .faq-open .faq-chevron { transform: rotate(180deg); }
         .faq-a { padding: 0 1.25rem 1rem; font-size: .9rem; color: var(--color-text-secondary); line-height: 1.75; }
@@ -909,7 +909,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
         .ai-btn--chatgpt { background: rgba(16,163,127,.12); border-color: rgba(16,163,127,.35); color: #10a37f; }
         .ai-btn--gemini { background: rgba(66,133,244,.12); border-color: rgba(66,133,244,.35); color: #4285f4; }
         .ai-btn--perplexity { background: rgba(32,178,170,.12); border-color: rgba(32,178,170,.35); color: #20b2aa; }
-        .ai-btn--grok { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.18); color: var(--color-text-primary); }
+        .ai-btn--grok { background: rgba(15, 23, 42, .07); border-color: rgba(15, 23, 42, .18); color: var(--color-text-primary); }
 
         /* ── TOC ── */
         .toc-card { padding: 0; overflow: hidden; }
@@ -920,7 +920,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
         .toc-list { list-style: none; padding: .25rem 0 .75rem; margin: 0; }
         .toc-item { padding: 0; }
         .toc-link { display: flex; align-items: flex-start; gap: .5rem; padding: .3rem 1.25rem; font-size: .8rem; color: var(--color-text-muted); text-decoration: none; transition: color .2s, background .2s; line-height: 1.45; border-left: 2px solid transparent; margin-left: 0; }
-        .toc-link:hover { color: var(--color-text-primary); background: rgba(255,255,255,.03); }
+        .toc-link:hover { color: var(--color-text-primary); background: rgba(15, 23, 42, .03); }
         .toc-h3 .toc-link { padding-left: 2rem; font-size: .78rem; }
         .toc-active .toc-link { color: var(--color-mint); border-left-color: var(--color-mint); background: rgba(37,99,235,.04); }
         .toc-num { font-variant-numeric: tabular-nums; color: var(--color-text-muted); flex-shrink: 0; font-size: .7rem; margin-top: .1rem; }
@@ -949,7 +949,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
         .sidebar-ai-btn--chatgpt { background: rgba(16,163,127,.1); border-color: rgba(16,163,127,.3); color: #10a37f; }
         .sidebar-ai-btn--gemini { background: rgba(66,133,244,.1); border-color: rgba(66,133,244,.3); color: #4285f4; }
         .sidebar-ai-btn--perplexity { background: rgba(32,178,170,.1); border-color: rgba(32,178,170,.3); color: #20b2aa; }
-        .sidebar-ai-btn--grok { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.15); color: var(--color-text-primary); }
+        .sidebar-ai-btn--grok { background: rgba(15, 23, 42, .06); border-color: rgba(15, 23, 42, .15); color: var(--color-text-primary); }
 
         /* ── Floating Share Rail ── */
         .fl-share { display: none; }

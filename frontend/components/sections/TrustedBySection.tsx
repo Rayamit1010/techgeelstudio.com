@@ -189,7 +189,7 @@ export default function TrustedBySection() {
         .tb-stat { display: flex; flex-direction: column; align-items: center; gap: 2px; }
         .tb-stat-num {
           font-family: var(--font-display);
-          font-size: 1.35rem; font-weight: 900;
+          font-size: 1.35rem; font-weight: 700;
           color: #2563EB; line-height: 1; letter-spacing: -0.03em;
         }
         .tb-stat-label { font-size: 0.65rem; color: var(--color-text-muted); font-weight: 600; }
@@ -216,18 +216,18 @@ export default function TrustedBySection() {
           display: inline-flex; align-items: center; gap: 8px;
           padding: 0.65rem 1.25rem;
           background: rgba(15,23,42,0.03);
-          border: 1px solid rgba(255,255,255,0.08);
+          border: 1px solid rgba(15, 23, 42, 0.08);
           border-radius: 100px;
           flex-shrink: 0;
           transition: border-color 0.25s, background 0.25s;
         }
         .tb-chip:hover {
-          background: rgba(255,255,255,0.07);
+          background: rgba(15, 23, 42, 0.07);
           border-color: color-mix(in srgb, var(--chip-color) 30%, transparent);
         }
         .tb-chip--alt {
-          background: rgba(255,255,255,0.025);
-          border-color: rgba(255,255,255,0.05);
+          background: rgba(15, 23, 42, 0.025);
+          border-color: rgba(15, 23, 42, 0.05);
         }
         .tb-chip-dot {
           width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; opacity: 0.8;
@@ -239,7 +239,7 @@ export default function TrustedBySection() {
         }
         .tb-chip-cat {
           font-size: 0.65rem; color: var(--color-text-secondary);
-          background: rgba(255,255,255,0.06);
+          background: rgba(15, 23, 42, 0.06);
           border-radius: 20px; padding: 2px 8px;
         }
 

@@ -84,7 +84,7 @@ export default function PricingTeaser() {
     <section
       className="section-padding pt-teaser"
       ref={sectionRef}
-      style={{ background: "linear-gradient(180deg, var(--color-bg-dark) 0%, rgba(13,13,31,0.8) 100%)" }}
+      style={{ background: "linear-gradient(180deg, var(--color-bg-dark) 0%, rgba(255,255,255,0.8) 100%)" }}
     >
       <div className="container">
         <div className="pt-header">

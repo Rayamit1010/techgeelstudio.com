@@ -664,7 +664,7 @@ export default function ProposalsPage() {
         }
         .prop-filter-tab:hover { border-color: rgba(37,99,235,.3); color: var(--color-text-primary); }
         .prop-filter-tab.active { background: rgba(37,99,235,.1); border-color: rgba(37,99,235,.4); color: #2563EB; }
-        .prop-tab-count { background: rgba(255,255,255,.08); border-radius: 100px; padding: 0 .45rem; font-size: .7rem; }
+        .prop-tab-count { background: rgba(15, 23, 42, .08); border-radius: 100px; padding: 0 .45rem; font-size: .7rem; }
 
         /* Layout */
         .prop-layout { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
@@ -683,13 +683,13 @@ export default function ProposalsPage() {
           cursor: pointer; transition: background .15s;
         }
         .prop-list-row:last-child { border-bottom: none; }
-        .prop-list-row:hover { background: rgba(255,255,255,.03); }
+        .prop-list-row:hover { background: rgba(15, 23, 42, .03); }
         .prop-list-row.active { background: rgba(37,99,235,.05); border-left: 3px solid #2563EB; padding-left: calc(1.25rem - 3px); }
         .prop-row-client { font-size: .875rem; font-weight: 600; color: var(--color-text-primary); }
         .prop-row-email  { font-size: .75rem; color: var(--color-text-muted); margin-top: 2px; }
         .prop-row-services { display: flex; gap: .35rem; flex-wrap: wrap; }
         .prop-service-chip { font-size: .68rem; padding: 2px 8px; background: rgba(67,56,202,.12); color: #9B6FFF; border-radius: 100px; white-space: nowrap; }
-        .prop-service-chip--more { background: rgba(255,255,255,.06); color: var(--color-text-muted); }
+        .prop-service-chip--more { background: rgba(15, 23, 42, .06); color: var(--color-text-muted); }
         .prop-row-value { font-size: .875rem; font-weight: 700; color: #2563EB; white-space: nowrap; }
         .prop-row-date  { font-size: .78rem; color: var(--color-text-muted); white-space: nowrap; }
 
@@ -723,7 +723,7 @@ export default function ProposalsPage() {
           font-size: .65rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
           color: var(--color-text-muted); padding: 0 0 .5rem; border-bottom: 1px solid var(--color-border);
         }
-        .prop-line-row { display: grid; grid-template-columns: 1fr auto auto; gap: 1rem; align-items: center; padding: .625rem 0; border-bottom: 1px solid rgba(255,255,255,.04); }
+        .prop-line-row { display: grid; grid-template-columns: 1fr auto auto; gap: 1rem; align-items: center; padding: .625rem 0; border-bottom: 1px solid rgba(15, 23, 42, .04); }
         .prop-line-row:last-of-type { border-bottom: none; }
         .prop-line-name   { font-size: .82rem; font-weight: 600; color: var(--color-text-primary); }
         .prop-line-desc   { font-size: .72rem; color: var(--color-text-muted); margin-top: 1px; line-height: 1.4; }
@@ -742,13 +742,13 @@ export default function ProposalsPage() {
         .prop-action-btn--viewed:hover   { background: rgba(255,184,0,.1);   } .prop-action-btn--viewed   { color: #FFB800; border-color: rgba(255,184,0,.4);   }
         .prop-action-btn--accepted:hover { background: rgba(37,99,235,.1);  } .prop-action-btn--accepted { color: #2563EB; border-color: rgba(37,99,235,.4);  }
         .prop-action-btn--declined:hover { background: rgba(124,58,237,.1);  } .prop-action-btn--declined { color: #7C3AED; border-color: rgba(124,58,237,.4);  }
-        .prop-action-btn--draft:hover    { background: rgba(255,255,255,.05); color: var(--color-text-primary); } .prop-action-btn--draft { color: var(--color-text-muted); border-color: var(--color-border); }
+        .prop-action-btn--draft:hover    { background: rgba(15, 23, 42, .05); color: var(--color-text-primary); } .prop-action-btn--draft { color: var(--color-text-muted); border-color: var(--color-border); }
 
         .prop-secondary { display: flex; gap: .5rem; flex-wrap: wrap; padding-top: .5rem; border-top: 1px solid var(--color-border); align-items: center; }
         .prop-convert-btn { font-size: .78rem; font-weight: 600; padding: .4rem .875rem; border-radius: 8px; background: rgba(37,99,235,.1); color: #2563EB; border: 1px solid rgba(37,99,235,.3); text-decoration: none; cursor: pointer; transition: all .15s; }
         .prop-convert-btn:hover { background: rgba(37,99,235,.18); }
         .prop-print-btn  { font-size: .78rem; font-weight: 600; padding: .4rem .875rem; border-radius: 8px; background: transparent; color: var(--color-text-muted); border: 1px solid var(--color-border); cursor: pointer; transition: all .15s; }
-        .prop-print-btn:hover { color: var(--color-text-primary); border-color: rgba(255,255,255,.2); }
+        .prop-print-btn:hover { color: var(--color-text-primary); border-color: rgba(15, 23, 42, .2); }
         .prop-delete-btn { font-size: .78rem; font-weight: 600; padding: .4rem .875rem; border-radius: 8px; background: transparent; color: var(--color-text-muted); border: 1px solid var(--color-border); cursor: pointer; transition: all .15s; }
         .prop-delete-btn:hover { color: #7C3AED; border-color: rgba(124,58,237,.3); }
         .prop-del-confirm { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
@@ -775,7 +775,7 @@ export default function ProposalsPage() {
         .prop-footer-cancel { background: transparent; border: none; cursor: pointer; color: var(--color-text-muted); font-size: .875rem; padding: .5rem .75rem; border-radius: 8px; transition: color .15s; }
         .prop-footer-cancel:hover { color: var(--color-text-primary); }
         .prop-footer-draft { background: transparent; border: 1px solid var(--color-border); cursor: pointer; color: var(--color-text-secondary); font-size: .875rem; font-weight: 600; padding: .5rem 1rem; border-radius: 8px; transition: all .15s; }
-        .prop-footer-draft:hover:not(:disabled) { border-color: rgba(255,255,255,.2); color: var(--color-text-primary); }
+        .prop-footer-draft:hover:not(:disabled) { border-color: rgba(15, 23, 42, .2); color: var(--color-text-primary); }
         .prop-footer-draft:disabled { opacity: .5; cursor: not-allowed; }
 
         /* Form internals */

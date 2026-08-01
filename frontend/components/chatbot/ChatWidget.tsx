@@ -685,11 +685,11 @@ export default function ChatWidget() {
         @keyframes badge-pop{from{transform:scale(0)}to{transform:scale(1)}}
 
         /* ─── Panel ──────────────────────────────────────────────────────── */
-        .chat-panel{position:fixed;bottom:96px;right:24px;z-index:9997;width:420px;max-height:610px;background:rgba(7,7,18,.97);border:1px solid rgba(37,99,235,.12);border-radius:24px;display:flex;flex-direction:column;box-shadow:0 24px 80px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.04),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(24px);animation:chat-slide-up .35s cubic-bezier(.34,1.56,.64,1);overflow:hidden;}
+        .chat-panel{position:fixed;bottom:96px;right:24px;z-index:9997;width:420px;max-height:610px;background:rgba(7,7,18,.97);border:1px solid rgba(37,99,235,.12);border-radius:24px;display:flex;flex-direction:column;box-shadow:0 24px 80px rgba(0,0,0,.7),0 0 0 1px rgba(15, 23, 42, .04),inset 0 1px 0 rgba(15, 23, 42, .06);backdrop-filter:blur(24px);animation:chat-slide-up .35s cubic-bezier(.34,1.56,.64,1);overflow:hidden;}
         @keyframes chat-slide-up{from{opacity:0;transform:translateY(20px) scale(.95)}to{opacity:1;transform:none}}
 
         /* ─── Header ─────────────────────────────────────────────────────── */
-        .chat-hdr{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 12px;background:linear-gradient(180deg,rgba(67,56,202,.1) 0%,transparent 100%);border-bottom:1px solid rgba(255,255,255,.06);}
+        .chat-hdr{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 12px;background:linear-gradient(180deg,rgba(67,56,202,.1) 0%,transparent 100%);border-bottom:1px solid rgba(15, 23, 42, .06);}
         .chat-hdr-left{display:flex;align-items:center;gap:11px;}
         .chat-av-wrap{position:relative;flex-shrink:0;}
         .chat-av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#4338CA,#2563EB);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem;color:#fff;}
@@ -706,12 +706,12 @@ export default function ChatWidget() {
         .dot--off{background:#ff6060;}
         .chat-hdr-acts{display:flex;gap:2px;}
         .hdr-btn{background:transparent;border:none;cursor:pointer;color:rgba(139,139,174,.7);padding:6px 7px;border-radius:8px;transition:all .2s;display:flex;align-items:center;justify-content:center;}
-        .hdr-btn:hover{background:rgba(255,255,255,.06);color:var(--color-text-primary,#0F172A);}
+        .hdr-btn:hover{background:rgba(255,255,255,.08);color:#F0F0FF;}
         .hdr-btn--close:hover{background:rgba(255,96,96,.12);color:#ff6060;}
 
         /* ─── Lead Progress ───────────────────────────────────────────────── */
         .lead-prog{padding:8px 16px 6px;background:rgba(67,56,202,.05);border-bottom:1px solid rgba(67,56,202,.1);}
-        .lead-prog-track{height:3px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden;margin-bottom:5px;}
+        .lead-prog-track{height:3px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden;margin-bottom:5px;}
         .lead-prog-fill{height:100%;background:linear-gradient(90deg,#4338CA,#2563EB);border-radius:3px;transition:width .4s cubic-bezier(.4,0,.2,1);}
         .lead-prog-label{display:flex;justify-content:space-between;font-size:.65rem;color:rgba(139,139,174,.65);}
         .lead-prog-step{color:rgba(37,99,235,.8);font-weight:600;}
@@ -732,7 +732,7 @@ export default function ChatWidget() {
         .msg-av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#4338CA,#2563EB);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.68rem;color:#fff;flex-shrink:0;}
         .msg-body{display:flex;flex-direction:column;gap:3px;max-width:78%;}
         .msg--user .msg-body{align-items:flex-end;}
-        .msg-bubble{padding:10px 13px;border-radius:4px 16px 16px 16px;font-size:.84rem;line-height:1.65;word-break:break-word;background:rgba(255,255,255,.04);color:#E0E0F0;border:1px solid rgba(255,255,255,.07);border-left:3px solid rgba(37,99,235,.35);}
+        .msg-bubble{padding:10px 13px;border-radius:4px 16px 16px 16px;font-size:.84rem;line-height:1.65;word-break:break-word;background:rgba(255,255,255,.06);color:#E0E0F0;border:1px solid rgba(255,255,255,.09);border-left:3px solid rgba(37,99,235,.5);}
         .msg--user .msg-bubble{background:linear-gradient(135deg,#4338CA,#5518E6);color:#fff;border:none;border-radius:16px 4px 16px 16px;}
         .msg-bubble--err{border-color:rgba(255,60,60,.3)!important;background:rgba(255,60,60,.05)!important;}
         .msg-time{font-size:.62rem;color:rgba(139,139,174,.5);padding:0 3px;}
@@ -758,10 +758,10 @@ export default function ChatWidget() {
         .qr:disabled{opacity:.45;cursor:not-allowed;}
 
         /* ─── Footer + Input ──────────────────────────────────────────────── */
-        .chat-footer-wrap{padding:10px 12px 12px;border-top:1px solid rgba(255,255,255,.05);background:rgba(0,0,0,.2);}
-        .chat-input-pill{display:flex;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(67,56,202,.25);border-radius:100px;padding:5px 5px 5px 14px;gap:8px;transition:border-color .2s,box-shadow .2s;margin-bottom:8px;}
+        .chat-footer-wrap{padding:10px 12px 12px;border-top:1px solid rgba(255,255,255,.07);background:rgba(0,0,0,.2);}
+        .chat-input-pill{display:flex;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(67,56,202,.35);border-radius:100px;padding:5px 5px 5px 14px;gap:8px;transition:border-color .2s,box-shadow .2s;margin-bottom:8px;}
         .chat-input-pill:focus-within{border-color:rgba(37,99,235,.45);box-shadow:0 0 0 3px rgba(37,99,235,.06);}
-        .chat-input{flex:1;background:transparent;border:none;outline:none;font-size:.84rem;color:#0F172A;min-width:0;}
+        .chat-input{flex:1;background:transparent;border:none;outline:none;font-size:.84rem;color:#F0F0FF;min-width:0;}
         .chat-input::placeholder{color:rgba(139,139,174,.5);}
         .chat-input:disabled{opacity:.6;}
         .char-count{font-size:.62rem;flex-shrink:0;transition:color .2s;}

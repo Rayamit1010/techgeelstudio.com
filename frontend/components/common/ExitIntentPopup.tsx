@@ -182,7 +182,7 @@ export default function ExitIntentPopup() {
               width: "30px",
               height: "30px",
               borderRadius: "8px",
-              background: "rgba(255,255,255,0.06)",
+              background: "rgba(15, 23, 42, 0.06)",
               border: "none",
               color: "#888",
               display: "flex",
@@ -193,11 +193,11 @@ export default function ExitIntentPopup() {
               zIndex: 1,
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.background = "rgba(255,255,255,0.13)";
+              e.currentTarget.style.background = "rgba(15, 23, 42, 0.13)";
               e.currentTarget.style.color = "#fff";
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.background = "rgba(255,255,255,0.06)";
+              e.currentTarget.style.background = "rgba(15, 23, 42, 0.06)";
               e.currentTarget.style.color = "#888";
             }}
           >
@@ -266,7 +266,7 @@ export default function ExitIntentPopup() {
                 </span>
               </h2>
 
-              <p style={{ fontSize: "0.875rem", lineHeight: 1.6, color: "rgba(255,255,255,0.6)", margin: "0 0 1.1rem" }}>
+              <p style={{ fontSize: "0.875rem", lineHeight: 1.6, color: "rgba(15, 23, 42, 0.6)", margin: "0 0 1.1rem" }}>
                 Tell us what you need — our experts will reach out within <strong>2 hours</strong> with
                 a personalised strategy, completely free.
               </p>
@@ -277,7 +277,7 @@ export default function ExitIntentPopup() {
                   "Custom strategy tailored to your business goals",
                   "Response within 2 hours — no spam, ever",
                 ].map((item) => (
-                  <li key={item} style={{ display: "flex", alignItems: "flex-start", gap: "0.5rem", fontSize: "0.815rem", color: "rgba(255,255,255,0.72)", lineHeight: 1.45 }}>
+                  <li key={item} style={{ display: "flex", alignItems: "flex-start", gap: "0.5rem", fontSize: "0.815rem", color: "rgba(15, 23, 42, 0.72)", lineHeight: 1.45 }}>
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0, marginTop: "1px" }}>
                       <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="#2563EB" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
@@ -296,7 +296,7 @@ export default function ExitIntentPopup() {
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="1.8"
-                    style={{ position: "absolute", left: "0.85rem", color: "rgba(255,255,255,0.35)", pointerEvents: "none", flexShrink: 0 }}
+                    style={{ position: "absolute", left: "0.85rem", color: "rgba(15, 23, 42, 0.35)", pointerEvents: "none", flexShrink: 0 }}
                   >
                     <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
                     <circle cx="12" cy="7" r="4" />
@@ -312,8 +312,8 @@ export default function ExitIntentPopup() {
                       width: "100%",
                       padding: "0.78rem 1rem 0.78rem 2.5rem",
                       boxSizing: "border-box",
-                      background: "rgba(255,255,255,0.05)",
-                      border: "1px solid rgba(255,255,255,0.11)",
+                      background: "rgba(15, 23, 42, 0.05)",
+                      border: "1px solid rgba(15, 23, 42, 0.11)",
                       borderRadius: "10px",
                       color: "#fff",
                       fontSize: "0.875rem",
@@ -321,7 +321,7 @@ export default function ExitIntentPopup() {
                       transition: "border-color 0.2s",
                     }}
                     onFocus={(e) => (e.target.style.borderColor = "rgba(37,99,235,0.45)")}
-                    onBlur={(e) => (e.target.style.borderColor = "rgba(255,255,255,0.11)")}
+                    onBlur={(e) => (e.target.style.borderColor = "rgba(15, 23, 42, 0.11)")}
                   />
                 </div>
 
@@ -333,7 +333,7 @@ export default function ExitIntentPopup() {
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="1.8"
-                    style={{ position: "absolute", left: "0.85rem", color: "rgba(255,255,255,0.35)", pointerEvents: "none", flexShrink: 0 }}
+                    style={{ position: "absolute", left: "0.85rem", color: "rgba(15, 23, 42, 0.35)", pointerEvents: "none", flexShrink: 0 }}
                   >
                     <rect x="2" y="4" width="20" height="16" rx="2" />
                     <path d="M2 7l10 7 10-7" />
@@ -349,8 +349,8 @@ export default function ExitIntentPopup() {
                       width: "100%",
                       padding: "0.78rem 1rem 0.78rem 2.5rem",
                       boxSizing: "border-box",
-                      background: "rgba(255,255,255,0.05)",
-                      border: "1px solid rgba(255,255,255,0.11)",
+                      background: "rgba(15, 23, 42, 0.05)",
+                      border: "1px solid rgba(15, 23, 42, 0.11)",
                       borderRadius: "10px",
                       color: "#fff",
                       fontSize: "0.875rem",
@@ -358,7 +358,7 @@ export default function ExitIntentPopup() {
                       transition: "border-color 0.2s",
                     }}
                     onFocus={(e) => (e.target.style.borderColor = "rgba(37,99,235,0.45)")}
-                    onBlur={(e) => (e.target.style.borderColor = "rgba(255,255,255,0.11)")}
+                    onBlur={(e) => (e.target.style.borderColor = "rgba(15, 23, 42, 0.11)")}
                   />
                 </div>
 
@@ -370,7 +370,7 @@ export default function ExitIntentPopup() {
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="1.8"
-                    style={{ position: "absolute", left: "0.85rem", color: "rgba(255,255,255,0.35)", pointerEvents: "none", flexShrink: 0 }}
+                    style={{ position: "absolute", left: "0.85rem", color: "rgba(15, 23, 42, 0.35)", pointerEvents: "none", flexShrink: 0 }}
                   >
                     <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.05 1.18 2 2 0 012 .02h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
                   </svg>
@@ -385,8 +385,8 @@ export default function ExitIntentPopup() {
                       width: "100%",
                       padding: "0.78rem 1rem 0.78rem 2.5rem",
                       boxSizing: "border-box",
-                      background: "rgba(255,255,255,0.05)",
-                      border: "1px solid rgba(255,255,255,0.11)",
+                      background: "rgba(15, 23, 42, 0.05)",
+                      border: "1px solid rgba(15, 23, 42, 0.11)",
                       borderRadius: "10px",
                       color: "#fff",
                       fontSize: "0.875rem",
@@ -394,7 +394,7 @@ export default function ExitIntentPopup() {
                       transition: "border-color 0.2s",
                     }}
                     onFocus={(e) => (e.target.style.borderColor = "rgba(37,99,235,0.45)")}
-                    onBlur={(e) => (e.target.style.borderColor = "rgba(255,255,255,0.11)")}
+                    onBlur={(e) => (e.target.style.borderColor = "rgba(15, 23, 42, 0.11)")}
                   />
                 </div>
 
@@ -406,7 +406,7 @@ export default function ExitIntentPopup() {
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="1.8"
-                    style={{ position: "absolute", left: "0.85rem", color: "rgba(255,255,255,0.35)", pointerEvents: "none", flexShrink: 0 }}
+                    style={{ position: "absolute", left: "0.85rem", color: "rgba(15, 23, 42, 0.35)", pointerEvents: "none", flexShrink: 0 }}
                   >
                     <rect x="2" y="3" width="20" height="18" rx="2" />
                     <path d="M8 10h8M8 14h5" />
@@ -419,8 +419,8 @@ export default function ExitIntentPopup() {
                       width: "100%",
                       padding: "0.78rem 1rem 0.78rem 2.5rem",
                       boxSizing: "border-box",
-                      background: "rgba(255,255,255,0.05)",
-                      border: "1px solid rgba(255,255,255,0.11)",
+                      background: "rgba(15, 23, 42, 0.05)",
+                      border: "1px solid rgba(15, 23, 42, 0.11)",
                       borderRadius: "10px",
                       color: "#fff",
                       fontSize: "0.875rem",
@@ -428,13 +428,13 @@ export default function ExitIntentPopup() {
                       transition: "border-color 0.2s",
                       appearance: "none",
                       WebkitAppearance: "none",
-                      backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.4)' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")`,
+                      backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='rgba(15, 23, 42, 0.4)' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")`,
                       backgroundRepeat: "no-repeat",
                       backgroundPosition: "right 0.9rem center",
                       paddingRight: "2.2rem",
                     }}
                     onFocus={(e) => (e.currentTarget.style.borderColor = "rgba(37,99,235,0.45)")}
-                    onBlur={(e) => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.11)")}
+                    onBlur={(e) => (e.currentTarget.style.borderColor = "rgba(15, 23, 42, 0.11)")}
                   >
                     <option value="">Select Service *</option>
                     {SERVICES.map((s) => (
@@ -492,7 +492,7 @@ export default function ExitIntentPopup() {
                 </button>
               </form>
 
-              <p style={{ textAlign: "center", fontSize: "0.7rem", color: "rgba(255,255,255,0.3)", margin: "0.6rem 0 0" }}>
+              <p style={{ textAlign: "center", fontSize: "0.7rem", color: "rgba(15, 23, 42, 0.3)", margin: "0.6rem 0 0" }}>
                 🔒 No spam. We respond within 2 business hours.
               </p>
             </>
@@ -505,7 +505,7 @@ export default function ExitIntentPopup() {
                 </svg>
               </div>
               <h3 style={{ fontSize: "1.5rem", fontWeight: 800, color: "#fff", margin: 0 }}>Request Received! 🎉</h3>
-              <p style={{ fontSize: "0.875rem", color: "rgba(255,255,255,0.62)", lineHeight: 1.6, margin: 0 }}>
+              <p style={{ fontSize: "0.875rem", color: "rgba(15, 23, 42, 0.62)", lineHeight: 1.6, margin: 0 }}>
                 Our expert will reach out to you within <strong>2 hours</strong> with
                 a personalised strategy for your business. Check your inbox!
               </p>

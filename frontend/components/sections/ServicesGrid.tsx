@@ -203,7 +203,7 @@ export default function ServicesGrid() {
         /* ── Heading ─────────────────────────────────────────────── */
         .sg-heading {
           font-size: clamp(1.9rem, 3.2vw, 2.75rem);
-          font-weight: 900; letter-spacing: -0.03em; line-height: 1.15;
+          font-weight: 700; letter-spacing: -0.03em; line-height: 1.15;
           font-family: var(--font-display);
         }
 
@@ -227,7 +227,7 @@ export default function ServicesGrid() {
           display: flex; flex-direction: column; gap: 0.875rem;
           padding: 1.875rem 1.875rem 1.625rem;
           background: var(--color-bg-card);
-          border: 1px solid rgba(255,255,255,0.07);
+          border: 1px solid rgba(15, 23, 42, 0.07);
           border-radius: 20px;
           text-decoration: none; overflow: hidden;
           transform-style: preserve-3d;
@@ -276,7 +276,7 @@ export default function ServicesGrid() {
           transform-style: preserve-3d;
         }
         .sg-arrow {
-          color: rgba(255,255,255,0.3);
+          color: rgba(15, 23, 42, 0.4);
           opacity: 0;
           transition: opacity 0.25s ease, transform 0.25s ease;
           flex-shrink: 0;
@@ -304,8 +304,8 @@ export default function ServicesGrid() {
         .sg-all-link {
           display: inline-flex; align-items: center; gap: 8px;
           padding: 0.75rem 1.75rem;
-          background: rgba(255,255,255,0.05);
-          border: 1px solid rgba(255,255,255,0.12);
+          background: rgba(15, 23, 42, 0.05);
+          border: 1px solid rgba(15, 23, 42, 0.12);
           border-radius: 100px;
           color: var(--color-text-secondary);
           font-size: 0.875rem; font-weight: 600;
@@ -314,7 +314,7 @@ export default function ServicesGrid() {
           font-family: var(--font-display);
         }
         .sg-all-link:hover {
-          background: rgba(255,255,255,0.08);
+          background: rgba(15, 23, 42, 0.08);
           border-color: rgba(37,99,235,0.3);
           color: #2563EB;
           gap: 12px;

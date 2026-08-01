@@ -461,7 +461,7 @@ export default function LeadsPage() {
         .lcrm-filters{display:flex;gap:0.4rem;flex-wrap:wrap}
         .filter-btn{display:flex;align-items:center;gap:0.4rem;padding:0.4rem 0.875rem;border-radius:100px;border:1px solid var(--color-border);background:transparent;color:var(--color-text-secondary);cursor:pointer;font-size:0.78rem;font-weight:500;transition:all 0.2s}
         .filter-btn.active{background:var(--color-mint);color:#000;border-color:var(--color-mint);font-weight:700}
-        .filter-count{background:rgba(255,255,255,0.15);border-radius:100px;padding:0 6px;font-size:0.68rem;min-width:18px;text-align:center;font-weight:700}
+        .filter-count{background:rgba(15, 23, 42, 0.15);border-radius:100px;padding:0 6px;font-size:0.68rem;min-width:18px;text-align:center;font-weight:700}
         .dash-search{display:flex;align-items:center;gap:0.5rem;background:var(--color-bg-card);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:0.5rem 0.875rem;transition:border-color 0.2s}
         .dash-search:focus-within{border-color:var(--color-mint)}
         .dash-search svg{color:var(--color-text-muted);flex-shrink:0}
@@ -474,7 +474,7 @@ export default function LeadsPage() {
         .lcrm-table td{padding:0.75rem 1rem;border-bottom:1px solid var(--color-border);vertical-align:middle}
         .lcrm-table tr:last-child td{border-bottom:none}
         .lead-row{cursor:pointer;transition:background 0.15s}
-        .lead-row:hover td{background:rgba(255,255,255,0.02)}
+        .lead-row:hover td{background:rgba(15, 23, 42, 0.02)}
         .row-selected td{background:rgba(37,99,235,0.04)!important}
         .lead-name{font-weight:600;color:var(--color-text-primary);font-size:0.875rem}
         .lead-email{font-size:0.75rem;color:var(--color-text-muted);margin-top:0.1rem}
@@ -490,7 +490,7 @@ export default function LeadsPage() {
         .del-btn{width:26px;height:26px;border-radius:4px;border:1px solid var(--color-border);background:transparent;cursor:pointer;color:var(--color-text-muted);display:flex;align-items:center;justify-content:center;transition:all 0.15s}
         .del-btn:hover{border-color:#7C3AED;color:#7C3AED;background:rgba(124,58,237,0.08)}
         .del-btn:disabled{opacity:0.4;cursor:not-allowed}
-        .mini-spin{width:10px;height:10px;border:2px solid rgba(255,255,255,0.2);border-top-color:currentColor;border-radius:50%;animation:spin 0.6s linear infinite}
+        .mini-spin{width:10px;height:10px;border:2px solid rgba(15, 23, 42, 0.2);border-top-color:currentColor;border-radius:50%;animation:spin 0.6s linear infinite}
         .leads-empty{display:flex;flex-direction:column;align-items:center;gap:0.25rem;padding:4rem 2rem;color:var(--color-text-secondary);text-align:center}
         @keyframes shimmer{0%,100%{opacity:.4}50%{opacity:.8}}
         @keyframes spin{to{transform:rotate(360deg)}}

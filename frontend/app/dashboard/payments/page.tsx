@@ -158,7 +158,7 @@ export default function PaymentsPage() {
         .pm-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
         .pm-head h1 { font-size: 1.5rem; font-weight: 800; margin: 0; }
         .pm-head p { color: var(--color-text-secondary); font-size: 0.875rem; margin: 0.25rem 0 0; }
-        .pm-refresh { background: rgba(255,255,255,0.05); border: 1px solid var(--color-border); color: var(--color-text-primary); border-radius: 8px; padding: 0.5rem 1rem; font-size: 0.85rem; cursor: pointer; }
+        .pm-refresh { background: rgba(15, 23, 42, 0.05); border: 1px solid var(--color-border); color: var(--color-text-primary); border-radius: 8px; padding: 0.5rem 1rem; font-size: 0.85rem; cursor: pointer; }
         .pm-refresh:hover:not(:disabled) { border-color: var(--color-mint); }
         .pm-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
         .pm-stat { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; gap: 0.25rem; }

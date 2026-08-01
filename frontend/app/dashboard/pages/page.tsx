@@ -736,7 +736,7 @@ export default function PagesEditorPage() {
         .pe-page-slug{font-size:0.75rem;font-family:var(--font-mono);color:var(--color-text-muted)}
         .pe-section{padding:0;overflow:hidden}
         .pe-section__toggle{width:100%;display:flex;justify-content:space-between;align-items:center;padding:1rem 1.25rem;background:transparent;border:none;cursor:pointer;color:var(--color-text-primary);font-family:var(--font-body)}
-        .pe-section__toggle:hover{background:rgba(255,255,255,0.02)}
+        .pe-section__toggle:hover{background:rgba(15, 23, 42, 0.02)}
         .pe-section__title{display:flex;align-items:center;gap:0.5rem;font-weight:600;font-size:0.9rem}
         .pe-section__body{padding:0 1.25rem 1.25rem;display:flex;flex-direction:column;gap:1rem;border-top:1px solid var(--color-border)}
         .form-group{display:flex;flex-direction:column;gap:0.3rem}

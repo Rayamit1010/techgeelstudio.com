@@ -71,7 +71,7 @@ function MiniBar({ data, field, color }: { data: GscTrend[]; field: keyof GscTre
 // ─── KPI Card ─────────────────────────────────────────────────────────────────
 function KpiCard({ label, value, sub, delta, color }: { label: string; value: string; sub?: string; delta?: number | null; color: string }) {
   return (
-    <div style={{ background: "rgba(15,23,42,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12, padding: "1.1rem 1.25rem" }}>
+    <div style={{ background: "rgba(15,23,42,0.03)", border: "1px solid rgba(15, 23, 42, 0.08)", borderRadius: 12, padding: "1.1rem 1.25rem" }}>
       <p style={{ fontSize: "0.72rem", color: "#8888AA", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 4 }}>{label}</p>
       <div style={{ display: "flex", alignItems: "baseline", gap: 4 }}>
         <span style={{ fontSize: "1.8rem", fontWeight: 700, color }}>{value}</span>
@@ -513,8 +513,8 @@ export default function GscPage() {
       <style>{`
         .gsc-wrap { display: flex; min-height: 100vh; background: #F8F9FA; }
         .gsc-nav {
-          width: 220px; min-width: 220px; background: rgba(255,255,255,0.03);
-          border-right: 1px solid rgba(255,255,255,0.07);
+          width: 220px; min-width: 220px; background: rgba(15, 23, 42, 0.03);
+          border-right: 1px solid rgba(15, 23, 42, 0.07);
           display: flex; flex-direction: column; padding: 1.25rem 0;
         }
         .gsc-nav-title {
@@ -528,7 +528,7 @@ export default function GscPage() {
           cursor: pointer; font-size: 0.84rem; border-radius: 0;
           transition: background 0.15s, color 0.15s;
         }
-        .gsc-nav-item:hover { background: rgba(255,255,255,0.05); color: #E0E0FF; }
+        .gsc-nav-item:hover { background: rgba(15, 23, 42, 0.05); color: #E0E0FF; }
         .gsc-nav-item.active { background: rgba(37,99,235,0.1); color: #2563EB; border-left: 3px solid #2563EB; }
         .gsc-nav-icon { font-size: 1rem; width: 20px; text-align: center; }
         .gsc-main { flex: 1; padding: 2rem 2.5rem; overflow-y: auto; }
@@ -536,30 +536,30 @@ export default function GscPage() {
         .gsc-title { font-size: 1.5rem; font-weight: 700; color: #0F172A; margin: 0; }
         .gsc-kpi-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; margin-bottom: 1.5rem; }
         .gsc-chart-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; margin-bottom: 1.5rem; }
-        .gsc-chart-card { background: rgba(15,23,42,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 1rem; }
+        .gsc-chart-card { background: rgba(15,23,42,0.03); border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 12px; padding: 1rem; }
         .gsc-chart-lbl { font-size: 0.72rem; color: #8888AA; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 0.5rem; }
         .gsc-banner { display: flex; gap: 0.75rem; align-items: center; background: rgba(255,184,0,0.08); border: 1px solid rgba(255,184,0,0.3); border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1.25rem; color: #FFB800; font-size: 0.85rem; }
         .gsc-loading { display: flex; gap: 0.5rem; align-items: center; color: #8888AA; padding: 2rem 0; }
         .gsc-empty { color: #8888AA; padding: 3rem 0; text-align: center; }
         .gsc-section-title { font-size: 1rem; font-weight: 600; color: #E0E0FF; margin: 1.5rem 0 0.75rem; }
         .gsc-select {
-          background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+          background: rgba(15, 23, 42, 0.06); border: 1px solid rgba(15, 23, 42, 0.1);
           color: #E0E0FF; border-radius: 8px; padding: 0.4rem 0.8rem; font-size: 0.82rem;
         }
         .gsc-refresh { padding: 0.4rem 0.875rem; }
         .gsc-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
-        .gsc-table th { color: #8888AA; font-weight: 600; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.07em; text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid rgba(255,255,255,0.07); }
-        .gsc-table td { padding: 0.6rem 0.75rem; border-bottom: 1px solid rgba(255,255,255,0.05); color: #C0C0D8; }
-        .gsc-table tr:hover td { background: rgba(255,255,255,0.03); }
+        .gsc-table th { color: #8888AA; font-weight: 600; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.07em; text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid rgba(15, 23, 42, 0.07); }
+        .gsc-table td { padding: 0.6rem 0.75rem; border-bottom: 1px solid rgba(15, 23, 42, 0.05); color: #C0C0D8; }
+        .gsc-table tr:hover td { background: rgba(15, 23, 42, 0.03); }
         .gsc-inspect-bar { display: flex; gap: 0.75rem; margin-bottom: 1.5rem; }
-        .gsc-inspect-input { flex: 1; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: #E0E0FF; border-radius: 10px; padding: 0.65rem 1rem; font-size: 0.9rem; outline: none; }
+        .gsc-inspect-input { flex: 1; background: rgba(15, 23, 42, 0.06); border: 1px solid rgba(15, 23, 42, 0.12); color: #E0E0FF; border-radius: 10px; padding: 0.65rem 1rem; font-size: 0.9rem; outline: none; }
         .gsc-inspect-input:focus { border-color: #2563EB; }
-        .gsc-inspect-result { background: rgba(15,23,42,0.03); border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; padding: 1.5rem; }
+        .gsc-inspect-result { background: rgba(15,23,42,0.03); border: 1px solid rgba(15, 23, 42, 0.09); border-radius: 12px; padding: 1.5rem; }
         .gsc-inspect-verdict { font-size: 1.4rem; font-weight: 700; margin-bottom: 1.25rem; }
         .gsc-inspect-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
-        .gsc-inspect-row { display: flex; justify-content: space-between; padding: 0.5rem 0.75rem; background: rgba(255,255,255,0.03); border-radius: 6px; }
+        .gsc-inspect-row { display: flex; justify-content: space-between; padding: 0.5rem 0.75rem; background: rgba(15, 23, 42, 0.03); border-radius: 6px; }
         .gsc-inspect-lbl { color: #8888AA; font-size: 0.8rem; }
-        .gsc-sitemap-card { background: rgba(15,23,42,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 1.25rem; }
+        .gsc-sitemap-card { background: rgba(15,23,42,0.03); border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 12px; padding: 1.25rem; }
         .gsc-sitemap-stats { display: flex; gap: 2rem; margin-top: 0.75rem; }
         .gsc-stat-lbl { display: block; font-size: 0.7rem; color: #8888AA; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 2px; }
         .gsc-stat-val { font-size: 1.1rem; font-weight: 700; color: #E0E0FF; }

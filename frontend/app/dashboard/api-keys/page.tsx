@@ -434,8 +434,8 @@ function IntegrationCard({
 
   return (
     <div style={{
-      background: "rgba(255,255,255,0.03)",
-      border: `1px solid ${editing ? catColor + "55" : "rgba(255,255,255,0.07)"}`,
+      background: "rgba(15, 23, 42, 0.03)",
+      border: `1px solid ${editing ? catColor + "55" : "rgba(15, 23, 42, 0.07)"}`,
       borderRadius: 12,
       padding: "18px 20px",
       transition: "border-color 0.2s",
@@ -487,7 +487,7 @@ function IntegrationCard({
           {!editing && (
             <button onClick={startEdit} style={{
               display: "flex", alignItems: "center", gap: 5, padding: "4px 10px",
-              background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)",
+              background: "rgba(15, 23, 42, 0.06)", border: "1px solid rgba(15, 23, 42, 0.1)",
               borderRadius: 7, color: "#ccc", cursor: "pointer", fontSize: 12, fontWeight: 600,
             }}>
               <EditIcon /> Edit
@@ -507,7 +507,7 @@ function IntegrationCard({
                     {clearing ? "…" : "Confirm"}
                   </button>
                   <button onClick={() => setConfirmClear(false)} style={{
-                    padding: "4px 8px", background: "none", border: "1px solid rgba(255,255,255,0.1)",
+                    padding: "4px 8px", background: "none", border: "1px solid rgba(15, 23, 42, 0.1)",
                     borderRadius: 7, color: "#666", cursor: "pointer", fontSize: 11,
                   }}>×</button>
                 </div>
@@ -566,13 +566,13 @@ function IntegrationCard({
                     placeholder={isSet(values[f.key]) ? "Leave blank to keep current" : f.placeholder}
                     style={{
                       width: "100%", padding: f.secret ? "8px 34px 8px 10px" : "8px 10px",
-                      background: "rgba(0,0,0,0.3)", border: `1px solid rgba(255,255,255,0.1)`,
+                      background: "rgba(0,0,0,0.3)", border: `1px solid rgba(15, 23, 42, 0.1)`,
                       borderRadius: 8, color: "#e8e8e8", fontSize: 12,
                       fontFamily: "monospace", outline: "none",
                       transition: "border-color 0.2s",
                     }}
                     onFocus={(e) => (e.target.style.borderColor = catColor + "99")}
-                    onBlur={(e) => (e.target.style.borderColor = "rgba(255,255,255,0.1)")}
+                    onBlur={(e) => (e.target.style.borderColor = "rgba(15, 23, 42, 0.1)")}
                   />
                   {f.secret && (
                     <button type="button" onClick={() => toggle(f.key)} style={{
@@ -591,7 +591,7 @@ function IntegrationCard({
           {/* Save / Cancel */}
           <div style={{ display: "flex", gap: 8, justifyContent: "flex-end", marginTop: 4 }}>
             <button onClick={() => setEditing(false)} style={{
-              padding: "6px 14px", background: "none", border: "1px solid rgba(255,255,255,0.1)",
+              padding: "6px 14px", background: "none", border: "1px solid rgba(15, 23, 42, 0.1)",
               borderRadius: 8, color: "#888", cursor: "pointer", fontSize: 13,
             }}>
               Cancel
@@ -639,7 +639,7 @@ function AddCustomKey({
     <button onClick={() => setOpen(true)} style={{
       display: "flex", alignItems: "center", gap: 8,
       padding: "10px 20px",
-      background: "rgba(15,23,42,0.03)", border: "1px dashed rgba(255,255,255,0.15)",
+      background: "rgba(15,23,42,0.03)", border: "1px dashed rgba(15, 23, 42, 0.15)",
       borderRadius: 10, color: "#888", cursor: "pointer", fontSize: 13, fontWeight: 600,
       transition: "all 0.2s", width: "fit-content",
     }}>
@@ -649,7 +649,7 @@ function AddCustomKey({
 
   return (
     <div style={{
-      background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.1)",
+      background: "rgba(15, 23, 42, 0.03)", border: "1px solid rgba(15, 23, 42, 0.1)",
       borderRadius: 12, padding: "18px 20px", display: "flex", flexDirection: "column", gap: 12,
     }}>
       <div style={{ fontWeight: 700, fontSize: 14, color: "#ccc" }}>➕ Add Custom Key</div>
@@ -662,7 +662,7 @@ function AddCustomKey({
             placeholder="MY_CUSTOM_KEY"
             style={{
               padding: "8px 10px", background: "rgba(0,0,0,0.3)",
-              border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8,
+              border: "1px solid rgba(15, 23, 42, 0.1)", borderRadius: 8,
               color: "#e8e8e8", fontSize: 12, fontFamily: "monospace", outline: "none",
             }}
           />
@@ -677,7 +677,7 @@ function AddCustomKey({
               placeholder="Enter value…"
               style={{
                 width: "100%", padding: "8px 34px 8px 10px",
-                background: "rgba(0,0,0,0.3)", border: "1px solid rgba(255,255,255,0.1)",
+                background: "rgba(0,0,0,0.3)", border: "1px solid rgba(15, 23, 42, 0.1)",
                 borderRadius: 8, color: "#e8e8e8", fontSize: 12,
                 fontFamily: "monospace", outline: "none",
               }}
@@ -694,7 +694,7 @@ function AddCustomKey({
       {err && <p style={{ color: RED, fontSize: 12, margin: 0 }}>{err}</p>}
       <div style={{ display: "flex", gap: 8 }}>
         <button onClick={() => setOpen(false)} style={{
-          padding: "6px 14px", background: "none", border: "1px solid rgba(255,255,255,0.1)",
+          padding: "6px 14px", background: "none", border: "1px solid rgba(15, 23, 42, 0.1)",
           borderRadius: 8, color: "#888", cursor: "pointer", fontSize: 13,
         }}>Cancel</button>
         <button onClick={save} disabled={saving} style={{
@@ -781,7 +781,7 @@ export default function ApiKeysPage() {
   if (loading) return (
     <div style={{ padding: "32px", display: "flex", flexDirection: "column", gap: 12 }}>
       {[1,2,3,4].map(i => (
-        <div key={i} style={{ height: 100, background: "rgba(255,255,255,0.03)", borderRadius: 12,
+        <div key={i} style={{ height: 100, background: "rgba(15, 23, 42, 0.03)", borderRadius: 12,
           animation: "pulse 1.5s ease-in-out infinite" }} />
       ))}
       <style>{`@keyframes pulse{0%,100%{opacity:.4}50%{opacity:.8}}`}</style>
@@ -813,7 +813,7 @@ export default function ApiKeysPage() {
         </h1>
         <p style={{ color: "#666", fontSize: 13, margin: "6px 0 0", lineHeight: 1.6 }}>
           All external service credentials in one place. Keys are stored in your server{" "}
-          <code style={{ color: "#888", background: "rgba(255,255,255,0.06)", padding: "1px 5px", borderRadius: 4 }}>.env</code>
+          <code style={{ color: "#888", background: "rgba(15, 23, 42, 0.06)", padding: "1px 5px", borderRadius: 4 }}>.env</code>
           {" "}file and never sent to the browser in plaintext.{" "}
           <strong style={{ color: "#aaa" }}>Leave a field blank when editing to keep the current value.</strong>
         </p>
@@ -841,7 +841,7 @@ export default function ApiKeysPage() {
             <div style={{
               display: "flex", alignItems: "center", gap: 10,
               marginBottom: 14, paddingBottom: 10,
-              borderBottom: `1px solid rgba(255,255,255,0.06)`,
+              borderBottom: `1px solid rgba(15, 23, 42, 0.06)`,
             }}>
               <span style={{ fontWeight: 800, fontSize: 13, color: cat.color, letterSpacing: "0.05em" }}>
                 {cat.label}
@@ -876,7 +876,7 @@ export default function ApiKeysPage() {
         <section>
           <div style={{
             fontWeight: 800, fontSize: 13, color: "#555", letterSpacing: "0.05em",
-            marginBottom: 14, paddingBottom: 10, borderBottom: "1px solid rgba(255,255,255,0.06)",
+            marginBottom: 14, paddingBottom: 10, borderBottom: "1px solid rgba(15, 23, 42, 0.06)",
           }}>
             ⚙️ CUSTOM KEYS
           </div>

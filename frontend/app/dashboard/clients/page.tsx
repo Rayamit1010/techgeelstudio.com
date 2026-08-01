@@ -267,9 +267,9 @@ export default function ClientsPage() {
         .cl-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
         .cl-head h1 { font-size: 1.5rem; font-weight: 800; margin: 0; }
         .cl-head p { color: var(--color-text-secondary); font-size: 0.875rem; margin: 0.25rem 0 0; }
-        .cl-head code, .cl-hint code { background: rgba(255,255,255,0.06); padding: 0.1rem 0.35rem; border-radius: 5px; font-size: 0.85em; }
+        .cl-head code, .cl-hint code { background: rgba(15, 23, 42, 0.06); padding: 0.1rem 0.35rem; border-radius: 5px; font-size: 0.85em; }
         .cl-head-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-        .cl-btn { background: rgba(255,255,255,0.05); border: 1px solid var(--color-border); color: var(--color-text-primary); border-radius: 8px; padding: 0.5rem 1rem; font-size: 0.85rem; cursor: pointer; }
+        .cl-btn { background: rgba(15, 23, 42, 0.05); border: 1px solid var(--color-border); color: var(--color-text-primary); border-radius: 8px; padding: 0.5rem 1rem; font-size: 0.85rem; cursor: pointer; }
         .cl-btn:hover:not(:disabled) { border-color: var(--color-mint, #2563EB); }
         .cl-btn-primary { background: linear-gradient(135deg, #4338CA, #2563EB); color: #fff; border: none; font-weight: 700; }
         .cl-btn:disabled { opacity: 0.6; cursor: default; }
@@ -279,7 +279,7 @@ export default function ClientsPage() {
         .cl-stat-l { font-size: 0.72rem; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.05em; }
         .cl-form { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: 12px; padding: 1.25rem; margin-bottom: 1.5rem; }
         .cl-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; margin-bottom: 0.75rem; }
-        .cl-input { background: rgba(255,255,255,0.05); border: 1px solid var(--color-border); border-radius: 8px; padding: 0.6rem 0.85rem; color: var(--color-text-primary); font-size: 0.9rem; outline: none; }
+        .cl-input { background: rgba(15, 23, 42, 0.05); border: 1px solid var(--color-border); border-radius: 8px; padding: 0.6rem 0.85rem; color: var(--color-text-primary); font-size: 0.9rem; outline: none; }
         .cl-input:focus { border-color: #4338CA; }
         .cl-hint { font-size: 0.78rem; color: var(--color-text-muted); margin: 0 0 0.85rem; }
         .cl-table-wrap { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: 12px; overflow-x: auto; }

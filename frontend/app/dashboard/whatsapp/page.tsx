@@ -261,7 +261,7 @@ export default function WhatsAppDashboard() {
         .wa-leads-table{display:flex;flex-direction:column;gap:.5rem;}
         .wa-leads-head{display:grid;grid-template-columns:1.5fr 1fr 1.5fr 1fr .8fr;gap:.5rem;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--color-text-muted);padding:0 .75rem .5rem;border-bottom:1px solid var(--color-border);}
         .wa-lead-row{display:grid;grid-template-columns:1.5fr 1fr 1.5fr 1fr .8fr;gap:.5rem;align-items:center;padding:.6rem .75rem;border-radius:8px;font-size:.85rem;color:#C0C0D0;}
-        .wa-lead-row:hover{background:rgba(255,255,255,.03);}
+        .wa-lead-row:hover{background:rgba(15, 23, 42, .03);}
         .wa-lead-name{font-weight:600;color:#0F172A;}
         .wa-lead-service{color:var(--color-text-muted);font-size:.8rem;}
         .wa-lead-actions{display:flex;gap:.5rem;}

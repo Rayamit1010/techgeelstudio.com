@@ -100,6 +100,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/free-seo-checklist`, lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.85 },
     { url: `${SITE_URL}/free-ppc-budget-template`, lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.85 },
     { url: `${SITE_URL}/free-website-audit`, lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.9 },
+    // Free tools hub + calculators (Jul 2026)
+    { url: `${SITE_URL}/tools`, lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.85 },
+    { url: `${SITE_URL}/tools/seo-roi-calculator`, lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/tools/cost-per-lead-calculator`, lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/tools/ai-agent-savings-calculator`, lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/tools/ad-budget-calculator`, lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/guides`, lastModified: STATIC_DATES.newPages, changeFrequency: "weekly", priority: 0.85 },
     { url: `${SITE_URL}/industries`,    lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/testimonials`,  lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.75 },

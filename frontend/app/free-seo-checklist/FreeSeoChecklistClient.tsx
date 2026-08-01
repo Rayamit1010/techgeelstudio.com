@@ -173,7 +173,7 @@ export default function FreeSeoChecklistClient() {
         .sc-hero__sub { font-size: 1.05rem; color: var(--color-text-secondary); line-height: 1.75; margin-bottom: 1.75rem; max-width: 540px; }
         .sc-bullets { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.6rem; }
         .sc-bullets li { font-size: 0.92rem; color: var(--color-text-secondary); }
-        .sc-form-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(67,56,202,0.2); border-radius: 24px; padding: 2.5rem 2rem; position: sticky; top: 100px; }
+        .sc-form-card { background: rgba(15, 23, 42, 0.03); border: 1px solid rgba(67,56,202,0.2); border-radius: 24px; padding: 2.5rem 2rem; position: sticky; top: 100px; }
         .sc-form-header { margin-bottom: 1.5rem; }
         .sc-badge { display: inline-block; background: rgba(37,99,235,0.12); color: #2563EB; border: 1px solid rgba(37,99,235,0.3); border-radius: 20px; padding: 4px 14px; font-size: 0.75rem; font-weight: 700; margin-bottom: 0.75rem; }
         .sc-form-header h2 { font-size: 1.5rem; margin: 0 0 0.4rem; }
@@ -182,7 +182,7 @@ export default function FreeSeoChecklistClient() {
         .sc-form__group { display: flex; flex-direction: column; gap: 6px; }
         .sc-form__group label { font-size: 0.8rem; font-weight: 600; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.05em; }
         .sc-form__group label span { color: #7C3AED; }
-        .sc-form__group input, .sc-form__group select { background: rgba(15,23,42,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 10px 14px; color: var(--color-text-primary); font-size: 0.9rem; transition: border-color 0.2s; outline: none; }
+        .sc-form__group input, .sc-form__group select { background: rgba(15,23,42,0.03); border: 1px solid rgba(15, 23, 42, 0.1); border-radius: 10px; padding: 10px 14px; color: var(--color-text-primary); font-size: 0.9rem; transition: border-color 0.2s; outline: none; }
         .sc-form__group input:focus, .sc-form__group select:focus { border-color: #4338CA; }
         .sc-form__group select option { background: #FFFFFF; }
         .sc-error { color: #7C3AED; font-size: 0.82rem; margin: 0; }
@@ -196,7 +196,7 @@ export default function FreeSeoChecklistClient() {
         .sc-inside { padding: clamp(48px, 7vw, 70px) 0; }
         .sc-inside__title { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0.5rem 0 2.5rem; }
         .sc-inside__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
-        .sc-inside__card { display: flex; align-items: flex-start; gap: 1rem; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 16px; padding: 1.5rem; }
+        .sc-inside__card { display: flex; align-items: flex-start; gap: 1rem; background: rgba(15, 23, 42, 0.03); border: 1px solid rgba(15, 23, 42, 0.07); border-radius: 16px; padding: 1.5rem; }
         .sc-inside__icon { font-size: 1.6rem; flex-shrink: 0; }
         .sc-inside__card strong { display: block; font-size: 1rem; color: var(--color-text-primary); margin-bottom: 4px; }
         .sc-inside__card p { font-size: 0.85rem; color: var(--color-text-secondary); margin: 0; line-height: 1.55; }

@@ -153,7 +153,7 @@ function ROICalculator() {
                   width: "100%",
                   height: "4px",
                   borderRadius: "4px",
-                  background: "rgba(255,255,255,0.1)",
+                  background: "rgba(15, 23, 42, 0.1)",
                   outline: "none",
                   cursor: "pointer",
                 }}
@@ -175,7 +175,7 @@ function ROICalculator() {
                   width: "100%",
                   height: "4px",
                   borderRadius: "4px",
-                  background: "rgba(255,255,255,0.1)",
+                  background: "rgba(15, 23, 42, 0.1)",
                   outline: "none",
                   cursor: "pointer",
                 }}
@@ -188,7 +188,7 @@ function ROICalculator() {
               <label style={{ fontSize: "0.8rem", fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase", color: "var(--color-text-secondary)" }}>
                 Selected Plan
               </label>
-              <div style={{ display: "flex", gap: 0, background: "rgba(15,23,42,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "10px", overflow: "hidden" }}>
+              <div style={{ display: "flex", gap: 0, background: "rgba(15,23,42,0.03)", border: "1px solid rgba(15, 23, 42, 0.08)", borderRadius: "10px", overflow: "hidden" }}>
                 {(["Starter", "Growth", "Scale"] as const).map((p) => (
                   <button
                     key={p}
@@ -216,7 +216,7 @@ function ROICalculator() {
             <div
               style={{
                 background: "rgba(15,23,42,0.03)",
-                border: "1px solid rgba(255,255,255,0.08)",
+                border: "1px solid rgba(15, 23, 42, 0.08)",
                 borderRadius: "16px",
                 padding: "1.5rem",
                 display: "flex",
@@ -228,7 +228,7 @@ function ROICalculator() {
               <span style={{ fontSize: "0.75rem", fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase", color: "var(--color-text-secondary)" }}>
                 Projected Traffic
               </span>
-              <span style={{ fontSize: "clamp(1.8rem, 3vw, 2.5rem)", fontWeight: 900, lineHeight: 1.1, color: "#2563EB" }}>
+              <span style={{ fontSize: "clamp(1.8rem, 3vw, 2.5rem)", fontWeight: 700, lineHeight: 1.1, color: "#2563EB" }}>
                 {projTraffic.toLocaleString("en-IN")}/mo
               </span>
               <span style={{ fontSize: "0.78rem", color: "var(--color-text-secondary)" }}>
@@ -238,7 +238,7 @@ function ROICalculator() {
             <div
               style={{
                 background: "rgba(15,23,42,0.03)",
-                border: "1px solid rgba(255,255,255,0.08)",
+                border: "1px solid rgba(15, 23, 42, 0.08)",
                 borderRadius: "16px",
                 padding: "1.5rem",
                 display: "flex",
@@ -250,7 +250,7 @@ function ROICalculator() {
               <span style={{ fontSize: "0.75rem", fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase", color: "var(--color-text-secondary)" }}>
                 Projected Revenue
               </span>
-              <span style={{ fontSize: "clamp(1.8rem, 3vw, 2.5rem)", fontWeight: 900, lineHeight: 1.1, color: "#4338CA" }}>
+              <span style={{ fontSize: "clamp(1.8rem, 3vw, 2.5rem)", fontWeight: 700, lineHeight: 1.1, color: "#4338CA" }}>
                 {fmt(projRevenue)}/mo
               </span>
               <span style={{ fontSize: "0.78rem", color: "var(--color-text-secondary)" }}>
@@ -272,7 +272,7 @@ function ROICalculator() {
               <span style={{ fontSize: "0.75rem", fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase", color: "var(--color-text-secondary)" }}>
                 6-Month ROI Estimate
               </span>
-              <span style={{ fontSize: "clamp(1.8rem, 3vw, 2.5rem)", fontWeight: 900, lineHeight: 1.1, color: "#7C3AED" }}>
+              <span style={{ fontSize: "clamp(1.8rem, 3vw, 2.5rem)", fontWeight: 700, lineHeight: 1.1, color: "#7C3AED" }}>
                 {roi > 0 ? `${roi}%` : "Calculating..."}
               </span>
               <span style={{ fontSize: "0.78rem", color: "var(--color-text-secondary)" }}>

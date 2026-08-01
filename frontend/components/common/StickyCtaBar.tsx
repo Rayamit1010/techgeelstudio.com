@@ -100,7 +100,7 @@ export default function StickyCtaBar() {
         }}
         onMouseEnter={(e) => {
           e.currentTarget.style.transform = "scale(1.05)";
-          e.currentTarget.style.boxShadow = "0 4px 12px rgba(255,255,255,0.2)";
+          e.currentTarget.style.boxShadow = "0 4px 12px rgba(15, 23, 42, 0.2)";
         }}
         onMouseLeave={(e) => {
           e.currentTarget.style.transform = "scale(1)";

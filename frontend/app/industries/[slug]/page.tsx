@@ -112,15 +112,6 @@ export default async function IndustryPage({ params }: Props) {
             {data.heroSubline}
           </p>
 
-          <div style={{ display: "flex", gap: "2rem", flexWrap: "wrap", marginBottom: "2.5rem" }}>
-            {data.stats.map((stat) => (
-              <div key={stat.label}>
-                <div style={{ fontSize: "1.75rem", fontWeight: 800, color: accent, lineHeight: 1 }}>{stat.value}</div>
-                <div style={{ fontSize: "0.8rem", color: "var(--color-text-secondary)", marginTop: "0.25rem" }}>{stat.label}</div>
-              </div>
-            ))}
-          </div>
-
           <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
             <Link href="/contact" className="btn btn-primary">Get Free {data.name} Consultation →</Link>
             <Link href="/free-audit" className="btn btn-ghost">Get a Free Audit</Link>
@@ -200,38 +191,22 @@ export default async function IndustryPage({ params }: Props) {
         </div>
       </section>
 
-      {/* ─── RESULTS + TESTIMONIAL ─────────────────────────────────────────── */}
+      {/* ─── PROOF, NOT PROMISES ───────────────────────────────────────────── */}
       <section style={{ background: "var(--color-bg-card)", padding: "clamp(60px,8vw,100px) 0", borderTop: "1px solid var(--color-border)" }}>
         <div className="container">
-          <div className="ind-proof-grid">
-            <div>
-              <span className="section-label">Proven Results</span>
-              <h2 style={{ fontSize: "clamp(1.5rem,3vw,2.25rem)", fontWeight: 800, margin: "1rem 0 1.5rem" }}>
-                Outcomes for {data.name} clients
-              </h2>
-              <p style={{ color: "var(--color-text-secondary)", lineHeight: 1.8, marginBottom: "2rem", fontSize: "1.05rem" }}>{data.results}</p>
-              <div style={{ display: "flex", gap: "2rem", flexWrap: "wrap" }}>
-                {data.stats.map((stat) => (
-                  <div key={stat.label}>
-                    <div style={{ fontSize: "1.6rem", fontWeight: 800, color: accent, lineHeight: 1 }}>{stat.value}</div>
-                    <div style={{ fontSize: "0.78rem", color: "var(--color-text-secondary)", marginTop: "0.25rem" }}>{stat.label}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div style={{ background: `linear-gradient(135deg, ${accent}08, rgba(67,56,202,0.05))`, border: `1px solid ${accent}20`, borderRadius: "var(--radius-xl)", padding: "2.5rem" }}>
-              <div style={{ fontSize: "3rem", color: accent, lineHeight: 1, marginBottom: "1rem", opacity: 0.6 }}>&ldquo;</div>
-              <p style={{ fontSize: "1.05rem", lineHeight: 1.7, color: "var(--color-text-primary)", fontStyle: "italic", marginBottom: "1.5rem" }}>{data.testimonial.quote}</p>
-              <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
-                <div style={{ width: 44, height: 44, borderRadius: "50%", background: `${accent}20`, border: `2px solid ${accent}40`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.1rem", flexShrink: 0 }}>
-                  {data.testimonial.author.charAt(0)}
-                </div>
-                <div>
-                  <div style={{ fontWeight: 700, fontSize: "0.9rem", color: "var(--color-text-primary)" }}>{data.testimonial.author}</div>
-                  <div style={{ fontSize: "0.8rem", color: accent }}>{data.testimonial.company}</div>
-                </div>
-              </div>
+          <div style={{ maxWidth: 720 }}>
+            <span className="section-label">Proof, Not Promises</span>
+            <h2 style={{ fontSize: "clamp(1.5rem,3vw,2.25rem)", fontWeight: 800, margin: "1rem 0 1.25rem" }}>
+              See the real work behind our {data.name} results
+            </h2>
+            <p style={{ color: "var(--color-text-secondary)", lineHeight: 1.8, marginBottom: "2rem", fontSize: "1.05rem" }}>
+              We&apos;d rather show you live client sites than quote invented numbers. Explore the real brands
+              we&apos;ve designed, built and grown in our portfolio — and when you&apos;re ready, we&apos;ll connect you
+              with a reference in your space so you can hear it first-hand.
+            </p>
+            <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
+              <Link href="/portfolio" className="btn btn-primary">See the live client sites</Link>
+              <Link href="/contact" className="btn btn-outline">Request a reference</Link>
             </div>
           </div>
         </div>

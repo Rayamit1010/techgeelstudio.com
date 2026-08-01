@@ -26,7 +26,7 @@ export default function ProgressBar() {
         right: 0,
         height: "3px",
         zIndex: 10000,
-        background: "rgba(255,255,255,0.05)",
+        background: "rgba(15, 23, 42, 0.05)",
         pointerEvents: "none",
       }}
     >
