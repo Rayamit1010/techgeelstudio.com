@@ -24,7 +24,7 @@ export default function MidPageCta({ heading, sub, primaryLabel, primaryHref, wa
       textAlign: "center",
     }}>
       <div style={{ maxWidth: "640px", margin: "0 auto" }}>
-        <h2 style={{ fontSize: "clamp(1.25rem,3vw,1.75rem)", fontWeight: 700, color: "#fff", marginBottom: "10px" }}>
+        <h2 style={{ fontSize: "clamp(1.25rem,3vw,1.75rem)", fontWeight: 700, color: "#0F172A", marginBottom: "10px" }}>
           {heading}
         </h2>
         <p style={{ color: "rgba(15, 23, 42, 0.6)", marginBottom: "24px", fontSize: "1rem" }}>{sub}</p>
