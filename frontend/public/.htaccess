@@ -160,6 +160,22 @@ DirectoryIndex index.html
   RewriteCond %{REQUEST_URI} ^/api(/.*)?$
   RewriteRule ^api(/.*)?$ api/public/index.php [L,QSA]
 
+  # ── Canonical trailing slash: 301 non-slash → slash (SEO) ────────────────
+  # The site is built with Next.js trailingSlash:true, so every page's canonical
+  # is the slash URL (e.g. /contact/). Without this, the non-slash URL /contact
+  # is served 200 (the directory rule below rewrites it to /contact/index.html)
+  # with a canonical to /contact/ — which Google reports as "Alternate page with
+  # proper canonical tag" (duplicate). Redirect any non-/api, non-file,
+  # extension-less path that lacks a trailing slash to its slash form so every
+  # page resolves to a single canonical URL. Runs AFTER the explicit legacy/blog
+  # redirects and the /api rule, BEFORE the static-serving rules. No loop: the
+  # target ends in "/", so the rule never re-fires.
+  RewriteCond %{REQUEST_URI} !^/api
+  RewriteCond %{REQUEST_URI} !/$
+  RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]+$
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^(.+)$ /$1/ [R=301,L]
+
   # ── Next.js static export SPA routing ────────────────────
   # Serve existing files directly
   RewriteCond %{REQUEST_FILENAME} -f
