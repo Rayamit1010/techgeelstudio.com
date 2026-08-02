@@ -136,16 +136,32 @@ a {
   transition: color var(--transition-fast);
 }
 
-/* Gradient text utility */
-.gradient-text {
+/* Gradient text utility. Each selector ALSO targets descendants (`.class *`)
+   because GSAP SplitText (used in several homepage sections) wraps each word in
+   a child <div>. Those children inherit the transparent -webkit-text-fill-color
+   but NOT the (non-inherited) gradient background, so split words would render
+   invisible — visible only when selected. Declaring the gradient explicitly on
+   descendants keeps every split word painted. Harmless on normal usage, where
+   the element has no child elements to match. */
+.gradient-text,
+.gradient-text * {
   background: var(--gradient-text);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-.gradient-text-mint {
+.gradient-text-mint,
+.gradient-text-mint * {
   background: linear-gradient(90deg, #2563EB, #4338CA);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-violet,
+.gradient-text-violet * {
+  background: linear-gradient(90deg, #7C3AED, #4338CA);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
