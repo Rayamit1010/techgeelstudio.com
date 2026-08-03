@@ -80,7 +80,7 @@ const TECH_CONFIG: Record<string, { color: string; icon: string }> = {
   "Shopify":      { color: "#96BF48", icon: "SH" },
   "Laravel":      { color: "#FF2D20", icon: "LV" },
   "React":        { color: "#61DAFB", icon: "RE" },
-  "Next.js":      { color: "#FFFFFF", icon: "NX" },
+  "Next.js":      { color: "#0F172A", icon: "NX" },
   "Custom Code":  { color: "#2563EB", icon: "</>" },
   "Wix":          { color: "#FAAD4D", icon: "WX" },
   "Webflow":      { color: "#4353FF", icon: "WF" },

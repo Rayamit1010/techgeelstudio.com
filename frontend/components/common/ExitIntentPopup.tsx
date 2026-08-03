@@ -194,7 +194,7 @@ export default function ExitIntentPopup() {
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.background = "rgba(15, 23, 42, 0.13)";
-              e.currentTarget.style.color = "#fff";
+              e.currentTarget.style.color = "#0F172A";
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.background = "rgba(15, 23, 42, 0.06)";
@@ -249,7 +249,7 @@ export default function ExitIntentPopup() {
                   fontSize: "1.65rem",
                   fontWeight: 800,
                   lineHeight: 1.2,
-                  color: "#fff",
+                  color: "#0F172A",
                   margin: "0 0 0.65rem",
                 }}
               >
@@ -315,7 +315,7 @@ export default function ExitIntentPopup() {
                       background: "rgba(15, 23, 42, 0.05)",
                       border: "1px solid rgba(15, 23, 42, 0.11)",
                       borderRadius: "10px",
-                      color: "#fff",
+                      color: "#0F172A",
                       fontSize: "0.875rem",
                       outline: "none",
                       transition: "border-color 0.2s",
@@ -352,7 +352,7 @@ export default function ExitIntentPopup() {
                       background: "rgba(15, 23, 42, 0.05)",
                       border: "1px solid rgba(15, 23, 42, 0.11)",
                       borderRadius: "10px",
-                      color: "#fff",
+                      color: "#0F172A",
                       fontSize: "0.875rem",
                       outline: "none",
                       transition: "border-color 0.2s",
@@ -388,7 +388,7 @@ export default function ExitIntentPopup() {
                       background: "rgba(15, 23, 42, 0.05)",
                       border: "1px solid rgba(15, 23, 42, 0.11)",
                       borderRadius: "10px",
-                      color: "#fff",
+                      color: "#0F172A",
                       fontSize: "0.875rem",
                       outline: "none",
                       transition: "border-color 0.2s",
@@ -422,7 +422,7 @@ export default function ExitIntentPopup() {
                       background: "rgba(15, 23, 42, 0.05)",
                       border: "1px solid rgba(15, 23, 42, 0.11)",
                       borderRadius: "10px",
-                      color: "#fff",
+                      color: "#0F172A",
                       fontSize: "0.875rem",
                       outline: "none",
                       transition: "border-color 0.2s",
@@ -504,7 +504,7 @@ export default function ExitIntentPopup() {
                   <path d="M9 12l2 2 4-4" stroke="#2563EB" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </div>
-              <h3 style={{ fontSize: "1.5rem", fontWeight: 800, color: "#fff", margin: 0 }}>Request Received! 🎉</h3>
+              <h3 style={{ fontSize: "1.5rem", fontWeight: 800, color: "#0F172A", margin: 0 }}>Request Received! 🎉</h3>
               <p style={{ fontSize: "0.875rem", color: "rgba(15, 23, 42, 0.62)", lineHeight: 1.6, margin: 0 }}>
                 Our expert will reach out to you within <strong>2 hours</strong> with
                 a personalised strategy for your business. Check your inbox!
