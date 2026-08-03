@@ -1,0 +1,62 @@
+/**
+ * history.js — persistent posting history over SFTP.
+ *
+ * Phase 11 (maintain history, never publish duplicate content) + Phase 12/13
+ * (store per-post metrics so the strategy can learn from winners). State lives in
+ * <social dir>/history.json on the server. Fails soft: if SFTP isn't configured
+ * or the fetch fails, the run continues without dedup rather than crashing.
+ */
+const { execFileSync } = require("child_process");
+const os = require("os");
+const fs = require("fs");
+const path = require("path");
+
+const PY = process.env.PYTHON_BIN || "python3";
+const STORE = path.join(__dirname, "store.py");
+const FILE = "history.json";
+const MAX = 120; // keep ~4 months of daily posts
+
+function sftpReady() {
+  return !!(process.env.SFTP_HOST && process.env.SFTP_USER && process.env.SFTP_PASS);
+}
+
+/** Load the history array from the server (empty on any problem). */
+function load() {
+  if (!sftpReady()) return [];
+  try {
+    const out = execFileSync(PY, [STORE, "get", FILE], { encoding: "utf8" });
+    if (!out.trim()) return [];
+    const j = JSON.parse(out);
+    return Array.isArray(j) ? j : [];
+  } catch (e) {
+    console.warn("[history] load failed — continuing without dedup:", e.message);
+    return [];
+  }
+}
+
+/** Persist the history array back to the server (trimmed to the last MAX). */
+function save(list) {
+  if (!sftpReady()) return;
+  try {
+    const json = JSON.stringify(list.slice(-MAX), null, 1);
+    const tmp = path.join(os.tmpdir(), "tgs-social-history.json");
+    fs.writeFileSync(tmp, json);
+    execFileSync(PY, [STORE, "put", FILE], { input: fs.readFileSync(tmp) });
+  } catch (e) {
+    console.warn("[history] save failed:", e.message);
+  }
+}
+
+/** The last n headlines/hooks, for the generator to avoid repeating. */
+function recentHeadlines(list, n = 40) {
+  return list.slice(-n).flatMap((e) => [e.headline, e.hook]).filter(Boolean);
+}
+
+/** Has this exact headline been posted before? (belt-and-suspenders dedup) */
+function seen(list, headline) {
+  const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const h = norm(headline);
+  return list.some((e) => norm(e.headline) === h);
+}
+
+module.exports = { load, save, recentHeadlines, seen, sftpReady };

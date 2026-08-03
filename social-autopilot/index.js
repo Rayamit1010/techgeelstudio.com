@@ -19,6 +19,8 @@ const fs = require("fs");
 const { getTodayTopic } = require("./topics");
 const { renderPost } = require("./render");
 const { resolveTargets, uploadImage, postFacebook, postInstagram, postThreads, postLinkedIn } = require("./publish");
+const history = require("./history");
+const insights = require("./insights");
 
 const DRY_RUN = process.env.DRY_RUN === "1";
 const SKIP_IG = process.env.SKIP_INSTAGRAM === "1";
@@ -40,8 +42,13 @@ function statusRow(name, id, err, link) {
 }
 
 (async () => {
-  // 1) Topic
-  const topic = await getTodayTopic();
+  // 0) Load posting history (Phase 11 dedup + Phase 12/13 learning) — fails soft.
+  const hist = history.load();
+  const avoid = history.recentHeadlines(hist, 40);
+  if (hist.length) log(`History: ${hist.length} prior posts (avoiding last ${avoid.length} headlines/hooks).`);
+
+  // 1) Topic — steered away from anything recently used.
+  const topic = await getTodayTopic(avoid);
   log(`Topic (${topic._source} · ${topic.pillar}):`, topic.headline, `[${topic.category}]`);
 
   // 2) Render creative
@@ -65,6 +72,16 @@ function statusRow(name, id, err, link) {
   if (!token) throw new Error("FB_TOKEN not set — cannot publish.");
   const targets = await resolveTargets(token, process.env.FB_PAGE_NAME || "techgeekstudio");
   log(`Page: ${targets.pageName} (${targets.pageId}) | IG: ${targets.igUserId || "none linked"}`);
+
+  // Phase 12: backfill engagement metrics on the most recent prior post (it's had
+  // ~24h to accrue). Stored on the history record so Phase 13 can rank winners.
+  try {
+    const prev = [...hist].reverse().find((e) => (e.fbId || e.igId) && !e.metrics);
+    if (prev) {
+      prev.metrics = await insights.collect(targets.pageToken, prev.fbId, prev.igId);
+      log(`Metrics backfilled for ${prev.date}: score=${prev.metrics.score}`);
+    }
+  } catch (e) { log("metrics backfill skipped:", e.message); }
 
   // 4) Host the image publicly
   const imageUrl = await uploadImage(localPath, `daily-${date}.jpg`);
@@ -115,6 +132,23 @@ function statusRow(name, id, err, link) {
   }
 
   const posted = results.facebook || results.instagram || results.threads || results.linkedin;
+
+  // Phase 11/13: record this post + persist history (dedup + learning). Only on
+  // success, so history stays a clean record of what actually went out.
+  if (posted) {
+    hist.push({
+      date,
+      pillar: topic.pillar || null,
+      category: topic.category || null,
+      headline: topic.headline,
+      hook: topic.hook || null,
+      fbId: results.facebook || null,
+      igId: results.instagram || null,
+      ts: new Date().toISOString(),
+    });
+    history.save(hist);
+    log(`History updated (${hist.length} posts).`);
+  }
 
   stepSummary(
     `## 📣 Daily Social Post — ${date}\n\n` +
