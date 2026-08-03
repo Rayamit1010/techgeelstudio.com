@@ -42,7 +42,7 @@ function statusRow(name, id, err, link) {
 (async () => {
   // 1) Topic
   const topic = await getTodayTopic();
-  log(`Topic (${topic._source}):`, topic.headline, `[${topic.category}]`);
+  log(`Topic (${topic._source} · ${topic.pillar}):`, topic.headline, `[${topic.category}]`);
 
   // 2) Render creative
   const date = new Date().toISOString().slice(0, 10);
@@ -73,7 +73,7 @@ function statusRow(name, id, err, link) {
   // 5) Publish — never let one network's failure block the other
   const results = {};
   try {
-    results.facebook = await postFacebook(targets, imageUrl, topic.fullCaption);
+    results.facebook = await postFacebook(targets, imageUrl, topic.captions?.facebook || topic.fullCaption);
     log("✅ Facebook:", `https://www.facebook.com/${results.facebook}`);
   } catch (e) {
     results.facebookError = e.message;
@@ -82,7 +82,7 @@ function statusRow(name, id, err, link) {
 
   if (!SKIP_IG && targets.igUserId) {
     try {
-      results.instagram = await postInstagram(targets, imageUrl, topic.fullCaption);
+      results.instagram = await postInstagram(targets, imageUrl, topic.captions?.instagram || topic.fullCaption);
       log("✅ Instagram:", results.instagram);
     } catch (e) {
       results.instagramError = e.message;

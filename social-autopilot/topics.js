@@ -15,6 +15,9 @@ const AI_MODEL = process.env.OPENROUTER_MODEL || "openai/gpt-4o-mini";
 const WA = "+91 93542 23369";
 const AUDIT = "techgeekstudio.com/free-audit";
 
+const { brandBrief } = require("./brand");
+const { pillarForToday } = require("./strategy");
+
 /* ---------------------------------------------------------------- trends --- */
 
 async function fetchIndiaTrends() {
@@ -35,34 +38,43 @@ async function fetchIndiaTrends() {
 
 /* -------------------------------------------------------------------- AI --- */
 
-async function generateWithAI(trends) {
+async function generateWithAI(trends, pillar, avoid = []) {
   if (!AI_KEY) return null;
   const today = new Date().toISOString().slice(0, 10);
   const trendLine = trends.length ? `Trending in India today: ${trends.join(", ")}.` : "";
+  const avoidLine = avoid.length
+    ? `Do NOT repeat these recent posts (pick a different angle/headline): ${avoid.slice(0, 12).map((h) => `"${h}"`).join(", ")}.\n\n`
+    : "";
 
   const system =
-    "You are the social media strategist for TechGeekStudio, an AI-powered digital " +
-    "marketing agency in Delhi, India serving small and medium Indian businesses. " +
-    "You write punchy, credible educational posts (never spammy) that build authority.";
+    "You are the senior social-media strategist and copywriter for this business. You write " +
+    "posts that sound like a sharp practitioner — build authority, teach something real, and " +
+    "never sound AI-generated.\n\n" +
+    brandBrief() + "\n\n" +
+    "HARD RULES: Never invent client names, testimonials, quotes, or specific result numbers " +
+    "beyond the proof listed above. Ban these clichés and anything like them: 'in today's " +
+    "fast-paced world', 'game-changer', 'unlock', 'unleash', 'elevate', 'dive in', 'leverage', " +
+    "'supercharge', 'revolutionize', 'in the digital age'. No clickbait, no hype, no emoji spam. " +
+    "Write plain, specific, human English an Indian SMB owner would actually read.";
 
   const user =
     `Today is ${today}. ${trendLine}\n\n` +
-    "Write ONE scroll-stopping Facebook + Instagram post that helps a busy Indian SMB " +
-    "owner grow. Pick a specific, useful angle from: SEO, local search / Google Maps, " +
-    "Google or Meta ads, web design & speed, AI agents & automation, content, social media, " +
-    "email, online reviews, WhatsApp, or conversion. Rotate the angle day to day and avoid " +
-    "generic advice or clichés. Only tie to the trending terms above if there's a natural " +
-    "marketing link.\n\n" +
-    "Voice: concrete, credible, no hype, no jargon. Lead the HEADLINE with a striking number " +
-    "or stat whenever it's natural (e.g. '73% of Buyers…', '3x More Leads…') — it makes the " +
-    "creative punchier; otherwise use a bold contrarian hook.\n\n" +
+    `TODAY'S CONTENT PILLAR: ${pillar.label}. ${pillar.directive}\n\n` +
+    avoidLine +
+    "Build the post around a specific, useful angle from the business's services. Only tie to " +
+    "the trending terms if there's a genuine marketing link.\n\n" +
+    "Structure every caption as: a scroll-stopping HOOK (first line) → a short value-driven BODY " +
+    "(concrete, plain, storytelling if it fits) → ONE clear CTA. Lead the HEADLINE with a real " +
+    "number/stat when it's natural.\n\n" +
     "Return STRICT JSON (no markdown), keys:\n" +
-    '  "category": 1-3 word pill label (e.g. "Local SEO", "AI Marketing", "Google Ads")\n' +
-    '  "headline": <= 46 chars, Title Case, NO emoji, punchy\n' +
-    '  "subtext":  <= 58 chars, one supporting line, NO emoji\n' +
-    '  "caption":  150-320 chars, 2-4 emoji, one concrete insight then a soft CTA, ' +
-    `ending with a free website audit at ${AUDIT} and WhatsApp ${WA}\n` +
-    '  "hashtags": 6-9 hashtags each starting with #, mixing niche + local (Delhi/India)';
+    '  "category":  1-3 word pill label (e.g. "Local SEO", "AI Agents")\n' +
+    '  "headline":  <= 46 chars, Title Case, NO emoji (this goes on the image)\n' +
+    '  "subtext":   <= 58 chars, one supporting line, NO emoji\n' +
+    '  "hook":      the scroll-stopping first line (<= 90 chars)\n' +
+    '  "facebook":  full Facebook caption (hook + body + CTA), 150-320 chars, 2-3 emoji, NO hashtags\n' +
+    '  "instagram": full Instagram caption (hook + body + CTA), 150-400 chars, 2-4 emoji, NO hashtags\n' +
+    '  "hashtags":  { "primary": [3-4 broad niche tags], "niche": [4-6 specific tags], "local": [2-3 Delhi/India tags] }, each starting with #\n' +
+    '  "seo_keywords": [3-6 search phrases this post targets]';
 
   try {
     const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
@@ -91,11 +103,11 @@ async function generateWithAI(trends) {
     const raw = data?.choices?.[0]?.message?.content;
     if (!raw) return null;
     const obj = JSON.parse(raw);
-    if (!obj.headline || !obj.caption) return null;
-    obj.category = obj.category || "Digital Marketing";
+    if (!obj.headline || !(obj.facebook || obj.caption)) return null;
+    obj.category = obj.category || pillar.label || "Digital Marketing";
     obj.subtext = obj.subtext || "";
-    obj.hashtags = Array.isArray(obj.hashtags) ? obj.hashtags : [];
     obj._source = "ai";
+    obj._pillar = pillar.label;
     return obj;
   } catch (e) {
     console.warn("AI generation error:", e.message);
@@ -340,22 +352,49 @@ function fromBank() {
 
 /* ------------------------------------------------------------ assemble ----- */
 
-function buildCaption(t) {
-  let caption = (t.caption || "").trim();
-  const tags = (t.hashtags || []).join(" ").trim();
-  const hasCTA = /techgeekstudio\.com|free-?audit/i.test(caption);
-  if (!hasCTA) caption += `\n\n👉 Free audit: ${AUDIT}  📲 WhatsApp: ${WA}`;
-  if (tags && !caption.includes("#")) caption += `\n\n${tags}`;
-  else if (tags && caption.split("#").length < 3) caption += `\n\n${tags}`;
-  return caption;
+/** Unify the AI shape (facebook/instagram/hashtags{tiers}) and the bank shape
+ *  (caption/hashtags[]) into one structure. */
+function normalize(t) {
+  const fbText = String(t.facebook || t.caption || "").trim();
+  const igText = String(t.instagram || t.caption || fbText).trim();
+  let primary = [], niche = [], local = [];
+  if (Array.isArray(t.hashtags)) {
+    primary = t.hashtags;
+  } else if (t.hashtags && typeof t.hashtags === "object") {
+    primary = t.hashtags.primary || [];
+    niche = t.hashtags.niche || [];
+    local = t.hashtags.local || [];
+  }
+  const clean = (a) => [...new Set(a.filter(Boolean).map((s) => (String(s).startsWith("#") ? s : "#" + s)))];
+  return { fbText, igText, primary: clean(primary), niche: clean(niche), local: clean(local) };
 }
 
-async function getTodayTopic() {
+function withCTA(text) {
+  const hasCTA = /techgeekstudio\.com|free-?audit|wa\.me|whatsapp/i.test(text);
+  return hasCTA ? text : `${text}\n\n👉 Free audit: ${AUDIT}  📲 WhatsApp: ${WA}`;
+}
+
+/** Per-platform captions: FB gets a tight hashtag set, IG gets the full set. */
+function buildCaptions(t) {
+  const n = normalize(t);
+  const fbTags = [...n.primary, ...n.local].slice(0, 5).join(" ");
+  const igTags = [...n.primary, ...n.niche, ...n.local].slice(0, 15).join(" ");
+  return {
+    facebook: withCTA(n.fbText) + (fbTags ? `\n\n${fbTags}` : ""),
+    instagram: withCTA(n.igText) + (igTags ? `\n\n${igTags}` : ""),
+  };
+}
+
+/** @param {string[]} avoid  recent headlines to steer the AI away from (dedup). */
+async function getTodayTopic(avoid = []) {
+  const pillar = pillarForToday();
   const trends = await fetchIndiaTrends();
-  const ai = await generateWithAI(trends);
+  const ai = await generateWithAI(trends, pillar, avoid);
   const t = ai || fromBank();
+  t.pillar = pillar.label;
   t.trends = trends;
-  t.fullCaption = buildCaption(t);
+  t.captions = buildCaptions(t);
+  t.fullCaption = t.captions.facebook; // backwards-compatible default
   return t;
 }
 
@@ -363,9 +402,10 @@ module.exports = { getTodayTopic, fetchIndiaTrends, fromBank };
 
 if (require.main === module) {
   getTodayTopic().then((t) => {
-    console.log("source:", t._source);
+    console.log("source:", t._source, "| pillar:", t.pillar);
     console.log("trends:", t.trends);
     console.log(JSON.stringify({ category: t.category, headline: t.headline, subtext: t.subtext }, null, 2));
-    console.log("\n--- caption ---\n" + t.fullCaption);
+    console.log("\n--- FACEBOOK ---\n" + t.captions.facebook);
+    console.log("\n--- INSTAGRAM ---\n" + t.captions.instagram);
   });
 }
