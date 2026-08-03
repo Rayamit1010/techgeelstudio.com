@@ -13,7 +13,10 @@ HOST = os.environ["SFTP_HOST"]
 PORT = int(os.environ.get("SFTP_PORT", "65002"))
 USER = os.environ["SFTP_USER"]
 PW = os.environ["SFTP_PASS"]
-RDIR = os.environ.get("REMOTE_SOCIAL_DIR", "/home/u604181275/domains/techgeekstudio.com/public_html/social")
+# NOTE: the Hostinger SFTP user is chrooted to its home (/home/u604181275), so an
+# ABSOLUTE path like /home/u604181275/domains/.../social does NOT resolve over SFTP
+# and mkdir/put fail. Use the path RELATIVE to the SFTP home instead.
+RDIR = os.environ.get("REMOTE_SOCIAL_DIR", "domains/techgeekstudio.com/public_html/social")
 BASE = os.environ.get("PUBLIC_SOCIAL_BASE", "https://techgeekstudio.com/social").rstrip("/")
 
 local, name = sys.argv[1], sys.argv[2]

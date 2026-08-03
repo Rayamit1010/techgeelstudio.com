@@ -20,42 +20,45 @@ try {
 
 const W = 1080, H = 1080, M = 90;             // canvas + left/right margin
 const CW = W - M * 2;                          // content width (900)
-const INK = "#F4F5FF";                         // near-white text
-const MUTE = "#9BA0BF";                        // muted text
+const BG = "#0B1120";                          // deep navy base (matches brand)
+const INK = "#F1F5F9";                         // near-white text
+const MUTE = "#94A3B8";                        // slate muted text
 
-/* Three on-brand accent themes. accent = readable highlight on dark; ctaInk =
-   text color on the accent CTA; stat = big-number gradient stops; glowA/B/C =
-   atmospheric radial glows; deco = corner decoration. Rotated daily. */
+/* On-brand accent themes (light-enterprise blue family — no neon). accent =
+   readable highlight on the navy ground; ctaFill = CTA button colour; ctaInk =
+   text on the CTA; stat = big-number gradient stops; glowA/B/C = atmospheric
+   radial glows; deco = corner decoration. Rotated daily so the feed reads as a
+   designed series. */
 const THEMES = [
-  { // Editorial — mint
-    accent: "#0AFF9D", ctaInk: "#04120C",
-    stat: ["#FFFFFF", "#CFF9E8", "#0AFF9D"],
-    glowA: { cx: "86%", cy: "10%", r: "60%", c: "#7B2FFF", o: 0.55 },
-    glowB: { cx: "6%", cy: "96%", r: "52%", c: "#0AFF9D", o: 0.26 },
-    glowC: { cx: "100%", cy: "64%", r: "34%", c: "#FF3CAC", o: 0.16 },
+  { // Blue
+    accent: "#60A5FA", ctaFill: "#2563EB", ctaInk: "#FFFFFF",
+    stat: ["#FFFFFF", "#BFDBFE", "#3B82F6"],
+    glowA: { cx: "86%", cy: "10%", r: "60%", c: "#2563EB", o: 0.50 },
+    glowB: { cx: "6%", cy: "96%", r: "52%", c: "#4338CA", o: 0.30 },
+    glowC: { cx: "100%", cy: "64%", r: "34%", c: "#7C3AED", o: 0.16 },
     deco:
       `<circle cx="905" cy="150" r="360" fill="none" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1.5"/>` +
       `<circle cx="905" cy="150" r="250" fill="none" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1.5"/>`,
   },
-  { // Bold — pink
-    accent: "#FF3CAC", ctaInk: "#1A0410",
-    stat: ["#FFFFFF", "#FFD9EC", "#FF3CAC"],
-    glowA: { cx: "88%", cy: "8%", r: "58%", c: "#FF3CAC", o: 0.42 },
-    glowB: { cx: "4%", cy: "98%", r: "54%", c: "#7B2FFF", o: 0.30 },
-    glowC: { cx: "98%", cy: "70%", r: "32%", c: "#0AFF9D", o: 0.14 },
+  { // Indigo
+    accent: "#818CF8", ctaFill: "#4338CA", ctaInk: "#FFFFFF",
+    stat: ["#FFFFFF", "#C7D2FE", "#6366F1"],
+    glowA: { cx: "88%", cy: "8%", r: "58%", c: "#4338CA", o: 0.48 },
+    glowB: { cx: "4%", cy: "98%", r: "54%", c: "#2563EB", o: 0.30 },
+    glowC: { cx: "98%", cy: "70%", r: "32%", c: "#7C3AED", o: 0.16 },
     deco:
-      `<line x1="742" y1="0" x2="1080" y2="330" stroke="#FF3CAC" stroke-opacity="0.20" stroke-width="2"/>` +
+      `<line x1="742" y1="0" x2="1080" y2="330" stroke="#818CF8" stroke-opacity="0.22" stroke-width="2"/>` +
       `<line x1="852" y1="0" x2="1080" y2="228" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1.5"/>`,
   },
-  { // Spotlight — violet
-    accent: "#A78BFA", ctaInk: "#12061F",
-    stat: ["#FFFFFF", "#E5DBFF", "#A78BFA"],
-    glowA: { cx: "84%", cy: "12%", r: "62%", c: "#7B2FFF", o: 0.58 },
-    glowB: { cx: "8%", cy: "94%", r: "50%", c: "#0AFF9D", o: 0.20 },
-    glowC: { cx: "100%", cy: "56%", r: "34%", c: "#FF3CAC", o: 0.14 },
+  { // Violet
+    accent: "#A78BFA", ctaFill: "#7C3AED", ctaInk: "#FFFFFF",
+    stat: ["#FFFFFF", "#DDD6FE", "#8B5CF6"],
+    glowA: { cx: "84%", cy: "12%", r: "62%", c: "#7C3AED", o: 0.50 },
+    glowB: { cx: "8%", cy: "94%", r: "50%", c: "#2563EB", o: 0.26 },
+    glowC: { cx: "100%", cy: "56%", r: "34%", c: "#4338CA", o: 0.18 },
     deco:
       `<circle cx="130" cy="1015" r="430" fill="none" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1.5"/>` +
-      `<circle cx="958" cy="122" r="150" fill="none" stroke="#A78BFA" stroke-opacity="0.16" stroke-width="2"/>`,
+      `<circle cx="958" cy="122" r="150" fill="none" stroke="#A78BFA" stroke-opacity="0.18" stroke-width="2"/>`,
   },
 ];
 
@@ -119,7 +122,7 @@ function glow(id, g) {
   return `<radialGradient id="${id}" cx="${g.cx}" cy="${g.cy}" r="${g.r}">` +
     `<stop offset="0%" stop-color="${g.c}" stop-opacity="${g.o}"/>` +
     `<stop offset="55%" stop-color="${g.c}" stop-opacity="${(g.o * 0.18).toFixed(3)}"/>` +
-    `<stop offset="100%" stop-color="#050510" stop-opacity="0"/></radialGradient>`;
+    `<stop offset="100%" stop-color="${BG}" stop-opacity="0"/></radialGradient>`;
 }
 
 /**
@@ -183,14 +186,21 @@ async function renderPost(t, outPath, themeIndex) {
       <stop offset="0%" stop-color="${th.stat[0]}"/><stop offset="55%" stop-color="${th.stat[1]}"/><stop offset="100%" stop-color="${th.stat[2]}"/>
     </linearGradient>
     <linearGradient id="mono" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0AFF9D"/><stop offset="100%" stop-color="#7B2FFF"/>
+      <stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#7C3AED"/>
     </linearGradient>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0%" stop-color="#0E1730"/><stop offset="55%" stop-color="${BG}"/><stop offset="100%" stop-color="#080D18"/>
+    </linearGradient>
+    <pattern id="dots" width="38" height="38" patternUnits="userSpaceOnUse">
+      <circle cx="1.6" cy="1.6" r="1.6" fill="#FFFFFF" fill-opacity="0.045"/>
+    </pattern>
     <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" result="n"/>
       <feColorMatrix in="n" type="saturate" values="0"/>
       <feComponentTransfer><feFuncA type="linear" slope="0.055"/></feComponentTransfer></filter>
   </defs>
 
-  <rect width="${W}" height="${H}" fill="#050510"/>
+  <rect width="${W}" height="${H}" fill="url(#bgGrad)"/>
+  <rect width="${W}" height="${H}" fill="url(#dots)"/>
   ${th.deco}
   <rect width="${W}" height="${H}" fill="url(#gA)"/>
   <rect width="${W}" height="${H}" fill="url(#gB)"/>
@@ -220,7 +230,7 @@ async function renderPost(t, outPath, themeIndex) {
   <line x1="${M}" y1="912" x2="${W - M}" y2="912" stroke="#FFFFFF" stroke-opacity="0.11" stroke-width="1"/>
   <text x="${M}" y="972" class="sb" font-size="25" fill="${INK}">techgeekstudio.com</text>
   <text x="${M}" y="1000" class="md" font-size="16" letter-spacing="0.5" fill="${MUTE}">Free Website &amp; SEO Audit · 24-Hour Delivery</text>
-  <rect x="${ctaX}" y="946" width="${ctaW}" height="60" rx="30" fill="${accent}"/>
+  <rect x="${ctaX}" y="946" width="${ctaW}" height="60" rx="30" fill="${th.ctaFill}"/>
   <text x="${ctaX + ctaW / 2}" y="984" class="sb" font-size="23" text-anchor="middle" fill="${th.ctaInk}">${esc(cta)}</text>
 </svg>`;
 
