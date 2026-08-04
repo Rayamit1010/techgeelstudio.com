@@ -151,4 +151,17 @@ return [
         'capi_token' => env('META_CAPI_TOKEN'),
     ],
 
+    // =============================================
+    // INDEXNOW — instant "I just published" notification to Bing, Yandex,
+    // Naver and Seznam (one submission is shared between them). Free and
+    // self-serve: no account or OAuth, the only requirement is that the key
+    // is also readable at https://<host>/<key>.txt — that file lives in
+    // frontend/public/ so it ships with the static export.
+    // NOTE: Google has no equivalent ping (its sitemap ping was retired in
+    // 2023); Google discovery relies on the sitemap + Search Console.
+    // =============================================
+    'indexnow' => [
+        'key' => env('INDEXNOW_KEY'),
+    ],
+
 ];

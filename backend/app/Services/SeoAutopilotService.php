@@ -543,19 +543,15 @@ PROMPT;
             } catch (\Throwable $e) {
                 Log::warning("[SeoAutopilot] IndexNow ping failed: " . $e->getMessage());
             }
+        } else {
+            Log::warning('[SeoAutopilot] INDEXNOW_KEY not set — published post was not submitted for indexing.');
         }
 
-        // Google + Bing sitemap ping
-        foreach ([
-            'https://www.google.com/ping?sitemap=' . urlencode($sitemapUrl),
-            'https://www.bing.com/ping?sitemap=' . urlencode($sitemapUrl),
-        ] as $pingUrl) {
-            try {
-                \Illuminate\Support\Facades\Http::timeout(8)->get($pingUrl);
-            } catch (\Throwable) {
-                // non-fatal
-            }
-        }
+        // NOTE: the old Google/Bing "?ping?sitemap=" calls were removed. Google
+        // retired that endpoint in 2023 (it now 404s) and Bing deprecated its
+        // own in favour of IndexNow, so both were silently doing nothing.
+        // Google discovery is handled by the sitemap + Search Console instead.
+        unset($sitemapUrl);
     }
 
     private function runDailyOnPageCheck(int $userId): array
