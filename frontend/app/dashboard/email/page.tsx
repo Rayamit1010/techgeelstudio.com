@@ -178,13 +178,21 @@ function CampaignPanel({
   const canDispatch = ["draft", "scheduled"].includes(campaign.status);
   const [report, setReport] = useState<CampaignReport | null>(null);
 
+  // A report only exists once the campaign has actually sent. Derive that rather
+  // than clearing state inside the effect: a synchronous setState in an effect
+  // body triggers cascading renders (react-hooks/set-state-in-effect).
+  const hasReport = !!token && campaign.sent_count > 0;
+
   useEffect(() => {
-    if (!token || campaign.sent_count <= 0) { setReport(null); return; }
+    if (!hasReport) return;
+    let cancelled = false;
     fetch(`${backend}/api/dashboard/email/${campaign.id}/report`, { headers: { Authorization: `Bearer ${token}` } })
       .then(r => (r.ok ? r.json() : null))
-      .then(setReport)
-      .catch(() => setReport(null));
-  }, [campaign.id, campaign.sent_count, backend, token]);
+      .then(d => { if (!cancelled) setReport(d); })
+      .catch(() => { if (!cancelled) setReport(null); });
+    // Ignore an in-flight response if the user switches campaigns first.
+    return () => { cancelled = true; };
+  }, [campaign.id, campaign.sent_count, backend, token, hasReport]);
 
   return (
     <div className="em-detail card">
@@ -231,7 +239,7 @@ function CampaignPanel({
         </div>
 
         {/* Engagement report (once sent) */}
-        {report && (
+        {hasReport && report && (
           <div className="em-detail-section">
             <div className="em-detail-section-title">Engagement</div>
             <div className="em-metrics">
