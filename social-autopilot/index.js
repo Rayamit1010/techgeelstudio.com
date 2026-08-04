@@ -21,6 +21,8 @@ const { renderPost } = require("./render");
 const { resolveTargets, uploadImage, postFacebook, postInstagram, postThreads, postLinkedIn } = require("./publish");
 const history = require("./history");
 const insights = require("./insights");
+const { pillarForToday, dayNumber } = require("./strategy");
+const { fetchPromotableBlog, topicFromBlog } = require("./blog");
 
 const DRY_RUN = process.env.DRY_RUN === "1";
 const SKIP_IG = process.env.SKIP_INSTAGRAM === "1";
@@ -48,7 +50,20 @@ function statusRow(name, id, err, link) {
   if (hist.length) log(`History: ${hist.length} prior posts (avoiding last ${avoid.length} headlines/hooks).`);
 
   // 1) Topic — steered away from anything recently used.
-  const topic = await getTodayTopic(avoid);
+  // On alternating educational slots, promote a fresh blog post instead of a
+  // generic topic. The blog autopilot publishes daily but nothing pointed
+  // social traffic at it; alternating keeps the feed from becoming a link dump.
+  let topic = null;
+  const pillar = pillarForToday();
+  if (pillar.key === "educational" && dayNumber() % 2 === 0) {
+    const promoted = hist.map((e) => e.blogSlug).filter(Boolean);
+    const post = await fetchPromotableBlog(promoted);
+    if (post) {
+      topic = topicFromBlog(post);
+      log(`Promoting blog: ${post.slug}`);
+    }
+  }
+  if (!topic) topic = await getTodayTopic(avoid);
   log(`Topic (${topic._source} · ${topic.pillar}):`, topic.headline, `[${topic.category}]`);
 
   // 2) Render creative
@@ -142,6 +157,7 @@ function statusRow(name, id, err, link) {
       category: topic.category || null,
       headline: topic.headline,
       hook: topic.hook || null,
+      blogSlug: topic._blogSlug || null,   // so a post is only promoted once
       fbId: results.facebook || null,
       igId: results.instagram || null,
       ts: new Date().toISOString(),
