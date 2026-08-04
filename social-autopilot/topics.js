@@ -10,7 +10,11 @@
  */
 
 const AI_KEY = process.env.OPENROUTER_API_KEY || process.env.AI_KEY;
-const AI_MODEL = process.env.OPENROUTER_MODEL || "openai/gpt-4o-mini";
+// Default to a current, cheap, widely-available OpenRouter slug. Older pinned
+// names (e.g. anthropic/claude-3.5-sonnet) now 404 with "No endpoints found",
+// which silently drops every run back to the topic bank. Haiku is plenty for a
+// short social post and keeps the daily cost to a fraction of a cent.
+const AI_MODEL = process.env.OPENROUTER_MODEL || "anthropic/claude-haiku-4.5";
 
 const WA = "+91 93542 23369";
 const AUDIT = "techgeekstudio.com/free-audit";
@@ -38,6 +42,26 @@ async function fetchIndiaTrends() {
 
 /* -------------------------------------------------------------------- AI --- */
 
+/* Last line of defence against fabricated proof. Prompts get ignored; this does
+   not. If generated copy claims a client outcome we have never published, the
+   post is rejected and the run falls back to the curated (honest) topic bank.
+   Illustrative scenarios are fine — invented results are not. */
+const FABRICATED_PROOF = [
+  /\b(one|a|our|this|another)\s+(client|customer|brand|business|company)\s+(saw|got|had|went|grew|gained|achieved|reported|reduced|cut|dropped|increased|boosted)/i,
+  /\bwe\s+(helped|grew|scaled|took|boosted|doubled|tripled)\b/i,
+  /\bclients?\s+(saw|see|report|average|typically|achieved)\b/i,
+  /\b\d[\d,.]*\s*(x|%)\s*(more|increase|growth|roi|roas|lift|drop|reduction|fewer|less|higher|lower)/i,
+  /\b(increase|growth|roi|roas|lift|drop|reduction)\s+of\s+\d/i,
+  /\bfrom\s+\d[\d,.]*\s*(hours?|hrs?|days?|minutes?|mins?|%|x)?\s+to\s+\d/i,
+  /\btestimonial\b/i,
+];
+
+function claimsFabricatedProof(obj) {
+  const text = [obj.headline, obj.subtext, obj.hook, obj.facebook, obj.instagram, obj.caption]
+    .filter(Boolean).join("  ");
+  return FABRICATED_PROOF.find((re) => re.test(text)) || null;
+}
+
 async function generateWithAI(trends, pillar, avoid = []) {
   if (!AI_KEY) return null;
   const today = new Date().toISOString().slice(0, 10);
@@ -51,8 +75,12 @@ async function generateWithAI(trends, pillar, avoid = []) {
     "posts that sound like a sharp practitioner — build authority, teach something real, and " +
     "never sound AI-generated.\n\n" +
     brandBrief() + "\n\n" +
-    "HARD RULES: Never invent client names, testimonials, quotes, or specific result numbers " +
-    "beyond the proof listed above. Ban these clichés and anything like them: 'in today's " +
+    "HARD RULES — NON-NEGOTIABLE: Never invent client names, testimonials, quotes, case studies, " +
+    "or ANY client result. Do not write things like 'one client saw X', 'we helped a brand grow " +
+    "Y%', 'our clients average Z' — we have NOT published those numbers and stating them is a " +
+    "legal and trust risk. Teach from principle and industry knowledge instead of claimed results. " +
+    "The ONLY facts about this business you may state are the proof listed above. " +
+    "Ban these clichés and anything like them: 'in today's " +
     "fast-paced world', 'game-changer', 'unlock', 'unleash', 'elevate', 'dive in', 'leverage', " +
     "'supercharge', 'revolutionize', 'in the digital age'. No clickbait, no hype, no emoji spam. " +
     "Write plain, specific, human English an Indian SMB owner would actually read.";
@@ -64,8 +92,8 @@ async function generateWithAI(trends, pillar, avoid = []) {
     "Build the post around a specific, useful angle from the business's services. Only tie to " +
     "the trending terms if there's a genuine marketing link.\n\n" +
     "Structure every caption as: a scroll-stopping HOOK (first line) → a short value-driven BODY " +
-    "(concrete, plain, storytelling if it fits) → ONE clear CTA. Lead the HEADLINE with a real " +
-    "number/stat when it's natural.\n\n" +
+    "(concrete, plain, storytelling if it fits) → ONE clear CTA. Illustrative scenarios are fine " +
+    "('a lead arrives at 11 PM'), but never present them as a real client outcome.\n\n" +
     "Return STRICT JSON (no markdown), keys:\n" +
     '  "category":  1-3 word pill label (e.g. "Local SEO", "AI Agents")\n' +
     '  "headline":  <= 46 chars, Title Case, NO emoji (this goes on the image)\n' +
@@ -87,6 +115,10 @@ async function generateWithAI(trends, pillar, avoid = []) {
       },
       body: JSON.stringify({
         model: AI_MODEL,
+        // Cap the reply. Without this OpenRouter reserves the model's full
+        // context (64k) and rejects the call with 402 "requires more credits"
+        // even when the actual answer is a few hundred tokens.
+        max_tokens: 900,
         temperature: 0.9,
         response_format: { type: "json_object" },
         messages: [
@@ -102,8 +134,20 @@ async function generateWithAI(trends, pillar, avoid = []) {
     const data = await res.json();
     const raw = data?.choices?.[0]?.message?.content;
     if (!raw) return null;
-    const obj = JSON.parse(raw);
+    // Models often ignore response_format and wrap the JSON in ```json fences,
+    // or add a line of prose around it. Strip fences and take the outermost
+    // object so a cosmetic wrapper never costs us the whole day's post.
+    const cleaned = String(raw).replace(/^\s*```(?:json)?\s*/i, "").replace(/\s*```\s*$/, "").trim();
+    const start = cleaned.indexOf("{");
+    const end = cleaned.lastIndexOf("}");
+    const jsonText = start !== -1 && end > start ? cleaned.slice(start, end + 1) : cleaned;
+    const obj = JSON.parse(jsonText);
     if (!obj.headline || !(obj.facebook || obj.caption)) return null;
+    const bad = claimsFabricatedProof(obj);
+    if (bad) {
+      console.warn("AI post rejected — claims an unpublished client result:", String(bad));
+      return null; // fall back to the curated bank rather than publish invented proof
+    }
     obj.category = obj.category || pillar.label || "Digital Marketing";
     obj.subtext = obj.subtext || "";
     obj._source = "ai";
