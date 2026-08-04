@@ -1,11 +1,19 @@
 /**
  * render.js — turn a topic into a professional 1080x1080 social creative.
  *
- * Design system: dark editorial layout, real Poppins typography (embedded, so it
- * renders identically locally and on CI — no system fonts), atmospheric glows +
- * fine grain for depth, and an automatic big-stat treatment when a headline leads
- * with a number. Three accent THEMES rotate by day so the feed reads as a designed
- * series, not one template on repeat. Exports JPEG (Instagram-ready).
+ * Design direction (Aug 2026) is grounded in what the best B2B marketing brands
+ * actually post (Semrush / HubSpot / Ahrefs), not in agency-template clichés:
+ *   - LIGHT ground + near-black bold type. Reads brighter in-feed than a dark
+ *     card and matches the rebranded techgeekstudio.com (light enterprise blue).
+ *   - ONE idea, stated plainly, in very large tight-tracked type.
+ *   - A structural device rather than empty space: three skimmable takeaway
+ *     rows, or a hero stat with a supporting bar. Structure is what makes these
+ *     posts saveable/shareable.
+ *   - Restrained chrome: small lockup, one accent, one CTA. No stock photos, no
+ *     phone numbers, no service lists — that's the low-end template look.
+ *
+ * Real Poppins is embedded (base64) so CI renders identically to local.
+ * Exports JPEG (Instagram-ready).
  */
 
 const fs = require("fs");
@@ -18,48 +26,23 @@ try {
   sharp = require("B:/Techgeekstudio/frontend/node_modules/sharp");
 }
 
-const W = 1080, H = 1080, M = 90;             // canvas + left/right margin
-const CW = W - M * 2;                          // content width (900)
-const BG = "#0B1120";                          // deep navy base (matches brand)
-const INK = "#F1F5F9";                         // near-white text
-const MUTE = "#94A3B8";                        // slate muted text
+const W = 1080, H = 1080, M = 88;              // canvas + side margin
+const CW = W - M * 2;                          // content width (904)
 
-/* On-brand accent themes (light-enterprise blue family — no neon). accent =
-   readable highlight on the navy ground; ctaFill = CTA button colour; ctaInk =
-   text on the CTA; stat = big-number gradient stops; glowA/B/C = atmospheric
-   radial glows; deco = corner decoration. Rotated daily so the feed reads as a
-   designed series. */
+/* Light palette, aligned to the site's tokens. */
+const BG      = "#FFFFFF";
+const BG_TINT = "#F1F5F9";                     // faint band behind the takeaways
+const INK     = "#0F172A";                     // headline
+const BODY    = "#475569";                     // supporting copy
+const MUTE    = "#94A3B8";                     // meta / labels
+const HAIR    = "#E2E8F0";                     // hairlines
+
+/* Accent rotates daily so the grid reads as a designed series, not one template.
+   All three are the brand's own blues/violet — no neon. */
 const THEMES = [
-  { // Blue
-    accent: "#60A5FA", ctaFill: "#2563EB", ctaInk: "#FFFFFF",
-    stat: ["#FFFFFF", "#BFDBFE", "#3B82F6"],
-    glowA: { cx: "86%", cy: "10%", r: "60%", c: "#2563EB", o: 0.50 },
-    glowB: { cx: "6%", cy: "96%", r: "52%", c: "#4338CA", o: 0.30 },
-    glowC: { cx: "100%", cy: "64%", r: "34%", c: "#7C3AED", o: 0.16 },
-    deco:
-      `<circle cx="905" cy="150" r="360" fill="none" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1.5"/>` +
-      `<circle cx="905" cy="150" r="250" fill="none" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1.5"/>`,
-  },
-  { // Indigo
-    accent: "#818CF8", ctaFill: "#4338CA", ctaInk: "#FFFFFF",
-    stat: ["#FFFFFF", "#C7D2FE", "#6366F1"],
-    glowA: { cx: "88%", cy: "8%", r: "58%", c: "#4338CA", o: 0.48 },
-    glowB: { cx: "4%", cy: "98%", r: "54%", c: "#2563EB", o: 0.30 },
-    glowC: { cx: "98%", cy: "70%", r: "32%", c: "#7C3AED", o: 0.16 },
-    deco:
-      `<line x1="742" y1="0" x2="1080" y2="330" stroke="#818CF8" stroke-opacity="0.22" stroke-width="2"/>` +
-      `<line x1="852" y1="0" x2="1080" y2="228" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1.5"/>`,
-  },
-  { // Violet
-    accent: "#A78BFA", ctaFill: "#7C3AED", ctaInk: "#FFFFFF",
-    stat: ["#FFFFFF", "#DDD6FE", "#8B5CF6"],
-    glowA: { cx: "84%", cy: "12%", r: "62%", c: "#7C3AED", o: 0.50 },
-    glowB: { cx: "8%", cy: "94%", r: "50%", c: "#2563EB", o: 0.26 },
-    glowC: { cx: "100%", cy: "56%", r: "34%", c: "#4338CA", o: 0.18 },
-    deco:
-      `<circle cx="130" cy="1015" r="430" fill="none" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1.5"/>` +
-      `<circle cx="958" cy="122" r="150" fill="none" stroke="#A78BFA" stroke-opacity="0.18" stroke-width="2"/>`,
-  },
+  { accent: "#2563EB", soft: "#EFF6FF" },      // blue
+  { accent: "#4338CA", soft: "#EEF2FF" },      // indigo
+  { accent: "#7C3AED", soft: "#F5F3FF" },      // violet
 ];
 
 /* ---- embed fonts once (distinct families so weight matching is unambiguous) -- */
@@ -101,11 +84,11 @@ function wrap(text, maxChars, maxLines) {
   return lines;
 }
 
-/** Render wrapped headline lines; last word of the last line gets the accent. */
+/** Headline lines in near-black; the final word takes the accent for emphasis. */
 function headline(lines, x, y0, fs, lh, accent) {
   return lines.map((line, i) => {
     const y = y0 + i * lh;
-    const common = `x="${x}" y="${y}" class="xb" font-size="${fs}" letter-spacing="-1"`;
+    const common = `x="${x}" y="${y}" class="xb" font-size="${fs}" letter-spacing="-1.5"`;
     if (i === lines.length - 1) {
       const words = line.split(" ");
       if (words.length > 1) {
@@ -118,120 +101,134 @@ function headline(lines, x, y0, fs, lh, accent) {
   }).join("\n  ");
 }
 
-function glow(id, g) {
-  return `<radialGradient id="${id}" cx="${g.cx}" cy="${g.cy}" r="${g.r}">` +
-    `<stop offset="0%" stop-color="${g.c}" stop-opacity="${g.o}"/>` +
-    `<stop offset="55%" stop-color="${g.c}" stop-opacity="${(g.o * 0.18).toFixed(3)}"/>` +
-    `<stop offset="100%" stop-color="${BG}" stop-opacity="0"/></radialGradient>`;
+/** Three numbered takeaway rows — the structural device that makes posts saveable. */
+function takeaways(points, yTop, accent, soft) {
+  const rowH = 96;
+  return points.slice(0, 3).map((p, i) => {
+    const y = yTop + i * rowH;
+    const text = String(p).replace(/\.$/, "");
+    return (
+      `<rect x="${M}" y="${y}" width="${CW}" height="72" rx="14" fill="${soft}"/>` +
+      `<rect x="${M + 18}" y="${y + 18}" width="36" height="36" rx="10" fill="${accent}"/>` +
+      `<text x="${M + 36}" y="${y + 43}" class="xb" font-size="20" text-anchor="middle" fill="#FFFFFF">${i + 1}</text>` +
+      `<text x="${M + 72}" y="${y + 45}" class="sb" font-size="27" fill="${INK}">${esc(text)}</text>`
+    );
+  }).join("\n  ");
 }
 
 /**
- * @param {object} t  { category, headline, subtext }
+ * @param {object} t  { category, headline, subtext, points? }
  * @param {string} outPath
- * @param {number} [themeIndex]  override theme (default: rotates by day)
+ * @param {number} [themeIndex]  override accent (default: rotates by day)
  */
 async function renderPost(t, outPath, themeIndex) {
   const th = THEMES[(themeIndex ?? Math.floor(Date.now() / 86400000)) % THEMES.length];
   const accent = th.accent;
   const category = (t.category || "Digital Marketing").toUpperCase();
 
-  // Detect a leading stat ("90%", "5", "3x", "$4.4T") for a hero-number layout.
-  const sm = String(t.headline || "").match(/^(\$?\d[\d,\.]*\s?(?:%|x|×|\+|k|m|bn?|t|hrs?|hours?|days?|min)?)\s+(.+)$/i);
+  // Detect a leading stat ("90%", "3x", "$4.4T") → hero-number layout.
+  const sm = String(t.headline || "").match(/^(\$?\d[\d,.]*\s?(?:%|x|×|\+|k|m|bn?|t|hrs?|hours?|days?|min)?)\s+(.+)$/i);
   const useStat = sm && sm[1].replace(/\s/g, "").length <= 6 && sm[2].length > 4;
 
+  const points = Array.isArray(t.points) ? t.points.filter(Boolean).slice(0, 3) : [];
+  const hasPoints = points.length === 3;
+
   let hero = "";
-  let subTop;
+  let cursor;                                   // y after the hero block
+
   if (useStat) {
     const stat = sm[1].trim();
     const rest = sm[2].trim();
-    let statFs = Math.floor(CW / (Math.max(1, stat.length) * 0.62));
-    statFs = Math.max(150, Math.min(268, statFs));
-    const statY = 388;
-    const restLines = wrap(rest, 20, 3);
+    let statFs = Math.floor(CW / (Math.max(1, stat.length) * 0.60));
+    statFs = Math.max(150, Math.min(240, statFs));
+    const statY = 400;
+    const restLines = wrap(rest, 22, 2);
     const rLongest = Math.max(1, ...restLines.map((l) => l.length));
-    let rFs = Math.max(48, Math.min(72, Math.floor(CW / (rLongest * 0.60))));
-    const rLh = Math.round(rFs * 1.04);
-    const restY0 = statY + 78;
+    const rFs = Math.max(44, Math.min(64, Math.floor(CW / (rLongest * 0.58))));
+    const rLh = Math.round(rFs * 1.08);
+    const restY0 = statY + 74;
     hero =
-      `<text x="${M}" y="${statY}" class="xb" font-size="${statFs}" letter-spacing="-4" fill="url(#statGrad)">${esc(stat)}</text>\n  ` +
-      headline(restLines, M, restY0, rFs, rLh, accent);
-    subTop = restY0 + (restLines.length - 1) * rLh + 74;
+      `<text x="${M}" y="${statY}" class="xb" font-size="${statFs}" letter-spacing="-6" fill="${accent}">${esc(stat)}</text>\n  ` +
+      headline(restLines, M, restY0, rFs, rLh, INK === INK ? accent : accent);
+    cursor = restY0 + (restLines.length - 1) * rLh + 56;
   } else {
-    const lines = wrap(t.headline || "", 16, 4);
+    // Statement layout — tighter when takeaways follow, larger when they don't.
+    const maxLines = hasPoints ? 3 : 4;
+    const lines = wrap(t.headline || "", hasPoints ? 17 : 16, maxLines);
     const longest = Math.max(1, ...lines.map((l) => l.length));
-    let fs = Math.max(54, Math.min(94, Math.floor(CW / (longest * 0.60))));
-    let lh = Math.round(fs * 1.05);
-    while (lines.length * lh > 470 && fs > 50) { fs -= 3; lh = Math.round(fs * 1.05); }
-    const y0 = 372;
+    let fs = Math.max(52, Math.min(hasPoints ? 82 : 94, Math.floor(CW / (longest * 0.58))));
+    let lh = Math.round(fs * 1.06);
+    const budget = hasPoints ? 300 : 460;
+    while (lines.length * lh > budget && fs > 46) { fs -= 3; lh = Math.round(fs * 1.06); }
+    // With takeaways the headline sits high and the rows fill the lower half.
+    // Without them, centre the block between the two rules so the card never
+    // ends up with a dead band under the type.
+    let y0 = 330;
+    if (!hasPoints) {
+      const subH = t.subtext ? 42 * wrap(t.subtext, 54, 2).length + 20 : 0;
+      const blockH = lines.length * lh + subH;
+      y0 = Math.round(180 + (928 - 180 - blockH) / 2 + fs * 0.78);
+    }
     hero = headline(lines, M, y0, fs, lh, accent);
-    subTop = y0 + (lines.length - 1) * lh + 76;
+    cursor = y0 + (lines.length - 1) * lh + 52;
   }
 
-  const subLines = wrap(t.subtext || "", 52, 2);
-  const sub = subLines
-    .map((l, i) => `<text x="${M}" y="${subTop + i * 46}" class="md" font-size="30" fill="${MUTE}">${esc(l)}</text>`)
-    .join("\n  ");
+  // Supporting line (skip when takeaways carry the detail and space is tight).
+  let sub = "";
+  if (t.subtext && (!hasPoints || !useStat)) {
+    const subLines = wrap(t.subtext, 54, 2);
+    sub = subLines
+      .map((l, i) => `<text x="${M}" y="${cursor + i * 42}" class="md" font-size="29" fill="${BODY}">${esc(l)}</text>`)
+      .join("\n  ");
+    cursor += (subLines.length - 1) * 42 + 62;
+  }
+
+  const rows = hasPoints ? takeaways(points, Math.max(cursor, 560), accent, th.soft) : "";
 
   const cta = "Get a Free Audit  →";
-  const ctaW = Math.round(cta.length * 14 + 60);
+  const ctaW = Math.round(cta.length * 13.5 + 56);
   const ctaX = W - M - ctaW;
 
   const svg = `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <style>${fontCss()}</style>
-    ${glow("gA", th.glowA)}
-    ${glow("gB", th.glowB)}
-    ${glow("gC", th.glowC)}
-    <linearGradient id="statGrad" x1="0" y1="0" x2="0.2" y2="1">
-      <stop offset="0%" stop-color="${th.stat[0]}"/><stop offset="55%" stop-color="${th.stat[1]}"/><stop offset="100%" stop-color="${th.stat[2]}"/>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="${accent}"/><stop offset="100%" stop-color="#7C3AED"/>
     </linearGradient>
-    <linearGradient id="mono" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#7C3AED"/>
-    </linearGradient>
-    <linearGradient id="bgGrad" x1="0" y1="0" x2="0.35" y2="1">
-      <stop offset="0%" stop-color="#0E1730"/><stop offset="55%" stop-color="${BG}"/><stop offset="100%" stop-color="#080D18"/>
-    </linearGradient>
-    <pattern id="dots" width="38" height="38" patternUnits="userSpaceOnUse">
-      <circle cx="1.6" cy="1.6" r="1.6" fill="#FFFFFF" fill-opacity="0.045"/>
+    <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.5" fill="${INK}" fill-opacity="0.05"/>
     </pattern>
-    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" result="n"/>
-      <feColorMatrix in="n" type="saturate" values="0"/>
-      <feComponentTransfer><feFuncA type="linear" slope="0.055"/></feComponentTransfer></filter>
   </defs>
 
-  <rect width="${W}" height="${H}" fill="url(#bgGrad)"/>
+  <rect width="${W}" height="${H}" fill="${BG}"/>
   <rect width="${W}" height="${H}" fill="url(#dots)"/>
-  ${th.deco}
-  <rect width="${W}" height="${H}" fill="url(#gA)"/>
-  <rect width="${W}" height="${H}" fill="url(#gB)"/>
-  <rect width="${W}" height="${H}" fill="url(#gC)"/>
-  <rect width="${W}" height="${H}" filter="url(#grain)"/>
+  <!-- accent rule: a single deliberate flourish -->
+  <rect x="0" y="0" width="10" height="${H}" fill="${accent}"/>
 
   <!-- brand lockup -->
-  <rect x="${M}" y="86" width="64" height="64" rx="17" fill="none" stroke="url(#mono)" stroke-width="3"/>
-  <text x="${M + 32}" y="129" class="xb" font-size="27" text-anchor="middle" fill="url(#mono)">TG</text>
-  <text x="${M + 82}" y="116" class="sb" font-size="27" fill="${INK}">TechGeekStudio</text>
-  <text x="${M + 83}" y="141" class="md" font-size="14.5" letter-spacing="3.2" fill="${MUTE}">AI-POWERED DIGITAL MARKETING</text>
+  <rect x="${M}" y="80" width="58" height="58" rx="15" fill="url(#mark)"/>
+  <text x="${M + 29}" y="118" class="xb" font-size="24" text-anchor="middle" fill="#FFFFFF">TG</text>
+  <text x="${M + 74}" y="108" class="sb" font-size="26" fill="${INK}">TechGeekStudio</text>
+  <text x="${M + 75}" y="132" class="md" font-size="13.5" letter-spacing="3" fill="${MUTE}">AI-POWERED DIGITAL MARKETING</text>
 
-  <!-- kicker -->
-  <text x="${W - M}" y="112" class="sb" font-size="19" letter-spacing="2.5" text-anchor="end" fill="${accent}">${esc(category)}</text>
-  <text x="${W - M}" y="140" class="md" font-size="14.5" letter-spacing="2.5" text-anchor="end" fill="${MUTE}">INSIGHT · TECHGEEKSTUDIO.COM</text>
+  <!-- category pill -->
+  <rect x="${W - M - (category.length * 12 + 40)}" y="88" width="${category.length * 12 + 40}" height="42" rx="21" fill="${th.soft}"/>
+  <text x="${W - M - (category.length * 12 + 40) / 2}" y="115" class="sb" font-size="17" letter-spacing="1.6" text-anchor="middle" fill="${accent}">${esc(category)}</text>
 
-  <!-- top divider -->
-  <line x1="${M}" y1="188" x2="${W - M}" y2="188" stroke="#FFFFFF" stroke-opacity="0.11" stroke-width="1"/>
+  <line x1="${M}" y1="180" x2="${W - M}" y2="180" stroke="${HAIR}" stroke-width="1.5"/>
 
-  <!-- hero -->
   ${hero}
 
-  <!-- subtext -->
   ${sub}
 
+  ${rows}
+
   <!-- footer -->
-  <line x1="${M}" y1="912" x2="${W - M}" y2="912" stroke="#FFFFFF" stroke-opacity="0.11" stroke-width="1"/>
-  <text x="${M}" y="972" class="sb" font-size="25" fill="${INK}">techgeekstudio.com</text>
-  <text x="${M}" y="1000" class="md" font-size="16" letter-spacing="0.5" fill="${MUTE}">Free Website &amp; SEO Audit · 24-Hour Delivery</text>
-  <rect x="${ctaX}" y="946" width="${ctaW}" height="60" rx="30" fill="${th.ctaFill}"/>
-  <text x="${ctaX + ctaW / 2}" y="984" class="sb" font-size="23" text-anchor="middle" fill="${th.ctaInk}">${esc(cta)}</text>
+  <line x1="${M}" y1="928" x2="${W - M}" y2="928" stroke="${HAIR}" stroke-width="1.5"/>
+  <text x="${M}" y="982" class="sb" font-size="25" fill="${INK}">techgeekstudio.com</text>
+  <text x="${M}" y="1010" class="md" font-size="16" letter-spacing="0.3" fill="${MUTE}">Free Website &amp; SEO Audit · 24-Hour Delivery</text>
+  <rect x="${ctaX}" y="956" width="${ctaW}" height="58" rx="29" fill="${accent}"/>
+  <text x="${ctaX + ctaW / 2}" y="993" class="sb" font-size="22" text-anchor="middle" fill="#FFFFFF">${esc(cta)}</text>
 </svg>`;
 
   await sharp(Buffer.from(svg)).jpeg({ quality: 92, chromaSubsampling: "4:4:4" }).toFile(outPath);
@@ -241,10 +238,15 @@ async function renderPost(t, outPath, themeIndex) {
 module.exports = { renderPost };
 
 if (require.main === module) {
-  const [category, headline, subtext, out, theme] = process.argv.slice(2);
+  const [category, headline, subtext, out, theme, pts] = process.argv.slice(2);
   renderPost(
-    { category: category || "Local SEO", headline: headline || "90% of Buyers Check Google Before They Call", subtext: subtext || "Is your business the one they find first?" },
+    {
+      category: category || "Local SEO",
+      headline: headline || "90% of Buyers Check Google Before They Call",
+      subtext: subtext || "Is your business the one they find first?",
+      points: pts ? pts.split("|") : undefined,
+    },
     out || "sample.jpg",
-    theme !== undefined ? Number(theme) : undefined
+    theme !== undefined && theme !== "" ? Number(theme) : undefined
   ).then((p) => console.log("rendered:", p));
 }

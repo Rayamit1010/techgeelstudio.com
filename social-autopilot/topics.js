@@ -99,6 +99,8 @@ async function generateWithAI(trends, pillar, avoid = []) {
     '  "headline":  <= 46 chars, Title Case, NO emoji (this goes on the image)\n' +
     '  "subtext":   <= 58 chars, one supporting line, NO emoji\n' +
     '  "hook":      the scroll-stopping first line (<= 90 chars)\n' +
+    '  "points":    EXACTLY 3 short takeaways for the image, each <= 38 chars, no emoji, no ' +
+    'trailing period, concrete and skimmable (e.g. "Reply in minutes, not days")\n' +
     '  "facebook":  full Facebook caption (hook + body + CTA), 150-320 chars, 2-3 emoji, NO hashtags\n' +
     '  "instagram": full Instagram caption (hook + body + CTA), 150-400 chars, 2-4 emoji, NO hashtags\n' +
     '  "hashtags":  { "primary": [3-4 broad niche tags], "niche": [4-6 specific tags], "local": [2-3 Delhi/India tags] }, each starting with #\n' +
