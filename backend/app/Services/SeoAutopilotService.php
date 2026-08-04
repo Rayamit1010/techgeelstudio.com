@@ -514,6 +514,29 @@ PROMPT;
             }
         }
 
+        // Weave the post into the internal link mesh — failure is non-fatal.
+        // Forward: link out to related posts + the service/tool page its topic
+        // implies. Backward: update a few older related posts to link to this
+        // one, so new content isn't an orphan at the bottom of the link graph.
+        try {
+            $linker = app(InternalLinkService::class);
+            $result = $linker->linkify($blog);
+            if (! empty($result['added'])) {
+                $blog->content = $result['content'];
+                $blog->saveQuietly();
+                Log::info("[SeoAutopilot] Added " . count($result['added']) . " internal links to '{$blog->slug}'.");
+            }
+            if ($blog->status === 'published') {
+                $back = $linker->addBacklinks($blog);
+                if ($back) {
+                    Log::info("[SeoAutopilot] Added backlinks from " . count($back) . " older posts to '{$blog->slug}'.");
+                }
+            }
+            $blog = $blog->fresh();
+        } catch (\Throwable $e) {
+            Log::warning("[SeoAutopilot] Internal linking skipped for '{$blog->slug}': " . $e->getMessage());
+        }
+
         // Ping search engines for fast indexing — failure is non-fatal
         if ($blog->status === 'published' && $blog->slug) {
             $this->pingSearchEngines($blog->slug);
