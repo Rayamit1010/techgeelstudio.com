@@ -163,9 +163,49 @@ class InternalLinkService
         $content = (string) $blog->content;
         $added   = [];
 
-        // 1) Commercial pages first — these carry the conversion value.
+        // 1) Commercial pages — RANKED BY TOPICAL RELEVANCE, not array order.
+        // A phrase appearing in the title/target keyword means the post is
+        // actually about that service; a passing mention in the body is weak.
+        // Without this an app-development post links to PPC and Local SEO
+        // simply because those words appear in a boilerplate paragraph.
+        $subject = $this->norm($blog->title . ' ' . ($blog->target_keyword ?? ''));
+        $ranked  = [];
         foreach (self::MONEY_PAGES as $url => $phrases) {
-            if (count($added) >= 2) break;               // at most 2 money links
+            $best = 0;
+            foreach ($phrases as $phrase) {
+                $p = $this->norm($phrase);
+                if ($p !== '' && str_contains($subject, $p)) {
+                    $best = max($best, 10 + mb_strlen($p));   // longer match = more specific
+                } elseif (stripos($content, $phrase) !== false) {
+                    $best = max($best, 1);
+                }
+            }
+            if ($best > 0) {
+                $ranked[$url] = $best;
+            }
+        }
+        arsort($ranked);
+
+        // Count commercial links ALREADY in the body toward the cap. Without
+        // this the cap only limits links added in the current pass, so every
+        // re-run would bolt another weak money link on and they'd accumulate.
+        $existingMoney = 0;
+        foreach (array_keys(self::MONEY_PAGES) as $mUrl) {
+            if (str_contains($content, "]({$mUrl})")) {
+                $existingMoney++;
+            }
+        }
+
+        foreach ($ranked as $url => $rank) {
+            if ($existingMoney + count($added) >= 2) break;   // at most 2 money links total
+            // The SECOND commercial link must be genuinely on-topic (matched in
+            // the title/keyword, score >= 10). Otherwise a passing body mention
+            // would bolt the same "paid ads -> /services/ppc/" onto every post,
+            // which is both irrelevant and an obvious automated footprint.
+            if (($existingMoney + count($added)) >= 1 && $rank < 10) break;
+            // Try the most specific phrase first so the anchor reads naturally.
+            $phrases = self::MONEY_PAGES[$url];
+            usort($phrases, fn ($a, $b) => mb_strlen($b) <=> mb_strlen($a));
             foreach ($phrases as $phrase) {
                 $next = $this->injectLink($content, $phrase, $url);
                 if ($next !== null) {
@@ -191,6 +231,47 @@ class InternalLinkService
         }
 
         return ['content' => $content, 'added' => $added];
+    }
+
+    /** Marker so the related block is only ever added/replaced, never duplicated. */
+    private const RELATED_HEADING = '## Related reading';
+
+    /**
+     * Append a "Related reading" list of the most related posts.
+     *
+     * Inline linking only fires when one post happens to contain another's
+     * exact title, which is rare — so on its own it produces almost no
+     * post-to-post links and no topic clusters. This guarantees every article
+     * connects to its cluster siblings, which is what actually signals topical
+     * authority. Idempotent: an existing block is replaced, not stacked.
+     *
+     * Returns ['content' => string, 'added' => array].
+     */
+    public function appendRelatedSection(Blog $blog, int $count = 3): array
+    {
+        $related = $this->relatedTo($blog, $count);
+        if ($related->isEmpty()) {
+            return ['content' => (string) $blog->content, 'added' => []];
+        }
+
+        // Strip a previously generated block so re-runs stay clean.
+        $content = preg_replace(
+            '/\n*' . preg_quote(self::RELATED_HEADING, '/') . '.*$/s',
+            '',
+            (string) $blog->content
+        );
+
+        $lines = [];
+        foreach ($related as $rel) {
+            $lines[] = '- [' . trim((string) $rel->title) . '](/blog/' . $rel->slug . '/)';
+        }
+
+        $content = rtrim($content) . "\n\n" . self::RELATED_HEADING . "\n\n" . implode("\n", $lines) . "\n";
+
+        return [
+            'content' => $content,
+            'added'   => $related->map(fn ($r) => ['url' => '/blog/' . $r->slug . '/', 'anchor' => $r->title, 'type' => 'related'])->all(),
+        ];
     }
 
     /**

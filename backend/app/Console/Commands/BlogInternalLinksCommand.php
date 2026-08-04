@@ -22,7 +22,8 @@ class BlogInternalLinksCommand extends Command
     protected $signature = 'blog:internal-links
         {--dry-run : Show what would change without saving}
         {--limit=0 : Only process the first N posts (0 = all)}
-        {--max=6 : Maximum links to add per post}';
+        {--max=6 : Maximum links to add per post}
+        {--related=3 : Append a "Related reading" block with N posts (0 to skip)}';
 
     protected $description = 'Add contextual internal links across published blog posts';
 
@@ -48,9 +49,22 @@ class BlogInternalLinksCommand extends Command
         $totalLinks = 0;
         $changed    = 0;
 
+        $relatedCount = (int) $this->option('related');
+
         foreach ($posts as $post) {
             $result = $linker->linkify($post, $max);
             $added  = $result['added'];
+
+            // Related-reading block builds the topic cluster. Run it on the
+            // already-linkified content so both edits land in one save.
+            if ($relatedCount > 0) {
+                $post->content = $result['content'];
+                $rel = $linker->appendRelatedSection($post, $relatedCount);
+                if (! empty($rel['added'])) {
+                    $result['content'] = $rel['content'];
+                    $added = array_merge($added, $rel['added']);
+                }
+            }
 
             if (empty($added)) {
                 continue;

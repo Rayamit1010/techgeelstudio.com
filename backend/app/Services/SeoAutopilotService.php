@@ -521,10 +521,15 @@ PROMPT;
         try {
             $linker = app(InternalLinkService::class);
             $result = $linker->linkify($blog);
-            if (! empty($result['added'])) {
-                $blog->content = $result['content'];
+            $blog->content = $result['content'];
+            // Related-reading block: guarantees the post joins its topic
+            // cluster even when no inline anchor happens to match.
+            $rel = $linker->appendRelatedSection($blog);
+            $count = count($result['added']) + count($rel['added']);
+            if ($count > 0) {
+                $blog->content = $rel['content'] ?: $result['content'];
                 $blog->saveQuietly();
-                Log::info("[SeoAutopilot] Added " . count($result['added']) . " internal links to '{$blog->slug}'.");
+                Log::info("[SeoAutopilot] Added {$count} internal links to '{$blog->slug}'.");
             }
             if ($blog->status === 'published') {
                 $back = $linker->addBacklinks($blog);
