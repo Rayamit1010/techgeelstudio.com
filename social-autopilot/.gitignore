@@ -4,3 +4,5 @@ node_modules/
 sample.*
 _*.js
 __pycache__/
+logs/
+.env*
