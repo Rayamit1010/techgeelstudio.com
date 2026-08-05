@@ -9,6 +9,12 @@
  *      that rotates by date so posts never repeat within the same fortnight.
  */
 
+/* Provider selection. Gemini is preferred when a key is present: Google AI
+   Studio's free tier (1500 req/day) comfortably covers one post a day, whereas
+   the OpenRouter balance on this account ran dry and every run silently fell
+   back to the curated topic bank. OpenRouter stays as the fallback. */
+const GEMINI_KEY = process.env.GEMINI_API_KEY || process.env.GOOGLE_AI_API_KEY;
+const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.0-flash";
 const AI_KEY = process.env.OPENROUTER_API_KEY || process.env.AI_KEY;
 // Default to a current, cheap, widely-available OpenRouter slug. Older pinned
 // names (e.g. anthropic/claude-3.5-sonnet) now 404 with "No endpoints found",
@@ -63,7 +69,7 @@ function claimsFabricatedProof(obj) {
 }
 
 async function generateWithAI(trends, pillar, avoid = []) {
-  if (!AI_KEY) return null;
+  if (!GEMINI_KEY && !AI_KEY) return null;   // no provider configured → use the bank
   const today = new Date().toISOString().slice(0, 10);
   const trendLine = trends.length ? `Trending in India today: ${trends.join(", ")}.` : "";
   const avoidLine = avoid.length
@@ -107,34 +113,69 @@ async function generateWithAI(trends, pillar, avoid = []) {
     '  "seo_keywords": [3-6 search phrases this post targets]';
 
   try {
-    const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${AI_KEY}`,
-        "Content-Type": "application/json",
-        "HTTP-Referer": "https://techgeekstudio.com",
-        "X-Title": "TechGeekStudio Social Autopilot",
-      },
-      body: JSON.stringify({
-        model: AI_MODEL,
-        // Cap the reply. Without this OpenRouter reserves the model's full
-        // context (64k) and rejects the call with 402 "requires more credits"
-        // even when the actual answer is a few hundred tokens.
-        max_tokens: 900,
-        temperature: 0.9,
-        response_format: { type: "json_object" },
-        messages: [
-          { role: "system", content: system },
-          { role: "user", content: user },
-        ],
-      }),
-    });
-    if (!res.ok) {
-      console.warn("AI call failed:", res.status, (await res.text()).slice(0, 200));
-      return null;
+    let raw = null;
+
+    if (GEMINI_KEY) {
+      // Google AI Studio free tier — preferred, see the note by GEMINI_KEY.
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_KEY}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: system }] },
+            contents: [{ parts: [{ text: user }] }],
+            generationConfig: {
+              temperature: 0.9,
+              // gemini-flash-latest is a thinking model: reasoning tokens are
+              // billed against the output budget, so a 1200 cap truncated the
+              // JSON mid-string. Give generous headroom instead.
+              // (thinkingConfig is rejected as INVALID_ARGUMENT here.)
+              maxOutputTokens: 4000,
+              responseMimeType: "application/json",
+            },
+          }),
+        }
+      );
+      if (!res.ok) {
+        console.warn("Gemini call failed:", res.status, (await res.text()).slice(0, 200));
+      } else {
+        const data = await res.json();
+        raw = data?.candidates?.[0]?.content?.parts?.map((p) => p.text).join("") || null;
+      }
     }
-    const data = await res.json();
-    const raw = data?.choices?.[0]?.message?.content;
+
+    if (!raw && AI_KEY) {
+      const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${AI_KEY}`,
+          "Content-Type": "application/json",
+          "HTTP-Referer": "https://techgeekstudio.com",
+          "X-Title": "TechGeekStudio Social Autopilot",
+        },
+        body: JSON.stringify({
+          model: AI_MODEL,
+          // Cap the reply. Without this OpenRouter reserves the model's full
+          // context (64k) and rejects the call with 402 "requires more credits"
+          // even when the actual answer is a few hundred tokens.
+          max_tokens: 900,
+          temperature: 0.9,
+          response_format: { type: "json_object" },
+          messages: [
+            { role: "system", content: system },
+            { role: "user", content: user },
+          ],
+        }),
+      });
+      if (!res.ok) {
+        console.warn("AI call failed:", res.status, (await res.text()).slice(0, 200));
+        return null;
+      }
+      const data = await res.json();
+      raw = data?.choices?.[0]?.message?.content;
+    }
+
     if (!raw) return null;
     // Models often ignore response_format and wrap the JSON in ```json fences,
     // or add a line of prose around it. Strip fences and take the outermost
