@@ -46,6 +46,11 @@ jobs:
           LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
           LINKEDIN_ORG_ID: ${{ vars.LINKEDIN_ORG_ID }}
           PYTHON_BIN: python3
+          # Gemini is preferred (Google AI Studio free tier); OpenRouter is the
+          # fallback. Without these two lines the runner never sees the key and
+          # the agent silently falls back to the curated topic bank.
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-flash-latest' }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
           FB_PAGE_NAME: ${{ vars.FB_PAGE_NAME }}
