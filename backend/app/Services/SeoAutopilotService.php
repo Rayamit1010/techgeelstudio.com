@@ -544,6 +544,18 @@ PROMPT;
             }
         }
 
+        // Break up the wall of text with credited section images — non-fatal.
+        try {
+            $sec = app(BlogSectionImageService::class)->addToPost($blog);
+            if (! empty($sec['added'])) {
+                $blog->content = $sec['content'];
+                $blog->saveQuietly();
+                Log::info("[SeoAutopilot] Added " . count($sec['added']) . " section image(s) to '{$blog->slug}'.");
+            }
+        } catch (\Throwable $e) {
+            Log::warning("[SeoAutopilot] Section images skipped for '{$blog->slug}': " . $e->getMessage());
+        }
+
         // Weave the post into the internal link mesh — failure is non-fatal.
         // Forward: link out to related posts + the service/tool page its topic
         // implies. Backward: update a few older related posts to link to this
