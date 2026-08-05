@@ -77,7 +77,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       modifiedTime: post.updated_at,
     },
     twitter: { card: "summary_large_image", title, description, images: [image] },
-    alternates: { canonical: `https://techgeekstudio.com/blog/${slug}` },
+    // Honour an explicit canonical_url when the post is a near-duplicate that
+    // has been consolidated onto a pillar article; otherwise self-canonicalise.
+    // This was previously hardcoded to the post's own slug, which silently made
+    // the canonical_url column dead weight.
+    alternates: {
+      canonical: post.canonical_url
+        ? (post.canonical_url.startsWith("http")
+            ? post.canonical_url
+            : `https://techgeekstudio.com${post.canonical_url.startsWith("/") ? "" : "/"}${post.canonical_url}`)
+        : `https://techgeekstudio.com/blog/${slug}/`,
+    },
   };
 }
 

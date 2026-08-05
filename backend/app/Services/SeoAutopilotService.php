@@ -400,58 +400,6 @@ PROMPT;
     // DAILY HELPERS
     // =============================================
 
-    /**
-     * Words that carry no topical meaning here. "company"/"services"/"india"
-     * appear in nearly every keyword, so leaving them in makes everything look
-     * similar to everything else.
-     */
-    private const KEYWORD_STOPWORDS = [
-        'the','a','an','and','or','for','to','of','in','on','with','your','you','how','what','why',
-        'is','are','best','top','guide','complete','2026','2025','india','indian','vs','from','at',
-        'by','it','this','that','can','will','do','does','services','service','company','companies',
-    ];
-
-    /** Cities we deliberately target separately (see lib/location-data.ts). */
-    private const TARGET_CITIES = [
-        'mumbai','delhi','bangalore','bengaluru','hyderabad','chennai','kolkata','pune','ahmedabad',
-        'noida','gurgaon','gurugram','jaipur','dubai','london','singapore','sydney','toronto',
-        'frankfurt','york',
-    ];
-
-    /** Meaningful token set for a keyword. */
-    private function keywordTokens(string $keyword): array
-    {
-        $clean = strtolower(preg_replace('/[^a-z0-9\s]/i', ' ', $keyword));
-        $words = array_filter(preg_split('/\s+/', trim($clean)));
-        return array_values(array_unique(array_diff($words, self::KEYWORD_STOPWORDS)));
-    }
-
-    /**
-     * Jaccard similarity of two keywords' meaningful tokens.
-     *
-     * The old check was an exact string match, so "mobile app development
-     * company india" and "mobile app development company IN india" counted as
-     * different topics and both got a post. That is how the corpus ended up
-     * with a 27-post cluster all chasing one query — they cannibalise each
-     * other and none of them ranks well.
-     */
-    private function keywordSimilarity(string $a, string $b): float
-    {
-        $ta = $this->keywordTokens($a);
-        $tb = $this->keywordTokens($b);
-        if (! $ta || ! $tb) return 0.0;
-
-        // City-targeted pages are a deliberate strategy, not duplicates. Without
-        // this, "digital marketing agency india" vs "...mumbai" scores 0.75 and
-        // the guard would block legitimate local content.
-        $ca = array_values(array_intersect($ta, self::TARGET_CITIES));
-        $cb = array_values(array_intersect($tb, self::TARGET_CITIES));
-        if ($ca !== $cb) return 0.0;
-
-        $union = count(array_unique(array_merge($ta, $tb)));
-        return $union ? count(array_intersect($ta, $tb)) / $union : 0.0;
-    }
-
     private function selectKeywordsForDailyRun(int $userId, Collection $allKeywords, int $limit): array
     {
         $writtenKeywords = Blog::where('author_id', $userId)
@@ -467,7 +415,7 @@ PROMPT;
                 $candidate = strtolower(trim((string) $keyword->keyword));
                 foreach ($writtenKeywords as $existing) {
                     if ($candidate === $existing) return false;
-                    if ($this->keywordSimilarity($candidate, $existing) >= 0.6) {
+                    if (\App\Support\KeywordSimilarity::score($candidate, $existing) >= \App\Support\KeywordSimilarity::THRESHOLD) {
                         Log::info("[SeoAutopilot] Skipping '{$candidate}' — too similar to existing '{$existing}' (cannibalisation guard).");
                         return false;
                     }
@@ -512,7 +460,7 @@ PROMPT;
         $best = null;
         $bestScore = 0.0;
         foreach ($candidates as $blog) {
-            $score = $this->keywordSimilarity($needle, (string) $blog->target_keyword);
+            $score = \App\Support\KeywordSimilarity::score($needle, (string) $blog->target_keyword);
             if ($score > $bestScore) {
                 $bestScore = $score;
                 $best = $blog;
