@@ -13,11 +13,12 @@ import sys
 import paramiko
 
 HOST = os.environ["SFTP_HOST"]
-PORT = int(os.environ.get("SFTP_PORT", "65002"))
+PORT = int(os.environ.get("SFTP_PORT") or "65002")
 USER = os.environ["SFTP_USER"]
 PW = os.environ["SFTP_PASS"]
 # Path RELATIVE to the chrooted SFTP home (see upload_image.py note).
-RDIR = os.environ.get("REMOTE_SOCIAL_DIR", "domains/techgeekstudio.com/public_html/social")
+# See upload_image.py: an unset GitHub `vars.X` arrives as "", not missing.
+RDIR = os.environ.get("REMOTE_SOCIAL_DIR") or "domains/techgeekstudio.com/public_html/social"
 
 action = sys.argv[1]
 name = sys.argv[2]

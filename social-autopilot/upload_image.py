@@ -10,14 +10,18 @@ import sys
 import paramiko
 
 HOST = os.environ["SFTP_HOST"]
-PORT = int(os.environ.get("SFTP_PORT", "65002"))
+PORT = int(os.environ.get("SFTP_PORT") or "65002")
 USER = os.environ["SFTP_USER"]
 PW = os.environ["SFTP_PASS"]
 # NOTE: the Hostinger SFTP user is chrooted to its home (/home/u604181275), so an
 # ABSOLUTE path like /home/u604181275/domains/.../social does NOT resolve over SFTP
 # and mkdir/put fail. Use the path RELATIVE to the SFTP home instead.
-RDIR = os.environ.get("REMOTE_SOCIAL_DIR", "domains/techgeekstudio.com/public_html/social")
-BASE = os.environ.get("PUBLIC_SOCIAL_BASE", "https://techgeekstudio.com/social").rstrip("/")
+# NOTE: use `or`, not a get() default. GitHub Actions sets an *empty string*
+# for a `vars.X` that was never created, and get(k, default) only falls back
+# when the key is absent — so an unset repo variable produced RDIR="" and
+# sftp.stat("")/mkdir("") failed with ENOENT, killing the daily post.
+RDIR = os.environ.get("REMOTE_SOCIAL_DIR") or "domains/techgeekstudio.com/public_html/social"
+BASE = (os.environ.get("PUBLIC_SOCIAL_BASE") or "https://techgeekstudio.com/social").rstrip("/")
 
 local, name = sys.argv[1], sys.argv[2]
 
