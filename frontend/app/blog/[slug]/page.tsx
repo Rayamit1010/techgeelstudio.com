@@ -52,12 +52,22 @@ async function fetchPost(slug: string) {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  // For the SPA shell page, return generic metadata — the client will hydrate with real blog
+  // SPA shell. .htaccess serves this same file for any blog URL that wasn't
+  // pre-rendered at build time — i.e. every post published between deploys.
+  //
+  // It must NOT carry robots:noindex. It used to, which meant a freshly
+  // published article actively told crawlers "do not index me" until the next
+  // build pre-rendered it, and IndexNow pinged them straight at it. Google
+  // reported "Excluded by 'noindex' tag" for a brand-new post because of this.
+  //
+  // The shell URL itself is kept out of the index by a Disallow on
+  // /blog/_placeholder/ in robots.ts — that matches the requested path, so real
+  // article URLs served from this same file stay crawlable and indexable, and
+  // Google renders the client-fetched content.
   if (slug === "_placeholder") {
     return {
       title: "Loading Article...",
       description: "Loading the latest insights from TechGeekStudio.",
-      robots: { index: false, follow: true },
     };
   }
   const post = await fetchPost(slug);
