@@ -63,8 +63,21 @@ async function resolveTargets(token, pageNameMatch = "techgeekstudio") {
 /* --------------------------------------------------------------- SFTP ------ */
 
 async function uploadImage(localPath, remoteName) {
-  // Upload via Python/paramiko. The Node ssh2 client hangs on Hostinger's SSH
-  // key-exchange, so we shell out to a tiny paramiko script (creds via env).
+  // SERVER MODE: when this runs from the host's own cron, the web root is on
+  // the same filesystem — just copy the file into place. No SFTP hop (the exact
+  // step that broke the daily post), and no Python, which this host lacks
+  // (only 2.7 is installed).
+  const localDir = process.env.LOCAL_SOCIAL_DIR;
+  if (localDir) {
+    const fs = require("fs");
+    fs.mkdirSync(localDir, { recursive: true });
+    fs.copyFileSync(localPath, path.join(localDir, remoteName));
+    const base = (process.env.PUBLIC_SOCIAL_BASE || "https://techgeekstudio.com/social").replace(/\/+$/, "");
+    return `${base}/${remoteName}`;
+  }
+
+  // CI MODE: upload via Python/paramiko. The Node ssh2 client hangs on
+  // Hostinger's SSH key-exchange, so we shell out to a tiny paramiko script.
   const { execFileSync } = require("child_process");
   const py = process.env.PYTHON_BIN || "python3";
   const script = path.join(__dirname, "upload_image.py");

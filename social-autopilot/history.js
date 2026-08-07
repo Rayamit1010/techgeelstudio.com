@@ -20,8 +20,28 @@ function sftpReady() {
   return !!(process.env.SFTP_HOST && process.env.SFTP_USER && process.env.SFTP_PASS);
 }
 
+/** Local path when running on the host itself (server-cron mode). */
+function localFile() {
+  const dir = process.env.LOCAL_SOCIAL_DIR;
+  return dir ? path.join(dir, FILE) : null;
+}
+
 /** Load the history array from the server (empty on any problem). */
 function load() {
+  // SERVER MODE: read straight off disk. This host has no python3, so the
+  // paramiko path below can't run there.
+  const lf = localFile();
+  if (lf) {
+    try {
+      if (!fs.existsSync(lf)) return [];
+      const j = JSON.parse(fs.readFileSync(lf, "utf8") || "[]");
+      return Array.isArray(j) ? j : [];
+    } catch (e) {
+      console.warn("[history] local load failed — continuing without dedup:", e.message);
+      return [];
+    }
+  }
+
   if (!sftpReady()) return [];
   try {
     const out = execFileSync(PY, [STORE, "get", FILE], { encoding: "utf8" });
@@ -36,6 +56,17 @@ function load() {
 
 /** Persist the history array back to the server (trimmed to the last MAX). */
 function save(list) {
+  const lf = localFile();
+  if (lf) {
+    try {
+      fs.mkdirSync(path.dirname(lf), { recursive: true });
+      fs.writeFileSync(lf, JSON.stringify(list.slice(-MAX), null, 1));
+    } catch (e) {
+      console.warn("[history] local save failed:", e.message);
+    }
+    return;
+  }
+
   if (!sftpReady()) return;
   try {
     const json = JSON.stringify(list.slice(-MAX), null, 1);
