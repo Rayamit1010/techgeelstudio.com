@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Blog;
+use App\Support\KeywordSimilarity;
 use App\Models\Keyword;
 use App\Models\SeoAutopilotConfig;
 use App\Models\SeoAutopilotLog;
@@ -400,8 +401,75 @@ PROMPT;
     // DAILY HELPERS
     // =============================================
 
+    /**
+     * A keyword discovered by research rather than taken from the static table.
+     *
+     * The static list is what produced 27 posts chasing one query. Research asks
+     * what the competition is actually publishing, what's trending, and which of
+     * those we don't cover — then expands the winner with Google Autocomplete and
+     * targets the most specific commercial variant, because "best X services in
+     * india" is winnable where the bare head term is not.
+     *
+     * Fails soft: any problem returns null and the caller falls back to the
+     * existing keyword table, so a flaky feed can never cost us the day's post.
+     */
+    private function researchDrivenKeyword(int $userId): ?Keyword
+    {
+        try {
+            $best = app(TopicResearchService::class)->bestOpportunity();
+            if (! $best) return null;
+
+            $topic = $best['phrase'];
+
+            // Prefer a specific commercial variant of the researched topic.
+            $expanded = app(KeywordExpansionService::class)->expand($topic, false);
+            $candidates = array_merge($expanded['commercial'] ?? [], $expanded['long_tail'] ?? []);
+
+            $chosen = $topic;
+            foreach ($candidates as $c) {
+                if (str_word_count($c) >= 3 && str_word_count($c) <= 8) {
+                    $chosen = $c;
+                    break;
+                }
+            }
+
+            // Never resurrect something we already cover, even via a variant.
+            $existing = Blog::where('author_id', $userId)
+                ->whereNotNull('target_keyword')
+                ->pluck('target_keyword');
+            foreach ($existing as $k) {
+                if (KeywordSimilarity::score($chosen, (string) $k) >= KeywordSimilarity::THRESHOLD) {
+                    Log::info("[SeoAutopilot] Research topic '{$chosen}' already covered — falling back.");
+                    return null;
+                }
+            }
+
+            $keyword = Keyword::firstOrCreate(
+                ['user_id' => $userId, 'keyword' => $chosen],
+                ['status' => 'tracking'],
+            );
+
+            Log::info("[SeoAutopilot] Research-driven topic '{$chosen}' (from '{$topic}'; competitors: "
+                . implode(', ', $best['competitors']) . ').');
+
+            return $keyword;
+        } catch (\Throwable $e) {
+            Log::warning('[SeoAutopilot] Topic research skipped: ' . $e->getMessage());
+            return null;
+        }
+    }
+
     private function selectKeywordsForDailyRun(int $userId, Collection $allKeywords, int $limit): array
     {
+        // Research first — a corroborated, uncovered gap beats the static table.
+        if ($researched = $this->researchDrivenKeyword($userId)) {
+            return [
+                'mode'     => 'create',
+                'keywords' => collect([$researched])->take($limit),
+                'details'  => "Research-driven topic '{$researched->keyword}' — competitor-corroborated gap not covered by existing posts.",
+            ];
+        }
+
         $writtenKeywords = Blog::where('author_id', $userId)
             ->whereIn('status', ['published', 'ai_review', 'scheduled', 'draft'])
             ->whereNotNull('target_keyword')
@@ -415,7 +483,7 @@ PROMPT;
                 $candidate = strtolower(trim((string) $keyword->keyword));
                 foreach ($writtenKeywords as $existing) {
                     if ($candidate === $existing) return false;
-                    if (\App\Support\KeywordSimilarity::score($candidate, $existing) >= \App\Support\KeywordSimilarity::THRESHOLD) {
+                    if (KeywordSimilarity::score($candidate, $existing) >= KeywordSimilarity::THRESHOLD) {
                         Log::info("[SeoAutopilot] Skipping '{$candidate}' — too similar to existing '{$existing}' (cannibalisation guard).");
                         return false;
                     }
@@ -460,7 +528,7 @@ PROMPT;
         $best = null;
         $bestScore = 0.0;
         foreach ($candidates as $blog) {
-            $score = \App\Support\KeywordSimilarity::score($needle, (string) $blog->target_keyword);
+            $score = KeywordSimilarity::score($needle, (string) $blog->target_keyword);
             if ($score > $bestScore) {
                 $bestScore = $score;
                 $best = $blog;

@@ -186,9 +186,13 @@ class TopicResearchService
             $sources = array_keys($data['sources']);
             if (count($sources) < 2) continue;          // needs corroboration
 
+            // Coverage uses topicOverlap (geo-blind, containment-based), NOT
+            // score(). score() is geo-aware for cannibalisation, which made a
+            // bare "google ads" look uncovered simply because every post we own
+            // is city-qualified.
             $covered = false;
             foreach ($ourKeywords as $k) {
-                if (KeywordSimilarity::score($phrase, $k) >= KeywordSimilarity::THRESHOLD) {
+                if (KeywordSimilarity::topicOverlap($phrase, $k) >= 0.7) {
                     $covered = true;
                     break;
                 }

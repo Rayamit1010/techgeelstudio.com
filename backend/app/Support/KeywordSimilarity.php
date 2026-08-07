@@ -104,4 +104,28 @@ final class KeywordSimilarity
         return strtolower(trim($a)) === strtolower(trim($b))
             || self::score($a, $b) >= self::THRESHOLD;
     }
+
+    /**
+     * Subject overlap, IGNORING geography — "do we write about this at all?"
+     *
+     * Distinct from score(), which is deliberately geo-aware because
+     * "seo agency mumbai" and "seo agency delhi" are separate pages that must
+     * not be merged. For topic RESEARCH the opposite is true: every Google Ads
+     * post we own is city-qualified, so a geo-aware comparison scored a bare
+     * "google ads" at 0.0 against all of them and reported it as an uncovered
+     * gap — despite a shelf full of Google Ads content.
+     */
+    public static function topicOverlap(string $a, string $b): float
+    {
+        $ta = array_values(array_diff(self::tokens($a), self::TARGET_GEOS));
+        $tb = array_values(array_diff(self::tokens($b), self::TARGET_GEOS));
+        if (! $ta || ! $tb) return 0.0;
+
+        // Containment, not Jaccard: "google ads" is fully contained in
+        // "google ads management cost", which means the subject IS covered even
+        // though the longer phrase dilutes a symmetric overlap score.
+        $shared = count(array_intersect($ta, $tb));
+
+        return $shared / min(count($ta), count($tb));
+    }
 }
