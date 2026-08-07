@@ -171,31 +171,79 @@ PROMPT;
         $prompt = <<<PROMPT
 Write a complete, SEO-optimized blog article for the keyword: "{$keyword}"
 
+TARGET: beat the pages currently ranking. Measured across live competitor
+articles (WebFX, Semrush, Ahrefs): median ~2,700 words, 4-9 H2 sections with
+H3 subsections, 1-3 comparison tables, 4-19 lists, and an FAQ on most. Match or
+exceed that — thin content will not outrank them.
+
 REQUIREMENTS:
-- Minimum 2000 words
+- 2,500-3,500 words (longer only if the topic genuinely needs it)
 - H1 title that includes the keyword naturally
-- 6–8 H2 sections covering all important angles
-- 2–3 H3 subsections under key H2s
-- Include "{$keyword}" in the first 100 words, in one H2, and 3–4 times naturally throughout
-- Add 5–8 LSI/related keywords naturally
+- 7-9 H2 sections covering all important angles
+- 2-3 H3 subsections under the key H2s
+- AT LEAST ONE markdown comparison table (options, pricing tiers, before/after,
+  or approach-vs-approach) — competitors use these and they win featured snippets
+- Several bulleted or numbered lists — steps, checklists, mistakes
+- One "Common mistakes to avoid" H2
+- One short action checklist the reader can follow
+- Include "{$keyword}" in the first 100 words, in one H2, and 3-4 times naturally
+- Add 5-8 LSI/related keywords naturally
 - India-focused examples and pricing where relevant (₹ currency)
 - Include a "Common Questions" H2 section with 5 real questions and answers
 - Sound like a real expert who's opinionated and has lived experience
 - Use contractions (don't, you'll, it's), vary sentence length dramatically
 - Include specific numbers, timeframes, and actionable advice
+
+HONESTY RULE (non-negotiable): never invent client names, testimonials, case
+studies or results for this business. No "one client saw X%". Teach from
+industry knowledge and clearly-generic illustrative scenarios instead.
+
 - Tone: {$toneInstruction}
 - Year: {$year}
 
 OUTPUT: Return ONLY the complete article in markdown. No commentary, no preamble.
 PROMPT;
 
-        try {
-            $response = $this->ai->generate($prompt, $this->writerSystemForTone($tone), 4000);
-            if (strlen(trim($response)) > 500) {
-                return $response;
+        // Output length is stochastic: identical prompts produced 1,082 words on
+        // one run and 3,272 on the next. Thin drafts can't outrank a ~2,700-word
+        // competitor median, so keep the best of a few attempts rather than
+        // shipping whatever the first roll gives.
+        $minWords = 1800;
+        $best = '';
+        $bestWords = 0;
+
+        for ($attempt = 1; $attempt <= 3; $attempt++) {
+            try {
+                $attemptPrompt = $attempt === 1 ? $prompt : $prompt
+                    . "\n\nIMPORTANT: the previous draft was too short. Write the FULL depth this time — "
+                    . "every H2 needs several substantial paragraphs, concrete examples and specifics, "
+                    . "not a summary. Do not stop early.";
+
+                // 4000 was the original budget and truncated the body outright: a
+                // 2,500-word article is ~3,300 tokens, and on a thinking model
+                // (gemini-flash-latest) reasoning is billed from the same pool.
+                $response = trim($this->ai->generate($attemptPrompt, $this->writerSystemForTone($tone), 16000));
+                $words = str_word_count(strip_tags($response));
+
+                if ($words > $bestWords) {
+                    $best = $response;
+                    $bestWords = $words;
+                }
+
+                if ($words >= $minWords) {
+                    Log::info("Article body OK on attempt {$attempt} ({$words} words).");
+                    return $response;
+                }
+
+                Log::info("Article body attempt {$attempt} was thin ({$words} words) — retrying.");
+            } catch (\Throwable $e) {
+                Log::warning("Article body generation failed (attempt {$attempt}): " . $e->getMessage());
             }
-        } catch (\Throwable $e) {
-            Log::warning("Article body generation failed: " . $e->getMessage());
+        }
+
+        if (strlen($best) > 500) {
+            Log::warning("Article body never reached {$minWords} words; using best draft ({$bestWords} words).");
+            return $best;
         }
 
         // Fallback: generate a shorter but functional article
