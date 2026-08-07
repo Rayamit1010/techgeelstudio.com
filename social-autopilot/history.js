@@ -59,4 +59,20 @@ function seen(list, headline) {
   return list.some((e) => norm(e.headline) === h);
 }
 
-module.exports = { load, save, recentHeadlines, seen, sftpReady };
+/**
+ * Has a post already gone out for this UTC date?
+ *
+ * The workflow fires at several times because GitHub's scheduler is best-effort
+ * — observed 2-3 HOURS late on the contended :30 slot — so a single cron often
+ * missed the 11:00 IST target entirely. Multiple windows mean one of them lands
+ * near the target; this guard means only the first one actually posts.
+ *
+ * Fails OPEN: if history can't be read (SFTP down) it returns false, so the
+ * agent still posts rather than silently skipping the day.
+ */
+function postedToday(list, date = new Date()) {
+  const today = date.toISOString().slice(0, 10);
+  return list.some((e) => e && e.date === today && (e.fbId || e.igId));
+}
+
+module.exports = { load, save, recentHeadlines, seen, sftpReady, postedToday };

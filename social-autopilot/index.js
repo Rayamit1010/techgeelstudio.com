@@ -49,6 +49,15 @@ function statusRow(name, id, err, link) {
   const avoid = history.recentHeadlines(hist, 40);
   if (hist.length) log(`History: ${hist.length} prior posts (avoiding last ${avoid.length} headlines/hooks).`);
 
+  // The workflow fires in several windows because GitHub's scheduler runs
+  // best-effort (observed 2-3h late), so one of them lands near 11:00 IST.
+  // Whichever wins posts; the rest exit here so the page never gets duplicates.
+  if (!DRY_RUN && history.postedToday(hist)) {
+    log("Already posted today — exiting without publishing (duplicate guard).");
+    stepSummary("## ⏭️ Daily Social Post — skipped\n\nA post already went out today; this run exited without publishing.");
+    return;
+  }
+
   // 1) Topic — steered away from anything recently used.
   // On alternating educational slots, promote a fresh blog post instead of a
   // generic topic. The blog autopilot publishes daily but nothing pointed

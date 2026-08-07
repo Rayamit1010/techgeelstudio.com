@@ -4,7 +4,16 @@ name: Daily Social Post (FB + Instagram)
 # 05:30 UTC = 11:00 AM IST. Also runnable on demand (with a dry-run option).
 on:
   schedule:
-    - cron: "30 5 * * *"
+    # Target is 11:00 IST. GitHub's scheduler is best-effort and was observed
+    # firing the old single "30 5" slot 2-3 HOURS late — on-the-hour and
+    # on-the-half-hour crons are the most contended, so they queue the longest.
+    # Fire in several windows on odd minutes instead: whichever runs first
+    # posts, and index.js's postedToday() guard makes every later run a no-op,
+    # so the page still gets exactly one post a day.
+    - cron: "23 5 * * *"   # 10:53 IST
+    - cron: "47 5 * * *"   # 11:17 IST
+    - cron: "19 6 * * *"   # 11:49 IST
+    - cron: "41 7 * * *"   # 13:11 IST (last-resort catch-up)
   workflow_dispatch:
     inputs:
       dry_run:
