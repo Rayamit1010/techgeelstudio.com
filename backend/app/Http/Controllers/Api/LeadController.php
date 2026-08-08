@@ -82,6 +82,16 @@ class LeadController extends Controller
         try {
             $adminEmail = config('services.admin.email', 'hello@techgeekstudio.com');
             $ccEmail    = config('services.admin.cc_email');
+
+            // A lead is the whole point of the site, so never let it hinge on one
+            // mailbox existing. ADMIN_EMAIL is admin@, which may not be a real
+            // inbox; the SMTP account (MAIL_USERNAME / MAIL_FROM_ADDRESS)
+            // definitely is, since it authenticates the send. CC it as a
+            // guaranteed second copy whenever it differs from the primary.
+            $mailbox = config('mail.from.address') ?: config('mail.mailers.smtp.username');
+            if (! $ccEmail && $mailbox && strcasecmp($mailbox, $adminEmail) !== 0) {
+                $ccEmail = $mailbox;
+            }
             $service    = $lead->service_interest ? " [{$lead->service_interest}]" : '';
             $subject    = "New Lead: {$lead->name}{$service}";
 
@@ -98,8 +108,21 @@ class LeadController extends Controller
                 }
             );
         } catch (\Throwable $e) {
-            // Don't fail the request if email fails — log and continue
+            // Don't fail the request if email fails — the lead is already saved.
             \Illuminate\Support\Facades\Log::error('Lead email failed', ['error' => $e->getMessage()]);
+
+            // ...but don't let it fail SILENTLY either. A bounced notification
+            // looks exactly like "no leads" from the outside, so tag the record
+            // (same [tag:DATE] convention the agents use) to make it visible in
+            // the dashboard instead of only in a log nobody reads.
+            try {
+                $tag = '[notify-failed:' . now()->toDateString() . '] ' . mb_substr($e->getMessage(), 0, 140);
+                $lead->forceFill([
+                    'notes' => trim((string) $lead->notes . "\n" . $tag),
+                ])->saveQuietly();
+            } catch (\Throwable) {
+                // never let bookkeeping break the submission
+            }
         }
 
         // Lead-magnet downloaders get an instant welcome email that re-delivers the asset.

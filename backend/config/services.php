@@ -65,7 +65,9 @@ return [
 
     'admin' => [
         'email'    => env('ADMIN_EMAIL', 'hello@techgeekstudio.com'),
-        'cc_email' => env('LEAD_CC_EMAIL'),
+        // Accept either name: the config only ever read LEAD_CC_EMAIL while the
+        // .env defined ADMIN_CC_EMAIL, so the CC silently never applied.
+        'cc_email' => env('LEAD_CC_EMAIL', env('ADMIN_CC_EMAIL')),
     ],
 
     // =============================================
