@@ -12,12 +12,14 @@
  *   - Restrained chrome: small lockup, one accent, one CTA. No stock photos, no
  *     phone numbers, no service lists — that's the low-end template look.
  *
- * Real Poppins is embedded (base64) so CI renders identically to local.
+ * All copy is drawn as vector outlines from the bundled Poppins TTFs, so the
+ * output does not depend on any font being installed on the rendering host.
  * Exports JPEG (Instagram-ready).
  */
 
 const fs = require("fs");
 const path = require("path");
+const opentype = require("opentype.js");
 
 let sharp;
 try {
@@ -45,59 +47,195 @@ const THEMES = [
   { accent: "#7C3AED", soft: "#F5F3FF" },      // violet
 ];
 
-/* ---- embed fonts once (distinct families so weight matching is unambiguous) -- */
+/* ---- fonts as OUTLINES, not <text> -------------------------------------------
+ * sharp rasterises SVG through librsvg, which resolves fonts via system
+ * fontconfig and IGNORES @font-face — including base64 data: URIs. The previous
+ * version embedded Poppins that way and believed it was rendering Poppins; it
+ * never was. librsvg silently fell back to whatever fontconfig offered, so the
+ * creative rendered in a slab serif on this laptop and, on the server (which
+ * has almost no fonts installed), in .notdef boxes — every published post was
+ * a grid of tofu squares.
+ *
+ * Converting each string to a <path> removes font resolution from the pipeline
+ * entirely: the JPEG is now byte-identical whether it renders on a laptop, a
+ * GitHub runner, or Hostinger, and it is finally actually Poppins.
+ */
 const FDIR = path.join(__dirname, "fonts");
-const b64 = (f) => fs.readFileSync(path.join(FDIR, f)).toString("base64");
-let FONT_CSS = null;
-function fontCss() {
-  if (FONT_CSS) return FONT_CSS;
-  FONT_CSS = `
-    @font-face{font-family:'PopXB';font-weight:800;src:url('data:font/ttf;base64,${b64("Poppins-ExtraBold.ttf")}') format('truetype');}
-    @font-face{font-family:'PopSB';font-weight:800;src:url('data:font/ttf;base64,${b64("Poppins-SemiBold.ttf")}') format('truetype');}
-    @font-face{font-family:'PopMd';font-weight:800;src:url('data:font/ttf;base64,${b64("Poppins-Medium.ttf")}') format('truetype');}
-    .xb{font-family:'PopXB';font-weight:800;}
-    .sb{font-family:'PopSB';font-weight:800;}
-    .md{font-family:'PopMd';font-weight:800;}`;
-  return FONT_CSS;
+const loadFont = (f) => {
+  const buf = fs.readFileSync(path.join(FDIR, f));
+  return opentype.parse(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength));
+};
+const FONTS = {
+  xb: loadFont("Poppins-ExtraBold.ttf"),
+  sb: loadFont("Poppins-SemiBold.ttf"),
+  md: loadFont("Poppins-Medium.ttf"),
+};
+
+/**
+ * Serialise a glyph outline ourselves instead of using opentype's
+ * `toPathData()`. At certain accumulated pen positions that helper emits a
+ * literal "NaN" into a curve endpoint, and librsvg silently stops parsing the
+ * path at the first bad number — which truncated copy mid-word ("techgeekstudio.com"
+ * rendered as "tech"). The raw `commands` are always sound, so we format them.
+ */
+function pathToD(p) {
+  const n = (v) => {
+    if (!Number.isFinite(v)) throw new Error(`non-finite path coordinate: ${v}`);
+    return String(Math.round(v * 100) / 100);
+  };
+  let d = "";
+  for (const c of p.commands) {
+    switch (c.type) {
+      case "M": d += `M${n(c.x)} ${n(c.y)}`; break;
+      case "L": d += `L${n(c.x)} ${n(c.y)}`; break;
+      case "C": d += `C${n(c.x1)} ${n(c.y1)} ${n(c.x2)} ${n(c.y2)} ${n(c.x)} ${n(c.y)}`; break;
+      case "Q": d += `Q${n(c.x1)} ${n(c.y1)} ${n(c.x)} ${n(c.y)}`; break;
+      case "Z": d += "Z"; break;
+      default: break;
+    }
+  }
+  return d;
 }
 
-function esc(s) {
-  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+/** Characters the chosen face has no glyph for — these would render as tofu. */
+function missingGlyphs(key, text) {
+  const font = FONTS[key];
+  const out = [];
+  for (const ch of String(text)) {
+    if (ch === " ") continue;
+    const g = font.charToGlyph(ch);
+    if (!g || g.index === 0) out.push(ch);
+  }
+  return out;
 }
 
-/** Greedy word-wrap into <= maxLines lines of ~maxChars; overflow folds into last. */
-function wrap(text, maxChars, maxLines) {
+/**
+ * Make a string safe to draw. Poppins covers Latin, ₹/€/£, dashes and smart
+ * quotes, but has no emoji or dingbats — and AI-written social copy is full of
+ * them. Dropping a decorative character is much better than throwing away the
+ * whole day's post, so unsupported characters are removed here and the hard
+ * error in tp() stays purely as a backstop.
+ */
+const CHAR_FIX = { " ": " ", "✓": "", "✔": "", "✅": "", "→": "", "➜": "" };
+function clean(s) {
+  let out = String(s ?? "");
+  for (const [from, to] of Object.entries(CHAR_FIX)) out = out.split(from).join(to);
+  const font = FONTS.xb;                       // same charset across the family
+  out = [...out]
+    .filter((ch) => ch === " " || (font.charToGlyph(ch) || {}).index !== 0)
+    .join("");
+  return out.replace(/\s+/g, " ").trim();
+}
+
+/** Advance width of `text`, honouring kerning and SVG-style letter-spacing. */
+function measure(key, text, size, tracking = 0) {
+  const font = FONTS[key];
+  const scale = size / font.unitsPerEm;
+  const glyphs = font.stringToGlyphs(String(text));
+  let w = 0;
+  for (let i = 0; i < glyphs.length; i++) {
+    w += glyphs[i].advanceWidth * scale;
+    if (i < glyphs.length - 1) {
+      w += (font.getKerningValue(glyphs[i], glyphs[i + 1]) || 0) * scale;
+      w += tracking;
+    }
+  }
+  return w;
+}
+
+/**
+ * One <path> for a run of text. `x`/`y` keep <text> semantics (y = baseline),
+ * and anchor start|middle|end mirrors text-anchor.
+ */
+function tp(key, text, x, y, size, fill, { anchor = "start", tracking = 0 } = {}) {
+  const str = String(text ?? "");
+  if (!str) return "";
+  const missing = missingGlyphs(key, str);
+  if (missing.length) {
+    // Loud on purpose. A missing glyph is exactly how every post ended up as
+    // tofu squares, and a silent fallback is what let it ship for weeks.
+    throw new Error(
+      `render: font "${key}" has no glyph for ${JSON.stringify(missing.join(""))} in ${JSON.stringify(str)}`
+    );
+  }
+  const font = FONTS[key];
+  const scale = size / font.unitsPerEm;
+  const glyphs = font.stringToGlyphs(str);
+  const total = measure(key, str, size, tracking);
+  let pen = anchor === "middle" ? x - total / 2 : anchor === "end" ? x - total : x;
+  let d = "";
+  for (let i = 0; i < glyphs.length; i++) {
+    d += pathToD(glyphs[i].getPath(pen, y, size));
+    pen += glyphs[i].advanceWidth * scale;
+    if (i < glyphs.length - 1) {
+      pen += (font.getKerningValue(glyphs[i], glyphs[i + 1]) || 0) * scale;
+      pen += tracking;
+    }
+  }
+  return d ? `<path d="${d}" fill="${fill}"/>` : "";
+}
+
+/** Greedy word-wrap using real glyph widths rather than a character count. */
+function wrapByWidth(text, key, fsize, tracking, maxW) {
   const words = String(text).trim().split(/\s+/).filter(Boolean);
   const lines = [];
   let line = "";
   for (const w of words) {
     const cand = line ? line + " " + w : w;
-    if (cand.length > maxChars && line) { lines.push(line); line = w; }
+    if (measure(key, cand, fsize, tracking) > maxW && line) { lines.push(line); line = w; }
     else line = cand;
   }
   if (line) lines.push(line);
-  if (lines.length > maxLines) {
-    const kept = lines.slice(0, maxLines - 1);
-    kept.push(lines.slice(maxLines - 1).join(" "));
-    return kept;
-  }
   return lines;
 }
 
+/**
+ * Largest size at which `text` fits maxLines x maxW inside budgetH.
+ *
+ * The old version wrapped on an estimated character count and folded any
+ * overflow into the final line, then picked a size with a hard 52px floor — so
+ * a long headline printed a line that ran clean off the right edge and silently
+ * dropped the words after it. Measuring means the type can only ever get
+ * smaller, and if it truly cannot fit it is ellipsised rather than clipped.
+ */
+function fitLines(text, key, { maxLines, tracking = 0, maxW = CW, budgetH = Infinity, fsMax, fsMin, lhRatio = 1.06 }) {
+  for (let fsize = fsMax; fsize >= fsMin; fsize -= 2) {
+    const lines = wrapByWidth(text, key, fsize, tracking, maxW);
+    const lh = Math.round(fsize * lhRatio);
+    if (lines.length <= maxLines && lines.length * lh <= budgetH) return { lines, fsize, lh };
+  }
+  const fsize = fsMin;
+  const lh = Math.round(fsize * lhRatio);
+  const all = wrapByWidth(text, key, fsize, tracking, maxW);
+  const lines = all.slice(0, maxLines);
+  if (all.length > maxLines && lines.length) {
+    let s = lines[lines.length - 1];
+    while (s.length > 1 && measure(key, s + "…", fsize, tracking) > maxW) s = s.slice(0, -1);
+    lines[lines.length - 1] = s.replace(/[\s,;:]+$/, "") + "…";
+  }
+  return { lines, fsize, lh };
+}
+
 /** Headline lines in near-black; the final word takes the accent for emphasis. */
-function headline(lines, x, y0, fs, lh, accent) {
+function headline(lines, x, y0, fsize, lh, accent) {
+  const TR = -1.5;                                // matches the old letter-spacing
   return lines.map((line, i) => {
     const y = y0 + i * lh;
-    const common = `x="${x}" y="${y}" class="xb" font-size="${fs}" letter-spacing="-1.5"`;
     if (i === lines.length - 1) {
       const words = line.split(" ");
       if (words.length > 1) {
         const last = words.pop();
-        return `<text ${common} fill="${INK}">${esc(words.join(" ") + " ")}<tspan fill="${accent}">${esc(last)}</tspan></text>`;
+        const head = words.join(" ") + " ";
+        // Two runs, so the accent word can carry its own fill. The second run
+        // starts at the measured width of the first — no tspan needed.
+        return (
+          tp("xb", head, x, y, fsize, INK, { tracking: TR }) +
+          tp("xb", last, x + measure("xb", head, fsize, TR) + TR, y, fsize, accent, { tracking: TR })
+        );
       }
-      return `<text ${common} fill="${accent}">${esc(line)}</text>`;
+      return tp("xb", line, x, y, fsize, accent, { tracking: TR });
     }
-    return `<text ${common} fill="${INK}">${esc(line)}</text>`;
+    return tp("xb", line, x, y, fsize, INK, { tracking: TR });
   }).join("\n  ");
 }
 
@@ -107,11 +245,14 @@ function takeaways(points, yTop, accent, soft) {
   return points.slice(0, 3).map((p, i) => {
     const y = yTop + i * rowH;
     const text = String(p).replace(/\.$/, "");
+    // One line inside the pill; shrink (then ellipsise) rather than run past it.
+    const avail = CW - 72 - 24;
+    const { lines, fsize } = fitLines(text, "sb", { maxLines: 1, maxW: avail, fsMax: 27, fsMin: 20 });
     return (
       `<rect x="${M}" y="${y}" width="${CW}" height="72" rx="14" fill="${soft}"/>` +
       `<rect x="${M + 18}" y="${y + 18}" width="36" height="36" rx="10" fill="${accent}"/>` +
-      `<text x="${M + 36}" y="${y + 43}" class="xb" font-size="20" text-anchor="middle" fill="#FFFFFF">${i + 1}</text>` +
-      `<text x="${M + 72}" y="${y + 45}" class="sb" font-size="27" fill="${INK}">${esc(text)}</text>`
+      tp("xb", i + 1, M + 36, y + 43, 20, "#FFFFFF", { anchor: "middle" }) +
+      tp("sb", lines[0] || "", M + 72, y + 45, fsize, INK)
     );
   }).join("\n  ");
 }
@@ -121,16 +262,25 @@ function takeaways(points, yTop, accent, soft) {
  * @param {string} outPath
  * @param {number} [themeIndex]  override accent (default: rotates by day)
  */
-async function renderPost(t, outPath, themeIndex) {
+async function renderPost(raw, outPath, themeIndex) {
+  // Sanitise every incoming string once, up front, so no downstream layout
+  // maths is done against characters that will not be drawn.
+  const t = {
+    category: clean(raw.category || "Digital Marketing"),
+    headline: clean(raw.headline),
+    subtext: clean(raw.subtext),
+    points: Array.isArray(raw.points) ? raw.points.map(clean).filter(Boolean) : [],
+  };
+
   const th = THEMES[(themeIndex ?? Math.floor(Date.now() / 86400000)) % THEMES.length];
   const accent = th.accent;
-  const category = (t.category || "Digital Marketing").toUpperCase();
+  const category = t.category.toUpperCase();
 
   // Detect a leading stat ("90%", "3x", "$4.4T") → hero-number layout.
   const sm = String(t.headline || "").match(/^(\$?\d[\d,.]*\s?(?:%|x|×|\+|k|m|bn?|t|hrs?|hours?|days?|min)?)\s+(.+)$/i);
   const useStat = sm && sm[1].replace(/\s/g, "").length <= 6 && sm[2].length > 4;
 
-  const points = Array.isArray(t.points) ? t.points.filter(Boolean).slice(0, 3) : [];
+  const points = t.points.slice(0, 3);
   const hasPoints = points.length === 3;
 
   let hero = "";
@@ -139,34 +289,49 @@ async function renderPost(t, outPath, themeIndex) {
   if (useStat) {
     const stat = sm[1].trim();
     const rest = sm[2].trim();
-    let statFs = Math.floor(CW / (Math.max(1, stat.length) * 0.60));
-    statFs = Math.max(150, Math.min(240, statFs));
-    const statY = 400;
-    const restLines = wrap(rest, 22, 2);
-    const rLongest = Math.max(1, ...restLines.map((l) => l.length));
-    const rFs = Math.max(44, Math.min(64, Math.floor(CW / (rLongest * 0.58))));
-    const rLh = Math.round(rFs * 1.08);
+    // Size the hero number to the measured width so a long stat ("$4.4T")
+    // cannot run past the margin.
+    let statFs = 240;
+    while (statFs > 110 && measure("xb", stat, statFs, -6) > CW) statFs -= 4;
+    const { lines: restLines, fsize: rFs, lh: rLh } =
+      fitLines(rest, "xb", { maxLines: 2, tracking: -1.5, fsMax: 64, fsMin: 40, lhRatio: 1.08 });
+
+    // With takeaways the stat sits high so the rows fill the lower half. Without
+    // them, centre the whole block between the two rules — a fixed y left a dead
+    // band across the bottom third of the card.
+    let statY = 400;
+    if (!hasPoints) {
+      // Solve for the baseline that puts the block's optical centre on the
+      // midpoint of the two rules (180..928 -> 554):
+      //   top    = statY - 0.72*statFs           (cap height above baseline)
+      //   bottom = statY + 74 + (n-1)*rLh + 56 + (s-1)*42 + 8
+      const s = t.subtext ? fitLines(t.subtext, "md", { maxLines: 2, fsMax: 29, fsMin: 29, lhRatio: 1.45 }).lines.length : 0;
+      const trail = 74 + (restLines.length - 1) * rLh + (s ? 56 + (s - 1) * 42 + 8 : 0);
+      statY = Math.round((2 * 554 + 0.72 * statFs - trail) / 2);
+      statY = Math.max(360, Math.min(600, statY));
+    }
     const restY0 = statY + 74;
     hero =
-      `<text x="${M}" y="${statY}" class="xb" font-size="${statFs}" letter-spacing="-6" fill="${accent}">${esc(stat)}</text>\n  ` +
-      headline(restLines, M, restY0, rFs, rLh, INK === INK ? accent : accent);
+      tp("xb", stat, M, statY, statFs, accent, { tracking: -6 }) + "\n  " +
+      headline(restLines, M, restY0, rFs, rLh, accent);
     cursor = restY0 + (restLines.length - 1) * rLh + 56;
   } else {
     // Statement layout — tighter when takeaways follow, larger when they don't.
-    const maxLines = hasPoints ? 3 : 4;
-    const lines = wrap(t.headline || "", hasPoints ? 17 : 16, maxLines);
-    const longest = Math.max(1, ...lines.map((l) => l.length));
-    let fs = Math.max(52, Math.min(hasPoints ? 82 : 94, Math.floor(CW / (longest * 0.58))));
-    let lh = Math.round(fs * 1.06);
-    const budget = hasPoints ? 300 : 460;
-    while (lines.length * lh > budget && fs > 46) { fs -= 3; lh = Math.round(fs * 1.06); }
+    const { lines, fsize: fs, lh } = fitLines(t.headline || "", "xb", {
+      maxLines: hasPoints ? 3 : 4,
+      tracking: -1.5,
+      budgetH: hasPoints ? 300 : 460,
+      fsMax: hasPoints ? 82 : 94,
+      fsMin: 44,
+      lhRatio: 1.06,
+    });
     // With takeaways the headline sits high and the rows fill the lower half.
     // Without them, centre the block between the two rules so the card never
     // ends up with a dead band under the type.
     let y0 = 330;
     if (!hasPoints) {
-      const subH = t.subtext ? 42 * wrap(t.subtext, 54, 2).length + 20 : 0;
-      const blockH = lines.length * lh + subH;
+      const subN = t.subtext ? fitLines(t.subtext, "md", { maxLines: 2, fsMax: 29, fsMin: 29 }).lines.length : 0;
+      const blockH = lines.length * lh + (subN ? 42 * subN + 20 : 0);
       y0 = Math.round(180 + (928 - 180 - blockH) / 2 + fs * 0.78);
     }
     hero = headline(lines, M, y0, fs, lh, accent);
@@ -176,22 +341,30 @@ async function renderPost(t, outPath, themeIndex) {
   // Supporting line (skip when takeaways carry the detail and space is tight).
   let sub = "";
   if (t.subtext && (!hasPoints || !useStat)) {
-    const subLines = wrap(t.subtext, 54, 2);
+    const { lines: subLines } = fitLines(t.subtext, "md", { maxLines: 2, fsMax: 29, fsMin: 29 });
     sub = subLines
-      .map((l, i) => `<text x="${M}" y="${cursor + i * 42}" class="md" font-size="29" fill="${BODY}">${esc(l)}</text>`)
+      .map((l, i) => tp("md", l, M, cursor + i * 42, 29, BODY))
       .join("\n  ");
     cursor += (subLines.length - 1) * 42 + 62;
   }
 
   const rows = hasPoints ? takeaways(points, Math.max(cursor, 560), accent, th.soft) : "";
 
-  const cta = "Get a Free Audit  →";
-  const ctaW = Math.round(cta.length * 13.5 + 56);
+  // Widths are measured from the real glyphs now, instead of guessed from
+  // character counts (`length * 13.5`), which mis-sized the pill and button
+  // for any string that wasn't average-width.
+  // Poppins ships no U+2192, so the arrow is drawn rather than typed — that
+  // character was rendering as a .notdef box inside the button.
+  const cta = "Get a Free Audit";
+  const ctaTextW = measure("sb", cta, 22);
+  const ARROW_W = 22, ARROW_GAP = 14;
+  const ctaW = Math.round(ctaTextW + ARROW_GAP + ARROW_W + 56);
   const ctaX = W - M - ctaW;
+  const pillW = Math.round(measure("sb", category, 17, 1.6) + 40);
+  const pillX = W - M - pillW;
 
   const svg = `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <style>${fontCss()}</style>
     <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="${accent}"/><stop offset="100%" stop-color="#7C3AED"/>
     </linearGradient>
@@ -207,13 +380,13 @@ async function renderPost(t, outPath, themeIndex) {
 
   <!-- brand lockup -->
   <rect x="${M}" y="80" width="58" height="58" rx="15" fill="url(#mark)"/>
-  <text x="${M + 29}" y="118" class="xb" font-size="24" text-anchor="middle" fill="#FFFFFF">TG</text>
-  <text x="${M + 74}" y="108" class="sb" font-size="26" fill="${INK}">TechGeekStudio</text>
-  <text x="${M + 75}" y="132" class="md" font-size="13.5" letter-spacing="3" fill="${MUTE}">AI-POWERED DIGITAL MARKETING</text>
+  ${tp("xb", "TG", M + 29, 118, 24, "#FFFFFF", { anchor: "middle" })}
+  ${tp("sb", "TechGeekStudio", M + 74, 108, 26, INK)}
+  ${tp("md", "AI-POWERED DIGITAL MARKETING", M + 75, 132, 13.5, MUTE, { tracking: 3 })}
 
   <!-- category pill -->
-  <rect x="${W - M - (category.length * 12 + 40)}" y="88" width="${category.length * 12 + 40}" height="42" rx="21" fill="${th.soft}"/>
-  <text x="${W - M - (category.length * 12 + 40) / 2}" y="115" class="sb" font-size="17" letter-spacing="1.6" text-anchor="middle" fill="${accent}">${esc(category)}</text>
+  <rect x="${pillX}" y="88" width="${pillW}" height="42" rx="21" fill="${th.soft}"/>
+  ${tp("sb", category, pillX + pillW / 2, 115, 17, accent, { anchor: "middle", tracking: 1.6 })}
 
   <line x1="${M}" y1="180" x2="${W - M}" y2="180" stroke="${HAIR}" stroke-width="1.5"/>
 
@@ -225,11 +398,22 @@ async function renderPost(t, outPath, themeIndex) {
 
   <!-- footer -->
   <line x1="${M}" y1="928" x2="${W - M}" y2="928" stroke="${HAIR}" stroke-width="1.5"/>
-  <text x="${M}" y="982" class="sb" font-size="25" fill="${INK}">techgeekstudio.com</text>
-  <text x="${M}" y="1010" class="md" font-size="16" letter-spacing="0.3" fill="${MUTE}">Free Website &amp; SEO Audit · 24-Hour Delivery</text>
+  ${tp("sb", "techgeekstudio.com", M, 982, 25, INK)}
+  ${tp("md", "Free Website & SEO Audit · 24-Hour Delivery", M, 1010, 16, MUTE, { tracking: 0.3 })}
   <rect x="${ctaX}" y="956" width="${ctaW}" height="58" rx="29" fill="${accent}"/>
-  <text x="${ctaX + ctaW / 2}" y="993" class="sb" font-size="22" text-anchor="middle" fill="#FFFFFF">${esc(cta)}</text>
+  ${tp("sb", cta, ctaX + 28, 993, 22, "#FFFFFF")}
+  <g stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <line x1="${ctaX + 28 + ctaTextW + ARROW_GAP}" y1="985" x2="${ctaX + 28 + ctaTextW + ARROW_GAP + ARROW_W}" y2="985"/>
+    <polyline points="${ctaX + 28 + ctaTextW + ARROW_GAP + ARROW_W - 7},978 ${ctaX + 28 + ctaTextW + ARROW_GAP + ARROW_W},985 ${ctaX + 28 + ctaTextW + ARROW_GAP + ARROW_W - 7},992"/>
+  </g>
 </svg>`;
+
+  // Last line of defence: librsvg fails soft on a malformed path (it just stops
+  // drawing), so a bad number silently ships a half-rendered creative. Refuse
+  // to rasterise instead — a missing post is recoverable, a published one isn't.
+  if (/NaN|undefined|Infinity/.test(svg)) {
+    throw new Error("render: SVG contains a non-finite value — refusing to publish a broken creative");
+  }
 
   await sharp(Buffer.from(svg)).jpeg({ quality: 92, chromaSubsampling: "4:4:4" }).toFile(outPath);
   return outPath;
