@@ -39,15 +39,40 @@ export async function generateStaticParams() {
   }
 }
 
-async function fetchPost(slug: string) {
-  try {
-    const res = await fetch(`${BACKEND}/api/blogs/${slug}`);
-    if (!res.ok) return null;
-    const data = await res.json();
-    return data?.data || data;
-  } catch {
-    return null;
+/**
+ * Result of a build-time post fetch.
+ *
+ * `unavailable` distinguishes "the API says this post does not exist" (a real
+ * 404) from "the API could not be reached". That distinction matters: this
+ * build renders ~400 pages across 11 parallel workers, so a single dropped
+ * connection used to return null, which called notFound() and wrote Next's
+ * 404 page to the post's own URL. Because the file then exists on the server,
+ * the .htaccess fallback to /blog/_placeholder/ can never rescue it — the post
+ * serves 404 content under HTTP 200 (a soft 404) while still sitting in the
+ * sitemap, until some later build happens to fetch it successfully.
+ * Three published posts were in exactly that state when this was written.
+ */
+type PostFetch = { post: any | null; unavailable: boolean };
+
+async function fetchPost(slug: string): Promise<PostFetch> {
+  let transient = false;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const res = await fetch(`${BACKEND}/api/blogs/${slug}`);
+      // A definitive "gone" — safe to render a real 404, and don't retry.
+      if (res.status === 404) return { post: null, unavailable: false };
+      if (res.ok) {
+        const data = await res.json();
+        const post = data?.data || data;
+        if (post) return { post, unavailable: false };
+      }
+      transient = true; // 5xx, 429, or an empty body
+    } catch {
+      transient = true; // socket/DNS/timeout
+    }
+    if (attempt < 3) await new Promise((r) => setTimeout(r, attempt * 750));
   }
+  return { post: null, unavailable: transient };
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -70,8 +95,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: "Loading the latest insights from TechGeekStudio.",
     };
   }
-  const post = await fetchPost(slug);
-  if (!post) return { title: "Article Not Found" };
+  const { post, unavailable } = await fetchPost(slug);
+  // Couldn't reach the API — fall through to the SPA shell's metadata rather
+  // than branding a live article "Not Found" for the life of this build.
+  if (!post) {
+    return unavailable
+      ? { title: "Loading Article...", description: "Loading the latest insights from TechGeekStudio." }
+      : { title: "Article Not Found" };
+  }
   const title = (post.seo_title || post.title).replace(/\s*\|\s*TechGeekStudio(?:\s+Blog)?\s*$/i, "");
   const description = post.seo_description || post.excerpt;
   const image = post.featured_image || "/og/blog.png";
@@ -104,7 +135,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   // Skip API fetch for the SPA shell — client component will fetch by URL pathname slug
-  const post = slug === "_placeholder" ? null : await fetchPost(slug);
+  const fetched = slug === "_placeholder"
+    ? { post: null, unavailable: false }
+    : await fetchPost(slug);
+  const { post, unavailable } = fetched;
   const articleSchema = post ? {
     "@context": "https://schema.org", "@type": "BlogPosting",
     headline: post.title, description: post.excerpt,
@@ -129,8 +163,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     ],
   };
 
-  // Return proper 404 when post not found — but NOT for the SPA shell placeholder
-  if (!post && slug !== "_placeholder") notFound();
+  // Return a proper 404 only when the API positively said the post is gone.
+  // Never for the SPA shell, and never when the API was simply unreachable —
+  // in that case fall through and emit the shell, which re-fetches in the
+  // browser, so a flaky build degrades to a self-healing page instead of a
+  // permanent soft 404 baked into a live article's URL.
+  if (!post && !unavailable && slug !== "_placeholder") notFound();
 
   // Convert markdown content to HTML server-side to avoid hydration issues.
   // For the SPA shell, pass null so BlogPostClient enters loading state and fetches by URL pathname.

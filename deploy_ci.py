@@ -31,8 +31,17 @@ if not os.path.isdir(LOCAL_OUT):
 
 # ── Single connection with retry ───────────────────────────────────────────────
 
-def make_sftp(retries=4, base_delay=10):
-    """Open SSH+SFTP connection with exponential backoff retries."""
+def make_sftp(retries=8, base_delay=15, max_delay=120):
+    """Open SSH+SFTP connection with exponential backoff retries.
+
+    The window is deliberately long (~8 min of backoff). Hostinger's
+    brute-force firewall periodically blocks the connecting IP outright, and
+    because GitHub runners get a fresh IP each run there is nothing to
+    whitelist — the port simply times out. A short window turned that
+    transient block into a hard "all jobs have failed", skipping the day's
+    publish entirely (run #219: 'SFTP connection failed after 4 attempts:
+    timed out'). Riding it out is cheaper than losing the deploy.
+    """
     last_exc = None
     for attempt in range(1, retries + 1):
         try:
@@ -52,8 +61,8 @@ def make_sftp(retries=4, base_delay=10):
         except Exception as ex:
             last_exc = ex
             if attempt < retries:
-                delay = base_delay * (2 ** (attempt - 1))
-                print(f'  Connection attempt {attempt} failed ({ex}). Retrying in {delay}s…')
+                delay = min(base_delay * (2 ** (attempt - 1)), max_delay)
+                print(f'  Connection attempt {attempt}/{retries} failed ({ex}). Retrying in {delay}s…')
                 time.sleep(delay)
     raise RuntimeError(f'SFTP connection failed after {retries} attempts: {last_exc}')
 
@@ -121,7 +130,8 @@ print('Connecting to SFTP…')
 c, sftp = make_sftp()
 print(f'Connected. Uploading {total} files…\n')
 
-total_ok = total_err = 0
+total_ok = 0
+failed   = []   # (local, remote) pairs still not uploaded
 
 for i in range(0, total, BATCH_SIZE):
     batch_num = i // BATCH_SIZE + 1
@@ -148,20 +158,46 @@ for i in range(0, total, BATCH_SIZE):
                     sftp.put(lp, rp)
                     ok += 1
                     err -= 1  # recovery succeeded
+                    continue
                 except Exception as ex2:
                     print(f'  ERR retry {rp}: {ex2}')
+            failed.append((lp, rp))
     label = f'Batch {batch_num:02d} ({i+1}-{min(i+BATCH_SIZE, total)}/{total})'
     print(f'  {label}: {ok} ok, {err} err')
-    total_ok  += ok
-    total_err += err
+    total_ok += ok
+
+# ── Final sweep: one fresh connection for whatever is still missing ────────────
+# Previously ANY single failed file exited 1 and failed the whole workflow, even
+# though re-uploading is safe and idempotent. Sweep them here instead of making
+# a 1-in-400 blip cost the day's publish.
+if failed:
+    print()
+    print(f'Retrying {len(failed)} failed file(s) on a fresh connection…')
+    try:
+        sftp.close(); c.close()
+    except Exception:
+        pass
+    c, sftp = make_sftp()
+    still = []
+    for lp, rp in failed:
+        try:
+            ensure_dir(sftp, os.path.dirname(rp))
+            sftp.put(lp, rp)
+            total_ok += 1
+        except Exception as ex:
+            print(f'  ERR final {rp}: {ex}')
+            still.append(rp)
+    failed = still
 
 sftp.close()
 c.close()
 
 print()
-print(f'DONE - {total_ok} uploaded, {total_err} errors')
-if total_err:
-    print('Some files failed - re-run to retry (safe to re-upload).')
+print(f'DONE - {total_ok}/{total} uploaded, {len(failed)} still failing')
+if failed:
+    print('Files that could not be uploaded:')
+    for rp in failed[:20]:
+        print(f'  {rp}')
     sys.exit(1)
 
 # ── Orphan cleanup: remove remote blog dirs not present in this build ──────────
@@ -200,6 +236,21 @@ def sftp_rmdir_r(sftp, path):
 deleted_dirs = 0
 try:
     remote_entries = sftp2.listdir(remote_blog_dir)
+
+    # SAFETY GATE — never let a thin build delete the archive.
+    # generateStaticParams() falls back to just [{slug:"_placeholder"}] when its
+    # API call fails, which would make every real post on the server look like
+    # an orphan. Deletion is the one irreversible thing this script does, so it
+    # bails out rather than trusting a build that lost most of its posts.
+    remote_pages = [e for e in remote_entries
+                    if not e.startswith('_') and e not in ('category', 'index.html')]
+    unsafe = len(local_blog_slugs) < 10 or len(local_blog_slugs) < len(remote_pages) * 0.5
+
+    if unsafe:
+        print(f'  SKIPPED: build has {len(local_blog_slugs)} blog page(s) vs '
+              f'{len(remote_pages)} on the server — refusing to mass-delete.')
+        remote_entries = []
+
     for entry in remote_entries:
         if entry.startswith('_') or entry == 'category' or entry == 'index.html':
             continue

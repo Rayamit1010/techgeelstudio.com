@@ -18,10 +18,18 @@ name: Daily Blog Publish
 
 on:
   schedule:
-    - cron: '30 7 * * *'   # 07:30 UTC = 13:00 IST daily
+    - cron: '30 7 * * *'   # 07:30 UTC = 13:00 IST — the daily publish
+    - cron: '30 11 * * *'  # 11:30 UTC = 17:00 IST — safety net, see below
   workflow_dispatch:        # Manual "Run workflow" button in GitHub UI
   push:
     branches: [main]        # Also deploy on every push to main
+
+# The second schedule exists because the deploy target can be unreachable for a
+# stretch: Hostinger's firewall blocks the connecting IP and, since GitHub gives
+# each run a fresh IP, there is nothing to whitelist. When that happened the
+# day's posts simply never went live and the next attempt was 24h away. A
+# re-run costs ~11 CI minutes and is fully idempotent (the upload overwrites),
+# so paying it daily is cheaper than losing a day of publishing.
 
 concurrency:
   group: deploy-production
@@ -31,7 +39,9 @@ jobs:
   build-and-deploy:
     name: Build + Deploy Frontend
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # Raised from 20: the deploy step alone can now spend ~8 min riding out a
+    # firewall block, on top of a ~5 min build.
+    timeout-minutes: 30
 
     steps:
       # ── 1. Checkout ──────────────────────────────────────────────────────────
@@ -79,9 +89,12 @@ jobs:
         run: pip install paramiko
 
       # ── 6. Deploy via SFTP ───────────────────────────────────────────────────
-      - name: Deploy to Hostinger (attempt 1)
-        id: deploy1
-        continue-on-error: true
+      # ONE step, not two. deploy_ci.py now owns the retry policy (~8 min of
+      # backoff on connect, plus a final sweep for individual files). The old
+      # attempt-1 + retry pair just ran the same short 4-attempt window twice
+      # and reported the whole run as failed, which is how a transient
+      # Hostinger IP block killed the daily publish in run #219.
+      - name: Deploy to Hostinger
         run: python deploy_ci.py
         env:
           SFTP_HOST: ${{ secrets.SFTP_HOST }}
@@ -90,26 +103,41 @@ jobs:
           SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
           LOCAL_OUT: ./frontend/out
 
-      # ── 7. Auto-retry on error ───────────────────────────────────────────────
-      - name: Deploy retry (if attempt 1 had errors)
-        if: steps.deploy1.outcome == 'failure'
-        run: python deploy_ci.py
-        env:
-          SFTP_HOST: ${{ secrets.SFTP_HOST }}
-          SFTP_PORT: ${{ secrets.SFTP_PORT }}
-          SFTP_USER: ${{ secrets.SFTP_USER }}
-          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
-          LOCAL_OUT: ./frontend/out
-
-      # ── 8. Ping Google + Bing to reindex sitemap after deploy ───────────────
-      - name: Ping search engines (sitemap notification)
-        if: success()
+      # ── 7. Verify the deploy actually took ───────────────────────────────────
+      # This replaces pings to google.com/ping?sitemap= and bing.com/ping?sitemap=,
+      # BOTH of which are retired endpoints (Google removed its in 2023; Bing
+      # dropped its in favour of IndexNow) — they had been reporting "OK" while
+      # notifying nobody. Publish-time IndexNow submission already happens
+      # server-side in SeoAutopilotService::pingSearchEngines().
+      - name: Verify site is serving the new build
         run: |
-          SITEMAP="https://techgeekstudio.com/sitemap.xml"
-          echo "Pinging Google..."
-          curl -sf "https://www.google.com/ping?sitemap=${SITEMAP}" -o /dev/null && echo "Google OK" || echo "Google ping failed (non-fatal)"
-          echo "Pinging Bing..."
-          curl -sf "https://www.bing.com/ping?sitemap=${SITEMAP}" -o /dev/null && echo "Bing OK" || echo "Bing ping failed (non-fatal)"
+          set -e
+          echo "Checking https://techgeekstudio.com/ ..."
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 45 https://techgeekstudio.com/)
+          echo "  homepage: $code"
+          [ "$code" = "200" ] || { echo "::error::Homepage returned $code after deploy"; exit 1; }
+
+          echo "Checking sitemap ..."
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 45 https://techgeekstudio.com/sitemap.xml)
+          echo "  sitemap: $code"
+          [ "$code" = "200" ] || { echo "::error::sitemap.xml returned $code after deploy"; exit 1; }
+
+          # The newest published post must not be serving 404 content under a
+          # 200 (the soft-404 that a flaky build-time fetch used to bake in).
+          # Tolerant on purpose: if the API is briefly unhappy we skip this
+          # check rather than fail a deploy that already succeeded.
+          slug=$(curl -s --max-time 45 "https://techgeekstudio.com/api/blogs?per_page=1&status=published" \
+                 | python3 -c 'import sys,json; print(((json.load(sys.stdin).get("data") or [{}])[0]).get("slug",""))' \
+                 2>/dev/null || echo "")
+          if [ -n "$slug" ]; then
+            body=$(curl -s --max-time 45 "https://techgeekstudio.com/blog/$slug/")
+            if echo "$body" | grep -q "Page Not Found"; then
+              echo "::error::Newest post /blog/$slug/ is serving a soft 404"
+              exit 1
+            fi
+            echo "  newest post /blog/$slug/ OK"
+          fi
+          echo "Deploy verified."
 
       # ── 9. Summary ───────────────────────────────────────────────────────────
       - name: Deployment summary
