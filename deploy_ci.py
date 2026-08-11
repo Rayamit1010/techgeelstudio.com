@@ -6,24 +6,56 @@ Uses a SINGLE persistent SFTP connection for all uploads (avoids repeated
 handshakes that trigger Hostinger rate-limiting / timeouts).
 
 Usage: python deploy_ci.py
-Env vars required:
-  SFTP_HOST, SFTP_PORT, SFTP_USER, SFTP_PASSWORD
+Env vars:
+  SFTP_HOST, SFTP_PORT, SFTP_USER      (required)
+  SFTP_KEY                             private key TEXT — preferred
+  SFTP_KEY_PATH                        or a path to one
+  SFTP_PASSWORD                        fallback when no key is configured
   LOCAL_OUT   (optional, default: ./frontend/out)
   REMOTE_ROOT (optional, default: /home/u604181275/domains/techgeekstudio.com/public_html)
+
+PREFER THE KEY. Password auth is what trips Hostinger's brute-force detector,
+and once it fires it blocks the connecting IP outright — which is what makes
+the deploy fail with bare timeouts. Key auth does not feed that counter.
 """
-import paramiko, os, sys, time
+import paramiko, os, sys, time, io
 
 HOST        = os.environ.get('SFTP_HOST', '92.112.189.51')
 PORT        = int(os.environ.get('SFTP_PORT', '65002'))
 USER        = os.environ.get('SFTP_USER', '')
 PASSWORD    = os.environ.get('SFTP_PASSWORD', '')
+KEY_TEXT    = os.environ.get('SFTP_KEY', '')
+KEY_PATH    = os.environ.get('SFTP_KEY_PATH', '')
+KEY_PASS    = os.environ.get('SFTP_KEY_PASSPHRASE') or None
 LOCAL_OUT   = os.environ.get('LOCAL_OUT', './frontend/out')
 REMOTE_ROOT = os.environ.get('REMOTE_ROOT', '/home/u604181275/domains/techgeekstudio.com/public_html')
 BATCH_SIZE  = 25
 
-if not USER or not PASSWORD:
-    print('ERROR: SFTP_USER and SFTP_PASSWORD env vars are required.')
+
+def load_key():
+    """Parse SFTP_KEY / SFTP_KEY_PATH into a paramiko key, or return None."""
+    if not KEY_TEXT and not KEY_PATH:
+        return None
+    # Try each type: paramiko has no reliable auto-detect across versions.
+    for cls in (paramiko.Ed25519Key, paramiko.RSAKey, paramiko.ECDSAKey):
+        try:
+            if KEY_TEXT:
+                return cls.from_private_key(io.StringIO(KEY_TEXT), password=KEY_PASS)
+            return cls.from_private_key_file(KEY_PATH, password=KEY_PASS)
+        except Exception:
+            continue
+    print('ERROR: SFTP key was provided but could not be parsed '
+          '(check it is the PRIVATE key, complete, including header/footer lines).')
     sys.exit(1)
+
+
+PKEY = load_key()
+
+if not USER or (not PKEY and not PASSWORD):
+    print('ERROR: SFTP_USER plus either SFTP_KEY/SFTP_KEY_PATH or SFTP_PASSWORD are required.')
+    sys.exit(1)
+
+print(f'Auth mode: {"SSH key" if PKEY else "password"}')
 
 if not os.path.isdir(LOCAL_OUT):
     print(f'ERROR: LOCAL_OUT directory not found: {LOCAL_OUT}')
@@ -47,12 +79,16 @@ def make_sftp(retries=8, base_delay=15, max_delay=120):
         try:
             c = paramiko.SSHClient()
             c.set_missing_host_key_policy(paramiko.AutoAddPolicy())
-            c.connect(
-                HOST, port=PORT, username=USER, password=PASSWORD,
+            kwargs = dict(
                 timeout=60,         # socket connect timeout
                 banner_timeout=30,  # SSH banner timeout
                 auth_timeout=30,    # auth timeout
             )
+            if PKEY:
+                kwargs.update(pkey=PKEY, look_for_keys=False, allow_agent=False)
+            else:
+                kwargs.update(password=PASSWORD)
+            c.connect(HOST, port=PORT, username=USER, **kwargs)
             sftp = c.open_sftp()
             sftp.get_channel().settimeout(120)  # 2-min per-operation timeout
             if attempt > 1:

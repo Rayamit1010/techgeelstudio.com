@@ -100,6 +100,11 @@ jobs:
           SFTP_HOST: ${{ secrets.SFTP_HOST }}
           SFTP_PORT: ${{ secrets.SFTP_PORT }}
           SFTP_USER: ${{ secrets.SFTP_USER }}
+          # Key auth is preferred and used automatically once SFTP_KEY exists;
+          # password remains the fallback so nothing breaks before the switch.
+          # Password auth is what trips Hostinger's brute-force block, which is
+          # the root cause of the timeout failures this workflow keeps hitting.
+          SFTP_KEY: ${{ secrets.SFTP_KEY }}
           SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
           LOCAL_OUT: ./frontend/out
 
