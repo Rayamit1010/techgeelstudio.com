@@ -21,7 +21,9 @@ function clientMdToHtml(content: string): string {
 }
 
 // ─── Types ────────────────────────────────────────────────────────────────────
-interface BlogPost {
+/** Exported so the server component (page.tsx) types its fetch against the
+ *  same shape instead of falling back to `any`. */
+export interface BlogPost {
   id: number;
   slug: string;
   title: string;
@@ -54,6 +56,11 @@ interface BlogPost {
   tools?: { name: string; description: string; url: string }[] | null;
   tldr?: string[] | null;
   word_count?: number;
+  /** Set when a near-duplicate has been consolidated onto a pillar article;
+   *  page.tsx honours it instead of self-canonicalising. */
+  canonical_url?: string | null;
+  target_keyword?: string | null;
+  updated_at?: string | null;
 }
 
 interface TocItem { id: string; text: string; level: number; }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { marked } from "marked";
-import BlogPostClient from "./BlogPostClient";
+import BlogPostClient, { type BlogPost } from "./BlogPostClient";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://techgeekstudio.com";
 const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || SITE_URL;
@@ -52,7 +52,7 @@ export async function generateStaticParams() {
  * sitemap, until some later build happens to fetch it successfully.
  * Three published posts were in exactly that state when this was written.
  */
-type PostFetch = { post: any | null; unavailable: boolean };
+type PostFetch = { post: BlogPost | null; unavailable: boolean };
 
 async function fetchPost(slug: string): Promise<PostFetch> {
   let transient = false;
@@ -115,7 +115,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       url: `https://techgeekstudio.com/blog/${slug}`,
       images: [{ url: image, width: 1200, height: 630, alt: post.title }],
       publishedTime: post.published_at,
-      modifiedTime: post.updated_at,
+      // `?? undefined` because the column is nullable and OpenGraph's type
+      // rejects null — the previous `any` hid this.
+      modifiedTime: post.updated_at ?? undefined,
     },
     twitter: { card: "summary_large_image", title, description, images: [image] },
     // Honour an explicit canonical_url when the post is a near-duplicate that

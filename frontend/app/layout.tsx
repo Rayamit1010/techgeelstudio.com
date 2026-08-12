@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Inter, JetBrains_Mono, Syne } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
@@ -16,34 +16,41 @@ import WhatsAppButton from "@/components/common/WhatsAppButton";
 import ScrollTracker from "@/components/common/ScrollTracker";
 import MarketingTags from "@/components/common/MarketingTags";
 
-// ── Self-hosted fonts via next/font (no external network request at runtime) ──
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
+// ── Fonts: self-hosted files, NOT next/font/google ────────────────────────────
+// next/font/google downloads the woff2 from fonts.gstatic.com AT BUILD TIME, so
+// a hiccup at Google breaks the deploy. That is what killed run #223: every
+// Inter file came back 404 and Turbopack failed with 35 module-not-found
+// errors, even though nothing in the repo had changed.
+//
+// These are the same faces, as variable fonts (latin subset), committed to the
+// repo — one file per family, ~180KB total. The build is now hermetic: no
+// network, no third-party outage, and faster. Regenerate with
+// scripts/fetch-fonts.py if a family ever needs to change.
+const plusJakartaSans = localFont({
   variable: "--nf-pjs",
   display: "swap",
-  weight: ["300", "400", "500", "600", "700", "800"],
-  style: ["normal", "italic"],
+  src: [
+    { path: "./fonts/PlusJakartaSans.woff2", weight: "200 800", style: "normal" },
+    { path: "./fonts/PlusJakartaSansItalic.woff2", weight: "200 800", style: "italic" },
+  ],
 });
 
-const inter = Inter({
-  subsets: ["latin"],
+const inter = localFont({
   variable: "--nf-inter",
   display: "swap",
-  weight: ["300", "400", "500", "600", "700"],
+  src: [{ path: "./fonts/Inter.woff2", weight: "100 900", style: "normal" }],
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
+const jetbrainsMono = localFont({
   variable: "--nf-mono",
   display: "swap",
-  weight: ["400", "600"],
+  src: [{ path: "./fonts/JetBrainsMono.woff2", weight: "100 800", style: "normal" }],
 });
 
-const syne = Syne({
-  subsets: ["latin"],
+const syne = localFont({
   variable: "--nf-syne",
   display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
+  src: [{ path: "./fonts/Syne.woff2", weight: "400 800", style: "normal" }],
 });
 
 const GA_ID = "G-2EWTKRB03K";
