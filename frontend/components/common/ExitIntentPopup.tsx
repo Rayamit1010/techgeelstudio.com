@@ -99,21 +99,33 @@ export default function ExitIntentPopup() {
     setError("");
     try {
       const apiBase = (process.env.NEXT_PUBLIC_BACKEND_URL || "https://techgeekstudio.com") + "/api";
-      await fetch(`${apiBase}/leads`, {
+      const res = await fetch(`${apiBase}/leads`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name,
           email,
           phone,
-          source: "exit_intent_popup",
-          service,
+          // The API validates `source_type`/`service_interest`; `source`/`service`
+          // are not in its rules, so Laravel dropped them — the selected service
+          // was never stored and every popup lead was filed as "contact_form".
+          source_type: "exit_intent_popup",
+          service_interest: service,
           message: `Exit intent popup — interested in: ${service}`,
         }),
       });
-    } catch {}
+      if (!res.ok) throw new Error(`lead submit failed: ${res.status}`);
+    } catch {
+      // Previously `catch {}` then an unconditional success screen: a dropped
+      // request or a 422 showed the visitor "success", lost the lead, AND set
+      // the 7-day cooldown so they were never asked again.
+      setError("Something went wrong. Please try again, or email hello@techgeekstudio.com.");
+      setLoading(false);
+      return;
+    }
     setStep("success");
     setLoading(false);
+    // Only suppress the popup once the lead is actually recorded.
     try {
       localStorage.setItem(STORAGE_KEY, Date.now().toString());
     } catch {}
