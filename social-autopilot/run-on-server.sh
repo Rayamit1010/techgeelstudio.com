@@ -19,6 +19,17 @@ set -uo pipefail
 APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 NODE="/opt/alt/alt-nodejs22/root/usr/bin/node"
 
+# Log to our OWN file rather than trusting the cron entry's redirect.
+# cron.log sat at 0 bytes from 8 Aug while the job demonstrably kept running
+# and publishing — the hPanel command's ">>" was not capturing anything, so the
+# one job that posts publicly was completely unobservable.
+#
+# Plain append, NOT `tee` via process substitution: this host has no /dev/fd,
+# so `exec > >(tee -a ...)` dies with "/dev/fd/63: No such file or directory"
+# and logs nothing at all — which is exactly the failure being fixed.
+LOG="$APP_DIR/cron.log"
+exec >> "$LOG" 2>&1
+
 # Secrets live outside the app dir so a redeploy can never clobber them.
 ENV_FILE="$HOME/.techgeekstudio-social.env"
 if [ -f "$ENV_FILE" ]; then
@@ -55,10 +66,11 @@ fi
 STATUS=$?
 echo "[$(date -u +%FT%TZ)] finished with exit code $STATUS"
 
-# Keep the log from growing without bound.
-LOG="$APP_DIR/cron.log"
+# Keep the log from growing without bound. Truncate in place rather than
+# mv-ing: the tee above still holds this file open, and replacing the inode
+# would send every later line to a deleted file.
 if [ -f "$LOG" ] && [ "$(wc -c < "$LOG")" -gt 1000000 ]; then
-  tail -c 300000 "$LOG" > "$LOG.tmp" && mv "$LOG.tmp" "$LOG"
+  tail -c 300000 "$LOG" > "$LOG.tmp" && cat "$LOG.tmp" > "$LOG" && rm -f "$LOG.tmp"
 fi
 
 exit $STATUS

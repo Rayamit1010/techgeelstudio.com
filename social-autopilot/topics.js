@@ -138,31 +138,55 @@ async function generateWithAI(trends, pillar, avoid = [], perf = null) {
 
     if (GEMINI_KEY) {
       // Google AI Studio free tier — preferred, see the note by GEMINI_KEY.
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_KEY}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: system }] },
-            contents: [{ parts: [{ text: user }] }],
-            generationConfig: {
-              temperature: 0.9,
-              // gemini-flash-latest is a thinking model: reasoning tokens are
-              // billed against the output budget, so a 1200 cap truncated the
-              // JSON mid-string. Give generous headroom instead.
-              // (thinkingConfig is rejected as INVALID_ARGUMENT here.)
-              maxOutputTokens: 4000,
-              responseMimeType: "application/json",
-            },
-          }),
+      //
+      // Retried, because on this deployment Gemini is the ONLY provider: the
+      // server env has no OPENROUTER_API_KEY, so a single failure drops us
+      // straight to the curated bank and the day's post stops being written
+      // for today's brief. 503 ("high demand ... try again later") is
+      // explicitly transient and hit twice in one day on 14 Aug, so giving up
+      // after one attempt threw away posts that a short wait would have saved.
+      const RETRYABLE = new Set([429, 500, 502, 503, 504]);
+      for (let attempt = 1; attempt <= 3; attempt++) {
+        let res;
+        try {
+          res = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_KEY}`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                systemInstruction: { parts: [{ text: system }] },
+                contents: [{ parts: [{ text: user }] }],
+                generationConfig: {
+                  temperature: 0.9,
+                  // gemini-flash-latest is a thinking model: reasoning tokens are
+                  // billed against the output budget, so a 1200 cap truncated the
+                  // JSON mid-string. Give generous headroom instead.
+                  // (thinkingConfig is rejected as INVALID_ARGUMENT here.)
+                  maxOutputTokens: 4000,
+                  responseMimeType: "application/json",
+                },
+              }),
+            }
+          );
+        } catch (netErr) {
+          console.warn(`Gemini attempt ${attempt}/3 network error:`, netErr.message);
+          if (attempt < 3) { await new Promise((r) => setTimeout(r, attempt * 4000)); continue; }
+          break;
         }
-      );
-      if (!res.ok) {
-        console.warn("Gemini call failed:", res.status, (await res.text()).slice(0, 200));
-      } else {
-        const data = await res.json();
-        raw = data?.candidates?.[0]?.content?.parts?.map((p) => p.text).join("") || null;
+
+        if (res.ok) {
+          const data = await res.json();
+          raw = data?.candidates?.[0]?.content?.parts?.map((p) => p.text).join("") || null;
+          if (raw) break;
+          console.warn(`Gemini attempt ${attempt}/3 returned an empty completion`);
+        } else {
+          const body = (await res.text()).slice(0, 160);
+          console.warn(`Gemini attempt ${attempt}/3 failed: ${res.status} ${body}`);
+          // A bad key or malformed request will never succeed — don't burn time.
+          if (!RETRYABLE.has(res.status)) break;
+        }
+        if (attempt < 3) await new Promise((r) => setTimeout(r, attempt * 4000));
       }
     }
 
