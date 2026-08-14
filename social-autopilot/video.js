@@ -1,0 +1,113 @@
+/**
+ * video.js — assemble the carousel slides into a vertical Reel.
+ *
+ * Why bother when we already post carousels: Instagram distributes Reels to
+ * NON-followers through the Reels feed, while a feed post mostly reaches people
+ * who already follow you. On an account with no audience yet, that is the only
+ * format that can actually find one.
+ *
+ * The slides stay 1080x1080 and are padded onto a 1080x1920 canvas rather than
+ * re-laid-out for 9:16 — every y position in the slide renderer is tuned for a
+ * square, and stretching that would break the typography we just got right.
+ *
+ * ffmpeg comes from the `ffmpeg-static` package: this host has no system
+ * ffmpeg, and that package ships a prebuilt binary (verified executing on the
+ * server: ffmpeg 7.0.2-static).
+ */
+const { execFile } = require("child_process");
+const fs = require("fs");
+const path = require("path");
+
+const FFMPEG = process.env.FFMPEG_BIN || require("ffmpeg-static");
+
+const OUT_W = 1080, OUT_H = 1920;
+const SECONDS_PER_SLIDE = 3;      // long enough to read a takeaway, short enough to hold
+const FPS = 30;
+const BG = "white";               // matches the light creative; no black bars
+
+/**
+ * @param {string[]} slidePaths  square slide images, in order
+ * @param {string}   outPath     .mp4 to write
+ * @returns {Promise<string>} outPath
+ */
+function buildReel(slidePaths, outPath) {
+  return new Promise((resolve, reject) => {
+    if (!Array.isArray(slidePaths) || slidePaths.length < 2) {
+      return reject(new Error(`reel needs at least 2 slides, got ${slidePaths?.length ?? 0}`));
+    }
+    for (const p of slidePaths) {
+      if (!fs.existsSync(p)) return reject(new Error(`slide missing: ${p}`));
+    }
+
+    // Single-threading is REQUIRED on the Hostinger host, not a tuning choice.
+    // Threaded filtering AND threaded x264 both die there with "-22 (Invalid
+    // argument)", writing a zero-byte file, while the identical command
+    // succeeds on a dev machine — so this only ever reproduces on the server.
+    // These two are GLOBAL options and must precede the inputs; -threads 1 for
+    // the encoder is set below. Fixing only the encoder is not enough: the
+    // multi-input filter graph still failed until filter threading was capped.
+    const args = ["-filter_threads", "1", "-filter_complex_threads", "1"];
+    for (const p of slidePaths) {
+      // -loop 1 turns a still into a stream we can give a duration.
+      args.push("-loop", "1", "-t", String(SECONDS_PER_SLIDE), "-i", p);
+    }
+
+    // Per-slide: pad onto the vertical canvas, then a slow push-in so the frame
+    // is never completely static (a motionless "video" reads as a dead post).
+    //
+    // d=1 is load-bearing. zoompan emits `d` frames for EVERY input frame, and
+    // `-loop 1 -t 3` already supplies 90 of them — so d=90 produced 90x90 frames
+    // per slide and ffmpeg cheerfully rendered nine and a half MINUTES of video
+    // before timing out. With d=1 each input frame yields one output frame and
+    // the zoom still accumulates, because `zoom` refers to the previous frame.
+    const filters = slidePaths.map((_, i) =>
+      `[${i}:v]scale=${OUT_W}:-1,` +
+      `pad=${OUT_W}:${OUT_H}:(ow-iw)/2:(oh-ih)/2:${BG},` +
+      `zoompan=z='min(zoom+0.0008,1.06)':d=1:` +
+      `x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=${OUT_W}x${OUT_H}:fps=${FPS},` +
+      `setsar=1[v${i}]`
+    );
+
+    const chain = slidePaths.map((_, i) => `[v${i}]`).join("");
+    filters.push(`${chain}concat=n=${slidePaths.length}:v=1:a=0[outv]`);
+
+    args.push(
+      "-filter_complex", filters.join(";"),
+      "-map", "[outv]",
+      "-c:v", "libx264",
+      // -threads 1 is REQUIRED on the Hostinger host, not a tuning choice.
+      // With default multithreading libx264 dies there with "-22 (Invalid
+      // argument)" and writes a zero-byte file, while the identical command
+      // succeeds on a dev machine — so this only reproduces on the server.
+      // Single-threaded is slower but these are short clips of still frames.
+      "-threads", "1",
+      "-preset", "veryfast",
+      "-crf", "23",
+      // yuv420p or the file simply will not play on most phones.
+      "-pix_fmt", "yuv420p",
+      "-r", String(FPS),
+      // Hard cap. A filter-graph mistake must never be able to render an
+      // unbounded file — the first version silently produced 9m34s of video.
+      "-t", String(slidePaths.length * SECONDS_PER_SLIDE),
+      "-movflags", "+faststart",
+      "-y", outPath,
+    );
+
+    execFile(FFMPEG, args, { timeout: 300000, maxBuffer: 1024 * 1024 * 16 }, (err, _out, stderr) => {
+      if (err) {
+        return reject(new Error(`ffmpeg failed: ${String(stderr || err.message).trim().slice(-400)}`));
+      }
+      if (!fs.existsSync(outPath) || fs.statSync(outPath).size < 10000) {
+        return reject(new Error("ffmpeg produced no usable output"));
+      }
+      resolve(outPath);
+    });
+  });
+}
+
+/** Duration in seconds the reel will run — Instagram requires 3s-90s. */
+function reelDuration(slideCount) {
+  return slideCount * SECONDS_PER_SLIDE;
+}
+
+module.exports = { buildReel, reelDuration, OUT_W, OUT_H, SECONDS_PER_SLIDE };

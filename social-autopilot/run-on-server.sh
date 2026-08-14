@@ -53,10 +53,10 @@ cd "$APP_DIR" || exit 1
 # repo but never pushed here fails mid-run with a bare "Cannot find module".
 # That is exactly how the renderer's opentype.js could have silently killed a
 # day's post. Try to self-heal once, then fail loudly rather than quietly.
-if ! "$NODE" -e "require('sharp');require('opentype.js')" >/dev/null 2>&1; then
+if ! "$NODE" -e "require('sharp');require('opentype.js');require('ffmpeg-static')" >/dev/null 2>&1; then
   echo "[$(date -u +%FT%TZ)] deps missing — running npm install"
   PATH="$(dirname "$NODE"):$PATH" "$(dirname "$NODE")/npm" install --omit=dev --no-audit --no-fund 2>&1 | tail -3
-  if ! "$NODE" -e "require('sharp');require('opentype.js')" >/dev/null 2>&1; then
+  if ! "$NODE" -e "require('sharp');require('opentype.js');require('ffmpeg-static')" >/dev/null 2>&1; then
     echo "[$(date -u +%FT%TZ)] FATAL: dependencies still unresolved — run deploy_social.py" >&2
     exit 1
   fi

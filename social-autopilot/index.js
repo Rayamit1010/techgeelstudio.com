@@ -18,10 +18,11 @@ const path = require("path");
 const fs = require("fs");
 const { getTodayTopic } = require("./topics");
 const { renderPost, renderCarousel } = require("./render");
-const { resolveTargets, uploadImage, postFacebook, postInstagram, postInstagramCarousel, postFacebookAlbum, postThreads, postLinkedIn } = require("./publish");
+const { resolveTargets, uploadImage, postFacebook, postInstagram, postInstagramCarousel, postFacebookAlbum, postInstagramReel, postThreads, postLinkedIn } = require("./publish");
 const history = require("./history");
 const insights = require("./insights");
 const dashboard = require("./dashboard");
+const video = require("./video");
 const { pillarForToday, dayNumber } = require("./strategy");
 const { fetchPromotableBlog, topicFromBlog } = require("./blog");
 
@@ -152,7 +153,7 @@ function statusRow(name, id, err, link) {
 
   // 4) Host the image(s) publicly — Meta fetches them by URL, so every slide
   //    needs its own reachable address.
-  let imageUrl, slideUrls = null;
+  let imageUrl, slideUrls = null, reelUrl = null;
   if (slidePaths) {
     slideUrls = [];
     for (const [i, p] of slidePaths.entries()) {
@@ -160,6 +161,22 @@ function statusRow(name, id, err, link) {
     }
     imageUrl = slideUrls[0];               // cover doubles as the preview
     log(`Slides hosted: ${slideUrls.length}`);
+
+    // Turn the same slides into a vertical Reel. Instagram distributes Reels to
+    // NON-followers; a carousel mostly reaches people who already follow us, so
+    // on an account with no audience the Reel is the one with reach upside.
+    // Best-effort: if encoding or hosting fails we simply post the carousel.
+    if (process.env.NO_REEL !== "1") {
+      try {
+        const mp4 = path.join(os.tmpdir(), `tgs-reel-${date}.mp4`);
+        await video.buildReel(slidePaths, mp4);
+        reelUrl = await uploadImage(mp4, `daily-${date}.mp4`);
+        log(`Reel built and hosted: ${reelUrl} (${(fs.statSync(mp4).size / 1048576).toFixed(2)}MB)`);
+      } catch (e) {
+        log("Reel unavailable, carousel only:", e.message);
+        reelUrl = null;
+      }
+    }
   } else {
     imageUrl = await uploadImage(localPath, `daily-${date}.jpg`);
     log("Image hosted:", imageUrl);
@@ -182,9 +199,12 @@ function statusRow(name, id, err, link) {
   if (!SKIP_IG && targets.igUserId) {
     try {
       const igCaption = topic.captions?.instagram || topic.fullCaption;
-      results.instagram = slideUrls
-        ? await postInstagramCarousel(targets, slideUrls, igCaption)
-        : await postInstagram(targets, imageUrl, igCaption);
+      results.instagram = reelUrl
+        ? await postInstagramReel(targets, reelUrl, igCaption, slideUrls?.[0])
+        : slideUrls
+          ? await postInstagramCarousel(targets, slideUrls, igCaption)
+          : await postInstagram(targets, imageUrl, igCaption);
+      if (reelUrl) results.instagramFormat = "reel";
       log("✅ Instagram:", results.instagram);
     } catch (e) {
       results.instagramError = e.message;
@@ -260,7 +280,7 @@ function statusRow(name, id, err, link) {
         },
         hashtags: topic.hashtags || null,
         mediaUrl: imageUrl,
-        mediaType: slideUrls ? "carousel" : "image",
+        mediaType: reelUrl ? "reel" : slideUrls ? "carousel" : "image",
         slides: slideUrls || null,
         blogSlug: topic._blogSlug || null,
         fbId: results.facebook || null,

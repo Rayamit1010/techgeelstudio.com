@@ -367,8 +367,51 @@ async function postFacebookAlbum({ pageId, pageToken }, imageUrls, message, link
   return postId;
 }
 
+/**
+ * Publish an Instagram Reel.
+ *
+ * Worth the extra machinery on an account with no audience: Instagram pushes
+ * Reels to NON-followers through the Reels feed, while a feed post mostly
+ * reaches people who already follow you.
+ *
+ * Video containers take far longer to become FINISHED than images — Instagram
+ * has to download and transcode the file — so this polls longer than the image
+ * path rather than reusing its ~45s budget.
+ */
+async function postInstagramReel({ igUserId, pageToken }, videoUrl, caption, coverUrl) {
+  if (!igUserId) throw new Error("No Instagram Business account linked to the Page.");
+
+  const params = {
+    media_type: "REELS",
+    video_url: videoUrl,
+    caption,
+    share_to_feed: "true",     // also appear in the grid, not only the Reels tab
+    access_token: pageToken,
+  };
+  if (coverUrl) params.cover_url = coverUrl;
+
+  const container = await graph(`/${igUserId}/media`, params, "POST");
+
+  // Up to ~5 minutes: transcoding a 1080x1920 clip is not instant, and
+  // publishing an unfinished container fails the whole post.
+  let status = "IN_PROGRESS";
+  for (let i = 0; i < 60 && status === "IN_PROGRESS"; i++) {
+    await sleep(5000);
+    const s = await graph(`/${container.id}`, { fields: "status_code,status", access_token: pageToken });
+    status = s.status_code || "IN_PROGRESS";
+    if (status === "ERROR") throw new Error(`Instagram rejected the reel: ${s.status || "unknown reason"}`);
+  }
+  if (status !== "FINISHED") throw new Error(`Instagram reel not ready after ~5min (status ${status})`);
+
+  const pub = await graph(`/${igUserId}/media_publish`, {
+    creation_id: container.id,
+    access_token: pageToken,
+  }, "POST");
+  return pub.id;
+}
+
 module.exports = {
   resolveTargets, uploadImage, postFacebook, postInstagram,
-  postInstagramCarousel, postFacebookAlbum,
+  postInstagramCarousel, postFacebookAlbum, postInstagramReel,
   postThreads, postLinkedIn,
 };
