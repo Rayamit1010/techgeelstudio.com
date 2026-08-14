@@ -114,7 +114,12 @@ function statusRow(name, id, err, link) {
   // 5) Publish — never let one network's failure block the other
   const results = {};
   try {
-    results.facebook = await postFacebook(targets, imageUrl, topic.captions?.facebook || topic.fullCaption);
+    results.facebook = await postFacebook(
+      targets,
+      imageUrl,
+      topic.captions?.facebook || topic.fullCaption,
+      topic.captions?.facebookComment,
+    );
     log("✅ Facebook:", `https://www.facebook.com/${results.facebook}`);
   } catch (e) {
     results.facebookError = e.message;

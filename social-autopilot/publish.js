@@ -91,14 +91,33 @@ async function uploadImage(localPath, remoteName) {
 
 /* ------------------------------------------------------------- posting ----- */
 
-async function postFacebook({ pageId, pageToken }, imageUrl, message) {
+/**
+ * @param {string} [linkComment]  URL/CTA to post as the FIRST COMMENT rather
+ *   than in the caption. Facebook demotes posts that send people off-platform,
+ *   so a link in the body costs reach on every post. Putting it in the first
+ *   comment keeps the destination one tap away without paying that tax.
+ *   Non-fatal: if the comment fails, the post still stands.
+ */
+async function postFacebook({ pageId, pageToken }, imageUrl, message, linkComment) {
   const out = await graph(`/${pageId}/photos`, {
     url: imageUrl,
     message,
     published: "true",
     access_token: pageToken,
   }, "POST");
-  return out.post_id || out.id;
+  const postId = out.post_id || out.id;
+
+  if (linkComment && postId) {
+    try {
+      await graph(`/${postId}/comments`, {
+        message: linkComment,
+        access_token: pageToken,
+      }, "POST");
+    } catch (e) {
+      console.warn("[publish] first comment failed (post is still live):", e.message);
+    }
+  }
+  return postId;
 }
 
 async function postInstagram({ igUserId, pageToken }, imageUrl, caption) {

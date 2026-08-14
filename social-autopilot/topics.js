@@ -456,19 +456,70 @@ function normalize(t) {
   return { fbText, igText, primary: clean(primary), niche: clean(niche), local: clean(local) };
 }
 
-function withCTA(text) {
-  const hasCTA = /techgeekstudio\.com|free-?audit|wa\.me|whatsapp/i.test(text);
-  return hasCTA ? text : `${text}\n\n👉 Free audit: ${AUDIT}  📲 WhatsApp: ${WA}`;
+// Matches a link in every shape the model actually emits: full URL, bare
+// domain with no scheme, or a wa.me handle. The scheme-less form matters —
+// "techgeekstudio.com/free-audit" is still an outbound link to Facebook.
+const LINK_RE = /(https?:\/\/\S+|\bwa\.me\/\S+|\b[a-z0-9-]+\.(?:com|in|co|io|net|org)\/\S*)/i;
+
+/**
+ * Remove links from caption copy.
+ *
+ * Deletes the whole SENTENCE (or line) containing the link rather than just
+ * the URL: excising it in place leaves dangling prepositions — "Get a free
+ * audit at today", "Ping us on anytime" — which reads worse than the link we
+ * were trying to remove.
+ */
+function stripLinks(text) {
+  const MASK = " LINK ";          // no dots, so sentence splitting is safe
+  const linkRe = new RegExp(LINK_RE.source, "gi");
+  const kept = [];
+
+  for (const rawLine of String(text || "").split("\n")) {
+    // Mask links BEFORE splitting sentences — the dots inside a URL are not
+    // sentence boundaries, and splitting on them shreds the URL into fragments
+    // like "me/919354223369" that then survive the filter.
+    const masked = rawLine.replace(linkRe, MASK);
+    if (!masked.includes(MASK)) { kept.push(rawLine); continue; }
+
+    // A line that is essentially just a CTA + link goes entirely.
+    const withoutLink = masked.split(MASK).join(" ");
+    if (withoutLink.replace(/[^A-Za-z]/g, "").length < 12) continue;
+
+    // Otherwise drop only the sentence that carried the link.
+    const sentences = masked.match(/[^.!?]+[.!?]*\s*/g) || [masked];
+    const clean = sentences.filter((s) => !s.includes(MASK)).join("").trim();
+    if (clean) kept.push(clean);
+  }
+
+  return kept.join("\n").replace(/[ \t]{2,}/g, " ").replace(/\n{3,}/g, "\n\n").trim();
 }
 
-/** Per-platform captions: FB gets a tight hashtag set, IG gets the full set. */
+/**
+ * Per-platform captions.
+ *
+ * Facebook: NO link in the body. Facebook demotes posts that push people off
+ * platform, so the URL moves to the first comment (see publish.js). Hashtags
+ * are kept to a tight set — they do little for reach on FB and a wall of them
+ * reads as spam.
+ *
+ * Instagram: URLs in captions are not clickable at all, so printing one is
+ * dead weight that looks like spam. Point at the bio link instead. IG is where
+ * hashtags still do discovery work, so it gets the full tiered set.
+ */
 function buildCaptions(t) {
   const n = normalize(t);
-  const fbTags = [...n.primary, ...n.local].slice(0, 5).join(" ");
+  const fbTags = [...n.primary, ...n.local].slice(0, 4).join(" ");
   const igTags = [...n.primary, ...n.niche, ...n.local].slice(0, 15).join(" ");
+
+  const fbBody = stripLinks(n.fbText);
+  const igBody = stripLinks(n.igText);
+
   return {
-    facebook: withCTA(n.fbText) + (fbTags ? `\n\n${fbTags}` : ""),
-    instagram: withCTA(n.igText) + (igTags ? `\n\n${igTags}` : ""),
+    facebook: `${fbBody}\n\n💬 Free website + SEO audit — link in the first comment.` +
+      (fbTags ? `\n\n${fbTags}` : ""),
+    facebookComment: `Free website & SEO audit (24-hour turnaround) 👉 ${AUDIT}\nPrefer WhatsApp? ${WA}`,
+    instagram: `${igBody}\n\n👉 Free website + SEO audit — link in bio.` +
+      (igTags ? `\n\n${igTags}` : ""),
   };
 }
 
