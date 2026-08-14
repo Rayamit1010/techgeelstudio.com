@@ -21,6 +21,7 @@ const { renderPost, renderCarousel } = require("./render");
 const { resolveTargets, uploadImage, postFacebook, postInstagram, postInstagramCarousel, postFacebookAlbum, postThreads, postLinkedIn } = require("./publish");
 const history = require("./history");
 const insights = require("./insights");
+const dashboard = require("./dashboard");
 const { pillarForToday, dayNumber } = require("./strategy");
 const { fetchPromotableBlog, topicFromBlog } = require("./blog");
 
@@ -239,6 +240,37 @@ function statusRow(name, id, err, link) {
     });
     history.save(hist);
     log(`History updated (${hist.length} posts).`);
+
+    // Mirror into social_posts so /dashboard/social reflects reality. The table
+    // existed with a full API and sat at 0 rows because nothing ever wrote to
+    // it. Strictly best-effort: history.json above remains the source of truth
+    // for dedup and learning, and a failure here must never cost a published
+    // post its record.
+    try {
+      const res = await dashboard.record({
+        date,
+        pillar: topic.pillar || null,
+        source: topic._source || null,
+        category: topic.category || null,
+        headline: topic.headline,
+        hook: topic.hook || null,
+        captions: {
+          facebook: topic.captions?.facebook || topic.fullCaption,
+          instagram: topic.captions?.instagram || topic.fullCaption,
+        },
+        hashtags: topic.hashtags || null,
+        mediaUrl: imageUrl,
+        mediaType: slideUrls ? "carousel" : "image",
+        slides: slideUrls || null,
+        blogSlug: topic._blogSlug || null,
+        fbId: results.facebook || null,
+        igId: results.instagram || null,
+        ts: new Date().toISOString(),
+      });
+      log(res.ok ? `Dashboard synced: ${res.detail}` : `Dashboard sync skipped: ${res.detail}`);
+    } catch (e) {
+      log("Dashboard sync failed (non-fatal):", e.message);
+    }
   }
 
   stepSummary(
