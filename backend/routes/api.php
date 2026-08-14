@@ -11,6 +11,7 @@ use App\Http\Controllers\Api\BlogController;
 use App\Http\Controllers\Api\TwoFactorController;
 use App\Http\Controllers\Api\ChatbotController;
 use App\Http\Controllers\Api\TrackController;
+use App\Http\Controllers\Api\TestimonialController;
 use App\Http\Controllers\Api\EmailAutomationController;
 use App\Http\Controllers\Api\EmailTrackController;
 use App\Http\Controllers\Api\InvoiceController;
@@ -108,6 +109,10 @@ Route::post('/chatbot/message', [ChatbotController::class, 'message'])->middlewa
 // First-party pageview beacon. Throttled generously because it fires on every
 // page view, not per form submit; it only ever increments an aggregate counter.
 Route::post('/track', [TrackController::class, 'store'])->middleware('throttle:120,1');
+
+// Testimonials — public read. is_illustrative always travels with the payload
+// so an invented quote can never be rendered as a real endorsement.
+Route::get('/testimonials', [TestimonialController::class, 'index']);
 
 // WhatsApp webhook (public — verified by token)
 Route::get('/whatsapp/webhook',  [WhatsappController::class, 'verify']);
@@ -286,6 +291,14 @@ Route::middleware(['auth:sanctum', \App\Http\Middleware\EnsureAdmin::class, \App
     });
 
     // Dashboard — Analytics
+    // Dashboard — Testimonials CRUD
+    Route::prefix('dashboard/testimonials')->group(function () {
+        Route::get('/',            [TestimonialController::class, 'adminIndex']);
+        Route::post('/',           [TestimonialController::class, 'store']);
+        Route::put('/{testimonial}',    [TestimonialController::class, 'update']);
+        Route::delete('/{testimonial}', [TestimonialController::class, 'destroy']);
+    });
+
     Route::prefix('dashboard/analytics')->group(function () {
         // First-party traffic, so "did anyone visit last week" is answerable
         // without a Google login. See TrackController.

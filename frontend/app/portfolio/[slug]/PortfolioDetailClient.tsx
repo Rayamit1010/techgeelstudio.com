@@ -21,6 +21,9 @@ export interface PortfolioItem {
   execution: string | null;
   results_detail: string | null;
   testimonial: { text: string; author?: string; name?: string; role?: string; position?: string } | string | null;
+  /** True when this case study is an illustrative scenario, not a real client
+   *  engagement. It MUST be labelled on screen — see the notice below. */
+  is_illustrative?: boolean;
   tags: string[] | null;
   seo_title?: string | null;
   seo_description?: string | null;
@@ -184,10 +187,24 @@ export default function PortfolioDetailClient({ slug, initialItem = null }: Prop
             ))}
           </div>
 
+          {item.is_illustrative && (
+            <aside className="pf-illustrative" role="note">
+              <strong>Illustrative example.</strong> This case study shows the approach we take
+              and the kind of outcome it is designed to produce. It is not a record of a specific
+              client engagement, and the company name, quote and figures are not real.{" "}
+              <Link href="/portfolio">See the real client sites we have built</Link>.
+            </aside>
+          )}
+
           {testimonial && (
             <blockquote className="pf-detail-quote" style={{ borderColor: `${color}40` }}>
               <p>&ldquo;{testimonial.text}&rdquo;</p>
-              {testimonial.author && <footer>— {testimonial.author}</footer>}
+              {testimonial.author && (
+                <footer>
+                  — {testimonial.author}
+                  {item.is_illustrative && <span className="pf-quote-tag">illustrative, not a real quote</span>}
+                </footer>
+              )}
             </blockquote>
           )}
         </div>
@@ -196,6 +213,18 @@ export default function PortfolioDetailClient({ slug, initialItem = null }: Prop
       <CtaBanner />
 
       <style>{`
+        /* Illustrative-case notice. Deliberately prominent: a disclaimer a
+           reader can skim past is not a disclaimer. */
+        .pf-illustrative { margin: 0 0 1.75rem; padding: 1rem 1.15rem; border-radius: 12px;
+          background: #FEF3C7; border: 1px solid #FCD34D; color: #713F12;
+          font-size: 0.94rem; line-height: 1.6; }
+        .pf-illustrative strong { color: #713F12; }
+        .pf-illustrative a { color: #92400E; text-decoration: underline; font-weight: 600; }
+        .pf-quote-tag { display: inline-block; margin-left: 0.55rem; padding: 0.12rem 0.5rem;
+          border-radius: 999px; background: #FEF3C7; border: 1px solid #FCD34D;
+          color: #713F12; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.01em;
+          text-transform: none; }
+
         .pf-detail-cat { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.3rem 0.75rem; border-radius: 100px; }
         .pf-detail-tag { font-size: 0.75rem; color: var(--color-text-muted); background: var(--color-bg-card); border: 1px solid var(--color-border); padding: 0.2rem 0.6rem; border-radius: 100px; }
         .pf-detail-meta { display: flex; gap: 2.5rem; flex-wrap: wrap; margin-top: 1.5rem; }
