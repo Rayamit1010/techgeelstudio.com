@@ -49,6 +49,18 @@ function statusRow(name, id, err, link) {
   const avoid = history.recentHeadlines(hist, 40);
   if (hist.length) log(`History: ${hist.length} prior posts (avoiding last ${avoid.length} headlines/hooks).`);
 
+  // Phase 13: close the loop. insights.js has been scoring posts all along and
+  // nothing consumed it. The gate lives in history.js — until there is enough
+  // real engagement to separate signal from a stray like, this reports
+  // not-confident and the deterministic pillar mix runs untouched.
+  const perf = history.pillarPerformance(hist);
+  if (perf.confident) {
+    perf.topHeadlines = history.topPerformers(hist, 3).map((p) => p.headline);
+    log(`Performance signal ACTIVE (${perf.reason}); best pillar: ${perf.pillars[0].pillar}`);
+  } else {
+    log(`Performance signal held back — ${perf.reason}. Using the fixed pillar rotation.`);
+  }
+
   // The workflow fires in several windows because GitHub's scheduler runs
   // best-effort (observed 2-3h late), so one of them lands near 11:00 IST.
   // Whichever wins posts; the rest exit here so the page never gets duplicates.
@@ -72,7 +84,7 @@ function statusRow(name, id, err, link) {
       log(`Promoting blog: ${post.slug}`);
     }
   }
-  if (!topic) topic = await getTodayTopic(avoid);
+  if (!topic) topic = await getTodayTopic(avoid, perf);
   log(`Topic (${topic._source} · ${topic.pillar}):`, topic.headline, `[${topic.category}]`);
 
   // 2) Render creative

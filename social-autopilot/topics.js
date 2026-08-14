@@ -68,13 +68,33 @@ function claimsFabricatedProof(obj) {
   return FABRICATED_PROOF.find((re) => re.test(text)) || null;
 }
 
-async function generateWithAI(trends, pillar, avoid = []) {
+async function generateWithAI(trends, pillar, avoid = [], perf = null) {
   if (!GEMINI_KEY && !AI_KEY) return null;   // no provider configured → use the bank
   const today = new Date().toISOString().slice(0, 10);
   const trendLine = trends.length ? `Trending in India today: ${trends.join(", ")}.` : "";
   const avoidLine = avoid.length
     ? `Do NOT repeat these recent posts (pick a different angle/headline): ${avoid.slice(0, 12).map((h) => `"${h}"`).join(", ")}.\n\n`
     : "";
+
+  // Closed loop: what actually earned engagement feeds back into how today's
+  // post is written. Deliberately silent unless the gate in history.js passed —
+  // handing the model 0-vs-1 scores from an audience of nobody would invent a
+  // pattern out of noise, which is worse than no signal at all.
+  let perfLine = "";
+  if (perf && perf.confident && Array.isArray(perf.pillars) && perf.pillars.length) {
+    const ranked = perf.pillars
+      .map((p) => `${p.pillar} (avg ${p.avg.toFixed(1)} over ${p.posts})`)
+      .join(", ");
+    const best = perf.pillars[0];
+    perfLine =
+      `MEASURED PERFORMANCE (our own posts, real engagement): ${ranked}. ` +
+      `"${best.pillar}" is currently our strongest. Write today's post with the depth and ` +
+      `specificity that made that pillar work — do NOT change the assigned pillar below.` +
+      (perf.topHeadlines?.length
+        ? ` Our best-performing headlines so far: ${perf.topHeadlines.map((h) => `"${h}"`).join(", ")}.`
+        : "") +
+      "\n\n";
+  }
 
   const system =
     "You are the senior social-media strategist and copywriter for this business. You write " +
@@ -95,6 +115,7 @@ async function generateWithAI(trends, pillar, avoid = []) {
     `Today is ${today}. ${trendLine}\n\n` +
     `TODAY'S CONTENT PILLAR: ${pillar.label}. ${pillar.directive}\n\n` +
     avoidLine +
+    perfLine +
     "Build the post around a specific, useful angle from the business's services. Only tie to " +
     "the trending terms if there's a genuine marketing link.\n\n" +
     "Structure every caption as: a scroll-stopping HOOK (first line) → a short value-driven BODY " +
@@ -523,11 +544,17 @@ function buildCaptions(t) {
   };
 }
 
-/** @param {string[]} avoid  recent headlines to steer the AI away from (dedup). */
-async function getTodayTopic(avoid = []) {
+/**
+ * @param {string[]} avoid  recent headlines to steer the AI away from (dedup).
+ * @param {object}   [perf] gated performance signal from history.pillarPerformance().
+ *   Only used when `perf.confident` — see the gate in history.js for why acting
+ *   on thin engagement data is worse than not acting at all. The pillar mix
+ *   itself is never distorted; this only informs HOW the post is written.
+ */
+async function getTodayTopic(avoid = [], perf = null) {
   const pillar = pillarForToday();
   const trends = await fetchIndiaTrends();
-  const ai = await generateWithAI(trends, pillar, avoid);
+  const ai = await generateWithAI(trends, pillar, avoid, perf);
   const t = ai || fromBank();
   t.pillar = pillar.label;
   t.trends = trends;

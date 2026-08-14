@@ -106,4 +106,71 @@ function postedToday(list, date = new Date()) {
   return list.some((e) => e && e.date === today && (e.fbId || e.igId));
 }
 
-module.exports = { load, save, recentHeadlines, seen, sftpReady, postedToday };
+/* ------------------------------------------------ performance signal ------- */
+
+/**
+ * Minimum evidence before past engagement is allowed to steer content.
+ *
+ * This gate is the whole point of the function. insights.js has been scoring
+ * every post since 4 Aug, but on a Page with no audience those scores are 0s
+ * and a stray 1 — technically variable, statistically meaningless. Ranking
+ * pillars on that would "learn" that Educational wins because one post caught a
+ * single like, then compound the mistake daily. Superstition is worse than the
+ * fixed rotation, which is at least balanced by design.
+ *
+ * So: require several scored posts per pillar AND enough total engagement that
+ * the differences cannot come down to one interaction. Until then this reports
+ * not-confident and strategy.js runs its deterministic mix untouched.
+ */
+const MIN_SCORED_POSTS = 12;   // scored posts across the corpus
+const MIN_PER_PILLAR   = 3;    // scored posts before a pillar is rankable
+const MIN_TOTAL_SCORE  = 25;   // total engagement before differences mean anything
+
+/**
+ * Aggregate engagement by content pillar.
+ * @returns {{confident: boolean, reason: string, pillars: object[]}}
+ */
+function pillarPerformance(list) {
+  const scored = (list || []).filter(
+    (e) => e && e.pillar && e.metrics && typeof e.metrics.score === "number",
+  );
+  const totalScore = scored.reduce((s, e) => s + e.metrics.score, 0);
+
+  const byPillar = new Map();
+  for (const e of scored) {
+    const p = byPillar.get(e.pillar) || { pillar: e.pillar, posts: 0, total: 0 };
+    p.posts += 1;
+    p.total += e.metrics.score;
+    byPillar.set(e.pillar, p);
+  }
+  const pillars = [...byPillar.values()]
+    .map((p) => ({ ...p, avg: p.posts ? p.total / p.posts : 0 }))
+    .sort((a, b) => b.avg - a.avg);
+
+  if (scored.length < MIN_SCORED_POSTS) {
+    return { confident: false, reason: `only ${scored.length}/${MIN_SCORED_POSTS} scored posts`, pillars };
+  }
+  if (totalScore < MIN_TOTAL_SCORE) {
+    return { confident: false, reason: `total engagement ${totalScore} < ${MIN_TOTAL_SCORE}`, pillars };
+  }
+  const rankable = pillars.filter((p) => p.posts >= MIN_PER_PILLAR);
+  if (rankable.length < 2) {
+    return { confident: false, reason: `only ${rankable.length} pillar(s) with ${MIN_PER_PILLAR}+ posts`, pillars };
+  }
+  return { confident: true, reason: `${scored.length} posts, total score ${totalScore}`, pillars: rankable };
+}
+
+/** Headlines of the best-performing posts — context for the generator. */
+function topPerformers(list, n = 3) {
+  return (list || [])
+    .filter((e) => e && e.metrics && typeof e.metrics.score === "number" && e.metrics.score > 0)
+    .sort((a, b) => b.metrics.score - a.metrics.score)
+    .slice(0, n)
+    .map((e) => ({ headline: e.headline, pillar: e.pillar, score: e.metrics.score }));
+}
+
+module.exports = {
+  load, save, recentHeadlines, seen, sftpReady, postedToday,
+  pillarPerformance, topPerformers,
+  MIN_SCORED_POSTS, MIN_PER_PILLAR, MIN_TOTAL_SCORE,
+};
