@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\ClientPortalController;
 use App\Http\Controllers\Api\BlogController;
 use App\Http\Controllers\Api\TwoFactorController;
 use App\Http\Controllers\Api\ChatbotController;
+use App\Http\Controllers\Api\TrackController;
 use App\Http\Controllers\Api\EmailAutomationController;
 use App\Http\Controllers\Api\EmailTrackController;
 use App\Http\Controllers\Api\InvoiceController;
@@ -103,6 +104,10 @@ Route::get('/email/track/click',     [EmailTrackController::class, 'click'])->mi
 
 // Chatbot — rate-limited to 10/minute per IP
 Route::post('/chatbot/message', [ChatbotController::class, 'message'])->middleware('throttle:10,1');
+
+// First-party pageview beacon. Throttled generously because it fires on every
+// page view, not per form submit; it only ever increments an aggregate counter.
+Route::post('/track', [TrackController::class, 'store'])->middleware('throttle:120,1');
 
 // WhatsApp webhook (public — verified by token)
 Route::get('/whatsapp/webhook',  [WhatsappController::class, 'verify']);
@@ -282,6 +287,9 @@ Route::middleware(['auth:sanctum', \App\Http\Middleware\EnsureAdmin::class, \App
 
     // Dashboard — Analytics
     Route::prefix('dashboard/analytics')->group(function () {
+        // First-party traffic, so "did anyone visit last week" is answerable
+        // without a Google login. See TrackController.
+        Route::get('/traffic',    [TrackController::class, 'summary']);
         Route::get('/overview',   [AnalyticsController::class, 'overview']);
         Route::get('/leads',      [AnalyticsController::class, 'leadAnalytics']);
         Route::get('/content',    [AnalyticsController::class, 'contentAnalytics']);

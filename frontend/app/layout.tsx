@@ -14,6 +14,7 @@ import MobileBottomNav from "@/components/common/MobileBottomNav";
 import { AuthProvider } from "@/contexts/AuthContext";
 import WhatsAppButton from "@/components/common/WhatsAppButton";
 import ScrollTracker from "@/components/common/ScrollTracker";
+import PageViewBeacon from "@/components/common/PageViewBeacon";
 import MarketingTags from "@/components/common/MarketingTags";
 
 // ── Fonts: self-hosted files, NOT next/font/google ────────────────────────────
@@ -219,6 +220,7 @@ export default function RootLayout({
             <MobileBottomNav />
             <WhatsAppButton />
             <ScrollTracker />
+            <PageViewBeacon />
           </SmoothScroll>
         </AuthProvider>
         {/* ── Google Analytics 4 — loaded after interactive for performance ── */}
