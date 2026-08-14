@@ -180,6 +180,12 @@ function statusRow(name, id, err, link) {
     hist.push({
       date,
       pillar: topic.pillar || null,
+      // Provenance matters for the learning loop: fromBank() ignores the
+      // assigned pillar entirely, but we stamp the rotation's label on it
+      // anyway, so a bank post's `pillar` is fiction. pillarPerformance()
+      // excludes these rather than attributing their engagement to a pillar
+      // that had nothing to do with the content.
+      source: topic._source || null,
       category: topic.category || null,
       headline: topic.headline,
       hook: topic.hook || null,

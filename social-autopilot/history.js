@@ -132,7 +132,14 @@ const MIN_TOTAL_SCORE  = 25;   // total engagement before differences mean anyth
  */
 function pillarPerformance(list) {
   const scored = (list || []).filter(
-    (e) => e && e.pillar && e.metrics && typeof e.metrics.score === "number",
+    (e) => e && e.pillar && e.metrics && typeof e.metrics.score === "number"
+      // Bank fallbacks are excluded: fromBank() ignores the assigned pillar,
+      // yet index.js still records the rotation's label, so their `pillar` does
+      // not describe the content. Counting them would attribute engagement to
+      // whichever pillar happened to be scheduled that day. Entries with no
+      // `source` predate this field and are kept — they cannot open the gate on
+      // their own, since it also requires real total engagement.
+      && e.source !== "bank",
   );
   const totalScore = scored.reduce((s, e) => s + e.metrics.score, 0);
 
