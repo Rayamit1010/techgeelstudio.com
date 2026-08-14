@@ -16,8 +16,18 @@ const GRAPH = "https://graph.facebook.com/v21.0";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /* ------------------------------------------------------------ Graph helper -
-   Retries transient Meta 5xx errors (which mean the request did not complete,
-   so re-issuing is safe — no double-post) with a short backoff. */
+   Retries transient Meta failures (which mean the request did not complete, so
+   re-issuing is safe — no double-post) with a short backoff. */
+
+// Meta reports throttling as an ERROR CODE IN THE BODY, not as a 5xx, so a
+// status-only check sails straight past it and loses the day's post over a
+// condition that clears in seconds.
+//   1   unknown/transient        2   service temporarily unavailable
+//   4   app rate limit           17  user rate limit
+//   32  page rate limit          613 calls-per-second limit
+// Deliberately NOT here: 190 (bad token), 100 (bad param), 200 (permissions) —
+// those never succeed on retry and should fail loudly.
+const TRANSIENT_CODES = new Set([1, 2, 4, 17, 32, 613]);
 
 async function graph(pathname, params, method = "GET", attempt = 1) {
   const url = new URL(GRAPH + pathname);
@@ -25,15 +35,31 @@ async function graph(pathname, params, method = "GET", attempt = 1) {
   const opts = { method };
   if (method === "GET") url.search = body.toString();
   else opts.body = body;
-  const res = await fetch(url, opts);
-  const json = await res.json().catch(() => ({}));
-  if (!res.ok || json.error) {
-    if (res.status >= 500 && attempt < 3) {
+
+  let res, json;
+  try {
+    res = await fetch(url, opts);
+    json = await res.json().catch(() => ({}));
+  } catch (netErr) {
+    // Socket/DNS failure — the request never landed, so retrying is safe.
+    if (attempt < 3) {
       await sleep(attempt * 4000);
       return graph(pathname, params, method, attempt + 1);
     }
+    throw new Error(`Graph ${method} ${pathname} → network: ${netErr.message}`);
+  }
+
+  if (!res.ok || json.error) {
     const e = json.error || {};
-    throw new Error(`Graph ${method} ${pathname} → ${res.status}: ${e.message || JSON.stringify(json)}`);
+    const retryable = res.status >= 500 || TRANSIENT_CODES.has(e.code);
+    if (retryable && attempt < 3) {
+      await sleep(attempt * 4000);
+      return graph(pathname, params, method, attempt + 1);
+    }
+    throw new Error(
+      `Graph ${method} ${pathname} → ${res.status}` +
+      (e.code ? ` [code ${e.code}]` : "") + `: ${e.message || JSON.stringify(json)}`,
+    );
   }
   return json;
 }
@@ -122,14 +148,34 @@ async function postFacebook({ pageId, pageToken }, imageUrl, message, linkCommen
 
 async function postInstagram({ igUserId, pageToken }, imageUrl, caption) {
   if (!igUserId) throw new Error("No Instagram Business account linked to the Page.");
-  // 1) create container
+  // 1) create container — Instagram now goes and fetches image_url itself
   const container = await graph(`/${igUserId}/media`, {
     image_url: imageUrl,
     caption,
     access_token: pageToken,
   }, "POST");
-  // 2) give IG a moment to fetch the image, then publish
-  await new Promise((r) => setTimeout(r, 6000));
+
+  // 2) Wait for Instagram to finish fetching, by ASKING rather than guessing.
+  //    This used to be a flat 6s sleep, which is a race: if IG's fetch of our
+  //    Hostinger-hosted image ran slow, media_publish fired against a container
+  //    that was still IN_PROGRESS and the day's Instagram post was lost. Poll
+  //    the documented status_code instead, up to ~45s.
+  let status = "IN_PROGRESS";
+  for (let i = 0; i < 15 && status === "IN_PROGRESS"; i++) {
+    await sleep(3000);
+    const s = await graph(`/${container.id}`, {
+      fields: "status_code,status",
+      access_token: pageToken,
+    });
+    status = s.status_code || "IN_PROGRESS";
+    if (status === "ERROR") {
+      throw new Error(`Instagram rejected the media container: ${s.status || "unknown reason"}`);
+    }
+  }
+  if (status !== "FINISHED") {
+    throw new Error(`Instagram media container not ready after ~45s (status ${status})`);
+  }
+
   const pub = await graph(`/${igUserId}/media_publish`, {
     creation_id: container.id,
     access_token: pageToken,
