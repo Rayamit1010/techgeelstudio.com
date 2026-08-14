@@ -426,6 +426,8 @@ export interface ChatResponse {
   quick_replies: string[];
   lead_captured: boolean;
   lead_name?: string;
+  /** Server detected buying intent — show the inline contact form. */
+  capture?: boolean;
 }
 
 export interface Keyword {

@@ -134,6 +134,8 @@ interface Message {
   quickReplies?: string[];
   isError?: boolean;
   retryText?: string;
+  /** Render the one-shot contact form inside this bubble. */
+  form?: boolean;
 }
 
 interface LeadData { name: string; email: string; phone: string; company: string; services: string; budget: string; }
@@ -258,6 +260,11 @@ export default function ChatWidget() {
   const { messages, isOpen, isLoading, error, online, leadStep, leadData, sessionId, unread, soundOn, proactiveFired } = state;
   const [input, setInput] = useState("");
   const [savingLead, setSavingLead] = useState(false);
+  // One-shot inline capture form (replaces the 3-turn conversational capture).
+  const [formShown, setFormShown] = useState(false);
+  const [formDone, setFormDone] = useState(false);
+  const [formBusy, setFormBusy] = useState(false);
+  const [formErr, setFormErr] = useState("");
   const bottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -367,13 +374,24 @@ export default function ChatWidget() {
 
       // Trigger lead capture: keyword match OR after 2nd user message (was 3 — too late)
       const userMsgCount = messages.filter(m => m.role === "user").length;
-      if (!data?.lead_captured && leadStep === 0 && (isLeadTrigger(text) || userMsgCount >= 1)) {
+      // Show ONE form instead of a three-message interrogation.
+      //
+      // The previous flow asked for name, then phone, then email as separate
+      // chat turns. Production logs show why that failed: of 17 real
+      // conversations only ONE produced a lead, and most sessions were a single
+      // turn — people who had already said "I want a quote for SEO" were being
+      // asked to send three more messages, and simply left. One form is one
+      // interaction. `capture` comes from the server's deterministic intent
+      // check; the local trigger stays as a fallback when the API is down.
+      const wantsCapture = data?.capture === true || isLeadTrigger(text) || userMsgCount >= 1;
+      if (!data?.lead_captured && !formShown && wantsCapture) {
+        setFormShown(true);
         setTimeout(() => {
-          dispatch({ type: "LEAD_STEP", v: 1 });
           dispatch({ type: "ADD", msg: mkMsg("bot",
-            "Quick one before I continue — what email should I send your **free personalised audit** to? Takes 24h, no cost. 📧 What's your name?",
+            "Happy to put real numbers to that. Where should I send it? I'll come back within 24 hours — no cost, no obligation.",
+            { form: true },
           )});
-        }, 900);
+        }, 700);
       }
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Unexpected error";
@@ -384,7 +402,49 @@ export default function ChatWidget() {
     } finally {
       dispatch({ type: "LOADING", v: false });
     }
-  }, [messages, sessionId, isOpen, unread, soundOn, leadStep]);
+  }, [messages, sessionId, isOpen, unread, soundOn, formShown]);
+
+  // ── Inline lead form ────────────────────────────────────────────────────────
+  const submitInlineLead = useCallback(async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+    const name = String(fd.get("name") || "").trim();
+    const email = String(fd.get("email") || "").trim();
+    const phone = String(fd.get("phone") || "").trim();
+    if (!name || !email) { setFormErr("Name and email please."); return; }
+
+    setFormBusy(true);
+    setFormErr("");
+    try {
+      const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "https://techgeekstudio.com";
+      const res = await fetch(`${BACKEND}/api/leads`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name, email, phone,
+          // Field names must match LeadController's validate() keys, or Laravel
+          // silently drops them and the lead loses its attribution.
+          source_type: "chatbot",
+          service_interest: "Chatbot enquiry",
+          message: `Chatbot enquiry. Session: ${sessionId}`,
+        }),
+      });
+      // Check the response. Reporting success on a 422 is how the exit-intent
+      // popup quietly lost leads for weeks.
+      if (!res.ok) throw new Error(`lead submit failed: ${res.status}`);
+
+      setFormDone(true);
+      trackChatbotLead();
+      dispatch({ type: "ADD", msg: mkMsg("bot",
+        `Got it, ${name.split(" ")[0]} — I'll come back to you within 24 hours. Anything else you want to know meanwhile?`,
+        { quickReplies: ["What do you charge?", "How long does SEO take?", "See your work"] },
+      )});
+    } catch {
+      setFormErr("Could not send — email hello@techgeekstudio.com and we'll pick it up.");
+    } finally {
+      setFormBusy(false);
+    }
+  }, [sessionId]);
 
   // ── Handle lead step ────────────────────────────────────────────────────────
   const handleLeadStep = useCallback(async (value: string): Promise<boolean> => {
@@ -591,6 +651,17 @@ export default function ChatWidget() {
                   {msg.isError && msg.retryText && (
                     <button className="retry-btn" onClick={() => handleSend(msg.retryText)}>↺ Retry</button>
                   )}
+                  {msg.form && !formDone && (
+                    <form className="lead-inline" onSubmit={submitInlineLead}>
+                      <input name="name" placeholder="Your name" required autoComplete="name" />
+                      <input name="email" type="email" placeholder="Email" required autoComplete="email" />
+                      <input name="phone" placeholder="Phone / WhatsApp (optional)" autoComplete="tel" />
+                      {formErr && <span className="lead-inline-err">{formErr}</span>}
+                      <button type="submit" disabled={formBusy}>
+                        {formBusy ? "Sending…" : "Send it over →"}
+                      </button>
+                    </form>
+                  )}
                 </div>
               </div>
             ))}
@@ -670,6 +741,20 @@ export default function ChatWidget() {
       )}
 
       <style>{`
+        /* Inline lead form — one interaction instead of a three-turn ask. */
+        .lead-inline { display: flex; flex-direction: column; gap: 7px; margin-top: 9px;
+          padding: 12px; border-radius: 12px; background: #F1F5F9; border: 1px solid #E2E8F0; }
+        .lead-inline input { padding: 9px 11px; border-radius: 8px; border: 1px solid #CBD5E1;
+          font-size: 13.5px; font-family: inherit; color: #0F172A; background: #FFFFFF; outline: none; }
+        .lead-inline input:focus { border-color: #2563EB; box-shadow: 0 0 0 3px rgba(37,99,235,.14); }
+        .lead-inline input::placeholder { color: #94A3B8; }
+        .lead-inline button { margin-top: 2px; padding: 10px 12px; border: none; border-radius: 8px;
+          background: #2563EB; color: #FFFFFF; font-weight: 600; font-size: 13.5px;
+          font-family: inherit; cursor: pointer; }
+        .lead-inline button:hover:not(:disabled) { background: #1D4ED8; }
+        .lead-inline button:disabled { opacity: .6; cursor: default; }
+        .lead-inline-err { color: #B91C1C; font-size: 12px; }
+
         /* ─── WhatsApp Float ─────────────────────────────────────────────── */
         .wa-float{position:fixed;bottom:96px;right:24px;z-index:9998;display:flex;align-items:center;gap:8px;background:#25D366;color:#fff;border-radius:50px;padding:11px 14px;text-decoration:none;font-size:.8rem;font-weight:600;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:all .3s cubic-bezier(.34,1.56,.64,1);overflow:hidden;max-width:44px;}
         .wa-float:hover{max-width:180px;box-shadow:0 6px 28px rgba(37,211,102,.5);}

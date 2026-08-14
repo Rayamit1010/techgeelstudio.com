@@ -130,7 +130,34 @@ PROMPT;
             'quick_replies' => $quickReplies,
             'lead_captured' => $leadCaptured,
             'lead_name'     => $leadData['name'] ?? null,
+            // Tell the widget to show the inline contact form. See the note on
+            // hasBuyingIntent() for why this is not left to the AI.
+            'capture'       => ! $leadCaptured && $this->hasBuyingIntent($message),
         ];
+    }
+
+    /**
+     * Does this message express intent to BUY rather than to browse?
+     *
+     * Detected here, deterministically, rather than trusting the model to ask.
+     * The system prompt has always told it to "capture lead info naturally when
+     * the user shows buying intent", and the production logs show how that went:
+     * of 17 real conversations — including "I want to get a quote for SEO",
+     * "Get a Quote" and "What is your pricing for SEO services?" — exactly ONE
+     * produced a lead. Most were a single turn: the visitor asked, got a helpful
+     * answer, and left. A lead was only ever recorded if someone volunteered an
+     * email address in free text, which almost nobody does.
+     */
+    private function hasBuyingIntent(string $message): bool
+    {
+        $t = mb_strtolower($message);
+
+        return (bool) preg_match(
+            '/\b(quote|quotation|pricing|price|cost|charges|budget|package|'
+            . 'hire|engage|onboard|get started|sign up|proposal|estimate|'
+            . 'how much|kitna|rate card|retainer|audit)\b/',
+            $t
+        );
     }
 
     // ─── AI Response ──────────────────────────────────────────────────────────
