@@ -11,6 +11,7 @@ const navItems = [
     items: [
       { href: "/dashboard", label: "Dashboard", exact: true, icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg> },
       { href: "/dashboard/analytics", label: "Analytics", exact: false, icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg> },
+      { href: "/dashboard/traffic", label: "Traffic", exact: false, icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg> },
       { href: "/dashboard/gsc", label: "Search Console", exact: false, icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><circle cx="11" cy="11" r="4" strokeDasharray="4 2"/></svg> },
     ],
   },
@@ -67,6 +68,7 @@ const PAGE_TITLES: Record<string, string> = {
   "/dashboard/pages": "Page Content",
   "/dashboard/ai-studio": "AI Studio",
   "/dashboard/analytics": "Analytics",
+  "/dashboard/traffic": "Traffic",
   "/dashboard/gsc": "Search Console",
   "/dashboard/leads": "Leads & CRM",
   "/dashboard/email": "Email Campaigns",
