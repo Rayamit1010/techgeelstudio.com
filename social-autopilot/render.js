@@ -419,7 +419,138 @@ async function renderPost(raw, outPath, themeIndex) {
   return outPath;
 }
 
-module.exports = { renderPost };
+/* ------------------------------------------------------------- carousel ---- */
+
+/** Shared furniture so every slide reads as one series. */
+function slideChrome(accent, { counter } = {}) {
+  return (
+    `<rect width="${W}" height="${H}" fill="${BG}"/>` +
+    `<rect width="${W}" height="${H}" fill="url(#dots)"/>` +
+    `<rect x="0" y="0" width="10" height="${H}" fill="${accent}"/>` +
+    `<rect x="${M}" y="72" width="46" height="46" rx="12" fill="url(#mark)"/>` +
+    tp("xb", "TG", M + 23, 103, 19, "#FFFFFF", { anchor: "middle" }) +
+    tp("sb", "TechGeekStudio", M + 60, 102, 21, INK) +
+    (counter ? tp("md", counter, W - M, 102, 17, MUTE, { anchor: "end", tracking: 1.2 }) : "")
+  );
+}
+
+function slideDefs(accent) {
+  return `<defs>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="${accent}"/><stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.5" fill="${INK}" fill-opacity="0.05"/>
+    </pattern>
+  </defs>`;
+}
+
+async function writeSlide(inner, accent, outPath) {
+  const svg = `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+  ${slideDefs(accent)}
+  ${inner}
+</svg>`;
+  if (/NaN|undefined|Infinity/.test(svg)) {
+    throw new Error("carousel: SVG contains a non-finite value — refusing to publish");
+  }
+  await sharp(Buffer.from(svg)).jpeg({ quality: 92, chromaSubsampling: "4:4:4" }).toFile(outPath);
+  return outPath;
+}
+
+/**
+ * Render a 5-slide carousel: cover → 3 takeaways → CTA.
+ *
+ * Carousels are among the strongest engagement formats because each swipe is a
+ * fresh impression, and we already generate exactly the material they need —
+ * the model returns 3 short `points` for every post and they were previously
+ * squeezed into one square. Deliberately a SEPARATE function: renderPost is the
+ * verified daily path and is not touched here.
+ *
+ * @returns {Promise<string[]>} slide paths in order (Instagram needs 3-10).
+ */
+async function renderCarousel(raw, outDir, themeIndex) {
+  const t = {
+    category: clean(raw.category || "Digital Marketing"),
+    headline: clean(raw.headline),
+    subtext: clean(raw.subtext),
+    points: Array.isArray(raw.points) ? raw.points.map(clean).filter(Boolean).slice(0, 3) : [],
+  };
+  if (t.points.length !== 3) {
+    throw new Error(`carousel needs exactly 3 points, got ${t.points.length}`);
+  }
+
+  const th = THEMES[(themeIndex ?? Math.floor(Date.now() / 86400000)) % THEMES.length];
+  const accent = th.accent;
+  const total = 5;
+  const paths = [];
+  const file = (n) => path.join(outDir, `slide-${n}.jpg`);
+
+  /* 1 — cover: the hook, big. */
+  {
+    const { lines, fsize, lh } = fitLines(t.headline, "xb", {
+      maxLines: 4, tracking: -1.5, budgetH: 430, fsMax: 96, fsMin: 46, lhRatio: 1.06,
+    });
+    const y0 = Math.round(300 + fsize * 0.78);
+    let inner = slideChrome(accent, { counter: `1/${total}` }) +
+      headline(lines, M, y0, fsize, lh, accent);
+    let cursor = y0 + (lines.length - 1) * lh + 54;
+    if (t.subtext) {
+      const { lines: sub } = fitLines(t.subtext, "md", { maxLines: 2, fsMax: 30, fsMin: 30 });
+      inner += sub.map((l, i) => tp("md", l, M, cursor + i * 42, 30, BODY)).join("");
+    }
+    inner += tp("sb", "SWIPE", M, 992, 19, accent, { tracking: 2.4 }) +
+      `<g stroke="${accent}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">` +
+      `<line x1="${M + 84}" y1="985" x2="${M + 116}" y2="985"/>` +
+      `<polyline points="${M + 109},978 ${M + 116},985 ${M + 109},992"/></g>`;
+    paths.push(await writeSlide(inner, accent, file(1)));
+  }
+
+  /* 2-4 — one takeaway per slide, given room to breathe. */
+  for (let i = 0; i < 3; i++) {
+    const n = i + 2;
+    const { lines, fsize, lh } = fitLines(t.points[i], "xb", {
+      maxLines: 4, tracking: -1.5, budgetH: 400, fsMax: 84, fsMin: 44, lhRatio: 1.08,
+    });
+    // Centre badge + text as one block between the header and the foot, rather
+    // than pinning to a fixed y — a short one-line takeaway otherwise left the
+    // bottom half of the slide empty.
+    const BADGE = 86, GAP = 46;
+    const blockH = BADGE + GAP + fsize * 1.02 + (lines.length - 1) * lh;
+    const badgeY = Math.round(Math.max(210, 560 - blockH / 2));
+    const y0 = Math.round(badgeY + BADGE + GAP + fsize * 0.78);
+    const inner = slideChrome(accent, { counter: `${n}/${total}` }) +
+      `<rect x="${M}" y="${badgeY}" width="${BADGE}" height="${BADGE}" rx="22" fill="${accent}"/>` +
+      tp("xb", String(i + 1), M + BADGE / 2, badgeY + 64, 46, "#FFFFFF", { anchor: "middle" }) +
+      lines.map((l, k) => tp("xb", l, M, y0 + k * lh, fsize, INK, { tracking: -1.5 })).join("");
+    paths.push(await writeSlide(inner, accent, file(n)));
+  }
+
+  /* 5 — the ask. */
+  {
+    const { lines, fsize, lh } = fitLines("Want this done for you?", "xb", {
+      maxLines: 2, tracking: -1.5, fsMax: 84, fsMin: 52, lhRatio: 1.06,
+    });
+    // Flow everything from the headline block. Fixed y values collided the
+    // moment the headline wrapped to two lines — the descender of "you?" ran
+    // straight through the supporting copy.
+    const hY = 400;
+    const afterH = hY + (lines.length - 1) * lh + Math.round(fsize * 0.30) + 56;
+    const btnY = afterH + 42 + 46;
+    const btnW = Math.round(measure("sb", "Link in bio", 26) + 72);
+    const inner = slideChrome(accent, { counter: `${total}/${total}` }) +
+      headline(lines, M, hY, fsize, lh, accent) +
+      tp("md", "Free website + SEO audit — 24-hour turnaround.", M, afterH, 30, BODY) +
+      tp("md", "No lock-in. No obligation.", M, afterH + 42, 30, BODY) +
+      `<rect x="${M}" y="${btnY}" width="${btnW}" height="72" rx="36" fill="${accent}"/>` +
+      tp("sb", "Link in bio", M + 36, btnY + 46, 26, "#FFFFFF") +
+      tp("sb", "techgeekstudio.com", M, 992, 25, INK);
+    paths.push(await writeSlide(inner, accent, file(total)));
+  }
+
+  return paths;
+}
+
+module.exports = { renderPost, renderCarousel };
 
 if (require.main === module) {
   const [category, headline, subtext, out, theme, pts] = process.argv.slice(2);

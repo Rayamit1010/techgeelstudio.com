@@ -17,8 +17,8 @@ const os = require("os");
 const path = require("path");
 const fs = require("fs");
 const { getTodayTopic } = require("./topics");
-const { renderPost } = require("./render");
-const { resolveTargets, uploadImage, postFacebook, postInstagram, postThreads, postLinkedIn } = require("./publish");
+const { renderPost, renderCarousel } = require("./render");
+const { resolveTargets, uploadImage, postFacebook, postInstagram, postInstagramCarousel, postFacebookAlbum, postThreads, postLinkedIn } = require("./publish");
 const history = require("./history");
 const insights = require("./insights");
 const { pillarForToday, dayNumber } = require("./strategy");
@@ -90,8 +90,38 @@ function statusRow(name, id, err, link) {
   // 2) Render creative
   const date = new Date().toISOString().slice(0, 10);
   const localPath = path.join(os.tmpdir(), `tgs-social-${date}.jpg`);
-  await renderPost(topic, localPath);
-  log("Rendered:", localPath, `(${fs.statSync(localPath).size} bytes)`);
+
+  // Carousel on the pillars whose value IS the list of takeaways, and only when
+  // the generator actually produced three. Every swipe is a fresh impression,
+  // so a carousel earns more reach than the same three points squeezed into one
+  // square — but a carousel of one thin idea is worse than a single strong
+  // image, hence the pillar gate rather than "always".
+  const CAROUSEL_PILLARS = new Set(["educational", "authority"]);
+  const wantsCarousel =
+    process.env.NO_CAROUSEL !== "1" &&
+    CAROUSEL_PILLARS.has(pillar.key) &&
+    Array.isArray(topic.points) &&
+    topic.points.filter(Boolean).length === 3;
+
+  let slidePaths = null;
+  if (wantsCarousel) {
+    const dir = path.join(os.tmpdir(), `tgs-carousel-${date}`);
+    fs.mkdirSync(dir, { recursive: true });
+    try {
+      slidePaths = await renderCarousel(topic, dir);
+      log(`Rendered carousel: ${slidePaths.length} slides`);
+    } catch (e) {
+      // Never let a carousel problem cost the day's post — fall back to the
+      // single image, which is the long-verified path.
+      log("Carousel render failed, falling back to single image:", e.message);
+      slidePaths = null;
+    }
+  }
+
+  if (!slidePaths) {
+    await renderPost(topic, localPath);
+    log("Rendered:", localPath, `(${fs.statSync(localPath).size} bytes)`);
+  }
 
   if (DRY_RUN) {
     log("DRY_RUN=1 — not publishing. Caption below:\n" + topic.fullCaption);
@@ -119,19 +149,29 @@ function statusRow(name, id, err, link) {
     }
   } catch (e) { log("metrics backfill skipped:", e.message); }
 
-  // 4) Host the image publicly
-  const imageUrl = await uploadImage(localPath, `daily-${date}.jpg`);
-  log("Image hosted:", imageUrl);
+  // 4) Host the image(s) publicly — Meta fetches them by URL, so every slide
+  //    needs its own reachable address.
+  let imageUrl, slideUrls = null;
+  if (slidePaths) {
+    slideUrls = [];
+    for (const [i, p] of slidePaths.entries()) {
+      slideUrls.push(await uploadImage(p, `daily-${date}-s${i + 1}.jpg`));
+    }
+    imageUrl = slideUrls[0];               // cover doubles as the preview
+    log(`Slides hosted: ${slideUrls.length}`);
+  } else {
+    imageUrl = await uploadImage(localPath, `daily-${date}.jpg`);
+    log("Image hosted:", imageUrl);
+  }
 
   // 5) Publish — never let one network's failure block the other
   const results = {};
   try {
-    results.facebook = await postFacebook(
-      targets,
-      imageUrl,
-      topic.captions?.facebook || topic.fullCaption,
-      topic.captions?.facebookComment,
-    );
+    const fbCaption = topic.captions?.facebook || topic.fullCaption;
+    const fbComment = topic.captions?.facebookComment;
+    results.facebook = slideUrls
+      ? await postFacebookAlbum(targets, slideUrls, fbCaption, fbComment)
+      : await postFacebook(targets, imageUrl, fbCaption, fbComment);
     log("✅ Facebook:", `https://www.facebook.com/${results.facebook}`);
   } catch (e) {
     results.facebookError = e.message;
@@ -140,7 +180,10 @@ function statusRow(name, id, err, link) {
 
   if (!SKIP_IG && targets.igUserId) {
     try {
-      results.instagram = await postInstagram(targets, imageUrl, topic.captions?.instagram || topic.fullCaption);
+      const igCaption = topic.captions?.instagram || topic.fullCaption;
+      results.instagram = slideUrls
+        ? await postInstagramCarousel(targets, slideUrls, igCaption)
+        : await postInstagram(targets, imageUrl, igCaption);
       log("✅ Instagram:", results.instagram);
     } catch (e) {
       results.instagramError = e.message;

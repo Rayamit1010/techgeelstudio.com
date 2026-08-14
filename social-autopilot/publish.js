@@ -279,4 +279,96 @@ async function postLinkedIn(localPath, text) {
   return res.headers.get("x-restli-id") || "posted";
 }
 
-module.exports = { resolveTargets, uploadImage, postFacebook, postInstagram, postThreads, postLinkedIn };
+/* -------------------------------------------------------------- carousel --- */
+
+/** Wait for one IG container to finish fetching its image. */
+async function waitForContainer(containerId, pageToken, label = "container") {
+  let status = "IN_PROGRESS";
+  for (let i = 0; i < 15 && status === "IN_PROGRESS"; i++) {
+    await sleep(3000);
+    const s = await graph(`/${containerId}`, { fields: "status_code,status", access_token: pageToken });
+    status = s.status_code || "IN_PROGRESS";
+    if (status === "ERROR") throw new Error(`Instagram rejected ${label}: ${s.status || "unknown reason"}`);
+  }
+  if (status !== "FINISHED") throw new Error(`Instagram ${label} not ready after ~45s (status ${status})`);
+}
+
+/**
+ * Publish an Instagram carousel (3-10 images).
+ *
+ * Three-step flow, unlike a single image: each slide becomes its own container
+ * with is_carousel_item=true, then a CAROUSEL parent holds the children and
+ * carries the caption, then the parent is published. Every child is polled to
+ * FINISHED first — publishing a parent whose children are still fetching fails
+ * the whole carousel.
+ */
+async function postInstagramCarousel({ igUserId, pageToken }, imageUrls, caption) {
+  if (!igUserId) throw new Error("No Instagram Business account linked to the Page.");
+  if (imageUrls.length < 3 || imageUrls.length > 10) {
+    throw new Error(`Instagram carousels take 3-10 images, got ${imageUrls.length}`);
+  }
+
+  const children = [];
+  for (const [i, url] of imageUrls.entries()) {
+    const child = await graph(`/${igUserId}/media`, {
+      image_url: url,
+      is_carousel_item: "true",
+      access_token: pageToken,
+    }, "POST");
+    await waitForContainer(child.id, pageToken, `slide ${i + 1}`);
+    children.push(child.id);
+  }
+
+  const parent = await graph(`/${igUserId}/media`, {
+    media_type: "CAROUSEL",
+    children: children.join(","),
+    caption,
+    access_token: pageToken,
+  }, "POST");
+  await waitForContainer(parent.id, pageToken, "carousel");
+
+  const pub = await graph(`/${igUserId}/media_publish`, {
+    creation_id: parent.id,
+    access_token: pageToken,
+  }, "POST");
+  return pub.id;
+}
+
+/**
+ * Publish a Facebook multi-photo post.
+ *
+ * Photos are uploaded UNPUBLISHED first, then attached to a single feed post —
+ * otherwise each photo appears as its own separate post and the page looks
+ * spammed. Link still goes in the first comment (see postFacebook).
+ */
+async function postFacebookAlbum({ pageId, pageToken }, imageUrls, message, linkComment) {
+  const mediaIds = [];
+  for (const url of imageUrls) {
+    const photo = await graph(`/${pageId}/photos`, {
+      url,
+      published: "false",
+      access_token: pageToken,
+    }, "POST");
+    mediaIds.push(photo.id);
+  }
+
+  const params = { message, access_token: pageToken };
+  mediaIds.forEach((id, i) => { params[`attached_media[${i}]`] = JSON.stringify({ media_fbid: id }); });
+  const out = await graph(`/${pageId}/feed`, params, "POST");
+  const postId = out.post_id || out.id;
+
+  if (linkComment && postId) {
+    try {
+      await graph(`/${postId}/comments`, { message: linkComment, access_token: pageToken }, "POST");
+    } catch (e) {
+      console.warn("[publish] first comment failed (post is still live):", e.message);
+    }
+  }
+  return postId;
+}
+
+module.exports = {
+  resolveTargets, uploadImage, postFacebook, postInstagram,
+  postInstagramCarousel, postFacebookAlbum,
+  postThreads, postLinkedIn,
+};
