@@ -1,0 +1,184 @@
+<?php
+
+/*
+|--------------------------------------------------------------------------
+| Agent organisation
+|--------------------------------------------------------------------------
+|
+| Departments, autonomy and event routing for the existing fleet.
+|
+| Every agent named here already exists in app/Agents. Nothing in this file
+| invents a new agent: the org chart is a description of who is already doing
+| the work, not an aspiration. Adding a manager or a specialist that has no
+| implementation would make the registry lie, and the registry is what the
+| health monitor and the dashboards read.
+|
+*/
+
+return [
+
+    /*
+    | Autonomy levels
+    |   A - may act alone (analysis, monitoring, internal data work)
+    |   B - prepares work, a human approves (outbound messages, publishing)
+    |   C - must stop and escalate (security, legal, money, destructive acts)
+    */
+
+    'departments' => [
+        'seo' => [
+            'label'   => 'SEO',
+            'manager' => null,   // no manager agent exists yet; see note above
+            'agents'  => ['technical_seo', 'on_page_seo_fix', 'seo_content_gap', 'image_seo'],
+        ],
+        'content' => [
+            'label'   => 'Content',
+            'manager' => null,
+            'agents'  => ['blog_quality', 'content_scheduler', 'newsletter_composer', 'knowledge_base'],
+        ],
+        'social' => [
+            'label'   => 'Social Media',
+            'manager' => null,
+            'agents'  => ['social_scheduler', 'social_auto_publish'],
+        ],
+        'sales' => [
+            'label'   => 'Sales',
+            'manager' => null,
+            'agents'  => ['lead_qualifier', 'lead_scoring_refresh', 'proposal_generator',
+                          'lead_nurture', 'follow_up_sequencer', 'stale_lead_reactivation', 'whatsapp_ai'],
+        ],
+        'customer_success' => [
+            'label'   => 'Customer Success',
+            'manager' => null,
+            'agents'  => ['onboarding', 'client_health', 'client_report', 'renewal_intelligence',
+                          'support_classifier', 'subscriber_reengagement'],
+        ],
+        'finance' => [
+            'label'   => 'Finance',
+            'manager' => null,
+            'agents'  => ['invoice_collection', 'invoice_intel'],
+        ],
+        'analytics' => [
+            'label'   => 'Analytics',
+            'manager' => null,
+            'agents'  => ['weekly_analytics', 'anomaly_detector', 'competitor_intel'],
+        ],
+        'operations' => [
+            'label'   => 'Operations',
+            'manager' => null,
+            'agents'  => [],
+        ],
+    ],
+
+    /*
+    | Least privilege. An agent may only use what is listed here; anything not
+    | granted is denied. Keys are agent_key, values are permission slugs.
+    |
+    | Deliberately coarse — these map to real capabilities the agents already
+    | use, not to a speculative taxonomy.
+    */
+    'permissions' => [
+        'technical_seo'           => ['http.read', 'db.read', 'alerts.write'],
+        'on_page_seo_fix'         => ['db.read', 'db.write.content', 'ai.generate'],
+        'seo_content_gap'         => ['db.read', 'ai.generate', 'mail.admin'],
+        'image_seo'               => ['db.read', 'db.write.content', 'ai.generate'],
+        'blog_quality'            => ['db.read', 'ai.generate'],
+        'content_scheduler'       => ['db.read', 'db.write.content'],
+        'newsletter_composer'     => ['db.read', 'ai.generate', 'mail.admin'],
+        'knowledge_base'          => ['db.read', 'db.write.content'],
+        'lead_qualifier'          => ['db.read', 'db.write.leads', 'ai.generate'],
+        'lead_scoring_refresh'    => ['db.read', 'db.write.leads'],
+        'proposal_generator'      => ['db.read', 'db.write.leads', 'ai.generate'],
+        'lead_nurture'            => ['db.read', 'ai.generate', 'mail.outbound'],
+        'follow_up_sequencer'     => ['db.read', 'ai.generate', 'mail.outbound'],
+        'stale_lead_reactivation' => ['db.read', 'ai.generate', 'mail.outbound'],
+        'whatsapp_ai'             => ['db.read', 'ai.generate', 'whatsapp.outbound'],
+        'invoice_collection'      => ['db.read', 'mail.outbound'],
+        'invoice_intel'           => ['db.read', 'mail.admin'],
+        'weekly_analytics'        => ['db.read', 'mail.admin'],
+        'anomaly_detector'        => ['db.read', 'mail.admin'],
+        'competitor_intel'        => ['http.read', 'db.read', 'ai.generate'],
+        'client_health'           => ['db.read', 'mail.admin'],
+        'client_report'           => ['db.read', 'ai.generate', 'mail.outbound'],
+        'onboarding'              => ['db.read', 'mail.outbound'],
+        'renewal_intelligence'    => ['db.read', 'mail.admin'],
+        'support_classifier'      => ['db.read', 'db.write.leads', 'ai.generate'],
+        'subscriber_reengagement' => ['db.read', 'mail.outbound'],
+        'social_scheduler'        => ['db.read', 'db.write.content'],
+        'social_auto_publish'     => ['db.read', 'social.publish'],
+        'ad_copy_generator'       => ['db.read', 'ai.generate'],
+    ],
+
+    /*
+    | Autonomy per agent. Anything that sends a message to a person, publishes
+    | publicly, or spends money is B or C — never A.
+    */
+    'autonomy' => [
+        'lead_nurture'            => 'B',
+        'follow_up_sequencer'     => 'B',
+        'stale_lead_reactivation' => 'B',
+        'whatsapp_ai'             => 'B',
+        'invoice_collection'      => 'B',
+        'client_report'           => 'B',
+        'subscriber_reengagement' => 'B',
+        'social_auto_publish'     => 'B',
+        'onboarding'              => 'B',
+    ],
+
+    /*
+    | Event routes: what happens when something occurs.
+    |
+    | Only events this business can actually raise today are listed. A route to
+    | an agent that cannot act would produce tasks nothing ever picks up, which
+    | reads as a working workflow while doing nothing.
+    */
+    'event_routes' => [
+
+        'NEW_LEAD' => [
+            ['department' => 'sales', 'agent' => 'lead_qualifier', 'priority' => 2,
+             'objective'  => 'Qualify and score the new lead'],
+        ],
+
+        'SEO_ISSUE_FOUND' => [
+            ['department' => 'seo', 'agent' => 'on_page_seo_fix', 'priority' => 4,
+             'objective'  => 'Diagnose and fix the reported on-page SEO issue'],
+        ],
+
+        'RANKING_DROP' => [
+            ['department' => 'seo', 'agent' => 'technical_seo', 'priority' => 2,
+             'objective'  => 'Investigate the ranking drop for technical causes'],
+            ['department' => 'seo', 'agent' => 'seo_content_gap', 'priority' => 3,
+             'objective'  => 'Check whether content decay explains the ranking drop'],
+        ],
+
+        'TRAFFIC_DROP' => [
+            ['department' => 'analytics', 'agent' => 'anomaly_detector', 'priority' => 2,
+             'objective'  => 'Confirm the traffic drop and identify affected pages'],
+        ],
+
+        // No agent may touch production infrastructure, so this stops at a human.
+        'PAGE_DOWN' => [
+            ['department' => 'operations', 'agent' => null, 'priority' => 1, 'risk' => 'high',
+             'approval'   => true, 'objective' => 'ESCALATE: site or page is unreachable'],
+        ],
+
+        'SECURITY_ALERT' => [
+            ['department' => 'operations', 'agent' => null, 'priority' => 1, 'risk' => 'high',
+             'approval'   => true, 'objective' => 'ESCALATE: security alert requires a human'],
+        ],
+
+        'BUDGET_EXCEEDED' => [
+            ['department' => 'operations', 'agent' => null, 'priority' => 1, 'risk' => 'high',
+             'approval'   => true, 'objective' => 'ESCALATE: AI spend hit its ceiling; agents are being refused'],
+        ],
+
+        'CLIENT_COMPLAINT' => [
+            ['department' => 'customer_success', 'agent' => null, 'priority' => 1, 'risk' => 'high',
+             'approval'   => true, 'objective' => 'ESCALATE: client complaint needs a human reply'],
+        ],
+
+        'CONTENT_READY' => [
+            ['department' => 'content', 'agent' => 'blog_quality', 'priority' => 4,
+             'objective'  => 'QA the drafted content before it is published'],
+        ],
+    ],
+];

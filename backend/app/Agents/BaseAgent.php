@@ -30,6 +30,45 @@ abstract class BaseAgent
     protected string   $runId;
     protected AgentRun $record;
 
+    // ── Identity and authority ─────────────────────────────────────────────
+
+    /** Public read of the agent key. key() itself stays protected. */
+    public function keyName(): string
+    {
+        return $this->key();
+    }
+
+    /**
+     * Least privilege: may this agent do the thing it is about to do?
+     *
+     * Denies by default. An agent with no permissions granted can do nothing
+     * beyond read its own inputs, so a newly added agent is powerless until
+     * something is granted explicitly in config/agents.php rather than
+     * inheriting the fleet's authority by existing.
+     */
+    protected function can(string $permission): bool
+    {
+        $granted = $this->record->permissions
+            ?? config("agents.permissions.{$this->key()}", []);
+
+        return in_array($permission, (array) $granted, true);
+    }
+
+    /**
+     * Assert a permission, or fail the run with a clear reason.
+     *
+     * Throws rather than returning false so a caller cannot ignore it and
+     * carry on doing the thing anyway.
+     */
+    protected function requirePermission(string $permission): void
+    {
+        if (! $this->can($permission)) {
+            throw new \RuntimeException(
+                "Permission denied: agent '{$this->key()}' is not granted '{$permission}'."
+            );
+        }
+    }
+
     // ── Public entry point ─────────────────────────────────────────────────
 
     public function execute(): AgentResult
