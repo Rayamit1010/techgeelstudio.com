@@ -50,7 +50,17 @@ class AgentRun extends Model
         if ($this->last_run_at === null) return true;
 
         $cooldown = self::scheduleToSeconds($this->schedule);
-        return now()->diffInSeconds($this->last_run_at) >= $cooldown;
+
+        // abs() is load-bearing. Carbon 3 returns a SIGNED diff where Carbon 2
+        // returned the absolute value, and composer.lock allows either
+        // ("nesbot/carbon": "^2.71.0 || ^3.0.0"). Once Carbon 3 resolved,
+        // now()->diffInSeconds($past) went negative, so `>= $cooldown` was
+        // never true and EVERY agent skipped with "cooldown not elapsed" —
+        // silently, forever. Measured on production 2026-08-22: lead_qualifier
+        // last ran 2026-05-18 and reported -8,269,121 seconds, i.e. 96 days
+        // overdue but never due. The whole 29-agent fleet was dead for three
+        // months and nothing alerted, because skipping is not an error.
+        return abs(now()->diffInSeconds($this->last_run_at)) >= $cooldown;
     }
 
     /** Human-readable "next run in X" string */
@@ -58,7 +68,7 @@ class AgentRun extends Model
     {
         if ($this->last_run_at === null) return 'now';
         $cooldown  = self::scheduleToSeconds($this->schedule);
-        $elapsed   = now()->diffInSeconds($this->last_run_at);
+        $elapsed   = abs(now()->diffInSeconds($this->last_run_at));   // signed under Carbon 3 - see isDue()
         $remaining = max(0, $cooldown - $elapsed);
 
         if ($remaining === 0) return 'now';

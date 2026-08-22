@@ -37,7 +37,11 @@ class SeoTelemetryService
         $latestCheck = KeywordRanking::whereHas('keyword', fn($query) => $query->where('user_id', $userId))
             ->max('checked_at');
 
-        if (!$force && $latestCheck && now()->diffInHours($latestCheck) < self::RANKING_SYNC_COOLDOWN_HOURS) {
+        // abs() for the same Carbon 3 reason as AgentRun::isDue(): the diff is
+        // signed, so for a past timestamp it is negative and "< 18" was always
+        // true — this cooldown has been silently allowing every sync through
+        // rather than throttling to one per 18h.
+        if (!$force && $latestCheck && abs(now()->diffInHours($latestCheck)) < self::RANKING_SYNC_COOLDOWN_HOURS) {
             return [
                 'status' => 'skipped',
                 'provider' => $provider,
