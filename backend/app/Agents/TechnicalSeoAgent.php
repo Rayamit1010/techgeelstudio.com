@@ -112,8 +112,21 @@ class TechnicalSeoAgent extends BaseAgent
 
         try {
             $start    = microtime(true);
+            // Cache-Control: no-cache is load-bearing, not politeness.
+            // LiteSpeed page-caches this site, so a scan run soon after a
+            // deploy is served the PREVIOUS copy of a page. On 2026-08-22 that
+            // produced 40 alerts ("no H1", "no canonical") against 21 blog
+            // posts whose files on disk were correct and 195KB in size —
+            // re-fetching the same URLs minutes later showed 0 of 12 actually
+            // broken. An audit tool that reports 40 phantom faults after every
+            // deploy trains its owner to ignore it, which is worse than having
+            // no audit at all.
             $response = Http::timeout(self::TIMEOUT)
-                ->withHeaders(['User-Agent' => 'TechGeekStudio-SEO-Bot/1.0'])
+                ->withHeaders([
+                    'User-Agent'    => 'TechGeekStudio-SEO-Bot/1.0',
+                    'Cache-Control' => 'no-cache',
+                    'Pragma'        => 'no-cache',
+                ])
                 ->get($url);
             $elapsed  = round((microtime(true) - $start) * 1000); // ms
 
