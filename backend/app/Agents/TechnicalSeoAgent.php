@@ -75,7 +75,10 @@ class TechnicalSeoAgent extends BaseAgent
                 ->select(['id', 'slug', 'seo_title'])
                 ->get()
                 ->each(function ($blog) use (&$urls) {
-                    $urls[] = ['url' => self::BASE_URL . '/blog/' . $blog->slug, 'type' => 'blog', 'id' => $blog->id, 'title' => $blog->seo_title ?? $blog->slug];
+                    // Trailing slash is the canonical form (next.config trailingSlash:
+                    // true). Without it every one of these 135 checks spent a 301
+                    // before reaching the page it was grading.
+                    $urls[] = ['url' => self::BASE_URL . '/blog/' . $blog->slug . '/', 'type' => 'blog', 'id' => $blog->id, 'title' => $blog->seo_title ?? $blog->slug];
                 });
         }
 

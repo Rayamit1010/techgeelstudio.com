@@ -79,6 +79,23 @@ async function fetchPost(slug: string): Promise<PostFetch> {
   return { post: null, unavailable: transient };
 }
 
+/**
+ * Remove a trailing " | TechGeekStudio" before the layout template adds it back.
+ *
+ * Matches a TRUNCATED brand too. seo_title is VARCHAR(60) and MySQL silently
+ * chopped over-length values, leaving "| TechGeekStudi" — which the previous
+ * exact-match regex ignored, so six posts shipped titles ending
+ * "| TechGeekStudi | TechGeekStudio".
+ */
+const BRAND = "techgeekstudio";
+function stripBrandSuffix(raw: string): string {
+  const m = raw.match(/^(.*?)\s*\|\s*([A-Za-z]+)(?:\s+Blog)?\s*$/i);
+  if (!m) return raw.trim();
+  const [, head, tail] = m;
+  // Any non-empty prefix of the brand counts, so a chopped one is caught.
+  return BRAND.startsWith(tail.toLowerCase()) ? head.trim() : raw.trim();
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   // SPA shell. .htaccess serves this same file for any blog URL that wasn't
@@ -107,7 +124,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       ? { title: "Loading Article...", description: "Loading the latest insights from TechGeekStudio." }
       : { title: "Article Not Found" };
   }
-  const title = (post.seo_title || post.title).replace(/\s*\|\s*TechGeekStudio(?:\s+Blog)?\s*$/i, "");
+  const title = stripBrandSuffix(post.seo_title || post.title);
   const description = post.seo_description || post.excerpt;
   const image = post.featured_image || "/og/blog.png";
   return {
