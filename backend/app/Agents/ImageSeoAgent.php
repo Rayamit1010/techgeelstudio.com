@@ -99,7 +99,7 @@ Requirements:
 - Plain text output only
 PROMPT;
 
-        $raw     = $ai->generate($prompt, 'You write concise, descriptive, keyword-optimized alt text.', 80);
+        $raw     = $ai->generate($prompt, 'You write concise, descriptive, keyword-optimized alt text.', 200);
         $altText = $this->cleanAltText($raw);
 
         // Nothing used to check the reply before writing it. Blog #2 ended up

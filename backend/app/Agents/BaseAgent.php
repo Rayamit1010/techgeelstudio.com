@@ -4,6 +4,7 @@ namespace App\Agents;
 
 use App\Models\AgentLog;
 use App\Models\AgentRun;
+use App\Services\AiProviderService;
 use Illuminate\Support\Str;
 
 /**
@@ -36,6 +37,12 @@ abstract class BaseAgent
         $this->runId  = Str::uuid()->toString();
         $this->record = AgentRun::firstOrCreate(['agent_key' => $this->key()]);
 
+        // Emergency stop for the whole fleet. Set AGENTS_ENABLED=false rather
+        // than editing 21 rows or ripping out the cron entry under pressure.
+        if (!config('ai.agents_enabled', true)) {
+            return AgentResult::skipped('fleet halted by AGENTS_ENABLED=false');
+        }
+
         if (!$this->record->enabled) {
             return AgentResult::skipped('agent is disabled');
         }
@@ -47,6 +54,8 @@ abstract class BaseAgent
         // Mark running
         $this->record->update(['last_status' => 'running']);
         $this->info('Agent started', ['run_id' => $this->runId]);
+
+        AiProviderService::attributeTo($this->key());
 
         try {
             $startMs = microtime(true);
@@ -108,6 +117,8 @@ abstract class BaseAgent
             ]);
 
             return AgentResult::failure($msg);
+        } finally {
+            AiProviderService::attributeTo(null);
         }
     }
 

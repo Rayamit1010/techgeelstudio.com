@@ -2,12 +2,19 @@
 
 namespace App\Services;
 
+use App\Models\AiUsage;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
 class AiProviderService
 {
     private string $provider;
+
+    /** Which agent is running, so spend can be attributed. Set by BaseAgent. */
+    private static ?string $agentKey = null;
+
+    /** Token counts from the most recent HTTP response, or null if it gave none. */
+    private ?array $lastUsage = null;
 
     /** Provider => config key holding its API key. Order is the failover order. */
     private const KEYS = [
@@ -40,12 +47,25 @@ class AiProviderService
         array $history = [],
         int $maxTokens = 1024
     ): string {
+        $this->assertWithinBudget();
+
         $errors = [];
 
         foreach ($this->chain() as $provider) {
+            $this->lastUsage = null;
+            $startedAt = microtime(true);
+
             try {
-                return $this->dispatch($provider, $userMessage, $systemPrompt, $history, $maxTokens);
+                $text = $this->dispatch($provider, $userMessage, $systemPrompt, $history, $maxTokens);
+                $this->recordUsage($provider, true, null, $startedAt);
+
+                return $text;
             } catch (\Throwable $e) {
+                // Record the failure too. A provider that refuses every call
+                // still costs us time, and the pattern of refusals is exactly
+                // what nobody could see during the 96-day outage.
+                $this->recordUsage($provider, false, $e->getMessage(), $startedAt);
+
                 $errors[$provider] = $e->getMessage();
                 Log::warning("AI provider [{$provider}] failed, trying next", ['error' => $e->getMessage()]);
             }
@@ -182,6 +202,7 @@ class AiProviderService
             );
         }
 
+        $this->captureUsage($model, $response);
         return $response->json('content.0.text', '');
     }
 
@@ -248,6 +269,7 @@ class AiProviderService
             );
         }
 
+        $this->captureUsage($model, $response);
         return $response->json('choices.0.message.content', '');
     }
 
@@ -316,6 +338,7 @@ class AiProviderService
             );
         }
 
+        $this->captureUsage($model, $response);
         return $response->json('candidates.0.content.parts.0.text', '');
     }
 
@@ -381,6 +404,7 @@ class AiProviderService
             );
         }
 
+        $this->captureUsage($model, $response);
         return $response->json('choices.0.message.content', '');
     }
 
@@ -428,11 +452,7 @@ class AiProviderService
             'Authorization' => 'Bearer ' . $apiKey,
             'Content-Type'  => 'application/json',
         ])->timeout(60)
-          ->post('https://api.groq.com/openai/v1/chat/completions', [
-              'model'      => $model,
-              'max_tokens' => $maxTokens,
-              'messages'   => $messages,
-          ]);
+          ->post('https://api.groq.com/openai/v1/chat/completions', $this->groqPayload($model, $maxTokens, $messages));
 
         if ($response->failed()) {
             $errorBody = $response->json('error.message', $response->body());
@@ -446,6 +466,7 @@ class AiProviderService
             );
         }
 
+        $this->captureUsage($model, $response);
         return $response->json('choices.0.message.content', '');
     }
 
@@ -513,6 +534,139 @@ class AiProviderService
             );
         }
 
+        $this->captureUsage($model, $response);
         return $response->json('choices.0.message.content', '');
+    }
+
+
+    /**
+     * Groq payload, with the reasoning-model trap handled.
+     *
+     * gpt-oss spends tokens thinking before it answers, and that thinking is
+     * drawn from the same max_tokens budget. Asking for 200 tokens produced an
+     * EMPTY content field on 9 of 10 blogs - the model used the whole budget
+     * reasoning and had nothing left to say. So: ask for low reasoning effort,
+     * and give the budget enough headroom that the answer still fits.
+     */
+    private function groqPayload(string $model, int $maxTokens, array $messages): array
+    {
+        $payload = [
+            'model'      => $model,
+            'max_tokens' => $maxTokens,
+            'messages'   => $messages,
+        ];
+
+        if (str_contains($model, 'gpt-oss')) {
+            $payload['reasoning_effort'] = 'low';
+            $payload['max_tokens']       = $maxTokens + 512;
+        }
+
+        return $payload;
+    }
+
+    // =====================================================
+    // COST METERING
+    // =====================================================
+
+    /** Attribute subsequent calls to an agent. Pass null to clear. */
+    public static function attributeTo(?string $agentKey): void
+    {
+        self::$agentKey = $agentKey;
+    }
+
+    /**
+     * Pull token counts out of a provider response.
+     *
+     * Three different shapes in the wild: Anthropic uses input/output_tokens,
+     * the OpenAI-compatible providers use prompt/completion_tokens, and Gemini
+     * uses usageMetadata. A provider that reports nothing leaves lastUsage null
+     * and the row is stored with zero tokens rather than being dropped.
+     */
+    private function captureUsage(string $model, $response): void
+    {
+        $in = $response->json('usage.input_tokens')
+            ?? $response->json('usage.prompt_tokens')
+            ?? $response->json('usageMetadata.promptTokenCount');
+
+        $out = $response->json('usage.output_tokens')
+            ?? $response->json('usage.completion_tokens')
+            ?? $response->json('usageMetadata.candidatesTokenCount');
+
+        $this->lastUsage = [
+            'model'  => $model,
+            'input'  => (int) ($in ?? 0),
+            'output' => (int) ($out ?? 0),
+        ];
+    }
+
+    private function recordUsage(string $provider, bool $success, ?string $error, float $startedAt): void
+    {
+        $usage = $this->lastUsage ?? ['model' => '(unknown)', 'input' => 0, 'output' => 0];
+        $price = $this->priceFor($usage['model']);
+
+        $cost = $price
+            ? ($usage['input'] / 1_000_000 * $price['in']) + ($usage['output'] / 1_000_000 * $price['out'])
+            : 0.0;
+
+        try {
+            AiUsage::create([
+                'agent_key'          => self::$agentKey,
+                'provider'           => $provider,
+                'model'              => mb_substr((string) $usage['model'], 0, 80),
+                'prompt_tokens'      => $usage['input'],
+                'completion_tokens'  => $usage['output'],
+                'total_tokens'       => $usage['input'] + $usage['output'],
+                'estimated_cost_usd' => round($cost, 6),
+                'cost_known'         => $price !== null,
+                'latency_ms'         => (int) round((microtime(true) - $startedAt) * 1000),
+                'success'            => $success,
+                'error'              => $error ? mb_substr($error, 0, 255) : null,
+                'created_at'         => now(),
+            ]);
+        } catch (\Throwable $e) {
+            // Metering must never break the thing it measures.
+            Log::warning('Could not record AI usage', ['error' => $e->getMessage()]);
+        }
+    }
+
+    /** Longest-prefix match against the pricing table. Null when unpriced. */
+    private function priceFor(string $model): ?array
+    {
+        $table = config('ai.pricing', []);
+        $best  = null;
+        $bestLen = 0;
+
+        foreach ($table as $prefix => $price) {
+            if (str_contains($model, (string) $prefix) && mb_strlen((string) $prefix) > $bestLen) {
+                $best    = $price;
+                $bestLen = mb_strlen((string) $prefix);
+            }
+        }
+
+        return $best;
+    }
+
+    /**
+     * Refuse to spend past the ceiling.
+     *
+     * Deliberately a hard stop rather than a warning: the failure mode this
+     * guards against is an unattended loop at 3am, and a warning nobody reads
+     * is what we already had.
+     */
+    private function assertWithinBudget(): void
+    {
+        $daily = (float) config('ai.budget.daily_usd', 0);
+        if ($daily > 0 && ($spent = AiUsage::spentToday()) >= $daily) {
+            throw new \RuntimeException(
+                sprintf('AI daily budget reached: $%.4f of $%.2f. Raise AI_BUDGET_DAILY_USD or wait for midnight.', $spent, $daily)
+            );
+        }
+
+        $monthly = (float) config('ai.budget.monthly_usd', 0);
+        if ($monthly > 0 && ($spent = AiUsage::spentThisMonth()) >= $monthly) {
+            throw new \RuntimeException(
+                sprintf('AI monthly budget reached: $%.4f of $%.2f. Raise AI_BUDGET_MONTHLY_USD.', $spent, $monthly)
+            );
+        }
     }
 }
