@@ -79,6 +79,16 @@ jobs:
           NEXT_PUBLIC_LINKEDIN_PARTNER_ID: ${{ secrets.NEXT_PUBLIC_LINKEDIN_PARTNER_ID }}
           NEXT_PUBLIC_LINKEDIN_CONVERSION_ID: ${{ secrets.NEXT_PUBLIC_LINKEDIN_CONVERSION_ID }}
 
+      # ── 4b. Refuse to ship a poisoned build ──────────────────────────────────
+      # The blog route falls back to an SPA shell when its build-time API fetch
+      # fails. On 2026-08-22 that had left 19 published posts live with no H1,
+      # no canonical and the title "Loading Article..." — all still in
+      # sitemap.xml, and every build had reported success. Fail here instead:
+      # yesterday's good build staying online beats 19 empty pages replacing it.
+      - name: Verify blog pages rendered real content
+        working-directory: frontend
+        run: node scripts/verify-build.mjs out
+
       # ── 5. Python + Paramiko ─────────────────────────────────────────────────
       - name: Setup Python
         uses: actions/setup-python@v5

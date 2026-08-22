@@ -56,7 +56,11 @@ type PostFetch = { post: BlogPost | null; unavailable: boolean };
 
 async function fetchPost(slug: string): Promise<PostFetch> {
   let transient = false;
-  for (let attempt = 1; attempt <= 3; attempt++) {
+  // 5 attempts, not 3. Measured on production 2026-08-22: 19 published posts
+  // were live with the SPA shell instead of their article — no H1, no
+  // canonical, title "Loading Article..." — because their build-time fetch
+  // exhausted its retries. Every one was still listed in sitemap.xml.
+  for (let attempt = 1; attempt <= 5; attempt++) {
     try {
       const res = await fetch(`${BACKEND}/api/blogs/${slug}`);
       // A definitive "gone" — safe to render a real 404, and don't retry.
@@ -70,7 +74,7 @@ async function fetchPost(slug: string): Promise<PostFetch> {
     } catch {
       transient = true; // socket/DNS/timeout
     }
-    if (attempt < 3) await new Promise((r) => setTimeout(r, attempt * 750));
+    if (attempt < 5) await new Promise((r) => setTimeout(r, attempt * 1500));
   }
   return { post: null, unavailable: transient };
 }
