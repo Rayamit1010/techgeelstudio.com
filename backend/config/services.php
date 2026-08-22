@@ -45,7 +45,9 @@ return [
 
     // =============================================
     // AI PROVIDER — Default: Groq, auto-falls back
-    // Fallback order: groq → openai → claude → gemini → grok
+    // Failover: the provider named by AI_PROVIDER is tried first, then every
+    // other provider below that has a key set (see AiProviderService::chain()).
+    // This comment used to claim a fallback order that the code never implemented.
     // =============================================
     'ai' => [
         'provider'           => env('AI_PROVIDER', 'groq'),     // "groq", "claude", "openai", "gemini", "grok", "openrouter"

@@ -30,7 +30,10 @@ class ImageSeoAgent extends BaseAgent
             ->where('status', 'published')
             ->where(function ($q) {
                 $q->whereNull('schema_markup')
-                  ->orWhereRaw("JSON_EXTRACT(schema_markup, '$.imageAlt') IS NULL");
+                  ->orWhereRaw("JSON_EXTRACT(schema_markup, '$.imageAlt') IS NULL")
+                  // Junk written before the reply was validated would otherwise
+                  // count as done and never be retried.
+                  ->orWhereRaw("CHAR_LENGTH(JSON_UNQUOTE(JSON_EXTRACT(schema_markup, '$.imageAlt'))) < 20");
             })
             ->limit($maxPerRun)
             ->get();
@@ -96,11 +99,49 @@ Requirements:
 - Plain text output only
 PROMPT;
 
-        $altText = $ai->generate($prompt, 'You write concise, descriptive, keyword-optimized alt text.', 60);
+        $raw     = $ai->generate($prompt, 'You write concise, descriptive, keyword-optimized alt text.', 80);
+        $altText = $this->cleanAltText($raw);
 
-        // Sanitize — remove quotes, trim, ensure not too long
-        $altText = str_replace(['"', "'", "\n"], ['', '', ' '], trim($altText));
-        return substr($altText, 0, 125);
+        // Nothing used to check the reply before writing it. Blog #2 ended up
+        // with an alt text of " (" - a model answer cut off by the token cap -
+        // and it stayed that way, because a junk value still counts as "has one".
+        if (! $this->isUsableAltText($altText)) {
+            throw new \RuntimeException('AI returned unusable alt text: "' . mb_substr(trim($raw), 0, 80) . '"');
+        }
+
+        return $altText;
+    }
+
+    /** Strip the wrappers models put around a one-line answer. */
+    private function cleanAltText(string $raw): string
+    {
+        $text = str_replace(['"', "'", "\n", "\r"], ['', '', ' ', ' '], trim($raw));
+
+        // "Alt text:", "Here is the alt text:", "Sure! ..." and friends.
+        $text = preg_replace('/^(sure[!,.]?\s*)?(here(s| is)[^:]{0,40}:)\s*/i', '', $text);
+        $text = preg_replace('/^alt(\s|-)?text\s*:\s*/i', '', $text);
+
+        $text = preg_replace('/\s+/', ' ', trim($text));
+        $text = trim($text, " -\xe2\x80\x93\xe2\x80\x94:;,.()[]");
+
+        if (mb_strlen($text) > 125) {
+            $text = mb_substr($text, 0, 125);
+            // Cut at a word boundary so we never store half a word.
+            $cut = mb_strrpos($text, ' ');
+            if ($cut !== false && $cut > 60) {
+                $text = mb_substr($text, 0, $cut);
+            }
+        }
+
+        return trim($text);
+    }
+
+    /** Alt text has to actually describe something to be worth storing. */
+    private function isUsableAltText(string $text): bool
+    {
+        return mb_strlen($text) >= 20
+            && str_word_count($text) >= 4
+            && preg_match('/[a-z]{3}/i', $text) === 1;
     }
 
     private function generateFilename(\App\Models\Blog $blog): string

@@ -9,18 +9,83 @@ class AiProviderService
 {
     private string $provider;
 
+    /** Provider => config key holding its API key. Order is the failover order. */
+    private const KEYS = [
+        'openrouter' => 'services.ai.openrouter_key',
+        'gemini'     => 'services.ai.gemini_key',
+        'groq'       => 'services.ai.groq_key',
+        'openai'     => 'services.ai.openai_key',
+        'claude'     => 'services.ai.claude_key',
+        'grok'       => 'services.ai.grok_key',
+    ];
+
     public function __construct()
     {
         $this->provider = config('services.ai.provider', 'claude');
     }
 
+    /**
+     * Ask the configured provider, falling back to any other provider that has
+     * a key when it refuses.
+     *
+     * This exists because of a real outage, not for symmetry: on 2026-08-22 the
+     * image_seo agent processed 1 blog and failed 19, all with "You exceeded
+     * your current quota" from Gemini. There was no failover, so one exhausted
+     * free tier took down every AI-dependent agent at once. A second configured
+     * provider was sitting unused the whole time.
+     */
     public function chat(
         string $userMessage,
         string $systemPrompt = '',
         array $history = [],
         int $maxTokens = 1024
     ): string {
-        return match ($this->provider) {
+        $errors = [];
+
+        foreach ($this->chain() as $provider) {
+            try {
+                return $this->dispatch($provider, $userMessage, $systemPrompt, $history, $maxTokens);
+            } catch (\Throwable $e) {
+                $errors[$provider] = $e->getMessage();
+                Log::warning("AI provider [{$provider}] failed, trying next", ['error' => $e->getMessage()]);
+            }
+        }
+
+        // Every provider refused. Report all of them - being told only about
+        // the last one sent us looking in the wrong place for two months.
+        $detail = implode(' | ', array_map(
+            fn ($p, $m) => "{$p}: " . mb_substr($m, 0, 160),
+            array_keys($errors),
+            $errors,
+        ));
+
+        throw new \RuntimeException(
+            $errors ? "All AI providers failed - {$detail}" : 'No AI provider has an API key configured.'
+        );
+    }
+
+    /** Configured provider first, then every other provider holding a key. */
+    private function chain(): array
+    {
+        $configured = array_keys(array_filter(
+            self::KEYS,
+            fn ($cfgKey) => (bool) config($cfgKey),
+        ));
+
+        return array_values(array_unique(array_merge(
+            in_array($this->provider, $configured, true) ? [$this->provider] : [],
+            $configured,
+        )));
+    }
+
+    private function dispatch(
+        string $provider,
+        string $userMessage,
+        string $systemPrompt,
+        array $history,
+        int $maxTokens
+    ): string {
+        return match ($provider) {
             'openai'      => $this->chatOpenAi($userMessage, $systemPrompt, $history, $maxTokens),
             'gemini'      => $this->chatGemini($userMessage, $systemPrompt, $history, $maxTokens),
             'grok'        => $this->chatGrok($userMessage, $systemPrompt, $history, $maxTokens),
