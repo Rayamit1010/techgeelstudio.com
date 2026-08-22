@@ -30,10 +30,11 @@
   --gradient-text:   linear-gradient(90deg, #0AFF9D, #7B2FFF, #FF3CAC);
   --gradient-cta:    linear-gradient(135deg, #0AFF9D 0%, #7B2FFF 100%);
 
-  /* Typography */
+  /* Typography — next/font/google injects self-hosted vars; these are static fallbacks */
   --font-display: 'Plus Jakarta Sans', sans-serif;
   --font-body:    'Inter', sans-serif;
   --font-mono:    'JetBrains Mono', monospace;
+  --font-syne:    'Syne', sans-serif;
 
   /* Spacing */
   --section-padding: clamp(60px, 8vw, 120px);
@@ -591,5 +592,13 @@ body {
 /* ── Dashboard responsive ── */
 @media (max-width: 768px) {
   .dash-page { padding: 1rem !important; }
+}
+
+/* ── Mobile bottom nav — prevent content overlap ── */
+@media (max-width: 768px) {
+  /* Add bottom padding so footer/last section isn't hidden behind the nav bar */
+  footer {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
+  }
 }
 

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     description: "Professional graphic design services — logos, brand identity, social media graphics, UI mockups, print design & more. AI-assisted creative design for businesses.",
     images: [{ url: "https://techgeekstudio.com/og-image.jpg", width: 1200, height: 630, alt: "Graphic Design Services India | Brand Identity & Visual Design | TechGeekStudio" }],
   },
-  alternates: { canonical: "https://techgeekstudio.com/services/graphic-design" },
+  alternates: { canonical: "https://techgeekstudio.com/services/graphic-design/" },
 };
 
 const data = {
@@ -70,8 +70,69 @@ const data = {
 };
 
 export default function GraphicDesignPage() {
+
+  const serviceSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "Graphic Design",
+      "description": "Professional brand identity, social media graphics, marketing collateral and motion graphics.",
+      "serviceType": "GraphicDesign",
+      "provider": {
+        "@type": "LocalBusiness",
+        "name": "TechGeekStudio",
+        "url": "https://techgeekstudio.com",
+        "telephone": "+91-9354223369",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "IN",
+          "addressRegion": "Delhi"
+        }
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "India"
+      },
+      "url": "https://techgeekstudio.com/services/graphic-design/",
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "INR",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://techgeekstudio.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Services",
+          "item": "https://techgeekstudio.com/services/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Graphic Design",
+          "item": "https://techgeekstudio.com/services/graphic-design/"
+        }
+      ]
+    }
+  ]
+};
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
       <ServiceDetailTemplate {...data} />
       <FAQSection
         pageSlug="services/graphic-design"

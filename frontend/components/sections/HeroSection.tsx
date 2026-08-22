@@ -1,15 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
-import { useCountUp } from "@/hooks/useScrollAnimation";
-
-const stats = [
-  { value: 500, suffix: "+", label: "Brands Scaled" },
-  { value: 10, suffix: "M+", label: "Traffic Generated" },
-  { value: 98, suffix: "%", label: "Retention Rate" },
-  { value: 50, suffix: "Cr+", label: "Revenue Driven" },
-];
+import { motion, useScroll, useTransform } from "framer-motion";
 
 // Floating metric cards that appear on the right side
 const floatingCards = [
@@ -36,16 +28,6 @@ const floatingCards = [
 ];
 
 const typewriterPhrases = ["Rank #1 on Google.", "Convert Visitors.", "Dominate Your Niche.", "Engineer Growth."];
-
-function StatCard({ value, suffix, label }: { value: number; suffix: string; label: string }) {
-  const count = useCountUp(value, 2000, true);
-  return (
-    <div className="hero-stat">
-      <span className="hero-stat__value">{count}{suffix}</span>
-      <span className="hero-stat__label">{label}</span>
-    </div>
-  );
-}
 
 export default function HeroSection() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -115,7 +97,9 @@ export default function HeroSection() {
     resize();
 
     type Particle = { x: number; y: number; vx: number; vy: number; r: number; opacity: number };
-    const particles: Particle[] = Array.from({ length: 90 }, () => ({
+    const isMobile = window.innerWidth <= 768;
+    const particleCount = isMobile ? 20 : 40;
+    const particles: Particle[] = Array.from({ length: particleCount }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
       vx: (Math.random() - 0.5) * 0.35,
@@ -131,12 +115,14 @@ export default function HeroSection() {
       const my = (mouseRef.current.y * 0.5 + 0.5) * canvas.height;
 
       for (const p of particles) {
-        // Subtle mouse repulsion
-        const dx = p.x - mx, dy = p.y - my;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 150) {
-          p.vx += dx / dist * 0.08;
-          p.vy += dy / dist * 0.08;
+        // Subtle mouse repulsion (desktop only)
+        if (!isMobile) {
+          const dx = p.x - mx, dy = p.y - my;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 150) {
+            p.vx += dx / dist * 0.08;
+            p.vy += dy / dist * 0.08;
+          }
         }
         p.vx *= 0.995; p.vy *= 0.995;
         p.x += p.vx; p.y += p.vy;
@@ -151,20 +137,22 @@ export default function HeroSection() {
         ctx.fill();
       }
 
-      // Connection lines
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
-          const d = Math.sqrt(dx * dx + dy * dy);
-          if (d < 130) {
-            const alpha = (1 - d / 130) * 0.25;
-            ctx.beginPath();
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(123,47,255,${alpha})`;
-            ctx.lineWidth = 0.6;
-            ctx.stroke();
+      // Connection lines — desktop only (O(n²), too heavy for mobile)
+      if (!isMobile) {
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const d = Math.sqrt(dx * dx + dy * dy);
+            if (d < 130) {
+              const alpha = (1 - d / 130) * 0.25;
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = `rgba(123,47,255,${alpha})`;
+              ctx.lineWidth = 0.6;
+              ctx.stroke();
+            }
           }
         }
       }
@@ -194,14 +182,16 @@ export default function HeroSection() {
             <span className="badge badge-mint hero__badge">
               <span className="hero__badge-dot" />
               🚀 India&apos;s #1 AI-Powered Marketing Agency
+              <span className="hero__badge-urgency">· Only 3 spots left in May</span>
             </span>
           </motion.div>
 
-          <motion.h1 className="hero__title" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.7, ease: [0.76, 0, 0.24, 1] }}>
+          {/* H1 uses CSS animation (no JS delay) for optimal LCP */}
+          <h1 className="hero__title hero__title--animate">
             We Make Brands<br />
             <span className="gradient-text">Rank, Convert</span><br />
             &amp; Dominate
-          </motion.h1>
+          </h1>
 
           {/* Typewriter line */}
           <motion.div className="hero__typewriter" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}>
@@ -210,15 +200,33 @@ export default function HeroSection() {
           </motion.div>
 
           <motion.p className="hero__subtitle" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.75, duration: 0.5 }}>
-            India&apos;s smartest AI-powered digital marketing studio. From technical SEO to full-funnel paid campaigns — we engineer measurable results for 500+ brands.
+            Stop losing customers to competitors. Our AI-powered SEO, paid ads &amp; content engine delivers <strong>measurable ROI within 90 days</strong> — backed by 500+ brands scaled across India.
           </motion.p>
 
           <motion.div className="hero__ctas" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9 }}>
             <Link href="/contact" className="btn btn-primary hero__btn-primary">
-              Get Free Audit
+              Claim My Free Audit
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/></svg>
             </Link>
-            <Link href="/portfolio" className="btn btn-ghost">View Case Studies</Link>
+            <a
+              href="https://www.youtube.com/@techgeekstudio"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hero__video-btn"
+              aria-label="Watch our results reel"
+            >
+              <span className="hero__video-play">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <polygon points="3,1 13,7 3,13" fill="currentColor"/>
+                </svg>
+              </span>
+              <span>Watch Results Reel</span>
+            </a>
+          </motion.div>
+
+          <motion.div className="hero__urgency-strip" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.0 }}>
+            <span className="hero__urgency-dot" />
+            <span>⚡ 3 of 5 strategy slots filled this week — <strong>book yours now</strong></span>
           </motion.div>
 
           {/* Social proof row */}
@@ -236,9 +244,15 @@ export default function HeroSection() {
             </div>
           </motion.div>
 
-          {/* Stats */}
-          <motion.div className="hero__stats" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2 }}>
-            {stats.map((s) => <StatCard key={s.label} {...s} />)}
+          {/* Mobile KPI strip — replaces hero__right on small screens */}
+          <motion.div className="hero__mobile-kpi" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.35 }} aria-hidden="true">
+            {floatingCards.map((card) => (
+              <div key={card.id} className="hero__kpi-chip">
+                <span className="hero__kpi-icon">{card.icon}</span>
+                <span className="hero__kpi-value" style={{ color: card.color }}>{card.value}</span>
+                <span className="hero__kpi-label">{card.label}</span>
+              </div>
+            ))}
           </motion.div>
         </div>
 
@@ -347,8 +361,9 @@ export default function HeroSection() {
           max-width: 1280px;
         }
         .hero__left { display: flex; flex-direction: column; gap: 0; }
-        .hero__badge { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 1.5rem; font-size: 0.75rem; }
-        .hero__badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #0AFF9D; animation: pulse 2s ease-in-out infinite; }
+        .hero__badge { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 1.5rem; font-size: 0.75rem; flex-wrap: wrap; }
+        .hero__badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #0AFF9D; animation: pulse 2s ease-in-out infinite; flex-shrink: 0; }
+        .hero__badge-urgency { color: #FF3CAC; font-weight: 600; }
         @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
 
         .hero__title {
@@ -380,8 +395,40 @@ export default function HeroSection() {
           margin-bottom: 2rem;
           font-weight: 400;
         }
-        .hero__ctas { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.75rem; }
+        .hero__subtitle strong { color: var(--color-text-primary); font-weight: 600; }
+        /* LCP-safe: H1 animates via CSS — no JS delay, renders immediately */
+        @keyframes heroTitleIn {
+          from { opacity: 0; transform: translateY(28px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+        .hero__title--animate {
+          animation: heroTitleIn 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+        }
+        .hero__ctas { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.75rem; align-items: center; }
         .hero__btn-primary { gap: 10px; }
+        .hero__video-btn {
+          display: inline-flex; align-items: center; gap: 10px;
+          font-size: 0.88rem; font-weight: 600; color: var(--color-text-primary);
+          text-decoration: none; transition: opacity 0.2s, transform 0.2s;
+          padding: 0 4px;
+        }
+        .hero__video-btn:hover { opacity: 0.8; transform: translateX(2px); }
+        .hero__video-play {
+          width: 38px; height: 38px; border-radius: 50%;
+          background: rgba(255,255,255,0.08);
+          border: 1.5px solid rgba(255,255,255,0.18);
+          display: flex; align-items: center; justify-content: center;
+          color: var(--color-primary);
+          transition: background 0.2s, border-color 0.2s;
+          flex-shrink: 0;
+          backdrop-filter: blur(6px);
+        }
+        .hero__video-btn:hover .hero__video-play {
+          background: rgba(10,255,157,0.12); border-color: var(--color-primary);
+        }
+        .hero__urgency-strip { display: flex; align-items: center; gap: 8px; margin-bottom: 1.25rem; font-size: 0.78rem; color: var(--color-text-secondary); }
+        .hero__urgency-dot { width: 7px; height: 7px; border-radius: 50%; background: #FF3CAC; flex-shrink: 0; animation: pulse 1.5s ease-in-out infinite; }
+        .hero__urgency-strip strong { color: #FF3CAC; }
 
         .hero__proof { display: flex; align-items: center; gap: 12px; margin-bottom: 2rem; }
         .hero__proof-avatars { display: flex; }
@@ -391,34 +438,6 @@ export default function HeroSection() {
         .hero__proof-text { font-size: 0.8rem; color: var(--color-text-secondary); }
         .hero__proof-text strong { color: var(--color-text-primary); }
 
-        .hero__stats {
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          padding: 1.25rem 1rem;
-          background: rgba(255,255,255,0.035);
-          border: 1px solid var(--color-border);
-          border-radius: var(--radius-lg);
-          backdrop-filter: blur(12px);
-          -webkit-backdrop-filter: blur(12px);
-        }
-        .hero-stat {
-          display: flex;
-          flex-direction: column;
-          gap: 3px;
-          padding: 0 1rem;
-          border-right: 1px solid var(--color-border);
-          min-width: 0;
-        }
-        .hero-stat:last-child { border-right: none; }
-        .hero-stat__value {
-          font-size: clamp(1.4rem, 2.5vw, 1.9rem);
-          font-weight: 800;
-          color: var(--color-primary);
-          line-height: 1;
-          font-family: var(--font-display);
-          letter-spacing: -0.03em;
-        }
-        .hero-stat__label { font-size: 0.72rem; color: var(--color-text-secondary); font-weight: 500; }
 
         /* RIGHT — Cards */
         .hero__right { position: relative; height: 560px; }
@@ -498,6 +517,9 @@ export default function HeroSection() {
           .hero__grid { grid-template-columns: 1fr; gap: 2rem; }
           .hero__right { height: 380px; }
         }
+        /* Mobile KPI strip */
+        .hero__mobile-kpi { display: none; }
+
         @media (max-width: 768px) {
           .hero { padding-top: 80px; padding-bottom: 3rem; }
           .hero__right { display: none; }
@@ -505,15 +527,42 @@ export default function HeroSection() {
           .hero__title { font-size: clamp(2rem, 8vw, 3.2rem); }
           .hero__ctas { flex-direction: column; align-items: stretch; }
           .hero__ctas .btn { justify-content: center; text-align: center; }
-          .hero__stats { grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+
           .hero__proof { flex-wrap: wrap; }
-          .hero__badge { font-size: 0.68rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+          .hero__badge { font-size: 0.68rem; }
+          .hero__urgency-strip { font-size: 0.72rem; }
+
+          /* KPI strip */
+          .hero__mobile-kpi {
+            display: flex;
+            gap: 0.6rem;
+            overflow-x: auto;
+            padding: 0.75rem 0 0.25rem;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            margin-top: 0.25rem;
+          }
+          .hero__mobile-kpi::-webkit-scrollbar { display: none; }
+          .hero__kpi-chip {
+            flex: 0 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 10px 14px;
+            min-width: 92px;
+            text-align: center;
+          }
+          .hero__kpi-icon { font-size: 1.1rem; }
+          .hero__kpi-value { font-size: 1rem; font-weight: 800; font-family: var(--font-display); letter-spacing: -0.02em; }
+          .hero__kpi-label { font-size: 0.6rem; color: var(--color-text-secondary); font-weight: 500; white-space: nowrap; }
         }
         @media (max-width: 480px) {
           .hero__title { font-size: clamp(1.85rem, 7.5vw, 2.6rem); }
-          .hero__stats { grid-template-columns: repeat(2, 1fr); }
-          .hero-stat { padding: 0.5rem; }
-          .hero-stat__value { font-size: 1.6rem; }
+
           .hero__subtitle { font-size: 0.9rem; }
         }
       `}</style>

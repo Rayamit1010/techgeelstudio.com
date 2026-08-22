@@ -10,12 +10,73 @@ export const metadata: Metadata = {
     description: "Expert PPC management for Google Ads, Meta Ads & more. Average 12.4x ROAS. Certified experts managing ₹15Cr+ in ad spend.",
     images: [{ url: "https://techgeekstudio.com/og-image.jpg", width: 1200, height: 630, alt: "PPC & Google Ads Management | TechGeekStudio" }],
   },
-  alternates: { canonical: "https://techgeekstudio.com/services/ppc" },
+  alternates: { canonical: "https://techgeekstudio.com/services/ppc/" },
 };
 
 export default function PpcServicePage() {
+
+  const serviceSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "PPC & Google Ads Management",
+      "description": "Expert PPC management on Google, Meta, LinkedIn and YouTube to maximise your ROAS and reduce cost per lead.",
+      "serviceType": "AdvertisingService",
+      "provider": {
+        "@type": "LocalBusiness",
+        "name": "TechGeekStudio",
+        "url": "https://techgeekstudio.com",
+        "telephone": "+91-9354223369",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "IN",
+          "addressRegion": "Delhi"
+        }
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "India"
+      },
+      "url": "https://techgeekstudio.com/services/ppc/",
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "INR",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://techgeekstudio.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Services",
+          "item": "https://techgeekstudio.com/services/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "PPC & Google Ads Management",
+          "item": "https://techgeekstudio.com/services/ppc/"
+        }
+      ]
+    }
+  ]
+};
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
       <ServiceDetailTemplate
         color="#7B2FFF"
         badge="PPC & Paid Ads"

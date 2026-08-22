@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     description: "Custom mobile app development for iOS and Android. React Native, Flutter, native apps — from concept to App Store. We build apps users love and businesses scale with.",
     images: [{ url: "https://techgeekstudio.com/og-image.jpg", width: 1200, height: 630, alt: "Mobile App Development India | iOS & Android App Agency | TechGeekStudio" }],
   },
-  alternates: { canonical: "https://techgeekstudio.com/services/app-development" },
+  alternates: { canonical: "https://techgeekstudio.com/services/app-development/" },
 };
 
 const data = {
@@ -70,8 +70,69 @@ const data = {
 };
 
 export default function AppDevelopmentPage() {
+
+  const serviceSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "App Development",
+      "description": "iOS, Android and cross-platform mobile app development from MVP to full-featured production apps.",
+      "serviceType": "SoftwareApplication",
+      "provider": {
+        "@type": "LocalBusiness",
+        "name": "TechGeekStudio",
+        "url": "https://techgeekstudio.com",
+        "telephone": "+91-9354223369",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "IN",
+          "addressRegion": "Delhi"
+        }
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "India"
+      },
+      "url": "https://techgeekstudio.com/services/app-development/",
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "INR",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://techgeekstudio.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Services",
+          "item": "https://techgeekstudio.com/services/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "App Development",
+          "item": "https://techgeekstudio.com/services/app-development/"
+        }
+      ]
+    }
+  ]
+};
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
       <ServiceDetailTemplate {...data} />
       <FAQSection
         pageSlug="services/app-development"

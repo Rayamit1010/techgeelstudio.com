@@ -9,7 +9,8 @@ import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 function StatCounter({ value, label, color }: { value: string; label: string; color: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true });
-  const [shown, setShown] = useState("0");
+  // Initialize to `value` so SSG/first-paint never shows "0"
+  const [shown, setShown] = useState(value);
 
   useEffect(() => {
     if (!isInView) return;
@@ -17,6 +18,8 @@ function StatCounter({ value, label, color }: { value: string; label: string; co
     if (!m) { setShown(value); return; }
     const end = parseFloat(m[1]);
     const sfx = m[2];
+    // Start animation from 30% of target so counter always looks alive
+    const startVal = Math.max(1, Math.floor(end * 0.3));
     const dur = 1400;
     const fps = 60;
     const frames = (dur / 1000) * fps;
@@ -25,7 +28,7 @@ function StatCounter({ value, label, color }: { value: string; label: string; co
       frame++;
       const progress = frame / frames;
       const eased = 1 - Math.pow(1 - progress, 3);
-      const current = Math.floor(eased * end);
+      const current = Math.floor(startVal + eased * (end - startVal));
       setShown(frame >= frames ? value : `${current}${sfx}`);
       if (frame >= frames) clearInterval(id);
     }, 1000 / fps);
@@ -167,6 +170,100 @@ function HeroGraphic({ color }: { color: string }) {
   );
 }
 
+// ─── Inline Lead Form ────────────────────────────────────────────────────────
+function InlineLeadForm({ color, badge }: { color: string; badge: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-60px" });
+  const [form, setForm] = useState({ name: "", email: "", phone: "" });
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setStatus("sending");
+    try {
+      const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:8000";
+      const res = await fetch(`${BACKEND}/api/leads`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...form, source: badge, type: "service_inline" }),
+      });
+      setStatus(res.ok ? "sent" : "error");
+    } catch {
+      setStatus("error");
+    }
+  };
+
+  return (
+    <motion.section
+      ref={ref}
+      className="sdt-lead-section"
+      initial={{ opacity: 0, y: 40 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.6 }}
+    >
+      <div className="container">
+        <div className="sdt-lead-inner" style={{ borderColor: `${color}25` }}>
+          <div className="sdt-lead-text">
+            <span className="section-label">Free Consultation</span>
+            <h2 className="sdt-lead-title">
+              Get Your <span style={{ color }}>Free Strategy</span> Session
+            </h2>
+            <p className="sdt-lead-sub">
+              30-minute call with our specialist. No sales pitch — just a clear action plan for your business.
+            </p>
+            <ul className="sdt-lead-perks">
+              {["Custom growth roadmap", "Competitor gap analysis", "Quick-win opportunities", "No obligation, ever"].map((p) => (
+                <li key={p}>
+                  <span style={{ color }}>✓</span> {p}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="sdt-lead-form-wrap">
+            {status === "sent" ? (
+              <div className="sdt-lead-success">
+                <div className="sdt-lead-check" style={{ background: `${color}20`, color }}>✓</div>
+                <h3>You&apos;re booked!</h3>
+                <p>We&apos;ll call you within 2 business hours to confirm your strategy session.</p>
+              </div>
+            ) : (
+              <form className="sdt-lead-form" onSubmit={handleSubmit} noValidate>
+                <input
+                  type="text" placeholder="Your name *" required value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  className="sdt-lead-input"
+                />
+                <input
+                  type="email" placeholder="Business email *" required value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  className="sdt-lead-input"
+                />
+                <input
+                  type="tel" placeholder="WhatsApp / phone number" value={form.phone}
+                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                  className="sdt-lead-input"
+                />
+                <button
+                  type="submit"
+                  className="sdt-lead-submit"
+                  style={{ background: `linear-gradient(135deg, ${color}cc, ${color})` }}
+                  disabled={status === "sending"}
+                >
+                  {status === "sending" ? "Sending…" : "Book My Free Call →"}
+                </button>
+                {status === "error" && (
+                  <p className="sdt-lead-err">Something went wrong. Try <a href="/contact" style={{ color }}>the contact form</a>.</p>
+                )}
+                <p className="sdt-lead-note">🔒 No spam. Unsubscribe anytime.</p>
+              </form>
+            )}
+          </div>
+        </div>
+      </div>
+    </motion.section>
+  );
+}
+
 // ─── Interface ────────────────────────────────────────────────────────────────
 interface ServiceDetailProps {
   color: string;
@@ -251,6 +348,18 @@ export default function ServiceDetailTemplate({
                 <Link href="/contact" className="btn btn-primary">Get Free Strategy Call →</Link>
                 <Link href="/pricing" className="btn btn-ghost">View Pricing</Link>
               </motion.div>
+
+              <motion.p
+                className="sdt-price-anchor"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.5, delay: 0.6 }}
+              >
+                <span className="sdt-price-anchor__starts">Starts at</span>{" "}
+                <Link href="/pricing" className="sdt-price-anchor__amount" style={{ color }}>₹25,000/mo</Link>
+                <span className="sdt-price-anchor__sep"> · </span>
+                <span className="sdt-price-anchor__note">No lock-in contracts</span>
+              </motion.p>
             </div>
 
             {/* Right — animated graphic */}
@@ -415,6 +524,9 @@ export default function ServiceDetailTemplate({
         </div>
       </section>
 
+      {/* ── INLINE LEAD FORM ────────────────────────────────────────────── */}
+      <InlineLeadForm color={color} badge={badge} />
+
       <CtaBanner />
 
       <style>{`
@@ -502,6 +614,12 @@ export default function ServiceDetailTemplate({
         .sdt-stat__value { font-family: var(--font-display); font-size: 2rem; font-weight: 800; line-height: 1; }
         .sdt-stat__label { font-size: 0.7rem; color: var(--color-text-secondary); margin-top: 0.3rem; text-transform: uppercase; letter-spacing: 0.06em; }
         .sdt-hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
+        .sdt-price-anchor { margin-top: 0.85rem; font-size: 0.82rem; color: var(--color-text-secondary); display: flex; align-items: center; gap: 0; flex-wrap: wrap; }
+        .sdt-price-anchor__starts { opacity: 0.7; }
+        .sdt-price-anchor__amount { font-weight: 700; font-size: 0.88rem; text-decoration: none; margin-left: 4px; transition: opacity 0.2s; }
+        .sdt-price-anchor__amount:hover { opacity: 0.75; }
+        .sdt-price-anchor__sep { opacity: 0.4; margin: 0 4px; }
+        .sdt-price-anchor__note { opacity: 0.6; }
 
         /* ── HERO GRAPHIC ──────────────────────────────────────────────── */
         .sdt-graphic {
@@ -718,6 +836,68 @@ export default function ServiceDetailTemplate({
           .sdt-tab { font-size: 0.75rem; padding: 0.4rem 0.6rem; }
           .sdt-faqs-grid { grid-template-columns: 1fr; }
           .sdt-process-grid { grid-template-columns: 1fr; }
+        }
+
+        /* ── INLINE LEAD FORM ───────────────────────────────────────────── */
+        .sdt-lead-section {
+          padding: 5rem 0;
+          background: var(--color-bg-dark);
+        }
+        .sdt-lead-inner {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 4rem;
+          align-items: center;
+          border: 1px solid rgba(255,255,255,0.08);
+          border-radius: 24px;
+          padding: 3rem;
+          background: rgba(255,255,255,0.02);
+          position: relative;
+          overflow: hidden;
+        }
+        .sdt-lead-inner::before {
+          content: "";
+          position: absolute; inset: 0;
+          background: radial-gradient(ellipse 60% 60% at 0% 50%, rgba(123,47,255,0.06) 0%, transparent 70%);
+          pointer-events: none;
+        }
+        .sdt-lead-title { font-size: clamp(1.5rem, 2.5vw, 2rem); margin: 0.5rem 0 0.75rem; }
+        .sdt-lead-sub { font-size: 0.92rem; color: var(--color-text-secondary); line-height: 1.7; margin-bottom: 1.25rem; }
+        .sdt-lead-perks { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+        .sdt-lead-perks li { font-size: 0.85rem; color: var(--color-text-secondary); display: flex; align-items: center; gap: 8px; }
+        .sdt-lead-perks li span { font-weight: 700; }
+        .sdt-lead-form { display: flex; flex-direction: column; gap: 0.75rem; }
+        .sdt-lead-input {
+          width: 100%;
+          padding: 0.8rem 1rem;
+          background: rgba(255,255,255,0.04);
+          border: 1px solid rgba(255,255,255,0.1);
+          border-radius: 10px;
+          color: var(--color-text-primary);
+          font-size: 0.9rem;
+          outline: none;
+          transition: border-color 0.2s;
+          font-family: inherit;
+        }
+        .sdt-lead-input:focus { border-color: rgba(255,255,255,0.25); }
+        .sdt-lead-input::placeholder { color: var(--color-text-secondary); opacity: 0.6; }
+        .sdt-lead-submit {
+          width: 100%; padding: 0.9rem 1.5rem;
+          border: none; border-radius: 10px;
+          color: #050510; font-size: 0.95rem; font-weight: 700;
+          cursor: pointer; transition: opacity 0.2s, transform 0.15s;
+          font-family: inherit;
+        }
+        .sdt-lead-submit:hover:not(:disabled) { opacity: 0.9; transform: translateY(-1px); }
+        .sdt-lead-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+        .sdt-lead-note { font-size: 0.72rem; color: var(--color-text-secondary); opacity: 0.6; text-align: center; margin-top: 0.25rem; }
+        .sdt-lead-err { font-size: 0.8rem; color: #FF6B6B; text-align: center; }
+        .sdt-lead-success { text-align: center; padding: 2rem; }
+        .sdt-lead-check { width: 56px; height: 56px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; }
+        .sdt-lead-success h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+        .sdt-lead-success p { font-size: 0.88rem; color: var(--color-text-secondary); }
+        @media (max-width: 768px) {
+          .sdt-lead-inner { grid-template-columns: 1fr; gap: 2rem; padding: 2rem; }
         }
       `}</style>
     </>

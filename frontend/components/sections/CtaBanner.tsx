@@ -70,26 +70,33 @@ export default function CtaBanner() {
           transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
         >
           <div className="cta-badge">
-            <span>🚀</span>
-            <span>Free Strategy Session — No Obligation</span>
+            <span>⏰</span>
+            <span>Limited Availability — Only 3 Strategy Slots Left This Month</span>
           </div>
 
           <h2 className="cta-headline">
-            Ready to <span className="gradient-text-mint">Dominate</span> Your Market?
+            Stop Losing Revenue to <span className="gradient-text-mint">Competitors</span>
           </h2>
 
           <p className="cta-subtext">
-            Join 500+ businesses who scaled revenue with TechGeekStudio.
-            Book a free 30-minute strategy call and get a custom growth roadmap — on us.
+            While you wait, your competitors are ranking higher, spending smarter, and stealing your customers.
+            Book a free 30-minute strategy call — get a custom 90-day growth roadmap built for your business.
           </p>
 
           <div className="cta-actions">
             <Link href="/contact" className="btn btn-primary btn-lg">
-              Book Free Strategy Call →
+              Claim My Free Strategy Call →
             </Link>
             <Link href="/portfolio" className="btn btn-ghost btn-lg">
-              See Our Results
+              See Client Results
             </Link>
+          </div>
+
+          <div className="cta-slots">
+            <div className="cta-slots__bar">
+              <div className="cta-slots__fill" />
+            </div>
+            <span className="cta-slots__text">⚡ 3 of 5 slots filled this week</span>
           </div>
 
           <div className="cta-trust">
@@ -99,11 +106,11 @@ export default function CtaBanner() {
             </div>
             <div className="trust-item">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0AFF9D" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>48-hour onboarding</span>
+              <span>Results in 90 days — guaranteed</span>
             </div>
             <div className="trust-item">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0AFF9D" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Results guaranteed or free month</span>
+              <span>Free month if targets aren&apos;t met</span>
             </div>
           </div>
         </motion.div>
@@ -174,6 +181,11 @@ export default function CtaBanner() {
           flex-wrap: wrap;
           justify-content: center;
         }
+        .cta-slots { display: flex; align-items: center; gap: 12px; margin-top: -0.75rem; }
+        .cta-slots__bar { flex: 0 0 120px; height: 6px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; }
+        .cta-slots__fill { height: 100%; width: 60%; background: linear-gradient(90deg, #FF3CAC, #7B2FFF); border-radius: 99px; animation: slot-fill 1.5s ease-out forwards; }
+        @keyframes slot-fill { from { width: 0 } to { width: 60% } }
+        .cta-slots__text { font-size: 0.78rem; color: #FF3CAC; font-weight: 600; }
         .cta-trust {
           display: flex;
           gap: 1.5rem;
@@ -192,6 +204,7 @@ export default function CtaBanner() {
           .cta-banner { padding: 5rem 0; }
           .cta-actions { flex-direction: column; align-items: stretch; }
           .cta-trust { flex-direction: column; align-items: center; }
+          .cta-slots { flex-direction: column; gap: 6px; }
         }
       `}</style>
     </section>

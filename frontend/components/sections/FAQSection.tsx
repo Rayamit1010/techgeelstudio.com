@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { faqData, type FAQ } from "@/lib/faq-data";
 
 interface FAQSectionProps {
@@ -10,8 +10,28 @@ interface FAQSectionProps {
 }
 
 export default function FAQSection({ pageSlug, title, subtitle, faqs: faqsProp }: FAQSectionProps) {
-  const faqs = faqsProp || faqData[pageSlug] || [];
+  // Start with static fallback so the section renders immediately
+  const [faqs, setFaqs] = useState<FAQ[]>(faqsProp || faqData[pageSlug] || []);
   const [openIdx, setOpenIdx] = useState<number | null>(0);
+
+  useEffect(() => {
+    if (faqsProp) return; // caller supplied data — skip API call
+    // If static data is rich (5+ entries) keep it — don't degrade with shorter API data
+    const staticFaqs = faqData[pageSlug] || [];
+    if (staticFaqs.length >= 5) return;
+
+    const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "";
+    // For pages without rich static data, fetch from API
+    // Strip 'services/' prefix — DB stores slugs without it
+    const apiSlug = pageSlug.replace(/^services\//, "");
+    fetch(`${BACKEND}/api/faq?page_slug=${apiSlug}`)
+      .then((r) => r.ok ? r.json() : null)
+      .then((data) => {
+        const items: { question: string; answer: string }[] = data?.data || [];
+        if (items.length > 0) setFaqs(items);
+      })
+      .catch(() => {/* keep static fallback */});
+  }, [pageSlug, faqsProp]);
 
   if (!faqs.length) return null;
 

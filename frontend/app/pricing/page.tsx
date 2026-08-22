@@ -5,7 +5,7 @@ import FAQSection from "@/components/sections/FAQSection";
 export const metadata: Metadata = {
   title: "Pricing | TechGeekStudio Digital Marketing Packages",
   description: "Transparent, results-driven pricing. No hidden fees, no lock-in contracts. Choose the plan that fits your growth goals.",
-  alternates: { canonical: "https://techgeekstudio.com/pricing" },
+  alternates: { canonical: "https://techgeekstudio.com/pricing/" },
   openGraph: {
     title: "Transparent Digital Marketing Pricing | TechGeekStudio",
     description: "No hidden fees. No lock-in contracts. Plans starting from ₹15,000/month.",

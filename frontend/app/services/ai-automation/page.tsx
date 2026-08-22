@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     description: "Cut manual work by 80% with AI-powered business automation. Workflow automation, RPA, AI data processing, intelligent document handling â all tailored for your business.",
     images: [{ url: "https://techgeekstudio.com/og-image.jpg", width: 1200, height: 630, alt: "AI Automation Services India | Workflow Automation | TechGeekStudio" }],
   },
-  alternates: { canonical: "https://techgeekstudio.com/services/ai-automation" },
+  alternates: { canonical: "https://techgeekstudio.com/services/ai-automation/" },
   description: "Cut manual work by 80% with AI-powered business automation. Workflow automation, RPA, AI data processing, intelligent document handling â all tailored for your business.",
 };
 
@@ -45,8 +45,69 @@ const data = {
 };
 
 export default function AiAutomationPage() {
+
+  const serviceSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "AI Automation Services",
+      "description": "End-to-end workflow automation using AI to eliminate manual tasks and scale operations without headcount.",
+      "serviceType": "ArtificialIntelligence",
+      "provider": {
+        "@type": "LocalBusiness",
+        "name": "TechGeekStudio",
+        "url": "https://techgeekstudio.com",
+        "telephone": "+91-9354223369",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "IN",
+          "addressRegion": "Delhi"
+        }
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "India"
+      },
+      "url": "https://techgeekstudio.com/services/ai-automation/",
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "INR",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://techgeekstudio.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Services",
+          "item": "https://techgeekstudio.com/services/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI Automation Services",
+          "item": "https://techgeekstudio.com/services/ai-automation/"
+        }
+      ]
+    }
+  ]
+};
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
       <ServiceDetailTemplate {...data} />
       <FAQSection pageSlug="services/ai-automation" title="AI Automation FAQs" subtitle="Common questions about AI workflow automation, implementation timelines, and ROI." />
     </>

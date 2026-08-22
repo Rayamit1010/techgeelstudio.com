@@ -78,7 +78,7 @@ export default function Navbar() {
                     aria-haspopup="true"
                   >
                     {link.label}
-                    <svg className={`nav-chevron ${servicesOpen ? "nav-chevron--up" : ""}`} width="11" height="11" viewBox="0 0 12 12" fill="currentColor">
+                    <svg className={`nav-chevron ${servicesOpen ? "nav-chevron--up" : ""}`} width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
                       <path d="M6 8L1 3h10L6 8z" />
                     </svg>
                   </button>
@@ -143,8 +143,14 @@ export default function Navbar() {
 
           {/* CTA */}
           <div className="navbar__cta">
+            <a href="tel:+919354223369" className="navbar__phone" aria-label="Call TechGeekStudio">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.47 10.5a19.79 19.79 0 01-3.07-8.63A2 2 0 012.18 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7a16 16 0 006.09 6.09l.72-.72a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/>
+              </svg>
+              +91 93542 23369
+            </a>
             <Link href="/contact" className="btn btn-primary" style={{ fontSize: "0.875rem", padding: "0.55rem 1.1rem" }}>
-              Get Free Audit
+              Get Free Audit →
             </Link>
           </div>
 
@@ -219,13 +225,13 @@ export default function Navbar() {
 
       <style>{`
         /* ── Core ── */
-        .navbar { position:fixed; top:0; left:0; right:0; z-index:1000; padding:18px 0; transition:all 0.35s ease; }
+        .navbar { position:fixed; top:38px; left:0; right:0; z-index:1000; padding:18px 0; transition:all 0.35s ease; }
         .navbar--scrolled { background:rgba(5,5,16,0.95); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); border-bottom:1px solid rgba(123,47,255,0.18); padding:10px 0; box-shadow:0 4px 30px rgba(0,0,0,0.3); }
         .navbar__inner { display:flex; align-items:center; gap:1.25rem; max-width:1280px; margin:0 auto; padding:0 clamp(1rem,4vw,2.5rem); width:100%; }
         /* Logo */
         .navbar__logo { display:flex; align-items:center; gap:2px; text-decoration:none; flex-shrink:0; }
-        .navbar__logo-bracket { color:#7B2FFF; font-size:1.15rem; font-family:'JetBrains Mono',monospace; }
-        .navbar__logo-name { font-family:'Syne',sans-serif; font-weight:800; color:#F0F0FF; font-size:1.05rem; }
+        .navbar__logo-bracket { color:#7B2FFF; font-size:1.15rem; font-family:var(--font-mono,'JetBrains Mono',monospace); }
+        .navbar__logo-name { font-family:var(--font-syne,'Syne',sans-serif); font-weight:800; color:#F0F0FF; font-size:1.05rem; }
         .navbar__logo-studio { font-family:'JetBrains Mono',monospace; color:#0AFF9D; font-size:0.8rem; margin-left:4px; }
         /* Desktop links */
         .navbar__links { display:flex; align-items:center; gap:0.1rem; list-style:none; margin:0 auto; flex:1; justify-content:center; }
@@ -235,9 +241,12 @@ export default function Navbar() {
         .navbar__link--active { color:#0AFF9D !important; }
         .nav-chevron { transition:transform 0.25s; flex-shrink:0; }
         .nav-chevron--up { transform:rotate(180deg); }
-        .navbar__cta { flex-shrink:0; }
+        .navbar__cta { flex-shrink:0; display:flex; align-items:center; gap:0.75rem; }
+        .navbar__phone { display:flex; align-items:center; gap:5px; color:#8B8BAE; font-size:0.78rem; font-weight:500; text-decoration:none; transition:color 0.2s; white-space:nowrap; }
+        .navbar__phone:hover { color:#0AFF9D; }
         /* Mega dropdown */
-        .navbar__mega { position:absolute; top:calc(100% + 10px); left:50%; transform:translateX(-50%); background:#0D0D1F; border:1px solid rgba(123,47,255,0.25); border-radius:16px; padding:1.25rem; min-width:700px; box-shadow:0 24px 80px rgba(0,0,0,0.6); display:flex; gap:0; z-index:200; }
+        .navbar__mega { position:absolute; top:calc(100% + 10px); left:50%; transform:translateX(-50%); background:#0D0D1F; border:1px solid rgba(123,47,255,0.25); border-radius:16px; padding:1.25rem; min-width:700px; box-shadow:0 24px 80px rgba(0,0,0,0.6); display:flex; gap:0; z-index:200; animation:megaIn 0.2s ease; }
+        @keyframes megaIn { from { opacity:0; transform:translateX(-50%) translateY(-8px); } to { opacity:1; transform:translateX(-50%) translateY(0); } }
         .navbar__mega-col { flex:1; min-width:0; }
         .navbar__mega-col--ai { flex:0 0 195px; }
         .navbar__mega-div { width:1px; background:rgba(123,47,255,0.2); margin:0 1rem; flex-shrink:0; }
@@ -269,7 +278,7 @@ export default function Navbar() {
         .mobile-menu__links { list-style:none; }
         .mm-item { border-bottom:1px solid rgba(123,47,255,0.1); opacity:0; transform:translateY(14px); transition:opacity 0.4s,transform 0.4s; }
         .mobile-menu--open .mm-item { opacity:1; transform:none; }
-        .mm-link { display:flex; align-items:center; justify-content:space-between; padding:0.9rem 0; color:#C8C8E8; font-size:1.25rem; font-family:'Syne',sans-serif; font-weight:700; text-decoration:none; transition:color 0.2s; background:none; border:none; cursor:pointer; width:100%; }
+        .mm-link { display:flex; align-items:center; justify-content:space-between; padding:0.9rem 0; color:#C8C8E8; font-size:1.25rem; font-family:var(--font-syne,'Syne',sans-serif); font-weight:700; text-decoration:none; transition:color 0.2s; background:none; border:none; cursor:pointer; width:100%; }
         .mm-link:hover,.mm-link--open { color:#0AFF9D; }
         .mm-link--active { color:#0AFF9D; }
         .mm-chevron { transition:transform 0.3s; flex-shrink:0; }
@@ -289,6 +298,9 @@ export default function Navbar() {
         @media (max-width: 960px) {
           .navbar__links, .navbar__cta { display:none; }
           .navbar__hamburger { display:flex; }
+        }
+        @media (min-width: 961px) and (max-width: 1140px) {
+          .navbar__phone { display:none; }
         }
         @media (min-width: 961px) {
           .mobile-menu { display:none !important; }

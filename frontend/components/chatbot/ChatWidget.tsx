@@ -677,11 +677,19 @@ export default function ChatWidget() {
         .chat-foot a{color:#25D366;text-decoration:none;}
 
         /* ─── Mobile ─────────────────────────────────────────────────────── */
+        /* On mobile, MobileBottomNav is ~66px tall at bottom:0 (z-index 900)  */
+        /* MobileCTABar sits at bottom:72px (z-index 890) above it             */
+        /* Chat toggle must live above both → bottom:148px on mobile            */
+        @media(max-width:768px){
+          .chat-toggle{bottom:148px;right:14px;width:50px;height:50px;}
+          .wa-float{bottom:208px;right:14px;}
+          .chat-panel{bottom:148px;}
+        }
         @media(max-width:480px){
-          .chat-panel{width:calc(100vw - 16px);right:8px;bottom:76px;border-radius:16px;max-height:calc(100dvh - 100px);}
-          .wa-float{bottom:140px;right:10px;max-width:52px;}
+          .chat-panel{width:calc(100vw - 16px);right:8px;bottom:148px;border-radius:16px;max-height:calc(100dvh - 200px);}
+          .wa-float{bottom:210px;right:10px;max-width:52px;}
           .wa-label{display:none;}
-          .chat-toggle{right:10px;bottom:12px;width:52px;height:52px;}
+          .chat-toggle{right:10px;bottom:148px;width:50px;height:50px;}
         }
       `}</style>
     </>

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     description: "Expert CMS development — WordPress, headless CMS, Sanity, Contentful, and custom content management systems. Build scalable content operations that grow with you.",
     images: [{ url: "https://techgeekstudio.com/og-image.jpg", width: 1200, height: 630, alt: "CMS Development Services India | WordPress, Headless CMS | TechGeekStudio" }],
   },
-  alternates: { canonical: "https://techgeekstudio.com/services/cms-development" },
+  alternates: { canonical: "https://techgeekstudio.com/services/cms-development/" },
 };
 
 const data = {
@@ -70,8 +70,69 @@ const data = {
 };
 
 export default function CmsDevelopmentPage() {
+
+  const serviceSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "CMS Development",
+      "description": "WordPress, headless CMS and custom content management system development and migration.",
+      "serviceType": "WebDesign",
+      "provider": {
+        "@type": "LocalBusiness",
+        "name": "TechGeekStudio",
+        "url": "https://techgeekstudio.com",
+        "telephone": "+91-9354223369",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "IN",
+          "addressRegion": "Delhi"
+        }
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "India"
+      },
+      "url": "https://techgeekstudio.com/services/cms-development/",
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "INR",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://techgeekstudio.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Services",
+          "item": "https://techgeekstudio.com/services/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CMS Development",
+          "item": "https://techgeekstudio.com/services/cms-development/"
+        }
+      ]
+    }
+  ]
+};
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
       <ServiceDetailTemplate {...data} />
       <FAQSection
         pageSlug="services/cms-development"

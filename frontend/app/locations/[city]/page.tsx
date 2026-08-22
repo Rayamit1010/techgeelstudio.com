@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: `${data.heroHeadline} | TechGeekStudio`,
-    description: `${data.heroSubline} Trusted by businesses in ${data.name}. Get a free digital marketing consultation today.`,
+    description: `${data.heroSubline.slice(0, 70)} Top-rated digital marketing agency in ${data.name}. Free consultation.`,
     keywords: [
       `digital marketing agency ${data.name}`,
       `SEO company ${data.name}`,
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       `web design ${data.name}`,
       `best digital marketing ${data.name} ${data.country}`,
     ],
-    alternates: { canonical: `https://techgeekstudio.com/locations/${city}` },
+    alternates: { canonical: `https://techgeekstudio.com/locations/${city}/` },
     openGraph: {
       title: `Digital Marketing Agency in ${data.name} | TechGeekStudio`,
       description: data.heroSubline,
@@ -48,24 +48,53 @@ export default async function LocationPage({ params }: Props) {
 
   const schema = {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    name: "TechGeekStudio",
-    url: `https://techgeekstudio.com/locations/${data.slug}`,
-    telephone: "+91-XXXXXXXXXX",
-    email: "hello@techgeekstudio.com",
-    description: data.heroSubline,
-    areaServed: [
-      { "@type": "City", name: data.name },
-      { "@type": "Country", name: data.country },
+    "@graph": [
+      {
+        "@type": ["LocalBusiness", "ProfessionalService"],
+        name: "TechGeekStudio",
+        url: `https://techgeekstudio.com/locations/${data.slug}/`,
+        telephone: "+91-9354223369",
+        email: "hello@techgeekstudio.com",
+        image: "https://techgeekstudio.com/og-image.jpg",
+        logo: "https://techgeekstudio.com/logo.png",
+        description: data.heroSubline,
+        priceRange: "₹₹",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: data.name,
+          addressCountry: data.countryCode,
+        },
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: data.lat,
+          longitude: data.lng,
+        },
+        areaServed: [
+          { "@type": "City", name: data.name },
+          { "@type": "Country", name: data.country },
+        ],
+        sameAs: [
+          "https://www.linkedin.com/company/techgeekstudio",
+          "https://www.instagram.com/techgeekstudio",
+        ],
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Digital Marketing Services",
+          itemListElement: data.services.map((s) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: s.name },
+          })),
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://techgeekstudio.com/" },
+          { "@type": "ListItem", position: 2, name: "Locations", item: "https://techgeekstudio.com/locations/" },
+          { "@type": "ListItem", position: 3, name: `Digital Marketing in ${data.name}`, item: `https://techgeekstudio.com/locations/${data.slug}/` },
+        ],
+      },
     ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Digital Marketing Services",
-      itemListElement: data.services.map((s) => ({
-        "@type": "Offer",
-        itemOffered: { "@type": "Service", name: s.name },
-      })),
-    },
   };
 
   const regionColors: Record<string, string> = {

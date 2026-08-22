@@ -10,12 +10,73 @@ export const metadata: Metadata = {
     description: "Conversion-focused websites and landing pages. Fast, SEO-optimised, mobile-first. 95+ Core Web Vitals, 48-hour landing page delivery.",
     images: [{ url: "https://techgeekstudio.com/og-image.jpg", width: 1200, height: 630, alt: "Web Design & Development Services | TechGeekStudio" }],
   },
-  alternates: { canonical: "https://techgeekstudio.com/services/web-design" },
+  alternates: { canonical: "https://techgeekstudio.com/services/web-design/" },
 };
 
 export default function WebDesignServicePage() {
+
+  const serviceSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "Web Design & Development",
+      "description": "High-performance, conversion-optimised websites built on Next.js, Laravel and Shopify.",
+      "serviceType": "WebDesign",
+      "provider": {
+        "@type": "LocalBusiness",
+        "name": "TechGeekStudio",
+        "url": "https://techgeekstudio.com",
+        "telephone": "+91-9354223369",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "IN",
+          "addressRegion": "Delhi"
+        }
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "India"
+      },
+      "url": "https://techgeekstudio.com/services/web-design/",
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "INR",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://techgeekstudio.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Services",
+          "item": "https://techgeekstudio.com/services/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Web Design & Development",
+          "item": "https://techgeekstudio.com/services/web-design/"
+        }
+      ]
+    }
+  ]
+};
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
       <ServiceDetailTemplate
         color="#0AFF9D"
         badge="Web Design & Development"

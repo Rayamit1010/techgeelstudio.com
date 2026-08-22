@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     description: "AI-powered SEO, PPC, Social Media, Web Design, AI Automation & AI Agents. Full-funnel digital marketing + AI services for growing businesses.",
     images: [{ url: "https://techgeekstudio.com/og-image.jpg", width: 1200, height: 630, alt: "Digital Marketing & AI Services | TechGeekStudio" }],
   },
-  alternates: { canonical: "https://techgeekstudio.com/services" },
+  alternates: { canonical: "https://techgeekstudio.com/services/" },
 };
 
 const services = [

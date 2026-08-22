@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import Link from "next/link";
 import CtaBanner from "@/components/sections/CtaBanner";
 
 /* ── Types ── */
@@ -103,18 +104,25 @@ const DEMO_WEBSITES: WebsiteShowcase[] = [
 const CASE_FILTERS  = ["All", "SEO", "PPC", "Social Media", "Web Design", "Content Marketing", "Shopify", "AI & Automation"];
 const SITE_FILTERS  = ["All", ...Object.keys(CATEGORY_CONFIG)];
 
+interface PortfolioClientProps {
+  initialCases?: PortfolioItem[] | null;
+}
+
 /* ── Component ── */
-export default function PortfolioClient() {
-  const [cases, setCases]       = useState<PortfolioItem[]>([]);
+export default function PortfolioClient({ initialCases }: PortfolioClientProps) {
+  // Use server-fetched cases immediately — no empty-grid flash
+  const [cases, setCases]       = useState<PortfolioItem[]>(initialCases || FALLBACK_CASES);
   const [caseFilter, setCaseFilter] = useState("All");
   const [siteFilter, setSiteFilter] = useState("All");
   const [tab, setTab]           = useState<"cases" | "websites">("cases");
   const [preview, setPreview]   = useState<WebsiteShowcase | null>(null);
   const [iframeLoaded, setIframeLoaded] = useState(false);
   const [iframeError, setIframeError]   = useState(false);
-  const [websites, setWebsites] = useState<WebsiteShowcase[]>(DEMO_WEBSITES);
+  const [websites] = useState<WebsiteShowcase[]>(DEMO_WEBSITES);
 
   useEffect(() => {
+    // Skip client-side fetch if server already provided data
+    if (initialCases && initialCases.length > 0) return;
     const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "";
     fetch(`${BACKEND}/api/portfolio`)
       .then((r) => r.json())
@@ -127,7 +135,7 @@ export default function PortfolioClient() {
         }
       })
       .catch(() => setCases(FALLBACK_CASES));
-  }, []);
+  }, [initialCases]);
 
   const openPreview = useCallback((site: WebsiteShowcase) => {
     setPreview(site);
@@ -196,7 +204,7 @@ export default function PortfolioClient() {
                   const catSafe = item.category || "?";
                   return (
                     <motion.div key={item.id} layout initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} transition={{ delay: i * 0.06 }}>
-                      <div className="case-card">
+                      <Link href={`/portfolio/${item.slug}/`} className="case-card" style={{ display: "block", textDecoration: "none" }}>
                         <div className="case-card__img" style={{ background: `linear-gradient(135deg, ${color}20, var(--color-bg-card))` }}>
                           {item.featured_image
                             ? <img src={item.featured_image} alt={item.title} loading="lazy" />
@@ -221,11 +229,11 @@ export default function PortfolioClient() {
                             </div>
                           )}
                           <div className="case-card__cta" style={{ color }}>
-                            View Case Study
+                            View Case Study →
                             <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/></svg>
                           </div>
                         </div>
-                      </div>
+                      </Link>
                     </motion.div>
                   );
                 })}

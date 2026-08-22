@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     description: "TechGeekStudio serves businesses in 15+ cities worldwide — Mumbai, Delhi, Bangalore, Dubai, London, New York, Singapore & more. AI-powered digital marketing globally.",
     images: [{ url: "https://techgeekstudio.com/og-image.jpg", width: 1200, height: 630, alt: "Digital Marketing Agency Locations | India, Dubai, London, NYC | TechGeekStudio" }],
   },
-  alternates: { canonical: "https://techgeekstudio.com/locations" },
+  alternates: { canonical: "https://techgeekstudio.com/locations/" },
 };
 
 const locationGroups = [

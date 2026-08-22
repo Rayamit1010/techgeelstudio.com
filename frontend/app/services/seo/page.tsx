@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     description: "AI-powered SEO services that guarantee 40% organic traffic growth in 90 days. Technical SEO, content strategy, link building & local SEO.",
     images: [{ url: "https://techgeekstudio.com/og-image.jpg", width: 1200, height: 630, alt: "SEO Services India | Rank #1 on Google | TechGeekStudio" }],
   },
-  alternates: { canonical: "https://techgeekstudio.com/services/seo" },
+  alternates: { canonical: "https://techgeekstudio.com/services/seo/" },
 };
 
 const seoData = {
@@ -45,8 +45,69 @@ const seoData = {
 };
 
 export default function SeoServicePage() {
+
+  const serviceSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "SEO Services",
+      "description": "AI-powered SEO that delivers measurable rankings, organic traffic, and revenue for Indian businesses.",
+      "serviceType": "SearchEngineOptimization",
+      "provider": {
+        "@type": "LocalBusiness",
+        "name": "TechGeekStudio",
+        "url": "https://techgeekstudio.com",
+        "telephone": "+91-9354223369",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "IN",
+          "addressRegion": "Delhi"
+        }
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "India"
+      },
+      "url": "https://techgeekstudio.com/services/seo/",
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "INR",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://techgeekstudio.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Services",
+          "item": "https://techgeekstudio.com/services/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "SEO Services",
+          "item": "https://techgeekstudio.com/services/seo/"
+        }
+      ]
+    }
+  ]
+};
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
       <ServiceDetailTemplate {...seoData} />
       <FAQSection pageSlug="services/seo" title="SEO Services FAQs" subtitle="Detailed answers about our AI-powered SEO services, timelines, and what to expect." />
     </>

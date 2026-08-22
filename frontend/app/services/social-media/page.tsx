@@ -10,12 +10,73 @@ export const metadata: Metadata = {
     description: "Turn followers into revenue. Social media strategy, content creation, community management & paid social for growing brands.",
     images: [{ url: "https://techgeekstudio.com/og-image.jpg", width: 1200, height: 630, alt: "Social Media Marketing Services | TechGeekStudio" }],
   },
-  alternates: { canonical: "https://techgeekstudio.com/services/social-media" },
+  alternates: { canonical: "https://techgeekstudio.com/services/social-media/" },
 };
 
 export default function SocialMediaServicePage() {
+
+  const serviceSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "Social Media Marketing",
+      "description": "Full-service social media management including strategy, content creation, community management and paid ads.",
+      "serviceType": "MarketingService",
+      "provider": {
+        "@type": "LocalBusiness",
+        "name": "TechGeekStudio",
+        "url": "https://techgeekstudio.com",
+        "telephone": "+91-9354223369",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "IN",
+          "addressRegion": "Delhi"
+        }
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "India"
+      },
+      "url": "https://techgeekstudio.com/services/social-media/",
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "INR",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://techgeekstudio.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Services",
+          "item": "https://techgeekstudio.com/services/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Social Media Marketing",
+          "item": "https://techgeekstudio.com/services/social-media/"
+        }
+      ]
+    }
+  ]
+};
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
       <ServiceDetailTemplate
         color="#FF3CAC"
         badge="Social Media Marketing"

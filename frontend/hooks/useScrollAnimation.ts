@@ -36,12 +36,14 @@ export function useScrollAnimation(options: UseScrollAnimationOptions = {}) {
 }
 
 export function useCountUp(target: number, duration = 2000, start = false) {
-  const [count, setCount] = useState(0);
+  // Initialize at target so first paint always shows the correct number (never "0")
+  const [count, setCount] = useState(target);
 
   useEffect(() => {
     if (!start) return;
+    // Start animation from 30% of the target to avoid the jarring zero appearance
+    const startValue = Math.max(1, Math.floor(target * 0.3));
     let startTime: number | null = null;
-    const startValue = 0;
 
     const animate = (timestamp: number) => {
       if (!startTime) startTime = timestamp;

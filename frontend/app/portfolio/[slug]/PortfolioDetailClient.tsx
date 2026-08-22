@@ -35,7 +35,26 @@ export default function PortfolioDetailClient({ slug }: { slug: string }) {
     const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "";
     fetch(`${BACKEND}/api/portfolio/${slug}`)
       .then((r) => r.json())
-      .then((data) => setItem(data?.data || data))
+      .then((raw) => {
+        const data = raw?.data || raw;
+        if (!data) { setItem(null); return; }
+        // Normalise field names — DB uses service_type/thumbnail/challenge/results_metrics
+        const SERVICE_TYPE_MAP: Record<string, string> = {
+          seo: "SEO", ppc: "PPC", "social-media": "Social Media",
+          "web-design": "Web Design", "content-marketing": "Content Marketing",
+          shopify: "Shopify", "app-development": "App Development",
+          "ai-agents": "AI & Automation", "ai-automation": "AI & Automation",
+          "ai-marketing": "AI Marketing", crm: "CRM",
+          "cms-development": "CMS Development", "ui-ux": "UI/UX Design",
+        };
+        setItem({
+          ...data,
+          category: SERVICE_TYPE_MAP[data.service_type] || data.category || "Digital Marketing",
+          featured_image: data.featured_image || data.thumbnail || null,
+          short_description: data.short_description || data.challenge?.slice(0, 160) || "",
+          results_summary: data.results_summary || data.results_metrics || null,
+        });
+      })
       .catch(() => setItem(null))
       .finally(() => setLoading(false));
   }, [slug]);
@@ -96,7 +115,7 @@ export default function PortfolioDetailClient({ slug }: { slug: string }) {
         <div className="container" style={{ maxWidth: 900 }}>
           {item.featured_image && (
             <div className="pf-detail-img">
-              <img src={item.featured_image} alt={item.title} />
+              <img src={item.featured_image} alt={item.title} loading="lazy" decoding="async" />
             </div>
           )}
           {item.full_description ? (

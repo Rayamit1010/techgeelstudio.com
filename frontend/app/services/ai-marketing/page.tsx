@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     description: "AI-powered marketing that predicts customer behavior, personalizes campaigns at scale, and optimizes spend in real time. Smarter targeting, higher ROAS, less waste.",
     images: [{ url: "https://techgeekstudio.com/og-image.jpg", width: 1200, height: 630, alt: "AI Marketing Services India | Predictive & Personalized Marketing | TechGeekStudio" }],
   },
-  alternates: { canonical: "https://techgeekstudio.com/services/ai-marketing" },
+  alternates: { canonical: "https://techgeekstudio.com/services/ai-marketing/" },
   description: "AI-powered marketing that predicts customer behavior, personalizes campaigns at scale, and optimizes spend in real time. Smarter targeting, higher ROAS, less waste.",
 };
 
@@ -45,8 +45,69 @@ const data = {
 };
 
 export default function AiMarketingPage() {
+
+  const serviceSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "AI Marketing Services",
+      "description": "Predictive and personalised AI marketing that improves targeting, content and campaign performance.",
+      "serviceType": "ArtificialIntelligence",
+      "provider": {
+        "@type": "LocalBusiness",
+        "name": "TechGeekStudio",
+        "url": "https://techgeekstudio.com",
+        "telephone": "+91-9354223369",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "IN",
+          "addressRegion": "Delhi"
+        }
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "India"
+      },
+      "url": "https://techgeekstudio.com/services/ai-marketing/",
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "INR",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://techgeekstudio.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Services",
+          "item": "https://techgeekstudio.com/services/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI Marketing Services",
+          "item": "https://techgeekstudio.com/services/ai-marketing/"
+        }
+      ]
+    }
+  ]
+};
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
       <ServiceDetailTemplate {...data} />
       <FAQSection pageSlug="services/ai-marketing" title="AI Marketing FAQs" subtitle="Questions about AI-powered marketing, predictive targeting, and campaign optimization." />
     </>

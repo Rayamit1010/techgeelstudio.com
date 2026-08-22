@@ -181,7 +181,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
           {/* Featured image as hero banner */}
           {post.featured_image && (
             <div className="blog-hero-img">
-              <img src={post.featured_image} alt={post.title} />
+              <img src={post.featured_image} alt={post.title} loading="eager" decoding="async" />
               <div className="blog-hero-img__overlay" />
             </div>
           )}
@@ -209,9 +209,13 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
                 <div className="blog-author-avatar" style={{ background: `${color}20`, color }}>
                   {post.author_name.split(" ").map((n) => n[0]).join("").slice(0, 2)}
                 </div>
-                <div>
-                  <div className="blog-author-name">{post.author_name}</div>
-                  <div className="blog-author-role">TechGeekStudio Team</div>
+                <div className="blog-author-info">
+                  <div className="blog-author-name">
+                    {post.author_name}
+                    <span className="blog-author-badge" style={{ background: `${color}18`, color }}>✓ Verified Expert</span>
+                  </div>
+                  <div className="blog-author-role">Digital Growth Strategist · TechGeekStudio</div>
+                  <div className="blog-author-creds">8+ yrs · 500+ brands · SEO &amp; AI Marketing</div>
                 </div>
               </div>
             )}
@@ -228,6 +232,18 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
                 className="blog-post-content"
                 dangerouslySetInnerHTML={{ __html: post.content || `<p>${post.excerpt}</p>` }}
               />
+
+              {/* Inline CTA — visible mid-article, especially on mobile */}
+              <div className="blog-inline-cta">
+                <div className="blog-inline-cta__icon">🚀</div>
+                <div className="blog-inline-cta__body">
+                  <div className="blog-inline-cta__heading">Want results like this for your business?</div>
+                  <div className="blog-inline-cta__sub">Get a free 30-minute strategy session. We&apos;ll audit your digital presence and map a 90-day growth plan — no obligation.</div>
+                </div>
+                <Link href="/get-seo-audit" className="btn btn-primary blog-inline-cta__btn">
+                  Get Free Audit →
+                </Link>
+              </div>
 
               {/* Tags */}
               {post.tags && post.tags.length > 0 && (
@@ -402,14 +418,25 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
           font-weight: 700;
           flex-shrink: 0;
         }
+        .blog-author-info { display: flex; flex-direction: column; gap: 2px; }
         .blog-author-name {
           font-size: 0.875rem;
           font-weight: 600;
           color: var(--color-text-primary);
+          display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+        }
+        .blog-author-badge {
+          font-size: 0.62rem; font-weight: 700; letter-spacing: 0.03em;
+          padding: 2px 7px; border-radius: 20px; white-space: nowrap;
         }
         .blog-author-role {
           font-size: 0.75rem;
           color: var(--color-text-muted);
+        }
+        .blog-author-creds {
+          font-size: 0.68rem;
+          color: var(--color-text-secondary);
+          opacity: 0.7;
         }
 
         /* ── Body layout ── */
@@ -440,6 +467,28 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
         .blog-post-content code { background: var(--color-bg-card); padding: 0.2em 0.4em; border-radius: 4px; font-family: var(--font-mono); font-size: 0.875em; }
         .blog-post-content pre { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 1.5rem; overflow-x: auto; margin: 1.5rem 0; }
         .blog-post-content img { max-width: 100%; border-radius: var(--radius-md); margin: 1.5rem 0; }
+
+        /* ── Inline CTA ── */
+        .blog-inline-cta {
+          display: flex;
+          align-items: center;
+          gap: 1.25rem;
+          padding: 1.5rem;
+          background: linear-gradient(135deg, rgba(10,255,157,0.06), rgba(123,47,255,0.06));
+          border: 1px solid rgba(10,255,157,0.25);
+          border-radius: var(--radius-xl);
+          margin: 2.5rem 0;
+          flex-wrap: wrap;
+        }
+        .blog-inline-cta__icon { font-size: 2rem; flex-shrink: 0; }
+        .blog-inline-cta__body { flex: 1; min-width: 200px; }
+        .blog-inline-cta__heading { font-weight: 700; color: var(--color-text-primary); font-size: 1rem; margin-bottom: 0.35rem; }
+        .blog-inline-cta__sub { font-size: 0.85rem; color: var(--color-text-secondary); line-height: 1.5; }
+        .blog-inline-cta__btn { white-space: nowrap; flex-shrink: 0; font-size: 0.875rem; }
+        @media(max-width: 600px) {
+          .blog-inline-cta { flex-direction: column; align-items: flex-start; }
+          .blog-inline-cta__btn { width: 100%; text-align: center; justify-content: center; }
+        }
 
         /* ── Tags ── */
         .blog-tags {

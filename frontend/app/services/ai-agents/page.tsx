@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     description: "Build intelligent AI agents that handle customer support, sales outreach, research, and complex multi-step tasks autonomously. Custom LLM-powered agents for any business function.",
     images: [{ url: "https://techgeekstudio.com/og-image.jpg", width: 1200, height: 630, alt: "AI Agent Development India | Custom AI Assistants | TechGeekStudio" }],
   },
-  alternates: { canonical: "https://techgeekstudio.com/services/ai-agents" },
+  alternates: { canonical: "https://techgeekstudio.com/services/ai-agents/" },
 };
 
 const data = {
@@ -45,8 +45,69 @@ const data = {
 };
 
 export default function AiAgentsPage() {
+
+  const serviceSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "AI Agent Development",
+      "description": "Custom AI agents that automate lead qualification, customer support and business workflows 24/7.",
+      "serviceType": "ArtificialIntelligence",
+      "provider": {
+        "@type": "LocalBusiness",
+        "name": "TechGeekStudio",
+        "url": "https://techgeekstudio.com",
+        "telephone": "+91-9354223369",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "IN",
+          "addressRegion": "Delhi"
+        }
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "India"
+      },
+      "url": "https://techgeekstudio.com/services/ai-agents/",
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "INR",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://techgeekstudio.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Services",
+          "item": "https://techgeekstudio.com/services/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI Agent Development",
+          "item": "https://techgeekstudio.com/services/ai-agents/"
+        }
+      ]
+    }
+  ]
+};
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
       <ServiceDetailTemplate {...data} />
       <FAQSection pageSlug="services/ai-agents" title="AI Agents FAQs" subtitle="Common questions about building custom AI agents, LLMs, and intelligent automation." />
     </>

@@ -37,13 +37,28 @@ function formatDate(d: string) {
   return new Date(d).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
 }
 
-export default function BlogClient() {
-  const [posts, setPosts] = useState<BlogPost[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [activeCategory, setActiveCategory] = useState("All");
+interface BlogClientProps {
+  initialPosts?: BlogPost[] | null;
+  initialCategory?: string; // pre-select category (used by /blog/category/[slug])
+}
+
+const PAGE_SIZE = 9; // posts per "Load More" batch
+
+export default function BlogClient({ initialPosts, initialCategory }: BlogClientProps) {
+  // Use server-fetched posts immediately — no empty-grid flash
+  const [posts, setPosts] = useState<BlogPost[]>(initialPosts || fallbackPosts);
+  const [loading, setLoading] = useState(false);
+  const [activeCategory, setActiveCategory] = useState(initialCategory || "All");
   const [search, setSearch] = useState("");
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [nlEmail, setNlEmail] = useState("");
+  const [nlStatus, setNlStatus] = useState<"idle" | "sending" | "success">("idle");
 
   useEffect(() => {
+    // If server already gave us posts, skip the client fetch entirely
+    if (initialPosts && initialPosts.length > 0) return;
+    // Fallback: client-side fetch if build-time fetch failed
+    setLoading(true);
     const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "";
     fetch(`${BACKEND}/api/blogs?status=published&limit=20`)
       .then((r) => r.json())
@@ -53,7 +68,7 @@ export default function BlogClient() {
       })
       .catch(() => setPosts(fallbackPosts))
       .finally(() => setLoading(false));
-  }, []);
+  }, [initialPosts]);
 
   const categories = ["All", ...Array.from(new Set(posts.map((p) => p.category?.name || "General").filter(Boolean)))];
 
@@ -63,7 +78,25 @@ export default function BlogClient() {
     return matchCat && matchSearch;
   });
 
-  const [featured, ...rest] = filtered;
+  const handleNewsletter = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!nlEmail) return;
+    setNlStatus("sending");
+    try {
+      const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "";
+      await fetch(`${BACKEND}/api/leads`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ source: "blog_newsletter", email: nlEmail, name: "Newsletter Subscriber" }),
+      });
+    } catch { /* silent — still show success */ }
+    setNlStatus("success");
+  };
+
+  // Paginate: first item is always featured, rest are paginated
+  const visiblePosts = filtered.slice(0, visibleCount);
+  const [featured, ...rest] = visiblePosts;
+  const hasMore = filtered.length > visibleCount;
 
   return (
     <>
@@ -84,17 +117,17 @@ export default function BlogClient() {
       <section className="section-padding" style={{ background: "var(--color-bg)" }}>
         <div className="container">
           {/* Filters + Search */}
-          <div className="blog-controls">
-            <div className="blog-cats">
+          <div className="blog-controls" role="toolbar" aria-label="Blog filters">
+            <div className="blog-cats" role="group" aria-label="Filter by category">
               {categories.map((c) => (
-                <button key={c} className={`filter-btn ${c === activeCategory ? "active" : ""}`} onClick={() => setActiveCategory(c)}>{c}</button>
+                <button key={c} className={`filter-btn ${c === activeCategory ? "active" : ""}`} aria-pressed={c === activeCategory} onClick={() => { setActiveCategory(c); setVisibleCount(PAGE_SIZE); }}>{c}</button>
               ))}
             </div>
-            <div className="blog-search">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <div className="blog-search" role="search">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
               </svg>
-              <input placeholder="Search articles..." value={search} onChange={(e) => setSearch(e.target.value)} />
+              <input aria-label="Search articles" placeholder="Search articles..." value={search} onChange={(e) => { setSearch(e.target.value); setVisibleCount(PAGE_SIZE); }} />
             </div>
           </div>
 
@@ -140,6 +173,40 @@ export default function BlogClient() {
                 </motion.div>
               )}
 
+              {/* Newsletter capture — shown between featured and grid */}
+              {!loading && filtered.length > 0 && (
+                <motion.div
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.3 }}
+                  className="blog-newsletter"
+                  style={{ marginTop: "2.5rem" }}
+                >
+                  <div className="blog-nl__icon">✉️</div>
+                  <div className="blog-nl__copy">
+                    <h3 className="blog-nl__title">Get insights before they publish</h3>
+                    <p className="blog-nl__sub">Weekly tactics on SEO, PPC & growth — straight to your inbox. No spam, unsubscribe anytime.</p>
+                  </div>
+                  {nlStatus === "success" ? (
+                    <div className="blog-nl__success">🎉 You&apos;re in! Check your inbox.</div>
+                  ) : (
+                    <form className="blog-nl__form" onSubmit={handleNewsletter}>
+                      <input
+                        type="email"
+                        className="blog-nl__input"
+                        placeholder="your@email.com"
+                        value={nlEmail}
+                        onChange={(e) => setNlEmail(e.target.value)}
+                        required
+                      />
+                      <button type="submit" className="blog-nl__btn" disabled={nlStatus === "sending"}>
+                        {nlStatus === "sending" ? "..." : "Subscribe →"}
+                      </button>
+                    </form>
+                  )}
+                </motion.div>
+              )}
+
               {/* Rest */}
               {rest.length > 0 && (
                 <div className="blog-grid" style={{ marginTop: "3rem" }}>
@@ -167,6 +234,18 @@ export default function BlogClient() {
                       </motion.div>
                     );
                   })}
+                </div>
+              )}
+
+              {/* Load More */}
+              {hasMore && (
+                <div style={{ textAlign: "center", marginTop: "3rem" }}>
+                  <button
+                    className="btn-load-more"
+                    onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+                  >
+                    Load More Articles ({filtered.length - visibleCount} remaining)
+                  </button>
                 </div>
               )}
 
@@ -218,6 +297,21 @@ export default function BlogClient() {
         .skeleton-line.short { width: 40%; }
         .skeleton-line.medium { width: 70%; }
         @keyframes shimmer { 0%,100%{ opacity:0.4 } 50%{ opacity:0.8 } }
+        .blog-newsletter { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; background: linear-gradient(135deg, rgba(10,255,157,0.06), rgba(123,47,255,0.06)); border: 1px solid rgba(10,255,157,0.2); border-radius: var(--radius-xl); padding: 1.5rem 2rem; }
+        .blog-nl__icon { font-size: 2rem; flex-shrink: 0; }
+        .blog-nl__copy { flex: 1; min-width: 200px; }
+        .blog-nl__title { font-size: 1rem; font-weight: 700; color: var(--color-text-primary); margin-bottom: 0.25rem; }
+        .blog-nl__sub { font-size: 0.8rem; color: var(--color-text-secondary); line-height: 1.5; }
+        .blog-nl__form { display: flex; gap: 0.5rem; flex-shrink: 0; }
+        .blog-nl__input { padding: 0.6rem 1rem; background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-md); color: var(--color-text-primary); font-size: 0.875rem; outline: none; width: 220px; transition: border-color 0.2s; }
+        .blog-nl__input:focus { border-color: var(--color-mint); }
+        .blog-nl__btn { padding: 0.6rem 1.25rem; background: var(--color-mint); color: #000; font-weight: 700; font-size: 0.8rem; border: none; border-radius: var(--radius-md); cursor: pointer; white-space: nowrap; transition: opacity 0.2s; }
+        .blog-nl__btn:hover { opacity: 0.85; }
+        .blog-nl__btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .blog-nl__success { font-size: 0.875rem; font-weight: 600; color: var(--color-mint); padding: 0.6rem 1rem; background: rgba(10,255,157,0.1); border-radius: var(--radius-md); flex-shrink: 0; }
+        @media(max-width: 700px) { .blog-newsletter { flex-direction: column; align-items: flex-start; gap: 1rem; } .blog-nl__form { width: 100%; } .blog-nl__input { flex: 1; width: auto; } }
+        .btn-load-more { padding: 0.85rem 2.5rem; background: transparent; border: 1px solid var(--color-border-glow); border-radius: var(--radius-md); color: var(--color-mint); font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background 0.25s, transform 0.2s; }
+        .btn-load-more:hover { background: rgba(10,255,157,0.08); transform: translateY(-2px); }
         @media(max-width: 900px) { .blog-featured { grid-template-columns: 1fr; } .blog-grid { grid-template-columns: 1fr 1fr; } }
         @media(max-width: 600px) { .blog-grid { grid-template-columns: 1fr; } .blog-controls { flex-direction: column; align-items: flex-start; } }
       `}</style>

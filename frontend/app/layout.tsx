@@ -1,13 +1,44 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { Syne, Plus_Jakarta_Sans, Inter, JetBrains_Mono } from "next/font/google";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import MobileBottomNav from "@/components/layout/MobileBottomNav";
 import QuickLinksSection from "@/components/sections/QuickLinksSection";
 import CustomCursor from "@/components/common/CustomCursor";
 import SmoothScroll from "@/components/common/SmoothScroll";
-import ChatWidget from "@/components/chatbot/ChatWidget";
+import AnnouncementBar from "@/components/layout/AnnouncementBar";
 import ExitIntentPopup from "@/components/common/ExitIntentPopup";
+import MobileCTABar from "@/components/common/MobileCTABar";
+import ClientWidgets from "@/components/common/ClientWidgets";
 import { AuthProvider } from "@/contexts/AuthContext";
+
+// Self-hosted fonts — downloaded at build time, zero external requests
+const syne = Syne({
+  subsets: ["latin"],
+  weight: ["700", "800"],
+  variable: "--font-syne",
+  display: "swap",
+});
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800"],
+  style: ["normal", "italic"],
+  variable: "--font-display",
+  display: "swap",
+});
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-body",
+  display: "swap",
+});
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "600"],
+  variable: "--font-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "TechGeekStudio — AI-Powered Digital Marketing Agency India",
@@ -67,27 +98,25 @@ export const metadata: Metadata = {
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const fontClasses = [syne.variable, plusJakarta.variable, inter.variable, jetbrainsMono.variable].join(" ");
+
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="en" className={fontClasses}>
+      <head />
       <body>
         <a href="#main-content" className="skip-to-content">Skip to main content</a>
         <AuthProvider>
           <CustomCursor />
+          <AnnouncementBar />
           <SmoothScroll>
             <Navbar />
             <main id="main-content">{children}</main>
             <QuickLinksSection />
             <Footer />
-            <ChatWidget />
+            <MobileBottomNav />
             <ExitIntentPopup />
+            <MobileCTABar />
+            <ClientWidgets />
           </SmoothScroll>
         </AuthProvider>
       </body>

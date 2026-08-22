@@ -54,6 +54,16 @@ const testimonials = [
     quote: "Switched from a top-tier agency that charged 3x the price. TechGeekStudio delivers more insights, better results, and actually understands SaaS metrics. Best marketing decision we've made.",
     results: "-61% Customer Acquisition Cost",
   },
+  {
+    name: "Ankit Jain",
+    role: "Founder",
+    company: "FabricVilla",
+    avatar: "AJ",
+    color: "#FF3CAC",
+    rating: 5,
+    quote: "SEO was a mystery to us — we were on page 5 for every keyword that mattered. In 5 months, TechGeekStudio put us on page 1 for 90+ keywords. Revenue from organic search went up 218%. Best decision for our D2C brand.",
+    results: "+218% SEO Revenue",
+  },
 ];
 
 const trustPlatforms = [

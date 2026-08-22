@@ -34,13 +34,20 @@ export default function ServicesGrid() {
         </div>
         <div className="services-grid">
           {services.map((s, i) => (
-            <motion.div key={s.title} initial={{ opacity: 0, y: 60 }} animate={isVisible ? { opacity: 1, y: 0 } : {}} transition={{ delay: i * 0.1, duration: 0.5, ease: [0.76, 0, 0.24, 1] }}>
+            <motion.div
+              key={s.title}
+              className="svc-card-wrap"
+              style={{ "--svc-color": s.color } as React.CSSProperties}
+              initial={{ opacity: 0, y: 60 }}
+              animate={isVisible ? { opacity: 1, y: 0 } : {}}
+              transition={{ delay: i * 0.1, duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
+            >
               <Link href={s.href} className="service-card">
                 <div className="service-card__icon" style={{ color: s.color, background: `${s.color}18` }}>{icons[i]}</div>
                 <h3 className="service-card__title">{s.title}</h3>
                 <p className="service-card__desc">{s.desc}</p>
                 <span className="service-card__cta" style={{ color: s.color }}>Learn More →</span>
-                <div className="service-card__glow" style={{ background: `radial-gradient(circle at center, ${s.color}20, transparent 70%)` }} />
+                <div className="service-card__glow" style={{ background: `radial-gradient(circle at 30% 30%, ${s.color}22, transparent 65%)` }} />
               </Link>
             </motion.div>
           ))}
@@ -50,8 +57,59 @@ export default function ServicesGrid() {
         .section-center-header { text-align: center; margin-bottom: 4rem; }
         .section-subtitle { color: var(--color-text-secondary); max-width: 500px; margin: 1rem auto 0; }
         .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-        .service-card { position: relative; display: flex; flex-direction: column; gap: 1rem; padding: 2rem; background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-lg); text-decoration: none; overflow: hidden; transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s; }
-        .service-card:hover { border-color: var(--color-border-glow); transform: translateY(-6px); box-shadow: 0 20px 60px rgba(10,255,157,0.08); }
+
+        /* ── Animated gradient-border wrapper (A7) ──────────────────────── */
+        @property --grad-angle {
+          syntax: '<angle>';
+          initial-value: 0deg;
+          inherits: false;
+        }
+        @keyframes spin-border {
+          0%   { --grad-angle: 0deg; }
+          100% { --grad-angle: 360deg; }
+        }
+        .svc-card-wrap {
+          position: relative;
+          border-radius: var(--radius-lg);
+          isolation: isolate;
+        }
+        .svc-card-wrap::before {
+          content: "";
+          position: absolute;
+          inset: -1.5px;
+          border-radius: calc(var(--radius-lg) + 1.5px);
+          background: conic-gradient(
+            from var(--grad-angle),
+            var(--svc-color, #0AFF9D) 0deg,
+            #7B2FFF 120deg,
+            #FF3CAC 240deg,
+            var(--svc-color, #0AFF9D) 360deg
+          );
+          z-index: -1;
+          opacity: 0;
+          transition: opacity 0.4s ease;
+          animation: spin-border 3s linear infinite paused;
+        }
+        .svc-card-wrap:hover::before {
+          opacity: 1;
+          animation-play-state: running;
+        }
+        /* ────────────────────────────────────────────────────────────────── */
+
+        .service-card {
+          position: relative; display: flex; flex-direction: column; gap: 1rem;
+          padding: 2rem;
+          background: var(--color-bg-card);
+          border: 1px solid var(--color-border);
+          border-radius: var(--radius-lg);
+          text-decoration: none; overflow: hidden;
+          transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+        }
+        .service-card:hover {
+          border-color: transparent;
+          transform: translateY(-5px);
+          box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+        }
         .service-card__icon { width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-md); }
         .service-card__title { font-size: 1.1rem; font-weight: 700; color: var(--color-text-primary); }
         .service-card__desc { font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.6; flex: 1; }

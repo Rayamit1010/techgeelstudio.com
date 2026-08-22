@@ -5,7 +5,7 @@ import FAQSection from "@/components/sections/FAQSection";
 export const metadata: Metadata = {
   title: "About TechGeekStudio | AI-Powered Digital Marketing Agency",
   description: "We're the team that builds growth engines, not just campaigns. Learn about our mission, team, and why 500+ brands trust TechGeekStudio.",
-  alternates: { canonical: "https://techgeekstudio.com/about" },
+  alternates: { canonical: "https://techgeekstudio.com/about/" },
   openGraph: {
     title: "About TechGeekStudio | AI-Powered Digital Marketing Agency",
     description: "We build growth engines, not just campaigns. 500+ brands, 7+ years, 98% retention. Meet the team behind real results.",
@@ -31,21 +31,21 @@ const organizationSchema = {
   numberOfEmployees: { "@type": "QuantitativeValue", value: 25 },
   slogan: "We Make Brands Rank, Convert & Dominate",
   email: "hello@techgeekstudio.com",
-  telephone: "+91-000-000-0000",
+  telephone: "+91-9354223369",
   priceRange: "₹₹",
   currenciesAccepted: "INR, USD",
   paymentAccepted: "Credit Card, Bank Transfer, UPI",
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Mumbai",
-    addressRegion: "Maharashtra",
-    postalCode: "400001",
+    addressLocality: "Noida",
+    addressRegion: "Uttar Pradesh",
+    postalCode: "201301",
     addressCountry: "IN",
   },
   geo: {
     "@type": "GeoCoordinates",
-    latitude: 19.076,
-    longitude: 72.8777,
+    latitude: 28.5355,
+    longitude: 77.3910,
   },
   openingHoursSpecification: [
     {
@@ -80,12 +80,25 @@ const organizationSchema = {
   },
 };
 
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://techgeekstudio.com/" },
+    { "@type": "ListItem", position: 2, name: "About", item: "https://techgeekstudio.com/about/" },
+  ],
+};
+
 export default function AboutPage() {
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <AboutClient />
       <FAQSection pageSlug="about" title="Questions About TechGeekStudio" subtitle="Everything you want to know about who we are, how we work, and what makes us different." />
