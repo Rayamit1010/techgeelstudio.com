@@ -183,6 +183,14 @@ abstract class BaseAgent
             new \App\Agents\WeeklyAnalyticsAgent(),
             new \App\Agents\SeoContentGapAgent(),
 
+            // SEO self-heal. Both classes existed with live agent_runs rows but
+            // were absent from this array, so agents:run never invoked them —
+            // meaning on-page and technical SEO auto-fixing has been off since
+            // long before the fleet-wide Carbon outage. Found by agents:health
+            // reporting them overdue while the runner never mentioned them.
+            new \App\Agents\OnPageSeoFixAgent(),
+            new \App\Agents\TechnicalSeoAgent(),
+
             // ── AGENT-01: Intelligent Lead Qualifier ──────────────────
             new \App\Agents\LeadQualifierAgent(),
 
