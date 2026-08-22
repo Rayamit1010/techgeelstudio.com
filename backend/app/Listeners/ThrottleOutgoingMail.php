@@ -2,6 +2,7 @@
 
 namespace App\Listeners;
 
+use App\Support\AgentMailDigest;
 use Illuminate\Mail\Events\MessageSending;
 
 /**
@@ -31,8 +32,20 @@ class ThrottleOutgoingMail
 
     private static ?float $lastSentAt = null;
 
-    public function handle(MessageSending $event): void
+    public function handle(MessageSending $event): bool
     {
+        // Inside agents:run, capture instead of send — one digest goes out at
+        // the end. Returning false cancels this send. Deliberately scoped to
+        // the runner so a lead notification from an HTTP request is never
+        // swallowed into a digest that arrives hours later.
+        if (AgentMailDigest::isCollecting()) {
+            $msg  = $event->message;
+            $body = $msg->getHtmlBody() ?: $msg->getTextBody() ?: '';
+            AgentMailDigest::capture((string) $msg->getSubject(), (string) $body);
+
+            return false;
+        }
+
         if (self::$lastSentAt !== null) {
             $elapsed = microtime(true) - self::$lastSentAt;
             if ($elapsed < self::MIN_GAP_SECONDS) {
@@ -44,5 +57,7 @@ class ThrottleOutgoingMail
         }
 
         self::$lastSentAt = microtime(true);
+
+        return true;
     }
 }
