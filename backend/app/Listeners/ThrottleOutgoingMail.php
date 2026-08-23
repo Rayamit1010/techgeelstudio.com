@@ -2,7 +2,9 @@
 
 namespace App\Listeners;
 
+use App\Agents\BaseAgent;
 use App\Support\AgentMailDigest;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Mail\Events\MessageSending;
 
 /**
@@ -34,6 +36,10 @@ class ThrottleOutgoingMail
 
     public function handle(MessageSending $event): bool
     {
+        if (! $this->autonomyPermitsSend($event)) {
+            return false;
+        }
+
         // Inside agents:run, capture instead of send — one digest goes out at
         // the end. Returning false cancels this send. Deliberately scoped to
         // the runner so a lead notification from an HTTP request is never
@@ -59,5 +65,63 @@ class ThrottleOutgoingMail
         self::$lastSentAt = microtime(true);
 
         return true;
+    }
+
+    /**
+     * Enforce the autonomy model at the point where it actually matters.
+     *
+     * config/agents.php marks nine agents level B — "prepares work, a human
+     * approves" — because they can message customers. That marking was purely
+     * descriptive: nothing read it, none of those agents has an auto_send
+     * gate, and on 2026-08-23 all nine were found enabled. Nothing had reached
+     * a customer only because there were no leads and no overdue invoices to
+     * reach. The next real enquiry would have been emailed AI-written copy
+     * nobody had read.
+     *
+     * So: a level-B agent may email the team, but not the outside world, until
+     * its autonomy is raised to A deliberately. One chokepoint covers all 19
+     * send sites, and cannot be undone by a database flag drifting.
+     */
+    private function autonomyPermitsSend(MessageSending $event): bool
+    {
+        $agent = BaseAgent::currentRecord();
+
+        // Not inside an agent run - an HTTP-triggered lead notification, say.
+        if (! $agent) {
+            return true;
+        }
+
+        if (($agent->autonomy ?? 'A') !== 'B') {
+            return true;
+        }
+
+        $external = array_values(array_filter(
+            array_map(fn ($a) => strtolower($a->getAddress()), $event->message->getTo() ?: []),
+            fn ($addr) => ! $this->isInternal($addr),
+        ));
+
+        if (! $external) {
+            return true;
+        }
+
+        Log::warning('Outbound mail blocked by autonomy level B', [
+            'agent'      => $agent->agent_key,
+            'recipients' => $external,
+            'subject'    => (string) $event->message->getSubject(),
+            'how_to_allow' => "set agents.autonomy.{$agent->agent_key} to 'A' in config/agents.php, then agents:registry-sync",
+        ]);
+
+        return false;
+    }
+
+    /** Our own people, who may be written to freely. */
+    private function isInternal(string $address): bool
+    {
+        $ours = array_filter([
+            strtolower((string) config('services.admin.email')),
+            strtolower((string) config('services.admin.cc_email')),
+        ]);
+
+        return in_array($address, $ours, true) || str_ends_with($address, '@techgeekstudio.com');
     }
 }

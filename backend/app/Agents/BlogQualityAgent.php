@@ -2,6 +2,7 @@
 
 namespace App\Agents;
 
+use App\Models\AgentTask;
 use App\Models\Blog;
 use App\Services\AiProviderService;
 
@@ -30,6 +31,54 @@ use App\Services\AiProviderService;
 class BlogQualityAgent extends BaseAgent
 {
     protected function key(): string { return 'blog_quality'; }
+
+    protected function handlesTasks(): bool
+    {
+        return true;
+    }
+
+    /**
+     * QA the specific post a CONTENT_READY event names.
+     *
+     * Returns success with a verdict rather than failing a low score: "this
+     * post scores 41 and here is why" is the QA result, not a broken task.
+     * Failing it would trigger the retry ladder and re-score identical content
+     * three times before escalating.
+     */
+    protected function runTask(AgentTask $task): AgentResult
+    {
+        $this->requirePermission('db.read');
+
+        $inputs = $task->inputs ?: [];
+        $id     = $inputs['blog_id'] ?? null;
+        $slug   = $inputs['slug'] ?? null;
+
+        $blog = $id ? Blog::find($id) : ($slug ? Blog::where('slug', $slug)->first() : null);
+
+        if (! $blog) {
+            return AgentResult::success('No matching post named by the task', [
+                'blog_id' => $id, 'slug' => $slug, 'matched' => 0,
+            ]);
+        }
+
+        [$score, $breakdown, $issues] = $this->scoreBlog($blog);
+
+        $threshold = (int) $this->cfg('min_score', 60);
+        $passed    = $score >= $threshold;
+
+        return AgentResult::success(
+            sprintf('%s scored %d/100 — %s', $blog->slug, $score, $passed ? 'PASS' : 'BELOW THRESHOLD'),
+            [
+                'blog_id'   => $blog->id,
+                'slug'      => $blog->slug,
+                'score'     => $score,
+                'threshold' => $threshold,
+                'verdict'   => $passed ? 'pass' : 'below_threshold',
+                'issues'    => $issues,
+                'breakdown' => $breakdown,
+            ],
+        );
+    }
 
     protected function run(): AgentResult
     {

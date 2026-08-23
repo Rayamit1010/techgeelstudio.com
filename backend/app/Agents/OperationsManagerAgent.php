@@ -54,6 +54,8 @@ class OperationsManagerAgent extends BaseAgent
             ));
         }
 
+        $this->maybeSendDailyReport();
+
         $parts = array_filter([
             $assigned  ? "{$assigned} assigned"       : null,
             $recovered ? "{$recovered} recovered"     : null,
@@ -148,6 +150,38 @@ class OperationsManagerAgent extends BaseAgent
         }
 
         return $count;
+    }
+
+
+    /**
+     * Fire the executive report once a day, from the tick we already have.
+     *
+     * The alternative was asking the owner to add a second hPanel cron entry.
+     * Riding the existing schedule means the report starts arriving without
+     * anyone touching the server, which is the difference between a feature
+     * that works and one that waits on a task nobody gets to.
+     */
+    private function maybeSendDailyReport(): void
+    {
+        $marker = storage_path('app/exec-report-last-sent');
+
+        if (is_file($marker) && date('Y-m-d', filemtime($marker)) === now()->toDateString()) {
+            return;
+        }
+
+        // Early morning only, so the report covers a whole day rather than
+        // whatever happened to have run by mid-afternoon.
+        if ((int) now()->format('G') < 6) {
+            return;
+        }
+
+        try {
+            \Illuminate\Support\Facades\Artisan::call('agents:daily-report', ['--send' => true]);
+            @touch($marker);
+            $this->info('daily executive report sent');
+        } catch (\Throwable $e) {
+            $this->warning('could not send daily report: ' . $e->getMessage());
+        }
     }
 
     /** Tasks left RUNNING by a process that died mid-run. */

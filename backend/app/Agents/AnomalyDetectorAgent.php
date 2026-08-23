@@ -2,9 +2,11 @@
 
 namespace App\Agents;
 
+use App\Models\AgentTask;
 use App\Models\Blog;
 use App\Models\Invoice;
 use App\Models\Lead;
+use Illuminate\Support\Facades\DB;
 use App\Services\AiProviderService;
 use App\Services\WhatsappService;
 use Illuminate\Support\Facades\Mail;
@@ -31,6 +33,83 @@ use Illuminate\Support\Facades\Mail;
 class AnomalyDetectorAgent extends BaseAgent
 {
     protected function key(): string { return 'anomaly_detector'; }
+
+    protected function handlesTasks(): bool
+    {
+        return true;
+    }
+
+    /**
+     * Confirm a reported traffic drop and name the pages responsible.
+     *
+     * Answers with evidence either way. "The drop is not visible in our own
+     * numbers" is a real finding — it points at the reporting source rather
+     * than the site, and is far more useful than silently finding nothing.
+     */
+    protected function runTask(AgentTask $task): AgentResult
+    {
+        $this->requirePermission('db.read');
+
+        $recentDays = 7;
+        $priorFrom  = now()->subDays($recentDays * 2)->toDateString();
+        $priorTo    = now()->subDays($recentDays + 1)->toDateString();
+        $recentFrom = now()->subDays($recentDays)->toDateString();
+        $today      = now()->toDateString();
+
+        $recent = (int) DB::table('page_views')->whereBetween('day', [$recentFrom, $today])->sum('views');
+        $prior  = (int) DB::table('page_views')->whereBetween('day', [$priorFrom, $priorTo])->sum('views');
+
+        if ($prior === 0 && $recent === 0) {
+            return AgentResult::success('No first-party traffic recorded in either window', [
+                'recent_views' => 0,
+                'prior_views'  => 0,
+                'verdict'      => 'no_data',
+                'note'         => 'the tracking beacon may not be firing, or the site has no visitors',
+            ]);
+        }
+
+        $changePct = $prior > 0 ? round((($recent - $prior) / $prior) * 100, 1) : 100.0;
+
+        // Per-page comparison, worst first — a sitewide dip and one dead page
+        // need completely different responses.
+        $recentByPath = DB::table('page_views')->whereBetween('day', [$recentFrom, $today])
+            ->groupBy('path')->selectRaw('path, SUM(views) v')->pluck('v', 'path');
+        $priorByPath  = DB::table('page_views')->whereBetween('day', [$priorFrom, $priorTo])
+            ->groupBy('path')->selectRaw('path, SUM(views) v')->pluck('v', 'path');
+
+        $worst = [];
+        foreach ($priorByPath as $path => $was) {
+            if ($was < 5) {
+                continue;   // too small to draw a conclusion from
+            }
+
+            $now  = (int) ($recentByPath[$path] ?? 0);
+            $drop = round((($now - $was) / $was) * 100, 1);
+
+            if ($drop <= -25) {
+                $worst[] = ['path' => $path, 'was' => (int) $was, 'now' => $now, 'change_pct' => $drop];
+            }
+        }
+
+        usort($worst, fn ($a, $b) => $a['change_pct'] <=> $b['change_pct']);
+        $worst = array_slice($worst, 0, 15);
+
+        $confirmed = $changePct <= -25;
+
+        return AgentResult::success(
+            $confirmed
+                ? sprintf('Drop confirmed: %s%% over %d days; %d page(s) affected', $changePct, $recentDays, count($worst))
+                : sprintf('Not confirmed: traffic moved %s%% over %d days', $changePct, $recentDays),
+            [
+                'verdict'        => $confirmed ? 'confirmed' : 'not_confirmed',
+                'recent_views'   => $recent,
+                'prior_views'    => $prior,
+                'change_pct'     => $changePct,
+                'window_days'    => $recentDays,
+                'affected_pages' => $worst,
+            ],
+        );
+    }
 
     protected function run(): AgentResult
     {
@@ -101,6 +180,12 @@ class AnomalyDetectorAgent extends BaseAgent
             'overdue_count'     => Invoice::where('status', 'sent')->where('due_date', '<', now())->count(),
             'blogs_this_week'   => Blog::where('status', 'published')->where('published_at', '>=', now()->subWeek())->count(),
             'urgent_leads'      => Lead::where('priority', 'urgent')->where('status', 'new')->count(),
+
+            // First-party page views. This agent watched leads, revenue and
+            // invoices but was blind to traffic — the upstream signal that
+            // moves all three, and the one a TRAFFIC_DROP event is about.
+            'views_today'       => (int) DB::table('page_views')->whereDate('day', today())->sum('views'),
+            'views_yesterday'   => (int) DB::table('page_views')->whereDate('day', today()->subDay())->sum('views'),
         ];
     }
 
@@ -124,10 +209,17 @@ class AnomalyDetectorAgent extends BaseAgent
             ->where('due_date', '<', now())
             ->avg('total') ?? 0;
 
+        // Excludes today, so a partial day cannot drag its own baseline down
+        // and hide a real drop.
+        $avgDailyViews = DB::table('page_views')
+            ->whereBetween('day', [now()->subDays($days)->toDateString(), now()->subDay()->toDateString()])
+            ->sum('views') / $days;
+
         return [
             'avg_daily_leads'   => round($avgDailyLeads, 1),
             'avg_daily_revenue' => round($avgDailyRevenue, 2),
             'avg_overdue'       => round($avgOverdue, 2),
+            'avg_daily_views'   => round($avgDailyViews, 1),
         ];
     }
 
@@ -148,6 +240,13 @@ class AnomalyDetectorAgent extends BaseAgent
                 'baseline'  => $baselines['avg_daily_revenue'],
                 'direction' => 'down',
                 'unit'      => '₹',
+            ],
+            [
+                'metric'    => 'Daily Page Views',
+                'current'   => $metrics['views_today'],
+                'baseline'  => $baselines['avg_daily_views'],
+                'direction' => 'down',
+                'unit'      => 'views',
             ],
             [
                 'metric'    => 'Overdue Invoice Total',

@@ -32,6 +32,20 @@ abstract class BaseAgent
     protected string   $runId;
     protected AgentRun $record;
 
+    /**
+     * The agent currently executing, or null outside a run.
+     *
+     * Read by ThrottleOutgoingMail so an outbound message can be attributed to
+     * the agent that triggered it. Static because agents:run is a single
+     * sequential process — there is no concurrency here to get wrong.
+     */
+    private static ?AgentRun $current = null;
+
+    public static function currentRecord(): ?AgentRun
+    {
+        return self::$current;
+    }
+
     // ── Identity and authority ─────────────────────────────────────────────
 
     /** Public read of the agent key. key() itself stays protected. */
@@ -160,10 +174,12 @@ abstract class BaseAgent
         $tasksDone = 0;
         if ($this->handlesTasks()) {
             AiProviderService::attributeTo($this->key());
+            self::$current = $this->record;
             try {
                 $tasksDone = $this->drainTasks();
             } finally {
                 AiProviderService::attributeTo(null);
+                self::$current = null;
             }
         }
 
@@ -178,6 +194,7 @@ abstract class BaseAgent
         $this->info('Agent started', ['run_id' => $this->runId]);
 
         AiProviderService::attributeTo($this->key());
+        self::$current = $this->record;
 
         try {
             $startMs = microtime(true);
@@ -258,6 +275,7 @@ abstract class BaseAgent
             return AgentResult::failure($msg);
         } finally {
             AiProviderService::attributeTo(null);
+            self::$current = null;
         }
     }
 
