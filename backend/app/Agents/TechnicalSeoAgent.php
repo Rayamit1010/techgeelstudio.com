@@ -368,6 +368,49 @@ class TechnicalSeoAgent extends BaseAgent
     // ALERT HELPER
     // ─────────────────────────────────────────────────────────────────────────
 
+
+    /**
+     * Turn a severe alert into a company event.
+     *
+     * Only unreachable pages and critical on-page faults raise events. Every
+     * alert type doing so would put roughly a hundred tasks on the queue after
+     * one bad crawl, and a queue nobody can drain is worse than no queue —
+     * the medium and low findings already live in seo_alerts for the report.
+     *
+     * createAlert() already de-duplicates against unresolved alerts from the
+     * last 7 days, so this cannot fire repeatedly for the same page.
+     */
+    private function raiseEventFor(string $type, string $severity, string $url, string $message): void
+    {
+        // Unreachable beats everything: no on-page fix helps a page that 404s.
+        $down = in_array($type, ['404_error', 'server_error', 'timeout'], true);
+
+        if (! $down && $severity !== 'critical') {
+            return;
+        }
+
+        try {
+            \App\Services\EventBus::emit(
+                $down ? 'PAGE_DOWN' : 'SEO_ISSUE_FOUND',
+                [
+                    'url'      => $url,
+                    'urls'     => [$url],
+                    'slug'     => basename(rtrim($url, '/')),
+                    'type'     => $type,
+                    'severity' => $severity,
+                    'message'  => $message,
+                ],
+                null,
+                $down ? 'critical' : 'warning',
+                $this->key(),
+            );
+        } catch (\Throwable $e) {
+            // Detecting the problem is the job; failing to announce it must not
+            // abort the rest of the crawl.
+            $this->warning('could not emit event for ' . $type . ': ' . $e->getMessage());
+        }
+    }
+
     private function createAlert(string $type, string $severity, string $url, string $message, array $data): void
     {
         // Only create if no unresolved alert of same type+url in last 7 days
@@ -388,6 +431,7 @@ class TechnicalSeoAgent extends BaseAgent
             ]);
             $this->stats['alerts_created']++;
             $this->info("Alert: [{$severity}] {$type} — {$url}");
+            $this->raiseEventFor($type, $severity, $url, $message);
         }
     }
 }

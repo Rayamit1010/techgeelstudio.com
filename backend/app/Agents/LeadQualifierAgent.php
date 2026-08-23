@@ -2,6 +2,7 @@
 
 namespace App\Agents;
 
+use App\Models\AgentTask;
 use App\Models\Lead;
 use App\Services\AiProviderService;
 use App\Services\LeadScoringService;
@@ -48,31 +49,8 @@ class LeadQualifierAgent extends BaseAgent
 
         foreach ($leads as $lead) {
             try {
-                $summary = $this->qualifyLead($ai, $lead);
-
-                // Boost score for high-quality AI qualification
-                $bonus = 0;
-                if (str_contains(strtolower($summary), 'high potential')) $bonus = 10;
-                if (str_contains(strtolower($summary), 'enterprise'))      $bonus = 15;
-                if (str_contains(strtolower($summary), 'urgent'))          $bonus = 12;
-
-                $newScore = min(100, ($lead->score ?? 0) + $bonus);
-                $lead->update([
-                    'score'    => $newScore,
-                    'priority' => $scorer->getPriority($newScore),
-                    'notes'    => trim(($lead->notes ?? '') .
-                        ' [ai-qualified:' . now()->toDateTimeString() . ']' .
-                        ' [ai-summary:' . substr($summary, 0, 400) . ']'
-                    ),
-                ]);
-
-                $this->info("Lead AI-qualified", [
-                    'lead_id'    => $lead->id,
-                    'score'      => $newScore,
-                    'priority'   => $scorer->getPriority($newScore),
-                ]);
+                $this->processLead($ai, $scorer, $lead);
                 $done++;
-
             } catch (\Throwable $e) {
                 $this->warning("Qualification failed for lead #{$lead->id}: " . $e->getMessage());
                 $failed++;
@@ -83,6 +61,87 @@ class LeadQualifierAgent extends BaseAgent
         return $done > 0
             ? AgentResult::success($summary, ['qualified' => $done, 'failed' => $failed])
             : AgentResult::failure($summary);
+    }
+
+    /**
+     * Qualify one lead. Shared by the scheduled sweep and delegated tasks so
+     * both produce identical scoring and notes.
+     *
+     * @return array{score:int, priority:string, summary:string}
+     */
+    private function processLead(AiProviderService $ai, LeadScoringService $scorer, Lead $lead): array
+    {
+        $summary = $this->qualifyLead($ai, $lead);
+
+        // Boost score for high-quality AI qualification
+        $bonus = 0;
+        if (str_contains(strtolower($summary), 'high potential')) $bonus = 10;
+        if (str_contains(strtolower($summary), 'enterprise'))      $bonus = 15;
+        if (str_contains(strtolower($summary), 'urgent'))          $bonus = 12;
+
+        $newScore = min(100, ($lead->score ?? 0) + $bonus);
+        $priority = $scorer->getPriority($newScore);
+
+        $lead->update([
+            'score'    => $newScore,
+            'priority' => $priority,
+            'notes'    => trim(($lead->notes ?? '') .
+                ' [ai-qualified:' . now()->toDateTimeString() . ']' .
+                ' [ai-summary:' . substr($summary, 0, 400) . ']'
+            ),
+        ]);
+
+        $this->info('Lead AI-qualified', [
+            'lead_id'  => $lead->id,
+            'score'    => $newScore,
+            'priority' => $priority,
+        ]);
+
+        return ['score' => $newScore, 'priority' => $priority, 'summary' => $summary];
+    }
+
+    protected function handlesTasks(): bool
+    {
+        return true;
+    }
+
+    /**
+     * Qualify the lead a NEW_LEAD event named.
+     *
+     * The scheduled sweep waits a configurable delay and works in batches; a
+     * task means this specific lead just arrived. Given the site has received
+     * very few real enquiries, qualifying one within a tick rather than on the
+     * next sweep is the difference that matters.
+     */
+    protected function runTask(AgentTask $task): AgentResult
+    {
+        $this->requirePermission('db.write.leads');
+
+        $leadId = $task->inputs['lead_id'] ?? null;
+        $lead   = $leadId ? Lead::find($leadId) : null;
+
+        if (! $lead) {
+            // Retrying will not bring back a deleted lead.
+            return AgentResult::success('Lead no longer exists', ['lead_id' => $leadId, 'matched' => 0]);
+        }
+
+        if (str_contains((string) $lead->notes, '[ai-qualified')) {
+            return AgentResult::success('Already qualified by the scheduled sweep', [
+                'lead_id' => $lead->id, 'skipped' => true,
+            ]);
+        }
+
+        $out = $this->processLead(app(AiProviderService::class), app(LeadScoringService::class), $lead);
+
+        return AgentResult::success(
+            "Qualified lead #{$lead->id} — {$out['priority']} priority, score {$out['score']}",
+            [
+                'lead_id'  => $lead->id,
+                'score'    => $out['score'],
+                'priority' => $out['priority'],
+                'summary'  => substr($out['summary'], 0, 300),
+            ],
+        );
     }
 
     private function qualifyLead(AiProviderService $ai, Lead $lead): string

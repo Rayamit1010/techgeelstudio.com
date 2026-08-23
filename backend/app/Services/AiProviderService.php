@@ -629,6 +629,35 @@ class AiProviderService
         }
     }
 
+
+    /**
+     * Raise BUDGET_EXCEEDED once per window, not once per refused call.
+     *
+     * This guard throws on every subsequent AI call for the rest of the day.
+     * Emitting from here without a check would put thousands of identical
+     * events on the bus — the alarm would become the outage.
+     */
+    private function announceBudgetStop(string $window, float $spent, float $cap): void
+    {
+        try {
+            $alreadyRaised = \App\Models\AgentEvent::where('name', 'BUDGET_EXCEEDED')
+                ->where('created_at', '>=', $window === 'daily' ? now()->startOfDay() : now()->startOfMonth())
+                ->exists();
+
+            if ($alreadyRaised) {
+                return;
+            }
+
+            \App\Services\EventBus::emit('BUDGET_EXCEEDED', [
+                'window'    => $window,
+                'spent_usd' => round($spent, 4),
+                'cap_usd'   => $cap,
+            ], null, 'critical', 'ai_provider');
+        } catch (\Throwable $e) {
+            Log::error('could not raise BUDGET_EXCEEDED', ['error' => $e->getMessage()]);
+        }
+    }
+
     /** Longest-prefix match against the pricing table. Null when unpriced. */
     private function priceFor(string $model): ?array
     {
@@ -657,6 +686,8 @@ class AiProviderService
     {
         $daily = (float) config('ai.budget.daily_usd', 0);
         if ($daily > 0 && ($spent = AiUsage::spentToday()) >= $daily) {
+            $this->announceBudgetStop('daily', $spent, $daily);
+
             throw new \RuntimeException(
                 sprintf('AI daily budget reached: $%.4f of $%.2f. Raise AI_BUDGET_DAILY_USD or wait for midnight.', $spent, $daily)
             );
@@ -664,6 +695,8 @@ class AiProviderService
 
         $monthly = (float) config('ai.budget.monthly_usd', 0);
         if ($monthly > 0 && ($spent = AiUsage::spentThisMonth()) >= $monthly) {
+            $this->announceBudgetStop('monthly', $spent, $monthly);
+
             throw new \RuntimeException(
                 sprintf('AI monthly budget reached: $%.4f of $%.2f. Raise AI_BUDGET_MONTHLY_USD.', $spent, $monthly)
             );

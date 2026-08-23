@@ -184,6 +184,23 @@ abstract class BaseAgent
             $result  = $this->run();
             $elapsed = round((microtime(true) - $startMs) * 1000);
 
+            // Fold delegated work into the reported summary. Without this the
+            // scheduled run's message is all that shows, so an agent that had
+            // just qualified a lead from the queue reported "Skipped: no leads
+            // awaiting AI qualification" — true of the sweep, and completely
+            // misleading about what the agent actually did.
+            if ($tasksDone > 0) {
+                $result = $result->success
+                    ? AgentResult::success(
+                        "{$tasksDone} queued task(s); " . $result->summary,
+                        $result->metrics + ['tasks' => $tasksDone],
+                    )
+                    : AgentResult::failure(
+                        "{$tasksDone} queued task(s) done, then: " . $result->summary,
+                        $result->metrics + ['tasks' => $tasksDone],
+                    );
+            }
+
             $this->record->increment('run_count');
 
             if ($result->success) {

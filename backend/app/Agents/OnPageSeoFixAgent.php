@@ -2,6 +2,7 @@
 
 namespace App\Agents;
 
+use App\Models\AgentTask;
 use App\Models\Blog;
 use App\Models\Page;
 use App\Models\SeoFix;
@@ -31,6 +32,73 @@ class OnPageSeoFixAgent extends BaseAgent
 
     private AiProviderService $ai;
     private array $stats = ['scanned' => 0, 'fixed' => 0, 'skipped' => 0, 'errors' => 0];
+
+    protected function handlesTasks(): bool
+    {
+        return true;
+    }
+
+    /**
+     * Fix the specific pages a task names.
+     *
+     * The scheduled run works through the 20 worst blogs by gap count. A task
+     * arrives because something concrete happened to a particular page, so it
+     * fixes that page rather than waiting for it to rise up the backlog.
+     */
+    protected function runTask(AgentTask $task): AgentResult
+    {
+        $this->requirePermission('db.write.content');
+
+        $this->ai = app(AiProviderService::class);
+        $inputs   = $task->inputs ?: [];
+
+        $ids   = array_filter((array) ($inputs['blog_ids'] ?? $inputs['blog_id'] ?? []));
+        $slugs = array_filter(array_map(
+            fn ($v) => trim(basename(rtrim((string) $v, '/'))),
+            (array) ($inputs['slugs'] ?? $inputs['slug'] ?? $inputs['urls'] ?? $inputs['url'] ?? []),
+        ));
+
+        $blogs = Blog::where('status', 'published')
+            ->when($ids, fn ($q) => $q->orWhereIn('id', $ids))
+            ->when($slugs, fn ($q) => $q->orWhereIn('slug', $slugs))
+            ->when(! $ids && ! $slugs, fn ($q) => $q->whereRaw('1 = 0'))
+            ->get();
+
+        if ($blogs->isEmpty()) {
+            // Not a failure to retry — retrying cannot conjure a page that was
+            // never named. Say so plainly and let it complete.
+            return AgentResult::success('No matching published page named by the task', [
+                'requested_ids'   => array_values($ids),
+                'requested_slugs' => array_values($slugs),
+                'matched'         => 0,
+            ]);
+        }
+
+        $flags = [
+            'fixTitle'       => (bool) $this->cfg('fix_title', true),
+            'fixDescription' => (bool) $this->cfg('fix_description', true),
+            'fixKeyword'     => (bool) $this->cfg('fix_keyword', true),
+            'fixTags'        => (bool) $this->cfg('fix_tags', true),
+            'fixSchema'      => (bool) $this->cfg('fix_schema', true),
+            'fixAltText'     => (bool) $this->cfg('fix_alt_text', true),
+        ];
+
+        foreach ($blogs as $blog) {
+            $this->stats['scanned']++;
+            $this->processBlog($blog, $flags);
+        }
+
+        return AgentResult::success(
+            sprintf('Processed %d page(s); %d fixed', $blogs->count(), $this->stats['fixed']),
+            [
+                'pages'   => $blogs->map(fn ($b) => ['id' => $b->id, 'slug' => $b->slug])->all(),
+                'scanned' => $this->stats['scanned'],
+                'fixed'   => $this->stats['fixed'],
+                'skipped' => $this->stats['skipped'],
+                'errors'  => $this->stats['errors'],
+            ],
+        );
+    }
 
     protected function run(): AgentResult
     {
