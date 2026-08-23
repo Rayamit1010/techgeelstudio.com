@@ -172,19 +172,24 @@ class SearchConsoleAgent extends BaseAgent
      */
     private function assessPresence(SearchConsoleService $gsc, array $recent): array
     {
-        $weekClicks = (int) array_sum(array_column($recent, 'clicks'));
-        $weekImpr   = (int) array_sum(array_column($recent, 'impressions'));
+        // Totals, not the sum of the ['query'] rows. Google withholds rare
+        // queries, so the dimensioned sum undercounts — it reported 0 clicks
+        // over 90 days when the site had 7.
+        $weekTotals = $gsc->totals(now()->subDays(9)->toDateString(), now()->subDays(3)->toDateString())
+            ?? ['clicks' => 0, 'impressions' => 0];
+        $qTotals = $gsc->totals(now()->subDays(93)->toDateString(), now()->subDays(3)->toDateString())
+            ?? ['clicks' => 0, 'impressions' => 0];
 
-        // A quiet week means little on its own; a quiet quarter is the story.
-        $quarter = $gsc->searchAnalytics(
+        $weekClicks = $weekTotals['clicks'];
+        $weekImpr   = $weekTotals['impressions'];
+        $qClicks    = $qTotals['clicks'];
+        $qImpr      = $qTotals['impressions'];
+        $quarter    = $gsc->searchAnalytics(
             now()->subDays(93)->toDateString(),
             now()->subDays(3)->toDateString(),
             ['query'],
             500,
         ) ?? [];
-
-        $qClicks = (int) array_sum(array_column($quarter, 'clicks'));
-        $qImpr   = (int) array_sum(array_column($quarter, 'impressions'));
 
         if ($qImpr === 0) {
             $summary = 'No search impressions at all in 90 days — the site is not being shown for anything.';
@@ -192,6 +197,11 @@ class SearchConsoleAgent extends BaseAgent
             $summary = sprintf(
                 'Shown %s times in 90 days and clicked zero times. Rankings are too low to earn a visit, so ranking-drop alerts cannot mean anything yet.',
                 number_format($qImpr),
+            );
+        } elseif ($qImpr > 0 && ($qClicks / $qImpr) < 0.01) {
+            $summary = sprintf(
+                '%d click(s) from %s impressions in 90 days (%.2f%% CTR, avg position %.0f). Too little traffic for ranking movement to mean much.',
+                $qClicks, number_format($qImpr), $qClicks / $qImpr * 100, $qTotals['position'] ?? 0,
             );
         } elseif ($weekImpr < 50) {
             $summary = sprintf('Only %d impressions this week across %d queries — too little to judge movement.', $weekImpr, count($recent));

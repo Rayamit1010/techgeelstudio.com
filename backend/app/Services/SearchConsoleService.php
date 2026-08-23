@@ -102,6 +102,37 @@ class SearchConsoleService
         }
     }
 
+
+    /**
+     * Whole-site totals for a period.
+     *
+     * Use this, not the sum of a dimensioned query, for any headline number.
+     * Google withholds rare queries for privacy, so summing the ['query'] rows
+     * undercounts: measured 2026-08-23 over 90 days, ['query'] reported 0
+     * clicks and 1,247 impressions while the site actually had 7 clicks and
+     * 1,601 impressions. A report built on the dimensioned sum announces that
+     * nothing works when something, barely, does.
+     *
+     * @return array{clicks:int, impressions:int, ctr:float, position:float}|null
+     */
+    public function totals(string $from, string $to): ?array
+    {
+        $rows = $this->searchAnalytics($from, $to, [], 1);
+
+        if ($rows === null) {
+            return null;
+        }
+
+        $r = $rows[0] ?? null;
+
+        return [
+            'clicks'      => (int) ($r['clicks'] ?? 0),
+            'impressions' => (int) ($r['impressions'] ?? 0),
+            'ctr'         => (float) ($r['ctr'] ?? 0),
+            'position'    => (float) ($r['position'] ?? 0),
+        ];
+    }
+
     /**
      * Search analytics rows, or null when unavailable.
      *

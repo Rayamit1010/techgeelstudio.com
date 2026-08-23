@@ -185,10 +185,15 @@ class ExecutiveReportCommand extends Command
         $week    = $gsc->searchAnalytics(now()->subDays(9)->toDateString(), now()->subDays(3)->toDateString(), ['query'], 500) ?? [];
         $quarter = $gsc->searchAnalytics(now()->subDays(93)->toDateString(), now()->subDays(3)->toDateString(), ['query'], 500) ?? [];
 
-        $wClicks = (int) array_sum(array_column($week, 'clicks'));
-        $wImpr   = (int) array_sum(array_column($week, 'impressions'));
-        $qClicks = (int) array_sum(array_column($quarter, 'clicks'));
-        $qImpr   = (int) array_sum(array_column($quarter, 'impressions'));
+        // Totals rather than the sum of dimensioned rows: Google withholds
+        // rare queries, and summing them reported 0 clicks when there were 7.
+        $wT = $gsc->totals(now()->subDays(9)->toDateString(), now()->subDays(3)->toDateString())
+            ?? ['clicks' => 0, 'impressions' => 0, 'position' => 0];
+        $qT = $gsc->totals(now()->subDays(93)->toDateString(), now()->subDays(3)->toDateString())
+            ?? ['clicks' => 0, 'impressions' => 0, 'position' => 0];
+
+        $wClicks = $wT['clicks']; $wImpr = $wT['impressions'];
+        $qClicks = $qT['clicks']; $qImpr = $qT['impressions'];
 
         $l[] = sprintf('  last 7 days : %d click(s), %s impression(s), %d quer(y|ies)', $wClicks, number_format($wImpr), count($week));
         $l[] = sprintf('  last 90 days: %d click(s), %s impression(s), %d quer(y|ies)', $qClicks, number_format($qImpr), count($quarter));
@@ -200,10 +205,13 @@ class ExecutiveReportCommand extends Command
 
         $l[] = sprintf('  on page 1   : %d quer(y|ies)   within reach (11-20): %d', $onPageOne, $nearPageOne);
 
-        if ($qClicks === 0 && $qImpr > 0) {
+        $l[] = sprintf('  avg position: %.0f over 90 days', $qT['position'] ?? 0);
+
+        if ($qImpr > 0 && ($qClicks / $qImpr) < 0.01) {
             $l[] = '';
-            $l[] = '  Nothing has been clicked in 90 days. Impressions without clicks are';
-            $l[] = '  not progress — the site is being shown too low to be chosen.';
+            $l[] = sprintf('  %d click(s) from %s impressions is a %.2f%% click-through rate.',
+                $qClicks, number_format($qImpr), $qClicks / $qImpr * 100);
+            $l[] = '  The site is being shown too low to be chosen.';
         }
 
         return $l;
