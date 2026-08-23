@@ -11,11 +11,13 @@ class Lead extends Model
         'budget_range', 'message', 'source_page', 'source_type',
         'status', 'notes', 'score', 'priority', 'assigned_to', 'follow_up_at',
         'unsubscribed_at',
+        'ai_potential', 'ai_urgency', 'ai_assessed_at',
     ];
 
     protected $casts = [
         'unsubscribed_at' => 'datetime',
         'follow_up_at'    => 'datetime',
+        'ai_assessed_at'  => 'datetime',
     ];
 
     /**
