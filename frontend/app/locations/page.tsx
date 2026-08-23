@@ -6,7 +6,7 @@ import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 export const metadata: Metadata = {
   title: "Digital Marketing Agency Locations",
   description: "TechGeekStudio serves clients across Mumbai, Delhi, Noida, Bangalore, Dubai, New York, Singapore, and 10+ more cities. Find your local digital marketing expert.",
-  keywords: ["digital marketing agency locations", "digital marketing India", "digital marketing Dubai", "digital marketing London", "digital marketing New York"],
+  keywords: ["digital marketing agency locations", "digital marketing India", "digital marketing Delhi", "digital marketing Mumbai", "digital marketing Bangalore"],
   alternates: { canonical: "https://techgeekstudio.com/locations" },
   openGraph: {
     title: "Digital Marketing Agency Locations | India & Global | TechGeekStudio",
@@ -36,37 +36,6 @@ const locationGroups = [
       { slug: "ahmedabad", name: "Ahmedabad", desc: "Gujarat's business capital" },
       { slug: "kolkata", name: "Kolkata", desc: "Eastern India's gateway" },
       { slug: "noida", name: "Noida", desc: "NCR's IT & startup hub" },
-    ],
-  },
-  {
-    region: "🌍 Middle East",
-    color: "#4338CA",
-    cities: [
-      { slug: "dubai", name: "Dubai", desc: "UAE's digital economy leader" },
-    ],
-  },
-  {
-    region: "🌎 USA & Canada",
-    color: "#7C3AED",
-    cities: [
-      { slug: "new-york", name: "New York", desc: "World's largest ad market" },
-      { slug: "toronto", name: "Toronto", desc: "Canada's business capital" },
-    ],
-  },
-  {
-    region: "🌍 Europe",
-    color: "#2563EB",
-    cities: [
-      { slug: "london", name: "London", desc: "Europe's digital hub" },
-      { slug: "frankfurt", name: "Frankfurt", desc: "Germany's financial centre" },
-    ],
-  },
-  {
-    region: "🌏 Asia Pacific",
-    color: "#4338CA",
-    cities: [
-      { slug: "singapore", name: "Singapore", desc: "ASEAN's tech gateway" },
-      { slug: "sydney", name: "Sydney", desc: "Australia's digital capital" },
     ],
   },
 ];

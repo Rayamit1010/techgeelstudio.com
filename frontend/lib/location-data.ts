@@ -1528,12 +1528,51 @@ const CITIES: Record<string, CityData> = {
   },
 };
 
+/**
+ * Cities we no longer publish pages for.
+ *
+ * Measured in Search Console over the 90 days to 2026-08-23, these seven
+ * produced 652 impressions and ZERO clicks, at average positions of 75-90.
+ * new-york was not indexed at all. They were also the least credible pages on
+ * the site: a Delhi agency does not service Frankfurt or Toronto, and a reader
+ * who landed on one would know it.
+ *
+ * Their data is deliberately left in CITIES below, so restoring one is a
+ * matter of deleting a line here rather than rewriting a profile. Removing a
+ * slug from this list and rebuilding brings the pages back.
+ *
+ * Retired URLs are 301'd to the parent service page in .htaccess — the build
+ * output is additive on deploy, so the old files linger on the server and the
+ * redirect is what actually retires them.
+ */
+const RETIRED_CITIES = new Set([
+  "dubai",
+  "frankfurt",
+  "london",
+  "new-york",
+  "singapore",
+  "sydney",
+  "toronto",
+]);
+
 export function getCityData(slug: string): CityData | null {
   return CITIES[slug] || null;
 }
 
+/**
+ * Slugs we generate pages and sitemap entries for.
+ *
+ * Single source of truth: /locations/[city], /services/[service]/[city] and
+ * sitemap.ts all read this, so retiring a city here removes it everywhere at
+ * once and cannot leave a page orphaned in the sitemap.
+ */
 export function getAllCitySlugs(): string[] {
-  return Object.keys(CITIES);
+  return Object.keys(CITIES).filter((slug) => !RETIRED_CITIES.has(slug));
+}
+
+/** Retired slugs, for redirect generation and tests. */
+export function getRetiredCitySlugs(): string[] {
+  return Array.from(RETIRED_CITIES);
 }
 
 export default CITIES;

@@ -106,13 +106,6 @@ const tabs = [
       { label: "Pune", href: "/locations/pune" },
       { label: "Ahmedabad", href: "/locations/ahmedabad" },
       { label: "Kolkata", href: "/locations/kolkata" },
-      { label: "Dubai", href: "/locations/dubai" },
-      { label: "London", href: "/locations/london" },
-      { label: "New York", href: "/locations/new-york" },
-      { label: "Toronto", href: "/locations/toronto" },
-      { label: "Sydney", href: "/locations/sydney" },
-      { label: "Singapore", href: "/locations/singapore" },
-      { label: "Frankfurt", href: "/locations/frankfurt" },
     ],
   },
   {

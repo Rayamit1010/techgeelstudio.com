@@ -95,6 +95,22 @@ DirectoryIndex index.html
   # slug to /portfolio/ so all ranking equity consolidates there.
   RewriteRule ^case-studies(/.*)?$                   /portfolio/ [R=301,L]
 
+  # ── Retired overseas city pages → parent service (301) ──────
+  # Seven cities were retired on 2026-08-23. Over the preceding 90 days their
+  # 63 pages drew 652 Search Console impressions and ZERO clicks, at average
+  # positions of 75-90; new-york was never indexed. They were also the least
+  # credible pages on the site — a Delhi agency does not service Frankfurt.
+  #
+  # These rules are what actually retires them: the SFTP deploy is additive and
+  # never deletes files removed from the build, so the old HTML stays on disk.
+  # Redirect rules are evaluated before static files are served, so the 301
+  # shadows the orphaned page.
+  #
+  # Each service/city goes to its own service page rather than a generic hub,
+  # so the redirect stays topically relevant and keeps whatever equity exists.
+  RewriteRule ^services/([^/]+)/(dubai|frankfurt|london|new-york|singapore|sydney|toronto)/?$   /services/$1/ [R=301,L]
+  RewriteRule ^locations/(dubai|frankfurt|london|new-york|singapore|sydney|toronto)/?$          /locations/ [R=301,L]
+
   # ── Old WordPress /blogs/* → new /blog/ hub (301) ──────────
   # The WP posts were NOT migrated 1:1 (new content has entirely different
   # slugs), so slug-preserving redirects landed on a noindexed placeholder, and
