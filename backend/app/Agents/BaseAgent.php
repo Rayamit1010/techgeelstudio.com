@@ -357,6 +357,8 @@ abstract class BaseAgent
             // long before the fleet-wide Carbon outage. Found by agents:health
             // reporting them overdue while the runner never mentioned them.
             new \App\Agents\OperationsManagerAgent(),
+            new \App\Agents\SecurityAuditAgent(),
+            new \App\Agents\DevOpsMonitorAgent(),
             new \App\Agents\OnPageSeoFixAgent(),
             new \App\Agents\TechnicalSeoAgent(),
 

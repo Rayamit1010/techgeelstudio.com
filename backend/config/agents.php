@@ -67,6 +67,16 @@ return [
             'manager' => 'operations_manager',
             'agents'  => ['operations_manager'],
         ],
+        'security' => [
+            'label'   => 'Security',
+            'manager' => null,
+            'agents'  => ['security_audit'],
+        ],
+        'devops' => [
+            'label'   => 'DevOps',
+            'manager' => null,
+            'agents'  => ['devops_monitor'],
+        ],
     ],
 
     /*
@@ -109,6 +119,11 @@ return [
         // The COO reassigns and escalates work; it never sends anything
         // outward and never generates content, so it needs neither.
         'operations_manager'      => ['db.read', 'db.write.tasks'],
+        // Both inspect and report. Neither is granted any write: an agent
+        // that can silently change production security settings or restart
+        // services is a bigger risk than what it would find.
+        'security_audit'          => ['http.read', 'db.read', 'alerts.write'],
+        'devops_monitor'          => ['http.read', 'db.read', 'alerts.write'],
     ],
 
     /*
