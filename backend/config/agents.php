@@ -27,18 +27,18 @@ return [
     'departments' => [
         'seo' => [
             'label'   => 'SEO',
-            'manager' => null,   // no manager agent exists yet; see note above
-            'agents'  => ['technical_seo', 'on_page_seo_fix', 'seo_content_gap', 'image_seo', 'search_console'],
+            'manager' => 'seo_manager',
+            'agents'  => ['seo_manager', 'technical_seo', 'on_page_seo_fix', 'seo_content_gap', 'image_seo', 'search_console'],
         ],
         'content' => [
             'label'   => 'Content',
-            'manager' => null,
-            'agents'  => ['blog_quality', 'content_scheduler', 'newsletter_composer', 'knowledge_base'],
+            'manager' => 'content_manager',
+            'agents'  => ['content_manager', 'blog_quality', 'content_scheduler', 'newsletter_composer', 'knowledge_base'],
         ],
         'social' => [
             'label'   => 'Social Media',
-            'manager' => null,
-            'agents'  => ['social_scheduler', 'social_auto_publish'],
+            'manager' => 'smm_manager',
+            'agents'  => ['smm_manager', 'social_scheduler', 'social_auto_publish'],
         ],
         'sales' => [
             'label'   => 'Sales',
@@ -59,13 +59,18 @@ return [
         ],
         'analytics' => [
             'label'   => 'Analytics',
-            'manager' => null,
-            'agents'  => ['weekly_analytics', 'anomaly_detector', 'competitor_intel'],
+            'manager' => 'analytics_manager',
+            'agents'  => ['analytics_manager', 'weekly_analytics', 'anomaly_detector', 'competitor_intel'],
         ],
         'operations' => [
             'label'   => 'Operations',
             'manager' => 'operations_manager',
             'agents'  => ['operations_manager'],
+        ],
+        'cro' => [
+            'label'   => 'Conversion Rate Optimisation',
+            'manager' => null,
+            'agents'  => ['conversion_funnel'],
         ],
         'security' => [
             'label'   => 'Security',
@@ -119,6 +124,13 @@ return [
         // The COO reassigns and escalates work; it never sends anything
         // outward and never generates content, so it needs neither.
         'operations_manager'      => ['db.read', 'db.write.tasks'],
+        // Managers observe their department and escalate. None is granted a
+        // write beyond the task queue, or any outbound channel.
+        'seo_manager'             => ['db.read', 'http.read', 'alerts.write'],
+        'content_manager'         => ['db.read'],
+        'smm_manager'             => ['db.read'],
+        'analytics_manager'       => ['db.read'],
+        'conversion_funnel'       => ['db.read'],
         // Both inspect and report. Neither is granted any write: an agent
         // that can silently change production security settings or restart
         // services is a bigger risk than what it would find.
@@ -189,6 +201,11 @@ return [
         'INTEGRATION_DOWN' => [
             ['department' => 'operations', 'agent' => null, 'priority' => 1, 'risk' => 'high',
              'approval'   => true, 'objective' => 'ESCALATE: an external integration stopped returning data'],
+        ],
+
+        'AGENT_FAILING' => [
+            ['department' => 'operations', 'agent' => null, 'priority' => 2, 'risk' => 'medium',
+             'approval'   => true, 'objective' => 'ESCALATE: an agent is failing repeatedly'],
         ],
 
         'SECURITY_ALERT' => [

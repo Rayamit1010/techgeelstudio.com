@@ -360,6 +360,11 @@ abstract class BaseAgent
             new \App\Agents\SecurityAuditAgent(),
             new \App\Agents\DevOpsMonitorAgent(),
             new \App\Agents\SearchConsoleAgent(),
+            new \App\Agents\SeoManagerAgent(),
+            new \App\Agents\ContentManagerAgent(),
+            new \App\Agents\SmmManagerAgent(),
+            new \App\Agents\AnalyticsManagerAgent(),
+            new \App\Agents\ConversionFunnelAgent(),
             new \App\Agents\OnPageSeoFixAgent(),
             new \App\Agents\TechnicalSeoAgent(),
 
