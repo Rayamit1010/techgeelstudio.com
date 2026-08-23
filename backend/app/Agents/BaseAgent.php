@@ -4,7 +4,9 @@ namespace App\Agents;
 
 use App\Models\AgentLog;
 use App\Models\AgentRun;
+use App\Models\AgentTask;
 use App\Services\AiProviderService;
+use App\Services\TaskEngine;
 use Illuminate\Support\Str;
 
 /**
@@ -69,6 +71,72 @@ abstract class BaseAgent
         }
     }
 
+    // ── Delegated work ─────────────────────────────────────────────────────
+
+    /**
+     * Does this agent accept delegated tasks from the queue?
+     *
+     * Opt-in, not opt-out. An agent that has not implemented runTask() would
+     * otherwise claim tasks it cannot perform and fail them three times before
+     * escalating - noisier and slower than simply never claiming them.
+     */
+    protected function handlesTasks(): bool
+    {
+        return false;
+    }
+
+    /**
+     * Perform one delegated task. Only called when handlesTasks() is true.
+     *
+     * Return failure rather than throwing for expected problems; the engine
+     * handles the retry ladder either way.
+     */
+    protected function runTask(AgentTask $task): AgentResult
+    {
+        throw new \LogicException(
+            "Agent '{$this->key()}' claims to handle tasks but has not implemented runTask()."
+        );
+    }
+
+    /**
+     * Claim and process queued work, newest priority first.
+     *
+     * Capped per tick so one agent with a deep backlog cannot monopolise the
+     * cron run and starve the rest of the fleet.
+     */
+    private function drainTasks(int $max = 5): int
+    {
+        $engine = app(TaskEngine::class);
+        $done   = 0;
+
+        while ($done < $max && ($task = $engine->claim($this->key()))) {
+            try {
+                $result = $this->runTask($task);
+
+                if ($result->success) {
+                    // Evidence is required by the engine. Metrics are the real
+                    // proof where an agent produced them; the summary is the
+                    // floor, so a completion is never evidence-free.
+                    $engine->complete(
+                        $task,
+                        $result->metrics,
+                        $result->metrics ?: ['summary' => $result->summary],
+                    );
+                    $this->info("task completed: {$task->task_uid}", ['objective' => $task->objective]);
+                } else {
+                    $engine->fail($task, $result->summary);
+                }
+            } catch (\Throwable $e) {
+                $engine->fail($task, $e->getMessage());
+                $this->warning("task failed: {$task->task_uid} - " . $e->getMessage());
+            }
+
+            $done++;
+        }
+
+        return $done;
+    }
+
     // ── Public entry point ─────────────────────────────────────────────────
 
     public function execute(): AgentResult
@@ -86,8 +154,23 @@ abstract class BaseAgent
             return AgentResult::skipped('agent is disabled');
         }
 
+        // Delegated work runs regardless of the agent's own cooldown: a task
+        // created by an event should be picked up on the next tick, not held
+        // for up to a day because the agent's schedule says 'daily'.
+        $tasksDone = 0;
+        if ($this->handlesTasks()) {
+            AiProviderService::attributeTo($this->key());
+            try {
+                $tasksDone = $this->drainTasks();
+            } finally {
+                AiProviderService::attributeTo(null);
+            }
+        }
+
         if (!$this->record->isDue()) {
-            return AgentResult::skipped('cooldown not elapsed');
+            return $tasksDone > 0
+                ? AgentResult::success("processed {$tasksDone} queued task(s)", ['tasks' => $tasksDone])
+                : AgentResult::skipped('cooldown not elapsed');
         }
 
         // Mark running
@@ -238,6 +321,7 @@ abstract class BaseAgent
             // meaning on-page and technical SEO auto-fixing has been off since
             // long before the fleet-wide Carbon outage. Found by agents:health
             // reporting them overdue while the runner never mentioned them.
+            new \App\Agents\OperationsManagerAgent(),
             new \App\Agents\OnPageSeoFixAgent(),
             new \App\Agents\TechnicalSeoAgent(),
 

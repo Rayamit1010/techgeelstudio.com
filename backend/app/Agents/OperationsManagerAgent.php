@@ -1,0 +1,210 @@
+<?php
+
+namespace App\Agents;
+
+use App\Models\AgentRun;
+use App\Models\AgentTask;
+use App\Services\TaskEngine;
+
+/**
+ * AI COO — keeps the queue moving.
+ *
+ * Deliberately contains no LLM call. Everything it does is a decision with a
+ * correct answer: is this task past its deadline, has that one been RUNNING
+ * since a process died, does this department have anyone who can do the work.
+ * Asking a model those questions would add cost, latency and a failure mode,
+ * and would sometimes get them wrong.
+ *
+ * It is an agent rather than a cron script because it belongs to the fleet:
+ * it self-regulates on a schedule, reports through the same logs, and is
+ * subject to the same kill switch.
+ *
+ * Responsibilities:
+ *   1. Assign unassigned tasks to an agent that can actually perform them
+ *   2. Recover tasks stranded in RUNNING by a dead process
+ *   3. Escalate tasks past their deadline
+ *   4. Report queue depth so a growing backlog is visible before it matters
+ */
+class OperationsManagerAgent extends BaseAgent
+{
+    protected function key(): string { return 'operations_manager'; }
+
+    /** A task RUNNING longer than this had its process die under it. */
+    private const STUCK_AFTER_MINUTES = 30;
+
+    protected function run(): AgentResult
+    {
+        $engine = app(TaskEngine::class);
+
+        $moved     = $engine->tick();
+        $assigned  = $this->assignUnassigned();
+        $recovered = $this->recoverStuck($engine);
+        $breached  = $this->escalateOverdue($engine);
+
+        $depth = AgentTask::whereNotIn('status', AgentTask::TERMINAL)->count();
+        $oldest = AgentTask::whereNotIn('status', AgentTask::TERMINAL)
+            ->orderBy('created_at')->value('created_at');
+
+        // A backlog that is merely large is not necessarily a problem; one that
+        // is old is, because it means nothing is draining it.
+        if ($oldest && $oldest->diffInHours(now()) > 24) {
+            $this->warning(sprintf(
+                'Oldest open task is %d hours old — the queue is not draining.',
+                (int) $oldest->diffInHours(now()),
+            ));
+        }
+
+        $parts = array_filter([
+            $assigned  ? "{$assigned} assigned"       : null,
+            $recovered ? "{$recovered} recovered"     : null,
+            $breached  ? "{$breached} escalated"      : null,
+            $moved['requeued']  ? "{$moved['requeued']} re-queued"  : null,
+            $moved['unblocked'] ? "{$moved['unblocked']} unblocked" : null,
+        ]);
+
+        return AgentResult::success(
+            $parts ? implode(', ', $parts) . "; {$depth} open" : "queue steady; {$depth} open",
+            [
+                'assigned'   => $assigned,
+                'recovered'  => $recovered,
+                'escalated'  => $breached,
+                'open_tasks' => $depth,
+            ],
+        );
+    }
+
+    /**
+     * Route unassigned tasks to someone who can do them.
+     *
+     * A task nobody can perform is escalated rather than parked: an unassignable
+     * task that silently waits is indistinguishable from one being worked on.
+     */
+    private function assignUnassigned(): int
+    {
+        $capable = $this->agentsThatAcceptWork();
+        $count   = 0;
+
+        // Both genuinely unassigned tasks AND tasks routed to an agent that
+        // does not accept delegated work. The second kind is the dangerous
+        // one: it looks assigned, so it reads as in-progress while sitting
+        // PENDING forever because nothing will ever claim it.
+        $pending = AgentTask::whereNotIn('status', AgentTask::TERMINAL)
+            ->where(function ($q) use ($capable) {
+                $q->whereNull('assigned_agent');
+
+                if ($capable) {
+                    $q->orWhereNotIn('assigned_agent', $capable);
+                }
+            })
+            ->orderBy('priority')
+            ->limit(50)
+            ->get();
+
+        foreach ($pending as $task) {
+            // A task ROUTED to a named agent is not reassignable.
+            //
+            // Substituting a different agent from the same department produces
+            // work nobody asked for while looking successful. Observed exactly
+            // once, in testing: "check whether content decay explains the
+            // ranking drop" was handed to technical_seo, which crawled two URLs
+            // and completed it with entirely valid evidence for a question it
+            // had not been asked. The department is not a capability.
+            if ($task->assigned_agent && ! in_array($task->assigned_agent, $capable, true)) {
+                app(TaskEngine::class)->escalate($task, sprintf(
+                    "routed to '%s', which does not accept delegated work; " .
+                    'not reassigned because another agent would answer a different question',
+                    $task->assigned_agent,
+                ));
+                continue;
+            }
+
+            $candidates = array_values(array_intersect(
+                config("agents.departments.{$task->department}.agents", []),
+                $capable,
+            ));
+
+            if (! $candidates) {
+                // Escalation routes marked approval_required are meant to sit
+                // waiting for a human — those are not unassignable, they are
+                // assigned to a person.
+                if ($task->approval_required) {
+                    continue;
+                }
+
+                app(TaskEngine::class)->escalate($task, sprintf(
+                    "no agent in department '%s' accepts delegated work%s",
+                    $task->department,
+                    $task->assigned_agent ? " (routed to '{$task->assigned_agent}', which does not)" : '',
+                ));
+                continue;
+            }
+
+            // Fewest open tasks wins — crude, but it is real load balancing
+            // rather than always picking the first name in the list.
+            usort($candidates, fn ($a, $b) => $this->openCountFor($a) <=> $this->openCountFor($b));
+
+            $task->update(['assigned_agent' => $candidates[0]]);
+            $count++;
+        }
+
+        return $count;
+    }
+
+    /** Tasks left RUNNING by a process that died mid-run. */
+    private function recoverStuck(TaskEngine $engine): int
+    {
+        $stuck = AgentTask::where('status', AgentTask::RUNNING)
+            ->where('started_at', '<', now()->subMinutes(self::STUCK_AFTER_MINUTES))
+            ->get();
+
+        foreach ($stuck as $task) {
+            // Through fail() rather than straight back to PENDING, so a task
+            // that reliably kills its process still exhausts retries and
+            // escalates instead of looping forever.
+            $engine->fail($task, sprintf(
+                'stranded in RUNNING for over %d minutes; assuming the process died',
+                self::STUCK_AFTER_MINUTES,
+            ));
+        }
+
+        return $stuck->count();
+    }
+
+    private function escalateOverdue(TaskEngine $engine): int
+    {
+        $overdue = AgentTask::whereNotNull('deadline')
+            ->where('deadline', '<', now())
+            ->whereNotIn('status', array_merge(AgentTask::TERMINAL, [AgentTask::RETRYING]))
+            ->get();
+
+        foreach ($overdue as $task) {
+            $engine->escalate($task, 'missed its deadline of ' . $task->deadline->toDateTimeString());
+        }
+
+        return $overdue->count();
+    }
+
+    /** Agent keys whose class actually implements runTask(). */
+    private function agentsThatAcceptWork(): array
+    {
+        $keys = [];
+
+        foreach (BaseAgent::all() as $agent) {
+            $ref    = new \ReflectionMethod($agent, 'handlesTasks');
+            $ref->setAccessible(true);
+
+            if ($ref->invoke($agent) === true) {
+                $keys[] = $agent->keyName();
+            }
+        }
+
+        return $keys;
+    }
+
+    private function openCountFor(string $agentKey): int
+    {
+        return AgentTask::where('assigned_agent', $agentKey)
+            ->whereNotIn('status', AgentTask::TERMINAL)
+            ->count();
+    }
+}

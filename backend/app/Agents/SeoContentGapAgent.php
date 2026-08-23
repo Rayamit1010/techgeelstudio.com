@@ -2,6 +2,7 @@
 
 namespace App\Agents;
 
+use App\Models\AgentTask;
 use App\Models\Blog;
 use App\Models\Page;
 use App\Services\AiProviderService;
@@ -25,6 +26,64 @@ use Illuminate\Support\Facades\Mail;
 class SeoContentGapAgent extends BaseAgent
 {
     protected function key(): string { return 'seo_content_gap'; }
+
+    protected function handlesTasks(): bool
+    {
+        return true;
+    }
+
+    /**
+     * Answer a content-decay question about specific pages.
+     *
+     * findGaps() scans every published post; this filters that to the pages the
+     * task actually names. The scan is a database read, not a crawl, so
+     * filtering afterwards is cheaper than a second traversal and keeps one
+     * definition of what a "gap" is.
+     *
+     * Reports honestly when it finds nothing: "no decay signals" is a real
+     * answer to "is this content decay?", not a failure.
+     */
+    protected function runTask(AgentTask $task): AgentResult
+    {
+        $this->requirePermission('db.read');
+
+        $inputs = $task->inputs ?: [];
+
+        $wanted = array_filter(array_map(
+            fn ($v) => trim(basename(rtrim((string) $v, '/'))),
+            (array) ($inputs['slugs'] ?? $inputs['slug'] ?? $inputs['urls'] ?? $inputs['url'] ?? []),
+        ));
+
+        // Signals that speak to decay specifically, rather than every gap type.
+        $decaySignals = ['thin_content', 'stale_no_keyword', 'no_target_keyword', 'low_tone_score'];
+
+        $all   = $this->findGaps();
+        $found = [];
+
+        foreach ($decaySignals as $signal) {
+            foreach ($all[$signal] ?? [] as $row) {
+                if ($wanted && ! in_array($row['slug'] ?? '', $wanted, true)) {
+                    continue;
+                }
+
+                $found[$signal][] = ['slug' => $row['slug'] ?? null, 'id' => $row['id'] ?? null];
+            }
+        }
+
+        $count = array_sum(array_map('count', $found));
+
+        return AgentResult::success(
+            $wanted
+                ? sprintf('Checked %d named page(s); %d decay signal(s)', count($wanted), $count)
+                : sprintf('Checked all published posts; %d decay signal(s)', $count),
+            [
+                'scope'          => $wanted ? array_values($wanted) : 'all_published',
+                'signals_found'  => $count,
+                'by_signal'      => array_map('count', $found),
+                'pages'          => $found,
+            ],
+        );
+    }
 
     protected function run(): AgentResult
     {

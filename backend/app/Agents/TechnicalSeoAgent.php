@@ -3,6 +3,7 @@
 namespace App\Agents;
 
 use App\Models\Blog;
+use App\Models\AgentTask;
 use App\Models\SeoAlert;
 use App\Models\SeoFix;
 use Illuminate\Support\Facades\Http;
@@ -52,6 +53,68 @@ class TechnicalSeoAgent extends BaseAgent
         '/services/ai-agents', '/services/ai-automation', '/services/ai-marketing',
         '/sitemap.xml', '/robots.txt',
     ];
+
+    protected function handlesTasks(): bool
+    {
+        return true;
+    }
+
+    /**
+     * Investigate specific URLs on request, rather than crawling all 137.
+     *
+     * A RANKING_DROP event names the pages that moved. Re-crawling the whole
+     * site to answer a question about three URLs would take minutes and bury
+     * the answer among unrelated findings.
+     */
+    protected function runTask(AgentTask $task): AgentResult
+    {
+        $this->requirePermission('http.read');
+
+        $inputs = $task->inputs ?: [];
+
+        // Accept a few shapes: events come from different producers and this
+        // should not fail because one of them said "page" instead of "url".
+        $targets = array_filter(array_map('strval', (array) (
+            $inputs['urls'] ?? $inputs['url'] ?? $inputs['page'] ?? $inputs['pages'] ?? []
+        )));
+
+        if (! $targets && ! empty($inputs['slug'])) {
+            $targets = [self::BASE_URL . '/blog/' . trim((string) $inputs['slug'], '/') . '/'];
+        }
+
+        // Nothing specific named: check the pages a ranking or traffic problem
+        // would most likely show up on, not the entire site.
+        if (! $targets) {
+            $targets = [self::BASE_URL . '/', self::BASE_URL . '/sitemap.xml'];
+        }
+
+        $before = SeoAlert::max('id') ?? 0;
+
+        foreach ($targets as $url) {
+            if (! str_starts_with($url, 'http')) {
+                $url = self::BASE_URL . '/' . ltrim($url, '/');
+            }
+
+            $this->checkUrl(
+                ['url' => $url, 'type' => 'task', 'id' => null],
+                (bool) $this->cfg('check_canonical', true),
+                (bool) $this->cfg('check_og', true),
+            );
+        }
+
+        $new = SeoAlert::where('id', '>', $before)->get(['id', 'type', 'severity', 'page_url']);
+
+        return AgentResult::success(
+            sprintf('Checked %d URL(s); %d new issue(s)', count($targets), $new->count()),
+            [
+                'urls_checked' => count($targets),
+                'targets'      => array_values($targets),
+                'new_alerts'   => $new->map(fn ($a) => [
+                    'id' => $a->id, 'type' => $a->type, 'severity' => $a->severity, 'url' => $a->page_url,
+                ])->all(),
+            ],
+        );
+    }
 
     protected function run(): AgentResult
     {

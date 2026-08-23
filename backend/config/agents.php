@@ -64,8 +64,8 @@ return [
         ],
         'operations' => [
             'label'   => 'Operations',
-            'manager' => null,
-            'agents'  => [],
+            'manager' => 'operations_manager',
+            'agents'  => ['operations_manager'],
         ],
     ],
 
@@ -106,6 +106,9 @@ return [
         'social_scheduler'        => ['db.read', 'db.write.content'],
         'social_auto_publish'     => ['db.read', 'social.publish'],
         'ad_copy_generator'       => ['db.read', 'ai.generate'],
+        // The COO reassigns and escalates work; it never sends anything
+        // outward and never generates content, so it needs neither.
+        'operations_manager'      => ['db.read', 'db.write.tasks'],
     ],
 
     /*
