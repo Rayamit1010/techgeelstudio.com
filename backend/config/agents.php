@@ -28,7 +28,7 @@ return [
         'seo' => [
             'label'   => 'SEO',
             'manager' => null,   // no manager agent exists yet; see note above
-            'agents'  => ['technical_seo', 'on_page_seo_fix', 'seo_content_gap', 'image_seo'],
+            'agents'  => ['technical_seo', 'on_page_seo_fix', 'seo_content_gap', 'image_seo', 'search_console'],
         ],
         'content' => [
             'label'   => 'Content',
@@ -123,6 +123,8 @@ return [
         // that can silently change production security settings or restart
         // services is a bigger risk than what it would find.
         'security_audit'          => ['http.read', 'db.read', 'alerts.write'],
+        // Reads Search Console and writes only its own baseline memory.
+        'search_console'          => ['http.read', 'db.read', 'alerts.write'],
         'devops_monitor'          => ['http.read', 'db.read', 'alerts.write'],
     ],
 
@@ -177,6 +179,16 @@ return [
         'PAGE_DOWN' => [
             ['department' => 'operations', 'agent' => null, 'priority' => 1, 'risk' => 'high',
              'approval'   => true, 'objective' => 'ESCALATE: site or page is unreachable'],
+        ],
+
+        // An integration that stopped answering needs a person: reconnecting
+        // OAuth or replacing a key is not something any agent may do. Routing
+        // this to a fixer agent instead was observed absorbing a critical
+        // "Search Console is blind" finding into a COMPLETED task, after which
+        // the daily report cheerfully said there was nothing to attend to.
+        'INTEGRATION_DOWN' => [
+            ['department' => 'operations', 'agent' => null, 'priority' => 1, 'risk' => 'high',
+             'approval'   => true, 'objective' => 'ESCALATE: an external integration stopped returning data'],
         ],
 
         'SECURITY_ALERT' => [
