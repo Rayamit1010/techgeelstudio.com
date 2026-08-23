@@ -414,6 +414,19 @@ PROMPT;
     // AI TONE SCORE (heuristic — no AI call)
     // =============================================
 
+    /**
+     * AI-tell penalty points for a piece of content.
+     *
+     * IMPORTANT — this is a penalty, not a quality score. **0 is perfect** and
+     * higher is worse: banned phrases score 2 each, monotone sentence rhythm
+     * up to 6, heavy passive voice 2.
+     *
+     * The direction has been read backwards by every consumer at some point.
+     * Two agents tested `ai_tone_score < 0.6` and so flagged the 97 posts
+     * scoring exactly zero — the cleanest writing on the site — as the
+     * problem, while a post scoring 62 passed. Roughly 6+ is where a human
+     * would notice the machine.
+     */
     private function calculateAiToneScore(string $content): float
     {
         $score = 0;

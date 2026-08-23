@@ -27,7 +27,10 @@ class ContentManagerAgent extends DepartmentManagerAgent
             'thin (<300 words)'      => (clone $published)->where('word_count', '<', 300)->count(),
             'missing meta title'     => (clone $published)->where(fn ($q) => $q->whereNull('seo_title')->orWhere('seo_title', ''))->count(),
             'missing meta desc'      => (clone $published)->where(fn ($q) => $q->whereNull('seo_description')->orWhere('seo_description', ''))->count(),
-            'low tone score (<0.6)'  => (clone $published)->where('ai_generated', true)->where('ai_tone_score', '<', 0.6)->count(),
+            // ai_tone_score counts AI-TELL PENALTY POINTS: 0 is perfect, higher
+            // is worse. The inherited "< 0.6 is bad" rule flagged the 97 posts
+            // scoring exactly 0 — every clean post on the site — as failures.
+            'machine-sounding (>=6)' => (clone $published)->where('ai_tone_score', '>=', 6)->count(),
             'tasks completed (7d)'   => $this->tasksCompleted(),
         ];
     }

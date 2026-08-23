@@ -123,7 +123,12 @@ class BlogQualityAgent extends BaseAgent
 
                 // Clear for publishing or flag as blocked
                 if ($score >= $passThreshold) {
-                    $updates['ai_tone_score'] = round($score / 10, 1);
+                    // Deliberately does NOT touch ai_tone_score. That column
+                    // holds AI-tell PENALTY points from HumanToneContentService
+                    // where higher is worse; this wrote quality/10 where higher
+                    // is better, and only on a pass — so passing quality made a
+                    // post look machine-written. quality_score already lives in
+                    // schema_markup above.
                     // Keep status as 'review' — human still publishes
                     $passed++;
                     $this->info("Blog passed quality gate (score:{$score})", ['blog_id' => $blog->id, 'title' => $blog->title]);

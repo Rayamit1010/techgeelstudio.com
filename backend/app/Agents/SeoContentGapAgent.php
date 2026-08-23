@@ -150,7 +150,9 @@ class SeoContentGapAgent extends BaseAgent
                     $gaps['thin_content'][] = $ref + ['word_count' => $blog->word_count ?? 0];
                 }
 
-                if ($blog->ai_generated && ($blog->ai_tone_score ?? 1.0) < 0.6) {
+                // Higher ai_tone_score = MORE AI tells. This previously read
+                // "< 0.6", which selected the cleanest posts on the site.
+                if ($blog->ai_generated && ($blog->ai_tone_score ?? 0) >= 6) {
                     $gaps['low_tone_score'][] = $ref + ['tone_score' => $blog->ai_tone_score];
                 }
 
