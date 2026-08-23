@@ -80,7 +80,7 @@ return [
         'devops' => [
             'label'   => 'DevOps',
             'manager' => null,
-            'agents'  => ['devops_monitor'],
+            'agents'  => ['devops_monitor', 'integration_health'],
         ],
     ],
 
@@ -138,6 +138,9 @@ return [
         // Reads Search Console and writes only its own baseline memory.
         'search_console'          => ['http.read', 'db.read', 'alerts.write'],
         'devops_monitor'          => ['http.read', 'db.read', 'alerts.write'],
+        // Reports which integrations are reachable. Reads config presence
+        // and recorded outcomes; never a credential value.
+        'integration_health'      => ['db.read', 'http.read', 'alerts.write'],
     ],
 
     /*
