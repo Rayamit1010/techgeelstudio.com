@@ -62,7 +62,8 @@ class SearchConsoleAgent extends BaseAgent
             return $this->reportUnavailable($gsc, SearchConsoleService::UNAUTHORISED);
         }
 
-        $drops = $this->comparePositions($recent, $prior);
+        $drops    = $this->comparePositions($recent, $prior);
+        $presence = $this->assessPresence($gsc, $recent);
 
         // Keep the week's numbers so a later investigation can see what the
         // baseline actually was, rather than re-deriving it from a moved world.
@@ -96,16 +97,20 @@ class SearchConsoleAgent extends BaseAgent
             ));
         }
 
-        return AgentResult::success(
-            $drops
+        // Lead with presence when there is barely any. "No ranking drops" is
+        // true of a site nobody can find, and reads as reassurance.
+        $headline = $presence['healthy']
+            ? ($drops
                 ? sprintf('%d query rankings worsened; raised %d event(s)', count($drops), min(5, count($drops)))
-                : sprintf('No significant ranking drops across %d queries', count($recent)),
-            [
-                'queries_compared' => count($recent),
-                'drops'            => array_slice($drops, 0, self::MAX_REPORTED),
-                'window'           => "{$recentFrom}..{$recentTo} vs {$priorFrom}..{$priorTo}",
-            ],
-        );
+                : sprintf('No significant ranking drops across %d queries', count($recent)))
+            : $presence['summary'];
+
+        return AgentResult::success($headline, [
+            'queries_compared' => count($recent),
+            'drops'            => array_slice($drops, 0, self::MAX_REPORTED),
+            'presence'         => $presence,
+            'window'           => "{$recentFrom}..{$recentTo} vs {$priorFrom}..{$priorTo}",
+        ]);
     }
 
     protected function handlesTasks(): bool
@@ -150,6 +155,65 @@ class SearchConsoleAgent extends BaseAgent
         }
 
         return AgentResult::failure("{$detail} {$fix}");
+    }
+
+
+    /**
+     * Is there enough search presence for "no drops" to mean anything?
+     *
+     * Measured on 2026-08-23, the first day this agent saw live data: 292
+     * queries and 1,247 impressions over 90 days, and zero clicks. The agent's
+     * honest-looking verdict was "No significant ranking drops across 3
+     * queries" — true, and useless, because nothing had ranked well enough to
+     * fall. A site nobody finds does not have a ranking-drop problem, and
+     * saying so quietly is the same failure as a green light on a broken test.
+     *
+     * @return array{healthy:bool, summary:string, clicks:int, impressions:int, queries:int}
+     */
+    private function assessPresence(SearchConsoleService $gsc, array $recent): array
+    {
+        $weekClicks = (int) array_sum(array_column($recent, 'clicks'));
+        $weekImpr   = (int) array_sum(array_column($recent, 'impressions'));
+
+        // A quiet week means little on its own; a quiet quarter is the story.
+        $quarter = $gsc->searchAnalytics(
+            now()->subDays(93)->toDateString(),
+            now()->subDays(3)->toDateString(),
+            ['query'],
+            500,
+        ) ?? [];
+
+        $qClicks = (int) array_sum(array_column($quarter, 'clicks'));
+        $qImpr   = (int) array_sum(array_column($quarter, 'impressions'));
+
+        if ($qImpr === 0) {
+            $summary = 'No search impressions at all in 90 days — the site is not being shown for anything.';
+        } elseif ($qClicks === 0) {
+            $summary = sprintf(
+                'Shown %s times in 90 days and clicked zero times. Rankings are too low to earn a visit, so ranking-drop alerts cannot mean anything yet.',
+                number_format($qImpr),
+            );
+        } elseif ($weekImpr < 50) {
+            $summary = sprintf('Only %d impressions this week across %d queries — too little to judge movement.', $weekImpr, count($recent));
+        } else {
+            return [
+                'healthy' => true, 'summary' => 'search presence sufficient to judge movement',
+                'clicks' => $weekClicks, 'impressions' => $weekImpr, 'queries' => count($recent),
+            ];
+        }
+
+        $this->warning($summary);
+
+        return [
+            'healthy'          => false,
+            'summary'          => $summary,
+            'clicks'           => $weekClicks,
+            'impressions'      => $weekImpr,
+            'queries'          => count($recent),
+            'quarter_clicks'   => $qClicks,
+            'quarter_impressions' => $qImpr,
+            'quarter_queries'  => count($quarter),
+        ];
     }
 
     /**
