@@ -37,15 +37,30 @@ class WhatsappController extends Controller
     /** POST /api/whatsapp/webhook — Incoming messages */
     public function webhook(Request $req): JsonResponse
     {
-        // Verify Meta's HMAC-SHA256 signature when app secret is configured
-        $appSecret = env('WHATSAPP_APP_SECRET', '');
-        if ($appSecret) {
-            $signature = $req->header('X-Hub-Signature-256', '');
-            $expected  = 'sha256=' . hash_hmac('sha256', $req->getContent(), $appSecret);
-            if (!hash_equals($expected, $signature)) {
-                Log::warning('[WhatsApp] Invalid webhook signature');
-                return response()->json(['error' => 'Forbidden'], 403);
-            }
+        // Verify Meta's HMAC-SHA256 signature. This endpoint is public by
+        // necessity - Meta has to reach it - and it creates Leads and starts
+        // agent work, so an unsigned request is an open injection point.
+        //
+        // Previously read with env(), which returns null once config is cached.
+        // In production the secret was therefore always empty, the `if` never
+        // ran, and every unsigned POST was accepted. It now fails CLOSED: no
+        // secret means no processing, rather than silently trusting anyone who
+        // knows the URL.
+        $appSecret = (string) config('services.whatsapp.app_secret', '');
+
+        if ($appSecret === '') {
+            Log::error('[WhatsApp] Webhook rejected: WHATSAPP_APP_SECRET is not configured');
+
+            return response()->json(['error' => 'Webhook not configured'], 503);
+        }
+
+        $signature = (string) $req->header('X-Hub-Signature-256', '');
+        $expected  = 'sha256=' . hash_hmac('sha256', $req->getContent(), $appSecret);
+
+        if (! hash_equals($expected, $signature)) {
+            Log::warning('[WhatsApp] Invalid webhook signature');
+
+            return response()->json(['error' => 'Forbidden'], 403);
         }
 
         try {
@@ -132,7 +147,7 @@ class WhatsappController extends Controller
     /** GET /api/dashboard/whatsapp/status — Config status */
     public function status(): JsonResponse
     {
-        $phoneId = env('WHATSAPP_PHONE_ID', '');
+        $phoneId = (string) config('services.whatsapp.phone_id', '');
         return response()->json([
             'configured'          => $this->wa->isConfigured(),
             'phone_id_masked'     => $phoneId ? '****' . substr($phoneId, -4) : null,

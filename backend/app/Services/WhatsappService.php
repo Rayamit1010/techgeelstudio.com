@@ -13,9 +13,11 @@ class WhatsappService
 
     public function __construct()
     {
-        $this->token       = env('WHATSAPP_TOKEN', '');
-        $this->phoneId     = env('WHATSAPP_PHONE_ID', '');
-        $this->verifyToken = env('WHATSAPP_VERIFY_TOKEN', 'tgs_webhook_2026');
+        // config(), not env(): production caches config, after which env()
+        // returns null and this service authenticated with an empty token.
+        $this->token       = (string) config('services.whatsapp.token', '');
+        $this->phoneId     = (string) config('services.whatsapp.phone_id', '');
+        $this->verifyToken = (string) config('services.whatsapp.verify_token', '');
     }
 
     public function isConfigured(): bool

@@ -116,7 +116,7 @@ class AnomalyDetectorAgent extends BaseAgent
         $threshold   = (int)  $this->cfg('deviation_threshold', 30);
         $alertEmail  = $this->cfg('alert_email', config('mail.from.address', 'hello@techgeekstudio.com'));
         $useWhatsApp = (bool) $this->cfg('use_whatsapp', true);
-        $waNumber    = $this->cfg('whatsapp_number', env('WHATSAPP_ALERT_NUMBER', ''));
+        $waNumber    = $this->cfg('whatsapp_number', config('services.whatsapp.alert_number', ''));
 
         $metrics    = $this->gatherMetrics();
         $baselines  = $this->computeBaselines();

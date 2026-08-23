@@ -41,7 +41,7 @@ class CompetitorIntelAgent extends BaseAgent
 
         $maxCompetitors = (int) $this->cfg('max_competitors', 5);
         $reportEmail    = $this->cfg('report_email', config('mail.from.address', 'hello@techgeekstudio.com'));
-        $jinaKey        = $this->cfg('jina_api_key', env('JINA_API_KEY', ''));
+        $jinaKey        = $this->cfg('jina_api_key', config('services.jina.key', ''));
 
         $competitorUrls = array_slice($competitorUrls, 0, $maxCompetitors);
         $ai             = app(AiProviderService::class);

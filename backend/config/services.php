@@ -81,6 +81,27 @@ return [
         'pexels_key'   => env('PEXELS_API_KEY'),         // Free: pexels.com/api
     ],
 
+    /*
+    | WhatsApp Business (Meta Cloud API)
+    |
+    | These MUST be read through config(), not env(). Production runs
+    | `php artisan config:cache`, after which env() returns null outside config
+    | files — WhatsappService read its token with env() and was silently
+    | unauthenticated in production while the credentials sat correctly in
+    | .env.production.
+    */
+    'whatsapp' => [
+        'token'        => env('WHATSAPP_TOKEN'),
+        'phone_id'     => env('WHATSAPP_PHONE_ID'),
+        'verify_token' => env('WHATSAPP_VERIFY_TOKEN'),
+        'app_secret'   => env('WHATSAPP_APP_SECRET'),
+        'alert_number' => env('WHATSAPP_ALERT_NUMBER'),
+    ],
+
+    'jina' => [
+        'key' => env('JINA_API_KEY'),
+    ],
+
     'pagespeed' => [
         'key' => env('PAGESPEED_API_KEY'),
     ],
