@@ -67,6 +67,16 @@ return [
             'manager' => 'operations_manager',
             'agents'  => ['operations_manager'],
         ],
+        'development' => [
+            'label'   => 'Development',
+            'manager' => 'development_manager',
+            'agents'  => ['development_manager'],
+        ],
+        'qa' => [
+            'label'   => 'QA',
+            'manager' => 'qa_manager',
+            'agents'  => ['qa_manager'],
+        ],
         'cro' => [
             'label'   => 'Conversion Rate Optimisation',
             'manager' => null,
@@ -131,6 +141,10 @@ return [
         'smm_manager'             => ['db.read'],
         'analytics_manager'       => ['db.read'],
         'conversion_funnel'       => ['db.read'],
+        // Both verify from OUTSIDE the application and report. Neither is
+        // granted a write: section 24 forbids an agent deploying production code.
+        'development_manager'     => ['db.read', 'http.read', 'alerts.write'],
+        'qa_manager'              => ['db.read', 'http.read', 'alerts.write'],
         // Both inspect and report. Neither is granted any write: an agent
         // that can silently change production security settings or restart
         // services is a bigger risk than what it would find.
@@ -209,6 +223,11 @@ return [
         'AGENT_FAILING' => [
             ['department' => 'operations', 'agent' => null, 'priority' => 2, 'risk' => 'medium',
              'approval'   => true, 'objective' => 'ESCALATE: an agent is failing repeatedly'],
+        ],
+
+        'DEPLOYMENT_FAILED' => [
+            ['department' => 'operations', 'agent' => null, 'priority' => 1, 'risk' => 'high',
+             'approval'   => true, 'objective' => 'ESCALATE: published content is not reaching the live site'],
         ],
 
         'SECURITY_ALERT' => [

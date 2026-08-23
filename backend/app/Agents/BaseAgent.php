@@ -365,6 +365,8 @@ abstract class BaseAgent
             new \App\Agents\ContentManagerAgent(),
             new \App\Agents\SmmManagerAgent(),
             new \App\Agents\AnalyticsManagerAgent(),
+            new \App\Agents\DevelopmentManagerAgent(),
+            new \App\Agents\QaManagerAgent(),
             new \App\Agents\ConversionFunnelAgent(),
             new \App\Agents\OnPageSeoFixAgent(),
             new \App\Agents\TechnicalSeoAgent(),
