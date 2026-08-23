@@ -35,6 +35,17 @@ class RunAgentsCommand extends Command
             ? BaseAgent::only($keys)
             : BaseAgent::all();
 
+        // Drain the event bus on the same tick as the agents.
+        //
+        // This host has hPanel-managed cron only - no supervisor, no long-lived
+        // worker - so a separate schedule would mean asking the owner to add
+        // another entry by hand. Riding the existing 5-minute tick makes the
+        // bus live with no new infrastructure, at the cost of up to 5 minutes
+        // of latency, which is well inside what any event here needs.
+        if (! $keys) {
+            $this->tickEventBus();
+        }
+
         if (empty($agents)) {
             $this->warn('No agents matched.');
             return self::FAILURE;
@@ -138,6 +149,34 @@ class RunAgentsCommand extends Command
         $result = $agent->execute();
 
         return $result;
+    }
+
+
+    /**
+     * Move the queue forward: re-queue elapsed backoffs, unblock satisfied
+     * dependencies, then route new events into tasks.
+     *
+     * Deliberately quiet unless something happened — this runs every 5 minutes
+     * and the output is read by a human scanning for problems.
+     */
+    private function tickEventBus(): void
+    {
+        try {
+            $moved = (new \App\Services\TaskEngine())->tick();
+            $bus   = (new \App\Services\EventBus())->dispatchPending();
+
+            $notes = [];
+            if ($moved['requeued'])  { $notes[] = "{$moved['requeued']} retry(s) re-queued"; }
+            if ($moved['unblocked']) { $notes[] = "{$moved['unblocked']} unblocked"; }
+            if ($bus['processed'])   { $notes[] = "{$bus['processed']} event(s) -> {$bus['tasks']} task(s)"; }
+
+            if ($notes) {
+                $this->line('  bus: ' . implode(', ', $notes));
+            }
+        } catch (\Throwable $e) {
+            // The bus must never stop the agents from running.
+            $this->warn('  bus tick failed: ' . $e->getMessage());
+        }
     }
 
     private function listAgents(): int

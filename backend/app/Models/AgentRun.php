@@ -13,6 +13,11 @@ class AgentRun extends Model
         'schedule', 'enabled', 'config',
         'last_run_at', 'last_status', 'last_summary',
         'run_count', 'success_count', 'fail_count',
+        // Registry fields. Omitting these from $fillable made
+        // agents:registry-sync report "Updated 28 agent(s)" while Eloquent
+        // silently discarded every one of them.
+        'department', 'role', 'manager_key', 'permissions', 'kpis',
+        'autonomy', 'cost_limit_usd', 'retry_limit', 'health_status',
     ];
 
     protected $casts = [
@@ -22,6 +27,10 @@ class AgentRun extends Model
         'run_count'   => 'integer',
         'success_count' => 'integer',
         'fail_count'  => 'integer',
+        'permissions' => 'array',
+        'kpis'        => 'array',
+        'cost_limit_usd' => 'float',
+        'retry_limit' => 'integer',
     ];
 
     public function logs()

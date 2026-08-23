@@ -33,6 +33,7 @@ class AgentRegistrySyncCommand extends Command
 
         $assigned = [];
         $updates  = 0;
+        $failures = 0;
 
         foreach ($departments as $slug => $dept) {
             foreach ($dept['agents'] ?? [] as $agentKey) {
@@ -55,10 +56,27 @@ class AgentRegistrySyncCommand extends Command
                 $dirty = collect($changes)->reject(fn ($v, $k) => $record->$k == $v)->all();
 
                 if ($dirty) {
-                    $updates++;
                     $this->line("  {$agentKey}: " . implode(', ', array_keys($dirty)));
-                    if (! $dry) {
-                        $record->update($changes);
+
+                    if ($dry) {
+                        $updates++;
+                        continue;
+                    }
+
+                    $record->update($changes);
+
+                    // Read back rather than trusting update(). The first run of
+                    // this command reported 28 successful updates while Eloquent
+                    // silently dropped every field, because none of the new
+                    // registry columns were in AgentRun::$fillable.
+                    $record->refresh();
+                    $stillDirty = collect($changes)->reject(fn ($v, $k) => $record->$k == $v)->keys();
+
+                    if ($stillDirty->isNotEmpty()) {
+                        $this->error("    NOT PERSISTED for {$agentKey}: " . $stillDirty->implode(', '));
+                        $failures++;
+                    } else {
+                        $updates++;
                     }
                 }
             }
@@ -69,7 +87,11 @@ class AgentRegistrySyncCommand extends Command
         $ghosts  = array_diff($assigned, $implemented);
 
         $this->newLine();
-        $this->info($dry ? "Would update {$updates} agent(s)." : "Updated {$updates} agent(s).");
+        $this->info($dry ? "Would update {$updates} agent(s)." : "Updated and verified {$updates} agent(s).");
+
+        if ($failures > 0) {
+            $this->error("  {$failures} agent(s) did NOT persist — check AgentRun::\$fillable.");
+        }
 
         if ($ghosts) {
             $this->error('  In config but NOT implemented (registry would overstate capability): ' . implode(', ', $ghosts));
