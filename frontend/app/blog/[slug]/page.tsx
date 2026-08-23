@@ -25,18 +25,37 @@ function mdToHtml(content: string): string {
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  try {
-    const res = await fetch(`${BACKEND}/api/blogs?per_page=200&status=published`);
-    if (!res.ok) return [{ slug: "_placeholder" }];
-    const data = await res.json();
-    const posts = data?.data || data?.posts || [];
-    const slugs = posts.map((p: { slug: string }) => ({ slug: p.slug }));
-    // Always include _placeholder so the SPA fallback page exists
-    // (.htaccess rewrites unknown /blog/[slug]/ to /blog/_placeholder/index.html)
-    return [...slugs, { slug: "_placeholder" }];
-  } catch {
-    return [{ slug: "_placeholder" }];
+  // Retry, because this single request decides whether the blog exists at all.
+  // fetchPost() below already retries five times for an individual post, but
+  // this one had no retry: one dropped connection here returned just the
+  // placeholder, so the build produced ZERO blog pages and the deploy would
+  // then replace 135 live posts with nothing. The build reports success either
+  // way, which is what makes it dangerous.
+  for (let attempt = 1; attempt <= 5; attempt++) {
+    try {
+      const res = await fetch(`${BACKEND}/api/blogs?per_page=200&status=published`);
+
+      if (res.ok) {
+        const data = await res.json();
+        const posts = data?.data || data?.posts || [];
+
+        if (Array.isArray(posts) && posts.length > 0) {
+          const slugs = posts.map((p: { slug: string }) => ({ slug: p.slug }));
+          // Always include _placeholder so the SPA fallback page exists
+          // (.htaccess rewrites unknown /blog/[slug]/ to /blog/_placeholder/index.html)
+          return [...slugs, { slug: "_placeholder" }];
+        }
+      }
+    } catch {
+      // fall through to the retry
+    }
+
+    if (attempt < 5) await new Promise((r) => setTimeout(r, attempt * 1500));
   }
+
+  // Every attempt failed. Return only the placeholder — and verify-build.mjs
+  // treats a near-empty blog as a failed build, so this never reaches deploy.
+  return [{ slug: "_placeholder" }];
 }
 
 /**

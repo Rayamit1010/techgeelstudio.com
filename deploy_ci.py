@@ -74,6 +74,17 @@ def make_sftp(retries=8, base_delay=15, max_delay=120):
     publish entirely (run #219: 'SFTP connection failed after 4 attempts:
     timed out'). Riding it out is cheaper than losing the deploy.
     """
+    # Announce which auth is in play, once, before the first attempt.
+    # When this workflow fails it is almost always the brute-force blocker
+    # tripping on PASSWORD auth, and the logs never said which method was
+    # used, so every investigation started by guessing. Key auth avoids it.
+    if PKEY:
+        print('Auth: SSH key (SFTP_KEY) - does not trip the brute-force blocker.')
+    else:
+        print('Auth: PASSWORD - no SFTP_KEY set.')
+        print('      This is what trips the host brute-force blocker.')
+        print('      Add the SFTP_KEY secret for the permanent fix.')
+
     last_exc = None
     for attempt in range(1, retries + 1):
         try:

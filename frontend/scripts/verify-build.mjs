@@ -48,6 +48,32 @@ for (const entry of entries) {
 
 console.log(`verify-build: checked ${checked} blog page(s) in ${blogDir}`);
 
+// A build can fail by producing NOTHING, not just by producing rubbish.
+//
+// generateStaticParams() falls back to the placeholder alone when its list
+// fetch fails. The placeholder is in ALLOWED, so it is skipped — which meant
+// a build with zero real posts reported "checked 0" and PASSED, and the deploy
+// would then replace every live post with nothing. The count matters as much
+// as the contents.
+const EXPECTED_FLOOR = Number(process.env.MIN_BLOG_PAGES || 20);
+
+if (checked < EXPECTED_FLOOR) {
+  console.error(
+    `
+verify-build: only ${checked} blog page(s) were built, expected at least ` +
+    `${EXPECTED_FLOOR}.
+
+The post list could not be fetched at build time, so this ` +
+    `build has no blog.
+Deploying it would remove the live posts. Re-run the build.
+` +
+    `
+(If the blog genuinely has fewer posts than this, set MIN_BLOG_PAGES.)
+`,
+  );
+  process.exit(1);
+}
+
 if (poisoned.length > 0) {
   console.error(`\nverify-build: ${poisoned.length} page(s) rendered as an empty shell:\n`);
   for (const slug of poisoned) console.error(`  /blog/${slug}/`);

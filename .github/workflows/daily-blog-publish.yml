@@ -88,6 +88,10 @@ jobs:
       - name: Verify blog pages rendered real content
         working-directory: frontend
         run: node scripts/verify-build.mjs out
+        env:
+          # The gate also fails a build that produced almost NO posts, which is
+          # what a failed list-fetch looks like. Raise this if the blog grows.
+          MIN_BLOG_PAGES: "20"
 
       # ── 5. Python + Paramiko ─────────────────────────────────────────────────
       - name: Setup Python
@@ -127,15 +131,31 @@ jobs:
       - name: Verify site is serving the new build
         run: |
           set -e
+
+          # Retry before failing. LiteSpeed page-caches and can serve a stale or
+          # 5xx response for a few seconds right after an upload, so a single
+          # curl turned a SUCCESSFUL deploy into a red run. Three tries over
+          # ~25s costs nothing and removes that whole class of false alarm.
+          check() {
+            local name="$1" url="$2" code=""
+            for attempt in 1 2 3; do
+              code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 45 "$url" || echo "000")
+              if [ "$code" = "200" ]; then
+                echo "  $name: 200"
+                return 0
+              fi
+              echo "  $name: $code (attempt $attempt/3)"
+              [ "$attempt" -lt 3 ] && sleep 10
+            done
+            echo "::error::$name returned $code after deploy"
+            return 1
+          }
+
           echo "Checking https://techgeekstudio.com/ ..."
-          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 45 https://techgeekstudio.com/)
-          echo "  homepage: $code"
-          [ "$code" = "200" ] || { echo "::error::Homepage returned $code after deploy"; exit 1; }
+          check "homepage" "https://techgeekstudio.com/"
 
           echo "Checking sitemap ..."
-          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 45 https://techgeekstudio.com/sitemap.xml)
-          echo "  sitemap: $code"
-          [ "$code" = "200" ] || { echo "::error::sitemap.xml returned $code after deploy"; exit 1; }
+          check "sitemap" "https://techgeekstudio.com/sitemap.xml"
 
           # The newest published post must not be serving 404 content under a
           # 200 (the soft-404 that a flaky build-time fetch used to bake in).
