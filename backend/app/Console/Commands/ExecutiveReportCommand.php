@@ -134,15 +134,22 @@ class ExecutiveReportCommand extends Command
         $l[] = '';
 
         // ── Business ───────────────────────────────────────────────────────
+        $windowLen = max(1, (int) round(now()->diffInDays($since)));
+        $prevFrom  = (clone $since)->modify("-{$windowLen} days");
+
         $newLeads = Lead::where('created_at', '>=', $since)->count();
+        $prevLeads = Lead::whereBetween('created_at', [$prevFrom, $since])->count();
         $urgent   = Lead::where('priority', 'urgent')->where('status', 'new')->count();
         $views    = (int) DB::table('page_views')->where('day', '>=', $since->format('Y-m-d'))->sum('views');
+        $prevViews = (int) DB::table('page_views')
+            ->whereBetween('day', [$prevFrom->format('Y-m-d'), $since->format('Y-m-d')])->sum('views');
         $alerts   = SeoAlert::where('resolved', false)->where('severity', 'critical')->count();
 
         $l[] = 'BUSINESS';
         $l[] = str_repeat('-', 62);
-        $l[] = "  new leads      : {$newLeads}" . ($urgent ? "  ({$urgent} urgent, unworked)" : '');
-        $l[] = "  page views     : {$views}";
+        $l[] = '  new leads      : ' . $this->withTrend($newLeads, $prevLeads)
+             . ($urgent ? "  ({$urgent} urgent, unworked)" : '');
+        $l[] = '  page views     : ' . $this->withTrend($views, $prevViews);
         $l[] = "  critical SEO   : {$alerts} unresolved";
 
         // Saying this out loud beats a cheerful zero. Nothing else in the
@@ -160,6 +167,36 @@ class ExecutiveReportCommand extends Command
         $l[] = 'Detail: php artisan agents:health | agents:cost | agents:events --status';
 
         return implode("\n", $l);
+    }
+
+
+    /**
+     * Render a number with its change against the previous equal-length period.
+     *
+     * A level on its own does not support a decision. "7 clicks" reads the same
+     * whether it is the best week on record or a collapse; "7 clicks (+2)" does
+     * not. Every figure in this report that can move gets a comparison.
+     */
+    private function withTrend(int $now, int $before, string $unit = ''): string
+    {
+        $delta = $now - $before;
+        $u     = $unit ? " {$unit}" : '';
+
+        if ($before === 0 && $now === 0) {
+            return "0{$u} (unchanged)";
+        }
+
+        if ($delta === 0) {
+            return "{$now}{$u} (unchanged)";
+        }
+
+        // Percentage is meaningless off a zero base — say "from zero" instead
+        // of dividing by it.
+        $pct = $before === 0
+            ? 'from zero'
+            : sprintf('%+d%%', (int) round($delta / $before * 100));
+
+        return sprintf('%s%s (%+d, %s)', number_format($now), $u, $delta, $pct);
     }
 
     /**
@@ -195,7 +232,11 @@ class ExecutiveReportCommand extends Command
         $wClicks = $wT['clicks']; $wImpr = $wT['impressions'];
         $qClicks = $qT['clicks']; $qImpr = $qT['impressions'];
 
-        $l[] = sprintf('  last 7 days : %d click(s), %s impression(s), %d quer(y|ies)', $wClicks, number_format($wImpr), count($week));
+        $prevWeek = $gsc->totals(now()->subDays(16)->toDateString(), now()->subDays(10)->toDateString())
+            ?? ['clicks' => 0, 'impressions' => 0];
+
+        $l[] = '  last 7 days : clicks ' . $this->withTrend($wClicks, $prevWeek['clicks'])
+             . ', impressions ' . $this->withTrend($wImpr, $prevWeek['impressions']);
         $l[] = sprintf('  last 90 days: %d click(s), %s impression(s), %d quer(y|ies)', $qClicks, number_format($qImpr), count($quarter));
 
         // How many queries are within reach of page one — the only bucket
