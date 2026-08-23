@@ -153,10 +153,59 @@ class ExecutiveReportCommand extends Command
             $l[] = '  contact form and that mail is being delivered.';
         }
 
+        $l = array_merge($l, $this->searchSection());
+
         $l[] = '';
         $l[] = str_repeat('=', 62);
         $l[] = 'Detail: php artisan agents:health | agents:cost | agents:events --status';
 
         return implode("\n", $l);
+    }
+
+    /**
+     * Search visibility, from Search Console.
+     *
+     * Reports clicks first because that is the only number that is a visit.
+     * Impressions without clicks look like progress and are not: measured on
+     * 2026-08-23, the site had 1,247 impressions and zero clicks across 90
+     * days, and every summary that led with impressions made that look fine.
+     */
+    private function searchSection(): array
+    {
+        $gsc = app(\App\Services\SearchConsoleService::class);
+
+        $l   = ['', 'SEARCH VISIBILITY', str_repeat('-', 62)];
+
+        if ($gsc->status() !== \App\Services\SearchConsoleService::OK) {
+            $l[] = '  Search Console unavailable: ' . ($gsc->lastError() ?? 'not configured');
+
+            return $l;
+        }
+
+        $week    = $gsc->searchAnalytics(now()->subDays(9)->toDateString(), now()->subDays(3)->toDateString(), ['query'], 500) ?? [];
+        $quarter = $gsc->searchAnalytics(now()->subDays(93)->toDateString(), now()->subDays(3)->toDateString(), ['query'], 500) ?? [];
+
+        $wClicks = (int) array_sum(array_column($week, 'clicks'));
+        $wImpr   = (int) array_sum(array_column($week, 'impressions'));
+        $qClicks = (int) array_sum(array_column($quarter, 'clicks'));
+        $qImpr   = (int) array_sum(array_column($quarter, 'impressions'));
+
+        $l[] = sprintf('  last 7 days : %d click(s), %s impression(s), %d quer(y|ies)', $wClicks, number_format($wImpr), count($week));
+        $l[] = sprintf('  last 90 days: %d click(s), %s impression(s), %d quer(y|ies)', $qClicks, number_format($qImpr), count($quarter));
+
+        // How many queries are within reach of page one — the only bucket
+        // where an improvement turns into a visit any time soon.
+        $nearPageOne = count(array_filter($quarter, fn ($r) => ($r['position'] ?? 999) > 10 && ($r['position'] ?? 999) <= 20));
+        $onPageOne   = count(array_filter($quarter, fn ($r) => ($r['position'] ?? 999) <= 10));
+
+        $l[] = sprintf('  on page 1   : %d quer(y|ies)   within reach (11-20): %d', $onPageOne, $nearPageOne);
+
+        if ($qClicks === 0 && $qImpr > 0) {
+            $l[] = '';
+            $l[] = '  Nothing has been clicked in 90 days. Impressions without clicks are';
+            $l[] = '  not progress — the site is being shown too low to be chosen.';
+        }
+
+        return $l;
     }
 }
