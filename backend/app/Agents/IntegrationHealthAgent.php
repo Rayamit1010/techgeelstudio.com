@@ -45,9 +45,9 @@ class IntegrationHealthAgent extends BaseAgent
             'smtp'           => $this->checkSmtp(),
             'search_console' => $this->checkSearchConsole(),
             'whatsapp'       => $this->checkConfigured('services.whatsapp.token', 'WhatsApp Business'),
-            'meta_social'    => $this->checkConfigured('services.meta.access_token', 'Meta Graph'),
-            'ga4'            => $this->checkConfigured('services.google.ga4_property', 'Google Analytics 4'),
-            'places'         => $this->checkConfigured('services.google.places_key', 'Google Places'),
+            'meta_social'    => $this->checkConfigured('services.facebook.page_token', 'Facebook publishing'),
+            'ga4'            => $this->checkConfigured('services.analytics.property_id', 'Google Analytics 4'),
+            'places'         => $this->checkConfigured('services.google_places.key', 'Google Places'),
         ];
 
         $broken = [];
@@ -177,6 +177,14 @@ class IntegrationHealthAgent extends BaseAgent
      */
     private function checkConfigured(string $path, string $label): array
     {
+        // A path that does not exist in config/ returns null and reads as
+        // "missing" — the right answer for the wrong reason, and it would keep
+        // saying missing after the credential was set. Three of these probes
+        // were checking invented paths until 2026-08-23.
+        if (! \Illuminate\Support\Arr::has(config()->all(), $path)) {
+            return ['status' => 'broken', 'detail' => "{$label}: config path '{$path}' does not exist"];
+        }
+
         return filled(config($path))
             ? ['status' => 'configured', 'detail' => "{$label} credential present (not probed)"]
             : ['status' => 'missing', 'detail' => "{$label} not configured"];

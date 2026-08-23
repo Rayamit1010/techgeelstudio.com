@@ -176,6 +176,30 @@ return [
         'capi_token' => env('META_CAPI_TOKEN'),
     ],
 
+    /*
+    | Social publishing. The dashboard's API-keys screen already collects these
+    | names; without this block a pasted token was stored and never resolved by
+    | anything, so the save appeared to work and publishing stayed dead.
+    */
+    'facebook' => [
+        'page_token' => env('FACEBOOK_PAGE_ACCESS_TOKEN'),
+        'page_id'    => env('FACEBOOK_PAGE_ID'),
+    ],
+
+    'instagram' => [
+        'token'       => env('INSTAGRAM_ACCESS_TOKEN'),
+        'business_id' => env('INSTAGRAM_BUSINESS_ID'),
+    ],
+
+    'linkedin' => [
+        'token'  => env('LINKEDIN_ACCESS_TOKEN'),
+        'org_id' => env('LINKEDIN_ORG_ID'),
+    ],
+
+    'gmb' => [
+        'location_id' => env('GMB_LOCATION_ID'),
+    ],
+
     // =============================================
     // INDEXNOW — instant "I just published" notification to Bing, Yandex,
     // Naver and Seznam (one submission is shared between them). Free and

@@ -2,6 +2,9 @@
 
 namespace App\Services;
 
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Log;
+
 use Illuminate\Support\Facades\Config;
 
 class EnvironmentManager
@@ -66,7 +69,49 @@ class EnvironmentManager
 
         $this->writeEnvContent($env);
 
+        if ($applied) {
+            $this->refreshConfigCache();
+        }
+
         return $applied;
+    }
+
+    /**
+     * Make a saved credential take effect beyond the current request.
+     *
+     * Without this, saving a key from the dashboard wrote .env correctly and
+     * changed nothing: syncRuntime() patches the current process, but every
+     * later web request and every cron agent reads the CACHED config, which
+     * still held the old value. The key looked saved and stayed inert.
+     *
+     * That is not hypothetical — it is why the Search Console token appeared
+     * dead on 2026-08-23 after the OAuth callback had already stored a good
+     * one. Rebuilding the cache was the actual fix.
+     *
+     * Rebuild rather than merely clear, so the site keeps a cached config; if
+     * the rebuild cannot run, clearing still leaves a correct (if slower)
+     * state, and that is the safer failure.
+     */
+    private function refreshConfigCache(): void
+    {
+        try {
+            Artisan::call('config:cache');
+        } catch (\Throwable $e) {
+            Log::warning('config:cache failed after env update; clearing instead', [
+                'error' => $e->getMessage(),
+            ]);
+
+            try {
+                Artisan::call('config:clear');
+            } catch (\Throwable $inner) {
+                // Last resort: delete the cache file directly, so the app
+                // cannot be left serving a stale credential.
+                @unlink(base_path('bootstrap/cache/config.php'));
+                Log::error('config cache could not be refreshed; removed the file', [
+                    'error' => $inner->getMessage(),
+                ]);
+            }
+        }
     }
 
     public function formatForDisplay(string $key, ?string $value): string
