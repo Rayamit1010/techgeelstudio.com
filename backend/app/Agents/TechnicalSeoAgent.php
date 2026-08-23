@@ -157,6 +157,10 @@ class TechnicalSeoAgent extends BaseAgent
             $this->checkDuplicateTitles();
         }
 
+        if ($this->cfg('check_core_web_vitals', true)) {
+            $this->checkCoreWebVitals();
+        }
+
         // ── Sitemap freshness ────────────────────────────────────────────────
         $this->checkSitemapFreshness();
 
@@ -306,6 +310,67 @@ class TechnicalSeoAgent extends BaseAgent
     // ─────────────────────────────────────────────────────────────────────────
     // DUPLICATE TITLE DETECTION
     // ─────────────────────────────────────────────────────────────────────────
+
+
+    /**
+     * Core Web Vitals for the homepage, via PageSpeed Insights.
+     *
+     * Reuses SeoTelemetryService, which already caches for an hour and
+     * degrades cleanly — this agent runs hourly and Google rate-limits hard.
+     *
+     * Requires PAGESPEED_API_KEY. Keyless requests from this host answer 429,
+     * verified 2026-08-23, so without a key the check says so once rather than
+     * silently reporting healthy vitals it never measured.
+     *
+     * Thresholds are Google's own "poor" boundaries, not invented ones:
+     * LCP over 4s, CLS over 0.25, performance score under 50.
+     */
+    private function checkCoreWebVitals(): void
+    {
+        $snapshot = app(\App\Services\SeoTelemetryService::class)
+            ->getPageSpeedSnapshot(self::BASE_URL . '/')[0] ?? null;
+
+        if (! $snapshot) {
+            return;
+        }
+
+        if (($snapshot['status'] ?? '') !== 'success') {
+            // Not an alert: an unmeasured page is not a slow page, and raising
+            // one would be a finding about our own configuration dressed up as
+            // a finding about the site.
+            $this->info('Core Web Vitals unavailable: ' . ($snapshot['message'] ?? 'unknown'));
+
+            return;
+        }
+
+        $url    = self::BASE_URL . '/';
+        $score  = $snapshot['mobile_score'] ?? null;
+        $lcp    = $snapshot['lcp'] ?? null;
+        $cls    = $snapshot['cls'] ?? null;
+
+        $this->info(sprintf(
+            'Core Web Vitals — mobile %s, LCP %ss, CLS %s',
+            $score ?? '?', $lcp ?? '?', $cls ?? '?',
+        ));
+
+        if ($score !== null && $score < 50) {
+            $this->createAlert('poor_performance', 'high', $url,
+                "Mobile performance score is {$score}/100 — Google treats under 50 as poor.",
+                ['mobile_score' => $score, 'desktop_score' => $snapshot['desktop_score'] ?? null]);
+        }
+
+        if ($lcp !== null && (float) $lcp > 4.0) {
+            $this->createAlert('poor_lcp', 'high', $url,
+                "Largest Contentful Paint is {$lcp}s — over Google's 4s 'poor' threshold.",
+                ['lcp' => $lcp]);
+        }
+
+        if ($cls !== null && (float) $cls > 0.25) {
+            $this->createAlert('poor_cls', 'medium', $url,
+                "Cumulative Layout Shift is {$cls} — over Google's 0.25 'poor' threshold.",
+                ['cls' => $cls]);
+        }
+    }
 
     private function checkDuplicateTitles(): void
     {
