@@ -23,8 +23,22 @@ class BlogController extends Controller
         $query = Blog::with(['author:id,name', 'category:id,name,slug'])
             ->where('status', 'published')
             ->latest('published_at')
-            // Include truncated content for API consumers; full content on single-post endpoint
+            // Carries everything a rendered post page needs, not just card fields.
+            //
+            // The static build used to fetch this list for the slugs and then
+            // re-fetch every post individually — one request per published
+            // post, fired at a shared host by 11 parallel workers. A slice of
+            // those requests was dropped on every run, and each drop shipped a
+            // post as an empty SPA shell, so the build gate refused to deploy:
+            // 18 of 20 runs to 2026-08-24 failed this way, on a DIFFERENT set
+            // of slugs each time.
+            //
+            // canonical_url and schema_markup were the only two fields the
+            // post page needed that this list did not already carry. With them
+            // here one crawl of this endpoint renders every page, so there is
+            // no burst of per-post requests left to drop.
             ->select(['id','title','slug','excerpt','content','featured_image','seo_title','seo_description',
+                      'canonical_url','schema_markup',
                       'published_at','reading_time','word_count','author_id','category_id','status',
                       'tags','target_keyword','ai_generated','created_at','updated_at']);
 
