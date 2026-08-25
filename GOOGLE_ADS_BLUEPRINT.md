@@ -86,10 +86,24 @@ Conversion-Focused Web Design
 Custom, mobile-first websites designed to turn Mumbai visitors into customers. Free consultation.
 Fast, SEO-ready web design for Mumbai businesses. Clear pricing, on-time delivery.
 From landing pages to full sites — design that actually grows your business.
-Talk to a Mumbai-based web design team. Free strategy call, no obligation.
+Talk to a web design team that serves Mumbai. Free strategy call, no obligation.
 ```
 > ✅ Pin **"Web Design Company in Mumbai"** to Headline position 1 (keeps the city + keyword always visible → higher Quality Score → lower CPC).
 > ⚠️ Only keep claims that are TRUE for you (e.g. "free consultation", "24-hour quote"). Edit any that aren't.
+>
+> 🚩 **"Mumbai-based" was removed — it is false.** The business is in **Delhi**
+> (E-23, Harijan Basti, Delhi 110096); the Mumbai NAP was a sitewide error
+> corrected in commit 240a485. Claiming a Mumbai base in an ad is a
+> misrepresentation, and Google can disapprove ads whose location claims do not
+> match the advertiser. "Serves Mumbai" is true and carries the same intent.
+>
+> 🚩 **Decide the target city before spending anything.** Advertising into Mumbai
+> from Delhi is a legitimate choice, but it is the weaker one here: there is no
+> Google Business Profile, no reviews, and no local proof in that city, all of
+> which drag on Quality Score and conversion rate. Delhi is where the address,
+> the schema and any future GBP actually are. If you switch, every keyword,
+> headline and the landing page below need the city swapped too — the Delhi
+> equivalent is /services/web-design/delhi/.
 
 ---
 
