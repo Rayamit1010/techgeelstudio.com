@@ -1,11 +1,8 @@
 "use client";
 import { useRef } from "react";
 import Link from "next/link";
-import { useGSAPWithRef, gsap, ScrollTrigger } from "@/hooks/useGSAP";
+import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
 
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger);
-}
 
 const clients = [
   { name: "Opulent Echoes",      category: "Jewellery",       color: "#2563EB" },

@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
+import { useGSAPWithRef, gsap, loadGsap } from "@/hooks/useGSAP";
 import { useExperiment } from "@/components/common/Experiment";
 import { trackExperimentClick } from "@/lib/analytics";
 
@@ -168,22 +168,38 @@ export default function HeroSection() {
   );
 
   // ── Mouse parallax — GSAP quickTo ──
+  // GSAP is loaded on demand (see hooks/useGSAP), so this plain effect must
+  // wait for it. Reading `gsap` synchronously here threw
+  // "Cannot read properties of undefined (reading 'quickTo')" on every load.
   useEffect(() => {
     const el = sceneRef.current;
     if (!el) return;
-    const qx = gsap.quickTo(el, "x", { duration: 0.4, ease: "power2.out" });
-    const qy = gsap.quickTo(el, "y", { duration: 0.4, ease: "power2.out" });
-    const onMove = (e: MouseEvent) => {
-      const nx = (e.clientX / window.innerWidth  - 0.5) * 2;
-      const ny = (e.clientY / window.innerHeight - 0.5) * 2;
-      mouseRef.current = { x: nx, y: ny };
-      qx(nx * -6);
-      qy(ny * -6);
-    };
-    window.addEventListener("mousemove", onMove);
+
+    let cancelled = false;
+    let onMove: ((e: MouseEvent) => void) | null = null;
+
+    loadGsap()
+      .then(() => {
+        if (cancelled) return;
+        const qx = gsap.quickTo(el, "x", { duration: 0.4, ease: "power2.out" });
+        const qy = gsap.quickTo(el, "y", { duration: 0.4, ease: "power2.out" });
+        onMove = (e: MouseEvent) => {
+          const nx = (e.clientX / window.innerWidth  - 0.5) * 2;
+          const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+          mouseRef.current = { x: nx, y: ny };
+          qx(nx * -6);
+          qy(ny * -6);
+        };
+        window.addEventListener("mousemove", onMove);
+      })
+      .catch(() => {
+        /* No parallax without GSAP — the hero is fully usable regardless. */
+      });
+
     return () => {
-      window.removeEventListener("mousemove", onMove);
-      gsap.killTweensOf(el);
+      cancelled = true;
+      if (onMove) window.removeEventListener("mousemove", onMove);
+      if (gsap) gsap.killTweensOf(el);
     };
   }, []);
 

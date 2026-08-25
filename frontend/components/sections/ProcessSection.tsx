@@ -1,11 +1,7 @@
 "use client";
 import { useRef } from "react";
-import { useGSAPWithRef, gsap, ScrollTrigger } from "@/hooks/useGSAP";
-import { SplitText } from "gsap/SplitText";
+import { useGSAPWithRef, gsap, SplitText } from "@/hooks/useGSAP";
 
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger, SplitText);
-}
 
 const steps = [
   {

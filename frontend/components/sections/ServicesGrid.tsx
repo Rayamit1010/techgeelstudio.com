@@ -1,12 +1,8 @@
 "use client";
 import React, { useRef, useEffect } from "react";
 import Link from "next/link";
-import { useGSAPWithRef, gsap, ScrollTrigger } from "@/hooks/useGSAP";
-import { SplitText } from "gsap/SplitText";
+import { useGSAPWithRef, gsap, SplitText } from "@/hooks/useGSAP";
 
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger, SplitText);
-}
 
 const services = [
   { href: "/services/seo",              title: "SEO Services",          desc: "Improve qualified search visibility with technical SEO, content strategy, and authority building.",             color: "#2563EB", num: "01" },
@@ -39,6 +35,9 @@ function MagneticCard({ children, color }: { children: React.ReactNode; color: s
     if (!wrap || !inner) return;
 
     const handleMove = (e: MouseEvent) => {
+      // GSAP loads on demand; a mousemove can beat the chunk. Skipping a frame
+      // of the magnetic effect is fine — throwing on every early move is not.
+      if (!gsap) return;
       const { left, top, width, height } = wrap.getBoundingClientRect();
       const nx = ((e.clientX - left) / width  - 0.5) * 2;  // -1 to 1
       const ny = ((e.clientY - top)  / height - 0.5) * 2;
@@ -51,6 +50,7 @@ function MagneticCard({ children, color }: { children: React.ReactNode; color: s
     };
 
     const handleLeave = () => {
+      if (!gsap) return;
       gsap.to(inner, {
         x: 0, y: 0, rotateY: 0, rotateX: 0,
         duration: 0.55, ease: "elastic.out(1, 0.5)",

@@ -2,7 +2,7 @@
 import React, { useRef, useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
+import { useGSAPWithRef, gsap, loadGsap } from "@/hooks/useGSAP";
 import CtaBanner from "@/components/sections/CtaBanner";
 import type { FeaturedRead, ProofCard } from "@/lib/proof-data";
 
@@ -390,17 +390,31 @@ export default function ServiceDetailTemplate({
     []
   );
 
-  // FAQ accordion — GSAP height animation
+  // FAQ accordion — GSAP height animation.
+  // Waits for the on-demand GSAP chunk: this effect also runs on mount (with
+  // openFaq null it takes the collapse branch), so reading `gsap` synchronously
+  // would throw before the chunk arrives.
   useEffect(() => {
-    faq.forEach(({ q }) => {
-      const el = faqRefs.current.get(q);
-      if (!el) return;
-      if (openFaq === q) {
-        gsap.to(el, { height: "auto", opacity: 1, duration: 0.28, ease: "power2.out" });
-      } else {
-        gsap.to(el, { height: 0, opacity: 0, duration: 0.22, ease: "power2.in" });
-      }
-    });
+    let cancelled = false;
+
+    loadGsap()
+      .then(() => {
+        if (cancelled) return;
+        faq.forEach(({ q }) => {
+          const el = faqRefs.current.get(q);
+          if (!el) return;
+          if (openFaq === q) {
+            gsap.to(el, { height: "auto", opacity: 1, duration: 0.28, ease: "power2.out" });
+          } else {
+            gsap.to(el, { height: 0, opacity: 0, duration: 0.22, ease: "power2.in" });
+          }
+        });
+      })
+      .catch(() => {
+        /* Without GSAP the panels keep their CSS state; the FAQ still works. */
+      });
+
+    return () => { cancelled = true; };
   }, [openFaq, faq]);
 
   return (
