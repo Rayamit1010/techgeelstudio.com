@@ -54,3 +54,6 @@ tmp/
 archive/
 *.pptx
 .clone/
+.deploy-key/
+_*.php
+.next/
