@@ -224,9 +224,22 @@ export default function RootLayout({
           </SmoothScroll>
         </AuthProvider>
         {/* ── Google Analytics 4 — loaded after interactive for performance ── */}
+        {/*
+          lazyOnload, not afterInteractive. gtag.js is 183KB with 40% of it
+          unused, and afterInteractive fetches and executes it while the page is
+          still hydrating — competing with LCP on the one thread that matters.
+          lazyOnload waits for the window load event, so it lands after the page
+          is usable.
+
+          Measurement is not lost: the inline config below defines gtag() and
+          queues into dataLayer immediately, and gtag.js drains that queue when
+          it arrives. Pageviews and any events fired before load still report.
+          The only real cost is a visitor who leaves before window load, which
+          is a fair trade for taking 183KB off the critical path.
+        */}
         <Script
           id="ga4-gtm"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
         />
         <Script id="ga4-config" strategy="afterInteractive">{`

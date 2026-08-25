@@ -87,9 +87,13 @@ export default function MarketingTags() {
         </>
       )}
 
-      {/* ── Microsoft Clarity (heatmaps + session replay) ── */}
+      {/* ── Microsoft Clarity (heatmaps + session replay) ──
+          lazyOnload: Clarity cost 171ms of main thread measured on PageSpeed
+          mobile, spent while the page was still hydrating. It records the
+          session either way — starting a moment later loses nothing that
+          matters for heatmaps, and buys that time back for LCP. */}
       {CLARITY_ID && (
-        <Script id="ms-clarity" strategy="afterInteractive">{`
+        <Script id="ms-clarity" strategy="lazyOnload">{`
           (function(c,l,a,r,i,t,y){
             c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
             t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;

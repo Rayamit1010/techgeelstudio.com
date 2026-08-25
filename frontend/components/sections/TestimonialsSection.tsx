@@ -1,4 +1,3 @@
-"use client";
 import Link from "next/link";
 
 // Honest proof section. We don't publish invented testimonials or star ratings —
