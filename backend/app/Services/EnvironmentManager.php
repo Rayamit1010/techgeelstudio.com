@@ -46,6 +46,7 @@ class EnvironmentManager
     {
         $env = $this->readEnvContent();
         $applied = [];
+        $mirror  = [];
 
         foreach ($updates as $key => $rawValue) {
             if (!in_array($key, $allowedKeys, true)) {
@@ -65,11 +66,18 @@ class EnvironmentManager
             $env = $this->upsertKey($env, $key, $value);
             $this->syncRuntime($key, $value, $configMap);
             $applied[] = $key;
+            // Kept separate from $applied: this method RETURNS $applied, and
+            // callers log it. It must stay a list of key names — never values.
+            $mirror[$key] = $value;
         }
 
         $this->writeEnvContent($env);
 
         if ($applied) {
+            // Mirror BEFORE re-caching: config:cache reads .env.{APP_ENV} and it
+            // must already hold the new value, or the cache is rebuilt from the
+            // stale one and the save silently does nothing.
+            $this->mirrorToEnvironmentFile($mirror);
             $this->refreshConfigCache();
         }
 
@@ -154,10 +162,63 @@ class EnvironmentManager
         return file_exists($path) ? (string) file_get_contents($path) : '';
     }
 
+    /**
+     * Every environment file that production actually reads.
+     *
+     * Writing only .env is not enough, and the reason is easy to miss.
+     * `php artisan config:cache` bootstraps a SECOND application to gather fresh
+     * config. By then APP_ENV=production is already in the environment from the
+     * first bootstrap, so Laravel's checkForSpecificEnvironmentFile() points that
+     * nested load at .env.{APP_ENV} and loads it mutably — overwriting every key
+     * it defines. Production always runs cached, so for any key present in both
+     * files, **.env.production wins**.
+     *
+     * Measured on this host: with AI_PROVIDER=groq in .env and openrouter in
+     * .env.production, the uncached value read 'groq' and the cached value read
+     * 'openrouter'. A credential saved from the dashboard therefore looked
+     * saved, verified correct uncached, and was still ignored by the running app.
+     * It is the same trap that forced the GSC refresh token to be copied into
+     * .env.production by hand.
+     *
+     * Keys that exist ONLY in .env are unaffected — the first load supplies them.
+     */
+    private function envFiles(): array
+    {
+        $files = [base_path('.env')];
+
+        $specific = base_path('.env.' . config('app.env'));
+        if ($specific !== $files[0] && is_file($specific)) {
+            $files[] = $specific;
+        }
+
+        return $files;
+    }
+
     private function writeEnvContent(string $content): void
     {
         // LOCK_EX prevents race conditions when two requests update .env simultaneously
         file_put_contents(base_path('.env'), $content, LOCK_EX);
+    }
+
+    /**
+     * Mirror the given keys into the environment-specific file, so a saved value
+     * survives config:cache. Only keys the file already defines are rewritten,
+     * plus any key being set for the first time — this never copies the whole of
+     * .env across, because the two files legitimately differ (19 keys here).
+     */
+    private function mirrorToEnvironmentFile(array $updates): void
+    {
+        foreach (array_slice($this->envFiles(), 1) as $path) {
+            $content = (string) file_get_contents($path);
+
+            // upsertKey() so the quoting matches .env exactly.
+            foreach ($updates as $key => $value) {
+                $content = $this->upsertKey($content, $key, (string) $value);
+            }
+
+            file_put_contents($path, $content, LOCK_EX);
+            @chmod($path, 0600);
+        }
     }
 
     private function extractValue(string $envContent, string $key): ?string

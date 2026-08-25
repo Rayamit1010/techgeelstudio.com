@@ -40,7 +40,6 @@ node_modules/
 
 # ── Local-only deploy scripts (contain hardcoded credentials) ───
 deploy_build5.py
-deploy_backend.py
 force_upload_analytics.py
 auto_rebuild_deploy.ps1
 generate-og-images.js
@@ -58,3 +57,5 @@ archive/
 _*.php
 .next/
 _upload_done.txt
+.deploy-credentials
+__pycache__/
