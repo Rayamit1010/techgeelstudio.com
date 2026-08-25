@@ -10,6 +10,29 @@ use Illuminate\Support\Facades\Config;
 class EnvironmentManager
 {
     /**
+     * Where the environment files live, and which environment we are in.
+     *
+     * Both default to the running application. They are injectable so this
+     * class can be exercised against a scratch directory — without that seam
+     * any test of the write paths would edit the real .env, which is exactly
+     * the file you least want a test suite touching.
+     */
+    public function __construct(
+        private ?string $basePath = null,
+        private ?string $environment = null,
+    ) {}
+
+    private function path(string $file): string
+    {
+        return rtrim($this->basePath ?? base_path(), '/\\') . DIRECTORY_SEPARATOR . $file;
+    }
+
+    private function environmentName(): string
+    {
+        return $this->environment ?? (string) config('app.env');
+    }
+
+    /**
      * Values that are safe to show back to the dashboard as plain text.
      */
     private const PLAIN_TEXT_KEYS = [
@@ -100,7 +123,7 @@ class EnvironmentManager
      * the rebuild cannot run, clearing still leaves a correct (if slower)
      * state, and that is the safer failure.
      */
-    private function refreshConfigCache(): void
+    protected function refreshConfigCache(): void
     {
         try {
             Artisan::call('config:cache');
@@ -114,11 +137,106 @@ class EnvironmentManager
             } catch (\Throwable $inner) {
                 // Last resort: delete the cache file directly, so the app
                 // cannot be left serving a stale credential.
-                @unlink(base_path('bootstrap/cache/config.php'));
+                @unlink($this->path('bootstrap/cache/config.php'));
                 Log::error('config cache could not be refreshed; removed the file', [
                     'error' => $inner->getMessage(),
                 ]);
             }
+        }
+    }
+
+    /**
+     * Revoke a credential: remove it from every environment file and from the
+     * running process, then rebuild the cache the app actually reads.
+     *
+     * This exists because deleting a key from the dashboard did nothing at all.
+     * The controller called update([$key => '']), and update() skips empty
+     * values — that guard is what lets the dashboard send a masked value back
+     * unchanged without overwriting the real one. So the request returned
+     * "Key cleared", the secret stayed on disk, and a leaked credential could
+     * not be revoked from the UI at all.
+     *
+     * Clearing needs its own path for three reasons the update() path cannot
+     * serve:
+     *
+     *  1. The line is REMOVED, not blanked. `KEY=` makes env('KEY', $default)
+     *     return an empty string rather than the default, so a blanked key is
+     *     not the same as an absent one — and IntegrationHealthAgent draws a
+     *     real distinction between "missing" and "present but empty".
+     *  2. It must clear .env.{APP_ENV} too. Production runs cached, and
+     *     config:cache rebuilds from that file, so a key removed only from
+     *     .env comes straight back on the next rebuild. See envFiles().
+     *  3. The config cache must be rebuilt immediately, or the revoked
+     *     credential keeps being served to every request and cron agent from
+     *     the cache. Revocation that takes effect "eventually" is not
+     *     revocation.
+     *
+     * Returns whether the key was actually present somewhere.
+     */
+    public function clear(string $key, array $allowedKeys, array $configMap = []): bool
+    {
+        if (! in_array($key, $allowedKeys, true)) {
+            return false;
+        }
+
+        $removed = false;
+
+        foreach ($this->envFiles() as $index => $path) {
+            // envFiles() always names .env whether or not it exists; reading a
+            // missing one would warn and then "strip" nothing.
+            if (! is_file($path)) {
+                continue;
+            }
+
+            $content  = (string) file_get_contents($path);
+            $stripped = $this->removeKey($content, $key);
+
+            if ($stripped === $content) {
+                continue;
+            }
+
+            file_put_contents($path, $stripped, LOCK_EX);
+
+            // Match mirrorToEnvironmentFile(): tighten the environment-specific
+            // file, leave .env's own permissions alone so this never locks the
+            // web server out of the file it boots from.
+            if ($index > 0) {
+                @chmod($path, 0600);
+            }
+
+            $removed = true;
+        }
+
+        $this->forgetRuntime($key, $configMap);
+        $this->refreshConfigCache();
+
+        return $removed;
+    }
+
+    /** Drop the whole assignment line, so the key reads as absent, not empty. */
+    private function removeKey(string $envContent, string $key): string
+    {
+        return (string) preg_replace(
+            '/^' . preg_quote($key, '/') . '=.*(?:\r?\n|$)/m',
+            '',
+            $envContent,
+        );
+    }
+
+    /**
+     * Purge the value from the current process.
+     *
+     * syncRuntime() puts credentials into putenv/$_ENV/$_SERVER on save, so
+     * without the mirror image of that here the revoked secret would stay
+     * readable for the rest of the request that revoked it.
+     */
+    private function forgetRuntime(string $key, array $configMap): void
+    {
+        putenv($key);                 // no '=' unsets
+        unset($_ENV[$key], $_SERVER[$key]);
+
+        if (isset($configMap[$key])) {
+            Config::set($configMap[$key], null);
         }
     }
 
@@ -157,7 +275,7 @@ class EnvironmentManager
 
     private function readEnvContent(): string
     {
-        $path = base_path('.env');
+        $path = $this->path('.env');
 
         return file_exists($path) ? (string) file_get_contents($path) : '';
     }
@@ -184,9 +302,9 @@ class EnvironmentManager
      */
     private function envFiles(): array
     {
-        $files = [base_path('.env')];
+        $files = [$this->path('.env')];
 
-        $specific = base_path('.env.' . config('app.env'));
+        $specific = $this->path('.env.' . $this->environmentName());
         if ($specific !== $files[0] && is_file($specific)) {
             $files[] = $specific;
         }
@@ -197,7 +315,7 @@ class EnvironmentManager
     private function writeEnvContent(string $content): void
     {
         // LOCK_EX prevents race conditions when two requests update .env simultaneously
-        file_put_contents(base_path('.env'), $content, LOCK_EX);
+        file_put_contents($this->path('.env'), $content, LOCK_EX);
     }
 
     /**
