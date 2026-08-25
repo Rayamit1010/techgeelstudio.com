@@ -52,7 +52,11 @@ return [
     'ai' => [
         'provider'           => env('AI_PROVIDER', 'groq'),     // "groq", "claude", "openai", "gemini", "grok", "openrouter"
         'groq_key'           => env('GROQ_API_KEY'),             // Groq (fast Llama inference) — groq.com
-        'groq_model'         => env('GROQ_MODEL', 'llama-3.3-70b-versatile'),
+        // llama-3.3-70b-versatile was decommissioned by Groq — the API answers
+        // "model does not exist or you do not have access to it", which reads
+        // like a permissions problem and is not. Verified against the live
+        // /v1/models list for this key: the llama models are gone entirely.
+        'groq_model'         => env('GROQ_MODEL', 'openai/gpt-oss-120b'),
         'claude_key'         => env('CLAUDE_API_KEY'),
         'claude_model'       => env('CLAUDE_MODEL', 'claude-sonnet-4-6'),
         'openai_key'         => env('OPENAI_API_KEY'),

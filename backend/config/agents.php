@@ -33,7 +33,14 @@ return [
         'content' => [
             'label'   => 'Content',
             'manager' => 'content_manager',
-            'agents'  => ['content_manager', 'blog_quality', 'content_scheduler', 'newsletter_composer', 'knowledge_base'],
+            // ad_copy_generator sits here rather than in a paid-media department
+            // of its own: it writes copy, content_manager already oversees copy,
+            // and there is no paid media running to justify a department for one
+            // disabled agent. It was previously in NO department at all, which
+            // made the org chart disagree with the registry the health monitor
+            // reads. It stays disabled until there are live campaigns.
+            'agents'  => ['content_manager', 'blog_quality', 'content_scheduler', 'newsletter_composer',
+                          'knowledge_base', 'ad_copy_generator'],
         ],
         'social' => [
             'label'   => 'Social Media',
@@ -130,7 +137,10 @@ return [
         'subscriber_reengagement' => ['db.read', 'mail.outbound'],
         'social_scheduler'        => ['db.read', 'db.write.content'],
         'social_auto_publish'     => ['db.read', 'social.publish'],
-        'ad_copy_generator'       => ['db.read', 'ai.generate'],
+        // Emails the generated copy pack (Mail::html in the agent), so it needs
+        // mail.admin. The grant was missing while the send was already in the
+        // code — the permission list described less than the agent actually did.
+        'ad_copy_generator'       => ['db.read', 'ai.generate', 'mail.admin'],
         // The COO reassigns and escalates work; it never sends anything
         // outward and never generates content, so it needs neither.
         'operations_manager'      => ['db.read', 'db.write.tasks'],

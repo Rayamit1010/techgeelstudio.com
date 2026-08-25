@@ -57,3 +57,4 @@ archive/
 .deploy-key/
 _*.php
 .next/
+_upload_done.txt
