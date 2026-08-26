@@ -326,7 +326,7 @@ export default function Navbar() {
       <style>{`
         /* ── Core ── */
         .navbar { position:fixed; top:0; left:0; right:0; z-index:1000; padding:18px 0; transition:all 0.35s ease; }
-        .navbar--scrolled { background:rgba(248,249,250,0.95); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); border-bottom:1px solid rgba(67,56,202,0.18); padding:10px 0; box-shadow:0 4px 30px rgba(0,0,0,0.3); }
+        .navbar--scrolled { background:rgba(248,249,250,0.95); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); border-bottom:1px solid rgba(67,56,202,0.18); padding:10px 0; box-shadow:0 1px 3px rgba(15,23,42,0.04), 0 4px 16px rgba(15,23,42,0.06); }
         .navbar__inner { display:flex; align-items:center; gap:1.25rem; max-width:1280px; margin:0 auto; padding:0 clamp(1rem,4vw,2.5rem); width:100%; }
         /* Logo */
         .navbar__logo { display:flex; align-items:center; gap:2px; text-decoration:none; flex-shrink:0; }
@@ -346,7 +346,7 @@ export default function Navbar() {
         .navbar__mobile-cta { display:none; font-size:0.75rem; font-weight:700; color:#2563EB; background:rgba(37,99,235,0.1); border:1px solid rgba(37,99,235,0.3); border-radius:100px; padding:7px 14px; cursor:pointer; white-space:nowrap; flex-shrink:0; font-family:inherit; letter-spacing:0.01em; transition:all 0.2s; }
         .navbar__mobile-cta:hover { background:rgba(37,99,235,0.18); border-color:rgba(37,99,235,0.5); }
         /* Mega dropdown */
-        .navbar__mega { position:absolute; top:calc(100% + 10px); left:50%; transform:translateX(-50%); background:#FFFFFF; border:1px solid rgba(67,56,202,0.25); border-radius:16px; padding:1.25rem; min-width:700px; box-shadow:0 24px 80px rgba(0,0,0,0.6); display:flex; gap:0; z-index:200; }
+        .navbar__mega { position:absolute; top:calc(100% + 10px); left:50%; transform:translateX(-50%); background:#FFFFFF; border:1px solid rgba(67,56,202,0.25); border-radius:16px; padding:1.25rem; min-width:700px; box-shadow:0 8px 16px rgba(15,23,42,0.06), 0 24px 56px rgba(15,23,42,0.14); display:flex; gap:0; z-index:200; }
         .navbar__mega-col { flex:1; min-width:0; }
         .navbar__mega-col--ai { flex:0 0 195px; }
         .navbar__mega-div { width:1px; background:rgba(67,56,202,0.2); margin:0 1rem; flex-shrink:0; }

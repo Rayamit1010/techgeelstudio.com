@@ -807,7 +807,7 @@ export default function ServiceDetailTemplate({
           padding: 10px 14px;
           display: flex; flex-direction: column; gap: 3px;
           backdrop-filter: blur(12px);
-          box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+          box-shadow: 0 3px 10px rgba(15,23,42,0.05), 0 10px 28px rgba(15,23,42,0.09);
           min-width: 120px; z-index: 3;
         }
         .sdt-metric-card--tl { top: 50px; left: 10px; }
@@ -868,7 +868,7 @@ export default function ServiceDetailTemplate({
         }
         .sdt-service-card:hover {
           border-color: rgba(15, 23, 42, 0.12);
-          box-shadow: 0 16px 48px rgba(0,0,0,0.3);
+          box-shadow: 0 6px 16px rgba(15,23,42,0.06), 0 18px 44px rgba(15,23,42,0.11);
           transform: translateY(-4px);
         }
         .sdt-card-stripe {
@@ -963,7 +963,7 @@ export default function ServiceDetailTemplate({
         .sdt-proof-card:hover {
           transform: translateY(-4px);
           border-color: var(--color-border-glow);
-          box-shadow: 0 16px 48px rgba(0,0,0,0.26);
+          box-shadow: 0 6px 16px rgba(15,23,42,0.06), 0 18px 44px rgba(15,23,42,0.10);
         }
         .sdt-proof-card__top {
           display: flex;

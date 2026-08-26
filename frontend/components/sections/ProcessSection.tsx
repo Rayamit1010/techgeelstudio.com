@@ -329,7 +329,7 @@ export default function ProcessSection() {
         .ps-card-inner:hover {
           border-color: color-mix(in srgb, var(--step-color) 25%, transparent);
           transform: translateX(6px);
-          box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+          box-shadow: 0 4px 12px rgba(15,23,42,0.06), 0 14px 36px rgba(15,23,42,0.10);
         }
         .ps-card-accent {
           position: absolute; top: 0; left: 0; right: 0; height: 2px; border-radius: 2px 2px 0 0;

@@ -173,7 +173,7 @@ export default function BlogPreview({ initialPosts = [] }: BlogPreviewProps) {
         .blog-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; gap: 2rem; flex-wrap: wrap; }
         .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
         .blog-card { display: flex; flex-direction: column; background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; text-decoration: none; transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s; }
-        .blog-card:hover { border-color: var(--color-border-glow); transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+        .blog-card:hover { border-color: var(--color-border-glow); transform: translateY(-6px); box-shadow: 0 6px 16px rgba(15,23,42,0.06), 0 18px 44px rgba(15,23,42,0.10); }
         .blog-card__img { height: 200px; overflow: hidden; position: relative; }
         .blog-card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
         .blog-card:hover .blog-card__img img { transform: scale(1.05); }

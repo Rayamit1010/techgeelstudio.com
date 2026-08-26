@@ -111,7 +111,7 @@ export default function PortfolioPreview() {
         .case-study-card:hover {
           border-color: var(--color-border-glow);
           transform: translateY(-6px);
-          box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+          box-shadow: 0 8px 20px rgba(15,23,42,0.07), 0 22px 52px rgba(15,23,42,0.12);
         }
         .case-study-bg {
           position: absolute;

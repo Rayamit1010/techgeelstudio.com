@@ -360,7 +360,7 @@ export default function CtaBanner() {
           backdrop-filter: blur(20px);
           -webkit-backdrop-filter: blur(20px);
           overflow: hidden;
-          box-shadow: 0 32px 80px rgba(0,0,0,0.4), inset 0 1px 0 rgba(15, 23, 42, 0.06);
+          box-shadow: 0 10px 24px rgba(15,23,42,0.07), 0 32px 72px rgba(15,23,42,0.14), inset 0 1px 0 rgba(255,255,255,0.6);
         }
         .cta-form {
           display: flex; flex-direction: column; gap: 1.25rem;

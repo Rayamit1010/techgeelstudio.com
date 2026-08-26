@@ -157,7 +157,7 @@ export default function GoogleReviews() {
         .gr-head { text-align: center; margin-bottom: 2.25rem; }
         /* White Google surface deliberately contrasts the dark site — reads as
            authentic third-party content, not self-written copy. */
-        .gr-widget { background: #fff; border-radius: 16px; padding: 1.75rem; box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+        .gr-widget { background: #fff; border-radius: 16px; padding: 1.75rem; box-shadow: 0 4px 12px rgba(15,23,42,0.05), 0 12px 32px rgba(15,23,42,0.09);
           font-family: Roboto, "Helvetica Neue", Arial, sans-serif; }
         .gr-summary { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; padding-bottom: 1.25rem; border-bottom: 1px solid #DADCE0; }
         .gr-summary-brand { display: flex; align-items: center; gap: 0.55rem; }

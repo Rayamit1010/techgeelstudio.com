@@ -498,7 +498,7 @@ export default function PortfolioClient({ initialCases }: PortfolioClientProps) 
         /* ── Case studies grid ── */
         .case-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
         .case-card { background:var(--color-bg-card); border:1px solid var(--color-border); border-radius:var(--radius-lg); overflow:hidden; transition:all 0.3s; cursor:pointer; }
-        .case-card:hover { border-color:var(--color-border-glow); transform:translateY(-5px); box-shadow:0 20px 50px rgba(0,0,0,0.3); }
+        .case-card:hover { border-color:var(--color-border-glow); transform:translateY(-5px); box-shadow:0 6px 16px rgba(15,23,42,0.06), 0 18px 44px rgba(15,23,42,0.10); }
         .case-card__img { height:180px; position:relative; display:flex; align-items:center; justify-content:center; overflow:hidden; }
         .case-card__img img { width:100%; height:100%; object-fit:cover; }
         .case-card__icon { font-size:2.5rem; opacity:0.4; }
@@ -518,7 +518,7 @@ export default function PortfolioClient({ initialCases }: PortfolioClientProps) 
 
         .ws-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1.75rem; }
         .ws-card { background:var(--color-bg-card); border:1px solid var(--color-border); border-radius:var(--radius-xl); overflow:hidden; transition:all 0.4s cubic-bezier(0.25,0.46,0.45,0.94); display:flex; flex-direction:column; }
-        .ws-card:hover { border-color:rgba(37,99,235,0.3); transform:translateY(-6px); box-shadow:0 24px 60px rgba(0,0,0,0.35),0 0 30px rgba(37,99,235,0.05); }
+        .ws-card:hover { border-color:rgba(37,99,235,0.3); transform:translateY(-6px); box-shadow:0 8px 20px rgba(15,23,42,0.07), 0 22px 52px rgba(15,23,42,0.12),0 0 30px rgba(37,99,235,0.05); }
 
         /* Device area */
         .ws-card__device-area { position:relative; padding:2rem 2rem 0.5rem; display:flex; align-items:center; justify-content:center; background:linear-gradient(180deg,rgba(37,99,235,0.03) 0%,transparent 60%); min-height:260px; }
@@ -575,7 +575,7 @@ export default function PortfolioClient({ initialCases }: PortfolioClientProps) 
 
         /* ── Preview modal ── */
         .preview-modal { position:fixed; inset:0; background:rgba(0,0,0,0.85); backdrop-filter:blur(8px); z-index:2000; display:flex; align-items:center; justify-content:center; padding:1rem; }
-        .preview-modal__panel { width:100%; max-width:1100px; max-height:92vh; background:#FFFFFF; border:1px solid rgba(67,56,202,0.3); border-radius:var(--radius-xl); display:flex; flex-direction:column; overflow:hidden; box-shadow:0 40px 120px rgba(0,0,0,0.7); }
+        .preview-modal__panel { width:100%; max-width:1100px; max-height:92vh; background:#FFFFFF; border:1px solid rgba(67,56,202,0.3); border-radius:var(--radius-xl); display:flex; flex-direction:column; overflow:hidden; box-shadow:0 12px 24px rgba(15,23,42,0.08), 0 40px 96px rgba(15,23,42,0.20); }
         .preview-modal__chrome { display:flex; align-items:center; gap:1rem; padding:10px 16px; background:rgba(15, 23, 42, 0.03); border-bottom:1px solid var(--color-border); flex-shrink:0; }
         .preview-modal__url { flex:1; display:flex; align-items:center; gap:6px; background:rgba(15,23,42,0.03); border-radius:6px; padding:5px 10px; font-size:0.72rem; color:#475569; font-family:var(--font-mono); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
         .preview-modal__actions { display:flex; align-items:center; gap:0.75rem; flex-shrink:0; }

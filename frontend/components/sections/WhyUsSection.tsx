@@ -340,7 +340,7 @@ export default function WhyUsSection() {
         .why-card:hover {
           border-color: color-mix(in srgb, var(--card-accent) 28%, transparent);
           transform: translateY(-4px);
-          box-shadow: 0 12px 36px rgba(0,0,0,0.25);
+          box-shadow: 0 4px 12px rgba(15,23,42,0.06), 0 14px 34px rgba(15,23,42,0.10);
         }
         .why-card:hover .why-card-accent { opacity: 1; }
 
