@@ -81,8 +81,20 @@ jobs:
         env:
           DB_CONNECTION: sqlite
 
+      # The verdict comes from the baseline check below, not from this step.
+      #
+      # This step used to carry `continue-on-error: true` on its own, which made
+      # the whole job report SUCCESS with five tests failing — and a real bug in
+      # the blog-refresh pipeline sat behind that green tick unnoticed. The flag
+      # stays here only so the run always reaches the check; the check is what
+      # passes or fails the job.
       - name: Run tests
-        run: php artisan test
-        continue-on-error: true   # SQLite+PHP8.4 nested-transaction limitation; prod uses MySQL
+        run: php artisan test --log-junit junit.xml
+        continue-on-error: true
         env:
           DB_CONNECTION: sqlite
+
+      # Fails on any failure NOT recorded in tests/known-failures.txt.
+      # No continue-on-error here — this step decides the job.
+      - name: Fail on new test failures
+        run: php tests/baseline-check.php junit.xml tests/known-failures.txt

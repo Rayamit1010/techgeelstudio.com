@@ -1,0 +1,41 @@
+# Known-failing tests, recorded as a baseline.
+#
+# Why this file exists
+# --------------------
+# The backend CI job ran with `continue-on-error: true`, so it reported SUCCESS
+# with five tests failing. That is how a real bug stayed invisible: everyone
+# read the green tick and nobody read the log.
+#
+# Deleting the flag outright would turn main red until all five are fixed.
+# Instead CI now compares the failing set against this file: anything NOT
+# listed here fails the build. Nothing is skipped, disabled or quarantined —
+# every test still runs and still reports.
+#
+# Rules
+# -----
+#  * One `Class::method` per line. Blank lines and #-comments ignored.
+#  * Adding a line is admitting debt: say why, and what would clear it.
+#  * REMOVE a line as soon as its test passes. CI warns when a listed test
+#    starts passing, because a stale baseline hides the next regression.
+#  * A new failure is never fixed by adding it here.
+
+# ── Real product bug, NOT an infrastructure quirk ────────────────────────────
+# Asserts the daily pipeline REFRESHES an existing URL when every tracked
+# keyword already has coverage, instead of creating a near-duplicate post.
+# Fails with `blogs_created: 0` AND `blogs_refreshed: 0` — the pipeline did
+# nothing on that path. Duplicate blogs are a known past problem for this
+# project, so this may have live impact. Under diagnosis; the assertion now
+# dumps the pipeline result so CI shows which branch was taken.
+Tests\Feature\SeoAutopilotServiceTest::test_daily_pipeline_refreshes_existing_url_instead_of_creating_duplicate_post
+
+# ── SQLite + PHP 8.4 nested transaction ──────────────────────────────────────
+# "SQLSTATE[HY000]: cannot start a transaction within a transaction" thrown at
+# Illuminate\Database\SQLiteConnection::createTransaction. Production runs
+# MySQL, so this is a test-environment limitation rather than a product fault.
+# Note these appear only AFTER the failure above in the same run, so they may
+# be a cascade from it rather than four independent problems — worth retesting
+# this whole list once that one is fixed.
+Tests\Feature\SeoAutopilotServiceTest::test_daily_pipeline_skips_refresh_when_auto_publish_is_disabled
+Tests\Feature\SeoTelemetryServiceTest::test_sync_rankings_persists_new_positions_and_creates_alerts_for_large_drops
+Tests\Feature\SeoTelemetryServiceTest::test_audit_snapshot_reports_not_configured_pagespeed_instead_of_fake_scores
+Tests\Feature\SeoTelemetryServiceTest::test_resolve_alert_endpoint_marks_alert_as_resolved

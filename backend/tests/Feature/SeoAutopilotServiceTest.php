@@ -88,9 +88,18 @@ class SeoAutopilotServiceTest extends TestCase
 
         $result = $service->runDailyPipeline($user->id);
 
-        $this->assertSame(1, Blog::count());
-        $this->assertSame(0, $result['blogs_created']);
-        $this->assertSame(1, $result['blogs_refreshed']);
+        // The pipeline reports which branch it took in `steps` and `summary`, so
+        // dump the whole result on failure. Without this the assertion says only
+        // "0 is not 1", which is what left this failing test uninformative while
+        // CI's continue-on-error hid it entirely.
+        $context = fn (string $what) => $what . ': ' . json_encode(
+            $result,
+            JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE,
+        );
+
+        $this->assertSame(1, Blog::count(), $context('unexpected blog count'));
+        $this->assertSame(0, $result['blogs_created'], $context('expected no new post'));
+        $this->assertSame(1, $result['blogs_refreshed'], $context('expected the existing URL to be refreshed'));
 
         $existing->refresh();
 
