@@ -273,19 +273,28 @@ class GoogleOAuthController extends Controller
             }
         }
 
-        // Clear from .env and runtime cache
-        $this->envManager->update(
-            ['GSC_REFRESH_TOKEN' => ' '],   // space forces a write; EnvironmentManager will trim
+        // Remove the token everywhere it is readable.
+        //
+        // This replaces two attempts that between them did not disconnect
+        // anything. The update([... => ' ']) call could not work: update()
+        // trims first, so the space became '' and hit the empty-value skip.
+        // The raw preg_replace that followed did blank .env, but left
+        // .env.production untouched — and production runs cached, so the next
+        // config:cache rebuilt the token straight back from that file. It also
+        // never refreshed the cache, so the revoked token kept being served for
+        // the life of the cached config, and it wrote back whatever
+        // file_get_contents returned: had that read failed, .env would have
+        // been truncated to nothing.
+        $this->envManager->clear(
+            'GSC_REFRESH_TOKEN',
             ['GSC_REFRESH_TOKEN'],
-            []
+            // The path every consumer actually reads (SearchConsoleService,
+            // GscController, AnalyticsController) — not the gsc_refresh_token
+            // alias.
+            ['GSC_REFRESH_TOKEN' => 'services.google.gsc_refresh'],
         );
-        // Directly clear the .env value to empty string
-        file_put_contents(
-            base_path('.env'),
-            preg_replace('/^GSC_REFRESH_TOKEN=.*/m', 'GSC_REFRESH_TOKEN=', file_get_contents(base_path('.env')))
-        );
+
         Cache::forget('gsc_access_token');
-        config(['services.google.gsc_refresh' => null]);
 
         return response()->json([
             'success' => true,

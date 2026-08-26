@@ -132,7 +132,10 @@ class SettingsController extends Controller
         'DATAFORSEO_LOGIN'        => 'services.dataforseo.login',
         'DATAFORSEO_PASSWORD'     => 'services.dataforseo.password',
         'PAGESPEED_API_KEY'       => 'services.pagespeed.key',
-        'GSC_REFRESH_TOKEN'       => 'services.google.gsc_refresh_token',
+        // The path the readers use. It had pointed at the gsc_refresh_token
+        // alias, which nothing reads, so a saved token only took effect once
+        // config:cache happened to rebuild.
+        'GSC_REFRESH_TOKEN'       => 'services.google.gsc_refresh',
         'FILESYSTEM_DISK'         => 'filesystems.default',
     ];
 
@@ -178,23 +181,41 @@ class SettingsController extends Controller
         ]);
     }
 
-    /** DELETE /api/dashboard/settings/api-keys/{key} — clear a single key */
+    /**
+     * DELETE /api/dashboard/settings/api-keys/{key} — revoke a single credential.
+     *
+     * This used to call update([$key => '']) and report success. update()
+     * deliberately skips empty values — that is what lets the dashboard PUT a
+     * masked value back without clobbering the real one — so the delete wrote
+     * nothing. The endpoint answered "Key cleared" while the secret sat
+     * untouched in .env, which meant a leaked credential could not be revoked
+     * from the dashboard at all.
+     *
+     * clear() removes the key from every environment file, purges it from the
+     * running process, and rebuilds the config cache the app serves from.
+     */
     public function deleteApiKey(string $key): JsonResponse
     {
         $key = strtoupper(trim($key));
 
-        if (!in_array($key, self::ALLOWED_KEYS)) {
+        if (!in_array($key, self::ALLOWED_KEYS, true)) {
             return response()->json(['message' => 'Key not in allowlist.'], 403);
         }
 
-        // Set to empty string — EnvironmentManager will write KEY="" to .env
-        $this->environmentManager->update(
-            [$key => ''],
+        $removed = $this->environmentManager->clear(
+            $key,
             self::ALLOWED_KEYS,
-            []
+            self::CONFIG_MAP,
         );
 
-        return response()->json(['message' => "Key {$key} cleared."]);
+        // Report what actually happened. "Cleared" for a key that was never set
+        // reads as a successful revocation of something that was still live.
+        return response()->json([
+            'message' => $removed
+                ? "{$key} removed from every environment file and the config cache rebuilt."
+                : "{$key} was not set — nothing to remove.",
+            'removed' => $removed,
+        ]);
     }
 
     /** GET /api/dashboard/settings/api-keys/list — list all allowed key names (no values) */
