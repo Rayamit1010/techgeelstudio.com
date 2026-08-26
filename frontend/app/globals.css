@@ -21,7 +21,12 @@
   --color-text-accent:    #2563EB;   /* Blue */
 
   /* Borders */
-  --color-border:         rgba(67,56,202,0.25);
+  /* Neutral slate hairline. Was rgba(67,56,202,0.25) — indigo, a leftover
+     from the dark theme where a coloured edge reads as a subtle glow. Over
+     white it renders rgb(208,205,242): a lavender haze around every card.
+     0.20 slate is the LUMINANCE MATCH (208.3 either way), so this changes
+     the hue and nothing else. For an airier feel drop to ~0.12. */
+  --color-border:         rgba(15,23,42,0.20);
   --color-border-glow:    rgba(37,99,235,0.4);
 
   /* Gradients */
