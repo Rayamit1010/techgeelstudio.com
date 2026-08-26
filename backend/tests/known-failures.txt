@@ -19,23 +19,31 @@
 #    starts passing, because a stale baseline hides the next regression.
 #  * A new failure is never fixed by adding it here.
 
-# ── Real product bug, NOT an infrastructure quirk ────────────────────────────
-# Asserts the daily pipeline REFRESHES an existing URL when every tracked
-# keyword already has coverage, instead of creating a near-duplicate post.
-# Fails with `blogs_created: 0` AND `blogs_refreshed: 0` — the pipeline did
-# nothing on that path. Duplicate blogs are a known past problem for this
-# project, so this may have live impact. Under diagnosis; the assertion now
-# dumps the pipeline result so CI shows which branch was taken.
+# ── Stale tests: the pipeline grew a step they predate ──────────────────────
+# DIAGNOSED via the CI run on e480efa. Not a product bug — I initially read the
+# first one as one, and the dumped pipeline result disproved it.
+#
+# selectKeywordsForDailyRun() now asks researchDrivenKeyword() FIRST ("a
+# corroborated, uncovered gap beats the static table") and only falls through
+# to the create/refresh logic when that returns null. Both tests are about the
+# fall-through and were written before that step existed. Unstubbed, the real
+# TopicResearchService resolved from the container and made live network calls,
+# so the pipeline chose a researched topic ('google search console vs google
+# analytics'), the generateArticle() mock had no handler for it, generation
+# failed, and blogs_created and blogs_refreshed both stayed 0.
+#
+# Both now stub TopicResearchService. Expected to pass — left listed until a CI
+# run confirms it, at which point baseline-check warns and they come out.
 Tests\Feature\SeoAutopilotServiceTest::test_daily_pipeline_refreshes_existing_url_instead_of_creating_duplicate_post
+Tests\Feature\SeoAutopilotServiceTest::test_daily_pipeline_skips_refresh_when_auto_publish_is_disabled
 
 # ── SQLite + PHP 8.4 nested transaction ──────────────────────────────────────
 # "SQLSTATE[HY000]: cannot start a transaction within a transaction" thrown at
 # Illuminate\Database\SQLiteConnection::createTransaction. Production runs
 # MySQL, so this is a test-environment limitation rather than a product fault.
-# Note these appear only AFTER the failure above in the same run, so they may
-# be a cascade from it rather than four independent problems — worth retesting
-# this whole list once that one is fixed.
-Tests\Feature\SeoAutopilotServiceTest::test_daily_pipeline_skips_refresh_when_auto_publish_is_disabled
+# These follow the failure above in the same run, so they may be a cascade from
+# it — the un-stubbed research call also made the first test take 6.6s of live
+# network. Re-check this list once the two above are confirmed green.
 Tests\Feature\SeoTelemetryServiceTest::test_sync_rankings_persists_new_positions_and_creates_alerts_for_large_drops
 Tests\Feature\SeoTelemetryServiceTest::test_audit_snapshot_reports_not_configured_pagespeed_instead_of_fake_scores
 Tests\Feature\SeoTelemetryServiceTest::test_resolve_alert_endpoint_marks_alert_as_resolved
