@@ -7,7 +7,7 @@ services:
     runtime: docker
     dockerfilePath: ./ai-platform/backend/Dockerfile
     dockerContext: ./ai-platform/backend
-    plan: starter
+    plan: free
     healthCheckPath: /api/v1/health
     envVars:
       - key: NODE_ENV
@@ -69,9 +69,9 @@ services:
 
   - type: keyvalue
     name: techgeekstudio-ai-redis
-    plan: starter
+    plan: free
     ipAllowList: []
 
 databases:
   - name: techgeekstudio-ai-db
-    plan: basic-256mb
+    plan: free
