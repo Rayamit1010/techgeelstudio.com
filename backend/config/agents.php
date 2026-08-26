@@ -28,7 +28,8 @@ return [
         'seo' => [
             'label'   => 'SEO',
             'manager' => 'seo_manager',
-            'agents'  => ['seo_manager', 'technical_seo', 'on_page_seo_fix', 'seo_content_gap', 'image_seo', 'search_console'],
+            'agents'  => ['seo_manager', 'technical_seo', 'on_page_seo_fix', 'seo_content_gap', 'image_seo',
+                          'search_console', 'backlink_prospector'],
         ],
         'content' => [
             'label'   => 'Content',
@@ -161,6 +162,10 @@ return [
         'security_audit'          => ['http.read', 'db.read', 'alerts.write'],
         // Reads Search Console and writes only its own baseline memory.
         'search_console'          => ['http.read', 'db.read', 'alerts.write'],
+        // Fetches public pages to qualify and verify links, and writes only its
+        // own pipeline table. No outbound channel: outreach is prepared for a
+        // human to send, never sent by the agent (brief SS24).
+        'backlink_prospector'     => ['http.read', 'db.read', 'db.write.content', 'alerts.write'],
         'devops_monitor'          => ['http.read', 'db.read', 'alerts.write'],
         // Reports which integrations are reachable. Reads config presence
         // and recorded outcomes; never a credential value.

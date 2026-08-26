@@ -361,6 +361,7 @@ abstract class BaseAgent
             new \App\Agents\DevOpsMonitorAgent(),
             new \App\Agents\IntegrationHealthAgent(),
             new \App\Agents\SearchConsoleAgent(),
+            new \App\Agents\BacklinkProspectorAgent(),
             new \App\Agents\SeoManagerAgent(),
             new \App\Agents\ContentManagerAgent(),
             new \App\Agents\SmmManagerAgent(),
