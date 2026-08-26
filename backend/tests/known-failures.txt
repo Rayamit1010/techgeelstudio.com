@@ -1,0 +1,43 @@
+# Known-failing tests, recorded as a baseline.
+#
+# CURRENTLY EMPTY. The whole suite passes — keep it that way.
+#
+# Why this file exists
+# --------------------
+# The backend CI job ran with `continue-on-error: true`, so it reported SUCCESS
+# with five tests failing. That is how a real problem stayed invisible: everyone
+# read the green tick and nobody read the log.
+#
+# CI now compares the failing set against this file: anything NOT listed here
+# fails the build. Nothing is skipped, disabled or quarantined — every test
+# still runs and still reports. A missing JUnit report exits 2, because a suite
+# that crashed before running must never read as success.
+#
+# Rules
+# -----
+#  * One `Class::method` per line. Blank lines and #-comments ignored.
+#  * Adding a line is admitting debt: say why, and what would clear it.
+#  * REMOVE a line as soon as its test passes. CI warns when a listed test
+#    starts passing, because a stale baseline hides the next regression.
+#  * A new failure is never fixed by adding it here.
+#
+# What the five entries were, and why they are gone
+# -------------------------------------------------
+# All five were one root cause, not two.
+#
+# `ci.yml` blamed a "SQLite+PHP8.4 nested-transaction limitation" for four of
+# them — PDOException "cannot start a transaction within a transaction" — and
+# that claim was the justification for continue-on-error in the first place.
+# It was a misdiagnosis. There is no PHP 8.4 limitation involved.
+#
+# SeoAutopilotServiceTest did not stub TopicResearchService, which
+# selectKeywordsForDailyRun() resolves from the container and calls BEFORE the
+# create/refresh logic the tests target. The real service made live network
+# calls (6.6s of the 7.19s run). That both broke the first test's expectations
+# and left the connection in a state where every later RefreshDatabase
+# transaction failed to begin — so the four "SQLite" errors were a CASCADE from
+# one un-stubbed dependency.
+#
+# Stubbing bestOpportunity() to null fixed all five at once:
+#   before   5 failed, 30 passed (59 assertions), 7.19s
+#   after    0 failed, 35 passed (87 assertions), 0.83s

@@ -10,6 +10,7 @@ use App\Services\AiProviderService;
 use App\Services\HumanToneContentService;
 use App\Services\ImageGenerationService;
 use App\Services\SeoAutopilotService;
+use App\Services\TopicResearchService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Mockery;
 use Tests\TestCase;
@@ -25,8 +26,32 @@ class SeoAutopilotServiceTest extends TestCase
         parent::tearDown();
     }
 
+    /**
+     * Stop topic research from choosing the keyword for us.
+     *
+     * selectKeywordsForDailyRun() asks researchDrivenKeyword() FIRST — "a
+     * corroborated, uncovered gap beats the static table" — and only falls
+     * through to the create/refresh logic when that returns null. These two
+     * tests are about the fall-through, and they predate that feature.
+     *
+     * Left unstubbed the real service resolves out of the container and makes
+     * live network calls, so the pipeline chose a researched topic instead of
+     * the tracked keyword, the generateArticle() mock had no handler for it,
+     * generation failed, and both counters stayed 0. The assertion then said
+     * only "0 is not 1", and CI's continue-on-error hid it for months.
+     */
+    private function withoutTopicResearch(): void
+    {
+        $this->mock(
+            TopicResearchService::class,
+            fn ($m) => $m->shouldReceive('bestOpportunity')->andReturn(null),
+        );
+    }
+
     public function test_daily_pipeline_refreshes_existing_url_instead_of_creating_duplicate_post(): void
     {
+        $this->withoutTopicResearch();
+
         $user = User::factory()->create();
 
         SeoAutopilotConfig::create([
@@ -88,9 +113,18 @@ class SeoAutopilotServiceTest extends TestCase
 
         $result = $service->runDailyPipeline($user->id);
 
-        $this->assertSame(1, Blog::count());
-        $this->assertSame(0, $result['blogs_created']);
-        $this->assertSame(1, $result['blogs_refreshed']);
+        // The pipeline reports which branch it took in `steps` and `summary`, so
+        // dump the whole result on failure. Without this the assertion says only
+        // "0 is not 1", which is what left this failing test uninformative while
+        // CI's continue-on-error hid it entirely.
+        $context = fn (string $what) => $what . ': ' . json_encode(
+            $result,
+            JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE,
+        );
+
+        $this->assertSame(1, Blog::count(), $context('unexpected blog count'));
+        $this->assertSame(0, $result['blogs_created'], $context('expected no new post'));
+        $this->assertSame(1, $result['blogs_refreshed'], $context('expected the existing URL to be refreshed'));
 
         $existing->refresh();
 
@@ -104,6 +138,8 @@ class SeoAutopilotServiceTest extends TestCase
 
     public function test_daily_pipeline_skips_refresh_when_auto_publish_is_disabled(): void
     {
+        $this->withoutTopicResearch();
+
         $user = User::factory()->create();
 
         SeoAutopilotConfig::create([
