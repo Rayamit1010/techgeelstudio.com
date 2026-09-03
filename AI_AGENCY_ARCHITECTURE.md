@@ -24,7 +24,7 @@
 | Layer | Reality |
 |---|---|
 | Frontend | Next.js 16, static export, self-hosted fonts, hermetic build, CI green |
-| Backend | Laravel 11 on Hostinger shared hosting, PHP 8.4, MySQL |
+| Backend | Laravel 12 on Hostinger shared hosting, PHP 8.4 CLI, MySQL |
 | Scheduler | hPanel cron only. No systemd, no supervisor |
 | Queue | `QUEUE_CONNECTION=database`, tables exist, **0 job classes, 0 rows — decorative** |
 | Cache/Redis | none |

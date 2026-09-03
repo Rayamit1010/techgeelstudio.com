@@ -1,7 +1,21 @@
 # TechGeekStudio — Full Stack / API / Security Audit
 
+> ⚠️ **HISTORICAL SNAPSHOT — 2026-06-16. Do not read as current state.**
+>
+> Kept for the reasoning and the integration inventory, both of which are still
+> useful. The counts and versions below were true in June and are not now: the
+> fleet has grown from 30 agents to 45, and the backend is on Laravel 12. Several
+> "not configured" rows have since been wired up. Verify anything load-bearing
+> against the code before acting on it.
+>
+> Its central claim also needs a correction. "Clean git secret hygiene (no `.env`
+> committed)" was true of `.env` and false overall: `CLAUDE.md` carried the live
+> SSH and MySQL passwords in plaintext, in this repository, on the date of the
+> audit. Removed in 6c6804c. An audit that checks the usual hiding places and
+> concludes "clean" is how that survived three months of review.
+
 **Date:** 2026-06-16 · **Scope:** codebase + config (read-only). No secrets exposed; nothing created or changed during the audit.
-**Stack:** Laravel 11 API (`/backend`) + Next.js 16 frontend (`/frontend`), 30-agent automation framework.
+**Stack (as of the audit date):** Laravel 11 API (`/backend`) + Next.js 16 frontend (`/frontend`), 30-agent automation framework.
 
 > Live credential *validity*, billing status, and hosting-panel/cron runtime require owner verification (marked 🔑). This audit does not log into accounts or enter credentials.
 

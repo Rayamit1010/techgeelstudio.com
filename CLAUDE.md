@@ -2,7 +2,7 @@
 
 ## Project Stack
 - **Frontend**: Next.js 16 STATIC EXPORT at `B:/Techgeekstudio/frontend` (port 3001)
-- **Backend**: Laravel 11 at `B:/Techgeekstudio/backend`
+- **Backend**: Laravel 12 at `B:/Techgeekstudio/backend` (`composer.json` requires PHP ^8.2)
 - **Production**: Hostinger shared hosting at `techgeekstudio.com`
 - **Deploy**: GitHub Actions (push to `main` → auto build + SFTP deploy)
 
@@ -57,8 +57,14 @@ way `deploy_ci.py` and `.github/workflows/daily-blog-publish.yml` already do.
 ## Blog Automation
 - Cron: `seo:autopilot --phase=daily` at 06:00 UTC via `routes/console.php`
 - AI provider: `AI_PROVIDER=groq` (FREE — Llama 3.3 70B, ~0.5s response, switched June 2026)
-- **PHP NOTE**: SSH uses PHP 8.1 which LACKS `Random\Randomizer` (PHP 8.2+). Run artisan with:
-  `/opt/alt/php82/usr/bin/php artisan ...` — NOT `php artisan ...`
+- **PHP NOTE**: do not run bare `php artisan` over SSH — the default CLI on the
+  box has historically been older than Laravel needs. Use the same binary the
+  deploy tooling uses, and treat that as the single source of truth:
+  `deploy_backend.py` → `PHP_CLI = /opt/alt/php84/usr/bin/php`.
+  (This note previously said php82. `deploy_backend.py` moved to php84 and the
+  note did not follow, so it was sending people to a different runtime than the
+  deploys were using. `backend/scripts/patch_php81.php` is a leftover from the
+  8.1 era and is no longer invoked by anything — check before trusting it.)
 - Dedup guard: `Cache::lock` + `persistGeneratedBlog()` title/keyword check prevents duplicates
 - Keywords: 60 total, diversified across all services (was over-concentrated on mobile app)
 - Author: User #1 name changed to "Amit Ray" — all 51 blogs authored by Amit Ray
