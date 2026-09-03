@@ -134,7 +134,10 @@ class ExecutiveReportCommand extends Command
         $l[] = '';
 
         // ── Business ───────────────────────────────────────────────────────
-        $windowLen = max(1, (int) round(now()->diffInDays($since)));
+        // Signed under Carbon 3: now()->diffInDays($pastDate) is negative, so
+        // max(1, ...) pinned every comparison window to a single day no matter
+        // what --days was asked for. Same hazard as InvoiceCollectionAgent.
+        $windowLen = max(1, (int) round($since->diffInDays(now())));
         $prevFrom  = (clone $since)->modify("-{$windowLen} days");
 
         $newLeads = Lead::where('created_at', '>=', $since)->count();

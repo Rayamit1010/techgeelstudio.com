@@ -31,7 +31,13 @@ class StaleLeadReactivationAgent extends BaseAgent
             ])
             ->where(function ($q) {
                 $q->whereNull('notes')
-                  ->orWhere('notes', 'not like', '%[auto-reactivated]%');
+                  // Same off-by-one-bracket as LeadNurtureAgent, and here it
+                  // had teeth: this agent never changes status, so the ONLY
+                  // thing removing a lead from the window was update() bumping
+                  // updated_at — and the lead re-enters that window a month
+                  // later and is mailed again, indefinitely. The docblock says
+                  // 'never targeted again'; this is what makes that true.
+                  ->orWhere('notes', 'not like', '%[auto-reactivated%');
             })
             ->whereNotNull('email')
             ->whereNull('unsubscribed_at')   // never contact opted-out leads

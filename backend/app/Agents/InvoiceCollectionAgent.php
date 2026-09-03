@@ -39,7 +39,18 @@ class InvoiceCollectionAgent extends BaseAgent
 
         foreach ($invoices as $invoice) {
             try {
-                $daysOverdue = now()->startOfDay()->diffInDays($invoice->due_date->startOfDay());
+                // Operand order is load-bearing. Carbon 3 returns a SIGNED
+                // diff, so now()->diffInDays($pastDueDate) is NEGATIVE — and
+                // every overdue invoice then matched the first rung
+                // ($daysOverdue <= 3), collapsing the whole ladder to a single
+                // gentle nudge. The firm and escalation branches, WhatsApp
+                // included, could never run, and any invoice that survived the
+                // gentle email was marked [reminder_sent:] and never chased
+                // again.
+                //
+                // AgentRun::isDue() documents this exact Carbon 3 change and
+                // guards it with abs(). This call site was missed.
+                $daysOverdue = (int) $invoice->due_date->startOfDay()->diffInDays(now()->startOfDay());
                 $notes       = $invoice->notes ?? '';
 
                 if ($daysOverdue <= 3) {

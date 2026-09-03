@@ -35,7 +35,13 @@ class LeadNurtureAgent extends BaseAgent
                 // auto-nurture nor a lead-magnet welcome (those are already handled).
                 $q->whereNull('notes')
                   ->orWhere(function ($q2) {
-                      $q2->where('notes', 'not like', '%[auto-nurtured]%')
+                      // '%[auto-nurtured]%' never matched: the marker written
+                      // below is '[auto-nurtured:<timestamp>]', so the closing
+                      // bracket belongs after the timestamp, not before it. Only
+                      // the status flip to 'contacted' was holding the line — a
+                      // lead reopened to 'new' by a human was nurtured again.
+                      // Every other agent writes this pattern open-ended.
+                      $q2->where('notes', 'not like', '%[auto-nurtured%')
                          ->where('notes', 'not like', '%[lead-magnet-welcome%');
                   });
             })
