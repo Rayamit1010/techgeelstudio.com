@@ -52,6 +52,18 @@ class ThrottleOutgoingMail
             return false;
         }
 
+        // Never sleep in the test suite. The gap exists to protect a live
+        // shared-hosting SMTP server; there isn't one here, and because
+        // $lastSentAt is static it survives between tests — so one mail-sending
+        // test silently taxed the next unrelated one by three seconds. The
+        // throttle's real duties above (autonomy gate, digest capture) still
+        // run, so what is under test is unchanged.
+        if (app()->runningUnitTests()) {
+            self::$lastSentAt = microtime(true);
+
+            return true;
+        }
+
         if (self::$lastSentAt !== null) {
             $elapsed = microtime(true) - self::$lastSentAt;
             if ($elapsed < self::MIN_GAP_SECONDS) {
