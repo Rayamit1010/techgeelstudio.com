@@ -47,11 +47,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const saved = localStorage.getItem("tgs_token");
     if (saved) {
-      // Restore presence cookie in case browser cleared it (e.g. private-mode restart)
-      document.cookie = "tgs_auth=1; path=/; SameSite=Lax";
       loadUser(saved).finally(() => setLoading(false));
     } else {
-      document.cookie = "tgs_auth=; path=/; max-age=0; SameSite=Lax";
       setLoading(false);
     }
   }, [loadUser]);
@@ -61,8 +58,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const t = data.token;
     const u = data.user;
     localStorage.setItem("tgs_token", t);
-    // Presence cookie lets Next.js middleware protect /dashboard routes instantly
-    document.cookie = "tgs_auth=1; path=/; SameSite=Lax";
     setToken(t);
     setUser(u);
   };
@@ -76,7 +71,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
     }
     localStorage.removeItem("tgs_token");
-    document.cookie = "tgs_auth=; path=/; max-age=0; SameSite=Lax";
     setToken(null);
     setUser(null);
   };

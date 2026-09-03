@@ -120,6 +120,13 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     localStorage.setItem("dash-theme", theme);
   }, [theme]);
 
+  // The client-side half of the dashboard guard, and the only half that runs in
+  // production — a static export has no middleware. `isAuthenticated` is set
+  // only after /api/auth/me validates the token against the server, so this is
+  // not a cookie-presence check. It is also not the security boundary: every
+  // dashboard route is behind auth:sanctum + EnsureAdmin (backend/routes/api.php),
+  // which is what actually stops an unauthenticated caller. This just keeps a
+  // logged-out visitor from staring at an empty shell.
   useEffect(() => {
     if (!loading && !isAuthenticated) router.push("/login");
   }, [loading, isAuthenticated, router]);
