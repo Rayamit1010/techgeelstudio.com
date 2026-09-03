@@ -5,6 +5,7 @@ import { getCityData, getAllCitySlugs } from "@/lib/location-data";
 import { PROG_SERVICES } from "@/lib/programmatic-data";
 import FAQSection from "@/components/sections/FAQSection";
 import CtaBanner from "@/components/sections/CtaBanner";
+import { jsonLd } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ city: string }>;
@@ -153,19 +154,19 @@ export default async function LocationPage({ params }: Props) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(schema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(serviceSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema) }}
       />
 
       {/* ─── HERO ─────────────────────────────────────────────────────────────── */}

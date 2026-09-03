@@ -5,6 +5,21 @@
 
     RewriteEngine On
 
+    # Never execute anything out of the upload tree. FIRST rule, before the
+    # front controller, so nothing can route around it.
+    #
+    # public/storage is a symlink to storage/app/public, where UploadController
+    # writes user-supplied files. That controller now derives the stored
+    # extension from the file's real MIME type, so it will not write a .php
+    # there — but this is the layer that does not depend on getting that right.
+    # An upload directory the server is willing to execute is one validation
+    # bug away from remote code execution, every time.
+    #
+    # It lives here rather than in storage/app/public/ because
+    # deploy_backend.py skips storage/ entirely (SKIP_DIRS), so a guard placed
+    # there would never reach the server.
+    RewriteRule ^storage/.*\.(php|phtml|phps|phar|php[0-9])$ - [F,L]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
@@ -45,6 +60,7 @@
     Order allow,deny
     Deny from all
 </FilesMatch>
+
 
 # PHP optimizations for Hostinger
 <IfModule mod_php8.c>

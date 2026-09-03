@@ -4,6 +4,7 @@ import Link from "next/link";
 import { getIndustryData, getAllIndustrySlugs } from "@/lib/industry-data";
 import FAQSection from "@/components/sections/FAQSection";
 import CtaBanner from "@/components/sections/CtaBanner";
+import { jsonLd } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -78,8 +79,8 @@ export default async function IndustryPage({ params }: Props) {
   return (
     <>
       {/* Service + BreadcrumbList JSON-LD. FAQPage schema is emitted by <FAQSection> below — not duplicated here. */}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(serviceSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema) }} />
 
       {/* ─── HERO ─────────────────────────────────────────────────────────── */}
       <section style={{ background: "var(--color-bg-dark)", padding: "clamp(80px,12vw,140px) 0 clamp(60px,8vw,100px)", position: "relative", overflow: "hidden" }}>

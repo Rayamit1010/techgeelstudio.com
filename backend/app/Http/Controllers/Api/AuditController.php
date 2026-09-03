@@ -57,11 +57,11 @@ class AuditController extends Controller
     {
         $start = microtime(true);
         for ($hop = 0; $hop <= self::MAX_REDIRECTS; $hop++) {
-            $this->assertSafeUrl($url);
+            $validatedIp = $this->assertSafeUrl($url);
 
             $resp = Http::timeout(self::TIMEOUT)
                 ->withHeaders(['User-Agent' => 'TechGeekStudio-Audit/1.0 (+https://techgeekstudio.com)'])
-                ->withOptions(['allow_redirects' => false, 'stream' => false])
+                ->withOptions($this->pinnedOptions($url, $validatedIp))
                 ->get($url);
 
             $status = $resp->status();
@@ -81,8 +81,52 @@ class AuditController extends Controller
         throw new \RuntimeException('Too many redirects');
     }
 
-    /** Reject anything that isn't http(s) to a public host on a standard port. */
-    private function assertSafeUrl(string $url): void
+    /**
+     * Request options that force the connection to the IP we validated.
+     *
+     * CURLOPT_RESOLVE pre-seeds curl's DNS cache for this host:port, so curl
+     * never performs its own lookup and the rebinding window closes. TLS
+     * verification and SNI still use the hostname from the URL, so pinning
+     * does not weaken certificate checking.
+     *
+     * Degrades honestly: without ext-curl Guzzle falls back to the stream
+     * handler, which ignores curl options. The pre-flight check in
+     * assertSafeUrl() still runs, so behaviour is no worse than before this
+     * was added — it simply is not improved.
+     */
+    private function pinnedOptions(string $url, string $ip): array
+    {
+        $options = ['allow_redirects' => false, 'stream' => false];
+
+        $parsed = parse_url($url);
+        $host   = $parsed['host'] ?? '';
+
+        // A literal-IP URL was validated as itself; there is no name to rebind.
+        if ($host === '' || filter_var($host, FILTER_VALIDATE_IP) || !extension_loaded('curl')) {
+            return $options;
+        }
+
+        // curl wants an IPv6 literal in brackets here.
+        $target = str_contains($ip, ':') ? "[{$ip}]" : $ip;
+        $port   = $this->portFor($parsed);
+
+        $options['curl'] = [CURLOPT_RESOLVE => ["{$host}:{$port}:{$target}"]];
+
+        return $options;
+    }
+
+    /**
+     * Reject anything that isn't http(s) to a public host on a standard port,
+     * and return the exact IP that was validated.
+     *
+     * Returning the IP is the point. Validating the hostname and then handing
+     * the URL to an HTTP client leaves a DNS-rebinding window: the client
+     * resolves the name a SECOND time, and an attacker controlling a
+     * short-TTL record can answer the check with a public address and the
+     * fetch with 127.0.0.1. safeFetch() pins this value so the connection
+     * goes to the address that was actually approved.
+     */
+    private function assertSafeUrl(string $url): string
     {
         $p = parse_url($url);
         if (!$p || empty($p['scheme']) || empty($p['host'])) {
@@ -120,6 +164,16 @@ class AuditController extends Controller
                 throw new SsrfException('That URL points to a private or reserved address, which cannot be audited.');
             }
         }
+
+        // Every address the name resolves to is public, so any of them is a safe
+        // target. Pin the first.
+        return $ips[0];
+    }
+
+    /** Default port for a scheme, since CURLOPT_RESOLVE needs an explicit one. */
+    private function portFor(array $parsed): int
+    {
+        return (int) ($parsed['port'] ?? (strtolower($parsed['scheme']) === 'https' ? 443 : 80));
     }
 
     private function absolutize(string $base, string $location): string

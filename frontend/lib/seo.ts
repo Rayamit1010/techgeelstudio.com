@@ -247,3 +247,32 @@ export function faqSchema(faqs: { question: string; answer: string }[]) {
     })),
   };
 }
+
+/**
+ * Serialise a schema object for `<script type="application/ld+json">`.
+ *
+ * JSON.stringify alone is not enough here, and every JSON-LD block on the site
+ * used it alone. JSON has no reason to escape "<", so an API-sourced string
+ * containing `</script>` closes the tag early and everything after it is parsed
+ * as HTML:
+ *
+ *   faq.answer = "</script><img src=x onerror=alert(1)>"
+ *
+ * That is a stored XSS on a public page, reachable by anything that can write a
+ * blog post, FAQ or portfolio item — including the AI content pipeline.
+ *
+ * Escaping the angle brackets is the standard fix. The output stays valid JSON
+ * and parses to exactly the same value, so consumers — Google's parser included
+ * — see no difference. U+2028/U+2029 go too: they are legal in JSON strings but
+ * were line terminators to older JS parsers, which is the same bug in a
+ * different costume.
+ *
+ * Use this for any schema built from data the codebase did not author.
+ */
+export function jsonLd(schema: unknown): string {
+  return JSON.stringify(schema)
+    .replace(/</g, "\\u003c")
+    .replace(/>/g, "\\u003e")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029");
+}

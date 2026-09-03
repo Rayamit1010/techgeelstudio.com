@@ -3,6 +3,7 @@ import { useReducer, useEffect, useRef, useCallback, useState } from "react";
 import { usePathname } from "next/navigation";
 import { chatbot, leads, type ChatResponse } from "@/lib/api";
 import { trackChatbotLead } from "@/lib/analytics";
+import DOMPurify from "isomorphic-dompurify";
 
 const WA_NUMBER = "919354223369";
 const WA_PREFILL = encodeURIComponent(
@@ -226,16 +227,47 @@ function isLeadTrigger(t: string): boolean {
   return /(quote|pricing|get started|book|call|start|interested|help me|hire|audit|proposal|work with|sign up|contact)/i.test(t);
 }
 
+/**
+ * Turn a chatbot reply into the small subset of HTML the bubble renders.
+ *
+ * `s` is model output. The model is told what to say, not what it is allowed to
+ * emit, and it has just been shown whatever the visitor typed — so this is
+ * untrusted input on a PUBLIC page, not an admin surface. These replacements
+ * build HTML out of it and previously handed the result straight to
+ * dangerouslySetInnerHTML, so a reply containing
+ *
+ *     <img src=x onerror=…>
+ *
+ * executed. Nothing here escapes, and adding escaping before the replacements
+ * would break them (they need the literal * and ` characters), so sanitise the
+ * OUTPUT instead: DOMPurify keeps strong/em/code/br/a and drops scripts and
+ * event handlers.
+ *
+ * ALLOWED_URI_REGEXP additionally holds the two anchor types this function
+ * creates — tel: and mailto: — so a javascript: href cannot arrive by any route.
+ */
 function fmtContent(s: string): string {
   try {
-    return s
+    const html = s
       .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
       .replace(/\*(.*?)\*/g, "<em>$1</em>")
       .replace(/`([^`]+)`/g, "<code>$1</code>")
       .replace(/(\+91[\s\-]?[0-9]{10}|[0-9]{10})/g, '<a href="tel:$1" style="color:#2563EB">$1</a>')
       .replace(/([a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,})/g, '<a href="mailto:$1" style="color:#2563EB">$1</a>')
       .replace(/\n/g, "<br/>");
-  } catch { return s; }
+
+    return DOMPurify.sanitize(html, {
+      ALLOWED_TAGS: ["strong", "em", "code", "br", "a", "span"],
+      ALLOWED_ATTR: ["href", "style", "class"],
+      ALLOWED_URI_REGEXP: /^(?:tel:|mailto:)/i,
+    });
+  } catch {
+    // Never fall back to the raw string — that is the unsanitised path this
+    // function exists to close. Escape it and lose the formatting instead.
+    return s.replace(/[&<>"']/g, ch => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+    })[ch] as string);
+  }
 }
 
 // ─── Component ────────────────────────────────────────────────────────────────

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import BlogClient from "./BlogClient";
 import FAQSection from "@/components/sections/FAQSection";
 import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
+import { jsonLd } from "@/lib/seo";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://techgeekstudio.com";
 const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || SITE_URL;
@@ -62,7 +63,7 @@ export default async function BlogPage() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(collectionSchema) }} />
       <BreadcrumbSchema items={[
         { name: "Home", url: "https://techgeekstudio.com" },
         { name: "Blog", url: "https://techgeekstudio.com/blog" },

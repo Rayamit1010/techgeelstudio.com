@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { marked } from "marked";
 import DOMPurify from "isomorphic-dompurify";
+import { jsonLd } from "@/lib/seo";
 import CtaBanner from "@/components/sections/CtaBanner";
 import { useReadingProgress } from "@/hooks/useScrollAnimation";
 
@@ -295,7 +296,10 @@ function ToolsSection({ tools }: { tools: { name: string; description: string; u
 function FaqSection({ faqs }: { faqs: { question: string; answer: string }[] }) {
   const [openIdx, setOpenIdx] = useState<number | null>(null);
 
-  const schema = JSON.stringify({
+  // jsonLd, not JSON.stringify: these questions and answers come from the API
+  // (and from the AI content pipeline), so an answer containing "</script>"
+  // would otherwise close the tag and turn the rest into live HTML.
+  const schema = jsonLd({
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: faqs.map(f => ({
