@@ -7,10 +7,23 @@
 - **Deploy**: GitHub Actions (push to `main` → auto build + SFTP deploy)
 
 ## Server SSH Access
-- Host: `92.112.189.51:65002` | User: `u604181275` | Pass: `Papaji@8527`
-- Web root: `/home/u604181275/domains/techgeekstudio.com/public_html`
+Credentials are NEVER stored in this repo. Read them from the environment, the same
+way `deploy_ci.py` and `.github/workflows/daily-blog-publish.yml` already do.
+
+- Host / port / user: `SFTP_HOST`, `SFTP_PORT`, `SFTP_USER` (defaults live in `deploy_ci.py`)
+- Password: `SFTP_PASSWORD` — GitHub Actions secret, or a local gitignored file
+  (`deploy_backend.py:_password()` shows the lookup order). Key auth via `SFTP_KEY_PATH`.
+- Web root: `/home/{SFTP_USER}/domains/techgeekstudio.com/public_html`
 - Laravel base: `{web_root}/api`
-- DB: host=`127.0.0.1` db=`u604181275_Techgeekstudio` (capital T) user=same pass=`Techgeekstudio@#2026`
+- DB: host `127.0.0.1`, database `{SFTP_USER}_Techgeekstudio` (capital T), user = same.
+  Password lives only in the server's `api/.env` as `DB_PASSWORD` — never here, and
+  `deploy_backend.py` refuses to upload any environment file.
+
+> ⚠️ The SSH and DB passwords used to be written out in this file, so they are in git
+> history and must be treated as compromised until rotated on the server and in the
+> `SFTP_PASSWORD` GitHub Actions secret. History was deliberately not rewritten —
+> rotation is what makes the leaked values worthless. Do not paste live credentials
+> back into a tracked file; see `.gitignore` for where they belong.
 
 ## Critical Python/SSH Patterns
 - **Always use heredoc**: `python - << 'PYEOF' ... PYEOF` not `python -c "..."` (Windows quote issues)
