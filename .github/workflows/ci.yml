@@ -38,6 +38,11 @@ jobs:
       - name: Lint
         run: npm run lint --if-present
 
+      # Catches a redirect that exists only in next.config.ts — which production,
+      # being a static export, never executes. See scripts/verify-redirects.mjs.
+      - name: Verify production redirects
+        run: node scripts/verify-redirects.mjs
+
       - name: Build (static export)
         run: npm run build
         env:
