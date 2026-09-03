@@ -112,7 +112,7 @@ export const WP_ARCHIVE_REDIRECTS = [
   ["/feed",              "/"],
   ["/feed/",             "/"],
   ["/wp-login.php",      "/"],
-  ["/wp-admin",          "/dashboard"],
+  ["/wp-admin",          "/"],
   ["/xmlrpc.php",        "/"],
   ["/comments/feed",     "/"],
   ["/comments/feed/",    "/"],
@@ -193,8 +193,15 @@ export const PREFIX_RULE_COVERAGE = {
   "/comments/feed/": "^comments/feed/?",
   // Blocked outright by Apache ([F,L]) rather than redirected — a 403 is the
   // stronger answer for an attack path, so this is an upgrade, not a gap.
+  //
+  // /wp-admin was the exception until a review caught it: it was mapped to
+  // /dashboard and exempted here with `null` and the claim that the dashboard
+  // route served it. Nothing served it — there is no /wp-admin route in the
+  // export, and .htaccess had no rule — so the verifier reported a redirect
+  // that had never once fired as covered. That is the exact bug this script
+  // exists to catch, waved through by a hand-written exemption. It is now
+  // refused like its siblings, and every entry below names a real pattern.
   "/wp-login.php": "^wp-login\\.php$",
+  "/wp-admin": "^wp-admin(/.*)?$",
   "/xmlrpc.php": "^xmlrpc\\.php$",
-  // Served by the dashboard route itself; no Apache rule needed.
-  "/wp-admin": null,
 };

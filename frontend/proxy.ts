@@ -75,6 +75,7 @@ export function proxy(request: NextRequest) {
 
   // ── Block common WordPress attack / spam paths ──────────────────────────
   const blockedPaths = [
+    "/wp-admin",
     "/wp-login.php",
     "/wp-cron.php",
     "/xmlrpc.php",

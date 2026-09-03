@@ -52,9 +52,17 @@ DirectoryIndex index.html
   RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
 
   # ── Block WordPress attack paths ─────────────────────────
+  # Must stay ABOVE the trailing-slash canonicaliser further down, or /wp-admin
+  # is rewritten to /wp-admin/ before it ever reaches this rule.
   RewriteRule ^wp-login\.php$  - [F,L]
   RewriteRule ^xmlrpc\.php$    - [F,L]
   RewriteRule ^wp-cron\.php$   - [F,L]
+  # /wp-admin used to be listed as a 301 to /dashboard. It never actually
+  # redirected — no rule was ever written here — and it should not: on a site
+  # that migrated off WordPress this path is scanner traffic, and answering it
+  # with the location of the live admin panel signposts it to every bot that
+  # probes. Refused like its three siblings above.
+  RewriteRule ^wp-admin(/.*)?$ - [F,L]
 
   # ── WordPress legacy slug → Next.js 301 redirects ────────
   RewriteRule ^seo-services/?$               /services/seo/ [R=301,L]

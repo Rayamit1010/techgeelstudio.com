@@ -54,7 +54,12 @@ const htaccess = await readFile(htaccessPath, "utf8");
  */
 function hasRule(source) {
   const explicit = PREFIX_RULE_COVERAGE[source];
-  if (explicit === null) return true;            // covered by a route, not a rule
+  // Every mapping must name a pattern this function can actually look for.
+  // There used to be a `null` value meaning "covered by something other than a
+  // rule, trust me" — its only user was /wp-admin, where the claim was wrong:
+  // no route served it, no rule matched it, and the verifier called a redirect
+  // that had never fired "live". An exemption the checker cannot check is not
+  // an exemption, it is a hole. Removed rather than corrected.
   if (explicit) return htaccess.includes(explicit);
 
   const path = source.replace(/^\//, "");
