@@ -57,8 +57,9 @@ class BacklinkProspectorAgent extends BaseAgent
 
     protected function run(): AgentResult
     {
-        $blind    = $this->reportBlindSpots();
-        $targets  = $this->chooseLinkTargets();
+        $blind     = $this->reportBlindSpots();
+        $targets   = $this->chooseLinkTargets();
+        $discovered = $this->discover();
         $qualified = $this->qualifyPending();
         $verified  = $this->verifyClaimed();
         $lost      = $this->remonitorLive();
@@ -70,16 +71,17 @@ class BacklinkProspectorAgent extends BaseAgent
 
         return AgentResult::success(
             sprintf(
-                '%d link target(s) prioritised, %d prospect(s) qualified, %d link(s) verified, %d lost; %d capability gap(s)',
-                count($targets), $qualified, $verified, $lost, count($blind),
+                '%d target(s) prioritised, %d discovered, %d qualified, %d verified, %d lost; %d capability gap(s)',
+                count($targets), $discovered, $qualified, $verified, $lost, count($blind),
             ),
             [
-                'link_targets'    => $targets,
-                'qualified'       => $qualified,
-                'verified'        => $verified,
-                'lost'            => $lost,
-                'pipeline'        => $pipeline,
-                'unavailable'     => $blind,
+                'link_targets' => $targets,
+                'discovered'   => $discovered,
+                'qualified'    => $qualified,
+                'verified'     => $verified,
+                'lost'         => $lost,
+                'pipeline'     => $pipeline,
+                'unavailable'  => $blind,
             ],
         );
     }
@@ -96,15 +98,161 @@ class BacklinkProspectorAgent extends BaseAgent
         $gaps = [
             'competitor_backlink_gaps' => 'no backlink index available (Ahrefs: insufficient plan; Semrush: out of API units)',
             'own_backlink_profile'     => "Google's Links report is Search Console UI-only, not exposed by the API",
-            'prospect_discovery'       => 'no search API configured (SerpAPI/Serper/Google CSE/Bing/Brave/DataForSEO all absent)',
             'ai_citation_tracking'     => 'no programmatic access to ChatGPT/Perplexity/Gemini answer sources',
         ];
+
+        // Discovery is only blind when no search key is configured. Report the
+        // truth either way rather than carrying a stale warning forever.
+        if (! config('services.serper.key')) {
+            $gaps['prospect_discovery'] = 'no search API configured (set SERPER_API_KEY)';
+        }
 
         foreach ($gaps as $what => $why) {
             $this->warning("UNAVAILABLE {$what}: {$why}");
         }
 
         return $gaps;
+    }
+
+    /**
+     * Find pages that rank for what this business sells and do NOT mention it.
+     *
+     * This is the brief's §5 "missing brand" workflow and it is the highest-value
+     * thing a search index buys: a listicle already ranking on page one for
+     * "best digital marketing agency in delhi" is a page real buyers read, and
+     * absence from it is a concrete, addressable gap — unlike a generic domain
+     * pulled from a link database.
+     *
+     * Recorded as DISCOVERED only. Nothing here decides the page is worth
+     * outreach; qualifyPending() fetches and scores it on the next pass, and a
+     * human approves before anyone is contacted.
+     */
+    private function discover(): int
+    {
+        $key = (string) config('services.serper.key');
+
+        if ($key === '') {
+            return 0;
+        }
+
+        $queries = $this->discoveryQueries();
+        $found = 0;
+        $spent = 0;
+
+        foreach ($queries as $q) {
+            try {
+                $res = Http::timeout(30)
+                    ->withHeaders(['X-API-KEY' => $key, 'Content-Type' => 'application/json'])
+                    ->post(config('services.serper.endpoint'), [
+                        'q'   => $q,
+                        'gl'  => config('services.serper.gl'),
+                        'hl'  => config('services.serper.hl'),
+                        'num' => 10,
+                    ]);
+            } catch (\Throwable $e) {
+                $this->warning("search failed for \"{$q}\": " . mb_substr($e->getMessage(), 0, 90));
+                continue;
+            }
+
+            $spent++;
+
+            if (! $res->successful()) {
+                $this->warning("search HTTP {$res->status()} for \"{$q}\"");
+                continue;
+            }
+
+            $body = $res->json();
+
+            // Already ranking here? Then this is not a missing-brand gap.
+            if (stripos(json_encode($body), self::SITE) !== false) {
+                $this->info("already present in SERP for \"{$q}\" — not an opportunity");
+                continue;
+            }
+
+            foreach (($body['organic'] ?? []) as $o) {
+                $url  = $o['link'] ?? '';
+                $host = parse_url($url, PHP_URL_HOST) ?: '';
+
+                if (! $host || $this->isExcluded($host)) {
+                    continue;
+                }
+
+                $type = $this->classify($o['title'] ?? '', $o['snippet'] ?? '');
+
+                // Only rank-and-file listicles/resources are addressable. A
+                // competitor's own homepage is not an opportunity, it is a
+                // competitor — recording it would just pad the pipeline.
+                if ($type === null) {
+                    continue;
+                }
+
+                LinkOpportunity::record([
+                    'domain'           => $host,
+                    'source_url'       => $url,
+                    'target_url'       => 'https://' . self::SITE . '/',
+                    'opportunity_type' => $type,
+                    'status'           => 'DISCOVERED',
+                    'notes'            => 'found ranking for "' . $q . '" without mentioning the brand',
+                ]);
+
+                $found++;
+            }
+        }
+
+        $this->info("discovery: {$spent} search(es) spent, {$found} missing-brand page(s) recorded");
+
+        return $found;
+    }
+
+    /**
+     * The queries worth spending a search credit on.
+     *
+     * Grounded in what the business actually sells and where it is — not a
+     * generated list of head terms. Kept small deliberately: the free tier is
+     * 2,500/month and this runs daily, so ~8 a day leaves ample headroom.
+     */
+    private function discoveryQueries(): array
+    {
+        $city = 'delhi';
+
+        return [
+            "best digital marketing agency in {$city}",
+            "top seo companies in {$city}",
+            "best web design company in {$city}",
+            "top ppc agencies in india",
+            "best shopify development agency india",
+            "best content marketing agency india",
+            "top social media marketing agency in {$city}",
+            "affordable digital marketing agency for small business india",
+        ];
+    }
+
+    /** Only listicles and resource pages are addressable; everything else is noise. */
+    private function classify(string $title, string $snippet): ?string
+    {
+        $t = mb_strtolower($title . ' ' . $snippet);
+
+        if (preg_match('/\b(top|best)\s*\d+|\b\d+\s+(best|top)\b/', $t)) return 'EXPERT_ROUNDUP';
+        if (preg_match('/\b(top|best)\b.*\b(agencies|companies|firms|services)\b/', $t)) return 'EXPERT_ROUNDUP';
+        if (preg_match('/\b(directory|listing|resources|list of)\b/', $t)) return 'RESOURCE_PAGE';
+
+        return null;
+    }
+
+    /** Platforms that cannot be earned editorially, and our own domain. */
+    private function isExcluded(string $host): bool
+    {
+        $h = mb_strtolower($host);
+
+        if (str_contains($h, self::SITE)) return true;
+
+        foreach (['google.', 'facebook.', 'instagram.', 'linkedin.', 'youtube.', 'twitter.',
+                  'x.com', 'pinterest.', 'reddit.com', 'quora.com', 'wikipedia.org',
+                  'indeed.', 'glassdoor.', 'justdial.', 'sulekha.'] as $bad) {
+            if (str_contains($h, $bad)) return true;
+        }
+
+        return false;
     }
 
     /**
@@ -258,6 +406,12 @@ class BacklinkProspectorAgent extends BaseAgent
         // Feasibility (5) — is there a stated way in?
         $breakdown['feasibility'] = preg_match('/(write for us|contribute|guest post|submit|editorial guidelines|contact)/i', $html) ? 5 : 2;
 
+        // Sum the components explicitly. Summing "every int in the array" also
+        // swallowed the _max_measurable marker below and inflated every score
+        // by exactly 70 — scores came out as 131/70.
+        $score = $breakdown['relevance'] + $breakdown['editorial'] + $breakdown['topical']
+               + $breakdown['referral'] + $breakdown['feasibility'];
+
         // Not measurable without a backlink index — recorded, never invented.
         $breakdown['_unavailable'] = [
             'domain_authority' => 'needs a backlink index (20 pts not awarded)',
@@ -266,16 +420,26 @@ class BacklinkProspectorAgent extends BaseAgent
         ];
         $breakdown['_max_measurable'] = 70;
 
-        $score = array_sum(array_filter($breakdown, 'is_int'));
-
         // Hard rejections (brief §7) — these override the score entirely.
+        //
+        // Matched against the domain and <title>, not the whole page. A bare
+        // body-text match rejected agencies.semrush.com — an agency directory
+        // that lists firms SERVING gambling clients — as a casino site. What a
+        // page is about lives in its title and host, not in every word on it.
         $reject = null;
-        foreach (['casino', 'porn', 'viagra', 'payday loan', 'escort', 'replica watch'] as $bad) {
-            if (str_contains($text, $bad)) { $reject = "spam vertical detected: {$bad}"; break; }
+        $title = preg_match('/<title[^>]*>(.*?)<\/title>/is', $html, $tm) ? mb_strtolower($tm[1]) : '';
+        $where = $title . ' ' . mb_strtolower((string) parse_url($opp->source_url, PHP_URL_HOST));
+
+        foreach (['casino', 'porn', 'viagra', 'payday loan', 'escort', 'replica watch', 'betting'] as $bad) {
+            // In the title/host, or saturating the body — one passing mention is neither.
+            if (str_contains($where, $bad) || substr_count($text, $bad) >= 8) {
+                $reject = "spam vertical: '{$bad}'" . (str_contains($where, $bad) ? ' in title/host' : ' saturates the page');
+                break;
+            }
         }
-        if (! $reject && $out > 400)                 $reject = "link farm signal: {$out} outbound links";
+        if (! $reject && $out > 400)                    $reject = "link farm signal: {$out} outbound links";
         if (! $reject && $breakdown['relevance'] === 0) $reject = 'no topical overlap with the business';
-        if (! $reject && $score < self::REJECT_BELOW)   $reject = "below the {$score}/70 quality floor";
+        if (! $reject && $score < self::REJECT_BELOW)   $reject = "below the quality floor ({$score}/70)";
 
         return [$score, $breakdown, $reject];
     }

@@ -110,6 +110,22 @@ return [
         'key' => env('PAGESPEED_API_KEY'),
     ],
 
+    // Serper — Google SERP results. The discovery surface for off-page SEO:
+    // backlink_prospector can qualify and verify prospects on its own, but it
+    // cannot FIND them without a search index. 2,500 queries/month free.
+    // Must be read via config('services.serper.key'), never env() — env()
+    // returns null once the config cache is built, which is how this looked
+    // like an unset key on the first attempt despite being present in both
+    // env files.
+    'serper' => [
+        'key'      => env('SERPER_API_KEY'),
+        'endpoint' => env('SERPER_ENDPOINT', 'https://google.serper.dev/search'),
+        // India-first business; SERPs are location-sensitive and a US-default
+        // result set would misrepresent who actually competes here.
+        'gl'       => env('SERPER_COUNTRY', 'in'),
+        'hl'       => env('SERPER_LANG', 'en'),
+    ],
+
     'dataforseo' => [
         'login'    => env('DATAFORSEO_LOGIN'),
         'password' => env('DATAFORSEO_PASSWORD'),
