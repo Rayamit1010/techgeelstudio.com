@@ -339,14 +339,21 @@ class BacklinkProspectorAgent extends BaseAgent
      */
     private function classify(string $title, string $snippet, string $url = ''): ?string
     {
-        $t = mb_strtolower($title . ' ' . $snippet);
         $path = trim((string) parse_url($url, PHP_URL_PATH), '/');
 
-        // A bare domain, or a one-segment marketing page, is somebody's own
-        // site — never a roundup, whatever the title claims.
+        // A bare domain is somebody's own front page — never a roundup,
+        // whatever its title claims. Depth beyond that proves nothing: real
+        // listicles are published at one-segment paths all the time.
         if ($path === '' || $path === 'index.html' || $path === 'home') {
             return null;
         }
+
+        // Match the TITLE only. Matching title+snippet classified
+        // webhopers.com/seo-services-delhi — an agency's own service page — as
+        // a listicle, because Serper's snippet quoted a "top 10" phrase from
+        // elsewhere on the page. A page that really is a roundup says so in
+        // its title; a snippet is just whatever text surrounded the keyword.
+        $t = mb_strtolower($title);
 
         if (preg_match('/\b(top|best)\s*\d+|\b\d+\s+(best|top)\b/', $t)) return 'EXPERT_ROUNDUP';
         if (preg_match('/\b(top|best)\b.*\b(agencies|companies|firms|services)\b/', $t)) return 'EXPERT_ROUNDUP';
