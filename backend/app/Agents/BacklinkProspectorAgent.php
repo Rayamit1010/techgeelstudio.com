@@ -625,9 +625,20 @@ class BacklinkProspectorAgent extends BaseAgent
     {
         $base = parse_url($sourceUrl, PHP_URL_SCHEME) . '://' . parse_url($sourceUrl, PHP_URL_HOST);
 
-        // 1. A stated way to contribute is the strongest signal there is.
-        if (preg_match('/<a\s[^>]*href="([^"]+)"[^>]*>\s*[^<]{0,60}(write for us|contribute|guest post|submit (?:an? )?(?:article|post|guest)|editorial guidelines)[^<]{0,40}<\/a>/i', $html, $m)) {
-            return [$this->absolute($m[1], $base), 'SUBMISSION_PAGE'];
+        // 1. A stated way to CONTRIBUTE is the strongest signal there is — but
+        //    "guest post" alone is not that signal. Half the SEO industry sells
+        //    guest posting, and a page titled "Best Guest Posting Services in
+        //    India" is a vendor selling links, not a publication inviting
+        //    writers. Matching the bare phrase surfaced two such vendors as
+        //    top prospects; acting on them would have meant buying links,
+        //    which §23 forbids outright.
+        //
+        //    So: require phrasing that only an inviting publication uses, and
+        //    reject anything that reads like a price list.
+        if (preg_match('/<a\s[^>]*href="([^"]+)"[^>]*>\s*[^<]{0,60}(write for us|become a contributor|submit (?:an? )?(?:article|post|story|guest post)|editorial guidelines|contributor guidelines)[^<]{0,40}<\/a>/i', $html, $m)) {
+            if (! $this->sellsLinks($html)) {
+                return [$this->absolute($m[1], $base), 'SUBMISSION_PAGE'];
+            }
         }
 
         // 2. Role-based addresses only.
@@ -655,6 +666,34 @@ class BacklinkProspectorAgent extends BaseAgent
         }
 
         return [null, null];
+    }
+
+    /**
+     * Does this page SELL link placements rather than invite contributions?
+     *
+     * The distinction is the whole ballgame. An editorial placement earned by
+     * writing something useful is the asset; a paid one from a vendor is a link
+     * scheme (§23) and a liability. Both describe themselves with the words
+     * "guest post", so the tell is commercial framing around it — pricing,
+     * packages, "buy", "order", DA-tier menus.
+     */
+    private function sellsLinks(string $html): bool
+    {
+        $t = mb_strtolower(strip_tags($html));
+        $title = preg_match('/<title[^>]*>(.*?)<\/title>/is', $html, $m) ? mb_strtolower($m[1]) : '';
+
+        // A title that advertises the service settles it on its own.
+        if (preg_match('/(guest post|link build|blogger outreach)[a-z ]*(service|packages?|agency)/i', $title)) {
+            return true;
+        }
+
+        $signals = 0;
+        foreach (['buy guest post', 'guest post service', 'paid guest', 'per post', 'packages',
+                  'pricing', 'order now', 'da 50', 'da 40', 'price list'] as $s) {
+            if (str_contains($t, $s)) $signals++;
+        }
+
+        return $signals >= 2;
     }
 
     /** True only for hrefs that address a page, not a protocol handler. */
