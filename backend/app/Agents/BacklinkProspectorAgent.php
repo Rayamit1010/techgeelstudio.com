@@ -61,6 +61,7 @@ class BacklinkProspectorAgent extends BaseAgent
         $imported   = $this->importOwnBacklinks();
         $discovered = $this->discover();
         $qualified = $this->qualifyPending();
+        $outreach   = $this->findOutreachPaths();
         $verified  = $this->verifyClaimed();
         $lost      = $this->remonitorLive();
 
@@ -71,14 +72,15 @@ class BacklinkProspectorAgent extends BaseAgent
 
         return AgentResult::success(
             sprintf(
-                '%d target(s), %d existing link(s) imported, %d discovered, %d qualified, %d verified, %d lost; %d gap(s)',
-                count($targets), $imported, $discovered, $qualified, $verified, $lost, count($blind),
+                '%d target(s), %d imported, %d discovered, %d qualified, %d outreach-ready, %d verified, %d lost; %d gap(s)',
+                count($targets), $imported, $discovered, $qualified, $outreach, $verified, $lost, count($blind),
             ),
             [
                 'link_targets' => $targets,
                 'imported'     => $imported,
                 'discovered'   => $discovered,
                 'qualified'    => $qualified,
+                'outreach_ready' => $outreach,
                 'verified'     => $verified,
                 'lost'         => $lost,
                 'pipeline'     => $pipeline,
@@ -549,6 +551,150 @@ class BacklinkProspectorAgent extends BaseAgent
         if (preg_match('/<a\s[^>]*href="https?:\/\//i', $html)) return 'UNKNOWN';
 
         return 'UNKNOWN';
+    }
+
+    /**
+     * Find a legitimate way to contact each qualified prospect (brief §10).
+     *
+     * Without this the pipeline stops at "this page is worth a link" and a
+     * human still has to open every one to find out who to write to — which is
+     * most of the actual work.
+     *
+     * Deliberately narrow about what counts as a contact. §10 forbids scraping
+     * or exposing private personal information, so this only records:
+     *   - a submission or editorial-guidelines page ("write for us");
+     *   - a generic contact page;
+     *   - role-based addresses (editor@, info@, hello@) — never a personal one.
+     * A named individual's address is skipped even when it is sitting in the
+     * page source, because "publicly visible" and "fair to harvest" are not
+     * the same thing.
+     *
+     * Moves QUALIFIED -> OUTREACH_READY. It does NOT contact anyone: §24 keeps
+     * cold outreach behind human approval and the agent holds no mail
+     * permission, so this prepares and stops.
+     */
+    private function findOutreachPaths(): int
+    {
+        $ready = LinkOpportunity::where('status', 'QUALIFIED')
+            ->whereNull('contact')
+            ->orderByDesc('quality_score')
+            ->limit(self::MAX_QUALIFY)
+            ->get();
+
+        $found = 0;
+
+        foreach ($ready as $opp) {
+            $html = $this->fetch($opp->source_url);
+
+            if ($html === null) {
+                $opp->update(['last_checked_at' => now()]);
+                continue;
+            }
+
+            [$contact, $method] = $this->extractContact($html, $opp->source_url);
+
+            if (! $contact) {
+                $opp->update([
+                    'last_checked_at' => now(),
+                    'notes' => trim(($opp->notes ?? '') . "\nno public contact path found on the page"),
+                ]);
+                continue;
+            }
+
+            $opp->update([
+                'contact'           => mb_substr($contact, 0, 190),
+                'contact_method'    => $method,
+                'anchor_suggestion' => $this->suggestAnchor(),
+                'status'            => 'OUTREACH_READY',
+                'last_checked_at'   => now(),
+            ]);
+
+            $this->info("outreach path for {$opp->domain}: {$method} — {$contact}");
+            $found++;
+        }
+
+        if ($ready->isEmpty()) {
+            $this->info('No qualified prospects awaiting a contact path.');
+        }
+
+        return $found;
+    }
+
+    /** Submission page > contact page > role address. Never a personal address. */
+    private function extractContact(string $html, string $sourceUrl): array
+    {
+        $base = parse_url($sourceUrl, PHP_URL_SCHEME) . '://' . parse_url($sourceUrl, PHP_URL_HOST);
+
+        // 1. A stated way to contribute is the strongest signal there is.
+        if (preg_match('/<a\s[^>]*href="([^"]+)"[^>]*>\s*[^<]{0,60}(write for us|contribute|guest post|submit (?:an? )?(?:article|post|guest)|editorial guidelines)[^<]{0,40}<\/a>/i', $html, $m)) {
+            return [$this->absolute($m[1], $base), 'SUBMISSION_PAGE'];
+        }
+
+        // 2. Role-based addresses only.
+        if (preg_match_all('/mailto:([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})/i', $html, $mm)) {
+            foreach (array_unique($mm[1]) as $email) {
+                $local = mb_strtolower(explode('@', $email)[0]);
+                foreach (['editor', 'editorial', 'info', 'hello', 'contact', 'press', 'media', 'marketing', 'admin'] as $role) {
+                    if (str_starts_with($local, $role)) {
+                        return [$email, 'ROLE_EMAIL'];
+                    }
+                }
+            }
+        }
+
+        // 3. A plain contact page. Must be an actual page link — "contact"
+        //    also appears inside tel: and mailto: hrefs, and glueing one of
+        //    those onto the base produced a malformed
+        //    "https://site.com/tel:contact@site.com".
+        if (preg_match_all('/<a\s[^>]*href="([^"]*contact[^"]*)"/i', $html, $mm)) {
+            foreach ($mm[1] as $href) {
+                if ($this->isPageHref($href)) {
+                    return [$this->absolute($href, $base), 'CONTACT_PAGE'];
+                }
+            }
+        }
+
+        return [null, null];
+    }
+
+    /** True only for hrefs that address a page, not a protocol handler. */
+    private function isPageHref(string $href): bool
+    {
+        $h = mb_strtolower(trim($href));
+
+        if ($h === '' || str_starts_with($h, '#')) {
+            return false;
+        }
+
+        foreach (['tel:', 'mailto:', 'javascript:', 'sms:', 'whatsapp:', 'data:'] as $scheme) {
+            if (str_starts_with($h, $scheme)) {
+                return false;
+            }
+        }
+
+        // A scheme-bearing href must be http(s); a relative one is fine.
+        return ! preg_match('/^[a-z][a-z0-9+.-]*:/', $h) || str_starts_with($h, 'http');
+    }
+
+    private function absolute(string $href, string $base): string
+    {
+        if (str_starts_with($href, 'http')) return $href;
+        if (str_starts_with($href, '//'))   return 'https:' . $href;
+
+        return rtrim($base, '/') . '/' . ltrim($href, '/');
+    }
+
+    /**
+     * Anchor suggestion (brief §9).
+     *
+     * Brand and natural phrases only. These are listicle placements where an
+     * exact-match commercial anchor would look bought, and the site's anchor
+     * profile is nearly empty — the first anchors set the pattern, so they
+     * should look like the ones a real editor would write.
+     */
+    private function suggestAnchor(): string
+    {
+        return 'TechGeekStudio (brand) — or a natural phrase such as "a Delhi-based digital marketing agency". Avoid exact-match commercial anchors.';
     }
 
     /**
