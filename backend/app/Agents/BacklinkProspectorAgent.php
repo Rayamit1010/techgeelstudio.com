@@ -277,7 +277,7 @@ class BacklinkProspectorAgent extends BaseAgent
                     continue;
                 }
 
-                $type = $this->classify($o['title'] ?? '', $o['snippet'] ?? '');
+                $type = $this->classify($o['title'] ?? '', $o['snippet'] ?? '', $url);
 
                 // Only rank-and-file listicles/resources are addressable. A
                 // competitor's own homepage is not an opportunity, it is a
@@ -327,10 +327,26 @@ class BacklinkProspectorAgent extends BaseAgent
         ];
     }
 
-    /** Only listicles and resource pages are addressable; everything else is noise. */
-    private function classify(string $title, string $snippet): ?string
+    /**
+     * Only listicles and resource pages are addressable; everything else is noise.
+     *
+     * The URL matters as much as the title. Every agency's homepage is titled
+     * something like "Inklik: Best Digital Marketing Agency in Delhi", which
+     * matches the same words a genuine roundup uses — and a homepage is not a
+     * list you can be added to, it is a competitor. Scoring one as the top
+     * opportunity is worse than finding nothing, because it sends a human off
+     * to write an email with no possible ask.
+     */
+    private function classify(string $title, string $snippet, string $url = ''): ?string
     {
         $t = mb_strtolower($title . ' ' . $snippet);
+        $path = trim((string) parse_url($url, PHP_URL_PATH), '/');
+
+        // A bare domain, or a one-segment marketing page, is somebody's own
+        // site — never a roundup, whatever the title claims.
+        if ($path === '' || $path === 'index.html' || $path === 'home') {
+            return null;
+        }
 
         if (preg_match('/\b(top|best)\s*\d+|\b\d+\s+(best|top)\b/', $t)) return 'EXPERT_ROUNDUP';
         if (preg_match('/\b(top|best)\b.*\b(agencies|companies|firms|services)\b/', $t)) return 'EXPERT_ROUNDUP';
