@@ -13,30 +13,29 @@ use Illuminate\Support\Facades\Http;
  * none editorial, against 291 queries sitting at an average position of 74.
  * Content volume cannot fix that; referring domains can.
  *
- * ── What this agent deliberately does NOT do ─────────────────────────────────
- * It does not discover prospects. Discovery needs a search index, and this
- * server has no search API of any kind — checked: SerpAPI, Serper, Google CSE,
- * Bing, Brave, DataForSEO, Ahrefs, Semrush, Moz are all absent. The Ahrefs
- * account answers "Insufficient plan" and Semrush "not enough API units", so
- * competitor backlink gaps (brief §6A/§18) have no source either. Google's own
- * Links report is Search Console UI-only and absent from the API, so the agent
- * cannot read the site's current backlink profile.
+ * ── What it does, all on evidence ────────────────────────────────────────────
+ *   - chooses which URLs deserve links, from real Search Console positions
+ *     (pages at 5-30, where a referring domain actually converts);
+ *   - imports the site's existing inbound links from Bing Webmaster Tools —
+ *     the only free source, since Google's Links report is UI-only and has no
+ *     API endpoint at all;
+ *   - discovers prospects via Serper: pages ranking for a query this business
+ *     should win that do NOT mention the brand (the brief's §5 workflow);
+ *   - qualifies and scores them by fetching and reading the page;
+ *   - verifies claimed links by finding the anchor — never from a claim;
+ *   - re-checks live links weekly and reports losses.
  *
- * A link-building agent that cannot search could easily be written to *look*
- * busy — inventing plausible prospect domains costs nothing and is impossible
- * to distinguish from research at a glance. That is precisely the fabrication
- * the brief forbids, and it would poison the pipeline with domains nobody ever
- * verified. So this agent reports its blind spots on every run, as findings,
- * and works only the parts it can actually evidence:
+ * ── What it still cannot see ─────────────────────────────────────────────────
+ * Competitor backlink gaps (§6A/§18) need a backlink index: Ahrefs answers
+ * "Insufficient plan", Semrush "not enough API units". AI citation tracking
+ * (§4/§15) has no programmatic source. Both are reported as warnings on EVERY
+ * run rather than passing silently.
  *
- *   - choosing which URLs deserve links, from real Search Console positions;
- *   - qualifying and scoring prospects that have been entered into the
- *     pipeline, by fetching and reading them;
- *   - verifying claimed links by fetching the page and finding the anchor;
- *   - re-checking live links and reporting losses.
- *
- * Feed it prospects (owner, or an in-session research pass) and it maintains
- * them. Fund a search API and discovery can be added behind the same pipeline.
+ * That reporting is the point. A link-building agent is trivially easy to
+ * write so it merely LOOKS busy — inventing plausible prospect domains costs
+ * nothing and reads exactly like research, while poisoning the pipeline with
+ * domains nobody ever verified. Each capability is therefore gated on its key
+ * actually being configured, and says so when it is not.
  */
 class BacklinkProspectorAgent extends BaseAgent
 {
@@ -59,6 +58,7 @@ class BacklinkProspectorAgent extends BaseAgent
     {
         $blind     = $this->reportBlindSpots();
         $targets   = $this->chooseLinkTargets();
+        $imported   = $this->importOwnBacklinks();
         $discovered = $this->discover();
         $qualified = $this->qualifyPending();
         $verified  = $this->verifyClaimed();
@@ -71,11 +71,12 @@ class BacklinkProspectorAgent extends BaseAgent
 
         return AgentResult::success(
             sprintf(
-                '%d target(s) prioritised, %d discovered, %d qualified, %d verified, %d lost; %d capability gap(s)',
-                count($targets), $discovered, $qualified, $verified, $lost, count($blind),
+                '%d target(s), %d existing link(s) imported, %d discovered, %d qualified, %d verified, %d lost; %d gap(s)',
+                count($targets), $imported, $discovered, $qualified, $verified, $lost, count($blind),
             ),
             [
                 'link_targets' => $targets,
+                'imported'     => $imported,
                 'discovered'   => $discovered,
                 'qualified'    => $qualified,
                 'verified'     => $verified,
@@ -97,7 +98,6 @@ class BacklinkProspectorAgent extends BaseAgent
     {
         $gaps = [
             'competitor_backlink_gaps' => 'no backlink index available (Ahrefs: insufficient plan; Semrush: out of API units)',
-            'own_backlink_profile'     => "Google's Links report is Search Console UI-only, not exposed by the API",
             'ai_citation_tracking'     => 'no programmatic access to ChatGPT/Perplexity/Gemini answer sources',
         ];
 
@@ -107,11 +107,109 @@ class BacklinkProspectorAgent extends BaseAgent
             $gaps['prospect_discovery'] = 'no search API configured (set SERPER_API_KEY)';
         }
 
+        // Google exposes no links API at all; Bing does, free. Without it the
+        // site's own backlink profile stays unreadable.
+        if (! config('services.bing.key')) {
+            $gaps['own_backlink_profile'] = 'Google exposes no links API; set BING_WEBMASTER_API_KEY for the free equivalent';
+        }
+
         foreach ($gaps as $what => $why) {
             $this->warning("UNAVAILABLE {$what}: {$why}");
         }
 
         return $gaps;
+    }
+
+    /**
+     * Read the site's OWN inbound links from Bing Webmaster Tools.
+     *
+     * This is the baseline the whole off-page effort is measured against, and
+     * Google will not give it: the Search Console API has no links endpoint at
+     * all, so before this the site's real backlink profile was invisible to
+     * every agent. Bing's is free and returns referring page, target and anchor.
+     *
+     * Recorded straight to MONITORING with link_acquired set, because these are
+     * links that demonstrably exist — Bing observed them. That is evidence, not
+     * a claim, which is the distinction §14 turns on. remonitorLive() re-checks
+     * them by fetch afterwards and will mark any that have since gone.
+     *
+     * Caveat worth keeping in mind when reading the numbers: this is Bing's
+     * crawl, not Google's. Good proxy, not a mirror.
+     */
+    private function importOwnBacklinks(): int
+    {
+        $key = (string) config('services.bing.key');
+
+        if ($key === '') {
+            return 0;
+        }
+
+        $site = (string) config('services.bing.site');
+
+        try {
+            $res = Http::timeout(45)->acceptJson()->get(
+                rtrim((string) config('services.bing.endpoint'), '/') . '/GetUrlLinks',
+                ['apikey' => $key, 'siteUrl' => $site, 'link' => $site, 'page' => 0],
+            );
+        } catch (\Throwable $e) {
+            $this->warning('Bing Webmaster unreachable: ' . mb_substr($e->getMessage(), 0, 110));
+
+            return 0;
+        }
+
+        if (! $res->successful()) {
+            $this->error('Bing Webmaster API error ' . $res->status() . ': ' . mb_substr($res->body(), 0, 140));
+
+            return 0;
+        }
+
+        // Bing wraps results in {"d": {"Links": [...]}} or {"d": [...]}
+        $d = $res->json('d');
+        $links = $d['Links'] ?? (is_array($d) ? $d : []);
+
+        if (! $links) {
+            $this->info('Bing Webmaster returned no inbound links yet — data can take a day to populate after import.');
+
+            return 0;
+        }
+
+        $seen = 0;
+
+        foreach ($links as $l) {
+            $from = $l['Url'] ?? $l['SourceUrl'] ?? null;
+
+            if (! $from) {
+                continue;
+            }
+
+            $host = parse_url($from, PHP_URL_HOST) ?: '';
+
+            if (! $host || $this->isExcluded($host)) {
+                continue;
+            }
+
+            LinkOpportunity::record([
+                'domain'           => $host,
+                'source_url'       => $from,
+                'target_url'       => $l['TargetUrl'] ?? $site,
+                'opportunity_type' => 'EDITORIAL',
+                'status'           => 'MONITORING',
+                'link_url'         => $from,
+                'observed_anchor'  => mb_substr((string) ($l['AnchorText'] ?? ''), 0, 190),
+                'notes'            => 'existing inbound link, observed by Bing Webmaster Tools',
+            ]);
+
+            // record() deliberately will not set acquisition flags; this link is
+            // evidenced by Bing, so mark it and let the fetch re-check confirm.
+            LinkOpportunity::where('dedup_hash', LinkOpportunity::hashFor($host, $from, $l['TargetUrl'] ?? $site))
+                ->update(['link_acquired' => true, 'link_verified_at' => now()]);
+
+            $seen++;
+        }
+
+        $this->info("Bing Webmaster: {$seen} existing inbound link(s) imported as the baseline");
+
+        return $seen;
     }
 
     /**

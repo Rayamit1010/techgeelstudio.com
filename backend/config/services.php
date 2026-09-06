@@ -117,6 +117,19 @@ return [
     // returns null once the config cache is built, which is how this looked
     // like an unset key on the first attempt despite being present in both
     // env files.
+    // Bing Webmaster Tools — the only free source for this site's own inbound
+    // links. Google's Search Console exposes its Links report in the UI only,
+    // never through the API, so without this the site's actual backlink
+    // profile is unreadable programmatically.
+    //
+    // Bing's index is not Google's; treat it as a strong proxy, not a mirror.
+    'bing' => [
+        'key'      => env('BING_WEBMASTER_API_KEY'),
+        'endpoint' => env('BING_WEBMASTER_ENDPOINT', 'https://ssl.bing.com/webmaster/api.svc/json'),
+        // Bing wants the site exactly as verified there, including scheme.
+        'site'     => env('BING_WEBMASTER_SITE', 'https://techgeekstudio.com'),
+    ],
+
     'serper' => [
         'key'      => env('SERPER_API_KEY'),
         'endpoint' => env('SERPER_ENDPOINT', 'https://google.serper.dev/search'),
