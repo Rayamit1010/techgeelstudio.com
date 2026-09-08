@@ -7,7 +7,7 @@
 - **Deploy**: GitHub Actions (push to `main` → auto build + SFTP deploy)
 
 ## Server SSH Access
-- Host: `92.112.189.51:65002` | User: `u604181275` | Pass: `Papaji@8527`
+- Host: `92.112.189.51:65002` | User: `u604181275` | Pass: **not stored here** — read from `.deploy-credentials` (gitignored) or the `SFTP_PASSWORD` env var. `deploy_backend.py` prefers the SSH key at `.deploy-key/gh-deploy-key`. NOTE: this line used to hold the password in plaintext; it is still in git history (commit 10a9ddd), so the credential should be rotated.
 - Web root: `/home/u604181275/domains/techgeekstudio.com/public_html`
 - Laravel base: `{web_root}/api`
 - DB: host=`127.0.0.1` db=`u604181275_Techgeekstudio` (capital T) user=same pass=`Techgeekstudio@#2026`
@@ -26,15 +26,14 @@
 - Deploy script auto-cleans orphaned blog HTML dirs after each build (in `deploy_ci.py`)
 
 ## Email Configuration
-- Mailer: SMTP `smtp.hostinger.com` port **587** TLS (NOT 465/SSL — that fails auth)
+- Mailer: SMTP `smtp.hostinger.com`. **Both 465 (SSL) and 587 (TLS) authenticate** — verified 2026-09-06. The old "465 fails auth" note was wrong: the 535s came from a stale MAIL_PASSWORD in `.env.production` shadowing the working one in `.env`, not from the port.
 - Admin: `hello@techgeekstudio.com` | CC: `rayamit1010@gmail.com`
 - DKIM: keys at `storage/dkim/private.pem`, listener at `app/Listeners/DkimSigningListener.php`
 - DKIM DNS record: ADDED ✅ — propagated on Google/Cloudflare/Hostinger DNS (June 2026)
 
 ## Known Bugs Fixed This Session
 - `FreeAuditClient.tsx` was posting to `/api/contact` (404) → fixed to `/api/leads`
-- `ContactClient.tsx` had location "Bengaluru" → fixed to "Mumbai" (matches schema)
-- `Footer.tsx` had location "Bengaluru" → fixed to "Mumbai"
+- `ContactClient.tsx` / `Footer.tsx` location — **the real address is DELHI** (E-23, Harijan Basti, Delhi 110096), corrected sitewide in 240a485. This file previously said Mumbai; that was wrong. Do not reintroduce it.
 - Blog race condition (duplicates): Cache::lock + withoutOverlapping in SeoAutopilot
 - Storage symlink was missing → created `api/public/storage → api/storage/app/public`
 - Mobile: duplicate WhatsApp widget → WhatsAppButton hidden on ≤960px (ChatWidget has its own)
