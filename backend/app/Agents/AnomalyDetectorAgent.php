@@ -129,6 +129,36 @@ class AnomalyDetectorAgent extends BaseAgent
             );
         }
 
+        // Don't re-send an alert the owner has already seen.
+        //
+        // This agent runs every 6h and re-alerted on an unchanged condition
+        // every time — four identical "critical" emails a day. An alert that
+        // arrives on a schedule regardless of whether anything changed teaches
+        // the reader to ignore it, which costs more than sending nothing.
+        // Fingerprint the *shape* of the anomaly set (metric + direction), not
+        // the exact percentage, so ordinary drift doesn't count as new.
+        $cooldownHours = (int) $this->cfg('realert_cooldown_hours', 24);
+        $shape = array_map(fn ($a) => $a['metric'] . ':' . $a['type'], $anomalies);
+        sort($shape);
+        $fingerprint = md5(implode('|', $shape));
+
+        $lastPrint = $this->cfg('last_alert_fingerprint');
+        $lastAt    = $this->cfg('last_alert_at');
+        $withinCooldown = $lastAt && now()->diffInHours(\Carbon\Carbon::parse($lastAt), true) < $cooldownHours;
+
+        if ($fingerprint === $lastPrint && $withinCooldown) {
+            $this->info(sprintf(
+                'Same %d anomaly(s) as the last alert %s — suppressed, %dh cooldown',
+                count($anomalies), $lastAt, $cooldownHours
+            ));
+
+            return AgentResult::success(
+                sprintf('%d ongoing anomaly(s); alert suppressed (unchanged within %dh cooldown)',
+                    count($anomalies), $cooldownHours),
+                array_merge($metrics, ['anomalies' => count($anomalies), 'alert_suppressed' => true])
+            );
+        }
+
         $ai         = app(AiProviderService::class);
         $analysis   = $this->generateAnomalyAnalysis($ai, $anomalies, $metrics, $baselines);
         $html       = $this->buildAlertEmail($anomalies, $metrics, $baselines, $analysis);
@@ -158,6 +188,14 @@ class AnomalyDetectorAgent extends BaseAgent
                 }
             }
         }
+
+        // Record what was sent so an unchanged condition stays quiet until the
+        // cooldown lapses.
+        $this->record->config = array_merge($this->record->config ?? [], [
+            'last_alert_fingerprint' => $fingerprint,
+            'last_alert_at'          => now()->toDateTimeString(),
+        ]);
+        $this->record->save();
 
         $anomalyCount = count($anomalies);
         return AgentResult::success(
@@ -226,27 +264,42 @@ class AnomalyDetectorAgent extends BaseAgent
     private function detectAnomalies(array $metrics, array $baselines, int $threshold): array
     {
         $anomalies = [];
-        $checks    = [
+
+        // Daily metrics compare YESTERDAY — a complete day — against the
+        // baseline, never today.
+        //
+        // Comparing a partial day against a full-day average is a guaranteed
+        // false alarm: this agent runs every 6h, so the 01:20 run was pitting
+        // ~80 minutes of traffic against a 24-hour mean and "detecting" a 91.5%
+        // collapse every single night. It fired on four consecutive runs.
+        //
+        // 'floor' is the smallest baseline at which a percentage is meaningful.
+        // At this site's ~12 views/day, a single quiet hour is a 90% swing, so
+        // percentage alerting below the floor is noise, not signal.
+        $checks = [
             [
                 'metric'    => 'Daily Lead Volume',
-                'current'   => $metrics['leads_today'],
+                'current'   => $metrics['leads_yesterday'],
                 'baseline'  => $baselines['avg_daily_leads'],
                 'direction' => 'either',
                 'unit'      => 'leads',
+                'floor'     => 3,
             ],
             [
                 'metric'    => 'Daily Revenue',
-                'current'   => $metrics['revenue_today'],
+                'current'   => $metrics['revenue_yesterday'],
                 'baseline'  => $baselines['avg_daily_revenue'],
                 'direction' => 'down',
                 'unit'      => '₹',
+                'floor'     => 1000,
             ],
             [
                 'metric'    => 'Daily Page Views',
-                'current'   => $metrics['views_today'],
+                'current'   => $metrics['views_yesterday'],
                 'baseline'  => $baselines['avg_daily_views'],
                 'direction' => 'down',
                 'unit'      => 'views',
+                'floor'     => 30,
             ],
             [
                 'metric'    => 'Overdue Invoice Total',
@@ -254,11 +307,22 @@ class AnomalyDetectorAgent extends BaseAgent
                 'baseline'  => $baselines['avg_overdue'] * $metrics['overdue_count'],
                 'direction' => 'up',
                 'unit'      => '₹',
+                'floor'     => 1000,
             ],
         ];
 
         foreach ($checks as $check) {
             if ($check['baseline'] <= 0) continue;
+
+            // Below the floor the metric is too small to reason about in
+            // percentages. Say so in the run output rather than alerting.
+            if ($check['baseline'] < $check['floor']) {
+                $this->info(sprintf(
+                    '%s: baseline %.1f is below the %s floor of %d — too small for percentage alerting, skipped',
+                    $check['metric'], $check['baseline'], $check['unit'], $check['floor']
+                ));
+                continue;
+            }
 
             $deviation = round((($check['current'] - $check['baseline']) / $check['baseline']) * 100, 1);
             $isAnomaly = match ($check['direction']) {
@@ -272,6 +336,7 @@ class AnomalyDetectorAgent extends BaseAgent
                     'deviation'  => $deviation,
                     'type'       => $deviation > 0 ? 'spike' : 'drop',
                     'severity'   => abs($deviation) >= 60 ? 'critical' : 'warning',
+                    'period'     => 'yesterday vs 30-day average',
                 ]);
             }
         }
@@ -299,24 +364,79 @@ class AnomalyDetectorAgent extends BaseAgent
             $anomalyText .= "- {$a['metric']}: {$a['type']} of {$a['deviation']}% (current: {$a['current']}, baseline: {$a['baseline']})\n";
         }
 
+        // Ground the model in which channels actually exist.
+        //
+        // Without this the model confidently blamed "a paused paid-search
+        // campaign" and "broken UTM tagging" for a traffic dip — neither of
+        // which can happen here, because no paid channel has ever been
+        // configured. An invented cause is worse than no cause: it sends the
+        // reader off to check systems that do not exist.
+        $channels = [
+            'Google Ads'    => (bool) config('services.google_ads.id'),
+            'Meta Pixel'    => (bool) config('services.meta.pixel_id'),
+            'Meta CAPI'     => (bool) config('services.meta.capi_token'),
+            'LinkedIn Ads'  => (bool) config('services.linkedin.token'),
+        ];
+        $active   = array_keys(array_filter($channels));
+        $inactive = array_keys(array_filter($channels, fn ($v) => ! $v));
+
+        $paidLine = $active
+            ? 'Active paid channels: ' . implode(', ', $active) . '.'
+            : 'There are NO paid advertising channels configured — no ad spend exists to pause or misconfigure.';
+        $offLine  = $inactive ? 'Not configured (cannot be a cause): ' . implode(', ', $inactive) . '.' : '';
+
         $prompt = <<<PROMPT
-A business metric monitoring system detected the following anomalies for TechGeekStudio (digital marketing agency):
+A monitoring system flagged these metric deviations for TechGeekStudio, a
+digital marketing agency in Delhi:
 
 {$anomalyText}
+Context you must respect:
+- {$paidLine}
+- {$offLine}
+- Traffic is measured by a first-party beacon on the site's own pages, not by
+  an analytics vendor, so vendor tag/UTM problems are not a possible cause.
+- The site is a static export on shared hosting. Total traffic is very low
+  (roughly 10-15 page views per day), so small absolute changes produce large
+  percentages.
+- Comparisons are whole-day vs a 30-day average.
 
-Write a 2-3 sentence analysis covering:
-1. The most likely root cause(s)
-2. Immediate recommended action
-3. Whether this is a short-term blip or potential trend
+Write 2-3 sentences covering the most likely cause, one concrete next check,
+and whether this looks like noise or a trend.
 
-Be specific and actionable. Output plain text only.
+Rules:
+- Do NOT propose causes involving systems listed above as not configured.
+- If the numbers are too small or too sparse to support a conclusion, say
+  exactly that instead of guessing. "Insufficient data to identify a cause" is
+  a correct and acceptable answer.
+- Do not invent figures. Use only the numbers given.
+Output plain text only.
 PROMPT;
 
         try {
-            return $ai->generate($prompt, 'You are a business intelligence analyst identifying root causes of metric anomalies.', 250);
+            return $ai->generate(
+                $prompt,
+                'You are a careful analyst. You state only what the given data supports, '
+                . 'and you say when it supports nothing. You never speculate about systems '
+                . 'you have been told do not exist.',
+                250
+            );
         } catch (\Throwable) {
             return 'AI analysis unavailable — review metrics manually and investigate root causes.';
         }
+    }
+
+    /** Render a metric value in its own unit — currency prefixed, counts suffixed. */
+    private function formatValue(float|int $value, string $unit): string
+    {
+        if ($unit === '₹') {
+            return '₹' . number_format((float) $value, 0, '.', ',');
+        }
+
+        $n = fmod((float) $value, 1.0) === 0.0
+            ? number_format((float) $value, 0, '.', ',')
+            : number_format((float) $value, 1, '.', ',');
+
+        return trim($n . ' ' . $unit);
     }
 
     private function buildAlertEmail(array $anomalies, array $metrics, array $baselines, string $analysis): string
@@ -326,8 +446,13 @@ PROMPT;
             $color   = $a['severity'] === 'critical' ? '#FF3CAC' : '#FF9800';
             $icon    = $a['type'] === 'spike' ? '▲' : '▼';
             $devText = ($a['deviation'] > 0 ? '+' : '') . $a['deviation'] . '%';
-            $current = is_float($a['current']) ? '₹' . number_format($a['current'], 0, '.', ',') : $a['current'];
-            $base    = is_float($a['baseline']) ? '₹' . number_format($a['baseline'], 0, '.', ',') : round($a['baseline'], 1);
+            // Format by the metric's declared unit, not by PHP type. Choosing
+            // on is_float() put a rupee sign on the page-view baseline — the
+            // alert literally read "Baseline: ₹12 views" — because
+            // avg_daily_views is a round()ed float while views_today is an int.
+            $current = $this->formatValue($a['current'], $a['unit']);
+            $base    = $this->formatValue($a['baseline'], $a['unit']);
+            $period  = $a['period'] ?? 'current vs baseline';
 
             $alertCards .= <<<CARD
 <div style="background:#0D0D25;border-left:4px solid {$color};border-radius:0 10px 10px 0;padding:14px;margin-bottom:12px;">
@@ -336,10 +461,11 @@ PROMPT;
     <p style="color:{$color};font-weight:800;font-size:1.1rem;margin:0">{$icon} {$devText}</p>
   </div>
   <div style="display:flex;gap:20px;margin-top:8px;font-size:.8rem;">
-    <span style="color:#8888AA">Current: <strong style="color:{$color}">{$current} {$a['unit']}</strong></span>
-    <span style="color:#8888AA">Baseline: <strong style="color:#F0F0FF">{$base} {$a['unit']}</strong></span>
+    <span style="color:#8888AA">Current: <strong style="color:{$color}">{$current}</strong></span>
+    <span style="color:#8888AA">Baseline: <strong style="color:#F0F0FF">{$base}</strong></span>
     <span style="background:{$color}22;color:{$color};padding:2px 8px;border-radius:4px;font-weight:700;">{$a['severity']}</span>
   </div>
+  <p style="color:#666;font-size:.72rem;margin:6px 0 0">{$period}</p>
 </div>
 CARD;
         }
