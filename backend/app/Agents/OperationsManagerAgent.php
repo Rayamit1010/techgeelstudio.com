@@ -46,11 +46,34 @@ class OperationsManagerAgent extends BaseAgent
             ->orderBy('created_at')->value('created_at');
 
         // A backlog that is merely large is not necessarily a problem; one that
-        // is old is, because it means nothing is draining it.
-        if ($oldest && $oldest->diffInHours(now()) > 24) {
+        // is old is. But "old" has two causes that need opposite responses, and
+        // conflating them produced 1,683 identical warnings about a queue that
+        // was not stalled at all — it was waiting for a person, correctly.
+        //
+        // Tasks marked approval_required are assigned to a human by design (no
+        // agent may reconnect OAuth or touch production infrastructure). Those
+        // are BLOCKED, not undrained, and the action is to answer them.
+        $awaitingApproval = AgentTask::whereNotIn('status', AgentTask::TERMINAL)
+            ->where('approval_required', true)->count();
+        $unblocked = $depth - $awaitingApproval;
+
+        $oldestUnblocked = AgentTask::whereNotIn('status', AgentTask::TERMINAL)
+            ->where('approval_required', false)
+            ->orderBy('created_at')->value('created_at');
+
+        if ($oldestUnblocked && $oldestUnblocked->diffInHours(now()) > 24) {
             $this->warning(sprintf(
-                'Oldest open task is %d hours old — the queue is not draining.',
-                (int) $oldest->diffInHours(now()),
+                'Oldest unblocked task is %d hours old — %d task(s) nothing is claiming.',
+                (int) $oldestUnblocked->diffInHours(now()),
+                $unblocked,
+            ));
+        }
+
+        if ($awaitingApproval > 0) {
+            $this->info(sprintf(
+                '%d task(s) awaiting human approval (oldest %dh) — blocked by design, not stalled.',
+                $awaitingApproval,
+                $oldest ? (int) $oldest->diffInHours(now()) : 0,
             ));
         }
 

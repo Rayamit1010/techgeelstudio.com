@@ -74,6 +74,38 @@ class EventBus
                 $created = [];
 
                 foreach ($handlers as $handler) {
+                    // A condition nobody has resolved yet re-emits its event on
+                    // every scan. Creating a fresh task each time turned ONE
+                    // unresolved finding into 378 identical approval requests
+                    // over 19 days — the world-readable .env backups were asked
+                    // about every 6 hours, and the pile made operations_manager
+                    // warn "the queue is not draining" 1,683 times.
+                    //
+                    // A human-approval task is a question. Asking it 378 times
+                    // does not make it 378 questions, and the duplicates buried
+                    // the 9 genuinely different ones. Attach the new evidence to
+                    // the open request instead.
+                    $objective = $handler['objective'] ?? "Handle {$event->name}";
+                    $department = $handler['department'] ?? 'operations';
+
+                    $open = AgentTask::whereNotIn('status', AgentTask::TERMINAL)
+                        ->where('objective', $objective)
+                        ->where('department', $department)
+                        ->first();
+
+                    if ($open) {
+                        // Keep the newest evidence and count how long this has
+                        // gone unanswered, so the age of the request is visible.
+                        $ctx = $open->context ?? [];
+                        $ctx['duplicate_events'] = ($ctx['duplicate_events'] ?? 0) + 1;
+                        $ctx['last_seen_event_id'] = $event->id;
+                        $ctx['last_seen_at'] = now()->toDateTimeString();
+
+                        $open->update(['context' => $ctx, 'inputs' => $event->payload]);
+                        $created[] = $open->task_uid . ' (existing)';
+                        continue;
+                    }
+
                     $task = AgentTask::create([
                         'department'        => $handler['department'] ?? 'operations',
                         'manager_key'       => $handler['manager'] ?? null,
