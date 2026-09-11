@@ -495,10 +495,26 @@ class AiProviderService
         // worth waiting for. One retry only - if the minute is genuinely
         // saturated, failing over is then the right move.
         if ($response->status() === 429) {
+            // Groq usually puts the wait in the BODY ("Please try again in
+            // 26.955s"), not in a Retry-After header. Reading only the header
+            // meant falling back to a fixed 12s while Groq was asking for 27,
+            // so the retry was guaranteed to fail and the call fell through to
+            // four providers with no credit. Prefer the header, then the body
+            // hint, then a default; round up and add a small margin because
+            // the window has to have fully passed.
             $wait = (int) ($response->header('retry-after') ?: 0);
-            if ($wait <= 0 || $wait > 30) {
+
+            if ($wait <= 0 && preg_match('/try again in ([\d.]+)s/i', $response->body(), $m)) {
+                $wait = (int) ceil((float) $m[1]) + 1;
+            }
+
+            if ($wait <= 0) {
                 $wait = 12;
             }
+
+            // Cap the block. Beyond this, failing over (or failing outright) is
+            // better than holding an agent run hostage to a free-tier window.
+            $wait = min($wait, 40);
 
             Log::warning("Groq rate-limited (429); waiting {$wait}s then retrying once");
             sleep($wait);
