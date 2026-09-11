@@ -136,10 +136,16 @@ export default function InvoicesPage() {
         const d = await res.json(); showToast(d.message || "Invoice sent", res.ok);
       } else if (action === "delete") {
         if (!confirm(`Delete invoice ${inv.invoice_number}?`)) return;
-        await fetch(`${BACKEND}/api/dashboard/invoices/${inv.id}`, { method: "DELETE", headers: { Authorization: `Bearer ${token}` } });
+        // The "send" branch above already checks res.ok; these two did not,
+        // so a rejected delete or status change was silent. load() re-fetches
+        // below so the UI self-corrects, but the operator was never told the
+        // action failed - they just saw it not take.
+        const resD = await fetch(`${BACKEND}/api/dashboard/invoices/${inv.id}`, { method: "DELETE", headers: { Authorization: `Bearer ${token}` } });
+        if (!resD.ok) { showToast(`Couldn't delete ${inv.invoice_number}`, false); return; }
         if (selected?.id === inv.id) setSelected(null);
       } else {
-        await fetch(`${BACKEND}/api/dashboard/invoices/${inv.id}`, { method: "PUT", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }, body: JSON.stringify({ status: action }) });
+        const resU = await fetch(`${BACKEND}/api/dashboard/invoices/${inv.id}`, { method: "PUT", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }, body: JSON.stringify({ status: action }) });
+        if (!resU.ok) { showToast(`Couldn't mark invoice as ${action}`, false); return; }
       }
       load();
     } catch { showToast("Action failed", false); } finally { setActionLoading(null); }

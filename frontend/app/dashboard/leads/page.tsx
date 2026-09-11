@@ -80,30 +80,48 @@ export default function LeadsPage() {
   }, [fetchLeads]);
 
   const handleStatusChange = async (lead: Lead, newStatus: string) => {
-    await fetch(`${BACKEND}/api/dashboard/leads/${lead.id}`, {
-      method: "PUT",
-      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ status: newStatus }),
-    });
-    const updated = { ...lead, status: newStatus as Lead["status"] };
-    setLeads(prev => prev.map(l => l.id === lead.id ? updated : l));
-    if (selected?.id === lead.id) setSelected(updated);
+    // Only move the UI once the server has actually accepted it. This used to
+    // update local state unconditionally, so an expired token (401) showed the
+    // new status while the database kept the old one — and the operator had no
+    // way to tell.
+    try {
+      const res = await fetch(`${BACKEND}/api/dashboard/leads/${lead.id}`, {
+        method: "PUT",
+        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ status: newStatus }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+
+      const updated = { ...lead, status: newStatus as Lead["status"] };
+      setLeads(prev => prev.map(l => l.id === lead.id ? updated : l));
+      if (selected?.id === lead.id) setSelected(updated);
+    } catch {
+      showToast("Couldn't update status — please try again", false);
+    }
   };
 
   const handleSaveNotes = async () => {
     if (!selected) return;
     setSavingNotes(true);
     try {
-      await fetch(`${BACKEND}/api/dashboard/leads/${selected.id}`, {
+      const res = await fetch(`${BACKEND}/api/dashboard/leads/${selected.id}`, {
         method: "PUT",
         headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
         body: JSON.stringify({ notes }),
       });
+      // Never show "saved" for something that was not saved.
+      if (!res.ok) {
+        showToast("Couldn't save notes — please try again", false);
+        return;
+      }
+
       const updated = { ...selected, notes };
       setLeads(prev => prev.map(l => l.id === selected.id ? updated : l));
       setSelected(updated);
       setNotesSaved(true);
       setTimeout(() => setNotesSaved(false), 2500);
+    } catch {
+      showToast("Couldn't save notes — please try again", false);
     } finally {
       setSavingNotes(false);
     }
@@ -117,12 +135,20 @@ export default function LeadsPage() {
     setConfirmDelete(null);
     setDeletingId(lead.id);
     try {
-      await fetch(`${BACKEND}/api/dashboard/leads/${lead.id}`, {
+      const res = await fetch(`${BACKEND}/api/dashboard/leads/${lead.id}`, {
         method: "DELETE", headers: { Authorization: `Bearer ${token}` },
       });
+      // A lead that is still in the database must not vanish from the list.
+      if (!res.ok) {
+        showToast(`Couldn't delete ${lead.name} — please try again`, false);
+        return;
+      }
+
       setLeads(prev => prev.filter(l => l.id !== lead.id));
       if (selected?.id === lead.id) setSelected(null);
       showToast(`${lead.name} deleted`);
+    } catch {
+      showToast(`Couldn't delete ${lead.name} — please try again`, false);
     } finally {
       setDeletingId(null);
     }

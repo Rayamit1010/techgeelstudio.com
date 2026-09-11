@@ -240,13 +240,21 @@ export default function LeadDetailClient() {
     if (!lead) return;
     setSavingField("status");
     try {
-      await fetch(`${BACKEND}/api/dashboard/leads/${lead.id}`, {
+      const res = await fetch(`${BACKEND}/api/dashboard/leads/${lead.id}`, {
         method: "PUT",
         headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
         body: JSON.stringify({ status: s }),
       });
+      // Don't report a status change the server rejected.
+      if (!res.ok) {
+        showToast("Couldn't update status — please try again", false);
+        return;
+      }
+
       setLead(prev => prev ? { ...prev, status: s as LeadDetail["status"] } : prev);
       showToast(`Status → ${s}`);
+    } catch {
+      showToast("Couldn't update status — please try again", false);
     } finally {
       setSavingField(null);
     }
@@ -256,10 +264,19 @@ export default function LeadDetailClient() {
     if (!lead || !confirm(`Delete lead from ${lead.name}? This cannot be undone.`)) return;
     setDeleting(true);
     try {
-      await fetch(`${BACKEND}/api/dashboard/leads/${lead.id}`, {
+      const res = await fetch(`${BACKEND}/api/dashboard/leads/${lead.id}`, {
         method: "DELETE", headers: { Authorization: `Bearer ${token}` },
       });
+      // This used to navigate back to the list regardless, so a failed delete
+      // left the operator believing the lead was gone.
+      if (!res.ok) {
+        showToast("Couldn't delete this lead — please try again", false);
+        return;
+      }
+
       router.push("/dashboard/leads");
+    } catch {
+      showToast("Couldn't delete this lead — please try again", false);
     } finally {
       setDeleting(false);
     }
