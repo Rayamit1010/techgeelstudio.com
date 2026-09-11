@@ -146,6 +146,44 @@ class SeoAutopilotService
 
                 $result = $this->contentService->generateArticle($kw->keyword, [], $config->content_tone);
 
+                  // Never let a refresh replace a good article with a worse one.
+                  //
+                  // On 2026-09-11 this rewrote a 1,892-word post down to 404
+                  // words and published it, because the run coincided with a
+                  // Groq rate-limit and the generator returned a truncated
+                  // draft. persistGeneratedBlog() overwrites the target
+                  // unconditionally, so a degraded generation silently destroys
+                  // content that took a previous run to produce — and it is
+                  // logged as "generate_blog success".
+                  //
+                  // A refresh is only an improvement if it is at least roughly
+                  // as substantial as what it replaces. Otherwise keep what we
+                  // have: the existing article is live, indexed, and known good.
+                  if ($refreshTarget && $config->auto_publish) {
+                      $existingWords = (int) ($refreshTarget->word_count ?: 0);
+                      $newWords      = (int) ($result['word_count'] ?? 0);
+                      $floor         = (int) max(600, round($existingWords * 0.7));
+
+                      if ($existingWords > 0 && $newWords < $floor) {
+                          $details = sprintf(
+                              "Refresh REJECTED for '%s': new draft is %d words against an existing %d "
+                              . '(floor %d). Keeping the existing article.',
+                              $kw->keyword, $newWords, $existingWords, $floor,
+                          );
+                          $contentMessages[] = $details;
+                          $contentSkips++;
+                          $this->log($userId, 'daily', 'generate_blog', 'skipped', $details, [
+                              'keyword'        => $kw->keyword,
+                              'blog_id'        => $refreshTarget->id,
+                              'mode'           => 'refresh',
+                              'existing_words' => $existingWords,
+                              'new_words'      => $newWords,
+                          ]);
+                          continue;
+                      }
+                  }
+
+
                 $blog = $this->persistGeneratedBlog(
                     $result,
                     $userId,
