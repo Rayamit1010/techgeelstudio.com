@@ -267,11 +267,16 @@ export default function ProposalsPage() {
     setSelected(prev => prev?.id === id ? { ...prev, status, updated_at: new Date().toISOString() } : prev);
     showToast(`Marked as ${STATUS_CFG[status].label}`);
     try {
-      await fetch(`${B}/api/dashboard/proposals/${id}`, {
+      const res = await fetch(`${B}/api/dashboard/proposals/${id}`, {
         method: "PUT",
         headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
         body: JSON.stringify({ status }),
       });
+      if (!res.ok) {
+        showToast("Couldn't update the proposal - reloading", false);
+        load();
+        return;
+      }
     } catch { /* already updated optimistically */ }
   };
 
@@ -281,10 +286,15 @@ export default function ProposalsPage() {
     if (selected?.id === id) setSelected(null);
     showToast("Proposal deleted", false);
     try {
-      await fetch(`${B}/api/dashboard/proposals/${id}`, {
+      const res = await fetch(`${B}/api/dashboard/proposals/${id}`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
       });
+      if (!res.ok) {
+        showToast("Couldn't delete that proposal - reloading", false);
+        load();
+        return;
+      }
     } catch { /* optimistic */ }
   };
 
@@ -329,6 +339,8 @@ export default function ProposalsPage() {
         headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
+      // A failed create must not insert a placeholder row.
+      if (!res.ok) { showToast("Couldn't create that proposal", false); return; }
       const data = await res.json();
       const newP: Proposal = data.data ?? data ?? {
         ...body, id: Date.now(), created_at: new Date().toISOString(), updated_at: new Date().toISOString(),

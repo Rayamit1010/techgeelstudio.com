@@ -340,11 +340,18 @@ export default function TasksPage() {
     setTasks(prev => prev.map(t => t.id === id ? { ...t, ...patch } : t));
     setSelected(prev => prev?.id === id ? { ...prev, ...patch } : prev);
     try {
-      await fetch(`${B}/api/dashboard/tasks/${id}`, {
+      const res = await fetch(`${B}/api/dashboard/tasks/${id}`, {
         method: "PUT",
         headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
         body: JSON.stringify(patch),
       });
+      // An optimistic update needs a rollback. Without one a rejected change
+      // stays on screen indefinitely and looks saved.
+      if (!res.ok) {
+        showToast("Couldn't save that change - reloading", false);
+        load();
+        return;
+      }
     } catch { /* optimistic already applied */ }
   }, [token]);
 
@@ -363,9 +370,15 @@ export default function TasksPage() {
     if (selected?.id === id) setSelected(null);
     showToast("Task deleted", false);
     try {
-      await fetch(`${B}/api/dashboard/tasks/${id}`, {
+      const res = await fetch(`${B}/api/dashboard/tasks/${id}`, {
         method: "DELETE", headers: { Authorization: `Bearer ${token}` },
       });
+      // A task still in the database must not stay hidden from the board.
+      if (!res.ok) {
+        showToast("Couldn't delete that task - reloading", false);
+        load();
+        return;
+      }
     } catch { /* optimistic */ }
   };
 
@@ -386,6 +399,8 @@ export default function TasksPage() {
         headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
+      // A failed create used to fall through to a phantom row with a Date.now() id.
+      if (!res.ok) { showToast("Couldn't create that task", false); return; }
       const data = await res.json();
       const newT: Task = data.data ?? data ?? { ...body, id: Date.now(), created_at: new Date().toISOString() };
       setTasks(prev => [newT, ...prev]);

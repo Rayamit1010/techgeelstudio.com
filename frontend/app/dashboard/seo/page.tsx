@@ -451,18 +451,21 @@ export default function SeoAutopilotPage() {
 
   const handleResolveTechIssue = async (id: number) => {
     if (!token) return;
-    await fetch(`${BACKEND}/api/dashboard/seo/alerts/${id}/resolve`, { method: "POST", headers: { Authorization: `Bearer ${token}` } });
+    const res = await fetch(`${BACKEND}/api/dashboard/seo/alerts/${id}/resolve`, { method: "POST", headers: { Authorization: `Bearer ${token}` } });
+    if (!res.ok) { setAutoFixMsg("Could not resolve that issue"); return; }
     setTechIssues(prev => prev.map(i => i.id === id ? { ...i, resolved: true } : i));
   };
 
   const handleSaveAutopilotConfig = async () => {
     if (!localConfig) return;
     try {
-      await fetch(`${BACKEND}/api/dashboard/seo/autopilot/config`, {
+      const res = await fetch(`${BACKEND}/api/dashboard/seo/autopilot/config`, {
         method: "PUT",
         headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
         body: JSON.stringify({ enabled: localConfig.enabled ?? false, blogs_per_day: localConfig.blogs_per_day ?? 1, auto_publish: localConfig.auto_publish ?? true, content_tone: localConfig.content_tone ?? "professional", seed_keyword: localConfig.seed_keyword ?? null }),
       });
+      // A silently failed save here means blogs_per_day / auto_publish did not change.
+      if (!res.ok) { setAutoFixMsg("Autopilot settings were NOT saved - please retry"); return; }
       await fetchAutopilot();
     } catch { /* silent */ }
   };

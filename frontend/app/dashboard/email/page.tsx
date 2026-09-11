@@ -367,9 +367,14 @@ export default function EmailCampaignsPage() {
 
   const handleDelete = async (campaign: Campaign) => {
     if (!confirm(`Delete "${campaign.name}"? This cannot be undone.`)) return;
-    await fetch(`${BACKEND}/api/dashboard/email/${campaign.id}`, {
+    const res = await fetch(`${BACKEND}/api/dashboard/email/${campaign.id}`, {
       method: "DELETE", headers: authHeaders,
     });
+    if (!res.ok) {
+      showToast("Couldn't delete that campaign", false);
+      fetchAll();
+      return;
+    }
     setSelected(null);
     showToast("Campaign deleted");
     fetchAll();

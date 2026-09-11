@@ -327,6 +327,8 @@ export default function AgentsPage() {
         method: "PATCH",
         headers: authHeaders,
       });
+      // On a 4xx, json.enabled is undefined and the toggle rendered an undefined state.
+      if (!res.ok) { showToast("Couldn't change that agent"); return; }
       const json = await res.json();
       setAgents((prev) => prev.map((a) => a.agent_key === key ? { ...a, enabled: json.enabled } : a));
       showToast(json.message);

@@ -69,10 +69,11 @@ export default function SubscribersPage() {
     if (!token || !confirm("Mark this subscriber as unsubscribed? They will stop receiving emails.")) return;
     setBusyId(id);
     try {
-      await fetch(`${BACKEND}/api/dashboard/subscribers/${id}/unsubscribe`, {
+      const res = await fetch(`${BACKEND}/api/dashboard/subscribers/${id}/unsubscribe`, {
         method: "POST",
         headers: { Authorization: `Bearer ${token}` },
       });
+      if (!res.ok) { alert("Couldn't unsubscribe that person - please try again."); await fetchAll(); return; }
       await fetchAll();
     } finally {
       setBusyId(null);

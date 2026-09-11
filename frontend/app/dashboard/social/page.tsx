@@ -211,30 +211,38 @@ export default function SocialMediaAiPage() {
 
   const deletePost = async (id: number) => {
     if (!confirm("Delete this post?")) return;
-    await fetch(`${BACKEND}/api/dashboard/social/posts/${id}`, {
+    const res = await fetch(`${BACKEND}/api/dashboard/social/posts/${id}`, {
       method: "DELETE",
       headers: { Authorization: `Bearer ${token}` },
     });
+    if (!res.ok) {
+      // This page surfaces problems via setError, not a toast.
+      setError("Couldn't delete that post - please try again");
+      loadPosts();
+      return;
+    }
     loadPosts();
   };
 
   const schedulePost = async () => {
     if (!scheduleFor || !scheduleDate) return;
-    await fetch(`${BACKEND}/api/dashboard/social/posts/${scheduleFor.id}/schedule`, {
+    const res = await fetch(`${BACKEND}/api/dashboard/social/posts/${scheduleFor.id}/schedule`, {
       method: "POST",
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
       body: JSON.stringify({ scheduled_at: scheduleDate }),
     });
+    if (!res.ok) { setError("Couldn't schedule that post - please try again"); return; }
     setScheduleFor(null);
     setScheduleDate("");
     loadPosts();
   };
 
   const markPosted = async (id: number) => {
-    await fetch(`${BACKEND}/api/dashboard/social/posts/${id}/mark-posted`, {
+    const res = await fetch(`${BACKEND}/api/dashboard/social/posts/${id}/mark-posted`, {
       method: "POST",
       headers: { Authorization: `Bearer ${token}` },
     });
+    if (!res.ok) { setError("Couldn't mark that post as posted"); return; }
     loadPosts();
   };
 
