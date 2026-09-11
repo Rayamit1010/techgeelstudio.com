@@ -27,3 +27,11 @@ Schedule::command('seo:autopilot --phase=weekly')->weeklyOn(1, '07:00')->without
 // Run every 5 minutes so ContentSchedulerAgent (every_5min) gets a timely slot.
 // All other agents (30min/hourly/daily/weekly) will simply be skipped when not due.
 Schedule::command('agents:run')->everyFiveMinutes()->withoutOverlapping(4);
+
+// ── Housekeeping ──────────────────────────────────────────────────────────────
+// agent_logs grew to 34,310 rows / 11.5 MB by 2026-09-11 at ~1,600 rows a day
+// since May, with nothing ever deleting one — the same unbounded growth that
+// let laravel.log reach 75 MB. Warnings and errors are kept far longer than
+// info because "how long has this been broken?" is a question that actually
+// gets asked, and it is only answerable if the old rows are still there.
+Schedule::command('agents:prune-logs')->dailyAt('04:20')->withoutOverlapping(10);
