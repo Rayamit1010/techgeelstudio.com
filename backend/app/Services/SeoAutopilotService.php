@@ -544,7 +544,18 @@ PROMPT;
         return [
             'mode' => 'refresh',
             'keywords' => $refreshKeywords,
-            'details' => 'All tracked keywords already map to existing content. Refreshing the oldest matching URLs instead of creating duplicate posts.',
+            // Say what actually happened. This used to read "All tracked
+            // keywords already map to existing content", which was false:
+            // 14 of 135 had no post at all and seo_content_gap was reporting
+            // exactly those 14 as gaps. They were rejected by the similarity
+            // guard, not covered — and the wrong wording is why the autopilot
+            // producing 0 new posts for weeks read as normal.
+            'details' => sprintf(
+                '%d tracked keyword(s) were all rejected as too similar to existing posts '
+                . '(cannibalisation guard). Refreshing the oldest matching URLs instead. '
+                . 'This is NOT "everything is covered" — add genuinely distinct keywords to get new posts.',
+                $allKeywords->count(),
+            ),
         ];
     }
 
