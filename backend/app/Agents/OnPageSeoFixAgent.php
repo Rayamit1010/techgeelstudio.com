@@ -115,11 +115,18 @@ class OnPageSeoFixAgent extends BaseAgent
         // ── Prioritise blogs with the most SEO gaps ─────────────────────────
         // Order: blogs missing most fields come first (oldest first as tiebreaker)
         $blogs = Blog::where('status', 'published')
+            // Never-scored posts first. Without this the gap ranking below is
+            // identical for every healthy post, the tiebreaker hands back the
+            // SAME 20 rows every run, and with 140 published posts at
+            // max_blogs_per_run=20 the other 120 would never be scored at all.
+            ->orderByRaw('CASE WHEN seo_score IS NULL THEN 0 ELSE 1 END ASC')
             ->orderByRaw('(CASE WHEN seo_title IS NULL OR seo_title = \'\' THEN 1 ELSE 0 END
                          + CASE WHEN seo_description IS NULL OR seo_description = \'\' THEN 1 ELSE 0 END
                          + CASE WHEN target_keyword IS NULL OR target_keyword = \'\' THEN 1 ELSE 0 END
                          + CASE WHEN schema_markup IS NULL OR schema_markup = \'\' THEN 1 ELSE 0 END) DESC')
-            ->orderBy('created_at', 'asc')
+            // Then least-recently-touched, so coverage rotates rather than
+            // re-examining the same posts forever.
+            ->orderBy('updated_at', 'asc')
             ->take($maxBlogsPerRun)
             ->get();
 
@@ -191,11 +198,18 @@ class OnPageSeoFixAgent extends BaseAgent
 
         if ($fixes > 0) {
             $this->stats['fixed'] += $fixes;
-            // Recalculate score after fixing
-            $this->recalculateScore($blog);
         } else {
             $this->stats['skipped']++;
         }
+
+        // Score EVERY blog inspected, not only the ones changed.
+        //
+        // This used to sit inside the `$fixes > 0` branch, so a blog that was
+        // already healthy never got a score at all — leaving it NULL and
+        // indistinguishable from "never assessed". The number is supposed to
+        // answer "how healthy is this post", which is exactly the question you
+        // cannot answer if only previously-broken posts carry a value.
+        $this->recalculateScore($blog);
     }
 
     // ── Title ─────────────────────────────────────────────────────────────────
@@ -550,10 +564,15 @@ PROMPT;
         if (($blog->word_count ?? 0) < 500)                             $score -= 20;
         if (empty($blog->featured_image))                               $score -= 5;
 
-        // Only update if column exists (some installs may not have it)
-        try {
-            $blog->update(['seo_score' => max(0, $score)]);
-        } catch (\Throwable) {}
+        // The column exists now (migration 2026_09_11_000001). This used to be
+        // wrapped in a bare `catch (\Throwable) {}` commented "only update if
+        // column exists" — and it did not exist, so every write threw and was
+        // swallowed silently. The seven-criteria score above was computed and
+        // discarded on every blog on every run, and nothing could read one back.
+        //
+        // No swallow here: a failure to persist is a real fault worth seeing,
+        // not something to hide behind a comment.
+        $blog->update(['seo_score' => max(0, $score)]);
     }
 
     // ─────────────────────────────────────────────────────────────────────────

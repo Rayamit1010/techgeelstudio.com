@@ -32,6 +32,12 @@ class Blog extends Model
         'seo_description', 'canonical_url', 'schema_markup', 'tags',
         'reading_time', 'word_count', 'ai_generated', 'ai_tone_score',
         'status', 'scheduled_at', 'published_at',
+        // Written by OnPageSeoFixAgent::recalculateScore(). Omitting it here
+        // made update(['seo_score' => ...]) a silent no-op: Laravel's
+        // mass-assignment guard drops non-fillable keys WITHOUT error, so
+        // the score was discarded on every blog on every run and nothing
+        // ever surfaced a problem.
+        'seo_score',
     ];
 
     protected $casts = [
