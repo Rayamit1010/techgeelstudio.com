@@ -104,10 +104,17 @@ def main() -> int:
         except IOError:
             print(f"    {os.path.basename(path)}: absent, skipped")
             continue
-        with sftp.open(f"{path}.bak-{stamp}", "w") as fh:
+        backup = f"{path}.bak-{stamp}"
+        with sftp.open(backup, "w") as fh:
             fh.write(text)
+        # A backup of a secrets file is a secrets file. Newly created files
+        # inherit the umask and land 644 — world-readable, and on shared
+        # hosting "world" includes other tenants. Nine such backups had
+        # accumulated before anyone noticed.
+        sftp.chmod(backup, 0o600)
         with sftp.open(path, "w") as fh:
             fh.write(replace_key(text, "MAIL_PASSWORD", new))
+        sftp.chmod(path, 0o600)
         with sftp.open(path) as fh:
             back = fh.read().decode("utf-8", "replace")
         ok = any(l == f"MAIL_PASSWORD={new}" for l in back.splitlines())
@@ -119,8 +126,14 @@ def main() -> int:
             print(f"    {path}: absent, skipped")
             continue
         text = open(path, encoding="utf-8").read()
-        open(f"{path}.bak-{stamp}", "w", encoding="utf-8").write(text)
+        backup = f"{path}.bak-{stamp}"
+        open(backup, "w", encoding="utf-8").write(text)
         open(path, "w", encoding="utf-8").write(replace_key(text, "MAIL_PASSWORD", new))
+        for f in (backup, path):
+            try:
+                os.chmod(f, 0o600)
+            except OSError:
+                pass    # Windows ACLs differ; not fatal
         print(f"    {os.path.relpath(path, REPO_ROOT)}: updated")
 
     creds = os.path.join(REPO_ROOT, ".deploy-credentials")
