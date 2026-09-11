@@ -219,10 +219,15 @@ PROMPT;
                     . "every H2 needs several substantial paragraphs, concrete examples and specifics, "
                     . "not a summary. Do not stop early.";
 
-                // 4000 was the original budget and truncated the body outright: a
-                // 2,500-word article is ~3,300 tokens, and on a thinking model
-                // (gemini-flash-latest) reasoning is billed from the same pool.
-                $response = trim($this->ai->generate($attemptPrompt, $this->writerSystemForTone($tone), 16000));
+                // A 2,500-word article is ~3,300 tokens, and on a thinking model
+                // reasoning is billed from the same pool, so ask for headroom.
+                // This used to request 16,000, which no longer fits any provider
+                // we can actually pay for: Groq's free tier allows 8,000 tokens
+                // per MINUTE across prompt and completion, so every attempt
+                // 429'd, three times per article, and then failed over to four
+                // providers that are out of credit. AiProviderService now clamps
+                // this per provider, so ask for a sane figure and let it decide.
+                $response = trim($this->ai->generate($attemptPrompt, $this->writerSystemForTone($tone), 6000));
                 $words = str_word_count(strip_tags($response));
 
                 if ($words > $bestWords) {

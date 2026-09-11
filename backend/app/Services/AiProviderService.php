@@ -16,6 +16,29 @@ class AiProviderService
     /** Token counts from the most recent HTTP response, or null if it gave none. */
     private ?array $lastUsage = null;
 
+    /**
+     * Largest output budget each provider will actually serve.
+     *
+     * A caller asked for 16,000 tokens per article (sized for Gemini, where a
+     * thinking model bills reasoning from the same pool). Groq's free tier caps
+     * at 8,000 tokens PER MINUTE across prompt and completion together, so that
+     * request could never succeed there - it 429'd every time, three times per
+     * article because the caller retries, then failed over to four providers
+     * that are all out of credit. The result was a total AI outage that looked
+     * like five broken providers instead of one oversized request.
+     *
+     * Clamping here rather than at the call site means no future caller can
+     * reintroduce it.
+     */
+    private const MAX_OUTPUT_TOKENS = [
+        'groq'       => 3000,   // 8k TPM shared with the prompt; leave room for it
+        'openrouter' => 4096,
+        'gemini'     => 8192,
+        'openai'     => 4096,
+        'claude'     => 8192,
+        'grok'       => 4096,
+    ];
+
     /** Provider => config key holding its API key. Order is the failover order. */
     private const KEYS = [
         'openrouter' => 'services.ai.openrouter_key',
@@ -105,6 +128,15 @@ class AiProviderService
         array $history,
         int $maxTokens
     ): string {
+        // Never ask a provider for more than it will serve. Logged, not
+        // silent: a quietly shrunk budget would explain a truncated article
+        // to nobody.
+        $ceiling = self::MAX_OUTPUT_TOKENS[$provider] ?? 0;
+        if ($ceiling > 0 && $maxTokens > $ceiling) {
+            Log::info("AI budget clamped for [{$provider}]: {$maxTokens} -> {$ceiling}");
+            $maxTokens = $ceiling;
+        }
+
         return match ($provider) {
             'openai'      => $this->chatOpenAi($userMessage, $systemPrompt, $history, $maxTokens),
             'gemini'      => $this->chatGemini($userMessage, $systemPrompt, $history, $maxTokens),
@@ -446,13 +478,32 @@ class AiProviderService
             'content' => $userMessage,
         ];
 
-        $response = Http::withOptions([
+        $send = fn () => Http::withOptions([
             'verify' => base_path('cacert.pem'),
         ])->withHeaders([
             'Authorization' => 'Bearer ' . $apiKey,
             'Content-Type'  => 'application/json',
         ])->timeout(60)
           ->post('https://api.groq.com/openai/v1/chat/completions', $this->groqPayload($model, $maxTokens, $messages));
+
+        $response = $send();
+
+        // A 429 here is a per-minute budget that refills in seconds, not a dead
+        // provider. Failing over immediately spent the call on four providers
+        // that are all out of credit and then threw, turning a short wait into
+        // a total AI outage. Groq is the only provider with budget, so it is
+        // worth waiting for. One retry only - if the minute is genuinely
+        // saturated, failing over is then the right move.
+        if ($response->status() === 429) {
+            $wait = (int) ($response->header('retry-after') ?: 0);
+            if ($wait <= 0 || $wait > 30) {
+                $wait = 12;
+            }
+
+            Log::warning("Groq rate-limited (429); waiting {$wait}s then retrying once");
+            sleep($wait);
+            $response = $send();
+        }
 
         if ($response->failed()) {
             $errorBody = $response->json('error.message', $response->body());
