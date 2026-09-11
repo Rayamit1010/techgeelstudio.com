@@ -61,7 +61,14 @@ class GscController extends Controller
 
     private function siteUrl(): string
     {
-        return config('services.google.gsc_site', '');
+        // Cast: config() returns NULL rather than the default when the key
+        // exists with a null value, and a null here would TypeError against
+        // the `: string` return — turning every GSC endpoint into a 500
+        // instead of the notConfigured() response written for this exact case.
+        // GSC_REFRESH_TOKEN has been blanked twice on this project, so the
+        // empty-value path is not hypothetical. Same fault that stopped
+        // competitor_intel from ever running.
+        return (string) (config('services.google.gsc_site') ?? '');
     }
 
     private function notConfigured(): JsonResponse
