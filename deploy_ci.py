@@ -158,10 +158,25 @@ for root, dirs, files in os.walk(LOCAL_OUT):
         lp  = os.path.join(root, f)
         rel = os.path.relpath(lp, LOCAL_OUT).replace('\\', '/')
         rp  = REMOTE_ROOT + '/' + rel
+        # Next's static export writes an RSC payload beside every page —
+        # __next._tree.txt, __next._full.txt, __next._index.txt,
+        # __next._head.txt, index.txt and __next.dashboard*. The client
+        # router fetches these to navigate without a full document load.
+        #
+        # They were excluded: the allowlist admits .txt only for the exact
+        # name 'robots.txt', so every one of these was silently never
+        # uploaded. On production that left 414 index.html files against
+        # only 113 __next._tree.txt — roughly 300 routes 404 their prefetch,
+        # so client-side navigation falls back to a full page load site-wide.
+        # The dashboard sidebar prefetches all its links, which is how it
+        # surfaced: console 404s for /dashboard/testimonials and
+        # /dashboard/subscribers.
+        is_rsc_payload = f.startswith('__next.') or f == 'index.txt'
+        
         if (f.endswith('.html') or f.endswith('.xml') or f == 'robots.txt'
                 or f == '.htaccess' or f.endswith('.webmanifest')
                 or f.endswith('.png') or f.endswith('.jpg') or f.endswith('.svg')
-                or f.endswith('.pdf')):
+                or f.endswith('.pdf') or is_rsc_payload):
             page_pairs.append((lp, rp))
 
 all_pairs = static_pairs + page_pairs
