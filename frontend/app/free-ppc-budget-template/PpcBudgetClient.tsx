@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { trackLeadFormSubmit } from "@/lib/analytics";
+import TurnstileWidget from "@/components/common/TurnstileWidget";
 
 const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "";
 
@@ -27,6 +28,7 @@ const SPLITS: Record<Goal, { name: string; pct: number; color: string }[]> = {
 const inr = (n: number) => "₹" + Math.round(n).toLocaleString("en-IN");
 
 export default function PpcBudgetClient() {
+  const [turnstileToken, setTurnstileToken] = useState("");
   const [budget, setBudget] = useState("60000");
   const [cpc, setCpc] = useState("25");
   const [convRate, setConvRate] = useState("3");
@@ -83,7 +85,7 @@ export default function PpcBudgetClient() {
     setStatus("loading");
     setError("");
     try {
-      await fetch(`${BACKEND}/api/leads`, {
+      const res = await fetch(`${BACKEND}/api/leads`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -92,14 +94,30 @@ export default function PpcBudgetClient() {
           message: `PPC budget plan request — budget ${inr(budgetN)}/mo, goal: ${goal}, est. ${Math.round(leads)} conversions/mo at ${inr(cpl)} CPL`,
           source_type: "ppc_budget_template",
           service_interest: "PPC Budget Template",
+          turnstile_token: turnstileToken,
         }),
-      }).catch(() => { /* never block the value delivery on a backend hiccup */ });
+      });
+
+      // The CSV is delivered either way — it is already downloadable from the
+      // calculator above, so swallowing the error bought nothing and cost the
+      // lead. This previously did `.catch(() => {})` and then set success
+      // unconditionally, so a 422 or a dropped request showed the visitor
+      // "check your inbox" while the lead was discarded with no record —
+      // invisible in every metric. The same fault cost leads through
+      // ExitIntentPopup (641f2ef). It is also the only one of the three lead
+      // magnets that sent no turnstile_token, so enabling Turnstile (still on
+      // the activation runbook) would have made every submission a silent 422.
+      if (!res.ok) {
+        setTimeout(downloadCsv, 400);   // still honour the promise
+        throw new Error(`Lead submission failed (${res.status})`);
+      }
+
       setStatus("success");
       trackLeadFormSubmit("ppc_budget_template", "PPC");
       setTimeout(downloadCsv, 400);
     } catch {
       setStatus("error");
-      setError("Something went wrong. Please try again or WhatsApp us.");
+      setError("Your download has started, but we couldn't save your details — please try again or WhatsApp us so we can send the review.");
     }
   };
 
@@ -186,6 +204,7 @@ export default function PpcBudgetClient() {
               <form onSubmit={handleSubmit} className="pb-form">
                 <input type="text" placeholder="Your name" value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} required />
                 <input type="email" placeholder="Your email" value={form.email} onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))} required />
+                <TurnstileWidget onToken={setTurnstileToken} />
                 <button type="submit" className="btn btn-primary" disabled={status === "loading"}>
                   {status === "loading" ? "Sending…" : "Email me the plan + free review →"}
                 </button>

@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import TurnstileWidget from "@/components/common/TurnstileWidget";
 
 interface Check { category: string; label: string; status: "pass" | "warn" | "fail"; detail: string }
 interface Report {
@@ -33,6 +34,8 @@ export default function AuditClient() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [captureFailed, setCaptureFailed] = useState(false);
 
   const runAudit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -63,7 +66,7 @@ export default function AuditClient() {
     if (!email.includes("@") || !name.trim() || !report) return;
     setSubmitting(true);
     try {
-      await fetch(`${BACKEND}/api/leads`, {
+      const res = await fetch(`${BACKEND}/api/leads`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -71,10 +74,22 @@ export default function AuditClient() {
           email: email.trim(),
           source_type: "website_audit",
           message: `Requested full website audit for ${report.url} (score ${report.score}/100).`,
+          turnstile_token: turnstileToken,
         }),
       });
+
+      // Unlocking the report regardless is deliberate — the visitor earned it.
+      // Silently DISCARDING the lead was not: this never checked res.ok, so a
+      // 422 or a dropped request lost the lead with no record while the user
+      // saw their report, invisible in every metric. Same fault as
+      // ExitIntentPopup (641f2ef) and the PPC template. It also sent no
+      // turnstile_token, so enabling Turnstile — still pending on the
+      // activation runbook — would have made every capture here a silent 422.
+      if (!res.ok) throw new Error(`lead capture failed (${res.status})`);
+      setCaptureFailed(false);
     } catch {
-      /* even if lead capture hiccups, don't block the user from their report */
+      // Report still unlocks; we just know the lead did not land.
+      setCaptureFailed(true);
     } finally {
       setUnlocked(true);
       setSubmitting(false);
@@ -152,10 +167,18 @@ export default function AuditClient() {
               <form onSubmit={unlock} className="aud-gate-form">
                 <input type="text" placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)} required className="aud-input" aria-label="Your name" />
                 <input type="email" placeholder="you@company.com" value={email} onChange={(e) => setEmail(e.target.value)} required className="aud-input" aria-label="Your email" />
+                <TurnstileWidget onToken={setTurnstileToken} />
                 <button type="submit" className="aud-btn" disabled={submitting}>{submitting ? "Unlocking…" : "Unlock full report →"}</button>
               </form>
               <p className="aud-privacy">🔒 No spam. Unsubscribe anytime.</p>
             </div>
+          )}
+
+          {unlocked && captureFailed && (
+            <p className="aud-note" style={{ color: "#FF9800", fontSize: ".85rem", marginTop: ".5rem" }}>
+              Your report is unlocked, but we couldn&apos;t save your details. If you'd like the
+              full write-up emailed over, please <a href="/contact/">send it again</a>.
+            </p>
           )}
 
           {/* CTA after unlock */}
