@@ -121,8 +121,25 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   }, [theme]);
 
   useEffect(() => {
-    if (!loading && !isAuthenticated) router.push("/login");
-  }, [loading, isAuthenticated, router]);
+    if (loading || isAuthenticated) return;
+
+    // Hard navigation, not router.push().
+    //
+    // This is a static export (output: "export"), and a client-side RSC
+    // navigation from /dashboard/* to /login fails its payload fetch every
+    // time with "Module N was instantiated because it was required from
+    // module M, but the module factory is not available" — the page bundles
+    // are generated separately and their module graphs do not line up. Next
+    // then falls back to a full browser navigation anyway, so the redirect
+    // has always worked; it just did a doomed RSC fetch and logged an error
+    // on every unauthenticated dashboard visit first.
+    //
+    // Going straight to a hard navigation skips the failed round-trip. A
+    // logged-out redirect wants a clean document load regardless: it drops any
+    // stale client state from the session that just expired. replace() keeps
+    // /dashboard out of history so Back does not bounce off the guard.
+    window.location.replace("/login/");
+  }, [loading, isAuthenticated]);
 
   useEffect(() => {
     const saved = localStorage.getItem("dash-sidebar-collapsed");
