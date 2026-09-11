@@ -17,6 +17,9 @@ use Carbon\Carbon;
 
 class AnalyticsController extends Controller
 {
+    /** OAuth state tokens live 10 minutes, matching GoogleOAuthController. */
+    private const STATE_CACHE_TTL = 600;
+
     // GET /api/dashboard/analytics/overview
     public function overview()
     {
@@ -288,6 +291,14 @@ class AnalyticsController extends Controller
         $clientId    = config('services.google.client_id');
         $redirectUri = url('/api/dashboard/analytics/ga4/callback');
 
+        // CSRF protection. With no state token, anyone could hand this
+        // callback an authorization code of their own and have the server
+        // exchange it and store the resulting refresh token — pointing our
+        // dashboard at THEIR analytics property. GoogleOAuthController has
+        // done this since the GSC flow was built; this one never did.
+        $state = \Illuminate\Support\Str::random(40);
+        Cache::put("ga4_oauth_state:{$state}", true, self::STATE_CACHE_TTL);
+
         $params = http_build_query([
             'client_id'     => $clientId,
             'redirect_uri'  => $redirectUri,
@@ -295,6 +306,7 @@ class AnalyticsController extends Controller
             'response_type' => 'code',
             'access_type'   => 'offline',
             'prompt'        => 'consent',
+            'state'         => $state,
         ]);
 
         return response()->json([
@@ -311,6 +323,19 @@ class AnalyticsController extends Controller
     {
         $code  = $request->query('code');
         $error = $request->query('error');
+        $state = (string) $request->query('state', '');
+
+        // One-time use, same contract as the GSC callback.
+        $stateKey = "ga4_oauth_state:{$state}";
+        if (! $state || ! Cache::has($stateKey)) {
+            Log::warning('[GA4 OAuth] Invalid or expired state token — rejecting callback');
+
+            return response('<html><body style="font-family:sans-serif;background:#0a0a1a;color:#f00;padding:40px">
+                <h2>GA4 Connection Rejected</h2><p>Invalid or expired authorization state. Start the connection again from the dashboard.</p>
+                <script>setTimeout(()=>window.close(),4000)</script></body></html>', 400)
+                ->header('Content-Type', 'text/html');
+        }
+        Cache::forget($stateKey);
 
         if ($error || !$code) {
             return response('<html><body style="font-family:sans-serif;background:#0a0a1a;color:#f00;padding:40px">
@@ -335,26 +360,30 @@ class AnalyticsController extends Controller
                 throw new \RuntimeException('No refresh_token in response. Try revoking access at myaccount.google.com/permissions and re-authorizing.');
             }
 
-            // Write GA4_REFRESH_TOKEN to .env
-            $envPath    = base_path('.env');
-            $envContent = file_get_contents($envPath);
-            if (str_contains($envContent, 'GA4_REFRESH_TOKEN=')) {
-                $envContent = preg_replace('/^GA4_REFRESH_TOKEN=.*/m', 'GA4_REFRESH_TOKEN=' . $refreshToken, $envContent);
-            } else {
-                $envContent .= "\nGA4_REFRESH_TOKEN=" . $refreshToken . "\n";
-            }
-            file_put_contents($envPath, $envContent);
+            // Persist through EnvironmentManager, which writes .env AND mirrors
+            // into .env.{APP_ENV} before rebuilding the config cache.
+            //
+            // Writing base_path('.env') directly — as this did — is the bug that
+            // has bitten this project three times: production loads BOTH files
+            // and .env.production WINS for any key present in both. A token
+            // written only to .env is shadowed and never takes effect, so the
+            // connection reports success while analytics stays empty.
+            app(\App\Services\EnvironmentManager::class)->update(
+                ['GA4_REFRESH_TOKEN' => $refreshToken],
+                ['GA4_REFRESH_TOKEN'],
+                ['GA4_REFRESH_TOKEN' => 'services.google.ga4_refresh_token'],
+            );
 
-            // Clear config + GA4 caches so the new token is picked up immediately
             Cache::forget('ga4_access_token');
-            Cache::forget('ga4_property_id_' . md5(config('services.analytics.ga_id', '')));
-            \Artisan::call('config:clear');
+            // Cast: config() returns null (not the default) for a key that
+            // exists with a null value, and md5(null) is deprecated in PHP 8.1+.
+            Cache::forget('ga4_property_id_' . md5((string) (config('services.analytics.ga_id') ?? '')));
 
             return response('<html><body style="font-family:sans-serif;background:#050510;color:#0AFF9D;padding:40px;text-align:center">
                 <h2 style="font-size:2rem">Google Analytics Connected!</h2>
                 <p style="color:#aaa">You can close this window. Refresh the Analytics dashboard to see your GA4 data.</p>
                 <script>
-                    if(window.opener){ window.opener.postMessage({type:"GA4_CONNECTED"},"*"); }
+                    if(window.opener){ window.opener.postMessage({type:"GA4_CONNECTED"}, window.location.origin); }
                     setTimeout(()=>window.close(),3000);
                 </script></body></html>')
                 ->header('Content-Type', 'text/html');
