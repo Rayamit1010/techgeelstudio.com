@@ -299,7 +299,10 @@ export default function AgentsPage() {
 
   useEffect(() => {
     fetchAgents();
-    fetchLogs();
+    // fetchLogs() deliberately NOT called here: the
+    // [selectedKey, logsFilter] effect below also runs on mount and
+    // fetches them. Calling it in both meant logs/all?limit=80 fired
+    // TWICE on every visit to this page.
 
     // Poll every 20s so running status reflects reality
     pollRef.current = setInterval(() => {
