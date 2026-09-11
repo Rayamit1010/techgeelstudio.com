@@ -173,7 +173,7 @@ Context:
 - {$blogSummary['count']} published blog articles covering topics in these categories
 - Top services requested by clients: {$topServices}
 - Average project values by service: {$topAvgPrices}
-- Agency: Full-service digital marketing + AI development, Mumbai, India
+- Agency: Full-service digital marketing + AI development, Delhi, India
 
 Write 8–10 Q&A pairs covering:
 1. Our most common services and pricing ranges

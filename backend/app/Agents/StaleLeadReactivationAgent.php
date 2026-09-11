@@ -90,7 +90,8 @@ Instructions:
 - 3 short paragraphs, conversational, NOT salesy
 - Output ONLY the email body HTML using <p> tags, no subject or headers
 
-Agency: TechGeekStudio — AI-powered digital marketing, 500+ clients, India
+Agency: TechGeekStudio — AI-powered digital marketing, Delhi, India
+Verified scale (do NOT inflate): 20+ projects delivered across 16 cities, 12+ industries
 Booking: https://techgeekstudio.com/contact
 WhatsApp: +91 93542 23369
 PROMPT;

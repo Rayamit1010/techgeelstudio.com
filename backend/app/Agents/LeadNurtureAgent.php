@@ -99,7 +99,8 @@ Instructions:
 - End with a soft CTA to book a 15-min discovery call
 - Output ONLY the email body HTML (no subject, no headers), use <p> tags
 
-Agency: TechGeekStudio — AI-powered digital marketing, 500+ clients, India
+Agency: TechGeekStudio — AI-powered digital marketing, Delhi, India
+Verified scale (do NOT inflate): 20+ projects delivered across 16 cities, 12+ industries
 WhatsApp: +91 93542 23369
 Booking link: https://techgeekstudio.com/contact
 PROMPT;

@@ -102,7 +102,7 @@ class AdCopyGeneratorAgent extends BaseAgent
                 return substr($response->body(), 0, 3000);
             }
         } catch (\Throwable) {}
-        return "TechGeekStudio — AI-powered digital marketing agency. Services: SEO, PPC, Social Media, Web Design, AI Automation. 500+ clients. India.";
+        return "TechGeekStudio — AI-powered digital marketing agency based in Delhi, India. Services: SEO, PPC, Social Media, Web Design, AI Automation. 20+ projects across 16 cities.";
     }
 
     private function generateGoogleAdsCopy(AiProviderService $ai, string $pageContent, string $objective, string $industry, int $variants): array

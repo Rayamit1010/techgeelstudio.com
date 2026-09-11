@@ -144,7 +144,10 @@ PROMPT;
             return "B2B SaaS: rebuilt platform increased trial conversions by 65%. D2C brand: new website + CRO improvements led to 2.3× conversion rate improvement.";
         }
 
-        return "TechGeekStudio has delivered 500+ successful projects with average 3× ROI in the first 6 months, serving brands across India, UAE, US, and UK.";
+        // Audited figures only (commit 4c96396). This said "500+ successful
+        // projects with average 3x ROI" — a number the business cannot
+        // support, sent to prospects inside a commercial proposal.
+        return "TechGeekStudio has delivered 20+ projects across 16 cities and 12+ industries, with live client sites you can inspect at techgeekstudio.com/portfolio.";
     }
 
     private function wrapProposalEmail(string $name, string $body, string $service): string
@@ -187,7 +190,7 @@ PROMPT;
 
   <!-- Footer -->
   <p style="text-align:center;color:#444;font-size:.74rem;margin-top:20px;">
-    TechGeekStudio · Mumbai, India ·
+    TechGeekStudio · Delhi, India ·
     <a href="https://techgeekstudio.com" style="color:#0AFF9D">techgeekstudio.com</a><br>
     <span style="color:#333">This proposal was crafted specifically for you and is valid for 14 days.</span>
   </p>

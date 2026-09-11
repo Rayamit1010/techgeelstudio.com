@@ -199,7 +199,7 @@ CARD;
   <!-- Footer -->
   <div style="text-align:center;margin-top:22px;">
     <p style="color:#444;font-size:.73rem;">
-      TechGeekStudio · Mumbai, India ·
+      TechGeekStudio · Delhi, India ·
       <a href="https://techgeekstudio.com" style="color:#0AFF9D">techgeekstudio.com</a><br>
       <a href="{{unsubscribe}}" style="color:#444">Unsubscribe</a> ·
       <a href="https://techgeekstudio.com/blog" style="color:#444">All Articles</a>

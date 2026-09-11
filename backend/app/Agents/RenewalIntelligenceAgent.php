@@ -164,7 +164,7 @@ PROMPT;
     </div>
   </div>
   <p style="text-align:center;color:#444;font-size:.74rem;margin-top:16px">
-    TechGeekStudio · Mumbai ·
+    TechGeekStudio · Delhi ·
     <a href="https://wa.me/919354223369" style="color:#25D366">WhatsApp</a> ·
     <a href="https://techgeekstudio.com" style="color:#0AFF9D">techgeekstudio.com</a>
   </p>
