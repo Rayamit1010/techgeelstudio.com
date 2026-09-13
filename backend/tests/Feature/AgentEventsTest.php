@@ -112,7 +112,10 @@ class AgentEventsTest extends TestCase
             'suggestqueries.google.com/*' => Http::response(['q', [
                 'best seo services india for startups',     // already written
                 'seo services india jobs',                  // not a buyer
-                'seo services india pricing for ecommerce', // new
+                'ecommerce seo services in india',          // a provider search: service-page territory
+                'best seo services india for dubai brands', // foreign market
+                'seo services company indianapolis',        // "india" only as a substring
+                'what do seo services include in india',    // new
                 'how much do seo services cost in india',   // new
             ]]),
             '*' => Http::response([], 404),
@@ -123,7 +126,7 @@ class AgentEventsTest extends TestCase
         $again = $pool->refill($user->id, 15, ['seo services india']);
 
         $this->assertEqualsCanonicalizing(
-            ['seo services india pricing for ecommerce', 'how much do seo services cost in india'],
+            ['what do seo services include in india', 'how much do seo services cost in india'],
             $first['added'],
         );
         $this->assertSame([], $again['added'], 'a second refill must not duplicate the first');

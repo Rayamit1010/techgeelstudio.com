@@ -28,7 +28,7 @@ class KeywordPoolService
     public const SEEDS_PER_REFILL = 4;
 
     /** The agency's services, phrased the way a searcher would. */
-    private const SEEDS = [
+    public const SEEDS = [
         'seo services india',
         'digital marketing agency india',
         'ppc management services',
@@ -48,6 +48,34 @@ class KeywordPoolService
         'near me', 'job', 'jobs', 'salary', 'course', 'courses', 'free', 'pdf', 'ppt',
         'meaning', 'definition', 'wikipedia', 'login', 'internship', 'certification',
         'udemy', 'reddit', 'quora', 'youtube', 'full form', 'syllabus',
+    ];
+
+    /**
+     * Blog-shaped intent: a question, a comparison, a price, a "best of".
+     *
+     * The first live refill (2026-09-13) accepted "ecommerce seo services in
+     * mumbai" and "website development company india" - searches for a
+     * provider, which belong to the service and city pages. A blog post aimed
+     * at them competes with those pages instead of feeding them.
+     */
+    private const INFORMATIONAL = '/^(how|what|why|when|which|who|is|are|can|should|do|does|best|top)\b|\b(vs|versus|cost|costs|price|prices|pricing|guide|checklist|template|examples|tips|ideas|benefits|mistakes|trends|comparison|alternatives)\b/';
+
+    /** Words that make a query a search for a provider... */
+    private const PROVIDER = '/\b(company|companies|agency|agencies|service|services|consultant|consultants|consultancy|firm|firms|freelancer|freelancers)\b/';
+
+    /** ...unless it is phrased as a question or a "best of" list. */
+    private const LEADING_INTENT = '/^(how|what|why|when|which|who|is|are|can|should|do|does|best|top)\b/';
+
+    /**
+     * Markets the site does not serve. The overseas city pages were retired
+     * for 652 impressions and zero clicks, and the same first refill still
+     * produced "singapore" and "dubai" topics.
+     */
+    private const FOREIGN = [
+        'dubai', 'london', 'singapore', 'sydney', 'toronto', 'frankfurt', 'york', 'usa', 'america',
+        'american', 'uk', 'britain', 'british', 'uae', 'emirates', 'canada', 'canadian', 'australia',
+        'australian', 'indianapolis', 'california', 'texas', 'florida', 'germany', 'europe', 'malaysia',
+        'philippines', 'pakistan', 'bangladesh', 'nepal', 'nigeria', 'kenya', 'qatar', 'saudi', 'oman', 'kuwait',
     ];
 
     public function __construct(private KeywordExpansionService $expansion)
@@ -102,7 +130,7 @@ class KeywordPoolService
             $candidate = mb_strtolower(trim((string) preg_replace('/\s+/', ' ', $candidate)));
             $considered++;
 
-            if (! $this->acceptable($candidate) || $this->coveredBy($candidate, $taken)) {
+            if (! $this->isWorthAPost($candidate) || $this->coveredBy($candidate, $taken)) {
                 return;
             }
 
@@ -136,13 +164,7 @@ class KeywordPoolService
         return ['added' => $added, 'considered' => $considered, 'sources' => $sources];
     }
 
-    /**
-     * Informational queries the site already appears for.
-     *
-     * Only question- and comparison-shaped ones: a commercial query like
-     * "seo services in delhi" belongs to a service page, and a blog post aimed
-     * at it would compete with that page instead of helping it.
-     */
+    /** Queries the site already appears for, most-seen first. isWorthAPost() filters them. */
     private function searchConsoleQueries(): array
     {
         try {
@@ -160,17 +182,28 @@ class KeywordPoolService
 
         usort($rows, fn ($a, $b) => ($b['impressions'] ?? 0) <=> ($a['impressions'] ?? 0));
 
-        return array_values(array_filter(
-            array_map(fn ($r) => mb_strtolower((string) ($r['keys'][0] ?? '')), $rows),
-            fn ($q) => (bool) preg_match('/^(how|what|why|when|which|who|is|are|can|should|best|top)\b|\b(vs|versus|cost|price|pricing|guide|checklist)\b/', $q),
-        ));
+        return array_map(fn ($r) => mb_strtolower((string) ($r['keys'][0] ?? '')), $rows);
     }
 
-    private function acceptable(string $query): bool
+    /** Would a blog post aimed at this query help the site? */
+    public function isWorthAPost(string $query): bool
     {
+        $query = mb_strtolower(trim($query));
         $words = str_word_count($query);
 
         if ($words < 3 || $words > 8 || str_contains($query, 'techgeek')) {
+            return false;
+        }
+
+        if (! preg_match(self::INFORMATIONAL, $query)) {
+            return false;
+        }
+
+        if (preg_match(self::PROVIDER, $query) && ! preg_match(self::LEADING_INTENT, $query)) {
+            return false;
+        }
+
+        if (array_intersect(preg_split('/[^a-z]+/', $query) ?: [], self::FOREIGN)) {
             return false;
         }
 
