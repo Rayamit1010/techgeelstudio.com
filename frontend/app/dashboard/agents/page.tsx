@@ -35,6 +35,7 @@ interface LogEntry {
 
 const SCHEDULE_LABELS: Record<string, string> = {
   every_5min:  "Every 5 min",
+  every_15min: "Every 15 min",
   every_30min: "Every 30 min",
   hourly:      "Hourly",
   every_6h:    "Every 6h",

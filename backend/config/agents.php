@@ -112,7 +112,7 @@ return [
     'permissions' => [
         'technical_seo'           => ['http.read', 'db.read', 'alerts.write'],
         'on_page_seo_fix'         => ['db.read', 'db.write.content', 'ai.generate'],
-        'seo_content_gap'         => ['db.read', 'ai.generate', 'mail.admin'],
+        'seo_content_gap'         => ['db.read', 'ai.generate', 'mail.admin', 'db.write.content'],
         'image_seo'               => ['db.read', 'db.write.content', 'ai.generate'],
         'blog_quality'            => ['db.read', 'ai.generate'],
         'content_scheduler'       => ['db.read', 'db.write.content'],
@@ -258,6 +258,35 @@ return [
         'CLIENT_COMPLAINT' => [
             ['department' => 'customer_success', 'agent' => null, 'priority' => 1, 'risk' => 'high',
              'approval'   => true, 'objective' => 'ESCALATE: client complaint needs a human reply'],
+        ],
+
+        // 'coalesce' routes wake an agent's sweep, which covers every event
+        // at once, so repeats fold into one queued task. Routes without it get
+        // a task per distinct payload (see EventBus::dispatchPending).
+        'BLOG_PUBLISHED' => [
+            ['department' => 'seo', 'agent' => 'on_page_seo_fix', 'priority' => 3,
+             'objective'  => 'Check and fix on-page SEO on the newly published post'],
+            ['department' => 'seo', 'agent' => 'image_seo', 'priority' => 4, 'coalesce' => true,
+             'objective'  => 'Write alt text for newly published images'],
+            ['department' => 'social', 'agent' => 'social_auto_publish', 'priority' => 4, 'coalesce' => true,
+             'objective'  => 'Draft social copy for newly published posts'],
+            ['department' => 'social', 'agent' => 'social_scheduler', 'priority' => 5, 'coalesce' => true,
+             'objective'  => 'Schedule social posts for new drafts'],
+        ],
+
+        'LEAD_QUALIFIED' => [
+            ['department' => 'sales', 'agent' => 'proposal_generator', 'priority' => 2, 'coalesce' => true,
+             'objective'  => 'Draft proposals for newly qualified leads'],
+        ],
+
+        'INVOICE_PAID' => [
+            ['department' => 'customer_success', 'agent' => 'onboarding', 'priority' => 2, 'coalesce' => true,
+             'objective'  => 'Start onboarding for newly paid clients'],
+        ],
+
+        'KEYWORD_POOL_LOW' => [
+            ['department' => 'seo', 'agent' => 'seo_content_gap', 'priority' => 2, 'coalesce' => true,
+             'objective'  => 'Refill the keyword pool with distinct, real search queries'],
         ],
 
         'CONTENT_READY' => [

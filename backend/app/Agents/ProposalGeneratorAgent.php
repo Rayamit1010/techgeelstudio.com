@@ -21,6 +21,17 @@ class ProposalGeneratorAgent extends BaseAgent
 {
     protected function key(): string { return 'proposal_generator'; }
 
+    /**
+     * Woken by events rather than polling for them.
+     *
+     * The event only says "there may be work"; run() decides what the work
+     * is, exactly as the scheduled sweep does. See BaseAgent::wakesOnEvents().
+     */
+    protected function wakesOnEvents(): bool
+    {
+        return true;
+    }
+
     protected function run(): AgentResult
     {
         $autoSend  = (bool) $this->cfg('auto_send', false);

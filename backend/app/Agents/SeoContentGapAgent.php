@@ -43,9 +43,52 @@ class SeoContentGapAgent extends BaseAgent
      * Reports honestly when it finds nothing: "no decay signals" is a real
      * answer to "is this content decay?", not a failure.
      */
+    /**
+     * Top the autopilot's keyword pool back up.
+     *
+     * Fails (and so retries, then escalates to a person) when nothing distinct
+     * can be found: an empty pool means the autopilot goes back to rewriting
+     * old posts, which is worth a human's attention.
+     */
+    private function refillKeywordPool(AgentTask $task): AgentResult
+    {
+        $this->requirePermission('db.write.content');
+
+        $userId = (int) ($task->inputs['user_id'] ?? 0);
+        if ($userId <= 0) {
+            return AgentResult::success('No autopilot user named by the task', ['matched' => 0]);
+        }
+
+        $pool   = app(\App\Services\KeywordPoolService::class);
+        $before = $pool->eligible($userId)->count();
+
+        if ($before >= \App\Services\KeywordPoolService::LOW_WATER) {
+            return AgentResult::success("Keyword pool already has {$before} eligible keyword(s)", ['eligible' => $before]);
+        }
+
+        $out   = $pool->refill($userId);
+        $after = $pool->eligible($userId)->count();
+
+        if (! $out['added']) {
+            return AgentResult::failure(sprintf(
+                'Keyword pool still low (%d eligible): %d real queries considered, none distinct from existing posts',
+                $after, $out['considered'],
+            ));
+        }
+
+        return AgentResult::success(
+            sprintf('Keyword pool refilled: +%d keyword(s), %d -> %d eligible', count($out['added']), $before, $after),
+            ['added' => $out['added'], 'eligible_before' => $before, 'eligible_after' => $after, 'sources' => $out['sources']],
+        );
+    }
+
     protected function runTask(AgentTask $task): AgentResult
     {
         $this->requirePermission('db.read');
+
+        if (($task->context['event'] ?? null) === 'KEYWORD_POOL_LOW') {
+            return $this->refillKeywordPool($task);
+        }
 
         $inputs = $task->inputs ?: [];
 

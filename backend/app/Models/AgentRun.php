@@ -43,6 +43,7 @@ class AgentRun extends Model
     {
         return match ($schedule) {
             'every_5min'  => 300,
+            'every_15min' => 900,
             'every_30min' => 1800,
             'hourly'      => 3600,
             'every_6h'    => 21600,

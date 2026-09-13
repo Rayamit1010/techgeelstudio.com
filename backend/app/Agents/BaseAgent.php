@@ -96,8 +96,28 @@ abstract class BaseAgent
      */
     protected function handlesTasks(): bool
     {
+        return $this->wakesOnEvents();
+    }
+
+    /**
+     * Is this agent's whole job a sweep that an event can trigger?
+     *
+     * Most of the fleet polled on a timer for work that arrives as an event:
+     * 15 agents woke every 30-60 minutes to log "Skipped: nothing to do". An
+     * agent that returns true here gets its run() called as soon as a routed
+     * event lands (within one 5-minute tick), and its schedule becomes a
+     * safety sweep for anything an event failed to deliver.
+     *
+     * Only for agents whose run() is idempotent - it must find already-done
+     * work already done - because a wake and a sweep can overlap.
+     */
+    protected function wakesOnEvents(): bool
+    {
         return false;
     }
+
+    /** Result of this tick's event-triggered sweep, so several events cost one sweep. */
+    private ?AgentResult $wakeResult = null;
 
     /**
      * Perform one delegated task. Only called when handlesTasks() is true.
@@ -107,6 +127,10 @@ abstract class BaseAgent
      */
     protected function runTask(AgentTask $task): AgentResult
     {
+        if ($this->wakesOnEvents()) {
+            return $this->wake($task);
+        }
+
         throw new \LogicException(
             "Agent '{$this->key()}' claims to handle tasks but has not implemented runTask()."
         );
@@ -118,6 +142,42 @@ abstract class BaseAgent
      * Capped per tick so one agent with a deep backlog cannot monopolise the
      * cron run and starve the rest of the fleet.
      */
+    private function wake(AgentTask $task): AgentResult
+    {
+        if ($this->wakeResult === null) {
+            try {
+                $this->wakeResult = $this->run();
+            } catch (\Throwable $e) {
+                $this->wakeResult = AgentResult::failure($e->getMessage());
+            }
+        }
+
+        $event = (string) ($task->context['event'] ?? 'event');
+
+        return $this->wakeResult->success
+            ? AgentResult::success("{$event}: " . $this->wakeResult->summary, $this->wakeResult->metrics + ['woken_by' => $event])
+            : AgentResult::failure("{$event}: " . $this->wakeResult->summary, ['woken_by' => $event]);
+    }
+
+    /** An event-triggered sweep was this tick's run: record it like one. */
+    private function recordWake(AgentResult $result, int $tasks): AgentResult
+    {
+        $summary = "woken by {$tasks} event task(s): " . $result->summary;
+
+        $this->record->increment('run_count');
+        $this->record->increment($result->success ? 'success_count' : 'fail_count');
+        $this->record->update([
+            // Restarts the safety-sweep timer: a sweep just ran.
+            'last_run_at'  => now(),
+            'last_status'  => $result->success ? 'success' : 'failed',
+            'last_summary' => $summary,
+        ]);
+
+        return $result->success
+            ? AgentResult::success($summary, $result->metrics)
+            : AgentResult::failure($summary, $result->metrics);
+    }
+
     private function drainTasks(int $max = 5): int
     {
         $engine = app(TaskEngine::class);
@@ -155,8 +215,9 @@ abstract class BaseAgent
 
     public function execute(): AgentResult
     {
-        $this->runId  = Str::uuid()->toString();
-        $this->record = AgentRun::firstOrCreate(['agent_key' => $this->key()]);
+        $this->runId      = Str::uuid()->toString();
+        $this->record     = AgentRun::firstOrCreate(['agent_key' => $this->key()]);
+        $this->wakeResult = null;
 
         // Emergency stop for the whole fleet. Set AGENTS_ENABLED=false rather
         // than editing 21 rows or ripping out the cron entry under pressure.
@@ -181,6 +242,10 @@ abstract class BaseAgent
                 AiProviderService::attributeTo(null);
                 self::$current = null;
             }
+        }
+
+        if ($this->wakeResult !== null) {
+            return $this->recordWake($this->wakeResult, $tasksDone);
         }
 
         if (!$this->record->isDue()) {

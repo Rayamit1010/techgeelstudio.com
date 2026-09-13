@@ -57,5 +57,22 @@ class Lead extends Model
                 ]);
             }
         });
+
+        // Qualification is set by hand in the dashboard. The proposal agent
+        // used to poll every 30 minutes for it; now it is told.
+        static::updated(function (self $lead) {
+            if (! $lead->wasChanged('status') || $lead->status !== 'qualified') {
+                return;
+            }
+
+            try {
+                \App\Services\EventBus::emit('LEAD_QUALIFIED', [
+                    'lead_id' => $lead->id,
+                    'email'   => $lead->email,
+                ], null, 'info', 'lead_model');
+            } catch (\Throwable $e) {
+                \Illuminate\Support\Facades\Log::error('LEAD_QUALIFIED emit failed', ['lead_id' => $lead->id, 'error' => $e->getMessage()]);
+            }
+        });
     }
 }

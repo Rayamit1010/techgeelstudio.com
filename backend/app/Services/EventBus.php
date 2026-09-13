@@ -88,10 +88,25 @@ class EventBus
                     $objective = $handler['objective'] ?? "Handle {$event->name}";
                     $department = $handler['department'] ?? 'operations';
 
+                    // Fold only a genuine repeat. Folding every event with the
+                    // same objective also merged DIFFERENT work: two leads in one
+                    // tick shared one "qualify the new lead" task, the second
+                    // lead's id overwrote the first, and the first lead was
+                    // never qualified. Escalations fold (one question, asked
+                    // once); a route marked 'coalesce' wakes a sweep that covers
+                    // every event, so it folds while the task is still queued;
+                    // anything else folds only into a task with the same payload.
+                    $approval = (bool) ($handler['approval'] ?? false);
+                    $coalesce = (bool) ($handler['coalesce'] ?? false);
+
                     $open = AgentTask::whereNotIn('status', AgentTask::TERMINAL)
                         ->where('objective', $objective)
                         ->where('department', $department)
-                        ->first();
+                        ->orderBy('id')
+                        ->get()
+                        ->first(fn (AgentTask $t) => $approval
+                            || ($coalesce && $t->status !== AgentTask::RUNNING)
+                            || (! $coalesce && $t->inputs == $event->payload));
 
                     if ($open) {
                         // Keep the newest evidence and count how long this has

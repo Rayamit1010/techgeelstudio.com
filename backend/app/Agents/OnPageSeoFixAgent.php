@@ -58,10 +58,15 @@ class OnPageSeoFixAgent extends BaseAgent
             (array) ($inputs['slugs'] ?? $inputs['slug'] ?? $inputs['urls'] ?? $inputs['url'] ?? []),
         ));
 
+        // The id/slug conditions must be grouped. Ungrouped, this read
+        // "status = published OR id IN (...)", so a task naming one post
+        // selected every published post on the site.
         $blogs = Blog::where('status', 'published')
-            ->when($ids, fn ($q) => $q->orWhereIn('id', $ids))
-            ->when($slugs, fn ($q) => $q->orWhereIn('slug', $slugs))
-            ->when(! $ids && ! $slugs, fn ($q) => $q->whereRaw('1 = 0'))
+            ->where(function ($q) use ($ids, $slugs) {
+                $q->when($ids, fn ($q) => $q->orWhereIn('id', $ids))
+                  ->when($slugs, fn ($q) => $q->orWhereIn('slug', $slugs))
+                  ->when(! $ids && ! $slugs, fn ($q) => $q->whereRaw('1 = 0'));
+            })
             ->get();
 
         if ($blogs->isEmpty()) {

@@ -9,6 +9,32 @@ class Invoice extends Model
 {
     use HasFactory;
 
+    /** A paid invoice is a new client: start onboarding now, not on tomorrow's sweep. */
+    protected static function booted(): void
+    {
+        $announce = function (self $invoice): void {
+            if ($invoice->status !== 'paid') {
+                return;
+            }
+
+            try {
+                \App\Services\EventBus::emit('INVOICE_PAID', [
+                    'invoice_id'   => $invoice->id,
+                    'client_email' => $invoice->client_email,
+                ], null, 'info', 'invoice_model');
+            } catch (\Throwable $e) {
+                \Illuminate\Support\Facades\Log::error('INVOICE_PAID emit failed', ['invoice_id' => $invoice->id, 'error' => $e->getMessage()]);
+            }
+        };
+
+        static::created($announce);
+        static::updated(function (self $invoice) use ($announce) {
+            if ($invoice->wasChanged('status')) {
+                $announce($invoice);
+            }
+        });
+    }
+
     protected $fillable = [
         'invoice_number', 'lead_id', 'client_name', 'client_email',
         'client_phone', 'client_company', 'items', 'subtotal',

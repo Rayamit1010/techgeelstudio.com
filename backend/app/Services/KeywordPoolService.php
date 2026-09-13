@@ -1,0 +1,208 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\Blog;
+use App\Models\Keyword;
+use App\Support\KeywordSimilarity;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Log;
+
+/**
+ * The autopilot's supply of topics it has not written about yet.
+ *
+ * For weeks every tracked keyword was rejected by the cannibalisation guard,
+ * so the autopilot published nothing new and rewrote old posts instead - and
+ * nothing noticed, because a refresh looks like work. This measures the
+ * supply, and refills it from real search queries before it runs out.
+ */
+class KeywordPoolService
+{
+    /** Below this many eligible keywords, the pool is reported low. */
+    public const LOW_WATER = 5;
+
+    /** How many new keywords one refill aims to add. */
+    public const REFILL_TARGET = 15;
+
+    /** Seed topics explored per refill; rotated daily so refills cover different ground. */
+    public const SEEDS_PER_REFILL = 4;
+
+    /** The agency's services, phrased the way a searcher would. */
+    private const SEEDS = [
+        'seo services india',
+        'digital marketing agency india',
+        'ppc management services',
+        'social media marketing agency',
+        'website development company india',
+        'mobile app development company india',
+        'ai automation for small business',
+        'ecommerce seo services',
+        'local seo services',
+        'content marketing services',
+        'google ads agency',
+        'lead generation services india',
+    ];
+
+    /** Queries from people who are not buyers or readers of an agency blog. */
+    private const JUNK = [
+        'near me', 'job', 'jobs', 'salary', 'course', 'courses', 'free', 'pdf', 'ppt',
+        'meaning', 'definition', 'wikipedia', 'login', 'internship', 'certification',
+        'udemy', 'reddit', 'quora', 'youtube', 'full form', 'syllabus',
+    ];
+
+    public function __construct(private KeywordExpansionService $expansion)
+    {
+    }
+
+    /** Tracked keywords that no existing post already covers. */
+    public function eligible(int $userId, ?Collection $keywords = null): Collection
+    {
+        $keywords ??= Keyword::where('user_id', $userId)
+            ->where('status', 'tracking')
+            ->orderByDesc('search_volume')
+            ->get();
+
+        $written = $this->writtenKeywords($userId);
+
+        return $keywords
+            ->filter(fn ($k) => ! $this->coveredBy((string) $k->keyword, $written))
+            ->values();
+    }
+
+    /**
+     * Add real, distinct search queries to the pool.
+     *
+     * Sources, best first: informational queries Search Console already shows
+     * the site for, then Google autocomplete around the agency's services.
+     * Nothing is invented by a model - the weekly AI keyword step made up its
+     * search volumes, and a pool of plausible topics nobody searches for is
+     * how a site gets 1,247 impressions and zero clicks.
+     *
+     * @return array{added: string[], considered: int, sources: array<string,int>}
+     */
+    public function refill(int $userId, int $target = self::REFILL_TARGET, ?array $seeds = null): array
+    {
+        // A candidate may not repeat a written post OR a keyword already
+        // tracked, or the pool fills with near-duplicates of itself.
+        $taken = array_merge(
+            $this->writtenKeywords($userId),
+            Keyword::where('user_id', $userId)->pluck('keyword')
+                ->map(fn ($k) => mb_strtolower(trim((string) $k)))->all(),
+        );
+
+        $added      = [];
+        $considered = 0;
+        $sources    = ['search_console' => 0, 'autocomplete' => 0];
+
+        $consider = function (string $candidate, string $source) use (&$taken, &$added, &$considered, &$sources, $userId, $target): void {
+            if (count($added) >= $target) {
+                return;
+            }
+
+            $candidate = mb_strtolower(trim((string) preg_replace('/\s+/', ' ', $candidate)));
+            $considered++;
+
+            if (! $this->acceptable($candidate) || $this->coveredBy($candidate, $taken)) {
+                return;
+            }
+
+            Keyword::create(['user_id' => $userId, 'keyword' => $candidate, 'status' => 'tracking']);
+            $taken[] = $candidate;
+            $added[] = $candidate;
+            $sources[$source]++;
+        };
+
+        foreach ($this->searchConsoleQueries() as $query) {
+            $consider($query, 'search_console');
+        }
+
+        if ($seeds === null) {
+            $offset = now()->dayOfYear % count(self::SEEDS);
+            $seeds  = array_slice(array_merge(array_slice(self::SEEDS, $offset), array_slice(self::SEEDS, 0, $offset)), 0, self::SEEDS_PER_REFILL);
+        }
+
+        foreach ($seeds as $seed) {
+            if (count($added) >= $target) {
+                break;
+            }
+
+            $expanded = $this->expansion->expand($seed, false);
+
+            foreach (array_merge($expanded['commercial'] ?? [], $expanded['questions'] ?? [], $expanded['long_tail'] ?? []) as $suggestion) {
+                $consider((string) $suggestion, 'autocomplete');
+            }
+        }
+
+        return ['added' => $added, 'considered' => $considered, 'sources' => $sources];
+    }
+
+    /**
+     * Informational queries the site already appears for.
+     *
+     * Only question- and comparison-shaped ones: a commercial query like
+     * "seo services in delhi" belongs to a service page, and a blog post aimed
+     * at it would compete with that page instead of helping it.
+     */
+    private function searchConsoleQueries(): array
+    {
+        try {
+            $rows = app(SearchConsoleService::class)->searchAnalytics(
+                now()->subDays(90)->toDateString(),
+                now()->subDays(2)->toDateString(),
+                ['query'],
+                250,
+            ) ?? [];
+        } catch (\Throwable $e) {
+            Log::info('[KeywordPool] Search Console unavailable: ' . $e->getMessage());
+
+            return [];
+        }
+
+        usort($rows, fn ($a, $b) => ($b['impressions'] ?? 0) <=> ($a['impressions'] ?? 0));
+
+        return array_values(array_filter(
+            array_map(fn ($r) => mb_strtolower((string) ($r['keys'][0] ?? '')), $rows),
+            fn ($q) => (bool) preg_match('/^(how|what|why|when|which|who|is|are|can|should|best|top)\b|\b(vs|versus|cost|price|pricing|guide|checklist)\b/', $q),
+        ));
+    }
+
+    private function acceptable(string $query): bool
+    {
+        $words = str_word_count($query);
+
+        if ($words < 3 || $words > 8 || str_contains($query, 'techgeek')) {
+            return false;
+        }
+
+        foreach (self::JUNK as $junk) {
+            if (preg_match('/\b' . preg_quote($junk, '/') . '\b/u', $query)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private function writtenKeywords(int $userId): array
+    {
+        return Blog::where('author_id', $userId)
+            ->whereIn('status', ['published', 'ai_review', 'scheduled', 'draft'])
+            ->whereNotNull('target_keyword')
+            ->pluck('target_keyword')
+            ->map(fn ($k) => mb_strtolower(trim((string) $k)))
+            ->all();
+    }
+
+    private function coveredBy(string $candidate, array $existing): bool
+    {
+        $candidate = mb_strtolower(trim($candidate));
+
+        foreach ($existing as $other) {
+            if ($candidate === $other || KeywordSimilarity::score($candidate, $other) >= KeywordSimilarity::THRESHOLD) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+}

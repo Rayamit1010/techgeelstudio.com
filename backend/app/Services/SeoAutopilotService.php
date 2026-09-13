@@ -508,28 +508,24 @@ PROMPT;
             ];
         }
 
-        $writtenKeywords = Blog::where('author_id', $userId)
-            ->whereIn('status', ['published', 'ai_review', 'scheduled', 'draft'])
-            ->whereNotNull('target_keyword')
-            ->pluck('target_keyword')
-            ->map(fn($keyword) => strtolower(trim((string) $keyword)))
-            ->toArray();
-
         // Reject anything that merely rephrases a topic we've already covered.
-        $newKeywords = $allKeywords
-            ->filter(function ($keyword) use ($writtenKeywords) {
-                $candidate = strtolower(trim((string) $keyword->keyword));
-                foreach ($writtenKeywords as $existing) {
-                    if ($candidate === $existing) return false;
-                    if (KeywordSimilarity::score($candidate, $existing) >= KeywordSimilarity::THRESHOLD) {
-                        Log::info("[SeoAutopilot] Skipping '{$candidate}' — too similar to existing '{$existing}' (cannibalisation guard).");
-                        return false;
-                    }
-                }
-                return true;
-            })
-            ->take($limit)
-            ->values();
+        $eligible    = app(KeywordPoolService::class)->eligible($userId, $allKeywords);
+        $newKeywords = $eligible->take($limit)->values();
+
+        // Say so BEFORE the pool is empty. It ran dry once already and the
+        // autopilot spent weeks rewriting old posts without anyone noticing.
+        // KEYWORD_POOL_LOW wakes seo_content_gap to refill it from real queries.
+        $remaining = $eligible->count() - $newKeywords->count();
+        if ($remaining < KeywordPoolService::LOW_WATER) {
+            try {
+                EventBus::emit('KEYWORD_POOL_LOW', [
+                    'user_id'  => $userId,
+                    'eligible' => $remaining,
+                ], null, 'warning', 'seo_autopilot');
+            } catch (\Throwable $e) {
+                Log::warning('[SeoAutopilot] KEYWORD_POOL_LOW emit failed: ' . $e->getMessage());
+            }
+        }
 
         if ($newKeywords->isNotEmpty()) {
             return [
