@@ -111,19 +111,11 @@ Guidelines:
 - Do NOT wrap in markdown fences, return pure JSON only
 PROMPT;
 
-        $raw = $ai->generate($prompt, 'You are an expert social media content strategist.', 800);
-
-        // Parse JSON — if AI wraps in markdown fences, strip them
-        $raw = preg_replace('/^```(?:json)?\s*/m', '', $raw);
-        $raw = preg_replace('/\s*```$/m', '', $raw);
-
-        $drafts = json_decode(trim($raw), true);
-
-        if (!is_array($drafts)) {
-            // Fallback: store raw text if JSON parse fails
-            $drafts = ['raw' => $raw];
+        try {
+            return $ai->chatJson($prompt, 'You are an expert social media content strategist.', 800, null, $raw);
+        } catch (\UnexpectedValueException) {
+            // Still not JSON after a repair pass: keep the text for a human.
+            return ['raw' => (string) $raw];
         }
-
-        return $drafts;
     }
 }

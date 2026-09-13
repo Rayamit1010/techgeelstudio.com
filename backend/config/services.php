@@ -57,6 +57,7 @@ return [
         // like a permissions problem and is not. Verified against the live
         // /v1/models list for this key: the llama models are gone entirely.
         'groq_model'         => env('GROQ_MODEL', 'openai/gpt-oss-120b'),
+        'groq_small_model'   => env('GROQ_SMALL_MODEL', 'openai/gpt-oss-20b'),
         'claude_key'         => env('CLAUDE_API_KEY'),
         'claude_model'       => env('CLAUDE_MODEL', 'claude-sonnet-4-6'),
         'openai_key'         => env('OPENAI_API_KEY'),

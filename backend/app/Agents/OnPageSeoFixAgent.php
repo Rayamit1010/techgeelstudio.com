@@ -437,9 +437,8 @@ Rules:
 - Return ONLY valid JSON array, nothing else
 PROMPT;
                 try {
-                    $faqRaw  = $this->ai->generate($faqPrompt, 'You are an SEO schema specialist.', 300);
-                    $faqData = json_decode(trim($faqRaw), true);
-                    if (is_array($faqData) && count($faqData) > 0) {
+                    $faqData = $this->ai->chatJson($faqPrompt, 'You are an SEO schema specialist.', 300);
+                    if (array_is_list($faqData) && count($faqData) > 0) {
                         $faqItems = array_map(fn($q) => [
                             "@type"          => "Question",
                             "name"           => $q['question'] ?? '',

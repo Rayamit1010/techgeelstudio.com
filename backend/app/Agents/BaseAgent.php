@@ -191,7 +191,6 @@ abstract class BaseAgent
 
         // Mark running
         $this->record->update(['last_status' => 'running']);
-        $this->info('Agent started', ['run_id' => $this->runId]);
 
         AiProviderService::attributeTo($this->key());
         self::$current = $this->record;
@@ -222,7 +221,9 @@ abstract class BaseAgent
 
             if ($result->success) {
                 $this->record->increment('success_count');
-                $this->info($result->summary, array_merge($result->metrics, ['elapsed_ms' => $elapsed]));
+                if ($this->worthLogging($result->summary)) {
+                    $this->info($result->summary, array_merge($result->metrics, ['elapsed_ms' => $elapsed]));
+                }
             } else {
                 $this->record->increment('fail_count');
                 $this->error($result->summary, $result->metrics);
@@ -248,7 +249,9 @@ abstract class BaseAgent
                 || str_contains($msg, 'API key missing')
                 || str_contains($msg, 'Unauthorized')
                 || str_contains($msg, 'insufficient_quota')
-                || str_contains($msg, 'rate limit');
+                || str_contains($msg, 'rate limit')
+                || str_contains($msg, 'All AI providers')
+                || str_contains($msg, 'budget reached');
 
             if ($isAiOutage) {
                 $this->warning('AI provider unavailable — skipped: ' . $msg);
@@ -277,6 +280,29 @@ abstract class BaseAgent
             AiProviderService::attributeTo(null);
             self::$current = null;
         }
+    }
+
+    /**
+     * Whether a successful run's summary adds anything to the log.
+     *
+     * Most log rows were noise: every run wrote "Agent started", and agents
+     * polling every 5-30 minutes wrote "Skipped: no leads" or "queue steady"
+     * hundreds of times a day. That buried the rows that matter, and blinded
+     * the failure-streak check in DepartmentManagerAgent - a failing run wrote
+     * "Agent started" (info) before its error, so three errors in a row never
+     * appeared as three log rows in a row. last_run_at and last_summary still
+     * record every run; the log keeps what changed.
+     */
+    private function worthLogging(string $summary): bool
+    {
+        if (str_starts_with($summary, 'Skipped:')) {
+            return false;
+        }
+
+        return ! AgentLog::where('agent_key', $this->key())
+            ->where('created_at', '>=', now()->subHours(6))
+            ->where('message', $summary)
+            ->exists();
     }
 
     // ── Logging helpers ────────────────────────────────────────────────────

@@ -122,7 +122,7 @@ class ExecutiveReportCommand extends Command
 
         // ── Money ──────────────────────────────────────────────────────────
         $spend   = AiUsage::where('created_at', '>=', $since)->sum('estimated_cost_usd');
-        $calls   = AiUsage::where('created_at', '>=', $since)->count();
+        $calls   = AiUsage::where('created_at', '>=', $since)->where('provider', '!=', 'cache')->count();
         $failed  = AiUsage::where('created_at', '>=', $since)->where('success', false)->count();
         $monthly = AiUsage::spentThisMonth();
         $cap     = (float) config('ai.budget.monthly_usd', 0);
