@@ -76,6 +76,19 @@ DirectoryIndex index.html
   RewriteRule ^mobile-app-development/?$     /services/app-development/ [R=301,L]
   RewriteRule ^crm-development/?$            /services/crm/ [R=301,L]
   RewriteRule ^custom-crm/?$                 /services/crm/ [R=301,L]
+
+  # Retired pages still served live (found 2026-09-13). The deploy is
+  # additive, so removing a route from the build leaves its old HTML on the
+  # server — and these three had no redirect, so they kept answering 200
+  # with index,follow and a SELF-referencing canonical. Google had no reason
+  # to treat them as anything but real pages:
+  #  - /privacy/ was an outdated privacy policy, live and indexable
+  #    alongside the current /privacy-policy/ — two policies at once
+  #  - /get-seo-audit/ was a retired lead magnet
+  #  - /portfolio/_placeholder/ is an SSG build artifact titled 'Case Study'
+  RewriteRule ^privacy/?$                   /privacy-policy/ [R=301,L]
+  RewriteRule ^get-seo-audit/?$             /free-audit/ [R=301,L]
+  RewriteRule ^portfolio/_placeholder/?$    /portfolio/ [R=301,L]
   RewriteRule ^cms-development/?$            /services/cms-development/ [R=301,L]
   RewriteRule ^ui-ux-design/?$               /services/ui-ux/ [R=301,L]
   RewriteRule ^ai-automation/?$              /services/ai-automation/ [R=301,L]
