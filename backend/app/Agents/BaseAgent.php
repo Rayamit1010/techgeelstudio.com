@@ -171,6 +171,7 @@ abstract class BaseAgent
             'last_run_at'  => now(),
             'last_status'  => $result->success ? 'success' : 'failed',
             'last_summary' => $summary,
+            'fail_streak'  => $result->success ? 0 : (int) $this->record->fail_streak + 1,
         ]);
 
         return $result->success
@@ -298,6 +299,11 @@ abstract class BaseAgent
                 'last_run_at'   => now(),
                 'last_status'   => $result->success ? 'success' : 'failed',
                 'last_summary'  => $result->summary,
+                // Consecutive failed RUNS. Error-level log rows could not stand
+                // in for this: security_audit logs every critical finding at
+                // error level, so a successful audit that found something read
+                // as a failing agent.
+                'fail_streak'   => $result->success ? 0 : (int) $this->record->fail_streak + 1,
             ]);
 
             return $result;
@@ -338,6 +344,7 @@ abstract class BaseAgent
                 'last_run_at'  => now(),
                 'last_status'  => 'failed',
                 'last_summary' => 'Exception: ' . $msg,
+                'fail_streak'  => (int) $this->record->fail_streak + 1,
             ]);
 
             return AgentResult::failure($msg);

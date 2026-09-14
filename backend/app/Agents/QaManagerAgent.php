@@ -35,6 +35,35 @@ class QaManagerAgent extends DepartmentManagerAgent
     /** Sampled per run — enough to catch systemic rot without a full crawl. */
     private const SAMPLE = 8;
 
+    private const RECHECK_AFTER_SECONDS = 10;
+
+    /** What is wrong with the live post, or null when it serves correctly. */
+    private function checkPost(string $slug): ?string
+    {
+        try {
+            $res = Http::timeout(20)->withHeaders(['Cache-Control' => 'no-cache'])
+                ->get(self::SITE . '/blog/' . $slug . '/');
+        } catch (\Throwable $e) {
+            return 'unreachable: ' . mb_substr($e->getMessage(), 0, 80);
+        }
+
+        if (! $res->successful()) {
+            return 'HTTP ' . $res->status();
+        }
+
+        $html = $res->body();
+
+        // The symptoms actually observed in production, in order of how badly
+        // each misleads a crawler.
+        return match (true) {
+            str_contains($html, 'Loading Article')      => 'serving the empty SPA shell',
+            str_contains($html, 'Page Not Found')       => 'soft 404 under HTTP 200',
+            ! preg_match('/<h1[\s>]/i', $html)          => 'no H1',
+            ! str_contains($html, 'rel="canonical"')    => 'no canonical',
+            default                                     => null,
+        };
+    }
+
     protected function run(): AgentResult
     {
         $sample = Blog::where('status', 'published')
@@ -49,33 +78,22 @@ class QaManagerAgent extends DepartmentManagerAgent
         $failures = [];
 
         foreach ($sample as $post) {
-            $url = self::SITE . '/blog/' . $post->slug . '/';
-
-            try {
-                $res = Http::timeout(20)->withHeaders(['Cache-Control' => 'no-cache'])->get($url);
-            } catch (\Throwable $e) {
-                $failures[] = ['slug' => $post->slug, 'problem' => 'unreachable: ' . mb_substr($e->getMessage(), 0, 80)];
-                continue;
+            if ($problem = $this->checkPost($post->slug)) {
+                $failures[] = ['slug' => $post->slug, 'problem' => $problem];
             }
+        }
 
-            if (! $res->successful()) {
-                $failures[] = ['slug' => $post->slug, 'problem' => 'HTTP ' . $res->status()];
-                continue;
-            }
+        // Confirm before raising anything. A single dropped connection
+        // ("cURL error 56") raised a CRITICAL "published post not serving"
+        // escalation on 2026-09-07 for a page that was fine. A real fault is
+        // still there a few seconds later; a network blip is not.
+        if ($failures) {
+            sleep(self::RECHECK_AFTER_SECONDS);
 
-            $html = $res->body();
-
-            // The three symptoms actually observed in production, in order of
-            // how badly each misleads a crawler.
-            if (str_contains($html, 'Loading Article')) {
-                $failures[] = ['slug' => $post->slug, 'problem' => 'serving the empty SPA shell'];
-            } elseif (str_contains($html, 'Page Not Found')) {
-                $failures[] = ['slug' => $post->slug, 'problem' => 'soft 404 under HTTP 200'];
-            } elseif (! preg_match('/<h1[\s>]/i', $html)) {
-                $failures[] = ['slug' => $post->slug, 'problem' => 'no H1'];
-            } elseif (! str_contains($html, 'rel="canonical"')) {
-                $failures[] = ['slug' => $post->slug, 'problem' => 'no canonical'];
-            }
+            $failures = array_values(array_filter(
+                $failures,
+                fn ($f) => $this->checkPost($f['slug']) !== null,
+            ));
         }
 
         foreach ($failures as $f) {
@@ -104,7 +122,7 @@ class QaManagerAgent extends DepartmentManagerAgent
 
         return [
             'published posts'      => (clone $published)->count(),
-            'in review'            => Blog::where('status', 'review')->count(),
+            'in review'            => Blog::where('status', 'ai_review')->count(),
             'drafts'               => Blog::where('status', 'draft')->count(),
             'tasks completed (7d)' => $this->tasksCompleted(),
         ];

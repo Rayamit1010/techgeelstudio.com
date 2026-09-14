@@ -144,7 +144,7 @@ return [
         'ad_copy_generator'       => ['db.read', 'ai.generate', 'mail.admin'],
         // The COO reassigns and escalates work; it never sends anything
         // outward and never generates content, so it needs neither.
-        'operations_manager'      => ['db.read', 'db.write.tasks'],
+        'operations_manager'      => ['db.read', 'db.write.tasks', 'agents.pause'],
         // Managers observe their department and escalate. None is granted a
         // write beyond the task queue, or any outbound channel.
         'seo_manager'             => ['db.read', 'http.read', 'alerts.write'],
@@ -159,7 +159,7 @@ return [
         // Both inspect and report. Neither is granted any write: an agent
         // that can silently change production security settings or restart
         // services is a bigger risk than what it would find.
-        'security_audit'          => ['http.read', 'db.read', 'alerts.write'],
+        'security_audit'          => ['http.read', 'db.read', 'alerts.write', 'fs.tighten_secret_modes'],
         // Reads Search Console and writes only its own baseline memory.
         'search_console'          => ['http.read', 'db.read', 'alerts.write'],
         // Fetches public pages to qualify and verify links, and writes only its
@@ -266,6 +266,10 @@ return [
         'BLOG_PUBLISHED' => [
             ['department' => 'seo', 'agent' => 'on_page_seo_fix', 'priority' => 3,
              'objective'  => 'Check and fix on-page SEO on the newly published post'],
+            // Auto-published posts skip the review gate entirely, so score them
+            // on the way out. Heuristic scoring - no AI call.
+            ['department' => 'content', 'agent' => 'blog_quality', 'priority' => 5,
+             'objective'  => 'Score the quality of the newly published post'],
             ['department' => 'seo', 'agent' => 'image_seo', 'priority' => 4, 'coalesce' => true,
              'objective'  => 'Write alt text for newly published images'],
             ['department' => 'social', 'agent' => 'social_auto_publish', 'priority' => 4, 'coalesce' => true,

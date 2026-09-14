@@ -69,7 +69,18 @@ class AgentController extends Controller
     public function toggle(string $key): JsonResponse
     {
         $record = AgentRun::where('agent_key', $key)->firstOrFail();
-        $record->update(['enabled' => !$record->enabled]);
+        $enabling = ! $record->enabled;
+        $changes  = ['enabled' => $enabling];
+
+        // Re-enabling is the "fixed it" signal for an agent operations_manager
+        // paused: clear the pause note and give it a clean failure streak.
+        if ($enabling) {
+            $config = $record->config ?? [];
+            unset($config['paused']);
+            $changes += ['config' => $config, 'fail_streak' => 0];
+        }
+
+        $record->update($changes);
 
         return response()->json([
             'message' => "Agent {$key} " . ($record->enabled ? 'enabled' : 'disabled'),

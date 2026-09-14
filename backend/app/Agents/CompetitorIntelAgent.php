@@ -2,6 +2,7 @@
 
 namespace App\Agents;
 
+use App\Models\AgentMemory;
 use App\Models\Blog;
 use App\Services\AiProviderService;
 use Illuminate\Support\Facades\Http;
@@ -60,20 +61,50 @@ class CompetitorIntelAgent extends BaseAgent
         $competitorUrls = array_slice($competitorUrls, 0, $maxCompetitors);
         $ai             = app(AiProviderService::class);
         $intelligenceData = [];
+        $changed = 0;
 
         foreach ($competitorUrls as $url) {
             try {
                 $content = $this->fetchCompetitorContent($url, $jinaKey);
                 if (!$content) continue;
 
+                // This agent used 60% of all agent-attributed AI tokens,
+                // re-analysing the same five blog index pages every week whether
+                // or not anything on them had changed. Analyse a page only when
+                // its content has; otherwise reuse last week's analysis.
+                $memoryKey   = 'competitor:' . (parse_url($url, PHP_URL_HOST) ?: $url);
+                $fingerprint = self::fingerprint($content);
+                $previous    = AgentMemory::recall('agent', $memoryKey, null, $this->key());
+
+                if (is_array($previous) && ($previous['fingerprint'] ?? null) === $fingerprint && ! empty($previous['analysis'])) {
+                    $intelligenceData[] = ['url' => $url, 'analysis' => $previous['analysis'], 'changed' => false];
+                    continue;
+                }
+
                 $analysis = $this->analyzeCompetitorContent($ai, $url, $content);
-                $intelligenceData[] = ['url' => $url, 'analysis' => $analysis];
+                $intelligenceData[] = ['url' => $url, 'analysis' => $analysis, 'changed' => true];
+                $changed++;
+
+                AgentMemory::remember('agent', $memoryKey, [
+                    'fingerprint' => $fingerprint,
+                    'analysis'    => $analysis,
+                    'analysed_at' => now()->toDateTimeString(),
+                ], null, $this->key(), "Latest analysis of {$url}");
 
                 $this->info('Competitor analyzed', ['url' => $url, 'chars' => strlen($content)]);
 
             } catch (\Throwable $e) {
                 $this->warning("Competitor fetch failed for {$url}: " . $e->getMessage());
             }
+        }
+
+        // Nothing moved, so last week's brief still stands: no brief call, no
+        // email saying the same thing again.
+        if ($intelligenceData && $changed === 0) {
+            return AgentResult::success(sprintf(
+                'No competitor changes since the last brief — %d competitor page(s) unchanged, no brief sent',
+                count($intelligenceData),
+            ), ['competitors' => count($intelligenceData), 'changed' => 0]);
         }
 
         if (empty($intelligenceData)) {
@@ -118,6 +149,17 @@ class CompetitorIntelAgent extends BaseAgent
         } catch (\Throwable $e) {
             return AgentResult::failure('Brief email failed: ' . $e->getMessage());
         }
+    }
+
+    /**
+     * Identity of a page's content, ignoring what changes on every fetch.
+     *
+     * Digits are dropped because a blog index carries dates, view counts and
+     * "3 min read" labels that differ between fetches of an unchanged page.
+     */
+    public static function fingerprint(string $content): string
+    {
+        return sha1(trim((string) preg_replace(['/\d+/', '/\s+/'], ['', ' '], mb_strtolower($content))));
     }
 
     private function fetchCompetitorContent(string $url, string $jinaKey): ?string
