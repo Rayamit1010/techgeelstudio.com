@@ -51,6 +51,8 @@ class KpiExportTest extends TestCase
         $this->assertContains('unknown', array_column($lines, 1));
         $this->assertStringNotContainsString('Secret Name', $csv);
         $this->assertStringNotContainsString('@example.com', $csv);
+        $noHeader = $this->get('/api/reports/kpi.csv?token=t&days=30&header=0')->getContent();
+        $this->assertStringStartsWith('2026-09-10,', $noHeader);
         Carbon::setTestNow();
     }
 }

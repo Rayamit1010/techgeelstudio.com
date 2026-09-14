@@ -12,7 +12,7 @@ It combines three free sources:
 
 Ad spend comes later: add the Google Ads connector (free) once campaigns run, and Meta Ads through a Google Sheet export.
 
-## 1. Turn on the lead export (one-time, needs server access)
+## 1. Turn on the lead export (done 2026-09-14)
 
 The endpoint is `https://techgeekstudio.com/api/reports/kpi.csv`. It returns **aggregate counts only** — no names, emails, phone numbers or messages — and stays switched off (404) until a token is set.
 
@@ -55,10 +55,14 @@ Leave `form_submit` as a normal event, since it duplicates `generate_lead`.
 
 ## 3. Bring the export into Google Sheets
 
-1. Create a Google Sheet named **TechGeekStudio KPI feed**.
-2. In cell `A1` of the first tab, enter:
-   `=IMPORTDATA("https://techgeekstudio.com/api/reports/kpi.csv?token=your-long-random-token")`
-3. Google Sheets refreshes `IMPORTDATA` about once an hour. Keep the Sheet private; anyone who can open it can see the token in the formula.
+Already created: **TechGeekStudio KPI feed** (`https://docs.google.com/spreadsheets/d/1XEJybctVz6IN2MRub-SWaIv3s96qGd6ZfxQkkIHnOXg/edit`).
+
+- Tab **KPI**, cell `A1`, holds fixed headers plus the import, so Looker Studio can read the fields even before data arrives:
+  `={{"date","channel","leads","qualified_leads","meetings","proposals","won","lost","revenue_won_inr","avg_lead_score"};IFERROR(IMPORTDATA("https://techgeekstudio.com/api/reports/kpi.csv?header=0&token="&Settings!B2),{"","","","","","","","","",""})}`
+- Tab **Settings**, cell `B2`: paste the token there. It is stored on the owner's PC in `B:\Techgeekstudio\.deploy-key\kpi-export-token.txt` (gitignored).
+- Then click **Allow access** on the yellow bar so the formula may fetch from techgeekstudio.com.
+
+Google Sheets refreshes `IMPORTDATA` about once an hour. Keep the Sheet private; anyone who can open it can read the token.
 
 ## 4. Build the dashboard
 

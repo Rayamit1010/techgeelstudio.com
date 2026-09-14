@@ -27,6 +27,8 @@ class KpiExportController extends Controller
     private const MEETING   = ['meeting_booked', 'proposal_sent', 'negotiation', 'won'];
     private const PROPOSAL  = ['proposal_sent', 'negotiation', 'won'];
 
+    public const COLUMNS = ['date', 'channel', 'leads', 'qualified_leads', 'meetings', 'proposals', 'won', 'lost', 'revenue_won_inr', 'avg_lead_score'];
+
     public function __invoke(Request $request): Response
     {
         $token = (string) config('services.kpi_export.token');
@@ -65,7 +67,11 @@ class KpiExportController extends Controller
             });
 
         $out = fopen('php://temp', 'r+');
-        fputcsv($out, ['date', 'channel', 'leads', 'qualified_leads', 'meetings', 'proposals', 'won', 'lost', 'revenue_won_inr', 'avg_lead_score']);
+        // ?header=0 omits the header row, for a Google Sheet that keeps fixed
+        // headers in row 1 so Looker Studio can read the fields before any data.
+        if ($request->query('header') !== '0') {
+            fputcsv($out, self::COLUMNS);
+        }
         foreach ($rows as $r) {
             fputcsv($out, [
                 $r['date'], $r['channel'], $r['leads'], $r['qualified'], $r['meetings'], $r['proposals'],
