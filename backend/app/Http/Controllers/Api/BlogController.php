@@ -55,8 +55,10 @@ class BlogController extends Controller
         }
 
         if ($request->query('fields') === 'card') {
+            // target_keyword and canonical_url let the build group posts by
+            // service and skip posts consolidated onto another post.
             $query->select(['id', 'title', 'slug', 'excerpt', 'featured_image', 'published_at',
-                            'reading_time', 'author_id', 'category_id', 'tags']);
+                            'reading_time', 'author_id', 'category_id', 'tags', 'target_keyword', 'canonical_url']);
         }
 
         if ($request->category) {
