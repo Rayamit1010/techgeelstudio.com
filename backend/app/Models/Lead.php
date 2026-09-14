@@ -12,12 +12,27 @@ class Lead extends Model
         'status', 'notes', 'score', 'priority', 'assigned_to', 'follow_up_at',
         'unsubscribed_at',
         'ai_potential', 'ai_urgency', 'ai_assessed_at',
+        // Qualification (two-step form)
+        'website', 'goal',
+        // Attribution: where the lead came from. See App\Support\LeadAttribution.
+        'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content',
+        'gclid', 'fbclid', 'referrer', 'landing_page', 'first_landing_page', 'channel',
+        // Deal outcome, so revenue can be reported per channel.
+        'deal_value', 'won_at',
     ];
+
+    /** The sales pipeline, in order. 'lost' can follow any stage. */
+    public const STATUSES = ['new', 'contacted', 'qualified', 'meeting_booked', 'proposal_sent', 'negotiation', 'won', 'lost'];
+
+    /** Stages where the lead is still being worked. */
+    public const ACTIVE_STATUSES = ['new', 'contacted', 'qualified', 'meeting_booked', 'proposal_sent', 'negotiation'];
 
     protected $casts = [
         'unsubscribed_at' => 'datetime',
         'follow_up_at'    => 'datetime',
         'ai_assessed_at'  => 'datetime',
+        'won_at'          => 'datetime',
+        'deal_value'      => 'decimal:2',
     ];
 
     /**

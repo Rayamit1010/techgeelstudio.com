@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Mail;
  * Config keys:
  *   use_whatsapp   — send WhatsApp messages in addition to email (default: true)
  *   max_per_run    — max leads to process per run (default: 30)
- *   pause_statuses — comma-separated statuses to skip (default: "converted,lost")
+ *   pause_statuses — comma-separated statuses to skip (default: "won,lost")
  */
 class FollowUpSequencerAgent extends BaseAgent
 {
@@ -35,7 +35,7 @@ class FollowUpSequencerAgent extends BaseAgent
         // The old default "won,lost,spam" named two statuses leads.status does
         // not have and missed 'converted', so a lead who became a customer
         // stayed in the follow-up sequence.
-        $pauseStatuses = explode(',', $this->cfg('pause_statuses', 'converted,lost'));
+        $pauseStatuses = explode(',', $this->cfg('pause_statuses', 'won,lost'));
 
         $leads = Lead::whereNotNull('email')
             ->whereNull('unsubscribed_at')   // never contact opted-out leads

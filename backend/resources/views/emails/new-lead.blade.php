@@ -77,6 +77,18 @@
     <div class="value">{{ $lead->source_page ?: 'Direct visit' }}</div>
   </div>
 
+  <div class="field">
+    <div class="label">Channel</div>
+    <div class="value">{{ $lead->channel ?: 'unknown' }}@if($lead->utm_campaign) &middot; campaign {{ $lead->utm_campaign }}@endif</div>
+  </div>
+
+  @if($lead->first_landing_page)
+  <div class="field">
+    <div class="label">First page they landed on</div>
+    <div class="value">{{ $lead->first_landing_page }}</div>
+  </div>
+  @endif
+
   <div class="cta">
     <a href="{{ config('services.frontend.url', 'https://techgeekstudio.com') }}/dashboard/leads" class="btn">
       Open in Dashboard

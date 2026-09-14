@@ -77,6 +77,7 @@ Route::get('/google-reviews',     [GoogleReviewsController::class, 'index']);
 
 // Contact form lead submission — rate-limited to 10/minute per IP
 Route::post('/leads', [LeadController::class, 'store'])->middleware('throttle:10,1');
+Route::post('/leads/{lead}/details', [LeadController::class, 'details'])->middleware('throttle:10,1');
 
 // Newsletter — public opt-in (throttled) + one-click HMAC-token unsubscribe
 Route::post('/subscribe',   [NewsletterController::class, 'subscribe'])->middleware('throttle:10,1');

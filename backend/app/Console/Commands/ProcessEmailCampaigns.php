@@ -61,8 +61,12 @@ class ProcessEmailCampaigns extends Command
                 $q->where('source_type', $campaign->segment);
                 break;
             case 'qualified':
+                $q->where('status', 'qualified');
+                break;
+            // 'converted' is the old name for won; existing campaigns keep working.
             case 'converted':
-                $q->where('status', $campaign->segment);
+            case 'won':
+                $q->where('status', 'won');
                 break;
         }
 

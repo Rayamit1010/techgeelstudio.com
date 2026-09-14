@@ -23,11 +23,13 @@ class LeadController extends Controller
             'service_interest' => 'nullable|string|max:255',
             'budget_range'     => 'nullable|string|max:100',
             'message'          => 'nullable|string|max:5000',
+            'website'          => 'nullable|string|max:500',
+            'goal'             => 'nullable|string|max:100',
             'turnstile_token'  => 'nullable|string',
-        ]);
+        ] + \App\Support\LeadAttribution::rules());
 
         // Strip HTML/script tags from free-text fields to prevent stored XSS
-        foreach (['name', 'company', 'message'] as $field) {
+        foreach (array_merge(['name', 'company', 'message', 'website', 'goal'], \App\Support\LeadAttribution::FIELDS) as $field) {
             if (isset($data[$field])) {
                 $data[$field] = strip_tags($data[$field]);
             }
@@ -67,6 +69,10 @@ class LeadController extends Controller
             ? $request->input('source_type')
             : 'contact_form';
         $data['status']      = 'new';
+
+        // Which channel produced this lead. Every lead before 2026-09-14 was
+        // stored without one, which made "revenue per channel" unanswerable.
+        $data['channel'] = \App\Support\LeadAttribution::channel($data);
 
         $lead = Lead::create($data);
 
@@ -162,9 +168,57 @@ class LeadController extends Controller
         }
 
         return response()->json([
-            'message' => 'Thank you! We will reach out within 2 hours.',
-            'lead_id' => $lead->id,
+            'message'       => 'Thank you! We will reach out within 2 hours.',
+            'lead_id'       => $lead->id,
+            // Lets step 2 of the form add qualification details to THIS lead
+            // without an account. See details().
+            'details_token' => \App\Support\LeadAttribution::detailsToken($lead),
         ], 201);
+    }
+
+    /**
+     * Public: step 2 of the lead form - add qualification details.
+     *
+     * Step 1 saves the lead immediately, so a visitor who stops at step 2 is
+     * still captured. This fills in business, website, goal and budget
+     * afterwards. It needs the signed token step 1 returned, only fills empty
+     * fields, and expires after a day, so it cannot be used to rewrite
+     * someone else's enquiry.
+     */
+    public function details(Request $request, Lead $lead): JsonResponse
+    {
+        $data = $request->validate([
+            'details_token' => 'required|string',
+            'company'       => 'nullable|string|max:255',
+            'website'       => 'nullable|string|max:500',
+            'goal'          => 'nullable|string|max:100',
+            'budget_range'  => 'nullable|string|max:100',
+            'message'       => 'nullable|string|max:5000',
+        ]);
+
+        if (! \App\Support\LeadAttribution::detailsTokenValid($lead, $data['details_token'])) {
+            return response()->json(['message' => 'This form has expired. Please send a new enquiry.'], 403);
+        }
+
+        $updates = [];
+        foreach (['company', 'website', 'goal', 'budget_range', 'message'] as $field) {
+            $value = trim(strip_tags((string) ($data[$field] ?? '')));
+            if ($value !== '' && blank($lead->{$field})) {
+                $updates[$field] = $value;
+            }
+        }
+
+        if ($updates) {
+            $lead->update($updates);
+
+            try {
+                app(LeadScoringService::class)->scoreAndSave($lead->fresh());
+            } catch (\Throwable $e) {
+                \Illuminate\Support\Facades\Log::warning('Lead rescoring after details failed', ['lead_id' => $lead->id, 'error' => $e->getMessage()]);
+            }
+        }
+
+        return response()->json(['message' => 'Thanks - that helps us prepare.', 'updated' => array_keys($updates)]);
     }
 
     /**
@@ -243,11 +297,7 @@ HTML;
             ->toArray();
 
         $total      = array_sum($byStatus);
-        $new        = $byStatus['new']        ?? 0;
-        $contacted  = $byStatus['contacted']  ?? 0;
-        $qualified  = $byStatus['qualified']  ?? 0;
-        $converted  = $byStatus['converted']  ?? 0;
-        $lost       = $byStatus['lost']       ?? 0;
+        $won        = $byStatus['won']        ?? 0;
 
         $today    = Lead::whereDate('created_at', $now->toDateString())->count();
         $thisWeek = Lead::whereBetween('created_at', [$now->copy()->startOfWeek(), $now->copy()->endOfWeek()])->count();
@@ -260,17 +310,20 @@ HTML;
             $trend[] = ['date' => $date, 'total' => $count];
         }
 
-        $conversionRate = $total > 0 ? round(($converted / $total) * 100, 1) : 0;
+        $conversionRate = $total > 0 ? round(($won / $total) * 100, 1) : 0;
+
+        $pipeline = [];
+        foreach (Lead::STATUSES as $status) {
+            $pipeline[$status] = (int) ($byStatus[$status] ?? 0);
+        }
 
         return response()->json([
             'total'           => $total,
-            'by_status'       => [
-                'new'        => $new,
-                'contacted'  => $contacted,
-                'qualified'  => $qualified,
-                'converted'  => $converted,
-                'lost'       => $lost,
-            ],
+            // 'converted' kept as an alias of won for older dashboard builds.
+            'by_status'       => $pipeline + ['converted' => $won],
+            'revenue_won'     => (float) Lead::where('status', 'won')->sum('deal_value'),
+            'by_channel'      => Lead::selectRaw("COALESCE(channel, 'unknown') as channel, COUNT(*) as leads, SUM(CASE WHEN status = 'won' THEN 1 ELSE 0 END) as won, SUM(CASE WHEN status = 'won' THEN COALESCE(deal_value, 0) ELSE 0 END) as revenue")
+                ->groupBy('channel')->orderByDesc('leads')->get(),
             'today'           => $today,
             'this_week'       => $thisWeek,
             'conversion_rate' => $conversionRate,
@@ -341,12 +394,23 @@ HTML;
     public function update(Request $request, Lead $lead): JsonResponse
     {
         $data = $request->validate([
-            'status'      => 'sometimes|in:new,contacted,qualified,converted,lost',
+            'status'      => 'sometimes|in:' . implode(',', Lead::STATUSES) . ',converted',
+            'deal_value'  => 'sometimes|nullable|numeric|min:0',
             'notes'       => 'sometimes|nullable|string',
             'priority'    => 'sometimes|in:urgent,high,normal,low',
             'follow_up_at'=> 'sometimes|nullable|date',
             'assigned_to' => 'sometimes|nullable|string|max:255',
         ]);
+
+        // 'converted' was the old name for a won deal; accept it from any
+        // client still sending it.
+        if (($data['status'] ?? null) === 'converted') {
+            $data['status'] = 'won';
+        }
+
+        if (($data['status'] ?? null) === 'won' && ! $lead->won_at) {
+            $data['won_at'] = now();
+        }
 
         $lead->update($data);
         return response()->json($lead);

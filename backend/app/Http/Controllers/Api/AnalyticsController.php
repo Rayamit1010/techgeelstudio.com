@@ -44,7 +44,7 @@ class AnalyticsController extends Controller
             ->pluck('total', 'source_type');
 
         $conversionRate = $totalLeads > 0
-            ? round((Lead::where('status', 'converted')->count() / $totalLeads) * 100, 1)
+            ? round((Lead::where('status', 'won')->count() / $totalLeads) * 100, 1)
             : 0;
 
         $leadTrend = Lead::select(

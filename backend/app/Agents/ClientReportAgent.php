@@ -97,9 +97,9 @@ class ClientReportAgent extends BaseAgent
         $leadsThisMonth  = Lead::whereBetween('created_at', [$monthStart, $monthEnd])->count();
         $leadsLastMonth  = Lead::whereBetween('created_at', [$prevStart, $monthStart])->count();
         $qualifiedLeads  = Lead::where('status', 'qualified')->whereBetween('updated_at', [$monthStart, $monthEnd])->count();
-        // 'converted', not 'won': leads.status has no 'won' value, so this
-        // counted zero wins in every monthly client report.
-        $wonLeads        = Lead::where('status', 'converted')->whereBetween('updated_at', [$monthStart, $monthEnd])->count();
+        // 'won' (renamed from 'converted' 2026-09-14 when the pipeline gained
+        // meeting, proposal and negotiation stages).
+        $wonLeads        = Lead::where('status', 'won')->whereBetween('updated_at', [$monthStart, $monthEnd])->count();
 
         $blogsPublished  = Blog::where('status', 'published')->whereBetween('published_at', [$monthStart, $monthEnd])->count();
         $overdueRevenue  = Invoice::where('status', 'sent')->where('due_date', '<', now())->sum('total');
