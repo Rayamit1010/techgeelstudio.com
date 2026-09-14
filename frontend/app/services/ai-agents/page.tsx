@@ -4,11 +4,11 @@ import FAQSection from "@/components/sections/FAQSection";
 
 export const metadata: Metadata = {
   title: "AI Agent Development India | Custom LLM Assistants", // template adds brand
-  description: "Build custom AI agents for support, sales, research, and operations. LLM-powered, 24/7, handling 95% of queries without human intervention. India's AI experts.",
+  description: "Build custom AI agents for support, sales, research, and operations. LLM-powered, available 24/7, grounded in your own knowledge base, with human handoff when it matters.",
   alternates: { canonical: "https://techgeekstudio.com/services/ai-agents" },
   openGraph: {
     title: "AI Agent Development India | Custom LLM Assistants | TechGeekStudio",
-    description: "Build custom AI agents for support, sales, research, and operations. LLM-powered, 24/7, handling 95% of queries without human intervention.",
+    description: "Build custom AI agents for support, sales, research, and operations. LLM-powered, available 24/7, with human handoff when it matters.",
     url: "https://techgeekstudio.com/services/ai-agents",
     images: [{ url: "https://techgeekstudio.com/og/ai-agents.png", width: 1200, height: 630, alt: "TechGeekStudio AI Agents" }],
   },
@@ -28,7 +28,6 @@ const serviceJsonLd = {
   url: "https://techgeekstudio.com/services/ai-agents",
   provider: { "@type": "Organization", "@id": "https://techgeekstudio.com/#organization", name: "TechGeekStudio" },
   areaServed: { "@type": "Country", name: "India" },
-  offers: { "@type": "Offer", price: "30000", priceCurrency: "INR", availability: "https://schema.org/InStock" },
 };
 
 const breadcrumbJsonLd = {

@@ -29,7 +29,6 @@ const serviceJsonLd = {
   url: "https://techgeekstudio.com/services/app-development",
   provider: { "@type": "Organization", "@id": "https://techgeekstudio.com/#organization", name: "TechGeekStudio" },
   areaServed: { "@type": "Country", name: "India" },
-  offers: { "@type": "Offer", price: "150000", priceCurrency: "INR", availability: "https://schema.org/InStock" },
 };
 
 const breadcrumbJsonLd = {
@@ -66,7 +65,7 @@ const data = {
     },
     {
       title: "React Native Development",
-      desc: "Cross-platform apps for iOS and Android from a single codebase — 70% code reuse, 40% faster development, same native performance feel.",
+      desc: "Cross-platform apps for iOS and Android from a single codebase, so most code is shared and features ship to both platforms together.",
     },
     {
       title: "Flutter Development",

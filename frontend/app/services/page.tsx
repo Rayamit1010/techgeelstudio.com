@@ -62,6 +62,19 @@ const services = [
     results: ["Content calendar systems", "Creative testing rhythm", "Community-led campaigns"],
   },
   {
+    slug: "lead-generation",
+    color: "#4338CA",
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M3 4h18l-7 8v6l-4 2v-8z"/>
+      </svg>
+    ),
+    title: "Lead Generation",
+    headline: "More Enquiries, Traced to Their Source.",
+    desc: "Search, ads and landing pages that bring buyers in, plus qualification, fast follow-up and reporting that shows which channel produced each lead.",
+    results: ["Channel-level lead tracking", "Two-step qualifying forms", "Speed-to-lead follow-up"],
+  },
+  {
     slug: "web-design",
     color: "#2563EB",
     icon: (
@@ -69,10 +82,23 @@ const services = [
         <rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/>
       </svg>
     ),
-    title: "Web Design & Development",
+    title: "Website Design",
     headline: "Websites That Convert, Not Just Impress.",
     desc: "Conversion-optimized websites and landing pages built for speed, SEO, and user experience. Every design decision is backed by data and tested for results.",
     results: ["Conversion-first sections", "Core Web Vitals focus", "SEO-ready structure"],
+  },
+  {
+    slug: "web-development",
+    color: "#2563EB",
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+      </svg>
+    ),
+    title: "Website Development",
+    headline: "Websites and Web Apps Built to Grow.",
+    desc: "Next.js, WordPress and Laravel builds, web applications, payment and CRM integrations, and migrations that keep your rankings.",
+    results: ["Right platform for your team", "Integrations that remove manual work", "You own the code and hosting"],
   },
   {
     slug: "content-marketing",

@@ -319,6 +319,68 @@ export const faqData: Record<string, FAQ[]> = {
     },
   ],
 
+  "services/lead-generation": [
+    {
+      question: "How much do lead generation services cost?",
+      answer: "Our plans start at ₹25,000/month (₹20,000/month billed annually), which covers SEO and Google Ads. Most lead generation programmes also need Meta Ads, landing pages and conversion work, which the Growth plan (₹55,000/month) includes. Ad spend is paid to the platforms separately, and landing pages are ₹15,000 one-time."
+    },
+    {
+      question: "Do you guarantee a number of leads?",
+      answer: "No. Lead volume depends on your market, offer, budget and how quickly leads are followed up, so nobody can honestly promise a number before testing. We agree a target cost per qualified lead from your own numbers, report against it every month, and move budget to what's working."
+    },
+    {
+      question: "Which channels do you use for lead generation?",
+      answer: "Google Ads and SEO for people actively searching, Meta and LinkedIn Ads for audiences who aren't searching yet, landing pages built for each offer, and email and WhatsApp follow-up. We usually start with one or two channels and add more once tracking shows what works."
+    },
+    {
+      question: "How do you make sure the leads are qualified?",
+      answer: "Landing pages and ads speak to the right buyer, and two-step forms ask for budget, timeline and goal after the first details. Every lead is scored, and we optimise campaigns for leads your team marks as qualified, not just form fills."
+    },
+    {
+      question: "How will I know which channel produced a lead?",
+      answer: "Each lead is saved with its source, campaign, landing page and the first page the visitor saw. Monthly reports show leads, qualified leads, meetings and sales by channel, so you can see where your budget works."
+    },
+    {
+      question: "How long before lead generation starts working?",
+      answer: "Paid campaigns can bring enquiries soon after launch once tracking is in place; the first weeks are for learning what converts. SEO for buying-intent searches takes longer, usually several months, and keeps working without paying for every click."
+    },
+    {
+      question: "Do you work with businesses outside India?",
+      answer: "Yes. We're based in Delhi and work remotely with businesses in the United States, the United Kingdom, the Middle East and Australia, adjusting channels, consent and follow-up to each market."
+    },
+  ],
+
+  "services/web-development": [
+    {
+      question: "How much does website development cost?",
+      answer: "It depends on the number of unique page templates, custom features, integrations and who provides the content, so full websites and web applications are quoted after a free scoping call. Landing pages are ₹15,000 one-time. You'll get an itemised quote before any work starts."
+    },
+    {
+      question: "Which platform should my website use?",
+      answer: "WordPress suits content-led sites that marketing teams update often. Next.js suits sites where speed and custom interactions matter. Laravel suits back ends, portals and custom business logic. We recommend the platform based on how your team will use and update the site."
+    },
+    {
+      question: "Will I own my website and code?",
+      answer: "Yes. Your domain, hosting, code, analytics and content belong to your business. We work in accounts you own or transfer everything at handover, with every login and documentation included."
+    },
+    {
+      question: "Can you rebuild my site without losing Google rankings?",
+      answer: "Yes. We map every existing URL to its new equivalent, set up redirects, carry over working titles and descriptions, and monitor Search Console after launch to fix any crawl errors quickly."
+    },
+    {
+      question: "Can you integrate payments, CRM and WhatsApp?",
+      answer: "Yes. We integrate Razorpay, Stripe and UPI payments, CRM and lead routing, WhatsApp and email notifications, and analytics with conversion tracking, and test each integration before launch."
+    },
+    {
+      question: "What's the difference between website design and website development?",
+      answer: "Design decides how the site looks and guides visitors to act; development decides how it works, how fast it is and what it connects to. If you mainly need a new look or landing pages, start with website design; for custom features, integrations or a new platform, start with website development."
+    },
+    {
+      question: "Do you offer maintenance after launch?",
+      answer: "Yes, as an option: updates, security patches, backups, content changes and improvements. Your site doesn't depend on it, because you receive full access and documentation at handover."
+    },
+  ],
+
   "services/web-design": [
     {
       question: "What types of websites does TechGeekStudio build?",

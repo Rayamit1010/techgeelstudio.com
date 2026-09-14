@@ -32,6 +32,8 @@ const SERVICE_SLUGS = [
   "whatsapp-marketing",
   "social-media",
   "web-design",
+  "web-development",
+  "lead-generation",
   "content-marketing",
   "graphic-design",
   "shopify",

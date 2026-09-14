@@ -16,6 +16,6 @@ export const SERVICE_TOPIC_ALIASES: Record<string, string> = {
   ppc: "google-ads",
   "ai-agents": "ai-automation",
   "ai-marketing": "ai-automation",
-  "cms-development": "web-design",
+  "cms-development": "web-development",
   "ui-ux": "web-design",
 };

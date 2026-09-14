@@ -32,7 +32,12 @@ const ownCanonical = (post) => {
 };
 
 const summary = (text) => {
-  const clean = String(text ?? "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+  // Excerpts are cut from the article body, so they can start with its markdown H1.
+  const clean = String(text ?? "")
+    .replace(/<[^>]+>/g, "")
+    .split("\n").filter((line) => !/^\s*#/.test(line)).join(" ")
+    .replace(/[*_`>|]/g, "")
+    .replace(/\s+/g, " ").trim();
   return clean.length > 150 ? `${clean.slice(0, 147).replace(/\s+\S*$/, "")}…` : clean;
 };
 

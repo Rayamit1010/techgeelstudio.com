@@ -5,7 +5,7 @@ import { serviceProofContent } from "@/lib/proof-data";
 
 export const metadata: Metadata = {
   title: "Email Marketing Services India | Campaigns That Convert",
-  description: "Email marketing services for Indian businesses — list building, automation sequences, newsletter campaigns, and cart recovery. Average open rate above 28%.",
+  description: "Email marketing services for Indian businesses — list building, automation sequences, newsletter campaigns, and cart recovery, with reporting from opens to revenue.",
   alternates: { canonical: "https://techgeekstudio.com/services/email-marketing" },
   keywords: "email marketing services india, email marketing agency india, email automation india, newsletter marketing india, drip campaigns india",
   openGraph: {
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Email Marketing Services India | TechGeekStudio",
-    description: "Email campaigns with open rates above 28%. Automation, newsletters, and cart recovery.",
+    description: "Email campaigns, automation, newsletters, and cart recovery for Indian businesses.",
     images: ["https://techgeekstudio.com/og/content-marketing.png"],
   },
 };
@@ -30,7 +30,7 @@ const serviceJsonLd = {
   url: "https://techgeekstudio.com/services/email-marketing",
   provider: { "@type": "Organization", "@id": "https://techgeekstudio.com/#organization", name: "TechGeekStudio" },
   areaServed: { "@type": "Country", name: "India" },
-  offers: { "@type": "Offer", price: "12000", priceCurrency: "INR", availability: "https://schema.org/InStock" },
+  offers: { "@type": "Offer", price: "18000", priceCurrency: "INR", availability: "https://schema.org/InStock" },
 };
 
 const breadcrumbJsonLd = {
@@ -65,7 +65,7 @@ export default function EmailMarketingPage() {
           { title: "Welcome & Onboarding Sequences", desc: "Automated email sequences that turn new subscribers into engaged customers within the first 7 days." },
           { title: "Newsletter Campaigns", desc: "Weekly or monthly newsletters that your subscribers actually want to read — combining useful content with soft conversion nudges." },
           { title: "Drip Campaigns", desc: "Behaviour-triggered email sequences for leads at different stages of the funnel — nurturing them toward a buying decision." },
-          { title: "Cart Abandonment Recovery", desc: "E-commerce email sequences that recover 15–25% of abandoned carts through timed, personalised reminders." },
+          { title: "Cart Abandonment Recovery", desc: "E-commerce email sequences that win back abandoned carts through timed, personalised reminders." },
           { title: "Re-engagement Campaigns", desc: "Win back inactive subscribers with targeted campaigns before cleaning your list for deliverability." },
           { title: "Transactional Emails", desc: "Order confirmations, booking reminders, and account emails optimised for click-through and upsell opportunities." },
           { title: "Email List Building", desc: "Lead magnet creation, landing page setup, and opt-in optimisation to grow a quality, segmented subscriber list." },

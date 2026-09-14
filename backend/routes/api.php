@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AuditController;
+use App\Http\Controllers\Api\KpiExportController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\GoogleReviewsController;
 use App\Http\Controllers\Api\ClientAuthController;
@@ -74,6 +75,10 @@ Route::get('/portfolio/{slug}',   [PortfolioController::class, 'show']);
 // Live Google reviews (server-side cached 6h; returns configured:false until
 // GOOGLE_PLACES_API_KEY + GOOGLE_PLACE_ID are set).
 Route::get('/google-reviews',     [GoogleReviewsController::class, 'index']);
+
+// Aggregated lead KPIs (no personal data) for Looker Studio; 404 until
+// KPI_EXPORT_TOKEN is set.
+Route::get('/reports/kpi.csv',    KpiExportController::class)->middleware('throttle:30,1');
 
 // Contact form lead submission — rate-limited to 10/minute per IP
 Route::post('/leads', [LeadController::class, 'store'])->middleware('throttle:10,1');

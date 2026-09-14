@@ -247,4 +247,10 @@ return [
         'key' => env('INDEXNOW_KEY'),
     ],
 
+    // Aggregated lead KPIs as CSV for Looker Studio (/api/reports/kpi.csv).
+    // Unset = endpoint returns 404.
+    'kpi_export' => [
+        'token' => env('KPI_EXPORT_TOKEN'),
+    ],
+
 ];
