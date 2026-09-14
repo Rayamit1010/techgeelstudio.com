@@ -67,6 +67,19 @@ class KeywordPoolService
     private const LEADING_INTENT = '/^(how|what|why|when|which|who|is|are|can|should|do|does|best|top)\b/';
 
     /**
+     * Indian cities. A provider search naming one ("best ppc management
+     * services in noida") is exactly what the /services/{service}/{city} pages
+     * target. The second live refill still added seven "best social media
+     * marketing agency in <city>" topics - seven posts competing with seven
+     * city pages, and with each other.
+     */
+    private const CITIES = [
+        'mumbai', 'delhi', 'bangalore', 'bengaluru', 'hyderabad', 'chennai', 'kolkata', 'pune',
+        'ahmedabad', 'noida', 'gurgaon', 'gurugram', 'jaipur', 'lucknow', 'chandigarh', 'indore',
+        'surat', 'kochi', 'nagpur', 'bhopal', 'patna', 'vadodara', 'coimbatore', 'ghaziabad', 'faridabad',
+    ];
+
+    /**
      * Markets the site does not serve. The overseas city pages were retired
      * for 652 impressions and zero clicks, and the same first refill still
      * produced "singapore" and "dubai" topics.
@@ -199,11 +212,14 @@ class KeywordPoolService
             return false;
         }
 
-        if (preg_match(self::PROVIDER, $query) && ! preg_match(self::LEADING_INTENT, $query)) {
+        $words = preg_split('/[^a-z]+/', $query) ?: [];
+
+        if (array_intersect($words, self::FOREIGN)) {
             return false;
         }
 
-        if (array_intersect(preg_split('/[^a-z]+/', $query) ?: [], self::FOREIGN)) {
+        if (preg_match(self::PROVIDER, $query)
+            && (! preg_match(self::LEADING_INTENT, $query) || array_intersect($words, self::CITIES))) {
             return false;
         }
 

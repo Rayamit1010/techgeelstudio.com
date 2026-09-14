@@ -115,6 +115,7 @@ class AgentEventsTest extends TestCase
                 'ecommerce seo services in india',          // a provider search: service-page territory
                 'best seo services india for dubai brands', // foreign market
                 'seo services company indianapolis',        // "india" only as a substring
+                'best seo services in noida for startups',  // a city page's search
                 'what do seo services include in india',    // new
                 'how much do seo services cost in india',   // new
             ]]),
