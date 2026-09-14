@@ -126,7 +126,7 @@ const ORGANISATION_SCHEMA = {
         "height": 192,
       },
       "image": "https://techgeekstudio.com/og/home.png",
-      "description": "AI-powered digital marketing agency specialising in SEO, PPC, social media, web development, and AI automation for Indian businesses.",
+      "description": "Delhi-based digital marketing agency specialising in SEO, Google Ads, social media, conversion-focused websites and AI automation for businesses in India, the US, the UK, the Middle East and Australia.",
       "telephone": "+919354223369",
       "email": "hello@techgeekstudio.com",
       "address": {
@@ -153,7 +153,13 @@ const ORGANISATION_SCHEMA = {
       "priceRange": "₹₹",
       "currenciesAccepted": "INR",
       "paymentAccepted": "Cash, Credit Card, UPI, Bank Transfer",
-      "areaServed": ["India", "UAE", "United States", "United Kingdom"],
+      "areaServed": ["India", "United States", "United Kingdom", "United Arab Emirates", "Saudi Arabia", "Australia"],
+      "knowsAbout": [
+        "Search engine optimization", "Local SEO", "Google Ads", "Pay-per-click advertising",
+        "Social media marketing", "Content marketing", "Email marketing", "WhatsApp marketing",
+        "Conversion rate optimization", "Lead generation", "Web design", "Shopify development",
+        "AI automation", "AI agents", "CRM development", "Mobile app development",
+      ],
       "serviceType": [
         "SEO Services", "PPC Advertising", "Social Media Marketing",
         "Web Design", "AI Automation", "Content Marketing",
@@ -164,6 +170,7 @@ const ORGANISATION_SCHEMA = {
         "https://www.instagram.com/techgeekstudio",
         "https://twitter.com/techgeekstudio",
         "https://www.facebook.com/profile.php?id=61591901880669",
+        "https://in.pinterest.com/techgeekstudio/",
       ],
     },
     {

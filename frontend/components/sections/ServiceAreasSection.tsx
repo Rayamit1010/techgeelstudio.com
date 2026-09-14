@@ -79,6 +79,8 @@ const regions: { label: string; icon: string; cities: City[] }[] = [
 const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
+  // Same entity as the layout's organisation node; this adds the areas served.
+  "@id": "https://techgeekstudio.com/#organization",
   name: "TechGeekStudio",
   description: "AI-powered digital marketing agency offering SEO, PPC, Social Media, and Web Design services across India and globally.",
   url: "https://techgeekstudio.com",

@@ -57,7 +57,9 @@ interface HomePreviewPost {
 const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
-  "@id": "https://techgeekstudio.com/#localbusiness",
+  // Same @id as the layout's organisation node, so search engines read one
+  // business, not two entities with the same name and address.
+  "@id": "https://techgeekstudio.com/#organization",
   name: "TechGeekStudio",
   image: "https://techgeekstudio.com/og/home.png",
   url: "https://techgeekstudio.com",
