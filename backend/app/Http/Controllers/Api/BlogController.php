@@ -42,6 +42,17 @@ class BlogController extends Controller
                       'published_at','reading_time','word_count','author_id','category_id','status',
                       'tags','target_keyword','ai_generated','created_at','updated_at']);
 
+        // ?fields=card: what a post card needs, nothing more. The full select
+        // above exists for the static build, but three BROWSER fetches used it
+        // too - the homepage's latest posts, /blog, and "related posts" on
+        // every article - and downloaded every article's full text to draw
+        // cards: 95 KB for 3 cards, 181 KB for related posts on each article
+        // view, 1 MB on /blog.
+        if ($request->query('fields') === 'card') {
+            $query->select(['id', 'title', 'slug', 'excerpt', 'featured_image', 'published_at',
+                            'reading_time', 'author_id', 'category_id', 'tags']);
+        }
+
         if ($request->category) {
             $query->whereHas('category', fn($q) => $q->where('slug', $request->category));
         }

@@ -52,7 +52,7 @@ export default function BlogPreview({ initialPosts = [] }: BlogPreviewProps) {
   // won't include posts published after the last deploy.
   useEffect(() => {
     const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "";
-    fetch(`${BACKEND}/api/blogs?limit=3&status=published`)
+    fetch(`${BACKEND}/api/blogs?limit=3&status=published&fields=card`)
       .then((r) => r.json())
       .then((data) => {
         const list = data?.data || data?.blogs || data;

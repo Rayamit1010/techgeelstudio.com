@@ -586,7 +586,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
   useEffect(() => {
     if (!post) return;
     const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "";
-    fetch(`${BACKEND}/api/blogs?per_page=6&status=published`)
+    fetch(`${BACKEND}/api/blogs?per_page=6&status=published&fields=card`)
       .then(r => r.json())
       .then(data => {
         const all: RelatedPost[] = data?.data || data?.posts || [];

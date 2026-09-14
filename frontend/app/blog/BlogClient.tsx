@@ -58,7 +58,7 @@ export default function BlogClient({ initialPosts = [] }: BlogClientProps) {
 
   useEffect(() => {
     const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "";
-    fetch(`${BACKEND}/api/blogs?status=published&limit=50`)
+    fetch(`${BACKEND}/api/blogs?status=published&limit=50&fields=card`)
       .then((r) => r.json())
       .then((data) => {
         const list = data?.data || data;
