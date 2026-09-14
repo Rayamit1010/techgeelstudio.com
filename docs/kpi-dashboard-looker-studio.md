@@ -66,6 +66,9 @@ Google Sheets refreshes `IMPORTDATA` about once an hour. Keep the Sheet private;
 
 ## 4. Build the dashboard
 
+Created 2026-09-14: **TechGeekStudio Growth Dashboard** — https://lookerstudio.google.com/reporting/8d41e128-5d57-485f-b445-e91a39c223b7 . Page 1 (GA4 traffic and key events) is built. Remaining: after pasting the token, open Resource → Manage added data sources → TechGeekStudio KPI feed → Edit → Refresh fields, then add the leads page below; add Search Console once this Google account has access to `sc-domain:techgeekstudio.com`.
+
+
 Create a Looker Studio report and add three data sources: the Sheet, GA4 property `G-2EWTKRB03K`, and Search Console for `sc-domain:techgeekstudio.com`.
 
 In the Sheet data source, set `date` to type **Date (YYYY-MM-DD)** and the count columns to **Number**. Add these calculated fields:
