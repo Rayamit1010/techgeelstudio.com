@@ -37,6 +37,9 @@ class QaManagerAgent extends DepartmentManagerAgent
 
     private const RECHECK_AFTER_SECONDS = 10;
 
+    /** Longest gap between publishing a post and the rebuild that renders it. */
+    private const REBUILD_GRACE_HOURS = 6;
+
     /** What is wrong with the live post, or null when it serves correctly. */
     private function checkPost(string $slug): ?string
     {
@@ -66,7 +69,12 @@ class QaManagerAgent extends DepartmentManagerAgent
 
     protected function run(): AgentResult
     {
+        // Posts published in the last few hours are not in the static build
+        // yet: they serve the "Loading Article..." shell until the next
+        // scheduled rebuild (07:30 UTC for the 06:00 UTC autopilot post).
+        // Sampling one raised a false critical "post not serving" alert.
         $sample = Blog::where('status', 'published')
+            ->where('published_at', '<=', now()->subHours(self::REBUILD_GRACE_HOURS))
             ->whereNotNull('slug')
             ->inRandomOrder()->limit(self::SAMPLE)
             ->get(['id', 'slug', 'title']);

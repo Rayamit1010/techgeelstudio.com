@@ -42,7 +42,7 @@ function formatDate(d: string | null | undefined): string {
   if (!d) return "Recent";
   const date = new Date(d);
   if (isNaN(date.getTime())) return "Recent";
-  return date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  return date.toLocaleDateString("en-US", { timeZone: "Asia/Kolkata", year: "numeric", month: "long", day: "numeric" });
 }
 
 export default function BlogClient({ initialPosts = [] }: BlogClientProps) {

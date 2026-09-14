@@ -34,7 +34,7 @@ function formatDate(dateStr: string | null | undefined): string {
   if (!dateStr) return "Recent";
   const d = new Date(dateStr);
   if (isNaN(d.getTime())) return "Recent";
-  return d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+  return d.toLocaleDateString("en-US", { timeZone: "Asia/Kolkata", year: "numeric", month: "short", day: "numeric" });
 }
 
 interface BlogPreviewProps {

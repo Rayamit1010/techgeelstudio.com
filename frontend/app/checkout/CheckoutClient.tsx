@@ -55,7 +55,7 @@ export default function CheckoutClient() {
   const summary = isPackage
     ? `${PACKAGES[pkg].label} — ${PACKAGES[pkg].display}`
     : amount
-    ? `${currency} ${Number(amount).toLocaleString()}`
+    ? `${currency} ${Number(amount).toLocaleString("en-IN")}`
     : "Custom amount";
 
   const handlePay = async (e: React.FormEvent) => {

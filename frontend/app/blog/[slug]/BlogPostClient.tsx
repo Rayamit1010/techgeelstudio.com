@@ -383,7 +383,7 @@ function RelatedPosts({ posts, color }: { posts: RelatedPost[]; color: string })
                 <p className="related-card-excerpt">{post.excerpt?.slice(0, 90)}…</p>
                 <div className="related-card-meta">
                   <span>📖 {post.reading_time} min read</span>
-                  <span>{new Date(post.published_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</span>
+                  <span>{new Date(post.published_at).toLocaleDateString("en-US", { timeZone: "Asia/Kolkata", month: "short", day: "numeric", year: "numeric" })}</span>
                 </div>
               </div>
             </Link>
@@ -655,9 +655,9 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
                 {post.category?.name || "General"}
               </span>
               <span className="blog-meta-item">📖 {post.reading_time} min read</span>
-              {post.word_count && <span className="blog-meta-item">📝 {post.word_count.toLocaleString()} words</span>}
+              {post.word_count && <span className="blog-meta-item">📝 {post.word_count.toLocaleString("en-IN")} words</span>}
               <span className="blog-meta-item">
-                {new Date(post.published_at).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+                {new Date(post.published_at).toLocaleDateString("en-US", { timeZone: "Asia/Kolkata", year: "numeric", month: "long", day: "numeric" })}
               </span>
             </div>
             <h1 className="blog-hero-title">{post.title}</h1>

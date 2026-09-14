@@ -105,7 +105,7 @@ export default async function GuidePage({ params }: Props) {
           <span className="gd-badge">{g.category} Guide</span>
           <h1>{g.title}</h1>
           <p className="gd-excerpt">{g.excerpt}</p>
-          <p className="gd-meta">{g.readingTime} min read · Updated {new Date(g.updated).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</p>
+          <p className="gd-meta">{g.readingTime} min read · Updated {new Date(g.updated).toLocaleDateString("en-US", { timeZone: "Asia/Kolkata", year: "numeric", month: "long", day: "numeric" })}</p>
         </header>
 
         <div className="gd-layout">
