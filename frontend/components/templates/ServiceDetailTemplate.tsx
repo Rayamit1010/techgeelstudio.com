@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useGSAPWithRef, gsap, loadGsap } from "@/hooks/useGSAP";
 import CtaBanner from "@/components/sections/CtaBanner";
+import { SERVICE_CTAS, serviceSlugFromPath } from "@/lib/cta";
+import { BOOKING_URL, BookCallLink } from "@/lib/booking";
 import type { FeaturedRead, ProofCard } from "@/lib/proof-data";
 
 // ─── Programmatic city cross-links ────────────────────────────────────────────
@@ -290,6 +292,8 @@ export default function ServiceDetailTemplate({
   slug, proofItems = [], featuredReads = [], hideSchemas = false, longForm = [],
 }: ServiceDetailProps) {
   const heroRef          = useRef<HTMLElement>(null);
+  const currentPath      = usePathname();
+  const cta              = SERVICE_CTAS[slug ?? ""] ?? SERVICE_CTAS[serviceSlugFromPath(currentPath) ?? ""];
   const servicesSectionRef = useRef<HTMLElement>(null);
   const processSectionRef  = useRef<HTMLElement>(null);
   const proofSectionRef    = useRef<HTMLElement>(null);
@@ -431,13 +435,17 @@ export default function ServiceDetailTemplate({
           <div className="sdt-hero-grid">
             {/* Left — text content */}
             <div className="sdt-hero-content">
-              <span className="section-label">{badge}</span>
+              {/* The H1 names the service ("SEO Services"). It used to be the
+                  slogan, so no service page's main heading contained the
+                  keyword it should rank for. Same look: the keyword keeps the
+                  small label style, the slogan keeps the large title style. */}
+              <h1 className="section-label sdt-h1">{cta?.h1 ?? badge}</h1>
 
-              <h1 className="sdt-title">
+              <p className="sdt-title">
                 {title}
                 <br />
                 <span className="sdt-title-hl" style={{ color }}>{titleHighlight}</span>
-              </h1>
+              </p>
 
               <p className="sdt-subtitle">{subtitle}</p>
 
@@ -448,8 +456,12 @@ export default function ServiceDetailTemplate({
               </div>
 
               <div className="sdt-hero-actions">
-                <Link href="/contact" className="btn btn-primary">Get Free Strategy Call →</Link>
-                <Link href="/pricing" className="btn btn-ghost">View Pricing</Link>
+                <Link href={cta?.href ?? "/contact/"} className="btn btn-primary">
+                  {cta ? `${cta.label} →` : "Get Free Strategy Call →"}
+                </Link>
+                {BOOKING_URL
+                  ? <BookCallLink className="btn btn-ghost">Book a Strategy Call</BookCallLink>
+                  : <Link href="/pricing/" className="btn btn-ghost">View Pricing</Link>}
               </div>
             </div>
 
@@ -712,7 +724,10 @@ export default function ServiceDetailTemplate({
           z-index: 1;
         }
         .sdt-hero-content { position: relative; }
+        .sdt-h1 { margin: 0 0 0.25rem; line-height: 1.4; }
         .sdt-title {
+          font-family: var(--font-display);
+          color: var(--color-text-primary);
           font-size: clamp(2.1rem, 4vw, 3.4rem);
           font-weight: 800;
           line-height: 1.1;

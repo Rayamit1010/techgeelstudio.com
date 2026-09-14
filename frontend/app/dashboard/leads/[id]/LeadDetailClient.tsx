@@ -23,7 +23,18 @@ interface LeadDetail {
   message: string | null;
   source_type: string;
   source_page: string | null;
-  status: "new" | "contacted" | "qualified" | "converted" | "lost";
+  status: "new" | "contacted" | "qualified" | "meeting_booked" | "proposal_sent" | "negotiation" | "won" | "lost";
+  website?: string | null;
+  goal?: string | null;
+  channel?: string | null;
+  utm_source?: string | null;
+  utm_medium?: string | null;
+  utm_campaign?: string | null;
+  landing_page?: string | null;
+  first_landing_page?: string | null;
+  referrer?: string | null;
+  deal_value?: string | number | null;
+  won_at?: string | null;
   notes: string | null;
   score: number;
   priority: "urgent" | "high" | "normal" | "low";
@@ -36,16 +47,16 @@ interface LeadDetail {
 
 // ─── Constants ───────────────────────────────────────────────────────────────
 
-const STATUS_FLOW = ["new", "contacted", "qualified", "converted"] as const;
+const STATUS_FLOW = ["new", "contacted", "qualified", "meeting_booked", "proposal_sent", "negotiation", "won"] as const;
 
 const STATUS_COLOR: Record<string, string> = {
-  new: "#2563EB", contacted: "#4338CA", qualified: "#FFB800",
-  converted: "#2563EB", lost: "#7C3AED",
+  new: "#2563EB", contacted: "#4338CA", qualified: "#B45309", meeting_booked: "#0E7490",
+  proposal_sent: "#7C3AED", negotiation: "#C2410C", won: "#047857", lost: "#6B7280",
 };
 const STATUS_BG: Record<string, string> = {
-  new: "rgba(37,99,235,0.12)", contacted: "rgba(67,56,202,0.12)",
-  qualified: "rgba(255,184,0,0.12)", converted: "rgba(37,99,235,0.12)",
-  lost: "rgba(124,58,237,0.12)",
+  new: "rgba(37,99,235,0.12)", contacted: "rgba(67,56,202,0.12)", qualified: "rgba(180,83,9,0.12)",
+  meeting_booked: "rgba(14,116,144,0.12)", proposal_sent: "rgba(124,58,237,0.12)",
+  negotiation: "rgba(194,65,12,0.12)", won: "rgba(4,120,87,0.12)", lost: "rgba(107,114,128,0.12)",
 };
 
 const PRIORITY_COLOR: Record<string, string> = {
@@ -150,7 +161,7 @@ function PipelineSteps({
                 style={isActive ? { background: STATUS_BG[s], borderColor: STATUS_COLOR[s], color: STATUS_COLOR[s] } : {}}
               >
                 <span className="pip-dot" style={isActive || isPast ? { background: STATUS_COLOR[s] } : {}} />
-                {s.charAt(0).toUpperCase() + s.slice(1)}
+                {s.replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase())}
               </button>
               {i < STATUS_FLOW.length - 1 && (
                 <div className="pip-connector" style={{ background: isPast && i < idx ? STATUS_COLOR[s] : "var(--color-border)" }} />
@@ -388,6 +399,14 @@ export default function LeadDetailClient() {
                 { label: "Service Interest", value: lead.service_interest ?? "General" },
                 { label: "Budget Range", value: lead.budget_range ?? "Not specified" },
                 { label: "Lead Source", value: SOURCE_LABELS[lead.source_type] ?? lead.source_type },
+                { label: "Website", value: lead.website ?? "—" },
+                { label: "Goal", value: lead.goal ?? "—" },
+                { label: "Channel", value: (lead.channel ?? "unknown").replace(/_/g, " ") },
+                { label: "Campaign", value: [lead.utm_source, lead.utm_medium, lead.utm_campaign].filter(Boolean).join(" / ") || "—" },
+                { label: "First Landing Page", value: lead.first_landing_page ?? "—" },
+                { label: "Converting Page", value: lead.landing_page ?? "—" },
+                { label: "Referrer", value: lead.referrer ?? "—" },
+                { label: "Deal Value (₹)", value: lead.deal_value != null ? Number(lead.deal_value).toLocaleString("en-IN") : "—" },
                 { label: "Source Page", value: lead.source_page ?? "—" },
                 { label: "Created", value: fmtDate(lead.created_at) },
               ].map(({ label, value, href }) => (

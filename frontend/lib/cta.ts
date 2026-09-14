@@ -1,0 +1,102 @@
+/**
+ * Contextual calls to action, per service.
+ *
+ * Until 2026-09-14 281 of 299 pages asked for the same thing ("Get My Growth
+ * Audit"), whether the visitor was reading about SEO, a Shopify build or an AI
+ * chatbot. Each service now asks for the next step that visitor actually wants.
+ */
+
+export interface ServiceCta {
+  /** Visible H1 for the service page: the keyword the page should rank for. */
+  h1: string;
+  /** Primary button label. */
+  label: string;
+  /** Where the primary button goes. */
+  href: string;
+  /** Headline for the lead form section. */
+  formHeading: string;
+  /** Option pre-selected in the lead form. */
+  service: string;
+  /** GA4 event the primary action represents. */
+  intent: "audit_request" | "quote_request" | "book_call";
+}
+
+/** Services offered in lead forms, in the order visitors think of them. */
+export const LEAD_SERVICES = [
+  "SEO",
+  "Local SEO",
+  "Google Ads / PPC",
+  "Social Media Marketing",
+  "Website Design & Development",
+  "Shopify / Ecommerce",
+  "AI Automation & Chatbots",
+  "WhatsApp & Email Automation",
+  "Content Marketing",
+  "Mobile App Development",
+  "CRM Development",
+  "Full Growth Package",
+  "Not sure yet",
+] as const;
+
+export const LEAD_GOALS = [
+  "More leads",
+  "More sales",
+  "Better Google rankings",
+  "New website",
+  "Google Ads",
+  "Social media",
+  "AI automation",
+  "Other",
+] as const;
+
+/** Values parsed by LeadScoringService::budgetPoints (lower bound of the range). */
+export const LEAD_BUDGETS: { value: string; label: string }[] = [
+  { value: "Under 10k", label: "Under ₹10,000 / month" },
+  { value: "15k-30k", label: "₹15,000 – ₹30,000 / month" },
+  { value: "30k-50k", label: "₹30,000 – ₹50,000 / month" },
+  { value: "50k-1 lakh", label: "₹50,000 – ₹1 lakh / month" },
+  { value: "1 lakh-3 lakh", label: "₹1 lakh – ₹3 lakh / month" },
+  { value: "3 lakh+", label: "₹3 lakh+ / month" },
+  { value: "Not sure yet", label: "Not sure yet" },
+];
+
+const audit = (h1: string, label: string, service: string, formHeading = "Get Your Free Audit"): ServiceCta => ({
+  h1, label, service, formHeading, href: `/contact/?service=${encodeURIComponent(service)}`, intent: "audit_request",
+});
+const quote = (h1: string, label: string, service: string, formHeading = "Get a Project Quote"): ServiceCta => ({
+  h1, label, service, formHeading, href: `/contact/?service=${encodeURIComponent(service)}`, intent: "quote_request",
+});
+
+export const SERVICE_CTAS: Record<string, ServiceCta> = {
+  seo: { ...audit("SEO Services", "Get My Free SEO Audit", "SEO", "Get Your Free SEO Audit"), href: "/free-website-audit/" },
+  "local-seo": audit("Local SEO Services", "Get My Local Growth Plan", "Local SEO", "Get Your Local Growth Plan"),
+  "google-ads": audit("Google Ads Management Services", "Get My Free Google Ads Audit", "Google Ads / PPC", "Get Your Free Google Ads Audit"),
+  ppc: audit("PPC Management Services", "Get My Free Google Ads Audit", "Google Ads / PPC", "Get Your Free Google Ads Audit"),
+  "social-media": audit("Social Media Marketing Services", "Get My Social Media Growth Plan", "Social Media Marketing", "Get Your Social Media Growth Plan"),
+  "content-marketing": audit("Content Marketing Services", "Get My Free Content Audit", "Content Marketing", "Get Your Free Content Audit"),
+  "ai-marketing": audit("AI Marketing Services", "Get My AI Search Visibility Check", "SEO", "Get Your AI Search Visibility Check"),
+  "email-marketing": audit("Email Marketing Services", "Find What You Can Automate", "WhatsApp & Email Automation", "Find What You Can Automate"),
+  "whatsapp-marketing": audit("WhatsApp Marketing & Automation Services", "Find What You Can Automate", "WhatsApp & Email Automation", "Find What You Can Automate"),
+  "ai-automation": audit("AI Automation Services", "Find What You Can Automate", "AI Automation & Chatbots", "Find What You Can Automate"),
+  "ai-agents": audit("AI Agent Development Services", "Find What You Can Automate", "AI Automation & Chatbots", "Find What You Can Automate"),
+  crm: quote("CRM Development & Automation Services", "Get a CRM Project Quote", "CRM Development"),
+  "web-design": quote("Website Design & Development Services", "Get a Website Development Quote", "Website Design & Development", "Get a Website Quote"),
+  "cms-development": quote("CMS Development Services", "Get a Website Development Quote", "Website Design & Development", "Get a Website Quote"),
+  "ui-ux": quote("UI/UX Design Services", "Get a Design Project Quote", "Website Design & Development"),
+  "graphic-design": quote("Graphic Design Services", "Get a Design Quote", "Not sure yet"),
+  shopify: quote("Shopify Development Services", "Get a Shopify Store Quote", "Shopify / Ecommerce", "Get a Shopify Quote"),
+  "app-development": quote("Mobile App Development Services", "Get an App Development Quote", "Mobile App Development", "Get an App Quote"),
+};
+
+/** The service a path belongs to: "/services/seo/delhi/" → "seo". */
+export function serviceSlugFromPath(pathname: string | null | undefined): string | null {
+  const m = (pathname || "").match(/^\/services\/([^/]+)/);
+  return m && SERVICE_CTAS[m[1]] ? m[1] : null;
+}
+
+/** Map a ?service= value (label or slug) to a form option. */
+export function leadServiceFromParam(param: string | null): string {
+  if (!param) return "";
+  if ((LEAD_SERVICES as readonly string[]).includes(param)) return param;
+  return SERVICE_CTAS[param]?.service ?? "";
+}

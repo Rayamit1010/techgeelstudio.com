@@ -56,7 +56,7 @@ const STATUS_BG: Record<CampaignStatus, string> = {
 const SEGMENT_LABELS: Record<Segment, string> = {
   all: "All Leads", chatbot: "Chatbot Leads", contact_form: "Contact Form",
   newsletter: "Newsletter Subscribers",
-  qualified: "Qualified Leads", converted: "Converted Clients",
+  qualified: "Qualified Leads", converted: "Won Clients",
 };
 const SEGMENTS: Segment[] = ["all", "chatbot", "contact_form", "newsletter", "qualified", "converted"];
 

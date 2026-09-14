@@ -4,21 +4,13 @@ import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
 import { useExperiment } from "@/components/common/Experiment";
 import { trackExperimentClick, trackLeadFormSubmit } from "@/lib/analytics";
 import TurnstileWidget from "@/components/common/TurnstileWidget";
+import LeadDetailsStep from "@/components/common/LeadDetailsStep";
+import { usePathname } from "next/navigation";
+import { getAttribution } from "@/lib/attribution";
+import { LEAD_SERVICES, SERVICE_CTAS, serviceSlugFromPath } from "@/lib/cta";
+import { BookCallLink } from "@/lib/booking";
 
-const SERVICES = [
-  "SEO Optimization",
-  "Google / Meta Ads",
-  "Social Media Marketing",
-  "Web Design & Development",
-  "Content Marketing",
-  "Graphic Design",
-  "Shopify Development",
-  "App Development",
-  "CRM Integration",
-  "CMS Development",
-  "UI/UX Design",
-  "Other / Not Sure",
-];
+const SERVICES = LEAD_SERVICES;
 
 export default function CtaBanner() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -49,12 +41,21 @@ export default function CtaBanner() {
     []
   );
 
-  const [form, setForm] = useState({ name: "", email: "", phone: "", service: "" });
+  // On a service page the banner asks for that service's next step instead of
+  // a generic audit, and pre-selects the service.
+  const pathname = usePathname();
+  const serviceCta = SERVICE_CTAS[serviceSlugFromPath(pathname) ?? ""];
+
+  const [form, setForm] = useState({ name: "", email: "", phone: "", service: serviceCta?.service ?? "" });
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [savedLead, setSavedLead] = useState<{ id: number; token: string } | null>(null);
+  const [detailsDone, setDetailsDone] = useState(false);
 
   // A/B test: CTA-banner submit button copy (results in GA4; conversion = lead submit).
   const ctaBtn     = useExperiment("cta_banner_cta", ["control", "v1"]);
-  const ctaBtnText = ctaBtn === "v1" ? "Book My Free Strategy Call →" : "Get My Growth Audit →";
+  const ctaBtnText = serviceCta
+    ? `${serviceCta.label} →`
+    : ctaBtn === "v1" ? "Book My Free Strategy Call →" : "Get My Growth Audit →";
   const [error, setError] = useState("");
   const [turnstileToken, setTurnstileToken] = useState("");
 
@@ -121,16 +122,23 @@ export default function CtaBanner() {
           email: form.email,
           phone: form.phone,
           service_interest: form.service,
-          message: "Free strategy session request (site-wide CTA form)",
+          message: serviceCta
+            ? `${serviceCta.formHeading} request (site-wide CTA form)`
+            : "Free strategy session request (site-wide CTA form)",
           source_type: "landing_page",
           turnstile_token: turnstileToken,
+          ...getAttribution(),
         }),
       });
       if (res.ok) {
+        const saved = await res.json().catch(() => null);
+        if (saved?.lead_id && saved?.details_token) {
+          setSavedLead({ id: saved.lead_id, token: saved.details_token });
+        }
         setStatus("success");
-        setForm({ name: "", email: "", phone: "", service: "" });
+        setForm({ name: "", email: "", phone: "", service: serviceCta?.service ?? "" });
         trackExperimentClick("cta_banner_cta", ctaBtn, "lead_submit");
-        trackLeadFormSubmit("cta_banner", form.service);
+        trackLeadFormSubmit("cta_banner", form.service, undefined, serviceCta?.intent === "book_call" ? undefined : serviceCta?.intent);
       } else {
         // Show the server's reason (a mistyped email, a failed CAPTCHA)
         // instead of a generic failure the visitor cannot act on.
@@ -198,7 +206,15 @@ export default function CtaBanner() {
 
         {/* RIGHT — Inline Form */}
         <div className="cta-form-wrap">
-          {status === "success" ? (
+          {status === "success" && savedLead && !detailsDone ? (
+            <LeadDetailsStep
+              leadId={savedLead.id}
+              token={savedLead.token}
+              idPrefix="cta-details"
+              variant="compact"
+              onDone={() => setDetailsDone(true)}
+            />
+          ) : status === "success" ? (
             <div className="cta-success">
               <div className="cta-success__icon">🎉</div>
               <h3>You&apos;re on the list!</h3>
@@ -207,7 +223,7 @@ export default function CtaBanner() {
           ) : (
             <form className="cta-form" onSubmit={handleSubmit} noValidate>
               <div className="cta-form__header">
-                <h3>Get Your Free Audit</h3>
+                <h3>{serviceCta?.formHeading ?? "Get Your Free Audit"}</h3>
                 <p>Takes 30 seconds. No spam, ever.</p>
               </div>
 
@@ -311,12 +327,14 @@ export default function CtaBanner() {
               <p className="cf-disclaimer">
                 🔒 100% confidential. No spam. Unsubscribe any time.
               </p>
+              <BookCallLink className="cf-book">Prefer to talk? Book a 20-minute call →</BookCallLink>
             </form>
           )}
         </div>
       </div>
 
       <style>{`
+        .cf-book { display: block; margin-top: 0.75rem; text-align: center; font-size: 0.85rem; font-weight: 600; color: var(--color-primary); }
         .cta-banner {
           position: relative;
           padding: clamp(64px, 9vw, 112px) 0;

@@ -78,6 +78,8 @@ jobs:
           NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL: ${{ secrets.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL }}
           NEXT_PUBLIC_LINKEDIN_PARTNER_ID: ${{ secrets.NEXT_PUBLIC_LINKEDIN_PARTNER_ID }}
           NEXT_PUBLIC_LINKEDIN_CONVERSION_ID: ${{ secrets.NEXT_PUBLIC_LINKEDIN_CONVERSION_ID }}
+          NEXT_PUBLIC_GTM_ID: ${{ secrets.NEXT_PUBLIC_GTM_ID }}
+          NEXT_PUBLIC_BOOKING_URL: ${{ secrets.NEXT_PUBLIC_BOOKING_URL }}
 
       # ── 4b. Refuse to ship a poisoned build ──────────────────────────────────
       # The blog route falls back to an SPA shell when its build-time API fetch

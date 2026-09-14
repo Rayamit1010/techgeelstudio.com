@@ -1,5 +1,6 @@
 "use client";
 import { useReducer, useEffect, useRef, useCallback, useState } from "react";
+import { getAttribution } from "@/lib/attribution";
 import { usePathname } from "next/navigation";
 import { chatbot, leads, type ChatResponse } from "@/lib/api";
 import { trackChatbotLead } from "@/lib/analytics";
@@ -422,7 +423,7 @@ export default function ChatWidget() {
       const res = await fetch(`${BACKEND}/api/leads`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+        body: JSON.stringify({ ...getAttribution(),
           name, email, phone,
           // Field names must match LeadController's validate() keys, or Laravel
           // silently drops them and the lead loses its attribution.

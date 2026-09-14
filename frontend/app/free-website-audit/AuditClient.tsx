@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { getAttribution } from "@/lib/attribution";
 import TurnstileWidget from "@/components/common/TurnstileWidget";
 
 interface Check { category: string; label: string; status: "pass" | "warn" | "fail"; detail: string }
@@ -69,7 +70,7 @@ export default function AuditClient() {
       const res = await fetch(`${BACKEND}/api/leads`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+        body: JSON.stringify({ ...getAttribution(),
           name: name.trim(),
           email: email.trim(),
           source_type: "website_audit",

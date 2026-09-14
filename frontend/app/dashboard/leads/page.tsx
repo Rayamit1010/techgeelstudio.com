@@ -14,7 +14,13 @@ interface Lead {
   budget_range: string | null;
   message: string | null;
   source_type: string;
-  status: "new" | "contacted" | "qualified" | "converted" | "lost";
+  status: "new" | "contacted" | "qualified" | "meeting_booked" | "proposal_sent" | "negotiation" | "won" | "lost";
+  website?: string | null;
+  goal?: string | null;
+  channel?: string | null;
+  utm_campaign?: string | null;
+  first_landing_page?: string | null;
+  deal_value?: string | number | null;
   notes: string | null;
   score: number;
   priority: "urgent" | "high" | "normal" | "low";
@@ -26,17 +32,20 @@ const PRIORITY_COLOR: Record<string, string> = {
 };
 
 const STATUS_COLORS: Record<string, string> = {
-  new: "#2563EB", contacted: "#4338CA", qualified: "#FFB800", converted: "#2563EB", lost: "#666",
+  new: "#2563EB", contacted: "#4338CA", qualified: "#B45309", meeting_booked: "#0E7490",
+  proposal_sent: "#7C3AED", negotiation: "#C2410C", won: "#047857", converted: "#047857", lost: "#666",
 };
 const STATUS_BG: Record<string, string> = {
-  new: "rgba(37,99,235,0.12)", contacted: "rgba(67,56,202,0.12)", qualified: "rgba(255,184,0,0.12)",
-  converted: "rgba(37,99,235,0.12)", lost: "rgba(102,102,102,0.12)",
+  new: "rgba(37,99,235,0.12)", contacted: "rgba(67,56,202,0.12)", qualified: "rgba(180,83,9,0.12)",
+  meeting_booked: "rgba(14,116,144,0.12)", proposal_sent: "rgba(124,58,237,0.12)", negotiation: "rgba(194,65,12,0.12)",
+  won: "rgba(4,120,87,0.12)", converted: "rgba(4,120,87,0.12)", lost: "rgba(102,102,102,0.12)",
 };
+const statusLabel = (s: string) => s.replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase());
 const SOURCE_LABELS: Record<string, string> = {
   contact_form: "Contact Form", chatbot: "Chatbot", audit_form: "Audit Form",
   whatsapp: "WhatsApp", referral: "Referral",
 };
-const STATUS_OPTIONS = ["new", "contacted", "qualified", "converted", "lost"] as const;
+const STATUS_OPTIONS = ["new", "contacted", "qualified", "meeting_booked", "proposal_sent", "negotiation", "won", "lost"] as const;
 
 export default function LeadsPage() {
   const { token } = useAuth();
@@ -177,8 +186,8 @@ export default function LeadsPage() {
     total: leads.length,
     new: leads.filter(l => l.status === "new").length,
     qualified: leads.filter(l => l.status === "qualified").length,
-    converted: leads.filter(l => l.status === "converted").length,
-    convRate: leads.length > 0 ? Math.round((leads.filter(l => l.status === "converted").length / leads.length) * 100) : 0,
+    converted: leads.filter(l => l.status === "won").length,
+    convRate: leads.length > 0 ? Math.round((leads.filter(l => l.status === "won").length / leads.length) * 100) : 0,
   };
 
   return (
@@ -271,7 +280,7 @@ export default function LeadsPage() {
                 ? { background: STATUS_COLORS[s], color: s === "lost" ? "#fff" : "#000", borderColor: STATUS_COLORS[s] }
                 : {}}
             >
-              {s === "all" ? "All Leads" : s.charAt(0).toUpperCase() + s.slice(1)}
+              {s === "all" ? "All Leads" : statusLabel(s)}
               {s !== "all" && <span className="filter-count">{leads.filter(l => l.status === s).length}</span>}
             </button>
           ))}
@@ -335,7 +344,7 @@ export default function LeadsPage() {
                     </td>
                     <td className="muted-cell">{lead.service_interest || "General"}</td>
                     <td className="muted-cell">{lead.budget_range || "Not specified"}</td>
-                    <td><span className="src-badge">{SOURCE_LABELS[lead.source_type] || lead.source_type}</span></td>
+                    <td><span className="src-badge" title={lead.channel ? `Channel: ${lead.channel.replace(/_/g, " ")}` : undefined}>{SOURCE_LABELS[lead.source_type] || lead.source_type}</span></td>
                     <td onClick={e => e.stopPropagation()}>
                       <span className="score-chip" style={{ color: PRIORITY_COLOR[lead.priority ?? "normal"] }}>
                         {lead.score ?? 0}
@@ -344,7 +353,7 @@ export default function LeadsPage() {
                     <td>
                       <span className="status-pill" style={{ color: STATUS_COLORS[lead.status], background: STATUS_BG[lead.status] }}>
                         <span className="status-dot-xs" style={{ background: STATUS_COLORS[lead.status] }} />
-                        {lead.status}
+                        {statusLabel(lead.status)}
                       </span>
                     </td>
                     <td className="muted-cell" style={{ whiteSpace: "nowrap" }}>
@@ -413,6 +422,10 @@ export default function LeadsPage() {
                   { label: "Company", value: selected.company || "Not provided" },
                   { label: "Service", value: selected.service_interest || "General" },
                   { label: "Budget", value: selected.budget_range || "Not specified" },
+                  { label: "Website", value: selected.website || "Not provided" },
+                  { label: "Goal", value: selected.goal || "Not specified" },
+                  { label: "Channel", value: (selected.channel || "unknown").replace(/_/g, " ") + (selected.utm_campaign ? ` · ${selected.utm_campaign}` : "") },
+                  { label: "First landing", value: selected.first_landing_page || "Unknown" },
                   { label: "Joined", value: new Date(selected.created_at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) },
                 ].map(({ label, value }) => (
                   <div key={label} className="info-row">
@@ -439,7 +452,7 @@ export default function LeadsPage() {
                       style={selected.status === s ? { background: STATUS_BG[s], borderColor: STATUS_COLORS[s], color: STATUS_COLORS[s] } : {}}
                       onClick={() => handleStatusChange(selected, s)}
                     >
-                      {s}
+                      {statusLabel(s)}
                     </button>
                   ))}
                 </div>

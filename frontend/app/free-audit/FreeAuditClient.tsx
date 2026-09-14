@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { getAttribution } from "@/lib/attribution";
 import Link from "next/link";
 import { trackAuditRequest } from "@/lib/analytics";
 import TurnstileWidget from "@/components/common/TurnstileWidget";
@@ -33,7 +34,7 @@ export default function FreeAuditClient() {
       const res = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL || ""}/api/leads`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+        body: JSON.stringify({ ...getAttribution(),
           name: form.name,
           email: form.email,
           phone: form.phone,
