@@ -2,25 +2,28 @@
 import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
+import { getAttribution } from "@/lib/attribution";
+import { trackLeadFormSubmit } from "@/lib/analytics";
+import { LEAD_SERVICES } from "@/lib/cta";
 
 const STORAGE_KEY = "tgs_exit_popup_dismissed";
 const COOLDOWN_DAYS = 7;
-const AUTO_SHOW_DELAY = 5000;
+/**
+ * When the popup may open by itself.
+ *
+ * It used to open 5 seconds after landing, on every page, for every new
+ * visitor, covering the page before anyone had read a word - and on mobile a
+ * full-screen interstitial is what Google's intrusive-interstitial guidance
+ * penalises. Now: desktop only, on genuine exit intent (pointer leaves toward
+ * the tab bar) after MIN_DWELL_MS, or after reading SCROLL_TRIGGER of the page.
+ * Mobile never auto-opens; buttons can still open it via "open-audit-popup".
+ */
+const MIN_DWELL_MS = 15000;
+const SCROLL_TRIGGER = 0.6;
+/** Pages that already are a form: never interrupt them. */
+const NO_AUTO_OPEN = ["/contact", "/free-audit", "/free-website-audit", "/free-seo-checklist", "/free-ppc-budget-template", "/checkout", "/portal"];
 
-const SERVICES = [
-  "SEO & Search Marketing",
-  "PPC & Google Ads",
-  "Social Media Marketing",
-  "Web Design & Development",
-  "Content Marketing",
-  "Graphic Design",
-  "Shopify Development",
-  "App Development",
-  "CRM Solutions",
-  "CMS Development",
-  "UI/UX Design",
-  "Other / Not Sure",
-];
+const SERVICES = LEAD_SERVICES;
 
 const HIDDEN_ON = ["/dashboard", "/login", "/forgot-password", "/reset-password"];
 
@@ -60,20 +63,42 @@ export default function ExitIntentPopup() {
     };
     window.addEventListener("open-audit-popup", handleOpenEvent);
 
-    const autoTimer = setTimeout(() => {
+    const recentlyDismissed = () => {
       try {
         const stored = localStorage.getItem(STORAGE_KEY);
-        if (stored) {
-          const daysSince = (Date.now() - parseInt(stored, 10)) / (1000 * 60 * 60 * 24);
-          if (daysSince < COOLDOWN_DAYS) return;
-        }
-      } catch {}
+        return !!stored && (Date.now() - parseInt(stored, 10)) / (1000 * 60 * 60 * 24) < COOLDOWN_DAYS;
+      } catch {
+        return false;
+      }
+    };
+    const path = window.location.pathname;
+    const canAutoOpen = window.matchMedia("(hover: hover) and (pointer: fine)").matches
+      && !NO_AUTO_OPEN.some((p) => path === p || path.startsWith(p + "/"))
+      && !recentlyDismissed();
+
+    const landedAt = Date.now();
+    let opened = false;
+    const open = () => {
+      if (opened || !canAutoOpen || recentlyDismissed()) return;
+      opened = true;
       setStep("form");
       setShow(true);
-    }, AUTO_SHOW_DELAY);
+    };
+    const onLeave = (e: MouseEvent) => {
+      if (e.clientY <= 0 && !e.relatedTarget && Date.now() - landedAt >= MIN_DWELL_MS) open();
+    };
+    const onScroll = () => {
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      if (total > 0 && window.scrollY / total >= SCROLL_TRIGGER) open();
+    };
+    if (canAutoOpen) {
+      document.addEventListener("mouseout", onLeave);
+      window.addEventListener("scroll", onScroll, { passive: true });
+    }
 
     return () => {
-      clearTimeout(autoTimer);
+      document.removeEventListener("mouseout", onLeave);
+      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("open-audit-popup", handleOpenEvent);
     };
   }, []);
@@ -112,6 +137,7 @@ export default function ExitIntentPopup() {
           source_type: "exit_intent_popup",
           service_interest: service,
           message: `Exit intent popup — interested in: ${service}`,
+          ...getAttribution(),
         }),
       });
       if (!res.ok) throw new Error(`lead submit failed: ${res.status}`);
@@ -123,6 +149,8 @@ export default function ExitIntentPopup() {
       setLoading(false);
       return;
     }
+    // This form never reported a conversion, so its leads were invisible in GA4.
+    trackLeadFormSubmit("exit_intent_popup", service, undefined, "audit_request");
     setStep("success");
     setLoading(false);
     // Only suppress the popup once the lead is actually recorded.
