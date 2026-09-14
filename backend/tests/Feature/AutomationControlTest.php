@@ -90,6 +90,38 @@ class AutomationControlTest extends TestCase
         $this->assertCount(0, $this->getJson('/api/dashboard/automation')->json('needs_you.tasks'));
     }
 
+    public function test_a_level_b_agents_whatsapp_to_a_customer_is_held_but_our_alert_number_is_not(): void
+    {
+        config(['services.whatsapp.token' => 't', 'services.whatsapp.phone_id' => 'p', 'services.whatsapp.alert_number' => '+91 93542 23369']);
+        \Illuminate\Support\Facades\Http::fake(['graph.facebook.com/*' => \Illuminate\Support\Facades\Http::response(['messages' => [['id' => 'x']]])]);
+
+        $record = AgentRun::updateOrCreate(['agent_key' => 'whatsapp_ai'], ['name' => 'WhatsApp AI', 'enabled' => true, 'schedule' => 'daily', 'autonomy' => 'B']);
+        $current = (new \ReflectionClass(BaseAgent::class))->getProperty('current');
+        $current->setValue(null, $record);
+
+        try {
+            $wa = new \App\Services\WhatsappService();
+            $this->assertFalse($wa->sendText('+91 98765 43210', 'Hi Priya'));
+            $this->assertTrue($wa->sendText('+91 93542 23369', 'Internal alert'));
+        } finally {
+            $current->setValue(null, null);
+        }
+
+        $draft = AgentOutbox::sole();
+        $this->assertSame('whatsapp', $draft->channel);
+        $this->assertSame(['919876543210'], $draft->to);
+        \Illuminate\Support\Facades\Http::assertSentCount(1);
+    }
+
+    public function test_every_agent_that_messages_clients_or_leads_needs_approval(): void
+    {
+        foreach (['lead_nurture', 'follow_up_sequencer', 'stale_lead_reactivation', 'whatsapp_ai', 'invoice_collection',
+                  'client_report', 'subscriber_reengagement', 'onboarding', 'client_health', 'renewal_intelligence',
+                  'proposal_generator'] as $agent) {
+            $this->assertSame('B', config("agents.autonomy.{$agent}"), "{$agent} can message outsiders");
+        }
+    }
+
     public function test_the_panel_is_admin_only(): void
     {
         $this->getJson('/api/dashboard/automation')->assertUnauthorized();

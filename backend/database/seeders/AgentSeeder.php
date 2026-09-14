@@ -122,7 +122,7 @@ class AgentSeeder extends Seeder
                 'category'    => 'sales',
                 'schedule'    => 'daily',
                 'enabled'     => true,
-                'config'      => ['use_whatsapp' => true, 'max_per_run' => 30, 'pause_statuses' => 'won,lost,spam'],
+                'config'      => ['use_whatsapp' => true, 'max_per_run' => 30, 'pause_statuses' => 'converted,lost'],
             ],
 
             // ── AGENT-04: WhatsApp AI Responder ───────────────────────────────

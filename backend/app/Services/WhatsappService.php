@@ -27,6 +27,12 @@ class WhatsappService
 
     public function sendText(string $to, string $message): bool
     {
+        // Returns false because nothing was sent; callers that only mark a lead
+        // as messaged on success will draft it again, and identical drafts fold.
+        if ($this->holdForApproval($to, $message)) {
+            return false;
+        }
+
         if (!$this->isConfigured()) {
             Log::info('[WhatsApp] Not configured — mock send to ' . $to);
             return false;
@@ -90,6 +96,46 @@ class WhatsappService
             Log::error('[WhatsApp] parseIncoming error: ' . $e->getMessage());
             return null;
         }
+    }
+
+    /**
+     * Hold a level-B agent's message to someone outside the business.
+     *
+     * The autonomy gate lived in the MessageSending mail listener, and WhatsApp
+     * is not mail: follow_up_sequencer, invoice_collection, whatsapp_ai,
+     * onboarding and renewal_intelligence could all message customers
+     * directly, unreviewed. Only unconfigured credentials stopped them.
+     * Our own alert number is not an outside party.
+     */
+    private function holdForApproval(string $to, string $message): bool
+    {
+        $agent = \App\Agents\BaseAgent::currentRecord();
+
+        if (! $agent || ($agent->autonomy ?? 'A') !== 'B') {
+            return false;
+        }
+
+        $phone = $this->normalizePhone($to);
+        $ours  = $this->normalizePhone((string) config('services.whatsapp.alert_number', ''));
+
+        if ($ours !== '' && $phone === $ours) {
+            return false;
+        }
+
+        try {
+            $draft = \App\Models\AgentOutbox::holdWhatsApp($agent->agent_key, $phone, $message);
+        } catch (\Throwable $e) {
+            $draft = null;
+            Log::error('[WhatsApp] could not hold message for approval', ['agent' => $agent->agent_key, 'error' => $e->getMessage()]);
+        }
+
+        Log::warning('[WhatsApp] message held for approval (autonomy level B)', [
+            'agent'     => $agent->agent_key,
+            'draft_id'  => $draft?->id,
+            'review_at' => '/dashboard/automation',
+        ]);
+
+        return true;
     }
 
     private function normalizePhone(string $phone): string

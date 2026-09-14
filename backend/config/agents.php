@@ -186,6 +186,16 @@ return [
         'subscriber_reengagement' => 'B',
         'social_auto_publish'     => 'B',
         'onboarding'              => 'B',
+        // Added 2026-09-14. All three write to clients or leads and were level
+        // A, so nothing held their mail: client_health emails an AI-written
+        // "re-engagement" message to any client it scores at-risk
+        // (auto_reengage defaults on), renewal_intelligence emails clients
+        // ahead of renewal, and proposal_generator mails a proposal the moment
+        // its auto_send is switched on. Each was dormant only because there
+        // are no invoices or qualified leads yet.
+        'client_health'           => 'B',
+        'renewal_intelligence'    => 'B',
+        'proposal_generator'      => 'B',
     ],
 
     /*

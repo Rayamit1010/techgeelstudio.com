@@ -9,6 +9,7 @@ interface Draft {
   id: number;
   agent_key: string;
   agent_name: string;
+  channel: "email" | "whatsapp";
   to: string[];
   cc: string[] | null;
   subject: string;
@@ -249,13 +250,15 @@ export default function AutomationPage() {
         {needs_you.drafts.map((d) => (
           <article key={`d${d.id}`} className="auto-card">
             <div className="auto-card__top">
-              <span className="auto-pill auto-pill--warn">Email draft</span>
+              <span className="auto-pill auto-pill--warn">{d.channel === "whatsapp" ? "WhatsApp draft" : "Email draft"}</span>
               <span className="auto-muted">
                 {d.agent_name} · {ago(d.created_at)}{d.attempts > 1 ? ` · written ${d.attempts}×` : ""}
               </span>
             </div>
-            <h3 className="auto-card__title">{d.subject}</h3>
-            <p className="auto-muted">To {d.to.join(", ")}{d.cc?.length ? ` · cc ${d.cc.join(", ")}` : ""}</p>
+            <h3 className="auto-card__title">{d.channel === "whatsapp" ? `WhatsApp to +${d.to[0]}` : d.subject}</h3>
+            {d.channel !== "whatsapp" && (
+              <p className="auto-muted">To {d.to.join(", ")}{d.cc?.length ? ` · cc ${d.cc.join(", ")}` : ""}</p>
+            )}
             {openDraft === d.id ? (
               d.html_body ? (
                 <iframe className="auto-frame" title={`Draft: ${d.subject}`} sandbox="" srcDoc={d.html_body} />

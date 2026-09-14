@@ -18,7 +18,7 @@ class AgentOutbox extends Model
     protected $table = 'agent_outbox';
 
     protected $fillable = [
-        'agent_key', 'to', 'cc', 'from_address', 'from_name', 'subject',
+        'agent_key', 'channel', 'to', 'cc', 'from_address', 'from_name', 'subject',
         'html_body', 'text_body', 'has_attachments', 'fingerprint', 'attempts',
         'status', 'reviewed_by', 'reviewed_at', 'send_error',
     ];
@@ -29,6 +29,28 @@ class AgentOutbox extends Model
         'has_attachments' => 'boolean',
         'reviewed_at'     => 'datetime',
     ];
+
+    /** Hold a WhatsApp message. Same folding as email. */
+    public static function holdWhatsApp(string $agentKey, string $phone, string $message): self
+    {
+        $fingerprint = hash('sha256', json_encode([$agentKey, 'whatsapp', $phone, $message]));
+
+        $existing = static::where('fingerprint', $fingerprint)->where('status', self::PENDING)->first();
+        if ($existing) {
+            $existing->increment('attempts');
+
+            return $existing;
+        }
+
+        return static::create([
+            'agent_key'   => $agentKey,
+            'channel'     => 'whatsapp',
+            'to'          => [$phone],
+            'subject'     => 'WhatsApp message',
+            'text_body'   => $message,
+            'fingerprint' => $fingerprint,
+        ]);
+    }
 
     /** Hold a message instead of sending it. Repeats of a pending draft fold into it. */
     public static function hold(string $agentKey, Email $message): self

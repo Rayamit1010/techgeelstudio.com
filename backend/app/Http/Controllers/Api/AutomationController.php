@@ -88,6 +88,31 @@ class AutomationController extends Controller
             ], 422);
         }
 
+        if ($draft->channel === 'whatsapp') {
+            $wa = app(\App\Services\WhatsappService::class);
+
+            if (! $wa->isConfigured()) {
+                return response()->json([
+                    'message' => 'WhatsApp is not connected (WHATSAPP_TOKEN and WHATSAPP_PHONE_ID are empty), so this cannot be sent yet.',
+                ], 422);
+            }
+
+            if (! $wa->sendText($draft->to[0] ?? '', (string) $draft->text_body)) {
+                $draft->update(['send_error' => 'WhatsApp rejected the message; see the server log for its reply.']);
+
+                return response()->json(['message' => 'WhatsApp rejected the message. Nothing was sent.'], 502);
+            }
+
+            $draft->update([
+                'status'      => AgentOutbox::SENT,
+                'reviewed_by' => $this->reviewer($request),
+                'reviewed_at' => now(),
+                'send_error'  => null,
+            ]);
+
+            return response()->json(['message' => 'WhatsApp message sent to ' . ($draft->to[0] ?? ''), 'draft' => $draft->only(['id', 'status'])]);
+        }
+
         try {
             $configure = function ($m) use ($draft) {
                 $m->to($draft->to)->subject($draft->subject);
@@ -190,6 +215,7 @@ class AutomationController extends Controller
                 'id'              => $d->id,
                 'agent_key'       => $d->agent_key,
                 'agent_name'      => $names[$d->agent_key] ?? Str::headline($d->agent_key),
+                'channel'         => $d->channel ?? 'email',
                 'to'              => $d->to,
                 'cc'              => $d->cc,
                 'subject'         => $d->subject,
