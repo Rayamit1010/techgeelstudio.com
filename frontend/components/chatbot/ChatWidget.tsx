@@ -239,6 +239,8 @@ function fmtContent(s: string): string {
 }
 
 // ─── Component ────────────────────────────────────────────────────────────────
+const HIDDEN_ON = ["/dashboard", "/login", "/forgot-password", "/reset-password"];
+
 export default function ChatWidget() {
   const pathname = usePathname();
   const abortCtrl = useRef<AbortController | null>(null);
@@ -538,6 +540,14 @@ export default function ChatWidget() {
   })();
 
   const charsLeft = 500 - input.length;
+
+  // The admin dashboard and auth screens are ours, not a prospect's. Every
+  // other floating element (navbar, WhatsApp button, CTA bar, exit popup)
+  // already hides there; this one did not, and on narrow screens its WhatsApp
+  // button sat on top of dashboard controls - a click on "All agents" in the
+  // automation panel opened WhatsApp instead. Checked here, after every hook,
+  // so the hook order never changes between routes.
+  if (HIDDEN_ON.some((p) => pathname === p || pathname?.startsWith(p + "/"))) return null;
 
   return (
     <>

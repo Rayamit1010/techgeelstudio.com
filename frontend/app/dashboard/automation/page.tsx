@@ -100,7 +100,8 @@ function ago(iso: string | null): string {
   return `${Math.round(mins / 1440)}d ago`;
 }
 
-const usd = (n: number) => (n < 1 ? `$${n.toFixed(4)}` : `$${n.toFixed(2)}`);
+/** Two decimals normally; four for the sub-cent amounts AI calls actually cost, so they do not all read "$0.00". */
+const usd = (n: number) => (n === 0 || n >= 1 ? `$${n.toFixed(2)}` : n < 0.01 ? `$${n.toFixed(4)}` : `$${n.toFixed(3)}`);
 const num = (n: number) => n.toLocaleString("en-IN");
 
 function agentState(a: FleetAgent): { label: string; tone: Tone } {
@@ -488,7 +489,8 @@ function Styles() {
       .auto-nowrap { white-space: nowrap; }
       .auto-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
 
-      .auto-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; }
+      .auto-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
+      @media (max-width: 1100px) { .auto-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
       .auto-tile { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: 12px; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.3rem; }
       .auto-tile--alert { border-color: #F59E0B; box-shadow: inset 3px 0 0 #F59E0B; }
       .auto-tile__num { font-size: 1.5rem; font-weight: 800; color: var(--color-text-primary); font-variant-numeric: tabular-nums; }
@@ -548,6 +550,7 @@ function Styles() {
 
       .auto-toast { position: fixed; bottom: 1.5rem; right: 1.5rem; background: #0F172A; color: #fff; padding: 0.7rem 1rem; border-radius: 10px; font-size: 0.82rem; max-width: 420px; z-index: 50; }
       .auto-toast--bad { background: #991B1B; }
+      @media (max-width: 960px) { .auto-toast { left: 1rem; right: 1rem; bottom: 88px; max-width: none; } }
 
       @media (prefers-reduced-motion: reduce) { .auto-switch span, .auto-switch span::after { transition: none; } }
     `}</style>
