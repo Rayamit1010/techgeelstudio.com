@@ -376,6 +376,10 @@ export const faqData: Record<string, FAQ[]> = {
       answer: "Design decides how the site looks and guides visitors to act; development decides how it works, how fast it is and what it connects to. If you mainly need a new look or landing pages, start with website design; for custom features, integrations or a new platform, start with website development."
     },
     {
+      question: "Where will my website be hosted?",
+      answer: "Wherever suits the site. For most business websites we recommend Hostinger: TechGeekStudio is an official Hostinger partner, so we can set up hosting in an account you own and tell you about partner offers when you sign up. Web applications with heavier needs can run on cloud hosting instead."
+    },
+    {
       question: "Do you offer maintenance after launch?",
       answer: "Yes, as an option: updates, security patches, backups, content changes and improvements. Your site doesn't depend on it, because you receive full access and documentation at handover."
     },

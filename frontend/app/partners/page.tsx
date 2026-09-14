@@ -4,7 +4,7 @@ import PartnersClient from "./PartnersClient";
 
 export const metadata: Metadata = {
   title: "Platforms We Work With",
-  description: "The ad platforms, ecommerce tools, CRMs and AI services TechGeekStudio sets up and runs for clients: Google Ads, Meta, Shopify, HubSpot, Zoho and more.",
+  description: "TechGeekStudio is an official Hostinger partner. See the ad platforms, ecommerce tools, CRMs and AI services we set up and run for clients: Google Ads, Meta, Shopify, HubSpot, Zoho and more.",
   alternates: { canonical: "https://techgeekstudio.com/partners" },
   openGraph: {
     title: "Platforms We Work With — TechGeekStudio",

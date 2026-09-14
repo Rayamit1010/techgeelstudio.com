@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate";
 import FAQSection from "@/components/sections/FAQSection";
+import HostingerPartnerSection from "@/components/common/HostingerPartner";
 
 export const metadata: Metadata = {
   title: "Website Development Company India | Next.js, WordPress & Laravel", // template adds brand
@@ -147,6 +148,7 @@ export default function WebDevelopmentServicePage() {
           },
         ]}
       />
+      <HostingerPartnerSection service="Website Design & Development" />
       <FAQSection
         pageSlug="services/web-development"
         title="Website Development FAQs"

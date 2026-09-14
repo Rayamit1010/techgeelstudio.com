@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { HostingerPartnerBadge } from "@/components/common/HostingerPartner";
 
 const services = [
   { href: "/services/seo", label: "SEO Services" },
@@ -146,6 +147,9 @@ export default function Footer() {
             </ul>
             <div className="footer__badge" style={{ marginTop: "1.5rem" }}>
               <span className="badge badge-mint">Strategy response within 1 business day</span>
+            </div>
+            <div style={{ marginTop: "1.25rem" }}>
+              <HostingerPartnerBadge width={144} />
             </div>
           </div>
         </div>

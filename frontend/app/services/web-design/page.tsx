@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate";
 import FAQSection from "@/components/sections/FAQSection";
+import HostingerPartnerSection from "@/components/common/HostingerPartner";
 
 export const metadata: Metadata = {
   title: "Website Design Services India | Conversion-Focused Web Design", // template adds brand
@@ -150,6 +151,7 @@ export default function WebDesignServicePage() {
           },
         ]}
       />
+      <HostingerPartnerSection service="Website Design & Development" />
       <FAQSection pageSlug="services/web-design" title="Website Design FAQs" subtitle="Answers about our web development process, technologies, timelines, and pricing." />
     </>
   );

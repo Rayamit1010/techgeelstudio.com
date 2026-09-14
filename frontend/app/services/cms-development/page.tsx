@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate";
 import FAQSection from "@/components/sections/FAQSection";
+import HostingerPartnerSection from "@/components/common/HostingerPartner";
 
 export const metadata: Metadata = {
   title: "CMS Development India | Headless & Custom CMS", // template adds brand
@@ -196,6 +197,7 @@ export default function CmsDevelopmentPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <ServiceDetailTemplate {...data} />
+      <HostingerPartnerSection service="Website Design & Development" />
       <FAQSection
         pageSlug="services/cms-development"
         title="CMS Development FAQs"

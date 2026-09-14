@@ -1,10 +1,12 @@
 "use client";
 import Link from "next/link";
+import { HostingerPartnerBadge } from "@/components/common/HostingerPartner";
 
-// Platforms the team sets up and runs for clients. No partner or
-// certification badges: a claim like "Certified Google Partner" is publicly
-// checkable, and the business holds none that have been verified. Add a badge
-// here only with the certificate or directory listing to back it.
+// Platforms the team sets up and runs for clients. Partner or certification
+// badges are shown only with proof: Hostinger approved the partnership on
+// 2026-09-14 and supplied the official badge. A claim like "Certified Google
+// Partner" is publicly checkable, so add one only with the certificate or
+// directory listing to back it.
 const partners = [
   {
     category: "Search & Advertising",
@@ -62,6 +64,24 @@ export default function PartnersClient() {
           <p className="pt-hero__sub">
             These are the ad platforms, stores, CRMs and AI tools we set up and run for clients. We pick whichever fits your business, not whichever pays us.
           </p>
+        </div>
+      </section>
+
+      {/* Verified partnership */}
+      <section className="pt-verified">
+        <div className="container">
+          <div className="pt-verified__card">
+            <HostingerPartnerBadge width={240} />
+            <div>
+              <span className="section-label">Official Partner</span>
+              <h2 className="pt-verified__title">Hostinger Partner</h2>
+              <p className="pt-verified__desc">
+                TechGeekStudio is an official Hostinger partner. We set up and manage Hostinger hosting for client websites
+                in accounts the client owns, and can share Hostinger&apos;s partner offers when you sign up.
+              </p>
+              <Link href="/services/web-development/" className="btn btn-outline">Website development &amp; hosting</Link>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -131,6 +151,11 @@ export default function PartnersClient() {
         .pt-hero { padding: clamp(80px, 10vw, 100px) 0 clamp(40px, 6vw, 60px); background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-dark) 100%); }
         .pt-hero h1 { font-size: clamp(2rem, 3.5vw, 3rem); margin: 0.75rem 0 1.25rem; max-width: 720px; line-height: 1.15; }
         .pt-hero__sub { font-size: 1.05rem; color: var(--color-text-secondary); max-width: 560px; line-height: 1.7; }
+        .pt-verified { padding: clamp(40px, 6vw, 56px) 0 0; }
+        .pt-verified__card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.5rem 2.5rem; align-items: center; background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: 20px; padding: clamp(1.5rem, 4vw, 2.25rem); }
+        .pt-verified__title { font-size: clamp(1.4rem, 2.6vw, 1.9rem); margin: 0.5rem 0 0.5rem; }
+        .pt-verified__desc { color: var(--color-text-secondary); line-height: 1.7; margin: 0 0 1.25rem; max-width: 60ch; }
+        @media (max-width: 720px) { .pt-verified__card { grid-template-columns: 1fr; } }
         .pt-grid-section { padding: clamp(56px, 8vw, 80px) 0; }
         .pt-group { margin-bottom: 3.5rem; }
         .pt-group__title { font-size: 1rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-secondary); border-left: 3px solid; padding-left: 12px; margin-bottom: 1.5rem; }
