@@ -12,11 +12,12 @@ const tabs = [
       { label: "Social Media Marketing", href: "/services/social-media" },
       { label: "Content Marketing", href: "/services/content-marketing" },
       { label: "Lead Generation", href: "/services/lead-generation/" },
+      { label: "Conversion Rate Optimisation", href: "/services/conversion-rate-optimization/" },
       { label: "Web Design", href: "/services/web-design/" },
       { label: "Web Development", href: "/services/web-development/" },
       { label: "Email Marketing", href: "/services/email-marketing/" },
       { label: "Website Conversion Audit", href: "/free-website-audit/" },
-      { label: "Marketing Automation", href: "/services/ai-automation/" },
+      { label: "Marketing Automation", href: "/services/marketing-automation/" },
     ],
   },
   {

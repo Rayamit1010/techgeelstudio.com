@@ -319,6 +319,60 @@ export const faqData: Record<string, FAQ[]> = {
     },
   ],
 
+  "services/conversion-rate-optimization": [
+    {
+      question: "How much does conversion rate optimisation cost?",
+      answer: "Conversion rate optimisation is part of our Growth plan at ₹55,000/month (₹45,000/month billed annually), which also covers SEO, Google and Meta Ads and content. Landing pages are ₹15,000 one-time. There are no setup fees and plans are month-to-month."
+    },
+    {
+      question: "Do you guarantee a conversion rate increase?",
+      answer: "No. Results depend on your traffic, offer and market, so nobody can honestly promise a percentage before seeing the data. We commit to fixing tracking, researching what stops visitors, prioritising the biggest problems and reporting honestly on what each change did."
+    },
+    {
+      question: "Is my website's traffic enough for A/B testing?",
+      answer: "It depends on how many visitors and conversions a page gets. Many small business pages don't have enough for a reliable A/B test; for those we make research-backed changes and compare performance before and after, and tell you how confident we are in the result."
+    },
+    {
+      question: "What do you look at first?",
+      answer: "Tracking, then the pages that get the most high-intent traffic: paid landing pages, key service pages and forms. Fixing a confusing form or a slow landing page usually matters more than redesigning pages few people see."
+    },
+    {
+      question: "Which tools do you use for CRO research?",
+      answer: "Google Analytics 4 for funnels and key events, heatmaps and session recordings such as Microsoft Clarity, page speed tools, and feedback from whoever handles your enquiries."
+    },
+    {
+      question: "Do I need a new website for CRO?",
+      answer: "Usually not. Most improvements are changes to existing pages, forms and speed. If the site can't be edited or is very slow, we'll explain the trade-offs of a rebuild before recommending one."
+    },
+  ],
+
+  "services/marketing-automation": [
+    {
+      question: "How much does marketing automation cost?",
+      answer: "Email automation such as drip sequences, newsletters and automated follow-up starts at ₹18,000/month. WhatsApp automation, CRM setup and multi-step lead routing depend on your tools and volume, so we quote them after a free scoping call."
+    },
+    {
+      question: "Which CRM do you work with?",
+      answer: "Your existing CRM if it works for your team. For new setups, HubSpot and Zoho are common choices, and we use n8n or custom integrations to connect tools that don't talk to each other. We can also build a lightweight custom CRM."
+    },
+    {
+      question: "Is WhatsApp automation allowed?",
+      answer: "Yes, when it uses the official WhatsApp Business API, with people who have opted in and approved message templates. We set it up that way and include an easy handover to a person."
+    },
+    {
+      question: "Will automated messages feel robotic?",
+      answer: "They shouldn't. We write short, specific messages in your voice, stop sequences as soon as someone replies or books, and keep a person involved for anything that needs judgement."
+    },
+    {
+      question: "Can you automate follow-up for leads from Meta and Google ads?",
+      answer: "Yes. Lead ads and website forms can feed the same CRM, trigger an instant reply and alert your team, with the campaign recorded on each lead."
+    },
+    {
+      question: "How is this different from your AI automation service?",
+      answer: "Marketing automation focuses on the journey from enquiry to sale: capture, scoring, follow-up and nurture. AI automation covers wider business workflows such as documents, internal operations and support."
+    },
+  ],
+
   "services/lead-generation": [
     {
       question: "How much do lead generation services cost?",

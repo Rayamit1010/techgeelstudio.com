@@ -34,6 +34,8 @@ const SERVICE_SLUGS = [
   "web-design",
   "web-development",
   "lead-generation",
+  "conversion-rate-optimization",
+  "marketing-automation",
   "content-marketing",
   "graphic-design",
   "shopify",

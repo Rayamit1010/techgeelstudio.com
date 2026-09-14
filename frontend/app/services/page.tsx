@@ -101,6 +101,32 @@ const services = [
     results: ["Right platform for your team", "Integrations that remove manual work", "You own the code and hosting"],
   },
   {
+    slug: "conversion-rate-optimization",
+    color: "#4338CA",
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>
+      </svg>
+    ),
+    title: "Conversion Rate Optimisation",
+    headline: "More Enquiries From Your Traffic.",
+    desc: "Research with analytics and recordings, then landing page, form and speed improvements measured against real enquiries.",
+    results: ["Tracking you can trust", "Biggest leaks fixed first", "Tests where traffic allows"],
+  },
+  {
+    slug: "marketing-automation",
+    color: "#7C3AED",
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+      </svg>
+    ),
+    title: "Marketing Automation",
+    headline: "Every Lead Followed Up, Automatically.",
+    desc: "Leads routed into your CRM, scored and followed up by email and WhatsApp, with sales alerts and nurture sequences.",
+    results: ["Replies in minutes", "Lead scoring and routing", "Consent and approval guardrails"],
+  },
+  {
     slug: "content-marketing",
     color: "#4338CA",
     icon: (

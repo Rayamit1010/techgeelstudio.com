@@ -2,6 +2,21 @@
   "_comment": "Which service a blog post belongs to, by words in its title or target keyword. First matching rule wins, so specific services come before broad ones. Used at build time (scripts/generate-topic-reads.mjs) and by blog posts (lib/topics.ts).",
   "rules": [
     {
+      "service": "marketing-automation",
+      "label": "Marketing automation",
+      "terms": [
+        "marketing automation",
+        "email automation",
+        "drip",
+        "lead nurturing",
+        "nurture sequence",
+        "lead scoring",
+        "automate lead",
+        "follow-up automation",
+        "crm automation"
+      ]
+    },
+    {
       "service": "whatsapp-marketing",
       "label": "WhatsApp",
       "terms": [
@@ -15,9 +30,7 @@
         "email marketing",
         "email campaign",
         "newsletter",
-        "open rate",
-        "email automation",
-        "drip"
+        "open rate"
       ]
     },
     {
@@ -51,6 +64,21 @@
         "app developer",
         "app developers",
         "app agency"
+      ]
+    },
+    {
+      "service": "conversion-rate-optimization",
+      "label": "Conversion optimisation",
+      "terms": [
+        "conversion rate",
+        " cro ",
+        "a/b test",
+        "ab test",
+        "landing page optimi",
+        "no enquiries",
+        "no leads from website",
+        "bounce rate",
+        "form abandonment"
       ]
     },
     {

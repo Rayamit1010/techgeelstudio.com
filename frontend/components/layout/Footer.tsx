@@ -8,6 +8,8 @@ const services = [
   { href: "/services/ppc", label: "PPC / Google Ads" },
   { href: "/services/social-media", label: "Social Media Marketing" },
   { href: "/services/lead-generation", label: "Lead Generation" },
+  { href: "/services/conversion-rate-optimization", label: "Conversion Optimisation" },
+  { href: "/services/marketing-automation", label: "Marketing Automation" },
   { href: "/services/web-design", label: "Web Design" },
   { href: "/services/web-development", label: "Web Development" },
   { href: "/services/content-marketing", label: "Content Marketing" },

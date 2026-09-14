@@ -10,6 +10,8 @@ const digitalServices = [
   { href: "/services/local-seo",           label: "Local SEO",              icon: "📍", desc: "Rank on Google Maps" },
   { href: "/services/social-media",        label: "Social Media",           icon: "📱", desc: "Grow your audience" },
   { href: "/services/lead-generation",     label: "Lead Generation",        icon: "🎯", desc: "Qualified, tracked enquiries" },
+  { href: "/services/conversion-rate-optimization", label: "Conversion Optimisation", icon: "📊", desc: "More enquiries from traffic" },
+  { href: "/services/marketing-automation", label: "Marketing Automation",   icon: "🔁", desc: "Lead follow-up on autopilot" },
   { href: "/services/email-marketing",     label: "Email Marketing",        icon: "✉️", desc: "Automated email campaigns" },
   { href: "/services/whatsapp-marketing",  label: "WhatsApp Marketing",     icon: "💬", desc: "Broadcasts & automation" },
   { href: "/services/web-design",          label: "Web Design",             icon: "🌐", desc: "Conversion-focused design" },

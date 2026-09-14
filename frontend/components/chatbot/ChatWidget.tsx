@@ -4,6 +4,8 @@ import { getAttribution } from "@/lib/attribution";
 import { usePathname } from "next/navigation";
 import { chatbot, leads, type ChatResponse } from "@/lib/api";
 import { trackChatbotLead } from "@/lib/analytics";
+import { LEAD_BUDGETS, LEAD_SERVICES } from "@/lib/cta";
+import { LEAD_TIMELINES, conversationSummary, guessLeadService, isQualifiedLead } from "@/lib/chat-qualify";
 
 const WA_NUMBER = "919354223369";
 const WA_PREFILL = encodeURIComponent(
@@ -414,7 +416,14 @@ export default function ChatWidget() {
     const name = String(fd.get("name") || "").trim();
     const email = String(fd.get("email") || "").trim();
     const phone = String(fd.get("phone") || "").trim();
+    const service = String(fd.get("service") || "").trim();
+    const budget = String(fd.get("budget") || "").trim();
+    const timeline = String(fd.get("timeline") || "").trim();
+    const website = String(fd.get("website") || "").trim();
     if (!name || !email) { setFormErr("Name and email please."); return; }
+    if (!service || !budget || !timeline) { setFormErr("Pick a service, budget and timeline so we can reply with the right plan."); return; }
+    const userWords = messages.filter(m => m.role === "user").map(m => m.content);
+    const qualified = isQualifiedLead(budget, timeline);
 
     setFormBusy(true);
     setFormErr("");
@@ -428,8 +437,16 @@ export default function ChatWidget() {
           // Field names must match LeadController's validate() keys, or Laravel
           // silently drops them and the lead loses its attribution.
           source_type: "chatbot",
-          service_interest: "Chatbot enquiry",
-          message: `Chatbot enquiry. Session: ${sessionId}`,
+          service_interest: service,
+          budget_range: budget,
+          website: website || undefined,
+          message: [
+            `Website assistant enquiry (${qualified ? "qualified: budget and timeline fit" : "not yet qualified"}).`,
+            `Timeline: ${timeline}.`,
+            `Page: ${pathname || "/"}.`,
+            `Visitor said: ${conversationSummary(userWords) || "(used the form straight away)"}`,
+            `Session: ${sessionId}`,
+          ].join("\n"),
         }),
       });
       // Check the response. Reporting success on a 422 is how the exit-intent
@@ -437,7 +454,7 @@ export default function ChatWidget() {
       if (!res.ok) throw new Error(`lead submit failed: ${res.status}`);
 
       setFormDone(true);
-      trackChatbotLead();
+      trackChatbotLead(qualified);
       dispatch({ type: "ADD", msg: mkMsg("bot",
         `Got it, ${name.split(" ")[0]} — I'll come back to you within 24 hours. Anything else you want to know meanwhile?`,
         { quickReplies: ["What do you charge?", "How long does SEO take?", "See your work"] },
@@ -447,7 +464,7 @@ export default function ChatWidget() {
     } finally {
       setFormBusy(false);
     }
-  }, [sessionId]);
+  }, [sessionId, messages, pathname]);
 
   // ── Handle lead step ────────────────────────────────────────────────────────
   const handleLeadStep = useCallback(async (value: string): Promise<boolean> => {
@@ -664,9 +681,26 @@ export default function ChatWidget() {
                   )}
                   {msg.form && !formDone && (
                     <form className="lead-inline" onSubmit={submitInlineLead}>
+                      <label className="lead-inline-label" htmlFor={`lead-service-${msg.id}`}>What do you need?</label>
+                      <select id={`lead-service-${msg.id}`} name="service" required
+                        defaultValue={guessLeadService(pathname, messages.filter(m => m.role === "user").map(m => m.content))}>
+                        <option value="" disabled>Choose a service</option>
+                        {LEAD_SERVICES.map(s => <option key={s} value={s}>{s}</option>)}
+                      </select>
+                      <label className="lead-inline-label" htmlFor={`lead-budget-${msg.id}`}>Monthly budget</label>
+                      <select id={`lead-budget-${msg.id}`} name="budget" required defaultValue="">
+                        <option value="" disabled>Choose a range</option>
+                        {LEAD_BUDGETS.map(b => <option key={b.value} value={b.value}>{b.label}</option>)}
+                      </select>
+                      <label className="lead-inline-label" htmlFor={`lead-timeline-${msg.id}`}>When do you want to start?</label>
+                      <select id={`lead-timeline-${msg.id}`} name="timeline" required defaultValue="">
+                        <option value="" disabled>Choose a timeline</option>
+                        {LEAD_TIMELINES.map(x => <option key={x} value={x}>{x}</option>)}
+                      </select>
                       <input name="name" placeholder="Your name" required autoComplete="name" />
                       <input name="email" type="email" placeholder="Email" required autoComplete="email" />
                       <input name="phone" placeholder="Phone / WhatsApp (optional)" autoComplete="tel" />
+                      <input name="website" placeholder="Website (optional)" autoComplete="url" inputMode="url" />
                       {formErr && <span className="lead-inline-err">{formErr}</span>}
                       <button type="submit" disabled={formBusy}>
                         {formBusy ? "Sending…" : "Send it over →"}
@@ -757,7 +791,10 @@ export default function ChatWidget() {
           padding: 12px; border-radius: 12px; background: #F1F5F9; border: 1px solid #E2E8F0; }
         .lead-inline input { padding: 9px 11px; border-radius: 8px; border: 1px solid #CBD5E1;
           font-size: 13.5px; font-family: inherit; color: #0F172A; background: #FFFFFF; outline: none; }
-        .lead-inline input:focus { border-color: #2563EB; box-shadow: 0 0 0 3px rgba(37,99,235,.14); }
+        .lead-inline input:focus, .lead-inline select:focus { border-color: #2563EB; box-shadow: 0 0 0 3px rgba(37,99,235,.14); }
+        .lead-inline select { padding: 9px 11px; border-radius: 8px; border: 1px solid #CBD5E1;
+          font-size: 13.5px; font-family: inherit; color: #0F172A; background: #FFFFFF; outline: none; }
+        .lead-inline-label { font-size: 12px; font-weight: 600; color: #334155; margin-top: 2px; }
         .lead-inline input::placeholder { color: #94A3B8; }
         .lead-inline button { margin-top: 2px; padding: 10px 12px; border: none; border-radius: 8px;
           background: #2563EB; color: #FFFFFF; font-weight: 600; font-size: 13.5px;

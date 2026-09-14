@@ -17,6 +17,8 @@
 - [PPC management](https://techgeekstudio.com/services/ppc/): paid search and paid social
 - [Social media marketing](https://techgeekstudio.com/services/social-media/)
 - [Content marketing](https://techgeekstudio.com/services/content-marketing/)
+- [Conversion rate optimisation](https://techgeekstudio.com/services/conversion-rate-optimization/): research, landing page and form improvements, A/B testing
+- [Marketing automation](https://techgeekstudio.com/services/marketing-automation/): CRM lead routing, scoring, email and WhatsApp follow-up
 - [Lead generation services](https://techgeekstudio.com/services/lead-generation/): channels, landing pages, qualification, follow-up and leads tracked by source
 - [Website design](https://techgeekstudio.com/services/web-design/): conversion-focused websites and landing pages
 - [Website development](https://techgeekstudio.com/services/web-development/): Next.js, WordPress and Laravel builds, web apps, integrations and migrations
