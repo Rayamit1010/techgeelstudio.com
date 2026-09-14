@@ -48,6 +48,12 @@ class BlogController extends Controller
         // every article - and downloaded every article's full text to draw
         // cards: 95 KB for 3 cards, 181 KB for related posts on each article
         // view, 1 MB on /blog.
+        // ?fields=sitemap: just enough to list a post and decide whether it
+        // belongs in the sitemap (canonical_url), for the static build.
+        if ($request->query('fields') === 'sitemap') {
+            $query->select(['id', 'slug', 'canonical_url', 'published_at', 'updated_at']);
+        }
+
         if ($request->query('fields') === 'card') {
             $query->select(['id', 'title', 'slug', 'excerpt', 'featured_image', 'published_at',
                             'reading_time', 'author_id', 'category_id', 'tags']);

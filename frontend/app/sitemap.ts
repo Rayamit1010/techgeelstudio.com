@@ -157,16 +157,38 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // ── Blog posts (dynamic, from API) ───────────────────────────────────────
   let blogPages: MetadataRoute.Sitemap = [];
   try {
-    const res = await fetch(`${API_BASE_URL}/api/blogs?limit=200&status=published`, {
-      next: { revalidate: 3600 },
-    });
-    if (res.ok) {
+    type SitemapPost = { slug?: string; canonical_url?: string | null; updated_at?: string; published_at?: string };
+
+    // Every page, not just the first 200: the API caps a page at 200 and this
+    // used to read one page, so post 201 onward would never have been listed.
+    const posts: SitemapPost[] = [];
+    for (let page = 1, last = 1; page <= last && page <= 20; page++) {
+      const res = await fetch(`${API_BASE_URL}/api/blogs?limit=200&status=published&fields=sitemap&page=${page}`, {
+        next: { revalidate: 3600 },
+      });
+      if (!res.ok) break;
       const data = await res.json();
-      const posts = Array.isArray(data) ? data : (data?.data ?? []);
+      posts.push(...(Array.isArray(data) ? data : (data?.data ?? [])));
+      last = Number(data?.last_page ?? 1);
+    }
+
+    {
+      // A post consolidated onto another post carries canonical_url pointing
+      // there. Listing it anyway told Google "index this" while the page said
+      // "index that one instead": 48 of 142 posts sent that contradiction,
+      // which Search Console reports as "Alternate page with proper canonical".
+      const isOwnCanonical = (p: SitemapPost) => {
+        if (!p.canonical_url) return true;
+        const own = `/blog/${p.slug}`;
+        const target = p.canonical_url.replace(/^https?:\/\/(www\.)?techgeekstudio\.com/, "");
+        return target.replace(/\/+$/, "") === own;
+      };
+
       blogPages = posts
         // Exclude category pages, placeholders, and slugs without the 4-char suffix
         .filter((p: { slug?: string }) => !!p.slug && !p.slug.startsWith('category/') && !p.slug.startsWith('_'))
-        .map((post: { slug: string; updated_at?: string; published_at?: string }) => ({
+        .filter(isOwnCanonical)
+        .map((post: SitemapPost) => ({
           url: `${SITE_URL}/blog/${post.slug}`,
           lastModified: post.updated_at
             ? new Date(post.updated_at)
