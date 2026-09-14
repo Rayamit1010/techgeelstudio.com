@@ -217,6 +217,12 @@ class KeywordPoolService
             return false;
         }
 
+        // Searches by people who want to BE an agency, not hire one: autocomplete
+        // around "google ads agency" is mostly "how to start google ads agency".
+        if (preg_match('/\b(start|starting|become|becoming|open|opening|sell|selling|create|setup|set up)\b.*\b(agency|agencies|company|business|services|account|freelancer)\b/', $query)) {
+            return false;
+        }
+
         $words = preg_split('/[^a-z]+/', $query) ?: [];
 
         if (array_intersect($words, self::FOREIGN)) {

@@ -117,6 +117,7 @@ class AgentEventsTest extends TestCase
                 'seo services company indianapolis',        // "india" only as a substring
                 'best seo services in noida for startups',  // a city page's search
                 'best seo services for startups',           // a provider listicle
+                'how to start seo services business',       // wants to be an agency, not hire one
                 'what do seo services include in india',    // new
                 'how much do seo services cost in india',   // new
                 'how much do seo services cost',            // same post as the India one above
