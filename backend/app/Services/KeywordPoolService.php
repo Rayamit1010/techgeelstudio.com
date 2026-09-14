@@ -63,8 +63,13 @@ class KeywordPoolService
     /** Words that make a query a search for a provider... */
     private const PROVIDER = '/\b(company|companies|agency|agencies|service|services|consultant|consultants|consultancy|firm|firms|freelancer|freelancers)\b/';
 
-    /** ...unless it is phrased as a question or a "best of" list. */
-    private const LEADING_INTENT = '/^(how|what|why|when|which|who|is|are|can|should|do|does|best|top)\b/';
+    /**
+     * ...unless it is phrased as a question. Not "best"/"top": "best google ads
+     * agency in india" is still a search for a provider, and an agency blog
+     * post answering it is a self-ranking listicle competing with its own
+     * service page. The third live refill added four of them.
+     */
+    private const LEADING_INTENT = '/^(how|what|why|when|which|who|is|are|can|should|do|does)\b/';
 
     /**
      * Indian cities. A provider search naming one ("best ppc management
@@ -242,12 +247,30 @@ class KeywordPoolService
             ->all();
     }
 
+    /** The keyword's words with geography removed, order-independent. */
+    private function subject(string $keyword): string
+    {
+        $tokens = array_diff(KeywordSimilarity::tokens($keyword), KeywordSimilarity::TARGET_GEOS);
+        sort($tokens);
+
+        return implode(' ', $tokens);
+    }
+
     private function coveredBy(string $candidate, array $existing): bool
     {
         $candidate = mb_strtolower(trim($candidate));
 
+        $subject = $this->subject($candidate);
+
         foreach ($existing as $other) {
             if ($candidate === $other || KeywordSimilarity::score($candidate, $other) >= KeywordSimilarity::THRESHOLD) {
+                return true;
+            }
+
+            // score() treats "google ads pricing" and "google ads pricing in
+            // india" as different pages, which is right for city pages. For a
+            // national blog they are one post: every post already targets India.
+            if ($subject !== '' && $subject === $this->subject($other)) {
                 return true;
             }
         }

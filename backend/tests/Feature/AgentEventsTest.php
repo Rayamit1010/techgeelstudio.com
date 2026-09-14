@@ -116,8 +116,10 @@ class AgentEventsTest extends TestCase
                 'best seo services india for dubai brands', // foreign market
                 'seo services company indianapolis',        // "india" only as a substring
                 'best seo services in noida for startups',  // a city page's search
+                'best seo services for startups',           // a provider listicle
                 'what do seo services include in india',    // new
                 'how much do seo services cost in india',   // new
+                'how much do seo services cost',            // same post as the India one above
             ]]),
             '*' => Http::response([], 404),
         ]);
