@@ -114,12 +114,15 @@ PROMPT;
      * @param  string  $tone
      * @return array   {title, content, meta_title, meta_description, schema_markup, tags, reading_time, word_count, ai_tone_score, target_keyword}
      */
-    public function generateArticle(string $keyword, array $competitorInsights = [], string $tone = 'professional'): array
+    /**
+     * @param array{title?: string, intent?: string, cta?: string, secondary?: string} $brief
+     */
+    public function generateArticle(string $keyword, array $competitorInsights = [], string $tone = 'professional', array $brief = []): array
     {
         Log::info("HumanToneContentService: Generating article for '{$keyword}' (2-call mode, tone: {$tone})");
 
         // ── Call 1: Full article body ──────────────────────────────────────
-        $articleMarkdown = $this->generateArticleBody($keyword, $tone);
+        $articleMarkdown = $this->generateArticleBody($keyword, $tone, $brief);
         Log::info("Call 1 complete: article body generated (" . str_word_count(strip_tags($articleMarkdown)) . " words)");
 
         // ── Call 2: Meta + 15 FAQs (JSON) ─────────────────────────────────
@@ -128,6 +131,9 @@ PROMPT;
 
         $faqs   = $metaAndFaqs['faqs'];
         $meta   = $metaAndFaqs['meta'];
+        if (! empty($brief['title'])) {
+            $meta['title'] = $brief['title'];
+        }
 
         // ── Append FAQ HTML section to article ─────────────────────────────
         $finalContent = $this->appendFaqHtml($articleMarkdown, $faqs);
@@ -163,13 +169,16 @@ PROMPT;
     // CALL 1: Full article in markdown
     // =============================================
 
-    private function generateArticleBody(string $keyword, string $tone): string
+    private function generateArticleBody(string $keyword, string $tone, array $brief = []): string
     {
         $year = now()->year;
         $toneInstruction = $this->toneInstruction($tone);
+        $briefBlock = $this->briefInstructions($brief);
+        $pricingFacts = \App\Support\PublishedPricing::factSheet();
 
         $prompt = <<<PROMPT
 Write a complete, SEO-optimized blog article for the keyword: "{$keyword}"
+{$briefBlock}
 
 TARGET: beat the pages currently ranking. Measured across live competitor
 articles (WebFX, Semrush, Ahrefs): median ~2,700 words, 4-9 H2 sections with
@@ -197,6 +206,14 @@ REQUIREMENTS:
 HONESTY RULE (non-negotiable): never invent client names, testimonials, case
 studies or results for this business. No "one client saw X%". Teach from
 industry knowledge and clearly-generic illustrative scenarios instead.
+
+PRICING RULE (non-negotiable): if you say what TechGeekStudio charges, use ONLY
+these published prices, word for word:
+{$pricingFacts}
+Never give TechGeekStudio a price for anything not listed. When you describe
+typical market prices from other providers, present them as rough ranges that
+vary widely, explain what moves the price, and never attribute them to a
+survey, study, report or "data".
 
 - Tone: {$toneInstruction}
 - Year: {$year}
@@ -253,6 +270,71 @@ PROMPT;
 
         // Fallback: generate a shorter but functional article
         return $this->fallbackArticleBody($keyword);
+    }
+
+    /** Editorial brief from the content calendar, as prompt text. */
+    private function briefInstructions(array $brief): string
+    {
+        if ($brief === []) {
+            return '';
+        }
+
+        $stage = match (strtoupper((string) ($brief['intent'] ?? ''))) {
+            'BOFU' => 'ready to hire or buy, comparing providers, prices and approaches. Cover decision criteria, pricing models, what is included, red flags and the questions to ask before signing.',
+            'MOFU' => 'knows the problem and is weighing solutions. Lay out the options, their trade-offs and how to decide.',
+            'TOFU' => 'learning the basics. Explain clearly, with practical examples a small business owner can use.',
+            default => '',
+        };
+
+        $lines = ['', 'CONTENT BRIEF (from the editorial calendar — follow it):'];
+        if (! empty($brief['title'])) {
+            $lines[] = "- Use this exact H1 title: \"{$brief['title']}\"";
+        }
+        if ($stage !== '') {
+            $lines[] = "- The reader is {$stage}";
+        }
+        if (! empty($brief['secondary'])) {
+            $lines[] = "- Also cover these related searches naturally: {$brief['secondary']}";
+        }
+        if (! empty($brief['cta'])) {
+            $lines[] = "- End with a short section inviting the reader to \"{$brief['cta']}\" with TechGeekStudio.";
+        }
+
+        return implode("\n", $lines);
+    }
+
+    /**
+     * Turn a finished article (written or checked outside the autopilot) into
+     * the same shape generateArticle() returns, so it can be published through
+     * the normal pipeline. No AI calls and no phrase rewriting.
+     *
+     * @param array{keyword: string, title: string, content: string, meta_title?: string, meta_description?: string, tags?: string[], faqs?: array<array{question: string, answer: string}>} $article
+     */
+    public function prepareManualArticle(array $article): array
+    {
+        $faqs = array_values(array_filter($article['faqs'] ?? [], fn ($f) => ! empty($f['question']) && ! empty($f['answer'])));
+        $meta = [
+            'title'            => $article['title'],
+            'meta_title'       => $article['meta_title'] ?? $article['title'],
+            'meta_description' => $article['meta_description'] ?? '',
+            'tags'             => $article['tags'] ?? [],
+        ];
+
+        $content   = $this->appendFaqHtml($article['content'], $faqs);
+        $wordCount = str_word_count(strip_tags($content));
+
+        return [
+            'title'            => $meta['title'],
+            'content'          => $content,
+            'meta_title'       => self::truncateSeoTitle($meta['meta_title']),
+            'meta_description' => mb_substr($meta['meta_description'], 0, 155),
+            'schema_markup'    => $this->buildSchema($article['keyword'], $meta, $faqs),
+            'tags'             => $meta['tags'],
+            'reading_time'     => (int) ceil($wordCount / 200),
+            'word_count'       => $wordCount,
+            'ai_tone_score'    => $this->calculateAiToneScore($content),
+            'target_keyword'   => mb_strtolower(trim($article['keyword'])),
+        ];
     }
 
     // =============================================

@@ -144,7 +144,9 @@ class SeoAutopilotService
                     continue;
                 }
 
-                $result = $this->contentService->generateArticle($kw->keyword, [], $config->content_tone);
+                // A refresh keeps the existing article's angle; a new post follows its brief.
+                $brief  = $selection['mode'] === 'create' && method_exists($kw, 'brief') ? $kw->brief() : [];
+                $result = $this->contentService->generateArticle($kw->keyword, [], $config->content_tone, $brief);
 
                   // Never let a refresh replace a good article with a worse one.
                   //
@@ -499,7 +501,23 @@ PROMPT;
 
     private function selectKeywordsForDailyRun(int $userId, Collection $allKeywords, int $limit): array
     {
-        // Research first — a corroborated, uncovered gap beats the static table.
+        // Reject anything that merely rephrases a topic we've already covered.
+        $eligible = app(KeywordPoolService::class)->eligible($userId, $allKeywords);
+
+        // The content calendar (seo:load-calendar) comes first: those topics
+        // were chosen for readers close to hiring, which is what brings leads.
+        // Competitor-research topics were winning every day and skewed the
+        // blog towards news and definitions.
+        $calendar = $eligible->filter(fn ($k) => $k->calendar_rank !== null)->take($limit)->values();
+        if ($calendar->isNotEmpty()) {
+            return [
+                'mode'     => 'create',
+                'keywords' => $calendar,
+                'details'  => 'Content calendar: ' . $calendar->map(fn ($k) => "#{$k->calendar_rank} {$k->intent} '{$k->keyword}'")->implode(', ') . '.',
+            ];
+        }
+
+        // Then research — a corroborated, uncovered gap beats the static table.
         if ($researched = $this->researchDrivenKeyword($userId)) {
             return [
                 'mode'     => 'create',
@@ -508,8 +526,6 @@ PROMPT;
             ];
         }
 
-        // Reject anything that merely rephrases a topic we've already covered.
-        $eligible    = app(KeywordPoolService::class)->eligible($userId, $allKeywords);
         $newKeywords = $eligible->take($limit)->values();
 
         // Say so BEFORE the pool is empty. It ran dry once already and the
@@ -581,6 +597,18 @@ PROMPT;
         }
 
         return $bestScore >= 0.6 ? $best : null;
+    }
+
+    /**
+     * Publish an article prepared outside the daily run (blog:import-article)
+     * through the same pipeline: dedup guard, images, internal links, IndexNow.
+     */
+    public function publishPrepared(array $result, int $userId): Blog
+    {
+        $config = SeoAutopilotConfig::where('user_id', $userId)->first() ?? new SeoAutopilotConfig(['user_id' => $userId]);
+        $config->auto_publish = true; // an imported article is finished; not saved
+
+        return $this->persistGeneratedBlog($result, $userId, $config);
     }
 
     private function persistGeneratedBlog(

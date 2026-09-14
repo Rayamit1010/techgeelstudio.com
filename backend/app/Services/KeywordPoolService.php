@@ -110,8 +110,11 @@ class KeywordPoolService
 
         $written = $this->writtenKeywords($userId);
 
+        // Calendar topics first, in calendar order; the rest keep their order
+        // (sortBy is stable, so the caller's search_volume ordering survives).
         return $keywords
             ->filter(fn ($k) => ! $this->coveredBy((string) $k->keyword, $written))
+            ->sortBy(fn ($k) => $k->calendar_rank ?? PHP_INT_MAX)
             ->values();
     }
 
