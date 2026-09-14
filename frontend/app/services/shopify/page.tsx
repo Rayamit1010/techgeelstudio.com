@@ -31,9 +31,9 @@ const data = {
   subtitle:
     "Beautifully designed, blazing-fast Shopify stores engineered for conversions. From theme customization to custom app integrations — we build Shopify experiences that customers love and algorithms reward.",
   heroStats: [
-    { value: "80+", label: "Shopify Stores Built" },
-    { value: "4.2x", label: "Avg. Conversion Lift" },
-    { value: "95+", label: "PageSpeed Score" },
+    { value: "Themes", label: "Custom Builds" },
+    { value: "Checkout", label: "Conversion Fixes" },
+    { value: "Speed", label: "Core Web Vitals Work" },
   ],
   services: [
     {

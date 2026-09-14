@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Transparent Digital Marketing Pricing | TechGeekStudio",
-    description: "No hidden fees. No lock-in. Plans from ₹15,000/month.",
+    description: "No setup fees. No lock-in. Plans from ₹25,000/month.",
     images: ["https://techgeekstudio.com/og/pricing.png"],
   },
 };

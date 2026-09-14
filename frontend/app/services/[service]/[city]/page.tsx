@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Title brand is added by the root layout's "%s | TechGeekStudio" template.
   return {
     title: `${s.label} in ${c.name}`,
-    description: `${s.tagline} Looking for ${s.keyword} in ${c.name}? TechGeekStudio helps ${c.name} businesses grow. From ${s.priceFrom} — book a free consultation.`,
+    description: `${s.tagline} Looking for ${s.keyword} in ${c.name}? TechGeekStudio helps ${c.name} businesses grow. ${s.priceFrom ? `From ${s.priceFrom} — book` : "Book"} a free consultation.`,
     keywords: [
       `${s.keyword} ${c.name}`,
       `${s.name} company ${c.name}`,
@@ -76,7 +76,7 @@ export default async function ServiceCityPage({ params }: Props) {
       )
     : [];
   const faqs = [...progFaqs(s, c), ...pickedCityFaqs];
-  const priceNum = s.priceFrom.replace(/[^\d]/g, "");
+  const priceNum = s.priceFrom?.replace(/\s*\(.*\)$/, "").replace(/[^\d]/g, "") ?? "";
 
   // ── Internal link mesh ────────────────────────────────────────────────────
   const otherServices = PROG_SERVICES.filter((x) => x.slug !== s.slug);
@@ -105,12 +105,14 @@ export default async function ServiceCityPage({ params }: Props) {
       { "@type": "City", name: c.name },
       { "@type": "Country", name: c.country },
     ],
-    offers: {
-      "@type": "Offer",
-      price: priceNum,
-      priceCurrency: "INR",
-      availability: "https://schema.org/InStock",
-    },
+    ...(priceNum && {
+      offers: {
+        "@type": "Offer",
+        price: priceNum,
+        priceCurrency: "INR",
+        availability: "https://schema.org/InStock",
+      },
+    }),
   };
 
   const breadcrumbSchema = {
@@ -158,7 +160,7 @@ export default async function ServiceCityPage({ params }: Props) {
             <Link href="/contact" className="pg-btn pg-btn-primary">Get a free consultation →</Link>
             <Link href="/pricing" className="pg-btn pg-btn-outline">See pricing</Link>
           </div>
-          <p className="pg-price">From <strong>{s.priceFrom}</strong> · Tailored to your goals · No long lock-ins</p>
+          <p className="pg-price">{s.priceFrom ? <>From <strong>{s.priceFrom}</strong></> : "Custom quote"} · Tailored to your goals · No long lock-ins</p>
         </header>
 
         {/* Local intro */}

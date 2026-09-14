@@ -113,10 +113,10 @@ class WhatsAppAiAgent extends BaseAgent
         $service = $lead->service_interest ?? '';
 
         $intentContext = match ($intent) {
-            'pricing'   => "They're asking about pricing. Give a range overview: SEO from ₹15K/mo, PPC from ₹12K/mo, Web Design from ₹25K, AI Automation from ₹30K. Mention free audit offer.",
+            'pricing'   => "They're asking about pricing. Quote only these published facts: " . \App\Support\PublishedPricing::oneLiner() . " Mention the free audit offer.",
             'services'  => "They want to know what services we offer. Highlight the top 5 (SEO, PPC/Google Ads, Social Media, Web Design, AI Automation). Ask what their biggest challenge is.",
             'contact'   => "They want to connect. Offer to schedule a free 30-min discovery call and share the booking link: https://techgeekstudio.com/contact",
-            'portfolio' => "They want to see results. Mention 340% traffic growth (healthcare), 8× ROAS (real estate), 754% MQL growth (SaaS). Share portfolio: https://techgeekstudio.com/portfolio",
+            'portfolio' => "They want to see results. Do not quote any result figures. Share the live client sites at https://techgeekstudio.com/portfolio and offer a reference call.",
             'support'   => "This is a support request. Gather details about their issue. Escalate to the team immediately. Be empathetic and assure them of quick resolution.",
             'greeting'  => "They sent a greeting. Respond warmly, introduce TechGeekStudio briefly, ask what they need help with.",
             default     => "Respond helpfully to their general query about digital marketing or AI services.",

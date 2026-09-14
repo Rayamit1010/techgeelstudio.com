@@ -175,7 +175,7 @@ export function buildBlogMeta(post: BlogMeta): Metadata {
 export function buildLocationMeta(city: string, cityName: string): Metadata {
   return buildMeta({
     title: `Digital Marketing Agency in ${cityName}`,
-    description: `TechGeekStudio offers SEO, PPC, web design, and AI automation services in ${cityName}. Trusted by 150+ brands. Get a free consultation today.`,
+    description: `TechGeekStudio offers SEO, PPC, web design, and AI automation services in ${cityName}. Get a free consultation today.`,
     canonical: `/locations/${city}`,
     keywords: [
       `digital marketing agency ${cityName}`,

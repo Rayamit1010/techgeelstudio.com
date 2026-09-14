@@ -28,14 +28,11 @@ export interface IndustryData {
   badge: string;
   heroHeadline: string;
   heroSubline: string;
-  stats: { value: string; label: string }[];
   intro: string;
   challenges: IndustryPoint[];
   approach: IndustryPoint[];
   services: IndustryService[];
   marketInsight: string;
-  results: string;
-  testimonial: { quote: string; author: string; company: string };
   faqs: IndustryFAQ[];
   relatedServices: { label: string; href: string }[];
 }
@@ -53,11 +50,6 @@ export const industryData: Record<string, IndustryData> = {
     heroHeadline: "Digital Marketing for Real Estate That Fills Your Pipeline With Serious Buyers",
     heroSubline:
       "Property is a high-ticket, high-consideration purchase. We build lead engines that capture intent early, qualify automatically, and follow up relentlessly — so your sales team only talks to people ready to buy.",
-    stats: [
-      { value: "8×", label: "ROAS on paid campaigns" },
-      { value: "↓ 64%", label: "Cost per qualified lead" },
-      { value: "40+", label: "Real estate brands served" },
-    ],
     intro:
       "Most real estate marketing burns budget on tyre-kickers. The buyers who matter compare projects for weeks, search at odd hours, and abandon slow forms. We engineer the full journey — from the first 'flats in <area>' search to a booked site visit — around capturing real intent and qualifying it before it ever reaches a human.",
     challenges: [
@@ -108,14 +100,6 @@ export const industryData: Record<string, IndustryData> = {
     ],
     marketInsight:
       "Over 90% of property buyers begin their search online, and the developer that responds within five minutes is far more likely to secure the site visit. In real estate, marketing and speed-to-lead are inseparable — the fastest, best-organized follow-up wins.",
-    results:
-      "Across real estate clients we have driven up to 8× return on ad spend and cut cost per qualified lead by nearly two-thirds by replacing broad campaigns with intent-mapped funnels and automated, scored follow-up.",
-    testimonial: {
-      quote:
-        "We were drowning in junk leads. TechGeekStudio rebuilt our funnel and lead scoring so our team finally spends time only on buyers who are actually ready. Cost per booking dropped dramatically.",
-      author: "Rohit Malhotra",
-      company: "Gurugram Residential Developer",
-    },
     faqs: [
       {
         question: "How do you generate qualified real estate leads instead of just clicks?",
@@ -130,7 +114,7 @@ export const industryData: Record<string, IndustryData> = {
       {
         question: "What does real estate digital marketing cost?",
         answer:
-          "Management starts from ₹15,000/month and scales with ad spend and project count. Real estate keywords are competitive, so we typically recommend a focused ad budget plus management — we will size both to your launch timeline on a free consultation.",
+          "Our plans start at ₹25,000/month (₹20,000/month billed annually) and scale with ad spend and project count. Real estate keywords are competitive, so we typically recommend a focused ad budget plus management — we will size both to your launch timeline on a free consultation.",
       },
       {
         question: "How quickly will we see results?",
@@ -163,11 +147,6 @@ export const industryData: Record<string, IndustryData> = {
     heroHeadline: "Digital Marketing for E-Commerce & D2C Brands That Scales Revenue, Not Just Spend",
     heroSubline:
       "Acquisition is only half the game. We build full-funnel systems — storefront, ads, email, and retention — that turn first-time browsers into repeat customers and protect your margins as you scale.",
-    stats: [
-      { value: "340%", label: "Avg revenue growth" },
-      { value: "↑ 2.4×", label: "Repeat purchase rate" },
-      { value: "80+", label: "D2C brands served" },
-    ],
     intro:
       "Plenty of agencies can spend your ad budget. Far fewer can grow contribution margin. We treat your store as a system: a fast, trustworthy storefront, performance campaigns measured on blended ROAS, and lifecycle automation that compounds the value of every customer you acquire.",
     challenges: [
@@ -218,14 +197,6 @@ export const industryData: Record<string, IndustryData> = {
     ],
     marketInsight:
       "Acquiring a new customer costs far more than retaining one, yet most D2C brands pour nearly all of their budget into the top of the funnel. The brands that scale profitably are the ones that turn the first order into a relationship — retention is the real growth multiplier.",
-    results:
-      "Our e-commerce and D2C clients have seen average revenue growth of around 340%, driven by recovering checkout leakage, sharper creative testing, and lifecycle automation that more than doubled repeat purchase rates.",
-    testimonial: {
-      quote:
-        "They didn't just run ads — they fixed our store, built our email flows, and obsessed over margin. We scaled revenue 3× while staying profitable, which our last agency never managed.",
-      author: "Ananya Verma",
-      company: "D2C Skincare Brand",
-    },
     faqs: [
       {
         question: "Do you work on Shopify, WooCommerce, or custom stores?",
@@ -273,11 +244,6 @@ export const industryData: Record<string, IndustryData> = {
     heroHeadline: "Digital Marketing for Healthcare That Keeps Your Appointment Book Full",
     heroSubline:
       "Patients choose clinics they can find quickly and trust instantly. We make you the top result in local search, build your reputation, and automate booking so your front desk stops chasing and starts confirming.",
-    stats: [
-      { value: "3×", label: "Increase in bookings" },
-      { value: "↑ 4.7★", label: "Average review rating" },
-      { value: "25+", label: "Clinics & health brands" },
-    ],
     intro:
       "Healthcare marketing lives or dies on trust and proximity. When someone searches for a doctor or treatment near them, they pick from the first few trusted results — fast. We make sure that's you, with strong local visibility, a credible reputation, and a booking path so smooth that intent turns into a confirmed appointment.",
     challenges: [
@@ -328,14 +294,6 @@ export const industryData: Record<string, IndustryData> = {
     ],
     marketInsight:
       "The majority of patients search online before choosing a provider, and most pick from the top local results within minutes. In healthcare, being easy to find and easy to trust — strong local ranking plus recent positive reviews — matters as much as the care you deliver.",
-    results:
-      "Healthcare clients have roughly tripled bookings by combining map-pack visibility, a steadily growing review rating, and a booking flow that converts enquiries into confirmed appointments instead of missed calls.",
-    testimonial: {
-      quote:
-        "Our phones now ring with patients who already found us, read our reviews, and trust us. The online booking and reminders cut our no-shows and freed up the front desk completely.",
-      author: "Dr. Meera Iyer",
-      company: "Multi-Specialty Clinic",
-    },
     faqs: [
       {
         question: "How do you get my clinic to the top of local search?",
@@ -383,11 +341,6 @@ export const industryData: Record<string, IndustryData> = {
     heroHeadline: "Digital Marketing for SaaS That Lowers CAC and Compounds Growth",
     heroSubline:
       "SaaS growth is a system of funnels, content, and retention working together. We build product-led SEO, full-funnel demand generation, and automation that reduce acquisition cost while lifting activation and lifetime value.",
-    stats: [
-      { value: "↓ 77%", label: "Avg CAC reduction" },
-      { value: "↑ 3.1×", label: "Qualified pipeline" },
-      { value: "30+", label: "SaaS companies served" },
-    ],
     intro:
       "For SaaS, marketing is unit economics. A blog post that ranks pays back for years; a leaky onboarding flow taxes every campaign you run. We focus on the levers that move CAC and LTV together — compounding organic acquisition, full-funnel demand gen, and retention systems that make growth durable.",
     challenges: [
@@ -438,14 +391,6 @@ export const industryData: Record<string, IndustryData> = {
     ],
     marketInsight:
       "In SaaS, sustainable growth comes from CAC payback and net revenue retention, not raw signups. Companies that invest in compounding organic acquisition and strong retention outgrow those that rely on paid alone — because every cohort makes the next one cheaper to acquire and more valuable to keep.",
-    results:
-      "Our SaaS clients have cut customer acquisition cost by up to 77% and roughly tripled qualified pipeline by shifting from paid-only growth to compounding product-led SEO plus activation and retention automation.",
-    testimonial: {
-      quote:
-        "They understood our unit economics, not just our ad account. Within two quarters our CAC dropped sharply and organic became our biggest channel. It changed our whole growth model.",
-      author: "Karthik Rao",
-      company: "B2B SaaS Startup",
-    },
     faqs: [
       {
         question: "How is SaaS marketing different from regular digital marketing?",
@@ -493,11 +438,6 @@ export const industryData: Record<string, IndustryData> = {
     heroHeadline: "Digital Marketing for Education & EdTech That Grows Enrollments Affordably",
     heroSubline:
       "Students and parents research for weeks before they enrol. We capture that intent early, nurture it across every channel, and optimize the path to enquiry so you fill seats without overspending on acquisition.",
-    stats: [
-      { value: "5×", label: "Enrollment growth" },
-      { value: "↓ 58%", label: "Cost per enrollment" },
-      { value: "20+", label: "Education brands served" },
-    ],
     intro:
       "Education is a considered, emotional decision made by students and parents together. The institutes and platforms that win are the ones present at every research touchpoint with clear proof and a frictionless way to enquire. We build that presence — and the nurture that turns curiosity into a confirmed enrollment.",
     challenges: [
@@ -548,14 +488,6 @@ export const industryData: Record<string, IndustryData> = {
     ],
     marketInsight:
       "Education buyers research extensively and decide as a group, often over several weeks. The institutions that win enrollments are not always the cheapest — they are the ones that show up consistently with credible proof and follow up fast, because in education trust and responsiveness convert better than discounts.",
-    results:
-      "EdTech and education clients have grown enrollments up to 5× while reducing cost per enrollment by more than half — by aligning campaigns with admission cycles, sharpening landing pages, and automating multi-touch nurture.",
-    testimonial: {
-      quote:
-        "They understood that parents and students decide together. The nurture flows and counselor handoff transformed our enquiry-to-enrollment rate, and our cost per enrollment is the lowest it has ever been.",
-      author: "Sneha Kapoor",
-      company: "EdTech Coaching Platform",
-    },
     faqs: [
       {
         question: "How do you handle seasonal admission cycles?",
@@ -603,11 +535,6 @@ export const industryData: Record<string, IndustryData> = {
     heroHeadline: "Digital Marketing for Automotive & Service Businesses That Drives Premium Customers",
     heroSubline:
       "Whether you sell cars, detail them, or service them, your customers search locally with high intent. We capture that demand with sharp Google Ads, local SEO, and a reputation that makes choosing you the obvious call.",
-    stats: [
-      { value: "12×", label: "ROI on Google Ads" },
-      { value: "↑ 3.2×", label: "Qualified service leads" },
-      { value: "15+", label: "Automotive businesses" },
-    ],
     intro:
       "Automotive buyers and service customers act on intent — they search for a dealership, a detailing studio, or a service center and choose quickly from the top trusted local options. We make you that option with high-converting paid campaigns, strong local visibility, and reviews that close the decision before a competitor gets the call.",
     challenges: [
@@ -658,14 +585,6 @@ export const industryData: Record<string, IndustryData> = {
     ],
     marketInsight:
       "Automotive customers search with strong local, immediate intent and choose from the top few trusted results. Winning this market is about precision and reputation — reaching ready-to-act customers in your service area and being the best-reviewed option at the moment they decide.",
-    results:
-      "Automotive and service clients have achieved up to 12× return on Google Ads and more than tripled qualified service leads by replacing broad campaigns with tightly targeted, call-tracked funnels backed by a strong local reputation.",
-    testimonial: {
-      quote:
-        "Every rupee is now accounted for. The targeted campaigns and review system brought us a steady stream of premium customers, and we finally know exactly which marketing drives bookings.",
-      author: "Vikram Singh",
-      company: "Car Detailing Studio",
-    },
     faqs: [
       {
         question: "Do you work with dealerships, detailing studios, and service centers?",
@@ -713,11 +632,6 @@ export const industryData: Record<string, IndustryData> = {
     heroHeadline: "Digital Marketing for Hospitality That Grows Direct Bookings and Cuts OTA Commission",
     heroSubline:
       "Every booking through an OTA costs you commission and the guest relationship. We build the SEO, campaigns, and automation that drive travelers to book directly with you — and come back.",
-    stats: [
-      { value: "2×", label: "Direct bookings" },
-      { value: "↓ 30%", label: "OTA dependency" },
-      { value: "12+", label: "Hotels & resorts served" },
-    ],
     intro:
       "OTAs are great for discovery and brutal on margins. The properties that thrive build a direct channel — found in search, inspired on social, and converted on their own fast, trustworthy booking flow. We help you own the guest relationship instead of renting it from a platform.",
     challenges: [
@@ -768,14 +682,6 @@ export const industryData: Record<string, IndustryData> = {
     ],
     marketInsight:
       "Travelers research across many touchpoints before booking, and most still default to the OTA where checkout feels easy. Properties that invest in direct discovery and a frictionless booking experience reclaim margin and the guest relationship — turning one-time OTA guests into repeat direct bookers.",
-    results:
-      "Hospitality clients have doubled direct bookings and meaningfully reduced OTA dependency by combining destination SEO, inspire-and-retarget campaigns, and a direct-booking experience travelers actually prefer.",
-    testimonial: {
-      quote:
-        "We were giving away a fortune in OTA commission. TechGeekStudio built our direct channel — our website now drives the majority of our bookings, and guests come back to us directly.",
-      author: "Aditya Nair",
-      company: "Boutique Villa Rentals, Goa",
-    },
     faqs: [
       {
         question: "How do you reduce our dependency on OTAs?",
@@ -823,11 +729,6 @@ export const industryData: Record<string, IndustryData> = {
     heroHeadline: "Digital Marketing for Manufacturing & B2B That Builds a Real Pipeline",
     heroSubline:
       "B2B buyers research quietly and decide by committee. We put your capabilities in front of the right procurement and engineering teams with technical content, LinkedIn campaigns, and a website that earns trust and enquiries.",
-    stats: [
-      { value: "4×", label: "B2B pipeline growth" },
-      { value: "↑ 2.6×", label: "Qualified enquiries" },
-      { value: "18+", label: "Manufacturing clients" },
-    ],
     intro:
       "Manufacturing and B2B sales cycles are long, technical, and driven by committees who research extensively before they ever reach out. We build the authority and demand-generation system that gets you onto the shortlist — strong technical content, targeted LinkedIn reach, and a website that proves capability and captures enquiries.",
     challenges: [
@@ -878,14 +779,6 @@ export const industryData: Record<string, IndustryData> = {
     ],
     marketInsight:
       "B2B and manufacturing buyers complete most of their research before contacting a vendor, and decisions are made by committees comparing specs, proof, and credibility. The manufacturers that win are the ones present and trusted throughout that quiet research phase — with content and a website that get them onto the shortlist before a sales conversation even begins.",
-    results:
-      "Manufacturing and B2B clients have grown their sales pipeline up to 4× by combining technical SEO, targeted LinkedIn demand generation, and a capability-led website that converts quiet researchers into qualified enquiries.",
-    testimonial: {
-      quote:
-        "They translated our technical capabilities into content and a website that procurement teams take seriously. Our enquiry quality jumped, and we're now shortlisted for deals we never used to reach.",
-      author: "Sanjay Gupta",
-      company: "Industrial Components Manufacturer",
-    },
     faqs: [
       {
         question: "How do you generate B2B leads for manufacturers?",

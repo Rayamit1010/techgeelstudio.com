@@ -51,9 +51,9 @@ const data = {
   subtitle:
     "From startup MVPs to enterprise apps — we design and build iOS and Android applications with exceptional UX, scalable architecture, and performance that impresses in every app store review.",
   heroStats: [
-    { value: "40+", label: "Apps Launched" },
-    { value: "4.8★", label: "Avg. App Store Rating" },
-    { value: "60 Days", label: "MVP Delivery Timeline" },
+    { value: "iOS + Android", label: "Cross-Platform Builds" },
+    { value: "MVP", label: "Scope First" },
+    { value: "Launch", label: "Store Submission Support" },
   ],
   services: [
     {

@@ -21,11 +21,11 @@ export const metadata: Metadata = {
     absolute: "AI-Powered Digital Marketing Agency India | TechGeekStudio",
   },
   description:
-    "TechGeekStudio builds AI-powered growth systems for SEO, Ads & lead generation. Trusted by 50+ Indian businesses. Get your free audit today.",
+    "TechGeekStudio builds AI-powered growth systems for SEO, Ads & lead generation. Delhi-based, working with businesses in India and abroad. Get your free audit today.",
   alternates: { canonical: "https://techgeekstudio.com" },
   openGraph: {
     title: "AI-Powered Digital Marketing Agency India | TechGeekStudio",
-    description: "TechGeekStudio builds AI-powered growth systems for SEO, Ads & lead generation. Trusted by 50+ Indian businesses.",
+    description: "TechGeekStudio builds AI-powered growth systems for SEO, Ads & lead generation. Delhi-based, working with businesses in India and abroad.",
     type: "website",
     images: [
       {

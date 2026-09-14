@@ -29,9 +29,9 @@ const data = {
   titleHighlight: "Scale Without Limits.",
   subtitle: "Replace repetitive manual work with intelligent AI workflows. From lead nurturing to invoice processing — we automate the tasks that drain your team so you can focus on growth.",
   heroStats: [
-    { value: "80%", label: "Manual Work Eliminated" },
-    { value: "10×", label: "Process Speed Increase" },
-    { value: "40hrs", label: "Avg. Weekly Hours Saved" },
+    { value: "Map", label: "Workflow Discovery" },
+    { value: "Build", label: "Automations + Agents" },
+    { value: "Track", label: "Hours Saved Reports" },
   ],
   services: [
     { title: "Workflow Automation", desc: "Design and deploy end-to-end automated workflows across your CRM, email, spreadsheets, and custom tools using AI decision logic." },

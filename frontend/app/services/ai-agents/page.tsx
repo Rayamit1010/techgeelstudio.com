@@ -50,8 +50,8 @@ const data = {
   subtitle: "Custom AI agents that think, decide, and act autonomously. From customer support bots to sales outreach agents — we build AI that handles complex tasks end-to-end without human intervention.",
   heroStats: [
     { value: "24/7", label: "Always-On Operation" },
-    { value: "95%", label: "Query Resolution Rate" },
-    { value: "3×", label: "Agent ROI vs Human" },
+    { value: "Grounded", label: "In Your Knowledge Base" },
+    { value: "Handoff", label: "Human Escalation" },
   ],
   services: [
     { title: "Customer Support AI Agents", desc: "LLM-powered agents that understand natural language, access your knowledge base, resolve tickets, and escalate only when needed." },

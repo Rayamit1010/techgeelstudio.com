@@ -56,9 +56,9 @@ export default function EmailMarketingPage() {
         titleHighlight="Opened, Clicked, Converted."
         subtitle="The average Indian professional gets 80+ emails a day. Yours needs to earn its place in the inbox — with the right subject, the right timing, and the right offer."
         heroStats={[
-          { value: "28%+", label: "Avg Open Rate" },
+          { value: "Lists", label: "Segmentation" },
           { value: "Auto", label: "Sequences" },
-          { value: "ROI", label: "₹40 per ₹1 spent" },
+          { value: "Reports", label: "Opens to Revenue" },
         ]}
         services={[
           { title: "Email Strategy & Audit", desc: "Audit your existing email setup — list health, deliverability score, open rates, and automation gaps. Then build a 90-day email growth plan." },

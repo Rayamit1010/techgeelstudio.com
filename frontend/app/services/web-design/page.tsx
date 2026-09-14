@@ -54,9 +54,9 @@ export default function WebDesignServicePage() {
         titleHighlight="Not Just Impress."
         subtitle="Every pixel has a purpose. We design and build high-performance websites that look stunning and systematically turn visitors into customers."
         heroStats={[
-          { value: "+180%", label: "Avg. Conversion Rate Lift" },
-          { value: "95+", label: "Core Web Vitals Score" },
-          { value: "48hrs", label: "Landing Page Delivery" },
+          { value: "Conversion", label: "Focused Layouts" },
+          { value: "Speed", label: "Core Web Vitals Work" },
+          { value: "₹15,000", label: "Landing Pages From" },
         ]}
         services={[
           { title: "Website Design & Development", desc: "Custom, mobile-first websites built on Next.js or WordPress with a focus on speed, UX, and conversion rate optimization." },

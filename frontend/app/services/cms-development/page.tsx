@@ -51,9 +51,9 @@ const data = {
   subtitle:
     "From WordPress powerhouses to cutting-edge headless CMS architectures — we build content management systems that give your team full control without needing a developer for every update.",
   heroStats: [
-    { value: "60+", label: "CMS Projects Delivered" },
-    { value: "99.9%", label: "Uptime Guaranteed" },
-    { value: "5x", label: "Content Publishing Speed" },
+    { value: "Headless", label: "Or WordPress" },
+    { value: "Roles", label: "Editor Permissions" },
+    { value: "No-Code", label: "Content Updates" },
   ],
   services: [
     {

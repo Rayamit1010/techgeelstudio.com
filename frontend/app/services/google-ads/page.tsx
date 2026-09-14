@@ -4,20 +4,20 @@ import FAQSection from "@/components/sections/FAQSection";
 import { serviceProofContent } from "@/lib/proof-data";
 
 export const metadata: Metadata = {
-  title: "Google Ads Management India | Certified Expert Agency",
+  title: "Google Ads Management Agency in India",
   description: "Google Ads management by certified experts. Search, Shopping, Display & YouTube campaigns. Reduce wasted spend, improve Quality Score, and get more leads for less.",
   alternates: { canonical: "https://techgeekstudio.com/services/google-ads" },
   keywords: "google ads management india, google ads agency india, google adwords management, google ads expert india, google ads services",
   openGraph: {
     title: "Google Ads Management India | TechGeekStudio",
-    description: "Certified Google Ads management. Stop wasting budget — we fix tracking, restructure campaigns, and scale what converts.",
+    description: "Google Ads management that stops wasted budget — we fix tracking, restructure campaigns, and scale what converts.",
     url: "https://techgeekstudio.com/services/google-ads",
     images: [{ url: "https://techgeekstudio.com/og/ppc.png", width: 1200, height: 630, alt: "Google Ads Management India" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Google Ads Management India | TechGeekStudio",
-    description: "Certified Google Ads management. Fix tracking, cut waste, scale leads.",
+    description: "Google Ads management: fix tracking, cut waste, scale leads.",
     images: ["https://techgeekstudio.com/og/ppc.png"],
   },
 };

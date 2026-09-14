@@ -73,7 +73,7 @@ function smartFallback(input: string): { reply: string; quickReplies: string[] }
     return { reply: "Hey there! 👋 I'm **Alex** from TechGeekStudio. We help brands improve SEO, Google Ads, social media, web design, and AI-assisted workflows. What's on your mind today?", quickReplies: ["I need more website traffic 📈", "Help me get more leads 🎯", "I want to build something 🛠️", "Tell me about AI services 🤖"] };
 
   if (/(price|cost|pricing|how much|budget|package|plan|rate|fee|charges)/i.test(t))
-    return { reply: "Our pricing is fully customised to your goals — SEO from ₹15K/month, Google Ads from ₹12K/month, web design from ₹25K, and AI automation from ₹50K/project. Want a tailored quote for your specific needs?", quickReplies: ["Get Custom Quote", "SEO Pricing", "Web Design Pricing", "AI Services Cost"] };
+    return { reply: "Our plans start at **₹25,000/month** (SEO, Google Ads and social media), or ₹20,000/month billed annually, with no setup fees. Landing pages are ₹15,000 one-time and email marketing is ₹18,000/month. Websites, apps, CRM and AI automation are quoted after a free scoping call. Want a tailored quote?", quickReplies: ["Get Custom Quote", "SEO Pricing", "Web Design Pricing", "AI Services Cost"] };
 
   if (/(seo|search engine|organic|rank|keyword|backlink|serp|traffic)/i.test(t))
     return { reply: "SEO is one of our core growth channels. We start with crawlability, indexation, keyword intent, content gaps, internal links, and conversion paths. Results typically need 3–6 months depending on competition and site health. Want a free SEO audit?", quickReplies: ["Free SEO Audit", "See Our Process", "How Long?", "Get SEO Quote"] };
@@ -85,28 +85,28 @@ function smartFallback(input: string): { reply: string; quickReplies: string[] }
     return { reply: "Our social media work covers strategy, content creation, scheduling, paid social, and community management. We focus on useful content systems rather than vanity posting. Which platforms matter most to you?", quickReplies: ["Instagram Marketing", "LinkedIn B2B", "Full Social Package", "Social Media Quote"] };
 
   if (/(web design|website|landing page|redesign|wordpress|react|nextjs)/i.test(t))
-    return { reply: "We build high-converting websites on Next.js, React, and WordPress — delivered in 2–4 weeks with 3 months post-launch support. From ₹25K for landing pages, ₹60K+ for full corporate sites. What kind of site are you thinking?", quickReplies: ["Landing Page", "Corporate Site", "E-commerce", "Web Design Quote"] };
+    return { reply: "We build conversion-focused websites on Next.js, React, and WordPress. Landing pages start at ₹15,000 one-time; full websites are quoted after a short scoping call because they vary so much. What kind of site are you thinking?", quickReplies: ["Landing Page", "Corporate Site", "E-commerce", "Web Design Quote"] };
 
   if (/(shopify|ecommerce|e-commerce|online store|product)/i.test(t))
-    return { reply: "Shopify is our go-to for e-commerce — custom themes, payments, logistics, and conversion optimisation. From ₹35K. We make your store look great AND sell. What products are you selling?", quickReplies: ["Shopify Setup", "Theme Customisation", "Conversion Optimisation", "Get Quote"] };
+    return { reply: "Shopify is our go-to for e-commerce — custom themes, payments, logistics, and conversion optimisation, quoted per project after a free scoping call. What products are you selling?", quickReplies: ["Shopify Setup", "Theme Customisation", "Conversion Optimisation", "Get Quote"] };
 
   if (/(ai agent|ai automation|automate|automation|workflow|n8n|chatbot|bot)/i.test(t))
     return { reply: "Our AI agents can support sales, support, research, and operations with knowledge-base grounding and human escalation. Most projects start with workflow discovery before we quote. What process would you like to automate?", quickReplies: ["AI Sales Agent", "Support Bot", "Workflow Automation", "AI Quote"] };
 
   if (/(ai marketing|ai content|ai seo|artificial intelligence marketing)/i.test(t))
-    return { reply: "AI Marketing is our edge — we use AI for content creation, keyword research, ad copy generation, and predictive analytics. Your campaigns run smarter and faster than competitors. From ₹25K/month.", quickReplies: ["AI SEO", "AI Ad Copy", "AI Content", "Get Quote"] };
+    return { reply: "AI Marketing is our edge — we use AI for content creation, keyword research, ad copy generation, and predictive analytics. It's built into our Growth and Scale plans, and we can quote it on its own after a free consultation.", quickReplies: ["AI SEO", "AI Ad Copy", "AI Content", "Get Quote"] };
 
   if (/(graphic|design|logo|brand|branding|identity|packaging|creative)/i.test(t))
-    return { reply: "Our design team handles logo, brand identity, social templates, pitch decks, and packaging — all with a strong digital-first approach. From ₹8K/month retainer or project-based. What are you creating?", quickReplies: ["Logo Design", "Brand Identity", "Social Templates", "Design Quote"] };
+    return { reply: "Our design team handles logo, brand identity, social templates, pitch decks, and packaging — all with a strong digital-first approach, quoted per project after a quick brief. What are you creating?", quickReplies: ["Logo Design", "Brand Identity", "Social Templates", "Design Quote"] };
 
   if (/(crm|app|mobile app|flutter|react native|software|portal|custom dev)/i.test(t))
-    return { reply: "We build custom CRMs (from ₹60K), mobile apps on React Native/Flutter (from ₹1.5L), and web portals — all with WhatsApp, email, and payment integrations built in. What are you looking to build?", quickReplies: ["Custom CRM", "Mobile App", "Web Portal", "Software Quote"] };
+    return { reply: "We build custom CRMs, mobile apps on React Native/Flutter, and web portals (quoted after a free scoping call) — all with WhatsApp, email, and payment integrations built in. What are you looking to build?", quickReplies: ["Custom CRM", "Mobile App", "Web Portal", "Software Quote"] };
 
   if (/(cms|wordpress|webflow|content management)/i.test(t))
-    return { reply: "We implement WordPress, Webflow, and custom CMS solutions — giving your team full control over content updates without any tech knowledge. From ₹20K. What's your current setup?", quickReplies: ["WordPress Site", "Webflow Build", "CMS Migration", "CMS Quote"] };
+    return { reply: "We implement WordPress, Webflow, and custom CMS solutions — giving your team full control over content updates without any tech knowledge. Quoted per project. What's your current setup?", quickReplies: ["WordPress Site", "Webflow Build", "CMS Migration", "CMS Quote"] };
 
   if (/(ui ux|ui\/ux|user experience|user interface|design system|figma|prototype)/i.test(t))
-    return { reply: "Our UI/UX team works in Figma — user research, wireframes, prototypes, and full design systems. We also audit existing products for UX issues. From ₹30K. What are you building?", quickReplies: ["UI/UX Audit", "New Product Design", "Design System", "UX Quote"] };
+    return { reply: "Our UI/UX team works in Figma — user research, wireframes, prototypes, and full design systems. We also audit existing products for UX issues. Quoted per project. What are you building?", quickReplies: ["UI/UX Audit", "New Product Design", "Design System", "UX Quote"] };
 
   if (/(contact|talk|human|speak|call|meet|demo|reach|whatsapp)/i.test(t))
     return { reply: "You can reach us at **hello@techgeekstudio.com** or WhatsApp directly at **+91 93542 23369**. Our team is online 10am–7pm IST, Mon–Sat and typically responds within 1 business day. Want me to collect your details for a callback?", quickReplies: ["WhatsApp Now", "Request Callback", "Email the Team", "Book a Demo"] };
@@ -315,10 +315,10 @@ export default function ChatWidget() {
   useEffect(() => {
     if (isOpen || proactiveFired) return;
     const map: Record<string, string> = {
-      "/pricing": "Thinking about our pricing? 💡 Everything's customised — plans from ₹12K/month. I can help you find the right fit!",
+      "/pricing": "Thinking about our pricing? 💡 Plans start at ₹25,000/month with no setup fees. I can help you find the right fit!",
       "/services": "Exploring our services? 🎯 I can tell you exactly which ones match your business goals.",
       "/contact":  "Ready to connect? 📞 Drop your details here and we'll set up a free strategy call!",
-      "/portfolio":"Checking our work? 📊 These are real, verified results — want to know how we did it?",
+      "/portfolio":"Checking our work? 📊 These are real client sites you can open — want to know how we built them?",
     };
     const key = Object.keys(map).find(k => pathname?.includes(k));
     if (!key) return;

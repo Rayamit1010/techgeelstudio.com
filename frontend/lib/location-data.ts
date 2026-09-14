@@ -18,7 +18,6 @@ export interface CityData {
   stats: { value: string; label: string }[];
   services: { icon: string; name: string; desc: string }[];
   industries: string[];
-  testimonial: { quote: string; author: string; company: string };
   localChallenges?: { title: string; description: string }[];
   growthMoves?: { title: string; description: string }[];
   commercialHubs?: string[];
@@ -63,11 +62,6 @@ const CITIES: Record<string, CityData> = {
       { icon: "📊", name: "Analytics & Reporting", desc: "Transparent dashboards tracking every rupee of your Mumbai marketing investment." },
     ],
     industries: ["Finance & Banking", "Real Estate", "E-commerce", "Fashion", "Hospitality", "Healthcare", "Media & Entertainment", "IT & SaaS"],
-    testimonial: {
-      quote: "TechGeekStudio helped us clarify local search priorities, improve our landing pages, and track lead quality more seriously.",
-      author: "Rohan Mehta",
-      company: "Premium Properties Mumbai",
-    },
     localChallenges: [
       {
         title: "High CPCs in finance, property, and healthcare",
@@ -136,16 +130,16 @@ const CITIES: Record<string, CityData> = {
     timezone: "IST (UTC+5:30)",
     heroHeadline: "Digital Marketing Agency in Delhi",
     heroSubline:
-      "Delhi NCR's leading AI-powered digital marketing studio. Trusted by government clients, enterprises, and D2C brands across the capital.",
+      "A Delhi-based, AI-powered digital marketing studio for businesses across Delhi NCR — SEO, Google Ads, websites and lead tracking from a team in your own city.",
     marketInsight:
       "Delhi-NCR is India's largest business hub with 1.2M+ registered businesses. It accounts for 28% of India's total digital advertising spend.",
     whyUs:
       "From Connaught Place to Cyber City Gurugram — we've helped Delhi brands rank higher, convert more, and scale faster with AI-driven strategies.",
     stats: [
-      { value: "80+", label: "Delhi NCR Clients" },
-      { value: "4.1x", label: "Avg. ROAS" },
-      { value: "500%", label: "Organic Traffic Boost" },
-      { value: "48hr", label: "Campaign Launch Time" },
+      { value: "Local", label: "Home Base" },
+      { value: "SEO", label: "Search Demand" },
+      { value: "PPC", label: "Paid Media" },
+      { value: "CRO", label: "Lead Flow" },
     ],
     services: [
       { icon: "🔍", name: "Delhi SEO Services", desc: "Dominate Google for 'best SEO company Delhi' and NCR's most competitive search terms." },
@@ -156,11 +150,6 @@ const CITIES: Record<string, CityData> = {
       { icon: "📊", name: "Performance Marketing", desc: "Full-funnel attribution reporting for every rupee spent across Delhi campaigns." },
     ],
     industries: ["Government & PSU", "Education & EdTech", "Healthcare", "Automobile", "Real Estate", "IT & SaaS", "Retail & D2C"],
-    testimonial: {
-      quote: "Our Gurugram fintech startup went from zero visibility to 12,000 monthly organic visitors in 6 months.",
-      author: "Priya Sharma",
-      company: "FinStart Delhi",
-    },
     localChallenges: [
       {
         title: "One market, multiple buyer behaviors",
@@ -235,10 +224,10 @@ const CITIES: Record<string, CityData> = {
     whyUs:
       "From Koramangala startups to Whitefield enterprises — we understand Bangalore's tech-first audience and engineer growth with data and AI.",
     stats: [
-      { value: "120+", label: "Bangalore Tech Clients" },
-      { value: "6.2x", label: "Avg. Lead Quality Score" },
-      { value: "850%", label: "SaaS Traffic Growth" },
-      { value: "4.8★", label: "Google Rating" },
+      { value: "SaaS", label: "Market Context" },
+      { value: "SEO", label: "Search Demand" },
+      { value: "PPC", label: "Paid Testing" },
+      { value: "CRO", label: "Lead Flow" },
     ],
     services: [
       { icon: "🔍", name: "Bangalore SEO Services", desc: "SaaS SEO, product-led growth content, and technical SEO for Bangalore's competitive tech market." },
@@ -249,11 +238,6 @@ const CITIES: Record<string, CityData> = {
       { icon: "🤖", name: "AI Marketing Automation", desc: "Marketing automation pipelines powered by AI — built specifically for Bangalore's SaaS and tech companies." },
     ],
     industries: ["SaaS & Cloud", "FinTech", "HealthTech", "EdTech", "AI & ML", "E-commerce", "Gaming", "IoT & Hardware"],
-    testimonial: {
-      quote: "Our Bangalore SaaS product went from 200 to 8,000 signups/month after 3 months with TechGeekStudio.",
-      author: "Arjun Nair",
-      company: "CloudBase Bangalore",
-    },
     localChallenges: [
       {
         title: "Lots of traffic, not enough product-qualified leads",
@@ -342,11 +326,6 @@ const CITIES: Record<string, CityData> = {
       { icon: "📊", name: "Analytics & ROI Tracking", desc: "Real-time dashboards showing exactly how your Hyderabad marketing budget performs." },
     ],
     industries: ["Pharma & Life Sciences", "IT & SaaS", "Real Estate", "Pearls & Jewelry", "F&B", "Healthcare", "Education"],
-    testimonial: {
-      quote: "TechGeekStudio helped us structure content priorities and reporting around qualified organic demand.",
-      author: "Dr. Suresh Reddy",
-      company: "MedTech Hyderabad",
-    },
     localChallenges: [
       {
         title: "Pharma and IT buyers use completely different channels",
@@ -421,10 +400,10 @@ const CITIES: Record<string, CityData> = {
     whyUs:
       "From Anna Nagar to OMR tech corridor — we deliver measurable growth for Chennai's diverse industrial and digital economy.",
     stats: [
-      { value: "50+", label: "Chennai Clients" },
-      { value: "4.0x", label: "Avg. Lead Value" },
-      { value: "300%", label: "Organic Traffic Growth" },
-      { value: "24hr", label: "Response Time" },
+      { value: "Auto", label: "Market Context" },
+      { value: "SEO", label: "Search Demand" },
+      { value: "PPC", label: "Budget Control" },
+      { value: "Reports", label: "Clear Tracking" },
     ],
     services: [
       { icon: "🔍", name: "Chennai SEO Services", desc: "Tamil-market SEO and national rankings for Chennai's manufacturing and IT sector." },
@@ -435,11 +414,6 @@ const CITIES: Record<string, CityData> = {
       { icon: "📊", name: "Analytics & Growth", desc: "Monthly growth reports with actionable insights for Chennai market expansion." },
     ],
     industries: ["Automotive", "Manufacturing", "IT & BPO", "Healthcare", "Textiles", "Retail", "Real Estate"],
-    testimonial: {
-      quote: "Our Chennai auto dealership saw 4x more qualified leads after TechGeekStudio's PPC optimization.",
-      author: "Karthik Iyer",
-      company: "AutoPrime Chennai",
-    },
     localChallenges: [
       {
         title: "Manufacturing and B2B buyers research deeply before engaging",
@@ -528,11 +502,6 @@ const CITIES: Record<string, CityData> = {
       { icon: "📊", name: "Performance Marketing", desc: "Full-funnel Pune marketing with transparent ROI tracking and weekly reports." },
     ],
     industries: ["Education & Coaching", "Automotive", "IT & SaaS", "Manufacturing", "Healthcare", "F&B", "Real Estate"],
-    testimonial: {
-      quote: "TechGeekStudio helped us clarify admissions campaigns, landing pages, and reporting priorities.",
-      author: "Meera Kulkarni",
-      company: "EduPrime Pune",
-    },
     localChallenges: [
       {
         title: "Pune's student population dilutes B2B and premium lead quality",
@@ -621,11 +590,6 @@ const CITIES: Record<string, CityData> = {
       { icon: "📊", name: "Analytics & Growth", desc: "Clear reporting showing exactly how digital marketing grows your Ahmedabad business." },
     ],
     industries: ["Textiles & Garments", "Diamonds & Jewelry", "Pharma & Chemicals", "Auto Ancillary", "FMCG", "Real Estate"],
-    testimonial: {
-      quote: "TechGeekStudio helped us organize B2B search demand, landing-page messaging, and enquiry tracking.",
-      author: "Chirag Patel",
-      company: "FabIndia Textiles",
-    },
     localChallenges: [
       {
         title: "Ahmedabad B2B buyers want proof before they engage",
@@ -714,11 +678,6 @@ const CITIES: Record<string, CityData> = {
       { icon: "📊", name: "Growth Analytics", desc: "Data-first reporting with insights specific to the Kolkata market." },
     ],
     industries: ["Jute & Textiles", "Tea Industry", "IT & BPO", "Healthcare", "Retail & FMCG", "Education", "Real Estate"],
-    testimonial: {
-      quote: "TechGeekStudio helped us simplify our digital strategy and connect campaigns with clearer conversion journeys.",
-      author: "Sourav Banerjee",
-      company: "BengalRetail Co.",
-    },
     localChallenges: [
       {
         title: "Kolkata buyers respond to trust signals, not pressure tactics",
@@ -794,10 +753,10 @@ const CITIES: Record<string, CityData> = {
     whyUs:
       "From Sector 62's IT parks to Greater Noida's new commercial zones, we build search-first digital strategies tuned to Noida's tech-savvy buyers and aggressive competitive landscape.",
     stats: [
-      { value: "58%", label: "Ad Spend Growth YoY" },
-      { value: "4.3x", label: "Avg. ROAS" },
-      { value: "480%", label: "Organic Traffic Boost" },
-      { value: "2000+", label: "IT Cos in Noida" },
+      { value: "IT", label: "Market Context" },
+      { value: "SEO", label: "Search Demand" },
+      { value: "PPC", label: "Paid Media" },
+      { value: "CRO", label: "Lead Flow" },
     ],
     services: [
       { icon: "🔍", name: "Noida SEO Services", desc: "Rank for high-intent keywords like 'digital marketing agency Noida' and tech service terms across the NCR corridor." },
@@ -808,11 +767,6 @@ const CITIES: Record<string, CityData> = {
       { icon: "🤖", name: "AI Automation Noida", desc: "CRM workflows, lead scoring, and chatbot systems for Noida's IT and startup ecosystem." },
     ],
     industries: ["IT & ITeS", "SaaS & Startups", "Real Estate", "Manufacturing", "Film & Media", "EdTech", "D2C & E-Commerce"],
-    testimonial: {
-      quote: "TechGeekStudio helped our Noida SaaS startup grow from 800 to 14,000 monthly visitors in under 5 months.",
-      author: "Ankur Srivastava",
-      company: "CloudStack Noida",
-    },
     localChallenges: [
       {
         title: "Standing out in a saturated IT market",
@@ -904,11 +858,6 @@ const CITIES: Record<string, CityData> = {
       { icon: "📊", name: "Performance Marketing", desc: "Transparent ROI reporting in AED/USD for every Dubai campaign we run." },
     ],
     industries: ["Luxury & Fashion", "Real Estate", "Hospitality & Tourism", "FinTech", "E-commerce", "Healthcare", "F&B"],
-    testimonial: {
-      quote: "TechGeekStudio helped us improve UAE search priorities, landing-page clarity, and campaign reporting.",
-      author: "Ahmed Al-Rashid",
-      company: "Prime Properties Dubai",
-    },
     localChallenges: [
       {
         title: "Dubai CPCs in luxury, real estate, and legal are among the highest globally",
@@ -999,11 +948,6 @@ const CITIES: Record<string, CityData> = {
       { icon: "📊", name: "Data-Driven Analytics", desc: "Full-funnel attribution reporting in USD with weekly performance insights." },
     ],
     industries: ["Finance & FinTech", "Fashion & Luxury", "Media & Entertainment", "Real Estate", "Healthcare", "E-commerce", "SaaS"],
-    testimonial: {
-      quote: "TechGeekStudio helped us organize SEO priorities and connect content work with clearer demo-intent journeys.",
-      author: "Jessica Chen",
-      company: "TechStartup NYC",
-    },
     localChallenges: [
       {
         title: "NYC CPCs are three to five times India averages across most categories",
@@ -1092,11 +1036,6 @@ const CITIES: Record<string, CityData> = {
       { icon: "📊", name: "Analytics Toronto", desc: "CAD-denominated ROI reporting with full Google Analytics 4 integration." },
     ],
     industries: ["Finance & Banking", "Real Estate", "Healthcare", "Retail & E-commerce", "SaaS", "Media", "Hospitality"],
-    testimonial: {
-      quote: "TechGeekStudio helped us improve local SEO structure, content priorities, and lead tracking clarity.",
-      author: "Michael Thompson",
-      company: "Thompson & Associates",
-    },
     localChallenges: [
       {
         title: "AODA and accessibility compliance affects web design and campaign decisions",
@@ -1187,11 +1126,6 @@ const CITIES: Record<string, CityData> = {
       { icon: "📊", name: "Analytics & Reporting", desc: "GBP-denominated performance reports with UK market benchmarks every month." },
     ],
     industries: ["FinTech", "Luxury & Fashion", "Media & AdTech", "Healthcare", "Real Estate", "Legal & Professional Services", "SaaS"],
-    testimonial: {
-      quote: "TechGeekStudio helped us clarify SEO priorities, compliance-sensitive messaging, and B2B lead journeys.",
-      author: "Sarah Mitchell",
-      company: "FinTech London",
-    },
     localChallenges: [
       {
         title: "Search is expensive and trust takes longer to earn",
@@ -1280,11 +1214,6 @@ const CITIES: Record<string, CityData> = {
       { icon: "📊", name: "Analytics & GDPR Compliance", desc: "GDPR-safe analytics with Matomo/GA4 alternatives and EUR reporting." },
     ],
     industries: ["Finance & Banking", "Automotive", "Logistics", "Pharmaceutical", "SaaS & Enterprise Software", "Manufacturing", "Legal"],
-    testimonial: {
-      quote: "TechGeekStudio helped us structure German search priorities and improve reporting around qualified logistics demand.",
-      author: "Klaus Weber",
-      company: "EuroLogistics GmbH",
-    },
     localChallenges: [
       {
         title: "GDPR compliance affects tracking architecture from the ground up",
@@ -1375,11 +1304,6 @@ const CITIES: Record<string, CityData> = {
       { icon: "📊", name: "ASEAN Analytics", desc: "Multi-market performance reporting in SGD with ASEAN competitive benchmarks." },
     ],
     industries: ["FinTech", "E-commerce", "Logistics", "Healthcare", "Luxury", "SaaS", "Education"],
-    testimonial: {
-      quote: "TechGeekStudio helped us improve audience research, campaign structure, and reporting for Singapore market expansion.",
-      author: "Wei Chen",
-      company: "PayNow Solutions",
-    },
     localChallenges: [
       {
         title: "PDPA compliance shapes data collection and remarketing strategy",
@@ -1468,11 +1392,6 @@ const CITIES: Record<string, CityData> = {
       { icon: "📊", name: "Analytics & Reporting", desc: "AUD-denominated reports with Australian market benchmarks and weekly insights." },
     ],
     industries: ["Tourism & Hospitality", "Real Estate", "Healthcare", "Finance", "E-commerce", "Mining & Resources", "Education"],
-    testimonial: {
-      quote: "TechGeekStudio helped us refine Australian search priorities and make landing pages clearer for qualified enquiries.",
-      author: "James Wilson",
-      company: "AusProperty Hub",
-    },
     localChallenges: [
       {
         title: "Google.com.au rewards Australian-specific content signals",

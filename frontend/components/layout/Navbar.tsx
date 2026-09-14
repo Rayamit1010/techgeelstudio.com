@@ -6,7 +6,7 @@ import { useNavbarScroll } from "@/hooks/useScrollAnimation";
 
 const digitalServices = [
   { href: "/services/seo",                 label: "SEO Services",           icon: "🔍", desc: "Improve search visibility" },
-  { href: "/services/google-ads",          label: "Google Ads",             icon: "📣", desc: "Certified Ads management" },
+  { href: "/services/google-ads",          label: "Google Ads",             icon: "📣", desc: "Search & Shopping ads management" },
   { href: "/services/local-seo",           label: "Local SEO",              icon: "📍", desc: "Rank on Google Maps" },
   { href: "/services/social-media",        label: "Social Media",           icon: "📱", desc: "Grow your audience" },
   { href: "/services/email-marketing",     label: "Email Marketing",        icon: "✉️", desc: "28%+ open rate campaigns" },

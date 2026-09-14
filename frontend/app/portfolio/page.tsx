@@ -8,7 +8,7 @@ const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || SITE_URL;
 
 export const metadata: Metadata = {
   title: "Portfolio & Results | Client Growth Stories",
-  description: "Browse TechGeekStudio's portfolio of SEO, PPC, social media, and web design results. Real metrics, real clients, real growth across 50+ campaigns.",
+  description: "Browse TechGeekStudio's portfolio: live client websites you can open, plus SEO, PPC, social media and web design project stories.",
   alternates: { canonical: "https://techgeekstudio.com/portfolio" },
   openGraph: {
     title: "Portfolio & Case Studies | TechGeekStudio Results",

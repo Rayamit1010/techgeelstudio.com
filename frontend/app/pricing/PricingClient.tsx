@@ -125,7 +125,7 @@ function ROICalculator() {
             See Your <span className="gradient-text-mint">Projected Growth</span>
           </h2>
           <p style={{ color: "var(--color-text-secondary)", maxWidth: 480, margin: "0.75rem auto 0" }}>
-            Based on median results from similar clients. Your actual results depend on industry, competition, and execution.
+            An illustration using assumed growth multipliers, not measured client results. Your actual results depend on industry, competition, and execution.
           </p>
         </div>
         <div
@@ -281,7 +281,7 @@ function ROICalculator() {
             </div>
           </div>
           <p style={{ fontSize: "0.72rem", color: "var(--color-text-secondary)", textAlign: "center", margin: "1.5rem 0 0" }}>
-            *Projections based on median client results. Not a guarantee. Results vary by industry, budget, and competition.
+            *Illustrative projection from assumed multipliers, not client data. Not a guarantee. Results vary by industry, budget, and competition.
           </p>
         </div>
       </div>

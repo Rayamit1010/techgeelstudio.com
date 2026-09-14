@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: `Digital Marketing Agency in ${data.name}`,
-    description: `${data.heroSubline} Trusted by businesses in ${data.name}. Get a free digital marketing consultation today.`,
+    description: `${data.heroSubline} Get a free digital marketing consultation today.`,
     keywords: [
       `digital marketing agency ${data.name}`,
       `SEO company ${data.name}`,
@@ -141,7 +141,7 @@ export default async function LocationPage({ params }: Props) {
     mainEntity: (data.faqs ?? [
       { question: `How does TechGeekStudio help businesses in ${data.name}?`, answer: `We provide full-stack digital marketing services tailored to the ${data.name} market including SEO, PPC, social media, and web design.` },
       { question: `What digital marketing services do you offer in ${data.name}?`, answer: `We offer SEO, Google Ads & PPC, Social Media Marketing, Web Design & Development, Content Marketing, Graphic Design, and AI-powered marketing automation in ${data.name}.` },
-      { question: `How much does digital marketing cost for ${data.name} businesses?`, answer: `Our pricing starts from ₹15,000/month for starter packages. Contact us for a custom quote tailored to your ${data.name} business.` },
+      { question: `How much does digital marketing cost for ${data.name} businesses?`, answer: `Our plans start at ₹25,000/month (₹20,000/month billed annually) with no setup fees. Contact us for a custom quote tailored to your ${data.name} business.` },
     ]).map((item) => ({
       "@type": "Question",
       name: item.question,
@@ -549,7 +549,7 @@ export default async function LocationPage({ params }: Props) {
               </div>
             </div>
 
-            {/* Testimonial */}
+            {/* Proof: live client sites, not quotes we cannot verify */}
             <div
               style={{
                 background: `linear-gradient(135deg, ${accentColor}08, rgba(67,56,202,0.05))`,
@@ -558,43 +558,14 @@ export default async function LocationPage({ params }: Props) {
                 padding: "2.5rem",
               }}
             >
-              <div style={{ fontSize: "3rem", color: accentColor, lineHeight: 1, marginBottom: "1rem", opacity: 0.6 }}>&ldquo;</div>
-              <p
-                style={{
-                  fontSize: "1.05rem",
-                  lineHeight: 1.7,
-                  color: "var(--color-text-primary)",
-                  fontStyle: "italic",
-                  marginBottom: "1.5rem",
-                }}
-              >
-                {data.testimonial.quote}
+              <span className="section-label">Proof, Not Promises</span>
+              <p style={{ fontSize: "1.05rem", lineHeight: 1.7, color: "var(--color-text-primary)", margin: "1rem 0 1.5rem" }}>
+                We&apos;d rather show you live client sites than quote numbers you can&apos;t check. Open the sites
+                we&apos;ve designed and built, then ask us for a reference in your industry.
               </p>
-              <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
-                <div
-                  style={{
-                    width: 44,
-                    height: 44,
-                    borderRadius: "50%",
-                    background: `${accentColor}20`,
-                    border: `2px solid ${accentColor}40`,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    fontSize: "1.1rem",
-                    flexShrink: 0,
-                  }}
-                >
-                  {data.testimonial.author.charAt(0)}
-                </div>
-                <div>
-                  <div style={{ fontWeight: 700, fontSize: "0.9rem", color: "var(--color-text-primary)" }}>
-                    {data.testimonial.author}
-                  </div>
-                  <div style={{ fontSize: "0.8rem", color: accentColor }}>
-                    {data.testimonial.company}
-                  </div>
-                </div>
+              <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
+                <Link href="/portfolio/" className="btn btn-primary">See the live client sites</Link>
+                <Link href="/contact/" className="btn btn-outline">Request a reference</Link>
               </div>
             </div>
           </div>
@@ -696,9 +667,8 @@ export default async function LocationPage({ params }: Props) {
       <FAQSection
         faqs={data.faqs ?? [
           { question: `How does TechGeekStudio help businesses in ${data.name}?`, answer: `We provide full-stack digital marketing services tailored to the ${data.name} market — including SEO targeting ${data.name}-specific keywords, PPC campaigns optimized for ${data.currency} ad spend, social media strategies aligned with ${data.name}'s audience culture, and web design built for local conversion patterns. ${data.whyUs}` },
-          { question: `Do you have clients in ${data.name}?`, answer: `Yes, we have worked with ${data.stats[0].value} ${data.name} clients across multiple industries including ${data.industries.slice(0, 3).join(", ")}. Our ${data.name} results include ${data.stats[1].value} campaign ROI and ${data.stats[2].value} traffic growth.` },
           { question: `What digital marketing services do you offer in ${data.name}?`, answer: `We offer all core digital marketing services in ${data.name}: SEO, Google Ads & PPC, Social Media Marketing (${data.services.slice(0, 2).map(s => s.name).join(", ")}), Web Design & Development, Content Marketing, Graphic Design, and AI-powered marketing automation.` },
-          { question: `How much does digital marketing cost for ${data.name} businesses?`, answer: `Our pricing for ${data.name} businesses starts from ₹15,000/month (approx. ${data.currency === 'AED' ? 'AED 650' : data.currency === 'USD' ? '$180' : data.currency === 'GBP' ? '£140' : data.currency === 'EUR' ? '€165' : data.currency === 'AUD' ? 'AUD 270' : data.currency === 'SGD' ? 'SGD 240' : data.currency === 'CAD' ? 'CAD 225' : '₹15,000'}/month) for starter packages. Pricing depends on the services and scope required. Contact us for a custom quote tailored to your ${data.name} business.` },
+          { question: `How much does digital marketing cost for ${data.name} businesses?`, answer: `Our plans start at ₹25,000/month (₹20,000/month billed annually) with no setup fees. Pricing depends on the services and scope required. Contact us for a custom quote tailored to your ${data.name} business.` },
           { question: `How soon can I see results in ${data.name}?`, answer: `Results timelines for ${data.name} businesses: PPC campaigns show leads within 48–72 hours of launch. Social media engagement grows within 30 days. SEO results are typically visible in 90–120 days. We share weekly progress reports so you always know exactly how your ${data.name} campaigns are performing.` },
         ]}
         title={`Digital Marketing ${data.name} — FAQs`}

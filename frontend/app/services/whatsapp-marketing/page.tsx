@@ -56,8 +56,8 @@ export default function WhatsAppMarketingPage() {
         titleHighlight="No Other Channel Beats It."
         subtitle="500 million Indians use WhatsApp daily. Your customers are already there — they just need to hear from you in the right way, at the right time."
         heroStats={[
-          { value: "98%", label: "Open Rate" },
-          { value: "45%", label: "Response Rate" },
+          { value: "Broadcasts", label: "Opt-In Lists" },
+          { value: "Flows", label: "Automated Replies" },
           { value: "API", label: "Business Platform" },
         ]}
         services={[

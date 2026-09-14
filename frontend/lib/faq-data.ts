@@ -19,7 +19,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "How much does digital marketing cost with TechGeekStudio?",
-      answer: "Our pricing starts from ₹15,000/month for starter plans and scales based on service scope and business size. We offer Starter, Growth, and Enterprise packages. All plans include AI-powered tools, monthly reporting, and dedicated account management. Visit our Pricing page for detailed breakdowns."
+      answer: "Plans start at ₹25,000/month (₹20,000/month billed annually). We offer three plans: Starter (₹25,000/month), Growth (₹55,000/month) and Scale (₹1,20,000/month), with no setup fees and month-to-month terms. Websites, apps, CRM and AI automation projects are quoted after a free scoping call. Visit our Pricing page for what each plan includes."
     },
     {
       question: "How long does it take to see digital marketing results?",
@@ -574,19 +574,19 @@ export const faqData: Record<string, FAQ[]> = {
   pricing: [
     {
       question: "What plans does TechGeekStudio offer?",
-      answer: "We offer three tiers: Starter (ideal for small businesses and startups), Growth (for scaling SMEs), and Enterprise (for large businesses with aggressive growth goals). Each plan is a bundled package of services with increasing levels of scope, frequency, and support. Custom plans are available for unique requirements."
+      answer: "We offer three tiers: Starter (ideal for small businesses and startups), Growth (for scaling SMEs), and Scale (for businesses coordinating growth across every channel). Each plan is a bundled package of services with increasing levels of scope, frequency, and support. Custom plans are available for unique requirements."
     },
     {
       question: "What is included in the Starter plan?",
-      answer: "The Starter plan is designed for businesses beginning their digital marketing journey. It typically includes basic SEO optimization, 2 blog posts/month, 12 social media posts/month (1 platform), monthly performance reporting, and access to our client dashboard. Pricing starts from ₹15,000/month. Contact us for the latest plan details."
+      answer: "The Starter plan is designed for businesses beginning their digital marketing journey. It includes SEO for 10 keywords, Google Ads management (up to ₹30K ad spend), social media on 2 platforms (8 posts/month), a monthly report, a dedicated account manager and email support. It costs ₹25,000/month, or ₹20,000/month billed annually."
     },
     {
       question: "What is included in the Growth plan?",
-      answer: "The Growth plan is for businesses ready to scale. It includes comprehensive SEO, Google Ads management (up to ₹50k ad spend), 4 blog posts/month, social media management (2 platforms, 20 posts/month), quarterly strategy reviews, fortnightly check-in calls, and AI SEO Autopilot access. Pricing starts from ₹40,000/month."
+      answer: "The Growth plan is for businesses ready to scale. It includes SEO for 30 keywords plus content, Google and Meta Ads (up to ₹1L ad spend), social media on 3 platforms (20 posts/month), 4 blog posts/month, conversion rate optimization, bi-weekly strategy calls, a real-time dashboard and priority email and WhatsApp support. It costs ₹55,000/month, or ₹45,000/month billed annually."
     },
     {
-      question: "What does the Enterprise plan include?",
-      answer: "The Enterprise plan includes everything in Growth plus: full-funnel paid advertising (Google + Meta + YouTube), daily social media content, dedicated account manager, weekly strategy calls, advanced AI features, priority support, custom reporting dashboards, and multi-channel integration. Pricing is custom based on scope. Book a consultation to discuss."
+      question: "What does the Scale plan include?",
+      answer: "The Scale plan includes a full SEO suite, all relevant paid platforms, social media content systems, 12 blog posts/month, web design updates, AI SEO Autopilot, weekly strategy calls, custom dashboards, a dedicated senior strategist, priority WhatsApp support and custom roadmap and SLA options. It costs ₹1,20,000/month, or ₹99,000/month billed annually."
     },
     {
       question: "Do you offer monthly billing or annual contracts?",
