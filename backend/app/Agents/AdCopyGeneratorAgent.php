@@ -181,7 +181,7 @@ PROMPT;
         $raw = self::plain($raw);
         $variants = [];
         for ($i = 1; $i <= $count; $i++) {
-            preg_match("/VARIANT {$i}\s*:?(.*?)(?=VARIANT " . ($i + 1) . "|$)/si", $raw, $match);
+            preg_match("/VARIANT {$i}\s*:?(.*?)(?=VARIANT " . ($i + 1) . "\b|$)/si", $raw, $match);
             $block = $match[1] ?? '';
             $variants[] = [
                 'h1'      => $this->extractLine($block, 'H1'),
@@ -200,7 +200,7 @@ PROMPT;
         $raw = self::plain($raw);
         $variants = [];
         for ($i = 1; $i <= $count; $i++) {
-            preg_match("/VARIANT {$i}\s*:?(.*?)(?=VARIANT " . ($i + 1) . "|$)/si", $raw, $match);
+            preg_match("/VARIANT {$i}\s*:?(.*?)(?=VARIANT " . ($i + 1) . "\b|$)/si", $raw, $match);
             $block = $match[1] ?? '';
             $variants[] = [
                 'hook'     => $this->extractLine($block, 'HOOK'),
