@@ -2,7 +2,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
 import { useExperiment } from "@/components/common/Experiment";
-import { trackExperimentClick } from "@/lib/analytics";
+import { trackExperimentClick, trackLeadFormSubmit } from "@/lib/analytics";
+import TurnstileWidget from "@/components/common/TurnstileWidget";
 
 const SERVICES = [
   "SEO Optimization",
@@ -55,6 +56,7 @@ export default function CtaBanner() {
   const ctaBtn     = useExperiment("cta_banner_cta", ["control", "v1"]);
   const ctaBtnText = ctaBtn === "v1" ? "Book My Free Strategy Call →" : "Get My Growth Audit →";
   const [error, setError] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -107,16 +109,34 @@ export default function CtaBanner() {
     setStatus("submitting");
     try {
       const backend = process.env.NEXT_PUBLIC_BACKEND_URL || "https://techgeekstudio.com";
-      const res = await fetch(`${backend}/api/contact`, {
+      // /api/leads, not /api/contact. No /api/contact route has ever existed,
+      // so this form - on the homepage, pricing, every service and city page
+      // and every blog post - answered every submission with HTTP 405 and
+      // "Something went wrong". Found 2026-09-14 with 0 real leads on record.
+      const res = await fetch(`${backend}/api/leads`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, source: "cta_banner" }),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          phone: form.phone,
+          service_interest: form.service,
+          message: "Free strategy session request (site-wide CTA form)",
+          source_type: "landing_page",
+          turnstile_token: turnstileToken,
+        }),
       });
       if (res.ok) {
         setStatus("success");
         setForm({ name: "", email: "", phone: "", service: "" });
         trackExperimentClick("cta_banner_cta", ctaBtn, "lead_submit");
+        trackLeadFormSubmit("cta_banner", form.service);
       } else {
+        // Show the server's reason (a mistyped email, a failed CAPTCHA)
+        // instead of a generic failure the visitor cannot act on.
+        const body = await res.json().catch(() => null);
+        const firstFieldError = body?.errors ? Object.values(body.errors as Record<string, string[]>)[0]?.[0] : null;
+        setError(firstFieldError || body?.message || "");
         setStatus("error");
       }
     } catch {
@@ -264,8 +284,12 @@ export default function CtaBanner() {
                 </div>
               </div>
 
+              <TurnstileWidget onToken={setTurnstileToken} />
+
               {error && <p className="cf-error">{error}</p>}
-              {status === "error" && <p className="cf-error">Something went wrong. Please try again.</p>}
+              {status === "error" && !error && (
+                <p className="cf-error">Something went wrong. Please try again, or email hello@techgeekstudio.com.</p>
+              )}
 
               <button
                 type="submit"
