@@ -83,6 +83,31 @@ class AgentPhase2Test extends TestCase
         unlink($file);
     }
 
+    public function test_ad_copy_parser_reads_markdown_formatted_replies(): void
+    {
+        $reply = "**VARIANT 1:**  
+**H1:** Delhi SEO Agency  
+**H2:** Get More Leads
+**H3:** Free Audit
+
+**D1:** Grow organic traffic.
+**D2:** Talk to us today.
+**QUALITY:** 8/10 — clear
+
+### Variant 2
+- H1: PPC That Converts
+- H2: Lower Cost Per Lead
+- H3: Start This Week
+D1: Campaigns built for India.
+D2: Book a call.
+QUALITY: 7/10";
+
+        $variants = (new \App\Agents\AdCopyGeneratorAgent())->parseGoogleForTest($reply, 2);
+
+        $this->assertSame(['Delhi SEO Agency', 'PPC That Converts'], array_column($variants, 'h1'));
+        $this->assertSame('Talk to us today.', $variants[0]['d2']);
+    }
+
     public function test_competitor_fingerprint_ignores_urls_order_and_dates_but_not_new_topics(): void
     {
         $a = "[SEO trends](https://x.com/a?v=123) [Content ideas](https://x.com/b) Posted 12 Sep";

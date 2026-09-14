@@ -36,15 +36,10 @@ class AdCopyGeneratorAgent extends BaseAgent
         $googleVariants    = (int) $this->cfg('google_variants', 5);
         $metaVariants      = (int) $this->cfg('meta_variants', 3);
 
+        // No availability ping first: it spent an AI call on every run to learn
+        // what the real call reports anyway, and provider outages are already
+        // handled by AiProviderService's failover and circuit breaker.
         $ai = app(AiProviderService::class);
-
-        // Bail early if AI provider is unavailable (quota exceeded, missing key, etc.)
-        if (!$ai->isAvailable()) {
-            $this->warning('AI provider unavailable — skipping ad copy generation');
-            return AgentResult::skipped(
-                'AI provider offline — add billing to OpenAI or set AI_PROVIDER=groq with a free Groq key'
-            );
-        }
 
         // Scrape landing page for messaging context
         $pageContent = $this->fetchPageContent($landingPageUrl);
@@ -65,8 +60,11 @@ class AdCopyGeneratorAgent extends BaseAgent
             $metaCopy = [];
         }
 
+        // A failure, not a skip. Reported as "Skipped" it counted as a successful
+        // run, so the first run on 2026-09-14 - three good AI replies, zero
+        // parsed variants - showed as healthy in the control panel.
         if (empty($googleCopy) && empty($metaCopy)) {
-            return AgentResult::skipped('AI failed to generate any copy — check provider logs');
+            return AgentResult::failure('No usable ad copy: the AI replies could not be parsed into variants');
         }
 
         // Generate ad copy report
@@ -131,6 +129,11 @@ D2: [description]
 QUALITY: [score]/10 — [reason]
 
 Generate all {$variants} variants. Use urgency, specificity, and strong CTAs.
+
+Honesty rules (these override persuasion):
+- Use ONLY facts present in the landing page context above.
+- Never invent awards, years in business, client counts, ratings, rankings, percentages or results.
+- The agency is based in Delhi. Do not claim any other location.
 PROMPT;
 
         $raw = $ai->generate($prompt, 'You are a Google Ads copywriting expert with 10+ years experience.', 1500);
@@ -161,7 +164,12 @@ BODY: [text]
 CTA: [text]
 HEADLINE: [text]
 
-Generate all {$variants} variants with different angles (social proof, urgency, FOMO, curiosity).
+Generate all {$variants} variants with different angles (urgency, curiosity, a specific service benefit).
+
+Honesty rules (these override persuasion):
+- Use ONLY facts present in the landing page context above.
+- Never invent awards, years in business, client counts, ratings, rankings, percentages or results.
+- The agency is based in Delhi. Do not claim any other location.
 PROMPT;
 
         $raw = $ai->generate($prompt, 'You are a Meta Ads copywriting expert specializing in high-converting direct response ads.', 1200);
@@ -170,9 +178,10 @@ PROMPT;
 
     private function parseGoogleAdVariants(string $raw, int $count): array
     {
+        $raw = self::plain($raw);
         $variants = [];
         for ($i = 1; $i <= $count; $i++) {
-            preg_match("/VARIANT {$i}:(.*?)(?=VARIANT " . ($i + 1) . ":|$)/s", $raw, $match);
+            preg_match("/VARIANT {$i}\s*:?(.*?)(?=VARIANT " . ($i + 1) . "|$)/si", $raw, $match);
             $block = $match[1] ?? '';
             $variants[] = [
                 'h1'      => $this->extractLine($block, 'H1'),
@@ -188,9 +197,10 @@ PROMPT;
 
     private function parseMetaAdVariants(string $raw, int $count): array
     {
+        $raw = self::plain($raw);
         $variants = [];
         for ($i = 1; $i <= $count; $i++) {
-            preg_match("/VARIANT {$i}:(.*?)(?=VARIANT " . ($i + 1) . ":|$)/s", $raw, $match);
+            preg_match("/VARIANT {$i}\s*:?(.*?)(?=VARIANT " . ($i + 1) . "|$)/si", $raw, $match);
             $block = $match[1] ?? '';
             $variants[] = [
                 'hook'     => $this->extractLine($block, 'HOOK'),
@@ -204,8 +214,25 @@ PROMPT;
 
     private function extractLine(string $block, string $key): string
     {
-        preg_match("/{$key}:\s*(.+)/", $block, $m);
+        preg_match("/^\s*[-*]?\s*{$key}\s*:\s*(.+)$/mi", $block, $m);
         return trim($m[1] ?? '');
+    }
+
+    /**
+     * Strip the markdown the model adds despite the format instructions.
+     *
+     * gpt-oss answers "**VARIANT 1:**" and "**H1:** headline"; the labels then
+     * came through as "** headline", or not at all.
+     */
+    public static function plain(string $raw): string
+    {
+        return (string) preg_replace(['/\*\*|__/', '/^\s*#{1,6}\s*/m'], '', $raw);
+    }
+
+    /** Parse a model reply into Google Ads variants. Public for tests. */
+    public function parseGoogleForTest(string $raw, int $count): array
+    {
+        return array_values($this->parseGoogleAdVariants($raw, $count));
     }
 
     private function buildCopyReport(array $googleCopy, array $metaCopy, string $url, string $objective): string
