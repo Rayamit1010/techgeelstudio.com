@@ -83,6 +83,16 @@ class AgentPhase2Test extends TestCase
         unlink($file);
     }
 
+    public function test_competitor_fingerprint_ignores_urls_order_and_dates_but_not_new_topics(): void
+    {
+        $a = "[SEO trends](https://x.com/a?v=123) [Content ideas](https://x.com/b) Posted 12 Sep";
+        $b = "[Content ideas](https://x.com/b?cache=zz9) [SEO trends](https://x.com/a) Posted 19 Sep";
+        $c = $a . ' [Voice search guide](https://x.com/c)';
+
+        $this->assertSame(CompetitorIntelAgent::fingerprint($a), CompetitorIntelAgent::fingerprint($b));
+        $this->assertNotSame(CompetitorIntelAgent::fingerprint($a), CompetitorIntelAgent::fingerprint($c));
+    }
+
     public function test_competitor_pages_are_only_analysed_when_their_content_changes(): void
     {
         Mail::fake();

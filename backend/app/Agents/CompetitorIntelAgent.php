@@ -152,14 +152,21 @@ class CompetitorIntelAgent extends BaseAgent
     }
 
     /**
-     * Identity of a page's content, ignoring what changes on every fetch.
+     * Identity of a page's topics, ignoring what changes on every fetch.
      *
-     * Digits are dropped because a blog index carries dates, view counts and
-     * "3 min read" labels that differ between fetches of an unchanged page.
+     * The set of words, not the text. Two fetches of techmagnate.com and
+     * pagetraffic.in two seconds apart differed in URLs and ordering while
+     * containing exactly the same words, so a hash of the raw text changed on
+     * every run and the reuse never happened. URLs (cache-busters, image
+     * hashes) and digits (dates, "3 min read") are dropped for the same reason.
      */
     public static function fingerprint(string $content): string
     {
-        return sha1(trim((string) preg_replace(['/\d+/', '/\s+/'], ['', ' '], mb_strtolower($content))));
+        $text  = (string) preg_replace(['/\(\s*https?:\/\/[^)]*\)/i', '/https?:\/\/\S+/i', '/\d+/'], ' ', mb_strtolower($content));
+        $words = array_unique(preg_split('/[^\p{L}]+/u', $text, -1, PREG_SPLIT_NO_EMPTY) ?: []);
+        sort($words);
+
+        return sha1(implode(' ', $words));
     }
 
     private function fetchCompetitorContent(string $url, string $jinaKey): ?string
