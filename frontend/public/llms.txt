@@ -1,0 +1,43 @@
+# TechGeekStudio
+
+> TechGeekStudio is a digital marketing, SEO and AI automation agency based in Delhi, India. It helps businesses in India and abroad get more qualified leads through SEO, Google Ads, social media, conversion-focused websites and AI automation.
+
+- Address: E-23, Harijan Basti, Delhi 110096, India
+- Email: hello@techgeekstudio.com
+- Phone / WhatsApp: +91 93542 23369
+- Works remotely with clients outside India
+- Published plans start at ₹25,000 per month (Starter: SEO, Google Ads and social media), month-to-month with no setup fees
+
+## Services
+
+- [SEO services](https://techgeekstudio.com/services/seo/): technical, on-page and content SEO
+- [Local SEO](https://techgeekstudio.com/services/local-seo/): Google Business Profile and map pack visibility
+- [Google Ads management](https://techgeekstudio.com/services/google-ads/): search, shopping and Performance Max campaigns
+- [PPC management](https://techgeekstudio.com/services/ppc/): paid search and paid social
+- [Social media marketing](https://techgeekstudio.com/services/social-media/)
+- [Content marketing](https://techgeekstudio.com/services/content-marketing/)
+- [Website design and development](https://techgeekstudio.com/services/web-design/)
+- [Shopify development](https://techgeekstudio.com/services/shopify/)
+- [AI automation](https://techgeekstudio.com/services/ai-automation/): chatbots, lead qualification and workflow automation
+- [AI agent development](https://techgeekstudio.com/services/ai-agents/)
+- [WhatsApp marketing and automation](https://techgeekstudio.com/services/whatsapp-marketing/)
+- [Email marketing](https://techgeekstudio.com/services/email-marketing/)
+- [CRM development](https://techgeekstudio.com/services/crm/)
+- [Mobile app development](https://techgeekstudio.com/services/app-development/)
+
+## Free tools
+
+- [Free website audit](https://techgeekstudio.com/free-website-audit/)
+- [SEO ROI calculator](https://techgeekstudio.com/tools/seo-roi-calculator/)
+- [Ad budget calculator](https://techgeekstudio.com/tools/ad-budget-calculator/)
+- [Cost per lead calculator](https://techgeekstudio.com/tools/cost-per-lead-calculator/)
+- [AI agent savings calculator](https://techgeekstudio.com/tools/ai-agent-savings-calculator/)
+
+## Key pages
+
+- [Pricing](https://techgeekstudio.com/pricing/)
+- [Portfolio](https://techgeekstudio.com/portfolio/)
+- [About](https://techgeekstudio.com/about/)
+- [Contact](https://techgeekstudio.com/contact/)
+- [Blog](https://techgeekstudio.com/blog/)
+- [Guides](https://techgeekstudio.com/guides/)

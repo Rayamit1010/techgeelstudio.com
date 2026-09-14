@@ -5,6 +5,8 @@ import Image from "next/image";
 import { marked } from "marked";
 import DOMPurify from "isomorphic-dompurify";
 import CtaBanner from "@/components/sections/CtaBanner";
+import { SERVICE_CTAS } from "@/lib/cta";
+import { serviceSlugForPost } from "@/lib/topics";
 import { useReadingProgress } from "@/hooks/useScrollAnimation";
 
 // Convert markdown to HTML on the client (mirrors server-side mdToHtml in page.tsx).
@@ -619,6 +621,10 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
   }
 
   const color = categoryColors[post.category?.name || ""] || "#2563EB";
+  // Every post links to the service it is about and asks for that service's
+  // next step; before, all posts showed the same generic "Book Free Call".
+  const postServiceSlug = serviceSlugForPost(post.title, post.target_keyword);
+  const postService = postServiceSlug ? SERVICE_CTAS[postServiceSlug] : null;
   const { processed, toc } = processContent(post.content || `<p>${post.excerpt}</p>`);
   const [part1, part2] = splitAtMidpoint(processed);
   const tldrPoints = extractTldr(post.excerpt, post.tldr);
@@ -724,11 +730,25 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
 
               {/* CTA card */}
               <div className="sidebar-card card">
-                <h4>🚀 Ready to Grow?</h4>
-                <p>Book a free strategy session and get a custom growth roadmap for your business.</p>
-                <Link href="/contact" className="btn btn-primary" style={{ width: "100%", textAlign: "center", marginTop: "1rem" }}>
-                  Book Free Call →
-                </Link>
+                {postService && postServiceSlug ? (
+                  <>
+                    <h4>Need help with this?</h4>
+                    <p>
+                      This is the kind of work our <Link href={`/services/${postServiceSlug}/`}>{postService.h1}</Link> team does every week.
+                    </p>
+                    <Link href={postService.href} className="btn btn-primary" style={{ width: "100%", textAlign: "center", marginTop: "1rem" }}>
+                      {postService.label} →
+                    </Link>
+                  </>
+                ) : (
+                  <>
+                    <h4>🚀 Ready to Grow?</h4>
+                    <p>Book a free strategy session and get a custom growth roadmap for your business.</p>
+                    <Link href="/contact" className="btn btn-primary" style={{ width: "100%", textAlign: "center", marginTop: "1rem" }}>
+                      Book Free Call →
+                    </Link>
+                  </>
+                )}
               </div>
 
               {/* Sidebar share */}
@@ -787,7 +807,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
       {/* Related Posts */}
       <RelatedPosts posts={relatedPosts} color={color} />
 
-      <CtaBanner />
+      <CtaBanner serviceSlug={postServiceSlug} />
 
       <style>{`
         /* ── Hero ── */

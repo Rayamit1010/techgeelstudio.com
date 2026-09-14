@@ -12,7 +12,7 @@ import { BookCallLink } from "@/lib/booking";
 
 const SERVICES = LEAD_SERVICES;
 
-export default function CtaBanner() {
+export default function CtaBanner({ serviceSlug }: { serviceSlug?: string | null } = {}) {
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef  = useRef<HTMLCanvasElement>(null);
 
@@ -44,7 +44,7 @@ export default function CtaBanner() {
   // On a service page the banner asks for that service's next step instead of
   // a generic audit, and pre-selects the service.
   const pathname = usePathname();
-  const serviceCta = SERVICE_CTAS[serviceSlugFromPath(pathname) ?? ""];
+  const serviceCta = SERVICE_CTAS[serviceSlug ?? serviceSlugFromPath(pathname) ?? ""];
 
   const [form, setForm] = useState({ name: "", email: "", phone: "", service: serviceCta?.service ?? "" });
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");

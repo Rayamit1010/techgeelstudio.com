@@ -88,6 +88,67 @@ export const SERVICE_CTAS: Record<string, ServiceCta> = {
   "app-development": quote("Mobile App Development Services", "Get an App Development Quote", "Mobile App Development", "Get an App Quote"),
 };
 
+export interface ServicePricing {
+  /** Headline price, or null when the service has no published price. */
+  from: string | null;
+  note: string;
+  includes: string[];
+}
+
+/**
+ * "Starting from" prices per service.
+ *
+ * Every figure here is already published on /pricing/ (plans and add-ons), so
+ * nothing is quoted that the business has not committed to. Services without a
+ * published price say so and offer a quote instead of showing a made-up number.
+ * Change prices on /pricing/ and here together.
+ */
+const STARTER_INCLUDES = [
+  "SEO for 10 keywords",
+  "Google Ads management (up to ₹30K ad spend)",
+  "Social media on 2 platforms, 8 posts a month",
+  "Monthly report and a dedicated account manager",
+];
+const STARTER_NOTE = "Starter plan: ₹20,000/month when billed annually. No setup fees, month-to-month.";
+const CUSTOM: ServicePricing = {
+  from: null,
+  note: "Priced per project after a free scoping call, so you only pay for what your business needs.",
+  includes: [],
+};
+
+export const SERVICE_PRICING: Record<string, ServicePricing> = {
+  seo: { from: "₹25,000/month", note: `${STARTER_NOTE} A one-time technical SEO audit starts at ₹12,000.`, includes: STARTER_INCLUDES },
+  "google-ads": { from: "₹25,000/month", note: `${STARTER_NOTE} Google Shopping setup is ₹20,000 one-time.`, includes: STARTER_INCLUDES },
+  ppc: { from: "₹25,000/month", note: `${STARTER_NOTE} Google Shopping setup is ₹20,000 one-time.`, includes: STARTER_INCLUDES },
+  "social-media": { from: "₹25,000/month", note: STARTER_NOTE, includes: STARTER_INCLUDES },
+  "content-marketing": {
+    from: "₹3,500/post",
+    note: "For individual SEO articles, AI-assisted and human-edited. The Growth plan (₹55,000/month) includes 4 posts a month alongside SEO, ads and social.",
+    includes: ["SEO-optimised articles", "Human editing", "Growth plan: 4 posts a month + SEO + Google & Meta Ads"],
+  },
+  "email-marketing": {
+    from: "₹18,000/month",
+    note: "Add-on to any plan, or on its own.",
+    includes: ["Drip sequences", "Newsletters", "Email automation"],
+  },
+  "web-design": {
+    from: "₹15,000",
+    note: "One-time, for a conversion-focused landing page. Full websites are quoted per project.",
+    includes: ["Conversion-focused, mobile-first landing page"],
+  },
+  "local-seo": CUSTOM,
+  "ai-marketing": CUSTOM,
+  "whatsapp-marketing": CUSTOM,
+  "ai-automation": CUSTOM,
+  "ai-agents": CUSTOM,
+  crm: CUSTOM,
+  "cms-development": CUSTOM,
+  "ui-ux": CUSTOM,
+  "graphic-design": CUSTOM,
+  shopify: CUSTOM,
+  "app-development": CUSTOM,
+};
+
 /** The service a path belongs to: "/services/seo/delhi/" → "seo". */
 export function serviceSlugFromPath(pathname: string | null | undefined): string | null {
   const m = (pathname || "").match(/^\/services\/([^/]+)/);

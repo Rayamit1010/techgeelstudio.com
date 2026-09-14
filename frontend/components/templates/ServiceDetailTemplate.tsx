@@ -4,7 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useGSAPWithRef, gsap, loadGsap } from "@/hooks/useGSAP";
 import CtaBanner from "@/components/sections/CtaBanner";
-import { SERVICE_CTAS, serviceSlugFromPath } from "@/lib/cta";
+import { SERVICE_CTAS, SERVICE_PRICING, serviceSlugFromPath } from "@/lib/cta";
+import { SERVICE_TOPIC_ALIASES } from "@/lib/topics";
+import topicReads from "@/lib/generated/topic-reads.json";
 import { BOOKING_URL, BookCallLink } from "@/lib/booking";
 import type { FeaturedRead, ProofCard } from "@/lib/proof-data";
 
@@ -293,7 +295,17 @@ export default function ServiceDetailTemplate({
 }: ServiceDetailProps) {
   const heroRef          = useRef<HTMLElement>(null);
   const currentPath      = usePathname();
-  const cta              = SERVICE_CTAS[slug ?? ""] ?? SERVICE_CTAS[serviceSlugFromPath(currentPath) ?? ""];
+  const serviceKey       = slug && SERVICE_CTAS[slug] ? slug : serviceSlugFromPath(currentPath) ?? "";
+  const cta              = SERVICE_CTAS[serviceKey];
+  const pricing          = SERVICE_PRICING[serviceKey];
+
+  // Hand-picked reads first, then the newest posts on this topic from the
+  // build-time list (scripts/generate-topic-reads.mjs), so new posts are
+  // linked from their service page instead of starting life orphaned.
+  const generatedReads = (topicReads as Record<string, FeaturedRead[]>)[SERVICE_TOPIC_ALIASES[serviceKey] ?? serviceKey] ?? [];
+  const reads = [...featuredReads, ...generatedReads]
+    .filter((r, i, all) => all.findIndex((x) => x.href.replace(/\/$/, "") === r.href.replace(/\/$/, "")) === i)
+    .slice(0, 6);
   const servicesSectionRef = useRef<HTMLElement>(null);
   const processSectionRef  = useRef<HTMLElement>(null);
   const proofSectionRef    = useRef<HTMLElement>(null);
@@ -301,7 +313,7 @@ export default function ServiceDetailTemplate({
   const faqRefs = useRef<Map<string, HTMLDivElement>>(new Map());
 
   const [openFaq, setOpenFaq] = useState<string | null>(null);
-  const hasProofContent = proofItems.length > 0 || featuredReads.length > 0;
+  const hasProofContent = proofItems.length > 0 || reads.length > 0;
 
   // Hero entrance
   useGSAPWithRef(
@@ -599,14 +611,14 @@ export default function ServiceDetailTemplate({
                 </div>
               )}
 
-              {featuredReads.length > 0 && (
+              {reads.length > 0 && (
                 <div className="sdt-reads-panel">
                   <div className="sdt-reads-panel__header">
-                    <h3>Content cluster support</h3>
-                    <p>Useful reads connected to this service so visitors and search engines can move deeper into the topic.</p>
+                    <h3>Guides on this topic</h3>
+                    <p>Practical articles from our blog if you want to understand the work before you talk to us.</p>
                   </div>
                   <div className="sdt-read-list">
-                    {featuredReads.map((read) => (
+                    {reads.map((read) => (
                       <Link key={read.href} href={read.href} className="sdt-read-item">
                         <span className="sdt-read-item__category" style={{ color }}>{read.category}</span>
                         <h4>{read.title}</h4>
@@ -617,6 +629,37 @@ export default function ServiceDetailTemplate({
                   </div>
                 </div>
               )}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ── PRICING ─────────────────────────────────────────────────────── */}
+      {pricing && cta && (
+        <section className="sdt-pricing section-padding" aria-labelledby="sdt-pricing-title">
+          <div className="container">
+            <div className="sdt-pricing-card">
+              <div className="sdt-pricing-main">
+                <span className="section-label">Pricing</span>
+                <h2 id="sdt-pricing-title" className="sdt-pricing-title">
+                  {pricing.from ? <>From <span style={{ color }}>{pricing.from}</span></> : "Custom quote"}
+                </h2>
+                <p className="sdt-pricing-note">{pricing.note}</p>
+              </div>
+              {pricing.includes.length > 0 && (
+                <ul className="sdt-pricing-list">
+                  {pricing.includes.map((item) => (
+                    <li key={item}>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <div className="sdt-pricing-actions">
+                <Link href={cta.href} className="btn btn-primary">{`${cta.label} →`}</Link>
+                {pricing.from && <Link href="/pricing/" className="btn btn-ghost">See all plans</Link>}
+              </div>
             </div>
           </div>
         </section>
@@ -725,6 +768,18 @@ export default function ServiceDetailTemplate({
         }
         .sdt-hero-content { position: relative; }
         .sdt-h1 { margin: 0 0 0.25rem; line-height: 1.4; }
+        .sdt-pricing { background: var(--color-bg-dark); }
+        .sdt-pricing-card {
+          display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 2rem 3rem; align-items: center;
+          background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: 20px; padding: clamp(1.5rem, 4vw, 2.75rem);
+        }
+        .sdt-pricing-title { font-size: clamp(1.8rem, 3.4vw, 2.6rem); margin: 0.5rem 0 0.75rem; }
+        .sdt-pricing-note { margin: 0; color: var(--color-text-secondary); line-height: 1.7; max-width: 52ch; }
+        .sdt-pricing-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+        .sdt-pricing-list li { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.95rem; color: var(--color-text-primary); }
+        .sdt-pricing-list svg { flex-shrink: 0; margin-top: 4px; }
+        .sdt-pricing-actions { grid-column: 1 / -1; display: flex; gap: 1rem; flex-wrap: wrap; }
+        @media (max-width: 860px) { .sdt-pricing-card { grid-template-columns: 1fr; } }
         .sdt-title {
           font-family: var(--font-display);
           color: var(--color-text-primary);

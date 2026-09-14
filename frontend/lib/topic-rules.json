@@ -1,0 +1,18 @@
+{
+  "_comment": "Which service a blog post belongs to, by words in its title or target keyword. First matching rule wins, so specific services come before broad ones. Used at build time (scripts/generate-topic-reads.mjs) and by blog posts (lib/topics.ts).",
+  "rules": [
+    { "service": "whatsapp-marketing", "label": "WhatsApp", "terms": ["whatsapp"] },
+    { "service": "email-marketing", "label": "Email marketing", "terms": ["email marketing", "email campaign", "newsletter", "open rate", "email automation", "drip"] },
+    { "service": "crm", "label": "CRM", "terms": ["crm"] },
+    { "service": "shopify", "label": "Ecommerce", "terms": ["shopify", "ecommerce", "e-commerce", "woocommerce", "online store"] },
+    { "service": "app-development", "label": "App development", "terms": ["app development", "mobile app", "android app", "ios app", "flutter", "react native", "app developer", "app developers", "app agency"] },
+    { "service": "local-seo", "label": "Local SEO", "terms": ["local seo", "google business profile", "google my business", "gmb", "near me", "map pack", "local search"] },
+    { "service": "google-ads", "label": "Google Ads", "terms": ["google ads", "ppc", "pay per click", "search ads", "performance max", "adwords", "cost per click", "ad budget", "paid search", "performance marketing"] },
+    { "service": "social-media", "label": "Social media", "terms": ["social media", "instagram", "facebook", "linkedin", "reels", "youtube", "influencer", "meta ads"] },
+    { "service": "ai-automation", "label": "AI & automation", "terms": ["ai agent", "ai automation", "automation", "chatbot", "chatgpt", "gemini", "llm", "generative engine", "ai seo", "artificial intelligence", " ai "] },
+    { "service": "web-design", "label": "Websites", "terms": ["website", "web design", "web development", "wordpress", "landing page", "cms", "ui/ux", "ux design", "page speed", "site speed"] },
+    { "service": "graphic-design", "label": "Design", "terms": ["graphic design", "logo design", "branding"] },
+    { "service": "content-marketing", "label": "Content marketing", "terms": ["content marketing", "content strategy", "copywriting", "blog writing"] },
+    { "service": "seo", "label": "SEO", "terms": ["seo", "search engine", "ranking", "rank", "search console", "backlink", "keyword", "google update", "spam update", "serp", "indexing"] }
+  ]
+}
