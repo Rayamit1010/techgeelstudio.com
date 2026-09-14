@@ -47,6 +47,7 @@ const navItems = [
     items: [
       { href: "/dashboard/tasks", label: "Tasks & Projects", exact: false, icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> },
       { href: "/dashboard/agents", label: "AI Agents", exact: false, icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="12" y1="16" x2="12" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg> },
+      { href: "/dashboard/automation", label: "Control Panel", exact: false, icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><circle cx="12" cy="12" r="3"/></svg> },
     ],
   },
   {
@@ -85,6 +86,7 @@ const PAGE_TITLES: Record<string, string> = {
   "/dashboard/tasks": "Tasks & Projects",
   "/dashboard/api-keys": "API Keys",
   "/dashboard/agents": "AI Agents",
+  "/dashboard/automation": "Automation Control Panel",
   "/dashboard/audit-logs": "Audit Log",
   "/dashboard/settings": "Settings",
 };

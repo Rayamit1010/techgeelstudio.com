@@ -392,6 +392,15 @@ Route::middleware(['auth:sanctum', \App\Http\Middleware\EnsureAdmin::class, \App
         Route::delete('/{key}/logs',                          [AgentController::class, 'clearLogs']);
     });
 
+    // Dashboard — Automation control panel (approvals, AI spend, fleet health)
+    Route::prefix('dashboard/automation')->group(function () {
+        Route::get('/',                                [\App\Http\Controllers\Api\AutomationController::class, 'overview']);
+        Route::post('/drafts/{draft}/send',            [\App\Http\Controllers\Api\AutomationController::class, 'sendDraft']);
+        Route::post('/drafts/{draft}/discard',         [\App\Http\Controllers\Api\AutomationController::class, 'discardDraft']);
+        Route::post('/tasks/{task}/{action}',          [\App\Http\Controllers\Api\AutomationController::class, 'decideTask'])
+            ->whereIn('action', ['approve', 'resolve', 'dismiss']);
+    });
+
     // Dashboard — Proposals
     Route::prefix('dashboard/proposals')->group(function () {
         Route::get('/',               [\App\Http\Controllers\Api\ProposalController::class, 'index']);

@@ -1,0 +1,290 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Models\AgentOutbox;
+use App\Models\AgentRun;
+use App\Models\AgentTask;
+use App\Models\AiUsage;
+use App\Services\AiProviderService;
+use App\Services\TaskEngine;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
+
+/**
+ * The owner's control panel for the agent fleet.
+ *
+ * One read that answers "does anything need me, what is AI costing, and is
+ * every agent working", plus the decisions only a person may make: sending a
+ * customer email an agent drafted, and answering an agent's escalation.
+ */
+class AutomationController extends Controller
+{
+    /** Spend and usage window shown per agent. */
+    private const USAGE_DAYS = 7;
+
+    /** Callers that are not agents, named the way the owner knows them. */
+    private const CALLER_NAMES = [
+        'human_tone_content_service' => 'Blog writer (autopilot)',
+        'seo_autopilot_service'      => 'SEO autopilot',
+        'chatbot_service'            => 'Website chatbot',
+        'seo_controller'             => 'Dashboard SEO tools',
+        'audit_controller'           => 'Free website audit tool',
+        'social_media_ai_service'    => 'Social media AI',
+        'whatsapp_controller'        => 'WhatsApp replies',
+    ];
+
+    /** GET /api/dashboard/automation */
+    public function overview(): JsonResponse
+    {
+        $agents = AgentRun::orderBy('department')->orderBy('name')->get();
+        $names  = $agents->pluck('name', 'agent_key');
+
+        return response()->json([
+            'generated_at' => now()->toIso8601String(),
+            'fleet'        => [
+                'halted'  => ! config('ai.agents_enabled', true),
+                'total'   => $agents->count(),
+                'enabled' => $agents->where('enabled', true)->count(),
+                'paused'  => $agents->filter(fn ($a) => ! $a->enabled && isset(($a->config ?? [])['paused']))->count(),
+                'failing' => $agents->where('enabled', true)->filter(fn ($a) => (int) $a->fail_streak >= 3)->count(),
+            ],
+            'needs_you' => [
+                'drafts' => $this->pendingDrafts($names),
+                'tasks'  => $this->openDecisions(),
+            ],
+            'ai'     => $this->aiUsage($names),
+            'agents' => $agents->map(fn (AgentRun $a) => [
+                'agent_key'    => $a->agent_key,
+                'name'         => $a->name,
+                'department'   => $a->department ?: $a->category,
+                'schedule'     => $a->schedule,
+                'enabled'      => (bool) $a->enabled,
+                'paused'       => ($a->config ?? [])['paused'] ?? null,
+                'fail_streak'  => (int) $a->fail_streak,
+                'autonomy'     => $a->autonomy,
+                'last_run_at'  => $a->last_run_at?->toIso8601String(),
+                'last_status'  => $a->last_status,
+                'last_summary' => $a->last_summary,
+                'next_run_in'  => $a->nextRunIn(),
+            ])->values(),
+        ]);
+    }
+
+    /** POST /api/dashboard/automation/drafts/{draft}/send */
+    public function sendDraft(Request $request, AgentOutbox $draft): JsonResponse
+    {
+        if ($draft->status !== AgentOutbox::PENDING) {
+            return response()->json(['message' => "This draft was already {$draft->status}."], 409);
+        }
+
+        if ($draft->has_attachments) {
+            return response()->json([
+                'message' => 'This draft had attachments, which are not kept here. Send it from the record it was written for.',
+            ], 422);
+        }
+
+        try {
+            $configure = function ($m) use ($draft) {
+                $m->to($draft->to)->subject($draft->subject);
+                if ($draft->cc) {
+                    $m->cc($draft->cc);
+                }
+                if ($draft->from_address) {
+                    $m->from($draft->from_address, $draft->from_name);
+                }
+            };
+
+            $draft->html_body
+                ? Mail::html($draft->html_body, $configure)
+                : Mail::raw((string) $draft->text_body, $configure);
+        } catch (\Throwable $e) {
+            $draft->update(['send_error' => mb_substr($e->getMessage(), 0, 500)]);
+
+            return response()->json(['message' => 'Sending failed: ' . mb_substr($e->getMessage(), 0, 200)], 502);
+        }
+
+        $draft->update([
+            'status'      => AgentOutbox::SENT,
+            'reviewed_by' => $this->reviewer($request),
+            'reviewed_at' => now(),
+            'send_error'  => null,
+        ]);
+
+        return response()->json(['message' => 'Sent to ' . implode(', ', $draft->to), 'draft' => $draft->only(['id', 'status'])]);
+    }
+
+    /** POST /api/dashboard/automation/drafts/{draft}/discard */
+    public function discardDraft(Request $request, AgentOutbox $draft): JsonResponse
+    {
+        if ($draft->status !== AgentOutbox::PENDING) {
+            return response()->json(['message' => "This draft was already {$draft->status}."], 409);
+        }
+
+        $draft->update([
+            'status'      => AgentOutbox::DISCARDED,
+            'reviewed_by' => $this->reviewer($request),
+            'reviewed_at' => now(),
+        ]);
+
+        return response()->json(['message' => 'Draft discarded', 'draft' => $draft->only(['id', 'status'])]);
+    }
+
+    /**
+     * POST /api/dashboard/automation/tasks/{task}/{action}
+     *
+     * approve  - let the assigned agent do the work it asked permission for
+     * resolve  - a person handled it; closes the task with their note as evidence
+     * dismiss  - not worth doing; cancels it
+     */
+    public function decideTask(Request $request, AgentTask $task, string $action): JsonResponse
+    {
+        $data     = $request->validate(['note' => 'nullable|string|max:1000']);
+        $reviewer = $this->reviewer($request);
+
+        if (in_array($task->status, [AgentTask::COMPLETED, AgentTask::CANCELLED], true)) {
+            return response()->json(['message' => 'This task is already closed.'], 409);
+        }
+
+        switch ($action) {
+            case 'approve':
+                if (! $task->assigned_agent || ! $task->approval_required || $task->approved_at) {
+                    return response()->json([
+                        'message' => 'There is nothing to approve: no agent is waiting to act on this. Resolve or dismiss it instead.',
+                    ], 422);
+                }
+                app(TaskEngine::class)->approve($task, $reviewer);
+                $message = "Approved — {$task->assigned_agent} will pick it up within 5 minutes";
+                break;
+
+            case 'resolve':
+            case 'dismiss':
+                $task->update([
+                    'status'       => $action === 'resolve' ? AgentTask::COMPLETED : AgentTask::CANCELLED,
+                    'completed_at' => now(),
+                    'approved_by'  => $reviewer,
+                    'evidence'     => array_filter([
+                        'decided_by' => $reviewer,
+                        'decision'   => $action,
+                        'note'       => $data['note'] ?? null,
+                    ]),
+                ]);
+                $message = $action === 'resolve' ? 'Marked as resolved' : 'Dismissed';
+                break;
+
+            default:
+                return response()->json(['message' => 'Unknown action.'], 404);
+        }
+
+        return response()->json(['message' => $message, 'task' => $task->fresh()->only(['id', 'status'])]);
+    }
+
+    private function pendingDrafts($names): array
+    {
+        return AgentOutbox::where('status', AgentOutbox::PENDING)->latest('id')->limit(50)->get()
+            ->map(fn (AgentOutbox $d) => [
+                'id'              => $d->id,
+                'agent_key'       => $d->agent_key,
+                'agent_name'      => $names[$d->agent_key] ?? Str::headline($d->agent_key),
+                'to'              => $d->to,
+                'cc'              => $d->cc,
+                'subject'         => $d->subject,
+                'preview'         => Str::limit(trim((string) preg_replace('/\s+/', ' ', strip_tags((string) ($d->text_body ?: $d->html_body)))), 280),
+                'html_body'       => $d->html_body,
+                'text_body'       => $d->text_body,
+                'has_attachments' => $d->has_attachments,
+                'attempts'        => $d->attempts,
+                'send_error'      => $d->send_error,
+                'created_at'      => $d->created_at?->toIso8601String(),
+            ])->all();
+    }
+
+    /** Waiting for a person: open approval requests, and recent escalations nobody closed. */
+    private function openDecisions(): array
+    {
+        return AgentTask::where(function ($q) {
+            $q->where(fn ($q) => $q->where('approval_required', true)->whereNull('approved_at')
+                ->whereNotIn('status', AgentTask::TERMINAL));
+            $q->orWhere(fn ($q) => $q->where('status', AgentTask::ESCALATED)->where('updated_at', '>=', now()->subDays(14)));
+        })
+            ->orderBy('priority')->latest('id')->limit(50)->get()
+            ->map(fn (AgentTask $t) => [
+                'id'               => $t->id,
+                'objective'        => $t->objective,
+                'department'       => $t->department,
+                'assigned_agent'   => $t->assigned_agent,
+                'status'           => $t->status,
+                'priority'         => $t->priority,
+                'risk'             => $t->risk,
+                'can_approve'      => (bool) ($t->assigned_agent && $t->approval_required && ! $t->approved_at),
+                'inputs'           => $t->inputs,
+                'error'            => $t->error,
+                'duplicate_events' => (int) (($t->context ?? [])['duplicate_events'] ?? 0),
+                'created_at'       => $t->created_at?->toIso8601String(),
+            ])->all();
+    }
+
+    private function aiUsage($names): array
+    {
+        $since = now()->subDays(self::USAGE_DAYS);
+
+        $rows = AiUsage::where('created_at', '>=', $since)
+            ->select(
+                'agent_key',
+                DB::raw("SUM(CASE WHEN provider = 'cache' THEN 0 ELSE 1 END) as calls"),
+                DB::raw("SUM(CASE WHEN provider = 'cache' THEN 1 ELSE 0 END) as cache_hits"),
+                DB::raw("SUM(CASE WHEN success = 0 THEN 1 ELSE 0 END) as failures"),
+                DB::raw('SUM(total_tokens) as tokens'),
+                DB::raw('SUM(estimated_cost_usd) as cost'),
+            )
+            ->groupBy('agent_key')->get()
+            ->map(fn ($r) => [
+                'key'        => $r->agent_key ?: '(unattributed)',
+                'name'       => $r->agent_key
+                    ? ($names[$r->agent_key] ?? self::CALLER_NAMES[$r->agent_key] ?? Str::headline($r->agent_key))
+                    : 'Unattributed (before 13 Sep)',
+                'is_agent'   => isset($names[$r->agent_key ?? '']),
+                'calls'      => (int) $r->calls,
+                'cache_hits' => (int) $r->cache_hits,
+                'failures'   => (int) $r->failures,
+                'tokens'     => (int) $r->tokens,
+                'cost_usd'   => round((float) $r->cost, 4),
+            ])
+            ->sortByDesc('tokens')->values()->all();
+
+        $paused = AiProviderService::breakerStatus();
+
+        $providers = AiUsage::where('created_at', '>=', $since)->where('provider', '!=', 'cache')
+            ->select('provider', DB::raw('COUNT(*) as calls'), DB::raw('SUM(CASE WHEN success = 1 THEN 1 ELSE 0 END) as ok'))
+            ->groupBy('provider')->get()
+            ->map(fn ($p) => [
+                'provider'   => $p->provider,
+                'calls'      => (int) $p->calls,
+                'ok'         => (int) $p->ok,
+                'paused_for' => $paused[$p->provider]['resumes_in'] ?? null,
+                'reason'     => $paused[$p->provider]['reason'] ?? null,
+            ])->values()->all();
+
+        return [
+            'window_days' => self::USAGE_DAYS,
+            'today_usd'   => round(AiUsage::spentToday(), 4),
+            'month_usd'   => round(AiUsage::spentThisMonth(), 4),
+            'daily_cap'   => (float) config('ai.budget.daily_usd', 0),
+            'monthly_cap' => (float) config('ai.budget.monthly_usd', 0),
+            'calls_today' => AiUsage::where('created_at', '>=', now()->startOfDay())->where('provider', '!=', 'cache')->count(),
+            'by_caller'   => $rows,
+            'providers'   => $providers,
+        ];
+    }
+
+    private function reviewer(Request $request): string
+    {
+        $user = $request->user();
+
+        return (string) ($user?->email ?? $user?->name ?? 'dashboard');
+    }
+}

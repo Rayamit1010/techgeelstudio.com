@@ -104,11 +104,21 @@ class ThrottleOutgoingMail
             return true;
         }
 
-        Log::warning('Outbound mail blocked by autonomy level B', [
+        // Keep the draft for a person to send. Until 2026-09-14 it was only
+        // logged here and lost - "a human approves" had nothing to approve.
+        try {
+            $draft = \App\Models\AgentOutbox::hold($agent->agent_key, $event->message);
+        } catch (\Throwable $e) {
+            $draft = null;
+            Log::error('Could not hold blocked mail for approval', ['agent' => $agent->agent_key, 'error' => $e->getMessage()]);
+        }
+
+        Log::warning('Outbound mail held for approval (autonomy level B)', [
             'agent'      => $agent->agent_key,
             'recipients' => $external,
             'subject'    => (string) $event->message->getSubject(),
-            'how_to_allow' => "set agents.autonomy.{$agent->agent_key} to 'A' in config/agents.php, then agents:registry-sync",
+            'draft_id'   => $draft?->id,
+            'review_at'  => '/dashboard/automation',
         ]);
 
         return false;
