@@ -373,6 +373,114 @@ export const faqData: Record<string, FAQ[]> = {
     },
   ],
 
+  "services/technical-seo": [
+    {
+      question: "How much does a technical SEO audit cost?",
+      answer: "A one-time technical SEO audit costs ₹12,000 and includes a prioritised list of issues with clear fix instructions. Ongoing technical SEO with fixes implemented is part of our SEO plans from ₹25,000/month."
+    },
+    {
+      question: "What does a technical SEO audit check?",
+      answer: "Indexing and crawlability, redirects and canonical tags, duplicate content, Core Web Vitals and page speed, mobile usability, structured data, internal linking and site architecture, and any JavaScript rendering issues."
+    },
+    {
+      question: "Do you implement the fixes or just report them?",
+      answer: "Either. Some clients hand the audit to their own developers; others ask us to implement fixes as part of an ongoing SEO plan. We can also work alongside your developers."
+    },
+    {
+      question: "Will fixing technical SEO improve rankings quickly?",
+      answer: "Fixing indexing problems can help quickly because it lets existing pages compete. Other improvements, such as speed and architecture, support rankings over time alongside content and links. We don't promise specific ranking changes."
+    },
+    {
+      question: "Can you help with a website migration?",
+      answer: "Yes. We map old URLs to new ones, set up and test redirects, check that titles, canonicals and structured data carry over, and monitor Search Console after launch."
+    },
+    {
+      question: "Do I need access to Google Search Console?",
+      answer: "Yes, ideally with at least full user access. Search Console shows how Google actually sees your site, and we use it alongside our own crawl."
+    },
+  ],
+
+  "services/ecommerce-seo": [
+    {
+      question: "How much does ecommerce SEO cost?",
+      answer: "Our SEO plans start at ₹25,000/month (₹20,000/month billed annually) for 10 keywords. Most stores need a wider keyword set and regular content, which the Growth plan at ₹55,000/month includes. A technical SEO audit is ₹12,000 one-time."
+    },
+    {
+      question: "Do you work with Shopify and WooCommerce?",
+      answer: "Yes, as well as custom stores. Each platform has different limits on URLs, duplicates and speed, and we work within them and explain when a theme change, app or developer is needed."
+    },
+    {
+      question: "Should I optimise category pages or product pages first?",
+      answer: "Usually category pages, because broad buying searches are best answered by a category. Product pages matter for specific searches and need unique descriptions and product schema."
+    },
+    {
+      question: "How do you handle filters and duplicate URLs?",
+      answer: "We decide which filter combinations have genuine search demand and deserve indexable pages, and keep the rest out of the index with canonicals, noindex or robots rules as appropriate."
+    },
+    {
+      question: "How long does ecommerce SEO take to show results?",
+      answer: "Technical fixes can help within weeks once pages are recrawled, while rankings for competitive categories usually take several months. We report organic revenue by category so progress is visible."
+    },
+    {
+      question: "Do you manage Google Shopping too?",
+      answer: "Yes. Google Shopping setup is ₹20,000 one-time, and clean product feeds also help products appear in Google's free listings."
+    },
+  ],
+
+  "services/wordpress-development": [
+    {
+      question: "How much does WordPress development cost?",
+      answer: "It depends on the number of templates, custom blocks, integrations and whether it's a store, so WordPress projects are quoted after a free scoping call. You'll get an itemised quote before work starts."
+    },
+    {
+      question: "Can you speed up my existing WordPress site?",
+      answer: "Usually, yes. We measure first, then remove plugin bloat, optimise images, set up caching, clean the database and fix hosting bottlenecks, starting with the biggest causes."
+    },
+    {
+      question: "Do you use page builders like Elementor?",
+      answer: "We generally build custom themes and Gutenberg blocks instead, because they're faster and easier to maintain. If your site already uses a page builder, we can work with it or plan a move away from it."
+    },
+    {
+      question: "Can you fix a hacked WordPress site?",
+      answer: "Yes. We clean the malware, close the vulnerability that let it in, update everything, restore from clean backups where possible and request a review if search engines flagged the site."
+    },
+    {
+      question: "Where should my WordPress site be hosted?",
+      answer: "For most business sites we recommend Hostinger: TechGeekStudio is an official Hostinger partner and can set up hosting in an account you own. You keep ownership of hosting, domain and files."
+    },
+    {
+      question: "Do you offer WordPress maintenance?",
+      answer: "Yes, as an option: tested core, theme and plugin updates, backups, uptime monitoring and small content changes."
+    },
+  ],
+
+  "free-google-ads-audit": [
+    {
+      question: "Is the Google Ads audit really free?",
+      answer: "Yes. The scorecard is free and needs no login. If you ask for an expert review, that's free too, with no obligation to hire us."
+    },
+    {
+      question: "Do you need my Google Ads password?",
+      answer: "No, never. For an expert review we ask you to give read-only access to your account through Google Ads' own access settings, which you can remove at any time."
+    },
+    {
+      question: "What does the scorecard check?",
+      answer: "Conversion tracking, location targeting and networks, campaign structure, search terms and negative keywords, match types and bidding, ads and landing pages, and whether you know your cost per lead."
+    },
+    {
+      question: "Is my score a measurement of my account?",
+      answer: "No. It's a guide based on your answers to show where to look first. An expert review looks at the account data itself."
+    },
+    {
+      question: "What happens after I request an expert review?",
+      answer: "We reply within one business day to arrange read-only access, review the account and send you the problems we find and what we'd fix first."
+    },
+    {
+      question: "What does Google Ads management cost if I want help?",
+      answer: "Google Ads management is included in our plans from ₹25,000/month (₹20,000/month billed annually), covering up to ₹30K ad spend. Ad spend is paid to Google separately."
+    },
+  ],
+
   "services/lead-generation": [
     {
       question: "How much do lead generation services cost?",

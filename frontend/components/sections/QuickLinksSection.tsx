@@ -24,12 +24,12 @@ const tabs = [
     label: "SEO Services",
     links: [
       { label: "Local SEO", href: "/services/local-seo/" },
-      { label: "Technical SEO", href: "/services/seo#technical" },
+      { label: "Technical SEO", href: "/services/technical-seo/" },
       { label: "On-Page SEO", href: "/services/seo#onpage" },
       { label: "Off-Page SEO", href: "/services/seo#offpage" },
       { label: "Link Building", href: "/services/seo#links" },
       { label: "National SEO", href: "/services/seo#national" },
-      { label: "E-commerce SEO", href: "/services/seo#ecommerce" },
+      { label: "E-commerce SEO", href: "/services/ecommerce-seo/" },
       { label: "International SEO", href: "/services/seo#international" },
       { label: "Voice Search SEO", href: "/services/seo#voice" },
       { label: "Mobile SEO", href: "/services/seo#mobile" },
@@ -110,7 +110,7 @@ const tabs = [
   {
     label: "Web Design",
     links: [
-      { label: "WordPress Development", href: "/services/web-design#wordpress" },
+      { label: "WordPress Development", href: "/services/wordpress-development/" },
       { label: "Shopify Development", href: "/services/web-design#shopify" },
       { label: "Custom Web Design", href: "/services/web-design#custom" },
       { label: "Landing Page Design", href: "/services/web-design#landing" },

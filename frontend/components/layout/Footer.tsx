@@ -5,6 +5,8 @@ import { HostingerPartnerBadge } from "@/components/common/HostingerPartner";
 
 const services = [
   { href: "/services/seo", label: "SEO Services" },
+  { href: "/services/technical-seo", label: "Technical SEO" },
+  { href: "/services/ecommerce-seo", label: "Ecommerce SEO" },
   { href: "/services/ppc", label: "PPC / Google Ads" },
   { href: "/services/social-media", label: "Social Media Marketing" },
   { href: "/services/lead-generation", label: "Lead Generation" },
@@ -12,6 +14,7 @@ const services = [
   { href: "/services/marketing-automation", label: "Marketing Automation" },
   { href: "/services/web-design", label: "Web Design" },
   { href: "/services/web-development", label: "Web Development" },
+  { href: "/services/wordpress-development", label: "WordPress Development" },
   { href: "/services/content-marketing", label: "Content Marketing" },
   { href: "/services/graphic-design", label: "Graphic Design" },
   { href: "/services/shopify", label: "Shopify Development" },
@@ -32,6 +35,7 @@ const quickLinks = [
   { href: "/free-website-audit", label: "Instant Audit Tool ⚡" },
   { href: "/free-seo-checklist", label: "Free SEO Checklist 📋" },
   { href: "/free-ppc-budget-template", label: "Free PPC Calculator 🧮" },
+  { href: "/free-google-ads-audit", label: "Free Google Ads Audit 📋" },
   { href: "/tools", label: "Free Tools & Calculators 🧰" },
   { href: "/resources", label: "Free Resources" },
   { href: "/industries", label: "Industries We Serve" },

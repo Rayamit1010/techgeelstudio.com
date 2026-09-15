@@ -81,6 +81,14 @@ export default function GoogleAdsServicePage() {
         slug="google-ads"
         {...serviceProofContent.ppc}
       />
+      <section style={{ background: "var(--color-bg-card)", padding: "clamp(40px,6vw,64px) 0", borderTop: "1px solid var(--color-border)" }}>
+        <div className="container" style={{ textAlign: "center", maxWidth: 640 }}>
+          <span className="section-label">Free Tool</span>
+          <h2 style={{ fontSize: "clamp(1.4rem,3vw,2rem)", fontWeight: 800, margin: "0.75rem 0" }}>Audit your Google Ads account in three minutes</h2>
+          <p style={{ color: "var(--color-text-secondary)", margin: "0 auto 1.5rem", maxWidth: 520, lineHeight: 1.7 }}>Answer 16 questions about tracking, targeting, search terms and landing pages, and get a score with a prioritised fix list. Free, no login.</p>
+          <a href="/free-google-ads-audit/" className="btn btn-primary">Take the Google Ads Audit →</a>
+        </div>
+      </section>
       <FAQSection
         pageSlug="services/ppc"
         title="Google Ads FAQs"

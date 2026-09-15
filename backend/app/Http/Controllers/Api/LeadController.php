@@ -65,7 +65,7 @@ class LeadController extends Controller
         $data['source_page'] = substr($referer, 0, 500);
         // Unrecognised values fall back to 'contact_form', so a surface missing
         // from this list is not rejected — it is silently misattributed.
-        $data['source_type'] = in_array($request->input('source_type'), ['contact_form','chatbot','audit_form','free_audit','whatsapp','referral','landing_page','organic','seo_checklist','lead_magnet','ppc_budget_template','website_audit','exit_intent_popup','cta_banner'])
+        $data['source_type'] = in_array($request->input('source_type'), ['contact_form','chatbot','audit_form','free_audit','whatsapp','referral','landing_page','organic','seo_checklist','lead_magnet','ppc_budget_template','website_audit','exit_intent_popup','cta_banner','google_ads_audit'])
             ? $request->input('source_type')
             : 'contact_form';
         $data['status']      = 'new';
@@ -136,7 +136,7 @@ class LeadController extends Controller
         // Lead-magnet downloaders get an instant welcome email that re-delivers the asset.
         // We tag the lead so the generic LeadNurtureAgent doesn't also send a follow-up;
         // the FollowUpSequencerAgent still runs its D+1..D+30 drip on top of this.
-        if (in_array($lead->source_type, ['seo_checklist', 'lead_magnet', 'ppc_budget_template'], true)) {
+        if (in_array($lead->source_type, ['seo_checklist', 'lead_magnet', 'ppc_budget_template', 'google_ads_audit'], true)) {
             try {
                 $this->sendLeadMagnetWelcome($lead);
                 $lead->update([
@@ -232,22 +232,44 @@ class LeadController extends Controller
         $name = explode(' ', trim((string) $lead->name))[0] ?: 'there';
 
         // Asset per lead magnet — extendable as more magnets are added.
+        // Per-asset copy. The old single template told PPC calculator users to
+        // "download your checklist" and claimed "most sites we review fail
+        // 15-20 of these checks", a figure nobody measured.
         $assets = [
             'seo_checklist' => [
-                'label' => 'the 50-Point SEO Audit Checklist',
-                'url'   => 'https://techgeekstudio.com/resources/seo-audit-checklist.pdf',
+                'label'  => 'the 50-Point SEO Audit Checklist',
+                'url'    => 'https://techgeekstudio.com/resources/seo-audit-checklist.pdf',
+                'button' => 'Download your checklist',
+                'intro'  => 'In case your download did not start, here it is again:',
+                'body'   => 'Work through it section by section and tick off what you already have. The gaps you find are your roadmap.',
             ],
             'ppc_budget_template' => [
-                'label' => 'your PPC Budget Calculator & Plan',
-                'url'   => 'https://techgeekstudio.com/free-ppc-budget-template',
+                'label'  => 'your PPC Budget Calculator & Plan',
+                'url'    => 'https://techgeekstudio.com/free-ppc-budget-template',
+                'button' => 'Open your budget plan',
+                'intro'  => 'You can come back to the calculator any time:',
+                'body'   => 'Try a couple of budget and cost-per-click scenarios before you commit spend, and check that conversion tracking is in place so you can compare the plan with real results.',
+            ],
+            'google_ads_audit' => [
+                'label'  => 'your Google Ads audit request',
+                'url'    => 'https://techgeekstudio.com/free-google-ads-audit',
+                'button' => 'Revisit the scorecard',
+                'intro'  => 'We have your request and will reply within one business day to arrange read-only access to your account. You never need to share your password. Your scorecard is here if you want another look:',
+                'body'   => 'If you can, check that conversion tracking and location targeting are set up before we look. They affect every other number in the account.',
             ],
         ];
         $asset = $assets[$lead->source_type] ?? [
-            'label' => 'your free resource',
-            'url'   => 'https://techgeekstudio.com/free-seo-checklist',
+            'label'  => 'your free resource',
+            'url'    => 'https://techgeekstudio.com/tools',
+            'button' => 'See the free tools',
+            'intro'  => 'Here is the link again:',
+            'body'   => 'Take a look at the other free tools too.',
         ];
-        $assetLabel = $asset['label'];
-        $assetUrl   = $asset['url'];
+        $assetLabel  = $asset['label'];
+        $assetUrl    = $asset['url'];
+        $assetButton = $asset['button'];
+        $assetIntro  = $asset['intro'];
+        $assetBody   = $asset['body'];
 
         $html = <<<HTML
 <!DOCTYPE html><html>
@@ -262,11 +284,11 @@ class LeadController extends Controller
   </div>
   <div style="background:#13132a;border:1px solid rgba(123,47,255,.25);border-radius:14px;padding:28px;color:#C0C0DC;line-height:1.7;font-size:.94rem;">
     <p style="margin-top:0">Hi {$name},</p>
-    <p>Thanks for grabbing <strong style="color:#F0F0FF">{$assetLabel}</strong>! In case your download did not start, here it is again:</p>
+    <p>Thanks for <strong style="color:#F0F0FF">{$assetLabel}</strong>. {$assetIntro}</p>
     <div style="margin:22px 0;">
-      <a href="{$assetUrl}" style="display:inline-block;background:linear-gradient(135deg,#7B2FFF,#0AFF9D);color:#fff;text-decoration:none;padding:12px 24px;border-radius:8px;font-weight:700;font-size:.9rem">⬇ Download your checklist</a>
+      <a href="{$assetUrl}" style="display:inline-block;background:linear-gradient(135deg,#7B2FFF,#0AFF9D);color:#fff;text-decoration:none;padding:12px 24px;border-radius:8px;font-weight:700;font-size:.9rem">{$assetButton}</a>
     </div>
-    <p>Work through it section by section and tick off what you already have — the gaps you find are your roadmap. Most sites we review fail 15–20 of these checks, and each one is a ranking and revenue opportunity.</p>
+    <p>{$assetBody}</p>
     <p>Over the next couple of weeks we will share a few genuinely useful tips to help you act on it. And if you would rather we ran the audit for you — free — just hit reply or use the button below.</p>
     <div style="margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.06);">
       <a href="https://techgeekstudio.com/free-audit" style="display:inline-block;background:rgba(10,255,157,.12);border:1px solid rgba(10,255,157,.35);color:#0AFF9D;text-decoration:none;padding:11px 22px;border-radius:8px;font-weight:700;font-size:.87rem">Get a free professional audit →</a>

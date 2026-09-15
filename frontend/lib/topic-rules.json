@@ -41,6 +41,19 @@
       ]
     },
     {
+      "service": "ecommerce-seo",
+      "label": "Ecommerce SEO",
+      "terms": [
+        "ecommerce seo",
+        "e-commerce seo",
+        "shopify seo",
+        "woocommerce seo",
+        "product page seo",
+        "category page seo",
+        "store seo"
+      ]
+    },
+    {
       "service": "shopify",
       "label": "Ecommerce",
       "terms": [
@@ -156,6 +169,17 @@
       ]
     },
     {
+      "service": "wordpress-development",
+      "label": "WordPress",
+      "terms": [
+        "wordpress",
+        "woocommerce development",
+        "elementor",
+        "gutenberg",
+        "wp plugin"
+      ]
+    },
+    {
       "service": "web-development",
       "label": "Web development",
       "terms": [
@@ -163,7 +187,6 @@
         "web development",
         "web developer",
         "web app",
-        "wordpress development",
         "next.js",
         "nextjs",
         "laravel",
@@ -172,18 +195,33 @@
       ]
     },
     {
+      "service": "technical-seo",
+      "label": "Technical SEO",
+      "terms": [
+        "technical seo",
+        "core web vitals",
+        "page speed",
+        "site speed",
+        "crawl",
+        "indexing",
+        "site audit",
+        "schema markup",
+        "structured data",
+        "sitemap",
+        "robots.txt",
+        "site migration"
+      ]
+    },
+    {
       "service": "web-design",
       "label": "Websites",
       "terms": [
         "website",
         "web design",
-        "wordpress",
         "landing page",
         "cms",
         "ui/ux",
-        "ux design",
-        "page speed",
-        "site speed"
+        "ux design"
       ]
     },
     {
@@ -218,8 +256,7 @@
         "keyword",
         "google update",
         "spam update",
-        "serp",
-        "indexing"
+        "serp"
       ]
     }
   ]

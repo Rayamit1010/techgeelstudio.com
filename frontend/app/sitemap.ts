@@ -34,6 +34,9 @@ const SERVICE_SLUGS = [
   "web-design",
   "web-development",
   "lead-generation",
+  "technical-seo",
+  "ecommerce-seo",
+  "wordpress-development",
   "conversion-rate-optimization",
   "marketing-automation",
   "content-marketing",
@@ -103,6 +106,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/free-audit`,    lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/free-seo-checklist`, lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.85 },
     { url: `${SITE_URL}/free-ppc-budget-template`, lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.85 },
+    { url: `${SITE_URL}/free-google-ads-audit`, lastModified: new Date("2026-09-15"), changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/free-website-audit`, lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.9 },
     // Free tools hub + calculators (Jul 2026)
     { url: `${SITE_URL}/tools`, lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.85 },

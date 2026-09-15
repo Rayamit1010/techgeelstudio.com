@@ -73,6 +73,8 @@ const quote = (h1: string, label: string, service: string, formHeading = "Get a 
 export const SERVICE_CTAS: Record<string, ServiceCta> = {
   seo: { ...audit("SEO Services", "Get My Free SEO Audit", "SEO", "Get Your Free SEO Audit"), href: "/free-website-audit/" },
   "local-seo": audit("Local SEO Services", "Get My Local Growth Plan", "Local SEO", "Get Your Local Growth Plan"),
+  "technical-seo": audit("Technical SEO Services", "Get My Technical SEO Review", "SEO", "Get Your Free Technical SEO Review"),
+  "ecommerce-seo": audit("Ecommerce SEO Services", "Get My Store SEO Review", "SEO", "Get Your Free Store SEO Review"),
   "google-ads": audit("Google Ads Management Services", "Get My Free Google Ads Audit", "Google Ads / PPC", "Get Your Free Google Ads Audit"),
   ppc: audit("PPC Management Services", "Get My Free Google Ads Audit", "Google Ads / PPC", "Get Your Free Google Ads Audit"),
   "social-media": audit("Social Media Marketing Services", "Get My Social Media Growth Plan", "Social Media Marketing", "Get Your Social Media Growth Plan"),
@@ -87,6 +89,7 @@ export const SERVICE_CTAS: Record<string, ServiceCta> = {
   "conversion-rate-optimization": audit("Conversion Rate Optimisation Services", "Get My Conversion Review", "Conversion Rate Optimisation", "Get Your Free Conversion Review"),
   "marketing-automation": audit("Marketing Automation Services", "Find What You Can Automate", "Marketing Automation", "Find What You Can Automate"),
   "web-design": quote("Website Design Services", "Get a Website Design Quote", "Website Design & Development", "Get a Website Quote"),
+  "wordpress-development": quote("WordPress Development Services", "Get a WordPress Quote", "Website Design & Development", "Get a WordPress Quote"),
   "web-development": quote("Website Development Services", "Get a Website Development Quote", "Website Design & Development", "Get a Website Development Quote"),
   "cms-development": quote("CMS Development Services", "Get a Website Development Quote", "Website Design & Development", "Get a Website Quote"),
   "ui-ux": quote("UI/UX Design Services", "Get a Design Project Quote", "Website Design & Development"),
@@ -149,6 +152,17 @@ export const SERVICE_PRICING: Record<string, ServicePricing> = {
     includes: ["Google Ads and SEO for buying-intent searches", "Growth plan adds Meta Ads, 4 blog posts a month and conversion rate optimisation", "Landing pages from ₹15,000 one-time", "No setup fees, month-to-month"],
   },
   "web-development": CUSTOM,
+  "wordpress-development": CUSTOM,
+  "technical-seo": {
+    from: "₹12,000",
+    note: "One-time technical SEO audit with a prioritised fix list. Ongoing technical SEO, with fixes implemented, is part of our SEO plans from ₹25,000/month.",
+    includes: ["Crawl and Search Console review", "Indexing, redirects and canonicals", "Core Web Vitals and speed", "Structured data and architecture"],
+  },
+  "ecommerce-seo": {
+    from: "₹25,000/month",
+    note: "Starter covers 10 keywords. Most stores need a wider keyword set and regular content, which the Growth plan (₹55,000/month) includes. Technical SEO audit ₹12,000 one-time; Google Shopping setup ₹20,000 one-time.",
+    includes: ["Category and product page optimisation", "Filters and duplicate control", "Product schema", "Monthly report and account manager"],
+  },
   "conversion-rate-optimization": {
     from: "₹55,000/month",
     note: "Conversion rate optimisation is part of the Growth plan (₹45,000/month billed annually), alongside SEO, Google & Meta Ads and content. Landing pages are ₹15,000 one-time. No setup fees, month-to-month.",

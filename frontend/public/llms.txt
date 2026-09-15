@@ -12,6 +12,8 @@
 ## Services
 
 - [SEO services](https://techgeekstudio.com/services/seo/): technical, on-page and content SEO
+- [Technical SEO](https://techgeekstudio.com/services/technical-seo/): crawl and indexing fixes, Core Web Vitals, structured data, migrations; audits from ₹12,000
+- [Ecommerce SEO](https://techgeekstudio.com/services/ecommerce-seo/): category and product page SEO for Shopify, WooCommerce and custom stores
 - [Local SEO](https://techgeekstudio.com/services/local-seo/): Google Business Profile and map pack visibility
 - [Google Ads management](https://techgeekstudio.com/services/google-ads/): search, shopping and Performance Max campaigns
 - [PPC management](https://techgeekstudio.com/services/ppc/): paid search and paid social
@@ -21,6 +23,7 @@
 - [Marketing automation](https://techgeekstudio.com/services/marketing-automation/): CRM lead routing, scoring, email and WhatsApp follow-up
 - [Lead generation services](https://techgeekstudio.com/services/lead-generation/): channels, landing pages, qualification, follow-up and leads tracked by source
 - [Website design](https://techgeekstudio.com/services/web-design/): conversion-focused websites and landing pages
+- [WordPress development](https://techgeekstudio.com/services/wordpress-development/): custom themes and blocks, WooCommerce, speed, security and maintenance
 - [Website development](https://techgeekstudio.com/services/web-development/): Next.js, WordPress and Laravel builds, web apps, integrations and migrations
 - [Shopify development](https://techgeekstudio.com/services/shopify/)
 - [AI automation](https://techgeekstudio.com/services/ai-automation/): chatbots, lead qualification and workflow automation
@@ -40,6 +43,7 @@
 - [AI Automation Savings Calculator](https://techgeekstudio.com/tools/ai-agent-savings-calculator/): Estimate hours saved, payback period, and 1-year ROI from automating manual tasks with AI agents.
 - [Ad Budget Split Calculator](https://techgeekstudio.com/tools/ad-budget-calculator/): Compare projected leads, clicks, and CPL across Google Ads and Meta Ads channel allocations.
 - [Free 50-Point SEO Checklist (PDF)](https://techgeekstudio.com/free-seo-checklist/): Downloadable audit framework covering technical SEO, on-page optimization, backlink health, and local search.
+- [Free Google Ads Audit Scorecard](https://techgeekstudio.com/free-google-ads-audit/): 16-question self-audit of tracking, targeting, search terms, landing pages and bidding, with a fix list
 - [Free PPC Budget Calculator & Template](https://techgeekstudio.com/free-ppc-budget-template/): Downloadable budget planner to map out ad spend, CPC, conversion rates, and expected CPL.
 
 ## Guides

@@ -62,6 +62,45 @@ const services = [
     results: ["Content calendar systems", "Creative testing rhythm", "Community-led campaigns"],
   },
   {
+    slug: "technical-seo",
+    color: "#2563EB",
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+    ),
+    title: "Technical SEO",
+    headline: "Make Every Good Page Crawlable.",
+    desc: "Indexing and crawl fixes, Core Web Vitals, structured data and SEO-safe migrations. Technical audits from ₹12,000.",
+    results: ["Search Console-led audits", "Fixes by template, not page", "Migrations without traffic loss"],
+  },
+  {
+    slug: "ecommerce-seo",
+    color: "#4338CA",
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+      </svg>
+    ),
+    title: "Ecommerce SEO",
+    headline: "Rank Categories and Products.",
+    desc: "Category and product page SEO, filter and duplicate control, product schema and speed for Shopify, WooCommerce and custom stores.",
+    results: ["Keyword-to-category mapping", "Faceted navigation handled", "Organic revenue tracked"],
+  },
+  {
+    slug: "wordpress-development",
+    color: "#2563EB",
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="12" cy="12" r="10"/><path d="M3.5 9h17M3.5 15h17M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>
+      </svg>
+    ),
+    title: "WordPress Development",
+    headline: "Fast WordPress Sites Your Team Can Edit.",
+    desc: "Custom themes and blocks, WooCommerce, speed and security fixes, migrations and maintenance.",
+    results: ["No page-builder bloat", "Tested updates and backups", "Hostinger partner hosting"],
+  },
+  {
     slug: "lead-generation",
     color: "#4338CA",
     icon: (

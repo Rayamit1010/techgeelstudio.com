@@ -21,7 +21,7 @@ const COOLDOWN_DAYS = 7;
 const MIN_DWELL_MS = 15000;
 const SCROLL_TRIGGER = 0.6;
 /** Pages that already are a form: never interrupt them. */
-const NO_AUTO_OPEN = ["/contact", "/free-audit", "/free-website-audit", "/free-seo-checklist", "/free-ppc-budget-template", "/checkout", "/portal"];
+const NO_AUTO_OPEN = ["/contact", "/free-audit", "/free-website-audit", "/free-seo-checklist", "/free-ppc-budget-template", "/free-google-ads-audit", "/checkout", "/portal"];
 
 const SERVICES = LEAD_SERVICES;
 
