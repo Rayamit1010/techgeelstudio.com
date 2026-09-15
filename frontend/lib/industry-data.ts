@@ -99,7 +99,7 @@ export const industryData: Record<string, IndustryData> = {
       { icon: "🔁", name: "WhatsApp & Email Nurture", desc: "Automated drip sequences that keep your project top-of-mind through a long decision cycle." },
     ],
     marketInsight:
-      "Over 90% of property buyers begin their search online, and the developer that responds within five minutes is far more likely to secure the site visit. In real estate, marketing and speed-to-lead are inseparable — the fastest, best-organized follow-up wins.",
+      "Property buyers research online for weeks before visiting a site, comparing projects, locations and builders. The developer or broker who answers an enquiry first, with the right details, is usually the one who gets the site visit, so marketing and speed-to-lead have to work as one system.",
     faqs: [
       {
         question: "How do you generate qualified real estate leads instead of just clicks?",
@@ -119,7 +119,7 @@ export const industryData: Record<string, IndustryData> = {
       {
         question: "How quickly will we see results?",
         answer:
-          "Paid campaigns can produce enquiries within 48–72 hours of launch. Local SEO and organic visibility build over 90–120 days. Most developers see a meaningful improvement in lead quality within the first month once scoring and follow-up automation go live.",
+          "Paid campaigns can produce enquiries within 48–72 hours of launch. Local SEO and organic visibility build over several months. Lead quality usually improves as scoring and follow-up automation go live and campaigns are tuned to the leads that turn into site visits.",
       },
       {
         question: "Do you integrate with our existing CRM?",
@@ -128,8 +128,10 @@ export const industryData: Record<string, IndustryData> = {
       },
     ],
     relatedServices: [
+      { label: "Lead Generation", href: "/services/lead-generation" },
+      { label: "Marketing Automation", href: "/services/marketing-automation" },
       { label: "Local SEO Services", href: "/services/local-seo" },
-      { label: "PPC & Google Ads", href: "/services/ppc" },
+      { label: "Google Ads Management", href: "/services/google-ads" },
       { label: "CRM Development", href: "/services/crm" },
       { label: "WhatsApp Marketing", href: "/services/whatsapp-marketing" },
     ],
@@ -158,7 +160,7 @@ export const industryData: Record<string, IndustryData> = {
       {
         title: "Cart and checkout leakage",
         description:
-          "Slow pages, clumsy checkout, and weak trust signals quietly kill conversion. Most stores lose the majority of their revenue between add-to-cart and payment.",
+          "Slow pages, clumsy checkout, and weak trust signals quietly kill conversion. Many shoppers who add to cart never pay, and each extra step or doubt at checkout loses more of them.",
       },
       {
         title: "No retention engine",
@@ -211,7 +213,7 @@ export const industryData: Record<string, IndustryData> = {
       {
         question: "Can you recover abandoned carts and lift repeat purchases?",
         answer:
-          "Yes. We build abandoned-cart, welcome, post-purchase, and win-back flows across email and WhatsApp. These typically recover a meaningful share of lost revenue and are the main lever we use to raise repeat purchase rate and lifetime value.",
+          "Yes. We build abandoned-cart, welcome, post-purchase, and win-back flows across email and WhatsApp. They recover some of the carts that would otherwise be lost and are the main lever for raising repeat purchase rate and lifetime value.",
       },
       {
         question: "What budget do I need to scale e-commerce ads?",
@@ -221,14 +223,112 @@ export const industryData: Record<string, IndustryData> = {
       {
         question: "How soon will I see results?",
         answer:
-          "Conversion-rate and flow improvements often lift revenue within the first 30 days. Paid scaling ramps over 4–8 weeks as creative testing matures, and SEO compounds over 3–6 months for durable, lower-cost growth.",
+          "Conversion-rate and flow improvements can show up in revenue within the first few weeks. Paid scaling ramps over 4–8 weeks as creative testing matures, and SEO compounds over 3–6 months for durable, lower-cost growth.",
       },
     ],
     relatedServices: [
+      { label: "Ecommerce SEO", href: "/services/ecommerce-seo" },
       { label: "Shopify Development", href: "/services/shopify" },
-      { label: "SEO Services", href: "/services/seo" },
-      { label: "PPC & Google Ads", href: "/services/ppc" },
-      { label: "Content Marketing", href: "/services/content-marketing" },
+      { label: "Conversion Rate Optimisation", href: "/services/conversion-rate-optimization" },
+      { label: "Google Ads Management", href: "/services/google-ads" },
+      { label: "Email Marketing", href: "/services/email-marketing" },
+    ],
+  },
+
+  "local-businesses": {
+    slug: "local-businesses",
+    name: "Local Businesses",
+    icon: "📍",
+    color: "#2563EB",
+    badge: "Local Business Marketing",
+    metaTitle: "Digital Marketing for Local Businesses | More Calls, Bookings and Walk-ins",
+    metaDescription:
+      "Digital marketing for local businesses: Google Business Profile and local SEO, local search ads, review growth, a website that turns visitors into calls, and tracking that shows which channel brought each customer.",
+    heroHeadline: "Digital Marketing for Local Businesses That Turns Nearby Searches Into Customers",
+    heroSubline:
+      "Clinics, salons, restaurants, coaching centres, repair and home services: your customers search for what you do in your area, compare a few options on the map and call. We make sure you're one of those options, and that the call actually reaches you.",
+    intro:
+      "Local customers rarely browse for long. They search for a service near them, look at the map results, check reviews and photos, and contact the business that looks trustworthy and easy to reach. Winning that moment takes a complete Business Profile, steady reviews, a clear website, local search ads where they pay off, and fast follow-up on every call and message.",
+    challenges: [
+      {
+        title: "Invisible on the map",
+        description:
+          "An incomplete or unverified Google Business Profile, wrong categories and inconsistent addresses across listings keep businesses out of the local results customers actually use.",
+      },
+      {
+        title: "Few or stale reviews",
+        description:
+          "Customers compare ratings, recent reviews and how businesses reply. Without a simple way to ask happy customers for reviews, a competitor with more recent feedback wins the call.",
+      },
+      {
+        title: "Enquiries that go nowhere",
+        description:
+          "Missed calls, WhatsApp messages answered hours later and no record of where customers came from mean you pay for visibility without knowing what works.",
+      },
+    ],
+    approach: [
+      {
+        title: "Business Profile first",
+        description:
+          "Correct categories, services, hours, photos and regular posts, with consistent name, address and phone details across directories.",
+      },
+      {
+        title: "Reviews as a routine",
+        description:
+          "A simple request after each visit or job, polite replies to every review, and no fake or incentivised reviews that put the profile at risk.",
+      },
+      {
+        title: "Local ads where they pay",
+        description:
+          "Search campaigns on service-plus-area searches with tight location targeting and call tracking, so budget only goes where customers are nearby.",
+      },
+      {
+        title: "Every enquiry counted",
+        description:
+          "Call, WhatsApp and form tracking with the source recorded, so you can see which channel brings customers and move money accordingly.",
+      },
+    ],
+    services: [
+      { icon: "📍", name: "Google Business Profile & Local SEO", desc: "Profile optimisation, local pages and citations to rank in map and local results." },
+      { icon: "⭐", name: "Review Growth", desc: "A simple, policy-safe process to ask for reviews and respond to every one." },
+      { icon: "🎯", name: "Local Search Ads", desc: "Google Ads on service-plus-area searches with call tracking and tight location targeting." },
+      { icon: "🌐", name: "Website & Landing Pages", desc: "Fast, mobile-first pages with tap-to-call, WhatsApp and a short enquiry form." },
+      { icon: "💬", name: "WhatsApp Follow-Up", desc: "Instant replies, booking confirmations and reminders so fewer enquiries go cold." },
+    ],
+    marketInsight:
+      "Local search is where intent is highest: people searching for a service in their area usually want it soon. Businesses that combine a complete Business Profile, recent reviews and fast responses to calls and messages consistently turn more of that intent into customers than those relying on a website alone.",
+    faqs: [
+      {
+        question: "What kinds of local businesses do you work with?",
+        answer:
+          "Clinics and dental practices, salons and spas, restaurants and cafés, coaching and tuition centres, repair and home services, retail stores and other businesses that serve customers in a specific area.",
+      },
+      {
+        question: "How much does local digital marketing cost?",
+        answer:
+          "Our plans start at ₹25,000/month (₹20,000/month billed annually), covering SEO, Google Ads management up to ₹30K ad spend and social media on 2 platforms. Landing pages are ₹15,000 one-time. Ad spend is paid to Google separately.",
+      },
+      {
+        question: "Can you get us more Google reviews?",
+        answer:
+          "We set up a simple process to ask real customers for reviews after a visit or job and help you reply to every review. We never buy, write or incentivise reviews, because that breaks Google's policies and can get a profile suspended.",
+      },
+      {
+        question: "Do I need a website if I have a Google Business Profile?",
+        answer:
+          "A strong profile can bring calls on its own, but a fast website with clear service pages helps you rank for more searches, supports ads, and gives customers the details they check before contacting you.",
+      },
+      {
+        question: "How soon will we see more calls?",
+        answer:
+          "Local search ads can bring calls soon after launch once tracking is in place. Improvements to your Business Profile and reviews build over weeks to months, depending on competition in your area. We report calls and enquiries by source every month.",
+      },
+    ],
+    relatedServices: [
+      { label: "Local SEO Services", href: "/services/local-seo" },
+      { label: "Google Ads Management", href: "/services/google-ads" },
+      { label: "Website Design", href: "/services/web-design" },
+      { label: "WhatsApp Marketing", href: "/services/whatsapp-marketing" },
     ],
   },
 
@@ -293,7 +393,7 @@ export const industryData: Record<string, IndustryData> = {
       { icon: "🔔", name: "Reminders & Recall", desc: "Automated appointment reminders and patient win-back campaigns." },
     ],
     marketInsight:
-      "The majority of patients search online before choosing a provider, and most pick from the top local results within minutes. In healthcare, being easy to find and easy to trust — strong local ranking plus recent positive reviews — matters as much as the care you deliver.",
+      "Patients usually search for a clinic or doctor nearby, compare ratings and recent reviews, and book with a provider who looks trustworthy and easy to reach. Strong local visibility, a steady flow of genuine reviews and a simple booking path matter more than clever advertising.",
     faqs: [
       {
         question: "How do you get my clinic to the top of local search?",
@@ -400,7 +500,7 @@ export const industryData: Record<string, IndustryData> = {
       {
         question: "Can you help reduce our customer acquisition cost?",
         answer:
-          "Yes. We lower CAC by building product-led SEO that compounds over time, tightening paid funnels around high-intent keywords, and improving conversion across the funnel so you get more pipeline from the same spend. Several clients have seen CAC fall by more than half.",
+          "Yes. We lower CAC by building product-led SEO that compounds over time, tightening paid funnels around high-intent keywords, and improving conversion across the funnel so you get more pipeline from the same spend.",
       },
       {
         question: "Do you work with early-stage startups or only scale-ups?",
@@ -419,10 +519,11 @@ export const industryData: Record<string, IndustryData> = {
       },
     ],
     relatedServices: [
-      { label: "SEO Services", href: "/services/seo" },
+      { label: "Conversion Rate Optimisation", href: "/services/conversion-rate-optimization" },
+      { label: "Technical SEO", href: "/services/technical-seo" },
       { label: "Content Marketing", href: "/services/content-marketing" },
-      { label: "AI Automation", href: "/services/ai-automation" },
-      { label: "PPC & Google Ads", href: "/services/ppc" },
+      { label: "Marketing Automation", href: "/services/marketing-automation" },
+      { label: "Google Ads Management", href: "/services/google-ads" },
     ],
   },
 

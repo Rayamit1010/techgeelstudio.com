@@ -1,0 +1,25 @@
+$gsc = app(\App\Services\SearchConsoleService::class);
+$to = now()->subDays(3)->toDateString();
+$from = now()->subDays(93)->toDateString();
+$rows = $gsc->searchAnalytics($from, $to, ['page'], 5000);
+if ($rows === null) { echo "GSC unavailable\n"; return; }
+$groups = ['programmatic' => [], 'service' => [], 'location' => [], 'industry' => [], 'blog' => [], 'other' => []];
+foreach ($rows as $r) {
+    $path = parse_url($r['keys'][0], PHP_URL_PATH) ?: '/';
+    $row = [$path, (int) $r['clicks'], (int) $r['impressions'], round($r['position'], 1)];
+    if (preg_match('#^/services/[^/]+/[^/]+/?$#', $path)) $groups['programmatic'][] = $row;
+    elseif (preg_match('#^/services/[^/]+/?$#', $path)) $groups['service'][] = $row;
+    elseif (str_starts_with($path, '/locations/')) $groups['location'][] = $row;
+    elseif (str_starts_with($path, '/industries/')) $groups['industry'][] = $row;
+    elseif (str_starts_with($path, '/blog/')) $groups['blog'][] = $row;
+    else $groups['other'][] = $row;
+}
+echo "range $from..$to rows=" . count($rows) . "\n";
+foreach ($groups as $g => $list) {
+    usort($list, fn($a, $b) => $b[2] <=> $a[2]);
+    $c = array_sum(array_column($list, 1)); $i = array_sum(array_column($list, 2));
+    echo "\n== $g: pages=" . count($list) . " clicks=$c impressions=$i\n";
+    foreach (array_slice($list, 0, in_array($g, ['programmatic','location','industry','service']) ? 80 : 10) as $x) {
+        echo str_pad($x[0], 60) . " c={$x[1]} i={$x[2]} pos={$x[3]}\n";
+    }
+}

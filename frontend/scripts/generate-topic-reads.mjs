@@ -16,6 +16,9 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const outFile = join(root, "lib", "generated", "topic-reads.json");
+const industryFile = join(root, "lib", "generated", "industry-reads.json");
+const industryTerms = JSON.parse(readFileSync(join(root, "lib", "industry-terms.json"), "utf8")).industries;
+const PER_INDUSTRY = 4;
 const rules = JSON.parse(readFileSync(join(root, "lib", "topic-rules.json"), "utf8")).rules;
 const backend = process.env.NEXT_PUBLIC_BACKEND_URL || "https://techgeekstudio.com";
 const PER_SERVICE = 6;
@@ -65,6 +68,26 @@ async function main() {
       published_at: post.published_at,
     });
   }
+
+  // Industry pages: posts whose title or keyword mentions the industry.
+  const byIndustry = {};
+  for (const post of posts) {
+    if (!post.slug || post.slug.startsWith("_") || !ownCanonical(post)) continue;
+    const text = ` ${`${post.title} ${post.target_keyword ?? ""}`.toLowerCase()} `;
+    for (const [industry, words] of Object.entries(industryTerms)) {
+      if (words.some((w) => text.includes(w))) {
+        (byIndustry[industry] ??= []).push({ title: post.title, href: `/blog/${post.slug}/`, summary: summary(post.excerpt), published_at: post.published_at });
+      }
+    }
+  }
+  const industries = {};
+  for (const [industry, list] of Object.entries(byIndustry)) {
+    industries[industry] = list
+      .sort((a, b) => String(b.published_at).localeCompare(String(a.published_at)))
+      .slice(0, PER_INDUSTRY)
+      .map(({ published_at, ...read }) => read);
+  }
+  writeFileSync(industryFile, `${JSON.stringify(industries, null, 2)}\n`);
 
   const result = {};
   for (const [service, list] of Object.entries(byService)) {

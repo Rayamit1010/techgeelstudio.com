@@ -1,4 +1,80 @@
 {
+  "google-ads": [
+    {
+      "title": "Google Ads Agency vs Doing It Yourself: The Real Trade-offs",
+      "href": "/blog/google-ads-agency-vs-doing-it-yourself-the-real-trade-offs-4gRM/",
+      "category": "Google Ads",
+      "summary": "If you’re reading this, you’ve probably already set aside a budget for Google Ads and are now stuck at the classic fork in the road: hire a Google…"
+    },
+    {
+      "title": "Search Ads 360 Vs Google Ads — Complete Guide 2026",
+      "href": "/blog/search-ads-360-vs-google-ads-complete-guide-2026-4Bu5/",
+      "category": "Google Ads",
+      "summary": "If you manage paid search campaigns at scale, you've hit this crossroads before. You're spending millions of rupees every month, managing hundr..."
+    },
+    {
+      "title": "How To Reduce Cost Per Lead Google Ads India — Complete Guide 2026",
+      "href": "/blog/how-to-reduce-cost-per-lead-google-ads-india-complete-guide-2026-u7Qj/",
+      "category": "Google Ads",
+      "summary": "How To Reduce Cost Per Lead Google Ads India is one of the most effective strategies for growing your business online in India..."
+    },
+    {
+      "title": "What Does Google Ads Management Cost In India — Complete Guide 2026",
+      "href": "/blog/what-does-google-ads-management-cost-in-india-complete-guide-2026-mwsc/",
+      "category": "Google Ads",
+      "summary": "What Does Google Ads Management Cost In India is one of the most effective strategies for growing your business online in Ind..."
+    },
+    {
+      "title": "Seo Vs Google Ads Which Is Better India — Complete Guide 2026",
+      "href": "/blog/seo-vs-google-ads-which-is-better-india-complete-guide-2026-BCTy/",
+      "category": "Google Ads",
+      "summary": "When it comes to digital marketing in India, the debate's always on: \"seo vs google ads which is better india\" - it's a question I get asked a lot,..."
+    },
+    {
+      "title": "Performance Marketing India — Complete Guide 2026",
+      "href": "/blog/performance-marketing-india-complete-guide-2026-gpHM/",
+      "category": "Google Ads",
+      "summary": "Performance marketing India is a booming industry, with brands like Flipkart and Ola investing heavily in it. It's not hard to see why - with over…"
+    }
+  ],
+  "seo": [
+    {
+      "title": "SEO Agency vs Freelancer: Which Is Right for Your Business?",
+      "href": "/blog/seo-agency-vs-freelancer-which-is-right-for-your-business-7Irw/",
+      "category": "SEO",
+      "summary": "When you sit down to boost your site’s visibility, the first fork in the road is often seo agency vs freelancer. Both promise higher rankings,…"
+    },
+    {
+      "title": "Search Console Performance Report Guide for Indian Businesses 2026",
+      "href": "/blog/search-console-performance-report-guide-for-indian-businesses-2026-Ihhv/",
+      "category": "SEO",
+      "summary": "Search Console Performance Report is one of the most effective strategies for growing your business online in India. Whether you're a sta..."
+    },
+    {
+      "title": "August Spam Update 2025: Essential Guide for Indian Businesses",
+      "href": "/blog/august-spam-update-2025-essential-guide-for-indian-businesses-GhrV/",
+      "category": "SEO",
+      "summary": "August Spam Update 2025 is one of the most effective strategies for growing your business online in India. Whether you're a startup in Bangalore or..."
+    },
+    {
+      "title": "Google Search Console Vs Google Analytics — Complete Guide 2026",
+      "href": "/blog/google-search-console-vs-google-analytics-complete-guide-2026-D1Qh/",
+      "category": "SEO",
+      "summary": "Google Search Console Vs Google Analytics is one of the most effective strategies for growing your business online in India. Whet..."
+    },
+    {
+      "title": "How To Choose Seo Agency India Small Business — Complete Guide 2026",
+      "href": "/blog/how-to-choose-seo-agency-india-small-business-complete-guide-2026-L2p1/",
+      "category": "SEO",
+      "summary": "How To Choose Seo Agency India Small Business is one of the most effective strategies for growing your business online in Ind..."
+    },
+    {
+      "title": "SEO India Timeline",
+      "href": "/blog/seo-india-timeline-wT6E/",
+      "category": "SEO",
+      "summary": "If you're wondering how long does SEO take to work in India, you're not alone. It's a question I get asked a lot, and the answer isn't always…"
+    }
+  ],
   "web-development": [
     {
       "title": "Website Development Cost in India: 2026 Breakdown by Website Type",
@@ -87,82 +163,6 @@
       "href": "/blog/react-native-app-development-company-in-india-complete-guide-2026-QqYq/",
       "category": "App development",
       "summary": "React Native App Development Company In India is one of the most effective strategies for growing your business online in Ind..."
-    }
-  ],
-  "seo": [
-    {
-      "title": "Search Console Performance Report Guide for Indian Businesses 2026",
-      "href": "/blog/search-console-performance-report-guide-for-indian-businesses-2026-Ihhv/",
-      "category": "SEO",
-      "summary": "Search Console Performance Report is one of the most effective strategies for growing your business online in India. Whether you're a sta..."
-    },
-    {
-      "title": "August Spam Update 2025: Essential Guide for Indian Businesses",
-      "href": "/blog/august-spam-update-2025-essential-guide-for-indian-businesses-GhrV/",
-      "category": "SEO",
-      "summary": "August Spam Update 2025 is one of the most effective strategies for growing your business online in India. Whether you're a startup in Bangalore or..."
-    },
-    {
-      "title": "Google Search Console Vs Google Analytics — Complete Guide 2026",
-      "href": "/blog/google-search-console-vs-google-analytics-complete-guide-2026-D1Qh/",
-      "category": "SEO",
-      "summary": "Google Search Console Vs Google Analytics is one of the most effective strategies for growing your business online in India. Whet..."
-    },
-    {
-      "title": "How To Choose Seo Agency India Small Business — Complete Guide 2026",
-      "href": "/blog/how-to-choose-seo-agency-india-small-business-complete-guide-2026-L2p1/",
-      "category": "SEO",
-      "summary": "How To Choose Seo Agency India Small Business is one of the most effective strategies for growing your business online in Ind..."
-    },
-    {
-      "title": "SEO India Timeline",
-      "href": "/blog/seo-india-timeline-wT6E/",
-      "category": "SEO",
-      "summary": "If you're wondering how long does SEO take to work in India, you're not alone. It's a question I get asked a lot, and the answer isn't always…"
-    },
-    {
-      "title": "Seo Services Delhi Ncr — Complete Guide 2026",
-      "href": "/blog/seo-services-delhi-ncr-complete-guide-2026-ZsHH/",
-      "category": "SEO",
-      "summary": "If you're looking to dominate the online landscape in India, particularly in the Delhi NCR region, you'll need top-notch SEO services Delhi NCR to…"
-    }
-  ],
-  "google-ads": [
-    {
-      "title": "Search Ads 360 Vs Google Ads — Complete Guide 2026",
-      "href": "/blog/search-ads-360-vs-google-ads-complete-guide-2026-4Bu5/",
-      "category": "Google Ads",
-      "summary": "If you manage paid search campaigns at scale, you've hit this crossroads before. You're spending millions of rupees every month, managing hundr..."
-    },
-    {
-      "title": "How To Reduce Cost Per Lead Google Ads India — Complete Guide 2026",
-      "href": "/blog/how-to-reduce-cost-per-lead-google-ads-india-complete-guide-2026-u7Qj/",
-      "category": "Google Ads",
-      "summary": "How To Reduce Cost Per Lead Google Ads India is one of the most effective strategies for growing your business online in India..."
-    },
-    {
-      "title": "What Does Google Ads Management Cost In India — Complete Guide 2026",
-      "href": "/blog/what-does-google-ads-management-cost-in-india-complete-guide-2026-mwsc/",
-      "category": "Google Ads",
-      "summary": "What Does Google Ads Management Cost In India is one of the most effective strategies for growing your business online in Ind..."
-    },
-    {
-      "title": "Seo Vs Google Ads Which Is Better India — Complete Guide 2026",
-      "href": "/blog/seo-vs-google-ads-which-is-better-india-complete-guide-2026-BCTy/",
-      "category": "Google Ads",
-      "summary": "When it comes to digital marketing in India, the debate's always on: \"seo vs google ads which is better india\" - it's a question I get asked a lot,..."
-    },
-    {
-      "title": "Performance Marketing India — Complete Guide 2026",
-      "href": "/blog/performance-marketing-india-complete-guide-2026-gpHM/",
-      "category": "Google Ads",
-      "summary": "Performance marketing India is a booming industry, with brands like Flipkart and Ola investing heavily in it. It's not hard to see why - with over…"
-    },
-    {
-      "title": "PPC Management Agency India",
-      "href": "/blog/ppc-management-agency-india-k1qZ/",
-      "category": "Google Ads",
-      "summary": "Looking for a reliable ppc management agency India can be a daunting task, especially with so many options available. You'll want to find an…"
     }
   ],
   "shopify": [
