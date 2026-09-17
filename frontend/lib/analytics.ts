@@ -148,6 +148,11 @@ export function trackAuditRequest(source: string) {
   fireLeadConversions();
 }
 
+/** Fire once per page view when someone starts using a calculator */
+export function trackCalculatorUse(calculator: string) {
+  track("calculator_use", { event_category: "Tool", event_label: calculator });
+}
+
 /** Fire when pricing page CTA is clicked */
 export function trackPricingCTA(plan: string) {
   track("pricing_cta_click", {

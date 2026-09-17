@@ -6,8 +6,8 @@ const SITE = "https://techgeekstudio.com";
 
 export const metadata: Metadata = {
   title: "Free Marketing Tools & Calculators",
-  description: "Free marketing tools from TechGeekStudio — SEO ROI calculator, cost-per-lead calculator, AI automation savings calculator, instant website audit, SEO checklist and PPC budget template. No signup.",
-  keywords: "free marketing tools, seo roi calculator, cost per lead calculator, ai savings calculator, free seo tools india",
+  description: "Free marketing tools from TechGeekStudio: marketing ROI, website cost, SEO ROI, cost-per-lead and AI savings calculators, audit scorecards, an instant website audit and more. No signup.",
+  keywords: "free marketing tools, marketing roi calculator, website cost calculator, seo roi calculator, cost per lead calculator, free seo tools india",
   alternates: { canonical: `${SITE}/tools` },
   openGraph: {
     type: "website",
@@ -38,6 +38,8 @@ const itemListSchema = {
     { "@type": "ListItem", "position": 7, "name": "PPC Budget Template", "url": `${SITE}/free-ppc-budget-template` },
     { "@type": "ListItem", "position": 8, "name": "Google Ads Audit Scorecard", "url": `${SITE}/free-google-ads-audit` },
     { "@type": "ListItem", "position": 9, "name": "Local SEO Audit Scorecard", "url": `${SITE}/free-local-seo-audit` },
+    { "@type": "ListItem", "position": 10, "name": "Marketing ROI Calculator", "url": `${SITE}/tools/marketing-roi-calculator` },
+    { "@type": "ListItem", "position": 11, "name": "Website Cost Calculator", "url": `${SITE}/tools/website-cost-calculator` },
   ],
 };
 

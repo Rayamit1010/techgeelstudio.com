@@ -1,11 +1,13 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { trackCalculatorUse } from "@/lib/analytics";
 
 const inr = (n: number) => "₹" + Math.round(n).toLocaleString("en-IN");
 const num = (n: number) => Math.round(n).toLocaleString("en-IN");
 
 export default function SeoRoiClient() {
+  const tracked = useRef(false);
   const [searches, setSearches] = useState(5000);   // monthly searches for target keywords
   const [ctr, setCtr] = useState(18);               // % click-through at target position
   const [convRate, setConvRate] = useState(3);      // % of visitors who become leads
@@ -46,7 +48,7 @@ export default function SeoRoiClient() {
 
       <section className="calc-section">
         <div className="container calc-grid">
-          <div className="calc-inputs">
+          <div className="calc-inputs" onInput={() => { if (!tracked.current) { tracked.current = true; trackCalculatorUse("seo_roi"); } }}>
             {fields.map((f) => (
               <label key={f.label} className="calc-field">
                 <span className="calc-field__label">{f.label}</span>
@@ -87,7 +89,7 @@ export default function SeoRoiClient() {
         <div className="container calc-explainer">
           <h2>How this SEO ROI calculator works</h2>
           <p>The model chains five conversion steps: <b>searches → clicks → leads → customers → revenue</b>. Monthly clicks are your target keywords&apos; search volume multiplied by the click-through rate you can expect at your target ranking. Those clicks convert to leads at your site&apos;s conversion rate, leads close into customers at your sales close rate, and each customer is worth your average customer value. ROI is <span className="mono">(revenue − SEO spend) ÷ SEO spend</span>.</p>
-          <p>Two honest caveats: SEO compounds over 3–9 months rather than switching on instantly, and click-through rate falls sharply below position 3. Use conservative inputs — a positive ROI on conservative numbers is the signal worth acting on. For real keyword volumes and ranking difficulty in your niche, request a free audit and we&apos;ll replace these estimates with your actual data.</p>
+          <p>Two honest caveats: SEO builds up over months rather than switching on instantly, and click-through rate falls sharply below position 3. Use conservative inputs — a positive ROI on conservative numbers is the signal worth acting on. For real keyword volumes and ranking difficulty in your niche, request a free audit and we&apos;ll replace these estimates with your actual data.</p>
         </div>
       </section>
     </main>

@@ -2,6 +2,8 @@
 import Link from "next/link";
 
 const tools = [
+  { href: "/tools/marketing-roi-calculator", icon: "💹", tag: "Calculator", title: "Marketing ROI Calculator", desc: "See the return, cost per customer and payback on a marketing budget, with agency fees counted.", accent: "#4338CA" },
+  { href: "/tools/website-cost-calculator", icon: "🧱", tag: "Calculator", title: "Website Cost Calculator", desc: "Scope your website, see what drives its cost and the yearly running costs, and get a quote.", accent: "#7C3AED" },
   { href: "/tools/seo-roi-calculator", icon: "📈", tag: "Calculator", title: "SEO ROI Calculator", desc: "Estimate the leads, customers and revenue organic search can return on your SEO spend.", accent: "#2563EB" },
   { href: "/tools/cost-per-lead-calculator", icon: "🎯", tag: "Calculator", title: "Cost Per Lead Calculator", desc: "Work out your CPL, cost per customer (CAC) and return on ad spend from any campaign.", accent: "#4338CA" },
   { href: "/tools/ai-agent-savings-calculator", icon: "🤖", tag: "Calculator", title: "AI Automation Savings Calculator", desc: "See the net savings, payback and ROI of automating repetitive work with an AI agent.", accent: "#7C3AED" },

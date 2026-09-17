@@ -1,12 +1,14 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { trackCalculatorUse } from "@/lib/analytics";
 
 const inr = (n: number) => "₹" + Math.round(n).toLocaleString("en-IN");
 const num = (n: number) => Math.round(n).toLocaleString("en-IN");
 const dec = (n: number) => (Math.round(n * 100) / 100).toLocaleString("en-IN");
 
 export default function CplClient() {
+  const tracked = useRef(false);
   const [spend, setSpend] = useState(60000);     // monthly ad spend ₹
   const [clicks, setClicks] = useState(2000);    // monthly clicks
   const [convRate, setConvRate] = useState(4);   // landing page conversion %
@@ -44,7 +46,7 @@ export default function CplClient() {
 
       <section className="calc-section">
         <div className="container calc-grid">
-          <div className="calc-inputs">
+          <div className="calc-inputs" onInput={() => { if (!tracked.current) { tracked.current = true; trackCalculatorUse("cost_per_lead"); } }}>
             {fields.map((f) => (
               <label key={f.label} className="calc-field">
                 <span className="calc-field__label">{f.label}</span>
@@ -76,8 +78,8 @@ export default function CplClient() {
               <div className="calc-stat"><span className="calc-stat__v">{dec(r.roas)}×</span><span className="calc-stat__l">ROAS</span></div>
             </div>
             <div className="calc-cta">
-              <p>Paying too much per lead? We routinely cut CPL with better targeting and landing pages.</p>
-              <Link href="/free-audit" className="btn btn-primary">Get a Free Ad Audit</Link>
+              <p>Paying too much per lead? Check your Google Ads account for the usual causes in three minutes.</p>
+              <Link href="/free-google-ads-audit/" className="btn btn-primary">Take the Google Ads Audit</Link>
             </div>
           </aside>
         </div>
@@ -85,7 +87,7 @@ export default function CplClient() {
         <div className="container calc-explainer">
           <h2>How cost per lead is calculated</h2>
           <p>Cost per lead is simply <span className="mono">total ad spend ÷ number of leads</span>. This tool works out the leads from your clicks and landing-page conversion rate, then extends the picture: leads close into customers at your close rate, giving <b>cost per customer (CAC)</b>, and each customer&apos;s value gives your <b>return on ad spend (ROAS)</b> and gross profit.</p>
-          <p>The two biggest levers on CPL are landing-page conversion rate and click quality — doubling conversion rate halves your cost per lead without spending a rupee more. If your CAC is higher than your customer value, the campaign loses money on the first sale and needs repeat purchases or better targeting to work. Want us to pressure-test your actual campaigns? Request a free audit.</p>
+          <p>The two biggest levers on CPL are landing-page conversion rate and click quality — doubling conversion rate halves your cost per lead without spending a rupee more. If your CAC is higher than your customer value, the campaign loses money on the first sale and needs repeat purchases or better targeting to work. To see where your own account may be losing money, take the free Google Ads audit scorecard.</p>
         </div>
       </section>
     </main>

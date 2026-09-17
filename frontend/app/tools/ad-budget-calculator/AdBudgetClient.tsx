@@ -1,11 +1,13 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { trackCalculatorUse } from "@/lib/analytics";
 
 const inr = (n: number) => "₹" + Math.round(n).toLocaleString("en-IN");
 const num = (n: number) => Math.round(n).toLocaleString("en-IN");
 
 export default function AdBudgetClient() {
+  const tracked = useRef(false);
   const [budget, setBudget] = useState(100000);   // total monthly ad budget ₹
   const [googleShare, setGoogleShare] = useState(60); // % to Google
   const [gCpc, setGCpc] = useState(35);           // Google CPC ₹
@@ -49,7 +51,7 @@ export default function AdBudgetClient() {
 
       <section className="calc-section">
         <div className="container calc-grid">
-          <div className="calc-inputs">
+          <div className="calc-inputs" onInput={() => { if (!tracked.current) { tracked.current = true; trackCalculatorUse("ad_budget"); } }}>
             {fields.map((f) => (
               <label key={f.label} className="calc-field">
                 <span className="calc-field__label">{f.label}</span>

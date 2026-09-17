@@ -10,7 +10,7 @@ import Link from "next/link";
  * engines require. NEXT_PUBLIC_HOSTINGER_REFERRAL_URL overrides it if the
  * referral code ever changes.
  */
-const REFERRAL_URL = process.env.NEXT_PUBLIC_HOSTINGER_REFERRAL_URL || "https://www.hostinger.com/in?REFERRALCODE=KQERAYAMIUQL";
+export const HOSTINGER_REFERRAL_URL = process.env.NEXT_PUBLIC_HOSTINGER_REFERRAL_URL || "https://www.hostinger.com/in?REFERRALCODE=KQERAYAMIUQL";
 
 type Variant = "brand-light" | "light";
 
@@ -18,7 +18,7 @@ export function HostingerPartnerBadge({ width = 160, variant = "brand-light" }: 
   const src = variant === "light" ? "/partners/hostinger-partner-badge-light.svg" : "/partners/hostinger-partner-badge.svg";
   return (
     <a
-      href={REFERRAL_URL}
+      href={HOSTINGER_REFERRAL_URL}
       target="_blank"
       rel="sponsored noopener noreferrer"
       className="hostinger-badge"

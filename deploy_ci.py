@@ -176,7 +176,8 @@ for root, dirs, files in os.walk(LOCAL_OUT):
         if (f.endswith('.html') or f.endswith('.xml') or f in ('robots.txt', 'llms.txt')
                 or f == '.htaccess' or f.endswith('.webmanifest')
                 or f.endswith('.png') or f.endswith('.jpg') or f.endswith('.svg')
-                or f.endswith('.pdf') or is_rsc_payload):
+                or f.endswith('.pdf') or is_rsc_payload
+                or (rel.startswith('research/') and f.endswith('.json'))):
             page_pairs.append((lp, rp))
 
 all_pairs = static_pairs + page_pairs

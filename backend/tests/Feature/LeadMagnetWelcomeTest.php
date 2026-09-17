@@ -86,6 +86,32 @@ Scorecard: 56/100",
         $this->assertStringNotContainsString('Download your checklist', $html);
     }
 
+    public function test_a_website_cost_calculator_quote_request_gets_its_own_welcome(): void
+    {
+        config(['services.turnstile.secret' => null]);
+
+        $this->postJson('/api/leads', [
+            'name' => 'Karan Mehta',
+            'email' => 'karan@bakery.example',
+            'goal' => 'New website',
+            'source_type' => 'website_cost_calculator',
+            'service_interest' => 'Website Design & Development',
+            'message' => "Website quote request from the website cost calculator.
+Website type: Online store
+Timeline: 1–3 months.",
+        ])->assertSuccessful();
+
+        $lead = Lead::firstOrFail();
+        $this->assertSame('website_cost_calculator', $lead->source_type);
+
+        $sent = $this->sentTo('karan@bakery.example');
+        $this->assertNotEmpty($sent, 'welcome email was not sent');
+        [$subject, $html] = $sent[0];
+        $this->assertStringContainsString('website quote request', $subject);
+        $this->assertStringContainsString('website-cost-calculator', $html);
+        $this->assertStringNotContainsString('Download your checklist', $html);
+    }
+
     public function test_the_seo_checklist_welcome_keeps_its_download_without_the_invented_statistic(): void
     {
         config(['services.turnstile.secret' => null]);

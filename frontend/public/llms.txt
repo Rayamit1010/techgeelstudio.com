@@ -37,7 +37,9 @@
 
 - [Free AI Website Audit Tool](https://techgeekstudio.com/free-website-audit/): Automated tool to analyze website SEO, site speed, mobile usability, and technical health in seconds.
 - [Free Website SEO Audit Request](https://techgeekstudio.com/free-audit/): Get a manual 24-hour in-depth review of website SEO, performance, and conversion bottlenecks.
-- [Free Marketing Tools & Calculators](https://techgeekstudio.com/tools/): Directory of free calculators for SEO ROI, Cost-Per-Lead, AI savings, and PPC ad budget splits.
+- [Free Marketing Tools & Calculators](https://techgeekstudio.com/tools/): Directory of free calculators (marketing ROI, website cost, SEO ROI, cost per lead, AI savings, ad budget split) and audit scorecards.
+- [Marketing ROI Calculator](https://techgeekstudio.com/tools/marketing-roi-calculator/): Return on investment, cost per customer, break-even customers and lifetime value, counting agency fees (with TechGeekStudio's published plan prices), ad spend and other costs
+- [Website Cost Calculator](https://techgeekstudio.com/tools/website-cost-calculator/): Scopes a website (type, platform, page designs, content, features) and lists cost drivers, applicable published prices and one-time vs recurring costs; full websites are quoted per project
 - [SEO ROI Calculator](https://techgeekstudio.com/tools/seo-roi-calculator/): Calculate estimated leads, customers, revenue, and ROI based on search volume and conversion rates.
 - [Cost Per Lead Calculator](https://techgeekstudio.com/tools/cost-per-lead-calculator/): Input ad budget, clicks, and conversion rates to determine CPL, CAC, and ROAS metrics.
 - [AI Automation Savings Calculator](https://techgeekstudio.com/tools/ai-agent-savings-calculator/): Estimate hours saved, payback period, and 1-year ROI from automating manual tasks with AI agents.
@@ -46,6 +48,9 @@
 - [Free Google Ads Audit Scorecard](https://techgeekstudio.com/free-google-ads-audit/): 16-question self-audit of tracking, targeting, search terms, landing pages and bidding, with a fix list
 - [Free Local SEO Audit Scorecard](https://techgeekstudio.com/free-local-seo-audit/): 16-question self-audit of a Google Business Profile, reviews, listings, website and tracking, with a fix list
 - [Free PPC Budget Calculator & Template](https://techgeekstudio.com/free-ppc-budget-template/): Downloadable budget planner to map out ad spend, CPC, conversion rates, and expected CPL.
+
+## Research
+- [SEO Basics on India's Most-Visited Business Websites (2026 Study)](https://techgeekstudio.com/research/website-seo-basics-india-2026/): on-page checks on the homepages of the top 1000 commercial .in domains in the Tranco list; 760 audited, 34.9% passed all five basics (title, meta description, one H1, viewport, canonical). Method, limits and aggregate data (CC BY 4.0) on the page.
 
 ## Guides
 

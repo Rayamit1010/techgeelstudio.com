@@ -23,6 +23,8 @@ const TOOLS = {
   ppcBudget: { label: "PPC Budget Calculator", href: "/free-ppc-budget-template/", desc: "Plan a Google and Meta budget and see expected leads." },
   costPerLead: { label: "Cost Per Lead Calculator", href: "/tools/cost-per-lead-calculator/", desc: "Work out what each lead and customer really costs." },
   adBudget: { label: "Ad Budget Split Calculator", href: "/tools/ad-budget-calculator/", desc: "Compare leads and cost per lead across Google and Meta." },
+  marketingRoi: { label: "Marketing ROI Calculator", href: "/tools/marketing-roi-calculator/", desc: "See whether a marketing budget pays for itself, fees included." },
+  websiteCost: { label: "Website Cost Calculator", href: "/tools/website-cost-calculator/", desc: "Scope a website and see what drives its cost." },
   seoRoi: { label: "SEO ROI Calculator", href: "/tools/seo-roi-calculator/", desc: "Estimate what organic search could return for your business." },
   localSeoAudit: { label: "Local SEO Audit Scorecard", href: "/free-local-seo-audit/", desc: "16 questions, an instant score and a fix list for your Google profile and listings." },
   websiteAudit: { label: "AI Website Audit", href: "/free-website-audit/", desc: "An instant check of your site's SEO, speed and technical health." },
@@ -146,7 +148,7 @@ export const INDUSTRY_EXTRAS: Record<string, IndustryExtras> = {
       from: "₹55,000/month",
       note: "Most SaaS growth work combines SEO and content with paid search and conversion optimisation, which the Growth plan covers (₹45,000/month billed annually). A one-time technical SEO audit is ₹12,000.",
     },
-    tools: [TOOLS.seoRoi, TOOLS.costPerLead, TOOLS.websiteAudit],
+    tools: [TOOLS.marketingRoi, TOOLS.seoRoi, TOOLS.costPerLead],
   },
 
   "local-businesses": {

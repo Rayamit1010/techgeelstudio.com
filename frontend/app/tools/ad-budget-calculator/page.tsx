@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import AdBudgetClient from "./AdBudgetClient";
 import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
+import CalcExtras from "@/components/tools/CalcExtras";
 
 const SITE = "https://techgeekstudio.com";
 
@@ -58,6 +59,7 @@ export default function AdBudgetPage() {
         { name: "Ad Budget Calculator", url: `${SITE}/tools/ad-budget-calculator` },
       ]} />
       <AdBudgetClient />
+      <CalcExtras current="/tools/ad-budget-calculator/" faqs={faqSchema.mainEntity} />
     </>
   );
 }

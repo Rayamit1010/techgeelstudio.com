@@ -1,12 +1,14 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { trackCalculatorUse } from "@/lib/analytics";
 
 const inr = (n: number) => "₹" + Math.round(n).toLocaleString("en-IN");
 const num = (n: number) => Math.round(n).toLocaleString("en-IN");
 const dec = (n: number) => (Math.round(n * 10) / 10).toLocaleString("en-IN");
 
 export default function AiSavingsClient() {
+  const tracked = useRef(false);
   const [staff, setStaff] = useState(3);          // FTEs on repetitive work
   const [salary, setSalary] = useState(35000);    // avg monthly salary ₹
   const [automatable, setAutomatable] = useState(60); // % of their tasks automatable
@@ -44,7 +46,7 @@ export default function AiSavingsClient() {
 
       <section className="calc-section">
         <div className="container calc-grid">
-          <div className="calc-inputs">
+          <div className="calc-inputs" onInput={() => { if (!tracked.current) { tracked.current = true; trackCalculatorUse("ai_savings"); } }}>
             {fields.map((f) => (
               <label key={f.label} className="calc-field">
                 <span className="calc-field__label">{f.label}</span>
@@ -83,7 +85,7 @@ export default function AiSavingsClient() {
         <div className="container calc-explainer">
           <h2>How the AI savings estimate works</h2>
           <p>The model values the <b>share of repetitive work AI can take over</b>, not whole salaries — AI augments people, it rarely replaces them outright. Automatable labour cost is <span className="mono">staff × salary × automatable %</span>. Net monthly saving subtracts the AI solution&apos;s running cost; payback divides the one-time build cost by that net saving; year-one ROI weighs a full year of savings against the build plus twelve months of running cost.</p>
-          <p>This is a planning estimate, not a quote — real automation potential depends on how structured your workflows and data are. The highest-return use cases we see are support ticket deflection, lead qualification, and cross-system reporting. Want a realistic scope and number for your operation? Talk to us about AI agents.</p>
+          <p>This is a planning estimate, not a quote — real automation potential depends on how structured your workflows and data are. Common starting points are support replies, lead qualification and cross-system reporting. Want a realistic scope and number for your operation? Talk to us about AI agents.</p>
         </div>
       </section>
     </main>

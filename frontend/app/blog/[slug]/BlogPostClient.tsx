@@ -5,6 +5,7 @@ import Image from "next/image";
 import { marked } from "marked";
 import DOMPurify from "isomorphic-dompurify";
 import CtaBanner from "@/components/sections/CtaBanner";
+import CalculatorPromo from "@/components/tools/CalculatorPromo";
 import { SERVICE_CTAS } from "@/lib/cta";
 import { serviceSlugForPost } from "@/lib/topics";
 import { useReadingProgress } from "@/hooks/useScrollAnimation";
@@ -806,6 +807,8 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
 
       {/* Related Posts */}
       <RelatedPosts posts={relatedPosts} color={color} />
+
+      <CalculatorPromo service={postServiceSlug ?? undefined} heading="Plan it with a free calculator" />
 
       <CtaBanner serviceSlug={postServiceSlug} />
 

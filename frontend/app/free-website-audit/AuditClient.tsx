@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import studyData from "@/lib/research/website-seo-basics-2026.json";
 import { getAttribution } from "@/lib/attribution";
 import TurnstileWidget from "@/components/common/TurnstileWidget";
 
@@ -141,6 +142,11 @@ export default function AuditClient() {
                 <span style={{ color: "#7C3AED" }}>✕ {report.counts.fail} critical</span>
               </div>
               <p className="aud-summary">{report.summary}</p>
+              <p className="aud-benchmark">
+                For comparison, the median homepage in our{" "}
+                <a href="/research/website-seo-basics-india-2026/">study of India&apos;s most-visited business websites</a>{" "}
+                scored {studyData.score_median}.
+              </p>
             </div>
           </div>
 
@@ -194,6 +200,8 @@ export default function AuditClient() {
       )}
 
       <style>{`
+        .aud-benchmark { font-size: 0.85rem; color: var(--color-text-secondary); margin: 0.5rem 0 0; }
+        .aud-benchmark a { color: #2563EB; }
         .aud-wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; color: var(--color-text-primary); }
         .aud-hero { text-align: center; padding: 1.5rem 0 1rem; }
         .aud-badge { display: inline-block; background: rgba(37,99,235,0.1); color: #2563EB; border: 1px solid rgba(37,99,235,0.25); border-radius: 100px; padding: 0.3rem 0.9rem; font-size: 0.78rem; font-weight: 700; margin-bottom: 1rem; }

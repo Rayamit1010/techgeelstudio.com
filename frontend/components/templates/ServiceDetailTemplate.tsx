@@ -9,12 +9,14 @@ import { SERVICE_TOPIC_ALIASES } from "@/lib/topics";
 import topicReads from "@/lib/generated/topic-reads.json";
 import { BOOKING_URL, BookCallLink } from "@/lib/booking";
 import type { FeaturedRead, ProofCard } from "@/lib/proof-data";
+import { PROG_CITY_NAMES, isConsolidatedPair } from "@/lib/prog-index";
+import CalculatorPromo from "@/components/tools/CalculatorPromo";
 
 // ─── Programmatic city cross-links ────────────────────────────────────────────
-// Services that have /services/[slug]/[city] programmatic pages, plus the 16
-// cities they cover. Kept as a small local constant so the heavy location-data
-// module isn't pulled into every service page's client bundle. Keep in sync with
-// lib/programmatic-data (PROG_SERVICES) and lib/location-data (CITIES).
+// Services that have /services/[slug]/[city] pages. The city list and the
+// consolidated pairs come from lib/prog-index (kept light so location-data isn't
+// pulled into every service page's client bundle). Keep in sync with
+// lib/programmatic-data (PROG_SERVICES).
 const PROG_SERVICE_NAMES: Record<string, string> = {
   "seo": "SEO",
   "ppc": "PPC",
@@ -25,16 +27,6 @@ const PROG_SERVICE_NAMES: Record<string, string> = {
   "app-development": "App Development",
   "graphic-design": "Graphic Design",
 };
-const PROG_CITIES: { slug: string; name: string }[] = [
-  { slug: "mumbai", name: "Mumbai" }, { slug: "delhi", name: "Delhi" },
-  { slug: "bangalore", name: "Bangalore" }, { slug: "hyderabad", name: "Hyderabad" },
-  { slug: "chennai", name: "Chennai" }, { slug: "pune", name: "Pune" },
-  { slug: "ahmedabad", name: "Ahmedabad" }, { slug: "kolkata", name: "Kolkata" },
-  { slug: "noida", name: "Noida" }, { slug: "dubai", name: "Dubai" },
-  { slug: "new-york", name: "New York" }, { slug: "toronto", name: "Toronto" },
-  { slug: "london", name: "London" }, { slug: "frankfurt", name: "Frankfurt" },
-  { slug: "singapore", name: "Singapore" }, { slug: "sydney", name: "Sydney" },
-];
 
 /** Internal-linking section: links a service page to its /services/[slug]/[city]
  *  variants (a second, keyword-relevant crawl path in addition to the /locations
@@ -47,6 +39,8 @@ function ServiceCities({ slug: slugProp }: { slug?: string }) {
   const slug = slugProp || fromPath;
   if (!slug || !PROG_SERVICE_NAMES[slug]) return null;
   const name = PROG_SERVICE_NAMES[slug];
+  const cities = Object.entries(PROG_CITY_NAMES).filter(([city]) => !isConsolidatedPair(slug, city));
+  if (cities.length === 0) return null;
   return (
     <section className="section-padding" style={{ background: "var(--color-bg-card)", borderTop: "1px solid var(--color-border)" }}>
       <div className="container">
@@ -54,14 +48,14 @@ function ServiceCities({ slug: slugProp }: { slug?: string }) {
           <span className="section-label">Local Coverage</span>
           <h2 style={{ fontSize: "clamp(1.4rem,3vw,2rem)", fontWeight: 800, margin: "0.75rem 0" }}>{name} Services by City</h2>
           <p style={{ color: "var(--color-text-secondary)", lineHeight: 1.7 }}>
-            We deliver {name} to businesses across India and key global hubs — explore a location near you.
+            We deliver {name} to businesses across India. Explore a city near you.
           </p>
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "0.6rem", justifyContent: "center", maxWidth: 940, margin: "0 auto" }}>
-          {PROG_CITIES.map((c) => (
+          {cities.map(([citySlug, cityName]) => (
             <Link
-              key={c.slug}
-              href={`/services/${slug}/${c.slug}/`}
+              key={citySlug}
+              href={`/services/${slug}/${citySlug}/`}
               style={{
                 display: "inline-block", padding: "0.5rem 1rem", borderRadius: 100,
                 border: "1px solid var(--color-border)", background: "var(--color-bg)",
@@ -69,7 +63,7 @@ function ServiceCities({ slug: slugProp }: { slug?: string }) {
                 fontSize: "0.85rem", fontWeight: 600,
               }}
             >
-              {name} in {c.name}
+              {name} in {cityName}
             </Link>
           ))}
         </div>
@@ -709,6 +703,8 @@ export default function ServiceDetailTemplate({
           ))}
         </div>
       </section>
+
+      <CalculatorPromo service={serviceKey} />
 
       <ServiceCities slug={slug} />
 
