@@ -115,6 +115,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/tools/cost-per-lead-calculator`, lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/tools/ai-agent-savings-calculator`, lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/tools/ad-budget-calculator`, lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/uk`, lastModified: new Date("2026-09-18"), changeFrequency: "monthly", priority: 0.85 },
+    { url: `${SITE_URL}/australia`, lastModified: new Date("2026-09-18"), changeFrequency: "monthly", priority: 0.85 },
     { url: `${SITE_URL}/research`, lastModified: new Date("2026-09-18"), changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE_URL}/research/website-seo-basics-india-2026`, lastModified: new Date("2026-09-18"), changeFrequency: "yearly", priority: 0.8 },
     { url: `${SITE_URL}/tools/marketing-roi-calculator`, lastModified: new Date("2026-09-17"), changeFrequency: "monthly", priority: 0.8 },

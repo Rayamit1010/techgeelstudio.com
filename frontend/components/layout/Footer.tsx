@@ -31,6 +31,8 @@ const quickLinks = [
   { href: "/blog", label: "Blog & Insights" },
   { href: "/guides", label: "Guides 📚" },
   { href: "/research", label: "Research 📊" },
+  { href: "/uk", label: "For UK Businesses 🇬🇧" },
+  { href: "/australia", label: "For Australian Businesses 🇦🇺" },
   { href: "/pricing", label: "Pricing" },
   { href: "/free-audit", label: "Free Website Audit 🎯" },
   { href: "/free-website-audit", label: "Instant Audit Tool ⚡" },

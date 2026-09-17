@@ -41,6 +41,13 @@ const locationGroups = [
   },
 ];
 
+// Countries we serve remotely from Delhi. Separate from the India city pages
+// because there is no office in these markets — see lib/markets.ts.
+const REMOTE_MARKETS = [
+  { href: "/uk", name: "United Kingdom", desc: "SEO, ads and websites for UK businesses" },
+  { href: "/australia", name: "Australia", desc: "SEO, ads and Shopify for Australian businesses" },
+];
+
 export default function LocationsPage() {
   return (
     <>
@@ -125,6 +132,37 @@ export default function LocationsPage() {
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="section-padding" style={{ borderTop: "1px solid var(--color-border)" }}>
+        <div className="container" style={{ maxWidth: 820 }}>
+          <span className="section-label">Outside India</span>
+          <h2 style={{ fontSize: "clamp(1.4rem,3vw,2rem)", fontWeight: 800, margin: "0.75rem 0 0.75rem" }}>
+            Working with us from abroad
+          </h2>
+          <p style={{ color: "var(--color-text-secondary)", lineHeight: 1.7, margin: "0 0 1.5rem", maxWidth: "62ch" }}>
+            We work with businesses outside India remotely, from our office in Delhi. These pages cover how the hours
+            overlap, data protection and who owns your accounts.
+          </p>
+          <div style={{ display: "grid", gap: "1rem", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}>
+            {REMOTE_MARKETS.map((m) => (
+              <Link
+                key={m.href}
+                href={m.href}
+                style={{
+                  display: "flex", flexDirection: "column", gap: "0.3rem",
+                  padding: "1.2rem 1.3rem", borderRadius: "var(--radius-lg)",
+                  border: "1px solid var(--color-border)", background: "var(--color-bg-card)",
+                  textDecoration: "none", color: "var(--color-text-primary)",
+                }}
+              >
+                <span style={{ fontWeight: 700 }}>{m.name}</span>
+                <span style={{ fontSize: "0.9rem", color: "var(--color-text-secondary)", lineHeight: 1.6 }}>{m.desc}</span>
+                <span style={{ fontSize: "0.85rem", color: "#2563EB", fontWeight: 600 }}>Open →</span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
