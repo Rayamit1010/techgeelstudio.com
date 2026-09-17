@@ -58,7 +58,7 @@ export default function PortfolioPreview() {
                 href={item.href}
                 target="_blank"
                 rel="noreferrer"
-                className="case-study-card"
+                className="case-study-card lift"
               >
                 <div
                   className="case-study-bg"

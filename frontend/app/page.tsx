@@ -121,14 +121,21 @@ export default async function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
       />
+      {/* Reading-progress rail: CSS scroll timeline, no listener. */}
+      <div className="tgs-progress" aria-hidden="true" />
+
       <HeroSection />
       <TrustedBySection />
       <ServicesGrid />
       {/* Pricing and proof sit directly under the services: they are the next two
           questions a buyer has, and burying them under our own argument cost us
           the visitors who only ever see the top of this page. */}
-      <PricingTeaser />
-      <PortfolioPreview />
+      <div className="aurora motion-rise">
+        <PricingTeaser />
+      </div>
+      <div className="motion-rise">
+        <PortfolioPreview />
+      </div>
       <WhyUsSection />
       {/* Mid-page CTA #1 — after Why Us, before stats — catches convinced early visitors */}
       <MidPageCta
@@ -138,8 +145,12 @@ export default async function HomePage() {
         primaryHref="/contact"
         waText="Hi Amit, I want to book a free strategy call."
       />
-      <StatsSection />
-      <ProcessSection />
+      <div className="motion-rise">
+        <StatsSection />
+      </div>
+      <div className="motion-rise">
+        <ProcessSection />
+      </div>
       {/* Mid-page CTA #2 — after portfolio, captures visitors who checked work */}
       <MidPageCta
         heading="Like What You See? Let's Do This for Your Business."

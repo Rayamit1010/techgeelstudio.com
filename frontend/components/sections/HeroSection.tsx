@@ -404,17 +404,17 @@ export default function HeroSection() {
                No star rating here: the business has no public reviews yet, and an
                unsourced ★★★★★ is exactly the kind of proof we removed elsewhere. */}
           <div className="hero__answers">
-            <Link href="/services" className="hero__answer">
+            <Link href="/services" className="hero__answer sheen">
               <span className="hero__answer-k">What we do</span>
               <span className="hero__answer-v">SEO, Google Ads, websites</span>
               <span className="hero__answer-n">and the tracking that ties them to leads</span>
             </Link>
-            <Link href="/pricing" className="hero__answer">
+            <Link href="/pricing" className="hero__answer sheen">
               <span className="hero__answer-k">What it costs</span>
               <span className="hero__answer-v">From ₹25,000/month</span>
               <span className="hero__answer-n">published plans, no lock-in</span>
             </Link>
-            <Link href="/portfolio" className="hero__answer">
+            <Link href="/portfolio" className="hero__answer sheen">
               <span className="hero__answer-k">What proof</span>
               <span className="hero__answer-v">20+ live client sites</span>
               <span className="hero__answer-n">open them and judge for yourself</span>

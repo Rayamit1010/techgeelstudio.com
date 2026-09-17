@@ -349,6 +349,127 @@ img {
   opacity: 1;
 }
 
+
+/* =============================================
+   SCROLL-DRIVEN MOTION (no JS, compositor-run)
+   Progressive enhancement: without animation-timeline support the page is
+   simply static, and every element's resting state is the visible one.
+   ============================================= */
+
+/* Reading-progress rail across the top of the page. */
+.tgs-progress {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 3px;
+  z-index: 200;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, #2563EB, #7C3AED 55%, #0AFF9D);
+  scale: 0 1;
+  pointer-events: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .tgs-progress {
+    /* Duration MUST be auto for a scroll timeline; the `animation` shorthand
+       would set it to 0s and the animation would never advance. */
+    animation-name: tgs-progress-grow;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(root block);
+  }
+
+  /* Sections drift up slightly as they enter — depth without displacement. */
+  .motion-rise {
+    animation-name: tgs-rise;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
+  }
+
+  /* Decorative layers move slower than the page behind their section. */
+  .motion-parallax {
+    animation-name: tgs-parallax;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: view();
+    animation-range: cover;
+  }
+
+  .motion-parallax--slow { --tgs-shift: 26px; }
+  .motion-parallax--fast { --tgs-shift: 64px; }
+}
+
+@keyframes tgs-progress-grow { to { scale: 1 1; } }
+
+@keyframes tgs-rise {
+  from { opacity: 0.35; transform: translate3d(0, 26px, 0); }
+  to   { opacity: 1;    transform: none; }
+}
+
+@keyframes tgs-parallax {
+  from { transform: translate3d(0, var(--tgs-shift, 40px), 0); }
+  to   { transform: translate3d(0, calc(var(--tgs-shift, 40px) * -1), 0); }
+}
+
+/* Slow colour drift behind the sections that carry the offer. */
+.aurora { position: relative; isolation: isolate; }
+.aurora::before {
+  content: "";
+  position: absolute;
+  inset: -20% -10%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(38% 46% at 18% 28%, rgba(37, 99, 235, 0.16), transparent 70%),
+    radial-gradient(34% 40% at 82% 22%, rgba(124, 58, 237, 0.14), transparent 70%),
+    radial-gradient(40% 38% at 62% 88%, rgba(10, 255, 157, 0.10), transparent 70%);
+  filter: blur(42px);
+  animation: tgs-aurora 26s ease-in-out infinite alternate;
+}
+
+@keyframes tgs-aurora {
+  from { transform: translate3d(-2%, -1%, 0) scale(1); }
+  to   { transform: translate3d(2%, 2%, 0) scale(1.08); }
+}
+
+/* Light sweeping across a card on hover. Pure CSS, no pointer tracking. */
+.sheen { position: relative; overflow: hidden; }
+.sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.42) 50%, transparent 62%);
+  transform: translateX(-120%);
+  transition: transform 0.75s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.sheen:hover::after,
+.sheen:focus-visible::after { transform: translateX(120%); }
+
+/* Cards lean very slightly toward the pointer's side of the page. */
+.lift {
+  transition: transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+  will-change: transform;
+}
+.lift:hover,
+.lift:focus-within {
+  transform: translateY(-6px) scale(1.012);
+  box-shadow: 0 18px 44px -24px rgba(15, 23, 42, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tgs-progress { display: none; }
+  .aurora::before { animation: none; }
+  .sheen::after { display: none; }
+  .lift:hover, .lift:focus-within { transform: none; }
+  .motion-rise, .motion-parallax { animation: none !important; }
+}
+
 /* =============================================
    REDUCED MOTION
    ============================================= */

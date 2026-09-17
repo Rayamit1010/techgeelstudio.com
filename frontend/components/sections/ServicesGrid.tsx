@@ -150,7 +150,7 @@ export default function ServicesGrid() {
         <div className="sg-grid">
           {services.map((s, i) => (
             <MagneticCard key={s.title} color={s.color} index={i}>
-              <Link href={s.href} className="sg-card">
+              <Link href={s.href} className="sg-card sheen lift">
                 {/* Number */}
                 <span className="sg-card-num" style={{ color: s.color }}>{s.num}</span>
 
