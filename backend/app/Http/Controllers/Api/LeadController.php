@@ -65,7 +65,7 @@ class LeadController extends Controller
         $data['source_page'] = substr($referer, 0, 500);
         // Unrecognised values fall back to 'contact_form', so a surface missing
         // from this list is not rejected — it is silently misattributed.
-        $data['source_type'] = in_array($request->input('source_type'), ['contact_form','chatbot','audit_form','free_audit','whatsapp','referral','landing_page','organic','seo_checklist','lead_magnet','ppc_budget_template','website_audit','exit_intent_popup','cta_banner','google_ads_audit'])
+        $data['source_type'] = in_array($request->input('source_type'), ['contact_form','chatbot','audit_form','free_audit','whatsapp','referral','landing_page','organic','seo_checklist','lead_magnet','ppc_budget_template','website_audit','exit_intent_popup','cta_banner','google_ads_audit','local_seo_audit'])
             ? $request->input('source_type')
             : 'contact_form';
         $data['status']      = 'new';
@@ -136,7 +136,7 @@ class LeadController extends Controller
         // Lead-magnet downloaders get an instant welcome email that re-delivers the asset.
         // We tag the lead so the generic LeadNurtureAgent doesn't also send a follow-up;
         // the FollowUpSequencerAgent still runs its D+1..D+30 drip on top of this.
-        if (in_array($lead->source_type, ['seo_checklist', 'lead_magnet', 'ppc_budget_template', 'google_ads_audit'], true)) {
+        if (in_array($lead->source_type, ['seo_checklist', 'lead_magnet', 'ppc_budget_template', 'google_ads_audit', 'local_seo_audit'], true)) {
             try {
                 $this->sendLeadMagnetWelcome($lead);
                 $lead->update([
@@ -256,6 +256,13 @@ class LeadController extends Controller
                 'button' => 'Revisit the scorecard',
                 'intro'  => 'We have your request and will reply within one business day to arrange read-only access to your account. You never need to share your password. Your scorecard is here if you want another look:',
                 'body'   => 'If you can, check that conversion tracking and location targeting are set up before we look. They affect every other number in the account.',
+            ],
+            'local_seo_audit' => [
+                'label'  => 'your local SEO review request',
+                'url'    => 'https://techgeekstudio.com/free-local-seo-audit',
+                'button' => 'Revisit the scorecard',
+                'intro'  => 'We have your request and will reply within one business day. We review your Google Business Profile, reviews, listings and website from the outside, so you never need to share a password. Your scorecard is here if you want another look:',
+                'body'   => 'Before we look, check that you can log in to your Google Business Profile and that your business name, address and phone number match on your website and main listings.',
             ],
         ];
         $asset = $assets[$lead->source_type] ?? [

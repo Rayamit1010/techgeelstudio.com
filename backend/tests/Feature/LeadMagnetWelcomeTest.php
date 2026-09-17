@@ -57,6 +57,35 @@ class LeadMagnetWelcomeTest extends TestCase
         $this->assertStringNotContainsString('15–20', $html);
     }
 
+    public function test_a_local_seo_audit_request_is_saved_with_its_source_and_gets_the_right_welcome(): void
+    {
+        config(['services.turnstile.secret' => null]);
+
+        $this->postJson('/api/leads', [
+            'name' => 'Meena Joshi',
+            'email' => 'clinic@dental.example',
+            'goal' => 'More leads',
+            'source_type' => 'local_seo_audit',
+            'service_interest' => 'Local SEO',
+            'message' => "Local SEO audit request from the self-audit scorecard.
+City or area: Noida Sector 62
+Scorecard: 56/100",
+        ])->assertSuccessful();
+
+        $lead = Lead::firstOrFail();
+        $this->assertSame('local_seo_audit', $lead->source_type);
+        $this->assertStringContainsString('[lead-magnet-welcome:', (string) $lead->notes);
+
+        $sent = $this->sentTo('clinic@dental.example');
+        $this->assertNotEmpty($sent, 'welcome email was not sent');
+        [$subject, $html] = $sent[0];
+        $this->assertStringContainsString('local SEO review request', $subject);
+        $this->assertStringContainsString('free-local-seo-audit', $html);
+        $this->assertStringContainsString('Google Business Profile', $html);
+        $this->assertStringNotContainsString('read-only access', $html);
+        $this->assertStringNotContainsString('Download your checklist', $html);
+    }
+
     public function test_the_seo_checklist_welcome_keeps_its_download_without_the_invented_statistic(): void
     {
         config(['services.turnstile.secret' => null]);

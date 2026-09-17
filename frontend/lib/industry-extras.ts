@@ -24,6 +24,7 @@ const TOOLS = {
   costPerLead: { label: "Cost Per Lead Calculator", href: "/tools/cost-per-lead-calculator/", desc: "Work out what each lead and customer really costs." },
   adBudget: { label: "Ad Budget Split Calculator", href: "/tools/ad-budget-calculator/", desc: "Compare leads and cost per lead across Google and Meta." },
   seoRoi: { label: "SEO ROI Calculator", href: "/tools/seo-roi-calculator/", desc: "Estimate what organic search could return for your business." },
+  localSeoAudit: { label: "Local SEO Audit Scorecard", href: "/free-local-seo-audit/", desc: "16 questions, an instant score and a fix list for your Google profile and listings." },
   websiteAudit: { label: "AI Website Audit", href: "/free-website-audit/", desc: "An instant check of your site's SEO, speed and technical health." },
 };
 
@@ -185,12 +186,12 @@ export const INDUSTRY_EXTRAS: Record<string, IndustryExtras> = {
       from: "₹25,000/month",
       note: "Starter covers SEO, Google Ads (up to ₹30K ad spend) and social media on 2 platforms, which suits most single-location businesses. Landing pages are ₹15,000 one-time; ad spend is paid to Google separately.",
     },
-    tools: [TOOLS.googleAdsAudit, TOOLS.costPerLead, TOOLS.websiteAudit],
+    tools: [TOOLS.localSeoAudit, TOOLS.googleAdsAudit, TOOLS.costPerLead],
   },
 
-  healthcare: { leadService: "Local SEO", ctaServiceSlug: "local-seo", ctaLabel: "Get Your Free Clinic Growth Plan", tools: [TOOLS.googleAdsAudit, TOOLS.websiteAudit] },
+  healthcare: { leadService: "Local SEO", ctaServiceSlug: "local-seo", ctaLabel: "Get Your Free Clinic Growth Plan", tools: [TOOLS.localSeoAudit, TOOLS.googleAdsAudit, TOOLS.websiteAudit] },
   education: { leadService: "Lead Generation", ctaServiceSlug: "lead-generation", ctaLabel: "Get Your Free Enrolment Growth Plan", tools: [TOOLS.googleAdsAudit, TOOLS.costPerLead] },
-  automotive: { leadService: "Local SEO", ctaServiceSlug: "local-seo", ctaLabel: "Get Your Free Local Growth Plan", tools: [TOOLS.googleAdsAudit, TOOLS.costPerLead] },
+  automotive: { leadService: "Local SEO", ctaServiceSlug: "local-seo", ctaLabel: "Get Your Free Local Growth Plan", tools: [TOOLS.localSeoAudit, TOOLS.googleAdsAudit, TOOLS.costPerLead] },
   hospitality: { leadService: "SEO", ctaServiceSlug: "seo", ctaLabel: "Get Your Free Direct Booking Review", tools: [TOOLS.websiteAudit, TOOLS.adBudget] },
   manufacturing: { leadService: "Lead Generation", ctaServiceSlug: "lead-generation", ctaLabel: "Get Your Free B2B Lead Plan", tools: [TOOLS.seoRoi, TOOLS.websiteAudit] },
 };

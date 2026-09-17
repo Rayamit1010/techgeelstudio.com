@@ -37,6 +37,7 @@ const itemListSchema = {
     { "@type": "ListItem", "position": 6, "name": "50-Point SEO Checklist", "url": `${SITE}/free-seo-checklist` },
     { "@type": "ListItem", "position": 7, "name": "PPC Budget Template", "url": `${SITE}/free-ppc-budget-template` },
     { "@type": "ListItem", "position": 8, "name": "Google Ads Audit Scorecard", "url": `${SITE}/free-google-ads-audit` },
+    { "@type": "ListItem", "position": 9, "name": "Local SEO Audit Scorecard", "url": `${SITE}/free-local-seo-audit` },
   ],
 };
 

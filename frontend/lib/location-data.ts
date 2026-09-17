@@ -23,6 +23,12 @@ export interface CityData {
   commercialHubs?: string[];
   faqs?: { question: string; answer: string }[];
   relatedLinks?: { label: string; href: string }[];
+  /** Where clients can meet us. Only set where it is true. */
+  officeNote?: string;
+  /** Real client sites in or near this city, from /portfolio/. */
+  localProof?: { name: string; href: string; note: string }[];
+  /** Hub page only: no service × city pages are generated for this city. */
+  hubOnly?: boolean;
 }
 
 const CITIES: Record<string, CityData> = {
@@ -44,7 +50,7 @@ const CITIES: Record<string, CityData> = {
     heroSubline:
       "AI-assisted SEO, PPC, social media, and web design support for Mumbai brands.",
     marketInsight:
-      "Mumbai is India's financial capital with over 800,000 registered businesses. The digital ad spend in Mumbai grew 42% in 2024, making it the highest-spend city in India.",
+      "Mumbai is India's financial and media capital, so search and ad auctions for finance, real estate, retail and professional services are among the most contested in the country. Neighbourhood intent matters too: buyers in Andheri, Powai or Navi Mumbai often search differently from buyers in South Mumbai.",
     whyUs:
       "From Bandra startups to BKC teams, we build practical search, paid media, and conversion systems around Mumbai's competitive demand patterns.",
     stats: [
@@ -132,9 +138,17 @@ const CITIES: Record<string, CityData> = {
     heroSubline:
       "A Delhi-based, AI-powered digital marketing studio for businesses across Delhi NCR — SEO, Google Ads, websites and lead tracking from a team in your own city.",
     marketInsight:
-      "Delhi-NCR is India's largest business hub with 1.2M+ registered businesses. It accounts for 28% of India's total digital advertising spend.",
+      "Delhi NCR is one of India's largest and most varied business markets, from government suppliers and education to healthcare, retail and professional services. Buyers in Delhi, Noida and Gurugram search and convert differently, so one page or one campaign rarely serves the whole region well.",
     whyUs:
-      "From Connaught Place to Cyber City Gurugram — we've helped Delhi brands rank higher, convert more, and scale faster with AI-driven strategies.",
+      "Delhi NCR is our home market. We work from East Delhi, build search, paid media and lead-tracking systems for NCR businesses, and meet clients in person when a project needs it.",
+    officeNote:
+      "Our office is at E-23, Harijan Basti, Delhi 110096, in East Delhi near the Noida border. Clients across Delhi NCR can meet us in person by appointment; clients elsewhere work with us remotely on the same process.",
+    localProof: [
+      { name: "ROF Gurugram", href: "https://rofgurugram.in", note: "Search-ready project site for a Gurugram real estate group" },
+      { name: "M3M The Line", href: "https://m3m-theline.in", note: "Website for a commercial project in Sector 72, Gurugram" },
+      { name: "Ganga Developers", href: "https://gangadevelopers.in", note: "Website for a Gurugram residential developer" },
+      { name: "AutoNexus", href: "https://autonexus.in", note: "Website for a car detailing and PPF studio in Gurugram" },
+    ],
     stats: [
       { value: "Local", label: "Home Base" },
       { value: "SEO", label: "Search Demand" },
@@ -196,11 +210,25 @@ const CITIES: Record<string, CityData> = {
         question: "Can you help with both lead generation and brand positioning?",
         answer: "Yes. For Delhi brands, we often run performance campaigns and authority-building content in parallel so the business can generate leads now while improving long-term brand trust.",
       },
+      {
+        question: "Where is your office, and can we meet in person?",
+        answer: "We're at E-23, Harijan Basti, Delhi 110096, in East Delhi near the Noida border. Clients anywhere in Delhi NCR can meet us in person by appointment. Call or WhatsApp +91 93542 23369 to arrange a time.",
+      },
+      {
+        question: "How much does digital marketing cost for a Delhi business?",
+        answer: "Our monthly plans start at ₹25,000 for Starter, ₹55,000 for Growth and ₹1,20,000 for Scale, with lower monthly rates when billed annually. Ad spend is paid directly to Google or Meta and is separate from our fee. The pricing page has the details of each plan.",
+      },
+      {
+        question: "Can you help my Delhi shop, clinic or service business show up on Google Maps?",
+        answer: "Yes. Local SEO covers your Google Business Profile, reviews, listings and website. Start with our free local SEO audit scorecard to see where the gaps are, and ask us for a free review of your local presence.",
+      },
     ],
     relatedLinks: [
-      { label: "SEO strategy for D2C brands in India", href: "/blog/seo-agency-for-d2c-brands-india-guide" },
-      { label: "Explore our SEO services", href: "/services/seo" },
-      { label: "View pricing options", href: "/pricing" },
+      { label: "Take the free local SEO audit", href: "/free-local-seo-audit/" },
+      { label: "Local SEO services", href: "/services/local-seo/" },
+      { label: "Digital marketing in Noida", href: "/locations/noida/" },
+      { label: "Digital marketing in Gurugram", href: "/locations/gurugram/" },
+      { label: "View pricing options", href: "/pricing/" },
     ],
   },
   bangalore: {
@@ -220,7 +248,7 @@ const CITIES: Record<string, CityData> = {
     heroSubline:
       "India's Silicon Valley deserves the best digital marketing. We power growth for Bangalore startups, SaaS companies, and tech enterprises.",
     marketInsight:
-      "Bangalore hosts 12,000+ tech startups and 400+ global MNCs. Digital marketing spend in Bangalore grew 55% in 2024, driven by SaaS and fintech.",
+      "Bengaluru is India's biggest startup and technology market, so SaaS, fintech and IT services brands compete for the same buyers and the same keywords. Content that shows real expertise and a clear point of view usually does better here than generic service pages.",
     whyUs:
       "From Koramangala startups to Whitefield enterprises — we understand Bangalore's tech-first audience and engineer growth with data and AI.",
     stats: [
@@ -308,7 +336,7 @@ const CITIES: Record<string, CityData> = {
     heroSubline:
       "AI-assisted digital marketing support for Hyderabad startups, service businesses, and local brands.",
     marketInsight:
-      "Hyderabad's IT sector generated $22B+ in exports in 2024. The city is rapidly becoming India's second Silicon Valley with 5,000+ tech companies.",
+      "Hyderabad combines a large IT and global capability centre base with strong pharma, life sciences and real estate sectors. B2B buyers here research carefully, so technical depth, evidence of past work and fast, credible websites carry real weight.",
     whyUs:
       "We help Hyderabad businesses improve search visibility, paid-media efficiency, social content systems, and lead tracking.",
     stats: [
@@ -396,7 +424,7 @@ const CITIES: Record<string, CityData> = {
     heroSubline:
       "Chennai's trusted AI-powered digital marketing partner for manufacturing, auto, IT, and healthcare brands.",
     marketInsight:
-      "Chennai is India's automobile capital and a major IT hub with 40% of India's automobile industry. Digital marketing ROI in Chennai is among the highest in South India.",
+      "Chennai is a major centre for automotive manufacturing, IT services and healthcare, and many buyers search in both English and Tamil. Industrial and B2B brands here often win with detailed product and application content rather than broad awareness campaigns.",
     whyUs:
       "From Anna Nagar to OMR tech corridor — we deliver measurable growth for Chennai's diverse industrial and digital economy.",
     stats: [
@@ -484,7 +512,7 @@ const CITIES: Record<string, CityData> = {
     heroSubline:
       "AI-assisted digital marketing support for Pune startups, SaaS companies, education brands, and manufacturing firms.",
     marketInsight:
-      "Pune is India's fastest-growing tier-1 city with 8,000+ startups. The education sector alone spends ₹200Cr+ annually on digital marketing.",
+      "Pune mixes IT, automotive and manufacturing with a large education sector and an active startup scene. Education and B2B brands compete hard during admission and enquiry seasons, which makes campaign timing and landing-page quality especially important.",
     whyUs:
       "From Hinjewadi IT parks to FC Road restaurants, we support Pune businesses with practical search, paid media, content, and conversion systems.",
     stats: [
@@ -572,7 +600,7 @@ const CITIES: Record<string, CityData> = {
     heroSubline:
       "Digital marketing support for Gujarat textile, diamond, pharma, and B2B brands going digital.",
     marketInsight:
-      "Ahmedabad's GDP crossed $68B in 2024. The city's textile, diamond, and chemical industries are rapidly adopting digital marketing to reach global buyers.",
+      "Ahmedabad is Gujarat's commercial centre, with strong textile, chemical, pharma and trading businesses, many of them family-run and selling across India and abroad. Export-focused brands benefit from search and content that work for international buyers as well as local ones.",
     whyUs:
       "We understand Ahmedabad's business culture — relationship-first, ROI-focused, and results-driven. That's exactly how we market.",
     stats: [
@@ -660,7 +688,7 @@ const CITIES: Record<string, CityData> = {
     heroSubline:
       "Kolkata's rising AI-powered digital marketing agency. Helping Bengal's jute, tea, IT, and retail brands conquer digital.",
     marketInsight:
-      "Kolkata's IT sector employs 500,000+ professionals. The city's e-commerce adoption grew 65% in 2024, creating massive digital marketing opportunities.",
+      "Kolkata is eastern India's main commercial hub, with established trading, manufacturing, education and healthcare businesses and a growing IT sector. Bengali and English search both matter, and many categories are less crowded online than in Mumbai or Bengaluru.",
     whyUs:
       "From Park Street startups to Salt Lake IT companies, we support Kolkata brands with practical SEO, content, ads, and reporting systems.",
     stats: [
@@ -749,9 +777,17 @@ const CITIES: Record<string, CityData> = {
     heroSubline:
       "Noida's AI-powered digital marketing partner. Helping IT companies, startups, and D2C brands dominate search, paid, and social in NCR's fastest-growing tech corridor.",
     marketInsight:
-      "Noida hosts 2,000+ IT and ITeS companies including HCL, TCS, Samsung, and Paytm, making it India's second-largest IT hub after Bengaluru. Digital ad spend in Noida–Greater Noida has grown 58% since 2022 as the startup ecosystem matures alongside enterprise demand.",
+      "Noida and Greater Noida combine IT parks, electronics and manufacturing units, large real estate projects and a growing startup base, alongside residential sectors that search for everyday local services. Many Noida businesses compete with Delhi-branded results, so Noida-specific pages and profiles matter.",
     whyUs:
-      "From Sector 62's IT parks to Greater Noida's new commercial zones, we build search-first digital strategies tuned to Noida's tech-savvy buyers and aggressive competitive landscape.",
+      "Our office in East Delhi is a short drive from Noida, so Noida is part of our home market. From Sector 62's IT parks to Greater Noida's new commercial zones, we build search-first strategies for Noida's tech-savvy buyers.",
+    officeNote:
+      "We work from East Delhi, near the Noida border and a short drive from Sector 18 and Sector 62, so Noida clients can meet us in person by appointment.",
+    localProof: [
+      { name: "ROF Gurugram", href: "https://rofgurugram.in", note: "Search-ready project site for a Gurugram real estate group" },
+      { name: "M3M The Line", href: "https://m3m-theline.in", note: "Website for a commercial project in Sector 72, Gurugram" },
+      { name: "Ganga Developers", href: "https://gangadevelopers.in", note: "Website for a Gurugram residential developer" },
+      { name: "AutoNexus", href: "https://autonexus.in", note: "Website for a car detailing and PPF studio in Gurugram" },
+    ],
     stats: [
       { value: "IT", label: "Market Context" },
       { value: "SEO", label: "Search Demand" },
@@ -770,7 +806,7 @@ const CITIES: Record<string, CityData> = {
     localChallenges: [
       {
         title: "Standing out in a saturated IT market",
-        description: "Noida has one of India's highest concentrations of IT services companies. Generic positioning and templated websites produce near-zero differentiation. We build content strategies that highlight unique delivery models, client outcomes, and tech specializations — making Noida IT brands visible and credible to national and global buyers.",
+        description: "Noida has a dense cluster of IT services companies. Generic positioning and templated websites produce near-zero differentiation. We build content strategies that highlight unique delivery models, client outcomes, and tech specializations — making Noida IT brands visible and credible to national and global buyers.",
       },
       {
         title: "Delhi overshadowing Noida search presence",
@@ -778,7 +814,7 @@ const CITIES: Record<string, CityData> = {
       },
       {
         title: "Long B2B decision cycles in enterprise IT",
-        description: "Enterprise procurement in Noida's IT sector involves multiple stakeholders and 3–6 month sales cycles. We build content and remarketing workflows that keep your brand present throughout the evaluation window — so when the decision is made, you're the recognized choice.",
+        description: "Enterprise procurement in Noida's IT sector involves multiple stakeholders and long sales cycles. We build content and remarketing workflows that keep your brand present throughout the evaluation window — so when the decision is made, you're the recognized choice.",
       },
     ],
     growthMoves: [
@@ -803,7 +839,7 @@ const CITIES: Record<string, CityData> = {
       },
       {
         question: "How competitive is SEO for digital marketing terms in Noida?",
-        answer: "Moderately competitive — fewer entrenched players than Delhi or Bengaluru, which means a well-structured SEO campaign can achieve first-page rankings for key terms within 3–5 months. We target both Noida-specific long-tails and broader NCR terms to maximize coverage.",
+        answer: "It depends on the term. Searches that name Noida or a specific sector are usually less contested than Delhi-wide or national terms, so they are often where a well-structured campaign makes progress first. We target both Noida-specific long-tail searches and broader NCR terms, and report on what is moving each month.",
       },
       {
         question: "What works best for Noida IT companies trying to win national clients?",
@@ -813,12 +849,127 @@ const CITIES: Record<string, CityData> = {
         question: "Can you help a Noida startup with both growth marketing and brand building?",
         answer: "Yes. Many Noida startups need both immediate lead generation and longer-term brand recognition. We typically structure an engagement with performance campaigns running in parallel with content and SEO so the business generates revenue now while building compounding organic authority.",
       },
+      {
+        question: "Can we meet you in person in Noida?",
+        answer: "Yes. Our office is in East Delhi, near the Noida border, so meetings in Noida or at our office are easy to arrange. Call or WhatsApp +91 93542 23369 to set a time.",
+      },
+      {
+        question: "How much does digital marketing cost for a Noida business?",
+        answer: "Our monthly plans start at ₹25,000 for Starter, ₹55,000 for Growth and ₹1,20,000 for Scale, with lower monthly rates when billed annually. Ad spend is paid directly to Google or Meta and is separate from our fee. The pricing page has the details of each plan.",
+      },
     ],
     relatedLinks: [
-      { label: "Digital marketing for Delhi NCR", href: "/locations/delhi" },
-      { label: "SEO services overview", href: "/services/seo" },
-      { label: "AI agent development", href: "/services/ai-agents" },
-      { label: "View our pricing", href: "/pricing" },
+      { label: "Take the free local SEO audit", href: "/free-local-seo-audit/" },
+      { label: "Digital marketing in Delhi", href: "/locations/delhi/" },
+      { label: "Digital marketing in Gurugram", href: "/locations/gurugram/" },
+      { label: "AI agent development", href: "/services/ai-agents/" },
+      { label: "View our pricing", href: "/pricing/" },
+    ],
+  },
+
+  gurugram: {
+    slug: "gurugram",
+    name: "Gurugram",
+    country: "India",
+    countryCode: "IN",
+    region: "india",
+    regionLabel: "India",
+    lat: "28.4595",
+    lng: "77.0266",
+    population: "NCR",
+    currency: "INR",
+    language: "English, Hindi",
+    timezone: "IST (UTC+5:30)",
+    hubOnly: true,
+    heroHeadline: "Digital Marketing Agency in Gurugram",
+    heroSubline:
+      "SEO, Google Ads, websites and lead tracking for Gurugram businesses, from a Delhi NCR team that has built sites for Gurugram developers and service brands.",
+    marketInsight:
+      "Gurugram is NCR's corporate centre, home to many multinational offices, consulting firms and startups, and one of India's most active real estate markets. Property, automotive and premium service brands compete for the same buyers, so both paid search costs and the quality of landing pages matter.",
+    whyUs:
+      "We've designed and built websites for Gurugram real estate developers and service businesses, and we work from East Delhi, so a meeting in Gurugram is a normal part of a project rather than a special trip.",
+    officeNote:
+      "We work from East Delhi and meet Gurugram clients in person when a project needs it. Day-to-day work runs on shared reports, calls and WhatsApp, the same way it does for our clients elsewhere.",
+    localProof: [
+      { name: "Ganga Developers", href: "https://gangadevelopers.in", note: "Website for a Gurugram residential developer" },
+      { name: "ROF Gurugram", href: "https://rofgurugram.in", note: "Search-ready project site for a Gurugram real estate group" },
+      { name: "M3M Antalya Hills", href: "https://m3mantalyahills.in", note: "Project website for a Gurugram villa and apartment development" },
+      { name: "M3M The Line", href: "https://m3m-theline.in", note: "Website for a commercial project in Sector 72" },
+      { name: "Smartworld Developers", href: "https://smartworld-developers.in", note: "Brand site for projects across Gurugram sectors" },
+      { name: "AutoNexus", href: "https://autonexus.in", note: "Website for a car detailing and PPF studio" },
+    ],
+    stats: [
+      { value: "NCR", label: "Home Region" },
+      { value: "SEO", label: "Search Demand" },
+      { value: "PPC", label: "Paid Media" },
+      { value: "CRO", label: "Lead Flow" },
+    ],
+    services: [
+      { icon: "🏙️", name: "Real Estate Marketing Gurugram", desc: "Project websites, launch landing pages and Google Ads built around specific sectors, budgets and buyer questions." },
+      { icon: "🔍", name: "Gurugram SEO Services", desc: "Service and location pages, technical fixes and content for searches that name Gurugram, its sectors and nearby areas." },
+      { icon: "📣", name: "Google Ads Gurugram", desc: "Search and Performance Max campaigns with tight location targeting, call tracking and regular search-term reviews." },
+      { icon: "📍", name: "Local SEO Gurugram", desc: "Google Business Profile setup, reviews routine and consistent listings for clinics, studios and service businesses." },
+      { icon: "🌐", name: "Web Design Gurugram", desc: "Fast, mobile-first websites with clear enquiry paths, built for teams that need to update them without a developer." },
+      { icon: "📊", name: "Lead Tracking & CRM", desc: "Forms, calls and WhatsApp enquiries tracked to their source and routed to your team, so every lead gets a reply." },
+    ],
+    industries: ["Real Estate", "Automotive", "Consulting & Professional Services", "SaaS & Startups", "Healthcare & Clinics", "Hospitality", "Retail & D2C"],
+    localChallenges: [
+      {
+        title: "Expensive, crowded real estate searches",
+        description: "Project and builder searches in Gurugram attract portals, channel partners and developers at once. We focus on project-specific pages, sector-level searches and landing pages that answer pricing, possession and location questions, so paid clicks have somewhere useful to land.",
+      },
+      {
+        title: "Lead quality, not just lead volume",
+        description: "Cheap lead forms bring in people who never pick up the phone. We add qualifying questions, call tracking and quick follow-up so your sales team spends time on buyers who are ready to talk.",
+      },
+      {
+        title: "Delhi and portal results crowding out local brands",
+        description: "Many Gurugram searches show Delhi agencies, listing portals and directories first. Gurugram-specific pages, a complete Business Profile and consistent listings help a local business show up for the searches that name its area.",
+      },
+    ],
+    growthMoves: [
+      {
+        title: "Sector and project landing pages",
+        description: "Separate pages for key sectors, projects or service areas, such as Golf Course Extension Road or Sohna Road, with details a buyer actually checks before calling.",
+      },
+      {
+        title: "Tracked calls and WhatsApp enquiries",
+        description: "Every call and WhatsApp click is recorded against the campaign or page that produced it, so budget moves toward what brings real conversations.",
+      },
+      {
+        title: "Local profile and reviews routine",
+        description: "For clinics, studios and service businesses, a complete Google Business Profile and a steady routine for asking customers for reviews.",
+      },
+    ],
+    commercialHubs: ["Cyber City", "Golf Course Road", "Golf Course Extension Road", "Sohna Road", "Udyog Vihar", "Dwarka Expressway"],
+    faqs: [
+      {
+        question: "Have you worked with Gurugram businesses before?",
+        answer: "Yes. We've designed and built websites for Gurugram real estate developers and projects, including Ganga Developers, ROF Gurugram, M3M Antalya Hills, M3M The Line and Smartworld Developers, and for AutoNexus, a car detailing studio. You can open the live sites from this page or our portfolio.",
+      },
+      {
+        question: "Can we meet you in Gurugram?",
+        answer: "Yes. We work from East Delhi and meet Gurugram clients in person when a project needs it, for example at kickoff or for a strategy review. Everyday work runs on calls, shared reports and WhatsApp.",
+      },
+      {
+        question: "Do you run Google Ads for real estate projects in Gurugram?",
+        answer: "Yes. We build project landing pages, set up conversion and call tracking, target the right locations and review search terms regularly so budget isn't spent on job seekers, rental searches or portal traffic you don't want.",
+      },
+      {
+        question: "How much does digital marketing cost for a Gurugram business?",
+        answer: "Our monthly plans start at ₹25,000 for Starter, ₹55,000 for Growth and ₹1,20,000 for Scale, with lower monthly rates when billed annually. Ad spend is paid directly to Google or Meta and is separate from our fee. The pricing page has the details of each plan.",
+      },
+      {
+        question: "Can you help a Gurugram clinic or service business show up on Google Maps?",
+        answer: "Yes. Local SEO covers your Google Business Profile, reviews, listings and website. You can start with our free local SEO audit scorecard to see where the gaps are, and ask us for a free review.",
+      },
+    ],
+    relatedLinks: [
+      { label: "Take the free local SEO audit", href: "/free-local-seo-audit/" },
+      { label: "Digital marketing for real estate", href: "/industries/real-estate/" },
+      { label: "Digital marketing in Delhi", href: "/locations/delhi/" },
+      { label: "Digital marketing in Noida", href: "/locations/noida/" },
+      { label: "View pricing options", href: "/pricing/" },
     ],
   },
 

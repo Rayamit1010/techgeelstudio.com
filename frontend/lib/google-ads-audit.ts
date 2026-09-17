@@ -8,20 +8,9 @@
  * The score is a guide to where to look first, not a measurement of the account.
  */
 
-export type Answer = "yes" | "unsure" | "no";
+import type { AuditSection, Band } from "@/lib/audit-scorecard";
 
-export interface AuditCheck {
-  id: string;
-  question: string;
-  why: string;
-  fix: string;
-  weight: 1 | 2 | 3;
-}
-
-export interface AuditSection {
-  title: string;
-  checks: AuditCheck[];
-}
+export type { Answer, AuditCheck, AuditSection } from "@/lib/audit-scorecard";
 
 export const AUDIT_SECTIONS: AuditSection[] = [
   {
@@ -163,43 +152,7 @@ export const AUDIT_SECTIONS: AuditSection[] = [
   },
 ];
 
-export const ALL_CHECKS: AuditCheck[] = AUDIT_SECTIONS.flatMap((s) => s.checks);
-
-const POINTS: Record<Answer, number> = { yes: 1, unsure: 0.5, no: 0 };
-
-export interface AuditResult {
-  answered: number;
-  total: number;
-  score: number; // 0-100 across answered checks
-  band: "attention" | "gains" | "solid";
-  fixes: AuditCheck[]; // "no" first, then "unsure", heaviest first
-}
-
-export function scoreAudit(answers: Record<string, Answer | undefined>): AuditResult {
-  let got = 0;
-  let possible = 0;
-  const no: AuditCheck[] = [];
-  const unsure: AuditCheck[] = [];
-  for (const check of ALL_CHECKS) {
-    const a = answers[check.id];
-    if (!a) continue;
-    possible += check.weight;
-    got += check.weight * POINTS[a];
-    if (a === "no") no.push(check);
-    if (a === "unsure") unsure.push(check);
-  }
-  const byWeight = (x: AuditCheck, y: AuditCheck) => y.weight - x.weight;
-  const score = possible ? Math.round((got / possible) * 100) : 0;
-  return {
-    answered: Object.values(answers).filter(Boolean).length,
-    total: ALL_CHECKS.length,
-    score,
-    band: score >= 80 ? "solid" : score >= 50 ? "gains" : "attention",
-    fixes: [...no.sort(byWeight), ...unsure.sort(byWeight)],
-  };
-}
-
-export const BAND_COPY: Record<AuditResult["band"], { title: string; text: string }> = {
+export const BAND_COPY: Record<Band, { title: string; text: string }> = {
   attention: {
     title: "Needs attention",
     text: "Several basics are missing or unknown. Fixing tracking and targeting first usually matters more than any bid or ad change.",

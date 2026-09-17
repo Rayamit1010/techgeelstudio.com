@@ -481,6 +481,33 @@ export const faqData: Record<string, FAQ[]> = {
     },
   ],
 
+  "free-local-seo-audit": [
+    {
+      question: "Is the local SEO audit really free?",
+      answer: "Yes. The scorecard is free and needs no login, and your answers stay in your browser unless you ask for a review. The expert review is free too, with no obligation to hire us."
+    },
+    {
+      question: "Do you need my Google Business Profile login?",
+      answer: "No. We review your profile, reviews, listings and website the way a customer sees them. If you later hire us, you add us as a manager through Google's own settings and can remove us at any time."
+    },
+    {
+      question: "What does the scorecard check?",
+      answer: "Your Google Business Profile (verification, category, completeness and activity), reviews and replies, consistency of your name, address and phone number across listings, your website's service pages, contact details, mobile experience and structured data, and whether you track calls and enquiries."
+    },
+    {
+      question: "Is my score a measurement of my local rankings?",
+      answer: "No. It's a guide based on your answers to show where to look first. Local rankings also depend on your distance from the searcher and on competitors, which a checklist can't measure."
+    },
+    {
+      question: "What happens after I request a review?",
+      answer: "We reply within one business day, look at your profile, reviews, listings and website, and send you the problems we find and what we'd fix first."
+    },
+    {
+      question: "What does local SEO cost if I want help?",
+      answer: "Local SEO is quoted after a short call, because the work depends on how many locations and services you have. SEO is also included in all our monthly plans, which start at ₹25,000/month (₹20,000/month billed annually)."
+    },
+  ],
+
   "services/lead-generation": [
     {
       question: "How much do lead generation services cost?",

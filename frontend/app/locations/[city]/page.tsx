@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getCityData, getAllCitySlugs } from "@/lib/location-data";
-import { PROG_SERVICES } from "@/lib/programmatic-data";
+import { PROG_SERVICES, isIndexedPair } from "@/lib/programmatic-data";
 import FAQSection from "@/components/sections/FAQSection";
 import CtaBanner from "@/components/sections/CtaBanner";
 
@@ -73,16 +73,6 @@ export default async function LocationPage({ params }: Props) {
     email: "hello@techgeekstudio.com",
     description: data.heroSubline,
     serviceType: `Digital Marketing Services in ${data.name}`,
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: data.lat,
-      longitude: data.lng,
-    },
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: data.name,
-      addressCountry: data.countryCode,
-    },
     areaServed: [
       { "@type": "City", name: data.name },
       { "@type": "Country", name: data.country },
@@ -347,6 +337,52 @@ export default async function LocationPage({ params }: Props) {
         </section>
       )}
 
+      {(data.officeNote || (data.localProof && data.localProof.length > 0)) && (
+        <section style={{ padding: "clamp(48px,7vw,72px) 0", borderTop: "1px solid var(--color-border)" }}>
+          <div className="container">
+            <span className="section-label">Local Presence</span>
+            <h2 style={{ fontSize: "clamp(1.5rem,3vw,2.1rem)", fontWeight: 800, margin: "1rem 0 1rem", maxWidth: 680 }}>
+              Working with {data.name} businesses
+            </h2>
+            {data.officeNote && (
+              <p style={{ color: "var(--color-text-secondary)", lineHeight: 1.7, margin: "0 0 1.75rem", maxWidth: 720 }}>
+                {data.officeNote}
+              </p>
+            )}
+            {data.localProof && data.localProof.length > 0 && (
+              <>
+                <div style={{ fontSize: "0.85rem", fontWeight: 700, color: "var(--color-text-primary)", marginBottom: "1rem" }}>
+                  Client sites we&apos;ve built in the region
+                </div>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: "1rem" }}>
+                  {data.localProof.map((p) => (
+                    <a
+                      key={p.href}
+                      href={p.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        display: "flex", flexDirection: "column", gap: "0.35rem",
+                        padding: "1.1rem 1.25rem", borderRadius: "var(--radius-lg)",
+                        border: `1px solid ${accentColor}22`, background: `${accentColor}08`,
+                        textDecoration: "none", color: "var(--color-text-primary)",
+                      }}
+                    >
+                      <span style={{ fontWeight: 700, fontSize: "0.95rem" }}>{p.name}</span>
+                      <span style={{ fontSize: "0.85rem", color: "var(--color-text-secondary)", lineHeight: 1.5 }}>{p.note}</span>
+                      <span style={{ fontSize: "0.8rem", color: accentColor, fontWeight: 600, marginTop: "0.1rem" }}>Visit the live site ↗</span>
+                    </a>
+                  ))}
+                </div>
+                <p style={{ fontSize: "0.85rem", color: "var(--color-text-muted)", margin: "1rem 0 0" }}>
+                  More client sites are in our <Link href="/portfolio/" style={{ color: accentColor }}>portfolio</Link>.
+                </p>
+              </>
+            )}
+          </div>
+        </section>
+      )}
+
       {/* ─── MARKET INSIGHT ──────────────────────────────────────────────────── */}
       <section
         style={{
@@ -446,7 +482,7 @@ export default async function LocationPage({ params }: Props) {
             {PROG_SERVICES.map((svc) => (
               <Link
                 key={svc.slug}
-                href={`/services/${svc.slug}/${data.slug}`}
+                href={isIndexedPair(svc.slug, data.slug) ? `/services/${svc.slug}/${data.slug}` : `/services/${svc.slug}`}
                 style={{
                   display: "flex",
                   alignItems: "center",
@@ -460,7 +496,7 @@ export default async function LocationPage({ params }: Props) {
                 }}
               >
                 <span style={{ fontSize: "1.4rem" }}>{svc.emoji}</span>
-                <span style={{ fontWeight: 600, fontSize: "0.92rem" }}>{svc.label} in {data.name}</span>
+                <span style={{ fontWeight: 600, fontSize: "0.92rem" }}>{isIndexedPair(svc.slug, data.slug) ? `${svc.label} in ${data.name}` : svc.label}</span>
               </Link>
             ))}
           </div>
@@ -636,7 +672,7 @@ export default async function LocationPage({ params }: Props) {
               { href: "/tools/seo-roi-calculator", label: "SEO ROI Calculator", note: "Estimate returns on organic search" },
               { href: "/tools/cost-per-lead-calculator", label: "Cost Per Lead Calculator", note: "Your CPL, CAC and ROAS" },
               { href: "/tools/ad-budget-calculator", label: "Ad Budget Calculator", note: "Split Google vs Meta spend" },
-              { href: "/tools/ai-agent-savings-calculator", label: "AI Savings Calculator", note: "ROI of automating repetitive work" },
+              { href: "/free-local-seo-audit", label: "Local SEO Audit Scorecard", note: "Check your Google profile, reviews and listings" },
               { href: "/guides/how-much-does-seo-cost-in-india", label: "How Much Does SEO Cost?", note: "Honest 2026 India pricing guide" },
               { href: "/guides/seo-vs-ppc", label: "SEO vs PPC", note: "Which is right for your business" },
             ].map((item) => (

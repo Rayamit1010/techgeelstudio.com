@@ -99,6 +99,8 @@ const tabs = [
     links: [
       { label: "Mumbai", href: "/locations/mumbai" },
       { label: "Delhi", href: "/locations/delhi" },
+      { label: "Noida", href: "/locations/noida" },
+      { label: "Gurugram", href: "/locations/gurugram" },
       { label: "Bangalore", href: "/locations/bangalore" },
       { label: "Hyderabad", href: "/locations/hyderabad" },
       { label: "Chennai", href: "/locations/chennai" },

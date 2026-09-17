@@ -5,19 +5,19 @@ import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 
 export const metadata: Metadata = {
   title: "Digital Marketing Agency Locations",
-  description: "TechGeekStudio serves clients across Mumbai, Delhi, Noida, Bangalore, Dubai, New York, Singapore, and 10+ more cities. Find your local digital marketing expert.",
+  description: "TechGeekStudio is a Delhi-based digital marketing agency serving Delhi, Noida, Gurugram, Mumbai, Bangalore and other Indian cities, plus remote clients abroad. Find the page for your city.",
   keywords: ["digital marketing agency locations", "digital marketing India", "digital marketing Delhi", "digital marketing Mumbai", "digital marketing Bangalore"],
   alternates: { canonical: "https://techgeekstudio.com/locations" },
   openGraph: {
-    title: "Digital Marketing Agency Locations | India & Global | TechGeekStudio",
-    description: "Serving Mumbai, Delhi, Bangalore, Dubai, New York, Singapore, and 10+ cities. AI-powered digital marketing expertise in every key market.",
+    title: "Digital Marketing Agency Locations | TechGeekStudio",
+    description: "Delhi-based, serving Delhi NCR in person and businesses across India and abroad remotely.",
     url: "https://techgeekstudio.com/locations",
-    images: [{ url: "https://techgeekstudio.com/og/home.png", width: 1200, height: 630, alt: "TechGeekStudio Global Locations" }],
+    images: [{ url: "https://techgeekstudio.com/og/home.png", width: 1200, height: 630, alt: "TechGeekStudio Locations" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Digital Marketing Agency Locations | TechGeekStudio",
-    description: "Serving 15+ cities globally. Mumbai, Delhi, Dubai, New York, Singapore and more.",
+    description: "Delhi-based, serving Delhi NCR in person and businesses across India and abroad remotely.",
     images: ["https://techgeekstudio.com/og/home.png"],
   },
 };
@@ -28,7 +28,7 @@ const locationGroups = [
     color: "#2563EB",
     cities: [
       { slug: "mumbai", name: "Mumbai", desc: "India's financial capital" },
-      { slug: "delhi", name: "Delhi", desc: "India's business hub" },
+      { slug: "delhi", name: "Delhi", desc: "Our home base in East Delhi" },
       { slug: "bangalore", name: "Bangalore", desc: "India's Silicon Valley" },
       { slug: "hyderabad", name: "Hyderabad", desc: "IT & pharma powerhouse" },
       { slug: "chennai", name: "Chennai", desc: "Automotive & IT capital" },
@@ -36,6 +36,7 @@ const locationGroups = [
       { slug: "ahmedabad", name: "Ahmedabad", desc: "Gujarat's business capital" },
       { slug: "kolkata", name: "Kolkata", desc: "Eastern India's gateway" },
       { slug: "noida", name: "Noida", desc: "NCR's IT & startup hub" },
+      { slug: "gurugram", name: "Gurugram", desc: "NCR's corporate & real estate hub" },
     ],
   },
 ];

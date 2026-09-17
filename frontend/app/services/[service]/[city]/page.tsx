@@ -5,6 +5,7 @@ import CtaBanner from "@/components/sections/CtaBanner";
 import {
   getProgPage,
   getAllProgParams,
+  isIndexedPair,
   getProgService,
   PROG_SERVICES,
   progFaqs,
@@ -28,6 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!page) return { title: "Page Not Found" };
   const { service: s, city: c } = page;
   const url = `${PROG_SITE}/services/${s.slug}/${c.slug}`;
+  const indexed = isIndexedPair(s.slug, c.slug);
 
   // Title brand is added by the root layout's "%s | TechGeekStudio" template.
   return {
@@ -41,17 +43,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       `${s.name} services ${c.name} ${c.country}`,
     ],
     alternates: { canonical: url },
+    ...(indexed ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
       type: "website",
       title: `${s.label} in ${c.name} | TechGeekStudio`,
-      description: `${s.tagline} Trusted by ${c.name} businesses.`,
+      description: `${s.tagline} For businesses in ${c.name}.`,
       url,
       images: [{ url: `${PROG_SITE}/og/${s.slug}.png`, width: 1200, height: 630, alt: `${s.label} in ${c.name}` }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${s.label} in ${c.name} | TechGeekStudio`,
-      description: `${s.tagline} Trusted by ${c.name} businesses.`,
+      description: `${s.tagline} For businesses in ${c.name}.`,
       images: [`${PROG_SITE}/og/${s.slug}.png`],
     },
   };
@@ -81,7 +84,7 @@ export default async function ServiceCityPage({ params }: Props) {
   // ── Internal link mesh ────────────────────────────────────────────────────
   const otherServices = PROG_SERVICES.filter((x) => x.slug !== s.slug);
   const otherCities = getAllCitySlugs()
-    .filter((slug) => slug !== c.slug)
+    .filter((slug) => slug !== c.slug && isIndexedPair(s.slug, slug))
     .map((slug) => getCityData(slug))
     .filter((x): x is NonNullable<typeof x> => !!x)
     .slice(0, 8);
@@ -260,7 +263,11 @@ export default async function ServiceCityPage({ params }: Props) {
             <h3>{`Other services in ${c.name}`}</h3>
             <ul>
               {otherServices.map((os) => (
-                <li key={os.slug}><Link href={`/services/${os.slug}/${c.slug}`}>{`${os.label} in ${c.name}`}</Link></li>
+                <li key={os.slug}>
+                  {isIndexedPair(os.slug, c.slug)
+                    ? <Link href={`/services/${os.slug}/${c.slug}`}>{`${os.label} in ${c.name}`}</Link>
+                    : <Link href={`/services/${os.slug}`}>{os.label}</Link>}
+                </li>
               ))}
               <li><Link href={`/locations/${c.slug}`}>{`Digital marketing in ${c.name}`}</Link></li>
             </ul>

@@ -44,6 +44,7 @@
 - [Ad Budget Split Calculator](https://techgeekstudio.com/tools/ad-budget-calculator/): Compare projected leads, clicks, and CPL across Google Ads and Meta Ads channel allocations.
 - [Free 50-Point SEO Checklist (PDF)](https://techgeekstudio.com/free-seo-checklist/): Downloadable audit framework covering technical SEO, on-page optimization, backlink health, and local search.
 - [Free Google Ads Audit Scorecard](https://techgeekstudio.com/free-google-ads-audit/): 16-question self-audit of tracking, targeting, search terms, landing pages and bidding, with a fix list
+- [Free Local SEO Audit Scorecard](https://techgeekstudio.com/free-local-seo-audit/): 16-question self-audit of a Google Business Profile, reviews, listings, website and tracking, with a fix list
 - [Free PPC Budget Calculator & Template](https://techgeekstudio.com/free-ppc-budget-template/): Downloadable budget planner to map out ad spend, CPC, conversion rates, and expected CPL.
 
 ## Guides
@@ -90,6 +91,7 @@ The office is in Delhi; these pages cover clients in other Indian cities, served
 - [Digital marketing in Pune](https://techgeekstudio.com/locations/pune/)
 - [Digital marketing in Chennai](https://techgeekstudio.com/locations/chennai/)
 - [Digital marketing in Noida](https://techgeekstudio.com/locations/noida/)
+- [Digital marketing in Gurugram](https://techgeekstudio.com/locations/gurugram/)
 - [Digital marketing in Kolkata](https://techgeekstudio.com/locations/kolkata/)
 - [Digital marketing in Ahmedabad](https://techgeekstudio.com/locations/ahmedabad/)
 
