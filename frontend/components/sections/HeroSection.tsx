@@ -67,6 +67,9 @@ export default function HeroSection() {
 
   // A/B test: primary hero CTA copy (results in GA4 via experiment_view / cta_click).
   const heroCta     = useExperiment("hero_primary_cta", ["control", "v1"]);
+  // Category headline vs the buyer's actual question. Conversion is the
+  // same hero CTA click, so both experiments read from one funnel.
+  const heroTitle   = useExperiment("hero_headline", ["control", "v1"]);
   const heroCtaText = heroCta === "v1" ? "Claim My Free Audit" : "Get Free Audit";
 
 
@@ -303,9 +306,19 @@ export default function HeroSection() {
           {/* Title — keyword-rich, customer-centric. No <br> inside words — causes
                "Customersfrom" concatenation in static HTML export. */}
           <h1 className="hero__title">
-            More Customers{" "}
-            <span className="hero__title-accent">from Google &amp; Ads</span>
-            <span className="hero__title-plain"> for Your Business</span>
+            {heroTitle === "v1" ? (
+              <>
+                Know Which Marketing{" "}
+                <span className="hero__title-accent">Actually Pays</span>
+                <span className="hero__title-plain"> for Itself</span>
+              </>
+            ) : (
+              <>
+                More Customers{" "}
+                <span className="hero__title-accent">from Google &amp; Ads</span>
+                <span className="hero__title-plain"> for Your Business</span>
+              </>
+            )}
           </h1>
 
           {/* Typewriter */}
@@ -325,7 +338,7 @@ export default function HeroSection() {
             <Link
               href="/free-audit"
               className="hero__btn-primary"
-              onClick={() => trackExperimentClick("hero_primary_cta", heroCta)}
+              onClick={() => { trackExperimentClick("hero_primary_cta", heroCta); trackExperimentClick("hero_headline", heroTitle); }}
             >
               <span className="hero__btn-shimmer" />
               {heroCtaText}

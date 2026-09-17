@@ -27,6 +27,7 @@ const digitalServices = [
   { href: "/services/crm",                 label: "CRM Development",        icon: "🤝", desc: "Custom CRM systems" },
   { href: "/services/cms-development",     label: "CMS Development",        icon: "📋", desc: "Headless & WordPress" },
   { href: "/services/ppc",                 label: "PPC / Paid Ads",         icon: "💰", desc: "Multi-channel paid media" },
+  { href: "/services/white-label",         label: "White Label for Agencies", icon: "🤝", desc: "Delivered under your brand" },
 ];
 
 const aiServices = [

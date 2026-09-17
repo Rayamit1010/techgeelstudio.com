@@ -192,6 +192,19 @@ const services = [
     results: ["Brand-first creative", "Ad and social formats", "Reusable design systems"],
   },
   {
+    slug: "white-label",
+    color: "#4338CA",
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M20.59 13.41 13.42 20.6a2 2 0 0 1-2.83 0l-7.18-7.18a2 2 0 0 1-.58-1.41V4a2 2 0 0 1 2-2h8a2 2 0 0 1 1.41.59l6.35 6.35a2 2 0 0 1 0 2.83z"/><circle cx="7.5" cy="6.5" r="1.5"/>
+      </svg>
+    ),
+    title: "White Label SEO & PPC",
+    headline: "Delivery Capacity, Under Your Brand.",
+    desc: "For agencies and studios that need SEO, Google Ads, content or builds delivered behind their own brand. NDA first, your reports, your client relationship.",
+    results: ["Reports in your branding", "No contact with your clients", "Quoted per account"],
+  },
+  {
     slug: "shopify",
     color: "#2563EB",
     icon: (

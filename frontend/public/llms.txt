@@ -11,6 +11,7 @@
 
 ## Services
 
+- [White label SEO & PPC for agencies](https://techgeekstudio.com/services/white-label/): SEO, Google Ads, content and builds delivered under an agency's brand; NDA first, reports in their branding, no contact with their clients, non-solicitation in writing, quoted per account
 - [SEO services](https://techgeekstudio.com/services/seo/): technical, on-page and content SEO
 - [Technical SEO](https://techgeekstudio.com/services/technical-seo/): crawl and indexing fixes, Core Web Vitals, structured data, migrations; audits from ₹12,000
 - [Ecommerce SEO](https://techgeekstudio.com/services/ecommerce-seo/): category and product page SEO for Shopify, WooCommerce and custom stores
@@ -87,6 +88,7 @@
 
 ## Markets served from India (remote)
 - [Digital marketing for UK businesses](https://techgeekstudio.com/uk/): what a Delhi-based team means in practice for a UK company — hour overlap (IST is 4.5h ahead in BST, 5.5h in winter), UK GDPR transfer safeguards, account ownership, invoicing. No UK office.
+- [Digital marketing for UAE businesses](https://techgeekstudio.com/uae/): Dubai and Abu Dhabi from India — IST is only 1.5h ahead of GST, honest position on Arabic content (native writer, never machine translation), PDPL and DIFC/ADGM data rules, VAT reverse charge. No Dubai office.
 - [Digital marketing for Australian businesses](https://techgeekstudio.com/australia/): hour overlap (AEST is 4.5h ahead of IST, AWST 2.5h), Privacy Act APP 8, Shopify focus, account ownership. No Australian office.
 - [How to outsource digital marketing to India](https://techgeekstudio.com/guides/outsource-digital-marketing-to-india/): buyer's guide — what travels well offshore, vetting questions, red flags, account ownership, data protection, contract terms, first 90 days.
 

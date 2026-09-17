@@ -3,6 +3,8 @@ import { useState } from "react";
 import studyData from "@/lib/research/website-seo-basics-2026.json";
 import { getAttribution } from "@/lib/attribution";
 import TurnstileWidget from "@/components/common/TurnstileWidget";
+import { useExperiment } from "@/components/common/Experiment";
+import { trackExperimentClick } from "@/lib/analytics";
 
 interface Check { category: string; label: string; status: "pass" | "warn" | "fail"; detail: string }
 interface Report {
@@ -39,6 +41,11 @@ export default function AuditClient() {
   const [turnstileToken, setTurnstileToken] = useState("");
   const [captureFailed, setCaptureFailed] = useState(false);
 
+  // Does hiding most of the report behind an email form win more leads than
+  // showing everything and asking for the email afterwards? v1 shows the lot.
+  const gate = useExperiment("audit_report_gate", ["control", "v1"]);
+  const openReport = gate === "v1";
+
   const runAudit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!url.trim()) return;
@@ -67,6 +74,7 @@ export default function AuditClient() {
     e.preventDefault();
     if (!email.includes("@") || !name.trim() || !report) return;
     setSubmitting(true);
+    trackExperimentClick("audit_report_gate", gate, "lead_submit");
     try {
       const res = await fetch(`${BACKEND}/api/leads`, {
         method: "POST",
@@ -98,7 +106,7 @@ export default function AuditClient() {
     }
   };
 
-  const visibleChecks = report ? (unlocked ? report.checks : report.checks.slice(0, FREE_CHECKS)) : [];
+  const visibleChecks = report ? (unlocked || openReport ? report.checks : report.checks.slice(0, FREE_CHECKS)) : [];
   const hiddenCount = report ? report.checks.length - FREE_CHECKS : 0;
 
   return (
@@ -167,15 +175,19 @@ export default function AuditClient() {
           </div>
 
           {/* Gate */}
-          {!unlocked && hiddenCount > 0 && (
+          {!unlocked && (openReport || hiddenCount > 0) && (
             <div className="aud-gate">
-              <h3>Unlock your full report</h3>
-              <p>See all {report.checks.length} checks and exactly how to fix the {hiddenCount} hidden items. We&apos;ll email you a copy.</p>
+              <h3>{openReport ? "Want this report by email?" : "Unlock your full report"}</h3>
+              <p>
+                {openReport
+                  ? `Every one of the ${report.checks.length} checks is above — nothing is hidden. Leave your details and we'll email this report so you can forward it to whoever fixes the site.`
+                  : `See all ${report.checks.length} checks and exactly how to fix the ${hiddenCount} hidden items. We'll email you a copy.`}
+              </p>
               <form onSubmit={unlock} className="aud-gate-form">
                 <input type="text" placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)} required className="aud-input" aria-label="Your name" />
                 <input type="email" placeholder="you@company.com" value={email} onChange={(e) => setEmail(e.target.value)} required className="aud-input" aria-label="Your email" />
                 <TurnstileWidget onToken={setTurnstileToken} />
-                <button type="submit" className="aud-btn" disabled={submitting}>{submitting ? "Unlocking…" : "Unlock full report →"}</button>
+                <button type="submit" className="aud-btn" disabled={submitting}>{submitting ? "Sending…" : openReport ? "Email me this report →" : "Unlock full report →"}</button>
               </form>
               <p className="aud-privacy">🔒 No spam. Unsubscribe anytime.</p>
             </div>

@@ -37,6 +37,7 @@ export const LEAD_SERVICES = [
   "Lead Generation",
   "Conversion Rate Optimisation",
   "Marketing Automation",
+  "White Label / Reseller",
   "Full Growth Package",
   "Not sure yet",
 ] as const;
@@ -96,6 +97,7 @@ export const SERVICE_CTAS: Record<string, ServiceCta> = {
   "graphic-design": quote("Graphic Design Services", "Get a Design Quote", "Not sure yet"),
   shopify: quote("Shopify Development Services", "Get a Shopify Store Quote", "Shopify / Ecommerce", "Get a Shopify Quote"),
   "app-development": quote("Mobile App Development Services", "Get an App Development Quote", "Mobile App Development", "Get an App Quote"),
+  "white-label": quote("White Label SEO & PPC Services for Agencies", "Get a White Label Quote", "White Label / Reseller", "Get a White Label Quote"),
 };
 
 export interface ServicePricing {
@@ -180,6 +182,7 @@ export const SERVICE_PRICING: Record<string, ServicePricing> = {
   "ai-agents": CUSTOM,
   crm: CUSTOM,
   "cms-development": CUSTOM,
+  "white-label": CUSTOM,
   "ui-ux": CUSTOM,
   "graphic-design": CUSTOM,
   shopify: CUSTOM,

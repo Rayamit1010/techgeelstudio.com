@@ -508,6 +508,41 @@ export const faqData: Record<string, FAQ[]> = {
     },
   ],
 
+  "services/white-label": [
+    {
+      question: "How is white label priced?",
+      answer: "Per account or per deliverable, quoted after we see the work. There's no published rate card because a brochure site and a 2,000-product store aren't the same job. Our published plan prices (from ₹25,000/month) are what a direct client pays — agencies buying several accounts pay less per account than that."
+    },
+    {
+      question: "Will you contact our clients?",
+      answer: "No. You own the relationship. We don't email them, don't appear in their inbox and don't pitch them anything. If you want us on a call, we join as part of your team and follow your lead on how we're introduced. We'll sign a non-solicitation clause so it isn't a matter of trust."
+    },
+    {
+      question: "Whose branding goes on the reports?",
+      answer: "Yours — logo, colours and tone, with the commentary written so your account manager can present it without rewriting it first. Reports land before your client reporting date, not on it."
+    },
+    {
+      question: "Do you need our clients' passwords?",
+      answer: "Never. You or your client invite us as users to the accounts we need — Google Ads, Analytics, Search Console, the CMS. Nothing is moved into our own manager account, and access is removed the day you ask."
+    },
+    {
+      question: "What's the minimum commitment?",
+      answer: "One account or one deliverable. We'd rather start with a pilot you can judge than a twelve-month agreement neither side has tested. Ongoing work runs month to month after that."
+    },
+    {
+      question: "Do you subcontract the work?",
+      answer: "No. It's our own team in Delhi. It's a fair question to ask any white-label supplier, and you should get the answer in writing — a chain of suppliers is where quality and confidentiality usually break down."
+    },
+    {
+      question: "How fast are turnarounds?",
+      answer: "We agree the cadence per account before starting — for example an audit within a set number of working days, and a fixed monthly deliverable. Rush work depends on what's already booked, so ask before you promise a date to your client."
+    },
+    {
+      question: "Can you white label websites as well as SEO and ads?",
+      answer: "Yes: WordPress, Shopify and custom builds from your designs or ours, handed over clean with documentation. Landing pages and tracking setup are the most common requests alongside campaign work."
+    },
+  ],
+
   "services/lead-generation": [
     {
       question: "How much do lead generation services cost?",
