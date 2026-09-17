@@ -110,7 +110,7 @@ export default function HeroSection() {
         .from(".hero__ctas",         { opacity: 0, y: 16, duration: 0.4 }, 0.9)
         .from(".hero__trust",        { opacity: 0, duration: 0.4 }, 1.0)
         .from(".hero__ticker-wrap",  { opacity: 0, duration: 0.4 }, 1.05)
-        .from(".hero__proof",        { opacity: 0, duration: 0.4 }, 1.05)
+        .from(".hero__answers",      { opacity: 0, duration: 0.4 }, 1.05)
         .from(".hero__stats",        { opacity: 0, y: 16, duration: 0.4 }, 1.2)
         .from(".hero__mobile-cards", { opacity: 0, y: 20, duration: 0.4 }, 1.3);
 
@@ -299,7 +299,7 @@ export default function HeroSection() {
           <div>
             <span className="hero__badge">
               <span className="hero__badge-dot" />
-              AI-powered digital marketing for Indian businesses
+              Delhi-based · clients in India, the UK, Australia and the UAE
             </span>
           </div>
 
@@ -329,7 +329,7 @@ export default function HeroSection() {
 
           {/* Subtitle — direct, specific, benefit-led */}
           <p className="hero__subtitle">
-            TechGeekStudio is an AI-powered digital marketing agency helping Indian businesses get more leads from SEO, Google Ads, and social media — with transparent reporting and no lock-in contracts.
+            We build and run search, ads and websites for businesses that want more enquiries — and we publish our prices, work month to month, and report on leads rather than rankings.
           </p>
 
           {/* CTAs */}
@@ -400,19 +400,25 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* Social proof */}
-          <div className="hero__proof">
-            <div className="hero__proof-avatars">
-              {["N","S","P","R"].map((l, i) => (
-                <div key={i} className="hero__avatar" style={{ background: ["#4338CA","#2563EB","#7C3AED","#4338CA"][i], zIndex: 4 - i }}>
-                  {l}
-                </div>
-              ))}
-            </div>
-            <div>
-              <div className="hero__proof-stars">★★★★★</div>
-              <div className="hero__proof-text">Strategy, implementation &amp; reporting — one growth team</div>
-            </div>
+          {/* The three questions a buyer asks first, answered before they scroll.
+               No star rating here: the business has no public reviews yet, and an
+               unsourced ★★★★★ is exactly the kind of proof we removed elsewhere. */}
+          <div className="hero__answers">
+            <Link href="/services" className="hero__answer">
+              <span className="hero__answer-k">What we do</span>
+              <span className="hero__answer-v">SEO, Google Ads, websites</span>
+              <span className="hero__answer-n">and the tracking that ties them to leads</span>
+            </Link>
+            <Link href="/pricing" className="hero__answer">
+              <span className="hero__answer-k">What it costs</span>
+              <span className="hero__answer-v">From ₹25,000/month</span>
+              <span className="hero__answer-n">published plans, no lock-in</span>
+            </Link>
+            <Link href="/portfolio" className="hero__answer">
+              <span className="hero__answer-k">What proof</span>
+              <span className="hero__answer-v">20+ live client sites</span>
+              <span className="hero__answer-n">open them and judge for yourself</span>
+            </Link>
           </div>
 
           {/* Stats bar */}
@@ -697,6 +703,14 @@ export default function HeroSection() {
         .hero__ticker-item::after { content:"·"; position:absolute; right:0; top:50%; transform:translateY(-50%); color:rgba(15, 23, 42, 0.15); }
 
         /* ── Social proof ── */
+        .hero__answers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 1.75rem; max-width: 620px; }
+        .hero__answer { display: flex; flex-direction: column; gap: 1px; padding: 12px 14px; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-bg-card); text-decoration: none; transition: border-color .2s, transform .2s; }
+        .hero__answer:hover, .hero__answer:focus-visible { border-color: #2563EB; transform: translateY(-2px); }
+        .hero__answer-k { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-muted, var(--color-text-secondary)); font-weight: 700; }
+        .hero__answer-v { font-size: 0.95rem; font-weight: 700; color: var(--color-text-primary); line-height: 1.3; }
+        .hero__answer-n { font-size: 0.75rem; color: var(--color-text-secondary); line-height: 1.45; }
+        @media (max-width: 640px) { .hero__answers { grid-template-columns: 1fr; } }
+        @media (prefers-reduced-motion: reduce) { .hero__answer { transition: none; } .hero__answer:hover { transform: none; } }
         .hero__proof { display: flex; align-items: center; gap: 12px; margin-bottom: 1.75rem; flex-wrap: wrap; }
         .hero__proof-avatars { display: flex; }
         .hero__avatar { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--color-bg-dark); display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 700; color: #000; margin-left: -8px; }

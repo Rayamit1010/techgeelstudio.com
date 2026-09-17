@@ -21,11 +21,11 @@ export const metadata: Metadata = {
     absolute: "AI-Powered Digital Marketing Agency India | TechGeekStudio",
   },
   description:
-    "TechGeekStudio builds AI-powered growth systems for SEO, Ads & lead generation. Delhi-based, working with businesses in India and abroad. Get your free audit today.",
+    "SEO, Google Ads, websites and lead tracking from a Delhi-based team, for businesses in India, the UK, Australia and the UAE. Published prices from ₹25,000/month, month-to-month, with 20+ live client sites you can open.",
   alternates: { canonical: "https://techgeekstudio.com" },
   openGraph: {
     title: "AI-Powered Digital Marketing Agency India | TechGeekStudio",
-    description: "TechGeekStudio builds AI-powered growth systems for SEO, Ads & lead generation. Delhi-based, working with businesses in India and abroad.",
+    description: "SEO, Google Ads, websites and lead tracking from a Delhi-based team. Published prices from ₹25,000/month, month to month, with live client sites you can open.",
     type: "website",
     images: [
       {
@@ -124,6 +124,11 @@ export default async function HomePage() {
       <HeroSection />
       <TrustedBySection />
       <ServicesGrid />
+      {/* Pricing and proof sit directly under the services: they are the next two
+          questions a buyer has, and burying them under our own argument cost us
+          the visitors who only ever see the top of this page. */}
+      <PricingTeaser />
+      <PortfolioPreview />
       <WhyUsSection />
       {/* Mid-page CTA #1 — after Why Us, before stats — catches convinced early visitors */}
       <MidPageCta
@@ -134,9 +139,7 @@ export default async function HomePage() {
         waText="Hi Amit, I want to book a free strategy call."
       />
       <StatsSection />
-      <PricingTeaser />
       <ProcessSection />
-      <PortfolioPreview />
       {/* Mid-page CTA #2 — after portfolio, captures visitors who checked work */}
       <MidPageCta
         heading="Like What You See? Let's Do This for Your Business."
