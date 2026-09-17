@@ -1599,6 +1599,7 @@ MD;
             'data' => [
                 'enabled'              => $config->enabled,
                 'blogs_per_day'        => $config->blogs_per_day,
+                'publish_days'         => $config->publish_days,
                 'auto_publish'         => $config->auto_publish,
                 'content_tone'         => $config->content_tone,
                 'seed_keyword'         => $config->seed_keyword,
@@ -1618,6 +1619,8 @@ MD;
         $request->validate([
             'enabled'       => 'required|boolean',
             'blogs_per_day' => 'integer|min:1|max:5',
+            'publish_days' => 'nullable|array',
+            'publish_days.*' => 'integer|min:1|max:7',
             'auto_publish'  => 'boolean',
             'content_tone'  => 'string|in:professional,casual,technical',
             'seed_keyword'  => 'nullable|string|max:255',
@@ -1625,7 +1628,7 @@ MD;
 
         $config = SeoAutopilotConfig::updateOrCreate(
             ['user_id' => auth()->id()],
-            $request->only(['enabled', 'blogs_per_day', 'auto_publish', 'content_tone', 'seed_keyword'])
+            $request->only(['enabled', 'blogs_per_day', 'auto_publish', 'content_tone', 'seed_keyword', 'publish_days'])
         );
 
         return response()->json(['data' => $config, 'message' => 'Autopilot configuration saved.']);

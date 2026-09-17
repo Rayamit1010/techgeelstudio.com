@@ -11,6 +11,7 @@ class SeoAutopilotConfig extends Model
         'user_id',
         'enabled',
         'blogs_per_day',
+        'publish_days',
         'auto_publish',
         'content_tone',
         'seed_keyword',
@@ -26,6 +27,7 @@ class SeoAutopilotConfig extends Model
         'last_daily_run_at'  => 'datetime',
         'last_weekly_run_at' => 'datetime',
         'last_run_result'    => 'array',
+        'publish_days'       => 'array',
     ];
 
     public function user(): BelongsTo

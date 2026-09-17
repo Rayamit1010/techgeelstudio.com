@@ -71,6 +71,7 @@ class Blog extends Model
         'slug', 'title', 'excerpt', 'content', 'featured_image',
         'author_id', 'category_id', 'target_keyword', 'seo_title',
         'seo_description', 'canonical_url', 'schema_markup', 'tags',
+        'pruned_at',
         'reading_time', 'word_count', 'ai_generated', 'ai_tone_score',
         'status', 'scheduled_at', 'published_at',
         // Written by OnPageSeoFixAgent::recalculateScore(). Omitting it here
@@ -82,6 +83,7 @@ class Blog extends Model
     ];
 
     protected $casts = [
+        'pruned_at' => 'datetime',
         'schema_markup' => 'array',
         'tags'          => 'array',
         'ai_generated'  => 'boolean',

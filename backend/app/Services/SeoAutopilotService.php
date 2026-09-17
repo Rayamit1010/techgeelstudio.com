@@ -62,6 +62,31 @@ class SeoAutopilotService
             ['enabled' => false, 'blogs_per_day' => 1, 'auto_publish' => true, 'content_tone' => 'professional']
         );
 
+        // Publishing volume was the problem, not the cadence code: 151 posts
+        // earned 1 click in 90 days. publish_days lets the schedule say "twice a
+        // week" instead of the minimum the old config could express (1/day).
+        $days = $config->publish_days;
+        if (is_string($days)) {
+            $days = json_decode($days, true);
+        }
+        if (is_array($days) && $days && ! in_array((int) now()->dayOfWeekIso, array_map('intval', $days), true)) {
+            $details = 'Not a publishing day (' . now()->format('l') . ').';
+            $this->log($userId, 'daily', 'pipeline_check', 'skipped', $details);
+
+            return [
+                'success' => true,
+                'phase' => 'daily',
+                'blogs_created' => 0,
+                'blogs_refreshed' => 0,
+                'summary' => ['Pipeline skipped.'],
+                'steps' => [
+                    $this->makeStep('pipeline_check', 'Publishing day', 'skipped', $details),
+                ],
+                'ran_at' => now()->toIso8601String(),
+                'skipped' => true,
+            ];
+        }
+
         if ($config->last_daily_run_at && $config->last_daily_run_at->diffInHours(now()) < 12) {
             $details = 'Already ran within the last 12 hours.';
             $this->log($userId, 'daily', 'pipeline_check', 'skipped', $details);
