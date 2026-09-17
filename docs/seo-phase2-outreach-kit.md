@@ -3,13 +3,13 @@
 ## Core Positioning
 
 ### 50-word description
-TechGeekStudio is an AI-powered digital marketing agency helping brands grow through SEO, Google Ads, content strategy, web design, and automation. We focus on qualified leads, measurable ROI, and clear reporting for businesses across India and global markets such as London, Dubai, and Singapore.
+TechGeekStudio is an AI-powered digital marketing agency helping brands grow through SEO, Google Ads, content strategy, web design, and automation. We focus on qualified leads, measurable ROI and clear reporting for businesses across India, and for companies in the UK, Australia and the UAE who work with us remotely from Delhi.
 
 ### 100-word description
 TechGeekStudio is an AI-powered digital marketing agency based in India. We help service businesses, startups, SaaS companies, and D2C brands grow through SEO, PPC, content marketing, web design, and CRM automation. Our approach is built around qualified demand, not vanity metrics, so every campaign is tied back to lead quality, conversion flow, and revenue outcomes. We also create location-specific and niche-specific growth strategies for markets like Mumbai, Delhi, Bangalore, and London. The goal is simple: make digital growth more predictable through strong execution, sharper positioning, and practical reporting that business owners can actually use.
 
 ### 160-word directory version
-TechGeekStudio is an AI-powered digital marketing agency that helps brands turn traffic into qualified leads and measurable growth. We work with startups, service businesses, SaaS companies, healthcare brands, and D2C businesses that need SEO, Google Ads, content strategy, web design, and automation that actually supports sales. Our team focuses on bottom-funnel search intent, conversion-ready landing pages, strong local SEO, and practical campaign reporting instead of generic marketing jargon. We support businesses across India and also help companies targeting markets like London, Dubai, and Singapore with location-specific digital growth strategies. Whether a business needs better rankings, stronger lead quality, improved paid acquisition, or a clearer website conversion path, our work is designed to improve real outcomes, not just dashboards. TechGeekStudio is a strong fit for companies that want a modern growth partner combining strategy, execution, and AI-assisted systems without losing the human side of marketing.
+TechGeekStudio is an AI-powered digital marketing agency that helps brands turn traffic into qualified leads and measurable growth. We work with startups, service businesses, SaaS companies, healthcare brands, and D2C businesses that need SEO, Google Ads, content strategy, web design, and automation that actually supports sales. Our team focuses on bottom-funnel search intent, conversion-ready landing pages, strong local SEO, and practical campaign reporting instead of generic marketing jargon. We work with businesses across India from our office in Delhi, and remotely with companies in the UK, Australia and the UAE. Whether a business needs better rankings, stronger lead quality, improved paid acquisition, or a clearer website conversion path, our work is designed to improve real outcomes, not just dashboards. TechGeekStudio is a strong fit for companies that want a modern growth partner combining strategy, execution, and AI-assisted systems without losing the human side of marketing.
 
 ## Contact Details
 
@@ -36,8 +36,13 @@ TechGeekStudio is an AI-powered digital marketing agency that helps brands turn 
 - SEO services: `https://techgeekstudio.com/services/seo`
 - PPC services: `https://techgeekstudio.com/services/ppc`
 - Shopify services: `https://techgeekstudio.com/services/shopify`
-- Mumbai location page: `https://techgeekstudio.com/locations/mumbai`
-- Bangalore location page: `https://techgeekstudio.com/locations/bangalore`
+- Delhi location page: `https://techgeekstudio.com/locations/delhi`
+- Research study: `https://techgeekstudio.com/research/website-seo-basics-india-2026/`
+- UK market page: `https://techgeekstudio.com/uk`
+
+> Note (Sept 2026): the London, Dubai and Singapore service pages were retired
+> in August 2026 and now redirect. Don't submit them anywhere. For link
+> outreach built on the research study, use `research-outreach-kit.md`.
 - London location page: `https://techgeekstudio.com/locations/london`
 - D2C SEO article: `https://techgeekstudio.com/blog/seo-agency-for-d2c-brands-india-guide`
 - Mumbai Google Ads article: `https://techgeekstudio.com/blog/google-ads-agency-mumbai-under-15000-guide`
