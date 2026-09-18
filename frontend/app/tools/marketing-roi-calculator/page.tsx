@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import MarketingRoiClient from "./MarketingRoiClient";
 import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
+import EmbedSnippet from "@/components/tools/EmbedSnippet";
 import CalcExtras from "@/components/tools/CalcExtras";
 
 const SITE = "https://techgeekstudio.com";
@@ -59,6 +60,7 @@ export default function MarketingRoiPage() {
         { name: "Marketing ROI Calculator", url: `${SITE}/tools/marketing-roi-calculator` },
       ]} />
       <MarketingRoiClient />
+      <EmbedSnippet slug="marketing-roi-calculator" />
       <CalcExtras current={PATH} faqs={faqs} />
     </>
   );

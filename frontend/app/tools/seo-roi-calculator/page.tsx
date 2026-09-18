@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import SeoRoiClient from "./SeoRoiClient";
 import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
+import EmbedSnippet from "@/components/tools/EmbedSnippet";
 import CalcExtras from "@/components/tools/CalcExtras";
 
 const SITE = "https://techgeekstudio.com";
@@ -59,6 +60,7 @@ export default function SeoRoiPage() {
         { name: "SEO ROI Calculator", url: `${SITE}/tools/seo-roi-calculator` },
       ]} />
       <SeoRoiClient />
+      <EmbedSnippet slug="seo-roi-calculator" />
       <CalcExtras current="/tools/seo-roi-calculator/" faqs={faqSchema.mainEntity} />
     </>
   );

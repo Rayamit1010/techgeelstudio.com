@@ -21,6 +21,7 @@ export default function ToolsClient() {
       <section className="thub-hero">
         <div className="container">
           <span className="section-label">Free Tools &amp; Resources</span>
+          <p className="thub-embed-note">Every calculator below can be embedded on your own site, free — the code is on each tool&apos;s page.</p>
           <h1>Free Marketing <span className="gradient-text-mint">Tools</span></h1>
           <p className="thub-sub">Practical calculators and resources to plan your growth — no signup, no fluff. Built by the team at TechGeekStudio.</p>
         </div>

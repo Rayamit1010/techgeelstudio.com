@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import WebsiteCostClient from "./WebsiteCostClient";
 import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
+import EmbedSnippet from "@/components/tools/EmbedSnippet";
 import CalcExtras from "@/components/tools/CalcExtras";
 
 const SITE = "https://techgeekstudio.com";
@@ -59,6 +60,7 @@ export default function WebsiteCostPage() {
         { name: "Website Cost Calculator", url: `${SITE}/tools/website-cost-calculator` },
       ]} />
       <WebsiteCostClient />
+      <EmbedSnippet slug="website-cost-calculator" />
       <CalcExtras current={PATH} faqs={faqs} />
     </>
   );

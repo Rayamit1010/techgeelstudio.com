@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import AiSavingsClient from "./AiSavingsClient";
 import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
+import EmbedSnippet from "@/components/tools/EmbedSnippet";
 import CalcExtras from "@/components/tools/CalcExtras";
 
 const SITE = "https://techgeekstudio.com";
@@ -59,6 +60,7 @@ export default function AiSavingsPage() {
         { name: "AI Automation Savings Calculator", url: `${SITE}/tools/ai-agent-savings-calculator` },
       ]} />
       <AiSavingsClient />
+      <EmbedSnippet slug="ai-agent-savings-calculator" />
       <CalcExtras current="/tools/ai-agent-savings-calculator/" faqs={faqSchema.mainEntity} />
     </>
   );

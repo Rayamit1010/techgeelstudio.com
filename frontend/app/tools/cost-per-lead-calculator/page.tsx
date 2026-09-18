@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import CplClient from "./CplClient";
 import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
+import EmbedSnippet from "@/components/tools/EmbedSnippet";
 import CalcExtras from "@/components/tools/CalcExtras";
 
 const SITE = "https://techgeekstudio.com";
@@ -59,6 +60,7 @@ export default function CplPage() {
         { name: "Cost Per Lead Calculator", url: `${SITE}/tools/cost-per-lead-calculator` },
       ]} />
       <CplClient />
+      <EmbedSnippet slug="cost-per-lead-calculator" />
       <CalcExtras current="/tools/cost-per-lead-calculator/" faqs={faqSchema.mainEntity} />
     </>
   );
