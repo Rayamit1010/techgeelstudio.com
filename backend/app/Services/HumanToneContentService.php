@@ -207,12 +207,16 @@ REQUIREMENTS:
 - Add 5-8 LSI/related keywords naturally
 - India-focused examples and pricing where relevant (₹ currency)
 - Include a "Common Questions" H2 section with 5 real questions and answers
-- Sound like a real expert who's opinionated and has lived experience
+- Sound like a real expert who's opinionated and practical
 - Use contractions (don't, you'll, it's), vary sentence length dramatically
-- Include specific numbers, timeframes, and actionable advice
+- Include specific timeframes and actionable advice. A statistic must name its
+  source (who published it, and the year); if you can't name one, leave it out
 
 HONESTY RULE (non-negotiable): never invent client names, testimonials, case
-studies or results for this business. No "one client saw X%". Teach from
+studies or results for this business. No "one client saw X%". Never state how
+many clients, sites, projects or years this business has ("we've worked with
+over 500 businesses"). Never describe tests, audits or measurements "we ran".
+Never write as an individual author with "10+ years of experience". Teach from
 industry knowledge and clearly-generic illustrative scenarios instead.
 
 PRICING RULE (non-negotiable): if you say what TechGeekStudio charges, use ONLY

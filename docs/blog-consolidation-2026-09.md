@@ -50,3 +50,38 @@ The 108 remaining posts are still mostly generated, ~1,000–2,000 words, with n
 original data or screenshots. The next pass should improve the pillars rather
 than add more posts: real examples, real numbers, and internal links to the
 services they support.
+
+## Pass 3 — invented claims (18 Sept 2026)
+
+After the fallback-template purge (48 posts, commit 2e2a67f), the remaining
+posts were read for claims the business cannot back. **96 → 30 live posts.**
+
+**Unpublished and 301'd (18 posts):** ids 10, 11, 88, 91, 94, 98, 100, 101,
+105, 106, 108, 110, 113, 115, 166, 167, 182 (duplicates, or built on invented
+case studies and results for named companies), plus **178** ("Microsoft Clarity
+pricing… hidden costs"). Its premise is false: Clarity does not bill an Azure
+storage account. Its three "case studies" were invented. Rules are in the
+"Fabricated or duplicate posts" block of `frontend/public/.htaccess`.
+
+**Edited in place (sentence level):**
+- "We've worked with over 500 Indian businesses" (3 posts): the same over-claim
+  removed from the homepage in July.
+- "Our team has launched over 200 ecommerce sites". Now points to /portfolio/.
+- Invented author voices: "With over 10 years of experience… I", "the author's
+  10+ years". Removed.
+- A speed test that was never run ("We ran Lighthouse tests…" with FCP/TBT
+  figures). Replaced with how to compare platforms yourself.
+- Unsourced statistics: "78% of Indian users are mobile-first", "cuts
+  development time by 30%", "waste 30% of spend", and about 60 more across 21
+  posts. Either removed or softened to what is actually known.
+- BrightEdge 53% kept. It is real; the year (2019) was added.
+- Two "free audit" calls-to-action linked to `#` and promised PDFs nobody
+  produces. They now point to /free-website-audit/ and /free-google-ads-audit/.
+
+**Backups** (production `storage/app/`): `blog-claims-backup-20260918-*.json`,
+`blog-claims2-backup-*`, `blog-claims3-backup-*`, `blog-cta-backup-*`,
+`blog-189-backup-*`. Each holds the original content, per post id.
+
+**Rule for anything the autopilot writes from now on:** no first-person
+experience, client counts, tests or results unless they are on /portfolio/.
+The generator's prompts already say this. These posts pre-date that.
