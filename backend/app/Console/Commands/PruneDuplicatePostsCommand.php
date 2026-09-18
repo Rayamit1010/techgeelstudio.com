@@ -34,6 +34,8 @@ class PruneDuplicatePostsCommand extends Command
         {--min=2 : Only act on clusters with at least this many posts}
         {--impressions= : JSON file of {slug: impressions} from Search Console}
         {--keep-impressions=10 : Keep a duplicate that earned at least this many impressions}
+        {--map= : JSON file of {slug: pillar_slug} to prune explicitly, for editorial merges the
+                    keyword clustering will not catch (city permutations of one article, say)}
         {--restore : Republish every post this command pruned and exit}';
 
     protected $description = 'Unpublish near-duplicate posts onto a pillar and emit the 301 map';
@@ -61,6 +63,10 @@ class PruneDuplicatePostsCommand extends Command
         // A handful of impressions is noise, not a signal worth keeping a
         // duplicate page for; the pillar is always kept regardless.
         $keepAbove = max(1, (int) $this->option('keep-impressions'));
+
+        if ($mapFile = $this->option('map')) {
+            return $this->pruneFromMap($mapFile, $dry);
+        }
 
         $impressions = [];
         if ($file = $this->option('impressions')) {
@@ -176,6 +182,78 @@ class PruneDuplicatePostsCommand extends Command
 
         if ($dry) {
             $this->comment('Nothing saved. Re-run without --dry-run to apply.');
+        }
+
+        return self::SUCCESS;
+    }
+
+    /**
+     * Prune an explicit {slug: pillar} map. Used when the duplication is
+     * editorial rather than lexical — twenty posts about the same service in
+     * different cities score as distinct keywords but serve one article.
+     */
+    private function pruneFromMap(string $file, bool $dry): int
+    {
+        if (! is_readable($file)) {
+            $this->error("Cannot read {$file}");
+            return self::FAILURE;
+        }
+
+        $map = json_decode((string) file_get_contents($file), true) ?: [];
+        if (! $map) {
+            $this->error('Map is empty or not valid JSON.');
+            return self::FAILURE;
+        }
+
+        $redirects = [];
+        $pruned = 0;
+
+        foreach ($map as $slug => $pillarSlug) {
+            $post = Blog::where('slug', $slug)->first();
+            $pillar = Blog::where('slug', $pillarSlug)->first();
+
+            if (! $post) {
+                $this->warn("  skip {$slug} — not found");
+                continue;
+            }
+            if (! $pillar || $pillar->status !== 'published') {
+                $this->warn("  skip {$slug} — pillar {$pillarSlug} is missing or unpublished");
+                continue;
+            }
+            if ($post->status !== 'published') {
+                $this->warn("  skip {$slug} — already unpublished");
+                continue;
+            }
+
+            $this->line("    <fg=red>prune</> {$slug} -> {$pillarSlug}");
+            $redirects[$slug] = $pillarSlug;
+            $pruned++;
+
+            if (! $dry) {
+                $post->status = 'draft';
+                $post->canonical_url = '/blog/' . $pillarSlug . '/';
+                $post->pruned_at = now();
+                $post->saveQuietly();
+            }
+        }
+
+        $this->newLine();
+        $this->info(($dry ? '[DRY RUN] ' : '') . "{$pruned} pruned from map. Remaining published: "
+            . (Blog::where('status', 'published')->count() - ($dry ? $pruned : 0)));
+
+        if ($redirects) {
+            $path = storage_path('app/blog-redirects-' . date('Ymd-His') . '.txt');
+            $lines = [];
+            foreach ($redirects as $from => $to) {
+                $lines[] = "  RewriteRule ^blog/{$from}/?$ /blog/{$to}/ [R=301,L]";
+            }
+            file_put_contents($path, implode("
+", $lines) . "
+");
+            $this->info('301 rules written to ' . $path);
+            $this->newLine();
+            $this->line(implode("
+", $lines));
         }
 
         return self::SUCCESS;

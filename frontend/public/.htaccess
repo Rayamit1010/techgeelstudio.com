@@ -106,6 +106,23 @@ RewriteRule ^blog/e-commerce-mobile-app-development-company-in-india-complete-gu
   RewriteRule ^blog/android-app-development-company-india-complete-guide-2026-QGUU/?$ /blog/android-app-development-company-in-india-complete-guide-2026-tlRt/ [R=301,L]
   RewriteRule ^blog/app-development-process-in-india-complete-guide-2026-JV2E/?$ /blog/mobile-app-development-process-in-india-complete-guide-2026-9A5K/ [R=301,L]
 
+  # ── Editorial merge: app-development permutations (Sept 2026) ────────
+  # 22 app-development posts remained after the automated prune; most were
+  # the same article rewritten per city. Twelve merged onto four pillars
+  # (choose a company / market / cost / process) via blog:prune-duplicates --map.
+RewriteRule ^blog/bangalore-app-dev-ckjc/?$ /blog/how-to-choose-a-mobile-app-development-company-in-india-2026-aooe/ [R=301,L]
+  RewriteRule ^blog/mobile-app-development-companies-in-delhi-complete-guide-2026-26A3/?$ /blog/how-to-choose-a-mobile-app-development-company-in-india-2026-aooe/ [R=301,L]
+  RewriteRule ^blog/mobile-app-development-companies-in-mumbai-complete-guide-2026-0rsL/?$ /blog/how-to-choose-a-mobile-app-development-company-in-india-2026-aooe/ [R=301,L]
+  RewriteRule ^blog/mobile-app-development-companies-in-hyderabad-complete-guide-2026-IqM3/?$ /blog/how-to-choose-a-mobile-app-development-company-in-india-2026-aooe/ [R=301,L]
+  RewriteRule ^blog/mobile-app-development-companies-in-chennai-complete-guide-2026-vqJ9/?$ /blog/how-to-choose-a-mobile-app-development-company-in-india-2026-aooe/ [R=301,L]
+  RewriteRule ^blog/leading-app-development-companies-in-india-complete-guide-2026-8TC9/?$ /blog/how-to-choose-a-mobile-app-development-company-in-india-2026-aooe/ [R=301,L]
+  RewriteRule ^blog/top-mobile-app-development-agency-near-me-2026-guide-4alv/?$ /blog/how-to-choose-a-mobile-app-development-company-in-india-2026-aooe/ [R=301,L]
+  RewriteRule ^blog/mobile-application-development-services-in-india-complete-guide-2026-4w0X/?$ /blog/india-mobile-app-development-market-complete-guide-2026-k2Fn/ [R=301,L]
+  RewriteRule ^blog/mobile-app-development-services-for-startups-in-india-complete-guide-2026-HdEt/?$ /blog/india-mobile-app-development-market-complete-guide-2026-k2Fn/ [R=301,L]
+  RewriteRule ^blog/native-app-development-india-complete-guide-2026-wZ1y/?$ /blog/india-mobile-app-development-market-complete-guide-2026-k2Fn/ [R=301,L]
+  RewriteRule ^blog/affordable-app-development-india-complete-guide-2026-5x69/?$ /blog/app-development-cost-india-2026-breakdown-complete-guide-2026-Cp0S/ [R=301,L]
+  RewriteRule ^blog/how-to-develop-a-mobile-app-in-india-complete-guide-2026-KrU6/?$ /blog/mobile-app-development-process-in-india-complete-guide-2026-9A5K/ [R=301,L]
+
   # ── WordPress legacy slug → Next.js 301 redirects ────────
   RewriteRule ^seo-services/?$               /services/seo/ [R=301,L]
   RewriteRule ^seo-company-india/?$          /services/seo/ [R=301,L]
