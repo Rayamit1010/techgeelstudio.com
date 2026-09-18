@@ -117,8 +117,15 @@ PROMPT;
     /**
      * @param array{title?: string, intent?: string, cta?: string, secondary?: string} $brief
      */
+    /**
+     * True when this generation fell back to canned text because the AI call
+     * failed. Callers must not publish such an article (see SeoAutopilotService).
+     */
+    private bool $usedFallback = false;
+
     public function generateArticle(string $keyword, array $competitorInsights = [], string $tone = 'professional', array $brief = []): array
     {
+        $this->usedFallback = false;
         Log::info("HumanToneContentService: Generating article for '{$keyword}' (2-call mode, tone: {$tone})");
 
         // ── Call 1: Full article body ──────────────────────────────────────
@@ -162,6 +169,7 @@ PROMPT;
             'word_count'       => $wordCount,
             'ai_tone_score'    => $aiToneScore,
             'target_keyword'   => $keyword,
+            'used_fallback'    => $this->usedFallback,
         ];
     }
 
@@ -268,7 +276,10 @@ PROMPT;
             return $best;
         }
 
-        // Fallback: generate a shorter but functional article
+        // Every attempt failed. Return the canned body only so callers have
+        // something to inspect — it is flagged and must never be published.
+        $this->usedFallback = true;
+        Log::warning("Article body generation failed for '{$keyword}'; returning flagged fallback (not for publishing).");
         return $this->fallbackArticleBody($keyword);
     }
 
@@ -386,9 +397,12 @@ PROMPT;
             Log::warning("Meta/FAQ generation failed for '{$keyword}': " . $e->getMessage());
         }
 
+        // No FAQs is better than the canned ones: they were identical on every
+        // post and made claims nobody measured ("3-5x faster", "40-120% more
+        // organic traffic").
         return [
             'meta' => $this->fallbackMeta($keyword),
-            'faqs' => $this->fallbackFaqs($keyword),
+            'faqs' => [],
         ];
     }
 
@@ -587,7 +601,7 @@ Businesses that implement {$keyword} consistently and measure it properly tend t
 
 ## Why {$k} Matters for Indian Businesses
 
-The Indian digital market is growing at 25% annually. Here's the thing — most businesses are still using outdated strategies while their competitors are racing ahead with {$keyword}.
+Many businesses still rely on outdated strategies while their competitors put real effort into {$keyword}.
 
 Key benefits include:
 - Higher visibility in Google search results
@@ -616,14 +630,14 @@ The most effective approaches we've seen work consistently:
 For service businesses, local SEO delivers the fastest ROI. Optimize your Google Business Profile, build local citations, and create city-specific landing pages.
 
 **2. Long-tail Keyword Targeting**
-Competition for broad keywords is fierce. Target 3–5 word phrases specific to your service and location — conversion rates are 3x higher.
+Competition for broad keywords is fierce. Target longer phrases specific to your service and location; they usually attract people closer to buying.
 
 **3. Content Consistency**
 Publishing 2–4 quality articles per month builds authority faster than irregular bursts of content. Quality matters more than frequency.
 
 ## Common Mistakes to Avoid
 
-After working with hundreds of Indian businesses, these are the mistakes we see most often:
+These are the mistakes we see most often:
 
 - Targeting keywords that are too competitive for your current authority
 - Ignoring technical issues (slow page speed, broken links, missing meta tags)
@@ -632,15 +646,7 @@ After working with hundreds of Indian businesses, these are the mistakes we see 
 
 ## Pricing and Investment
 
-How much should you budget for {$keyword} in India?
-
-| Service Level | Monthly Cost | Best For |
-|--------------|-------------|----------|
-| Basic | ₹10,000–₹25,000 | Small local businesses |
-| Standard | ₹25,000–₹75,000 | Growing SMEs |
-| Premium | ₹75,000–₹2,00,000 | Competitive industries |
-
-These are ballpark figures. Your actual investment depends on industry competition, current website authority, and growth goals.
+Costs depend on industry competition, your site's current authority and your goals. Our own plans are published on the [pricing page](/pricing/).
 
 ## Common Questions About {$k}
 
@@ -648,7 +654,7 @@ These are ballpark figures. Your actual investment depends on industry competiti
 Most businesses see initial movement in 8–12 weeks, with significant results in 4–6 months. Competitive industries take longer.
 
 **Do I need a specialist for {$k}?**
-While you can learn the basics, a specialist will achieve results 3–5x faster and avoid expensive mistakes.
+You can learn the basics yourself. A specialist mainly saves you time and helps you avoid expensive mistakes.
 
 **What metrics should I track?**
 Focus on organic sessions, keyword rankings, conversion rate, and qualified leads — not just traffic volume.
@@ -667,7 +673,7 @@ MD;
         return [
             'title'            => Str::title($keyword) . " — Complete Guide {$year}",
             'meta_title'       => Str::limit(Str::title($keyword) . " Guide | TechGeekStudio", 60),
-            'meta_description' => Str::limit("Expert guide to {$keyword}. Data-driven strategies from TechGeekStudio, India's top digital marketing agency. Get results fast.", 155),
+            'meta_description' => Str::limit("A practical guide to {$keyword} for businesses in India, from TechGeekStudio.", 155),
             'tags'             => array_filter(array_slice(explode(' ', $keyword), 0, 5)),
         ];
     }
@@ -677,9 +683,9 @@ MD;
         $k = strtolower(trim($keyword));
         return [
             ['question' => "What is {$k}?",                                      'answer' => "It's a digital marketing strategy that helps businesses grow their online presence through targeted campaigns and proven techniques."],
-            ['question' => "How much does {$k} cost in India?",                   'answer' => "Pricing typically ranges from ₹10,000 to ₹1,00,000/month depending on scope, competition, and agency expertise."],
+            ['question' => "How much does {$k} cost in India?",                   'answer' => "It depends on scope and competition. Our own plans are published on our pricing page."],
             ['question' => "How long does {$k} take to show results?",            'answer' => "Most businesses see meaningful results within 3–6 months. Quick wins often appear in 4–8 weeks for low-competition keywords."],
-            ['question' => "Do I need an expert for {$k}?",                       'answer' => "While you can learn the basics yourself, a specialist will achieve results 3–5x faster and avoid costly mistakes."],
+            ['question' => "Do I need an expert for {$k}?",                       'answer' => "You can learn the basics yourself. A specialist mainly saves time and helps you avoid costly mistakes."],
             ['question' => "What is the difference between {$k} and paid ads?",   'answer' => "Organic strategies build long-term authority and free traffic, while paid ads give immediate visibility with ongoing spend required."],
             ['question' => "How do I measure {$k} success?",                      'answer' => "Track organic traffic, keyword rankings, conversion rate, and lead quality monthly using Google Analytics and Search Console."],
             ['question' => "Which industries benefit most from {$k}?",            'answer' => "E-commerce, service businesses, healthcare, real estate, and local businesses in competitive markets see the highest ROI."],
@@ -690,7 +696,7 @@ MD;
             ['question' => "How often should {$k} strategy be reviewed?",         'answer' => "Review performance monthly and make strategic adjustments quarterly based on ranking trends and competitor movements."],
             ['question' => "What content works best for {$k}?",                   'answer' => "Long-form guides (1500+ words), how-to articles, case studies, and FAQ pages consistently perform best for organic rankings."],
             ['question' => "How do I choose the right agency for {$k}?",          'answer' => "Look for case studies in your industry, transparent reporting, clear deliverables, and agencies that explain their strategy honestly."],
-            ['question' => "What results can I realistically expect from {$k}?",  'answer' => "A well-executed campaign typically delivers 40–120% increase in organic traffic within 6 months and 2–5x more qualified leads."],
+            ['question' => "What results can I realistically expect from {$k}?",  'answer' => "It depends on your market, competition and starting point. Judge progress on leads and their sources, not traffic alone."],
         ];
     }
 }

@@ -173,6 +173,19 @@ class SeoAutopilotService
                 $brief  = $selection['mode'] === 'create' && method_exists($kw, 'brief') ? $kw->brief() : [];
                 $result = $this->contentService->generateArticle($kw->keyword, [], $config->content_tone, $brief);
 
+                // The generator falls back to canned text when every AI call
+                // fails. That text was published as real articles for months:
+                // 48 of 96 live posts were one template with the keyword swapped
+                // in. A failed generation now publishes nothing.
+                if (! empty($result['used_fallback'])) {
+                    $details = "AI generation failed for '{$kw->keyword}'; nothing published (fallback text is never published).";
+                    Log::warning('[SeoAutopilot] ' . $details);
+                    $contentMessages[] = $details;
+                    $contentSkips++;
+                    $this->log($userId, 'daily', 'generate_blog', 'skipped', $details, ['keyword' => $kw->keyword]);
+                    continue;
+                }
+
                   // Never let a refresh replace a good article with a worse one.
                   //
                   // On 2026-09-11 this rewrote a 1,892-word post down to 404
