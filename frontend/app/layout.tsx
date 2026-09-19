@@ -165,6 +165,7 @@ const ORGANISATION_SCHEMA = {
         "Web Design", "AI Automation", "Content Marketing",
         "Graphic Design", "Mobile App Development", "CRM Development",
       ],
+      "founder": { "@type": "Person", "name": "Amit Ray", "jobTitle": "Founder & CEO" },
       "sameAs": [
         "https://www.linkedin.com/company/techgeekstudio",
         "https://www.instagram.com/techgeekstudio",

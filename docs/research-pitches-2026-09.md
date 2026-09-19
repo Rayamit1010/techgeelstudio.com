@@ -130,7 +130,7 @@ hours; no reply means no coverage. So one email, no chasing.
 >
 > Disclosure: I run TechGeekStudio, a digital marketing agency in Delhi.
 >
-> [name]
+> Amit Ray, Founder & CEO
 > hello@techgeekstudio.com · +91 93542 23369
 
 ---

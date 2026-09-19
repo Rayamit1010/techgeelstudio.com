@@ -29,7 +29,7 @@ Week 4 of the September 2026 growth plan. Everything here is ready to paste. The
 - Team size band
 - Hourly rate band in USD (Clutch and GoodFirms ask for it)
 - Minimum project size in USD
-- Founder name, photo and LinkedIn URL
+- Founder photo and LinkedIn URL (name confirmed: Amit Ray, Founder & CEO)
 - Two or three real clients willing to leave a verified review
 
 ## 2. Profile copy
@@ -115,7 +115,7 @@ Journalists post requests for expert comments; a good, fast answer can earn a me
 >
 > [One sentence on why: what you see in client work, described without naming clients or quoting results you can't show.]
 >
-> [Founder name], Founder, TechGeekStudio (Delhi-based digital marketing and AI automation agency)
+> Amit Ray, Founder & CEO, TechGeekStudio (Delhi-based digital marketing and AI automation agency)
 > techgeekstudio.com | [LinkedIn URL]
 
 **Worked example** (for a request like "How should small businesses budget for digital marketing?")
@@ -128,7 +128,7 @@ Journalists post requests for expert comments; a good, fast answer can earn a me
 >
 > The most common mistake we see is spending on ads before conversion tracking works, which makes it impossible to tell good campaigns from bad ones.
 >
-> [Founder name], Founder, TechGeekStudio (Delhi-based digital marketing and AI automation agency)
+> Amit Ray, Founder & CEO, TechGeekStudio (Delhi-based digital marketing and AI automation agency)
 
 **Process**
 

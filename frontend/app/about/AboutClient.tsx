@@ -50,6 +50,7 @@ export default function AboutClient() {
           <span className="section-label">About TechGeekStudio</span>
           <h1 style={{ fontSize: "clamp(2.5rem, 5vw, 4rem)", fontWeight: 800, lineHeight: 1.1, margin: "1rem 0 1.5rem" }}>We Build <span className="gradient-text-mint">Growth Engines.</span></h1>
           <p style={{ fontSize: "1.2rem", color: "var(--color-text-secondary)", lineHeight: 1.8, marginBottom: "3rem", maxWidth: 700 }}>Founded in 2020, TechGeekStudio started with one mission: prove that small and mid-size businesses deserve the same AI-powered marketing sophistication as enterprise brands.</p>
+          <p style={{ fontSize: "1rem", color: "var(--color-text-secondary)", marginTop: "-2rem", marginBottom: "3rem" }}>Led by <strong style={{ color: "var(--color-text-primary)" }}>Amit Ray</strong>, Founder &amp; CEO.</p>
           <div style={{ display: "flex", gap: "2.5rem", flexWrap: "wrap" }}>
             {stats.map((s) => (
               <div key={s.label} className="about-stat">

@@ -86,7 +86,7 @@ Keep them under 150 words. One ask. No attachments.
 > If it's useful for [newsletter], take any of the figures. Happy to pull a
 > different cut of the data — by rank band, or by check — if that suits better.
 >
-> — [name], TechGeekStudio (we're a Delhi agency; the study is free to use
+> — Amit Ray, Founder & CEO, TechGeekStudio (we're a Delhi agency; the study is free to use
 > either way)
 
 ### B. Journalist, story angle first
@@ -104,7 +104,7 @@ Keep them under 150 words. One ask. No attachments.
 > I'm happy to be quoted or to hand over the data for your own analysis:
 > https://techgeekstudio.com/research/website-seo-basics-india-2026/
 >
-> — [name], TechGeekStudio
+> — Amit Ray, Founder & CEO, TechGeekStudio
 
 ### C. Community post (no link in the post body)
 

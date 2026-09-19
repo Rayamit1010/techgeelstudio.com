@@ -74,7 +74,7 @@ Under 120 words. One ask. Disclose we're an agency.
 > If it fits, it might be worth adding. There's also an embed code on the page
 > if you'd rather show it directly. Either way, thanks for keeping the list up.
 >
-> — [name], TechGeekStudio (a digital marketing agency in Delhi)
+> — Amit Ray, Founder & CEO, TechGeekStudio (a digital marketing agency in Delhi)
 
 ### B. Partner or client, offering the embed
 
