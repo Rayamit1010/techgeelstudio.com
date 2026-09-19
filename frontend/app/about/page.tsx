@@ -5,11 +5,11 @@ import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 
 export const metadata: Metadata = {
   title: "About Us | AI Marketing Agency, Founded 2020",
-  description: "TechGeekStudio was founded in 2020 to give SMBs enterprise-grade AI marketing. Meet the Delhi team behind our SEO, ads, web and AI automation work for businesses in India and abroad.",
+  description: "TechGeekStudio was founded in 2020 to give SMBs enterprise-grade AI marketing. A Delhi agency doing SEO, ads, web and AI automation work for businesses in India and abroad.",
   alternates: { canonical: "https://techgeekstudio.com/about" },
   openGraph: {
     title: "About TechGeekStudio | AI Marketing Agency, Founded 2020",
-    description: "Founded in 2020. Meet the team behind TechGeekStudio's AI-powered digital marketing work.",
+    description: "Founded in 2020. How TechGeekStudio approaches SEO, paid media, websites and automation.",
     url: "https://techgeekstudio.com/about",
     images: [{ url: "https://techgeekstudio.com/og/about.png", width: 1200, height: 630, alt: "About TechGeekStudio" }],
   },

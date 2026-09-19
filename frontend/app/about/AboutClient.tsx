@@ -21,9 +21,9 @@ const values = [
 ];
 
 const team = [
-  { name: "Rahul Sharma", role: "Founder & CEO", avatar: "RS", color: "#2563EB", bio: "Growth strategist focused on practical SEO, paid acquisition, and conversion systems." },
-  { name: "Priya Nair", role: "Head of SEO", avatar: "PN", color: "#4338CA", bio: "SEO strategist focused on technical cleanup and measurable search visibility." },
-  { name: "Arjun Mehta", role: "Head of Paid Media", avatar: "AM", color: "#7C3AED", bio: "Paid media specialist focused on cleaner tracking and lead quality." },
+  { name: "Strategy & SEO", role: "Search visibility", avatar: "SEO", color: "#2563EB", bio: "Technical cleanup, content and local SEO, planned around the searches your buyers actually make." },
+  { name: "Paid media", role: "Google & Meta ads", avatar: "ADS", color: "#4338CA", bio: "Campaigns built on clean conversion tracking, judged on lead quality rather than clicks." },
+  { name: "Web & automation", role: "Sites, CRM & AI workflows", avatar: "WEB", color: "#7C3AED", bio: "Fast websites, landing pages and the automations that follow up on every enquiry." },
 ];
 
 export default function AboutClient() {
@@ -64,7 +64,7 @@ export default function AboutClient() {
       <section className="section-padding" style={{ background: "var(--color-bg)" }}>
         <div className="container">
           <h2 style={{ fontSize: "2rem", fontWeight: 800, margin: "0 0 1rem" }}>Our <span className="gradient-text-violet">Mission</span></h2>
-          <p style={{ color: "var(--color-text-secondary)", lineHeight: 1.8, maxWidth: 700 }}>With AI-assisted workflows and a team of focused specialists, we make senior-level SEO, ads, content, and conversion thinking more accessible to growing teams.</p>
+          <p style={{ color: "var(--color-text-secondary)", lineHeight: 1.8, maxWidth: 700 }}>With AI-assisted workflows, we make senior-level SEO, ads, content, and conversion thinking more accessible to growing teams.</p>
         </div>
       </section>
 
@@ -85,7 +85,7 @@ export default function AboutClient() {
 
       <section className="section-padding" style={{ background: "var(--color-bg)" }} ref={teamRef}>
         <div className="container">
-          <h2 style={{ fontSize: "2rem", fontWeight: 800, margin: "0 0 2rem", textAlign: "center" }}>The <span className="gradient-text-mint">Team</span></h2>
+          <h2 style={{ fontSize: "2rem", fontWeight: 800, margin: "0 0 2rem", textAlign: "center" }}>What we <span className="gradient-text-mint">cover</span></h2>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1.5rem" }}>
             {team.map((member) => (
               <div key={member.name} className="team-card" style={{ background: "var(--color-bg-card)", border: "1px solid var(--color-border)", borderRadius: "var(--radius-lg)", padding: "2rem", display: "flex", gap: "1.25rem", alignItems: "flex-start" }}>
