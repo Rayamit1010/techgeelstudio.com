@@ -135,3 +135,23 @@ Journalists post requests for expert comments; a good, fast answer can earn a me
 1. Check each platform once a day; answer only requests that match the topics above.
 2. Draft in the template, and have the founder approve and send.
 3. Log each response (date, outlet, request, sent yes/no, published yes/no, link) so the week 13 review can count earned mentions and links.
+
+## 5. Update, 19 Sept 2026
+
+**Google Business Profile has been created** (owner's Google account, rayamit1010@gmail.com), as TechGeekStudio. Primary category Internet marketing service; phone +91 93542 23369; website techgeekstudio.com; service area Delhi.
+It is set up as a **service-area business**: the owner confirmed clients don't visit the office, so the address is hidden and used only for verification.
+- **Still to do (owner):** verification. Google offered a business video: premises, equipment and proof of management. Open business.google.com → Verify.
+- After verification: add Noida, Gurugram, Ghaziabad and Faridabad as service areas (the setup flow only accepted Delhi), then services, a description, hours (Mon to Sat, 10:00 to 19:00), a logo and photos.
+
+**Add these two once the Google profile is verified.** Both are free and import from Google, so they take about ten minutes each:
+
+| Directory | Why |
+|---|---|
+| Bing Places (bingplaces.com) | "Import from Google Business Profile" copies everything; covers Bing, Copilot and DuckDuckGo maps |
+| Apple Business Connect (businessconnect.apple.com) | Apple Maps and Siri; many iPhone users in the UK, UAE and Australia |
+
+**Overseas markets (UK, UAE, Australia, US).** Local directories there (Yell, Yellow Pages UAE, Yellow Pages Australia, Hotfrog AU) require an address in that country. Listing a Delhi business in them either gets rejected or breaks their rules, so **skip them**. Clutch, GoodFirms, DesignRush and Sortlist (section 3) are where buyers in those markets search for agencies, and they accept an India address.
+
+**Copy check.** The long description (section 2) ends with "we're happy to connect you with a reference". Keep that line only once a real client has agreed to be a reference.
+
+**The About page no longer names a team.** The three people it listed weren't real, and they were replaced on 19 Sept. Directories that ask for a founder name, photo and LinkedIn must use the real founder's details.
