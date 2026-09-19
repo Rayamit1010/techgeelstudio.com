@@ -154,3 +154,12 @@ convert slowly but the links are usually from real publications.
 Once you say go on a given item, I'll prepare the exact send (or post text) and
 log it in the tracking table in `research-outreach-kit.md`. I won't send
 anything before then.
+
+## Sent log
+
+| Date | Item | Channel | From | Status |
+|---|---|---|---|---|
+| 2026-09-18 | afaqs! pitch (rewritten in "we", signed "The TechGeekStudio team") | newsteam@afaqs.com | hello@techgeekstudio.com | Sent. A reply within 48h means interest; no reply means no coverage. Don't chase. |
+| — | r/SEO post | Reddit | owner | Not posted: Reddit is blocked from automated browsing. The owner posts the text in section 1 from their own account. |
+| — | SEOFOMO | — | — | Skipped (owner's call): its rules ban AI-written or commercial submissions. |
+| — | Search Engine Roundtable | — | — | Only once the r/SEO thread exists and has replies. |
