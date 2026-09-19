@@ -91,7 +91,7 @@ RewriteRule ^blog/e-commerce-mobile-app-development-company-in-india-complete-gu
   RewriteRule ^blog/local-seo-services-complete-guide-2026/?$ /blog/local-seo-for-dentists-india-guide/ [R=301,L]
   RewriteRule ^blog/ai-marketing-automation-india-Z7p9/?$ /blog/ai-marketing-automation-for-real-estate-india-guide/ [R=301,L]
   RewriteRule ^blog/digital-marketing-agency-india-ultimate-guide-Em2L/?$ /services/ai-automation/ [R=301,L]
-  RewriteRule ^blog/best-digital-marketing-agency-in-noida-complete-guide-2026-Dx6Q/?$ /blog/best-digital-marketing-agency-in-noida-complete-guide-for-indian-businesses-2026-bTUX/ [R=301,L]
+  RewriteRule ^blog/best-digital-marketing-agency-in-noida-complete-guide-2026-Dx6Q/?$ /locations/noida/ [R=301,L]
   RewriteRule ^blog/seo-agency-india-complete-guide-2026-kgNI/?$ /services/seo/ [R=301,L]
   RewriteRule ^blog/social-media-marketing-company-india-complete-guide-2026-syW7/?$ /blog/how-to-choose-an-seo-agency-12-questions-to-ask-before-you-sign-UuD9/ [R=301,L]
   RewriteRule ^blog/performance-marketing-agency-india-complete-guide-2026-mu1T/?$ /blog/performance-marketing-india-complete-guide-2026-gpHM/ [R=301,L]
@@ -110,13 +110,13 @@ RewriteRule ^blog/e-commerce-mobile-app-development-company-in-india-complete-gu
   # 22 app-development posts remained after the automated prune; most were
   # the same article rewritten per city. Twelve merged onto four pillars
   # (choose a company / market / cost / process) via blog:prune-duplicates --map.
-RewriteRule ^blog/bangalore-app-dev-ckjc/?$ /blog/how-to-choose-a-mobile-app-development-company-in-india-2026-aooe/ [R=301,L]
-  RewriteRule ^blog/mobile-app-development-companies-in-delhi-complete-guide-2026-26A3/?$ /blog/how-to-choose-a-mobile-app-development-company-in-india-2026-aooe/ [R=301,L]
-  RewriteRule ^blog/mobile-app-development-companies-in-mumbai-complete-guide-2026-0rsL/?$ /blog/how-to-choose-a-mobile-app-development-company-in-india-2026-aooe/ [R=301,L]
-  RewriteRule ^blog/mobile-app-development-companies-in-hyderabad-complete-guide-2026-IqM3/?$ /blog/how-to-choose-a-mobile-app-development-company-in-india-2026-aooe/ [R=301,L]
-  RewriteRule ^blog/mobile-app-development-companies-in-chennai-complete-guide-2026-vqJ9/?$ /blog/how-to-choose-a-mobile-app-development-company-in-india-2026-aooe/ [R=301,L]
-  RewriteRule ^blog/leading-app-development-companies-in-india-complete-guide-2026-8TC9/?$ /blog/how-to-choose-a-mobile-app-development-company-in-india-2026-aooe/ [R=301,L]
-  RewriteRule ^blog/top-mobile-app-development-agency-near-me-2026-guide-4alv/?$ /blog/how-to-choose-a-mobile-app-development-company-in-india-2026-aooe/ [R=301,L]
+RewriteRule ^blog/bangalore-app-dev-ckjc/?$ /blog/best-india-app-developers-aiBH/ [R=301,L]
+  RewriteRule ^blog/mobile-app-development-companies-in-delhi-complete-guide-2026-26A3/?$ /blog/best-india-app-developers-aiBH/ [R=301,L]
+  RewriteRule ^blog/mobile-app-development-companies-in-mumbai-complete-guide-2026-0rsL/?$ /blog/best-india-app-developers-aiBH/ [R=301,L]
+  RewriteRule ^blog/mobile-app-development-companies-in-hyderabad-complete-guide-2026-IqM3/?$ /blog/best-india-app-developers-aiBH/ [R=301,L]
+  RewriteRule ^blog/mobile-app-development-companies-in-chennai-complete-guide-2026-vqJ9/?$ /blog/best-india-app-developers-aiBH/ [R=301,L]
+  RewriteRule ^blog/leading-app-development-companies-in-india-complete-guide-2026-8TC9/?$ /blog/best-india-app-developers-aiBH/ [R=301,L]
+  RewriteRule ^blog/top-mobile-app-development-agency-near-me-2026-guide-4alv/?$ /blog/best-india-app-developers-aiBH/ [R=301,L]
   RewriteRule ^blog/mobile-application-development-services-in-india-complete-guide-2026-4w0X/?$ /services/app-development/ [R=301,L]
   RewriteRule ^blog/mobile-app-development-services-for-startups-in-india-complete-guide-2026-HdEt/?$ /services/app-development/ [R=301,L]
   RewriteRule ^blog/native-app-development-india-complete-guide-2026-wZ1y/?$ /services/app-development/ [R=301,L]
@@ -179,6 +179,10 @@ RewriteRule ^blog/automate-digital-marketing-complete-guide-2026/?$ /services/ai
 
   # ── Fabricated or duplicate posts (Sept 2026) ────────
   RewriteRule ^blog/microsoft-clarity-pricing-in-2026-free-tool-hidden-costs-explained-XBFy/?$ /blog/ [R=301,L]
+  RewriteRule ^blog/shopify-vs-woocommerce-best-choice-for-indian-businesses-Vbrs/?$ /blog/shopify-vs-wordpress-for-an-indian-business-cost-seo-and-speed-Npur/ [R=301,L]
+  RewriteRule ^blog/what-is-best-ai-agent-development-company-in-usa-complete-guide-for-indian-businesses-2026-xKaZ/?$ /services/ai-agents/ [R=301,L]
+  RewriteRule ^blog/best-digital-marketing-agency-in-noida-complete-guide-for-indian-businesses-2026-bTUX/?$ /locations/noida/ [R=301,L]
+  RewriteRule ^blog/how-to-choose-a-mobile-app-development-company-in-india-2026-aooe/?$ /blog/best-india-app-developers-aiBH/ [R=301,L]
   # Invented results, invented internal tests, invented pricing tables, an
   # off-topic post, and generic posts that duplicated our own service pages.
   RewriteRule ^blog/best-step-by-step-drawing-app-complete-guide-2026-Rsiq/?$ /blog/ [R=301,L]
@@ -296,7 +300,7 @@ RewriteRule ^blog/automate-digital-marketing-complete-guide-2026/?$ /services/ai
   RewriteRule ^blog/seo-company-bangalore-complete-guide-2026-1N81/?$ /services/seo/ [R=301,L]
   RewriteRule ^blog/seo-services-india-complete-guide-2026-e3ZF/?$ /services/seo/ [R=301,L]
   RewriteRule ^blog/shopify-development-india-complete-guide-2026-yCd8/?$ /services/shopify/ [R=301,L]
-  RewriteRule ^blog/shopify-vs-woocommerce-for-indian-businesses-complete-guide-for-indian-businesses-2026-7azZ/?$ /blog/shopify-vs-woocommerce-best-choice-for-indian-businesses-Vbrs/ [R=301,L]
+  RewriteRule ^blog/shopify-vs-woocommerce-for-indian-businesses-complete-guide-for-indian-businesses-2026-7azZ/?$ /blog/shopify-vs-wordpress-for-an-indian-business-cost-seo-and-speed-Npur/ [R=301,L]
   RewriteRule ^blog/social-media-marketing-agency-india-complete-guide-2026-DIvG/?$ /blog/how-to-choose-an-seo-agency-12-questions-to-ask-before-you-sign-UuD9/ [R=301,L]
   RewriteRule ^blog/top-mobile-app-development-companies-india-complete-guide-2026-QoBx/?$ /services/app-development/ [R=301,L]
   RewriteRule ^blog/ui-ux-design-agency-india-complete-guide-2026-7vUg/?$ /services/ui-ux/ [R=301,L]

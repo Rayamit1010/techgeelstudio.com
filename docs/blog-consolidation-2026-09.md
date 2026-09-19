@@ -85,3 +85,15 @@ storage account. Its three "case studies" were invented. Rules are in the
 **Rule for anything the autopilot writes from now on:** no first-person
 experience, client counts, tests or results unless they are on /portfolio/.
 The generator's prompts already say this. These posts pre-date that.
+
+## Pass 4: internal links and a second template (19 Sept 2026)
+
+**Search reality (Search Console, 90 days): 4 impressions across all 30 posts, 0 clicks.** Existing traffic can't set priorities here, so the pass targets what a reader needs next.
+
+- **Contextual internal links:** up to 4 per post, added only where the anchor phrase already appears in body text, pointing to the matching service page, calculator or guide. Never in headings, tables or FAQs. 24 posts updated; script `improve/linker.py` (scratchpad).
+- **Self-links removed:** 7 posts linked to themselves.
+- **Second template found and removed:** posts 22 (Shopify vs WooCommerce), 24 (AI agent company USA) and 25 (Noida agency) shared one body, "Step 1: Audit Your Current Position… Step 7", with the title keyword swapped in. None of them discussed its topic. Unpublished and 301'd to post 190, /services/ai-agents/ and /locations/noida/.
+- **Post 180 merged:** 502 words, redirected into its twin post 114 (best India app developers).
+- 9 older redirects that would have chained through these posts now point straight to their final targets. 153 blog rules, 0 chains.
+
+**26 posts live.** Backup: `storage/app/blog-links-backup-20260919-*.json`.
