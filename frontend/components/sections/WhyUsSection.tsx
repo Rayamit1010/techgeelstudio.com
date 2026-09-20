@@ -175,9 +175,9 @@ export default function WhyUsSection() {
           <span className="section-label why-label">Why TechGeekStudio</span>
 
           <h2 className="why-heading">
-            We Don&apos;t Just Manage<br />
-            <span className="gradient-text-violet">Campaigns. We Build</span><br />
-            Growth Engines.
+            Why hire us<br />
+            <span className="gradient-text-violet">instead of a bigger</span><br />
+            agency.
           </h2>
 
           <p className="why-body">

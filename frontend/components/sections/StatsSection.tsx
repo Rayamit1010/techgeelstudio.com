@@ -162,7 +162,7 @@ export default function StatsSection() {
         <div className="stats-header-v2">
           <span className="section-label stats-section-label">By The Numbers</span>
           <h2 className="stats-heading">
-            Results That <span className="gradient-text-mint">Speak Louder</span> Than Promises
+            How we <span className="gradient-text-mint">work</span>, in numbers
           </h2>
           <p className="stats-subhead">
             Real metrics. Real clients. Real compounding growth.

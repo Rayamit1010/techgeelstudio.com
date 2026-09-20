@@ -41,7 +41,7 @@ export default function PortfolioPreview() {
         <div className="portfolio-header">
           <div>
             <span className="section-label">Selected Work</span>
-            <h2>Live Delivery That <span className="gradient-text-pink">Builds Trust</span></h2>
+            <h2>Websites we <span className="gradient-text-pink">built and run</span></h2>
             <p style={{ color: "var(--color-text-secondary)", marginTop: "0.75rem", maxWidth: 500 }}>
               A few real websites from sectors we actively work in, shown without inflated metrics or manufactured claims.
             </p>

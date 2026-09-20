@@ -49,6 +49,7 @@ export default function HeroSection() {
   const orb3Ref    = useRef<HTMLDivElement>(null);
   const mouseRef   = useRef({ x: 0, y: 0 });
 
+  const [auditUrl,  setAuditUrl]  = useState("");
   const [phraseIdx, setPhraseIdx] = useState(0);
   const [displayed, setDisplayed] = useState("");
   const [typing,    setTyping]    = useState(true);
@@ -323,17 +324,35 @@ export default function HeroSection() {
           {/* CTAs */}
           <div className="hero__ctas">
             {/* Primary CTA: direct link — always works, no JS dependency */}
-            <Link
-              href="/free-audit"
-              className="hero__btn-primary"
-              onClick={() => { trackExperimentClick("hero_primary_cta", heroCta); trackExperimentClick("hero_headline", heroTitle); }}
+            <form
+              className="hero__audit"
+              onSubmit={(e) => {
+                e.preventDefault();
+                trackExperimentClick("hero_primary_cta", heroCta);
+                trackExperimentClick("hero_headline", heroTitle);
+                const site = auditUrl.trim();
+                window.location.href = site
+                  ? `/free-website-audit/?url=${encodeURIComponent(site)}`
+                  : "/free-website-audit/";
+              }}
             >
-              <span className="hero__btn-shimmer" />
-              {heroCtaText}
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </Link>
+              <input
+                type="text"
+                inputMode="url"
+                className="hero__audit-input"
+                placeholder="yourwebsite.com"
+                aria-label="Your website address"
+                value={auditUrl}
+                onChange={(e) => setAuditUrl(e.target.value)}
+              />
+              <button type="submit" className="hero__btn-primary">
+                <span className="hero__btn-shimmer" />
+                {heroCtaText}
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </button>
+            </form>
             <Link href="/contact" className="hero__btn-ghost">
               Book Free Call
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
@@ -606,6 +625,24 @@ export default function HeroSection() {
 
         /* ── CTA Buttons ── */
         .hero__ctas { display: flex; gap: 0.875rem; flex-wrap: wrap; margin-bottom: 1rem; align-items: center; }
+
+        .hero__audit { display: flex; align-items: stretch; gap: 0.5rem; flex-wrap: wrap; flex: 0 1 auto; }
+        .hero__audit-input {
+          width: 190px; min-width: 0; flex: 0 1 190px;
+          padding: 0.85rem 1rem;
+          font-size: 0.95rem; font-family: inherit;
+          color: var(--color-text-primary);
+          background: #fff;
+          border: 1px solid rgba(15,23,42,0.18);
+          border-radius: 12px;
+          transition: border-color .2s, box-shadow .2s;
+        }
+        .hero__audit-input::placeholder { color: rgba(15,23,42,0.4); }
+        .hero__audit-input:focus {
+          outline: none; border-color: #2563EB;
+          box-shadow: 0 0 0 3px rgba(37,99,235,0.16);
+        }
+        @media (max-width: 600px) { .hero__audit { width: 100%; } .hero__audit-input { min-width: 0; width: 100%; flex: 1 1 100%; } }
 
         .hero__btn-primary {
           position: relative; overflow: hidden;

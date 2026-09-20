@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import studyData from "@/lib/research/website-seo-basics-2026.json";
 import { getAttribution } from "@/lib/attribution";
 import TurnstileWidget from "@/components/common/TurnstileWidget";
@@ -46,15 +46,14 @@ export default function AuditClient() {
   const gate = useExperiment("audit_report_gate", ["control", "v1"]);
   const openReport = gate === "v1";
 
-  const runAudit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!url.trim()) return;
+  const doAudit = async (target: string) => {
+    if (!target.trim()) return;
     setPhase("loading"); setError(""); setReport(null); setUnlocked(false);
     try {
       const res = await fetch(`${BACKEND}/api/audit`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url: url.trim() }),
+        body: JSON.stringify({ url: target.trim() }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -69,6 +68,18 @@ export default function AuditClient() {
       setPhase("idle");
     }
   };
+
+  const runAudit = (e: React.FormEvent) => { e.preventDefault(); void doAudit(url); };
+
+  // The homepage hero captures the URL and sends the visitor here with ?url=,
+  // so the audit starts on arrival instead of asking them to type it twice.
+  useEffect(() => {
+    const handed = new URLSearchParams(window.location.search).get("url");
+    if (!handed) return;
+    setUrl(handed);
+    void doAudit(handed);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const unlock = async (e: React.FormEvent) => {
     e.preventDefault();

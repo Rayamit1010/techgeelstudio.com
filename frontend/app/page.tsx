@@ -127,37 +127,28 @@ export default async function HomePage() {
       <HeroSection />
       <TrustedBySection />
       <ServicesGrid />
-      {/* Pricing and proof sit directly under the services: they are the next two
-          questions a buyer has, and burying them under our own argument cost us
-          the visitors who only ever see the top of this page. */}
-      <div className="aurora motion-rise">
-        <PricingTeaser />
-      </div>
+      {/* Proof, then price. A buyer asks "can you do this?" before "what does it
+          cost?", and the work is the strongest thing we have. One mid-page CTA,
+          not three: the page already ends with CtaBanner. */}
       <div className="motion-rise">
         <PortfolioPreview />
       </div>
+      <div className="aurora motion-rise">
+        <PricingTeaser />
+      </div>
       <WhyUsSection />
-      {/* Mid-page CTA #1 — after Why Us, before stats — catches convinced early visitors */}
-      <MidPageCta
-        heading="Ready to Get More Customers from Google?"
-        sub="Free 30-min strategy call. We'll audit your current digital presence and map a 90-day plan."
-        primaryLabel="Book Free Strategy Call"
-        primaryHref="/contact"
-        waText="Hi Amit, I want to book a free strategy call."
-      />
       <div className="motion-rise">
         <StatsSection />
       </div>
       <div className="motion-rise">
         <ProcessSection />
       </div>
-      {/* Mid-page CTA #2 — after portfolio, captures visitors who checked work */}
       <MidPageCta
-        heading="Like What You See? Let's Do This for Your Business."
-        sub="Get a free audit of your current SEO, ads, or website — delivered in 24 hours."
-        primaryLabel="Get My Free Audit"
-        primaryHref="/free-audit"
-        waText="Hi Amit, I want a free audit of my website."
+        heading="See what your site is missing"
+        sub="Run the free audit on your own website. It checks the basics in about a minute, on screen, with no signup."
+        primaryLabel="Audit my website"
+        primaryHref="/free-website-audit/"
+        waText="Hi, I want a free audit of my website."
       />
       {/* Real Google reviews — renders nothing until the GBP has reviews */}
       <GoogleReviews />
