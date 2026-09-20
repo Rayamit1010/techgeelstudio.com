@@ -155,3 +155,21 @@ It is set up as a **service-area business**: the owner confirmed clients don't v
 **Copy check.** The long description (section 2) ends with "we're happy to connect you with a reference". Keep that line only once a real client has agreed to be a reference.
 
 **The About page no longer names a team.** The three people it listed weren't real, and they were replaced on 19 Sept. Directories that ask for a founder name, photo and LinkedIn must use the real founder's details.
+
+## 6. Directory listings, 19–20 Sept 2026
+
+All five accounts were created by the owner; profile fields were filled in from the website. **Owner-supplied facts used everywhere: founded 2020, team 2–9, under $25/hour, minimum project $100.**
+
+| Directory | State | Left to do |
+|---|---|---|
+| Clutch | Free profile created (vendor.clutch.co). Service lines: SEO 35%, PPC 30%, social media 20%, web design 15% | Ask 2 real clients for a verified review; Clutch contacts them directly |
+| DesignRush | Submitted, under review. Logo, 3 images, slogan, description, overview, 9 services, SEO+PPC specialisms, 4 industries, client sizes, 3 client names | Wait for approval, then add the profile URL to `sameAs` |
+| Sortlist | **Live.** Logo, cover, tagline, description, 2020, English/Hindi, Delhi, phone, website, SEO service (from EUR 260/month) | Add remaining services; profile quality index was 24% |
+| GoodFirms | Steps 1–3 saved (identity, key details, contact, description, 3 reasons, AI tools, location, services 85/15 with focus areas) | Step 4 Clients & Industries: confirm key clients saved, then Save & Finish |
+| Justdial | Account created by OTP | Business details |
+
+**Two gotchas worth remembering.**
+- **GoodFirms' "Please fix the highlighted fields" message names no field.** The blocker was the collapsed **AI Tools & Purpose** section, which is required and ships pre-filled with ~10 suggested tools, each needing a purpose. Only Claude, ChatGPT and Gemini were kept (the ones actually used); the other seven were deleted. Find hidden validation errors with `document.querySelectorAll('.text-destructive')`.
+- **Both GoodFirms and Clutch require percentage splits that total 100%,** for services, service focus areas, client sizes and industries. The industry split used here mirrors the portfolio: eCommerce/retail 30, real estate 20, automotive 20, hospitality 20, healthcare 10.
+
+**Client names are now published on DesignRush and GoodFirms** (Opulent Echoes, Monk & Mei, AutoNexus, Montrose Pet Clinic). They are already public on /portfolio/, but **confirm each is happy to be named on third-party directories** and remove any who aren't.
