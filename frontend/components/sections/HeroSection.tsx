@@ -11,7 +11,7 @@ const proofPoints = [
     icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3h12M6 8h12M9.5 13H6l7 8M6 8c6 0 6 5 0 5"/></svg>,
   },
   {
-    value: "20+ live sites", label: "Client work you can open", color: "#4338CA",
+    value: "16 live sites", label: "Client work you can open", color: "#4338CA",
     icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18z"/></svg>,
   },
   {
@@ -408,7 +408,7 @@ export default function HeroSection() {
             </Link>
             <Link href="/portfolio" className="hero__answer sheen">
               <span className="hero__answer-k">What proof</span>
-              <span className="hero__answer-v">20+ live client sites</span>
+              <span className="hero__answer-v">16 live client sites</span>
               <span className="hero__answer-n">open them and judge for yourself</span>
             </Link>
           </div>

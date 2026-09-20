@@ -114,7 +114,6 @@ const DEMO_WEBSITES: WebsiteShowcase[] = [
   { id: 22, name: "Let's Blujam",           url: "https://letsblujam.com",              description: "Curated luxury holiday villa rentals in Goa — private pools, Airbnb-listed, ₹5K–15K/night.", category: "Web Design",      tags: ["Hospitality", "Goa", "Villas"],  color: "#7C3AED", technology: "WordPress",   businessCategory: "Hospitality" },
 
   // ── Healthcare ──
-  { id: 23, name: "Montrose Pet Clinic",    url: "https://montrosepetclinic.com",       description: "Full-service veterinary clinic in Beaumont, Alberta — built with Next.js for seamless bookings.", category: "Web Design",      tags: ["Healthcare", "Canada", "Vets"],  color: "#4338CA", technology: "Next.js",     businessCategory: "Healthcare" },
 
   // ── Technology ──
   { id: 15, name: "ShiftKey Labs",          url: "https://shiftkeylabs.ca",             description: "Canadian tech innovation lab — software development and digital solutions.", category: "Web Design",      tags: ["IT Services", "Canada"],         color: "#2563EB", technology: "WordPress",   businessCategory: "Technology" },

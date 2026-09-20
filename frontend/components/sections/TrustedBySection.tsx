@@ -4,15 +4,14 @@ import Link from "next/link";
 import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
 
 
-// Screenshots of client sites that are live right now, captured from the
+// Screenshots of client sites that are serving right now, captured from the
 // same URLs the portfolio links to. Proof a visitor can click and check.
+// Sites that returned 403/503/404 when captured are NOT listed here: a proof
+// strip that links to an error page is worse than no strip. Re-check before
+// adding any back (scratchpad shots.js).
 const clients = [
-  { slug: "ganga-developers", name: "Ganga Developers", url: "https://gangadevelopers.in", category: "Real Estate" },
-  { slug: "rof-developers", name: "ROF Developers", url: "https://rofdevelopers.in", category: "Real Estate" },
-  { slug: "rof-gurugram", name: "ROF Gurugram", url: "https://rofgurugram.in", category: "Real Estate" },
   { slug: "smartworld-india", name: "Smartworld India", url: "https://smartworldindia.com", category: "Real Estate" },
   { slug: "m3m-antalya-hills", name: "M3M Antalya Hills", url: "https://m3mantalyahills.in", category: "Real Estate" },
-  { slug: "m3m-new-launch", name: "M3M New Launch", url: "https://m3mnewlaunch.co.in", category: "Real Estate" },
   { slug: "opulent-echoes", name: "Opulent Echoes", url: "https://opulentechoes.com", category: "Fashion" },
   { slug: "monk-mei", name: "Monk & Mei", url: "https://monkandmei.com", category: "Fashion" },
   { slug: "fine-silver-jewels", name: "Fine Silver Jewels", url: "https://finesilverjewels.com", category: "Jewelry" },
@@ -20,7 +19,6 @@ const clients = [
   { slug: "autonexus", name: "AutoNexus", url: "https://autonexus.in", category: "Automotive" },
   { slug: "detailing-bull", name: "Detailing Bull", url: "https://detailingbull.com", category: "Automotive" },
   { slug: "let-s-blujam", name: "Let's Blujam", url: "https://letsblujam.com", category: "Hospitality" },
-  { slug: "montrose-pet-clinic", name: "Montrose Pet Clinic", url: "https://montrosepetclinic.com", category: "Healthcare" },
   { slug: "shiftkey-labs", name: "ShiftKey Labs", url: "https://shiftkeylabs.ca", category: "IT Services" },
   { slug: "skillzrevo", name: "SkillzRevo", url: "https://skillzrevo.com", category: "Ed-Tech" },
   { slug: "verma-driving-school", name: "Verma Driving School", url: "https://vermadrivingschool.com.au", category: "Driving" },
