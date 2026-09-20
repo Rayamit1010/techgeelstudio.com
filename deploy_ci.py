@@ -149,7 +149,8 @@ def collect(local_root, remote_root, allowed_exts=None, skip_dirs=None):
 static_dir    = os.path.join(LOCAL_OUT, '_next', 'static')
 static_remote = REMOTE_ROOT + '/_next/static'
 static_pairs  = collect(static_dir, static_remote,
-                        allowed_exts=['.js', '.css', '.json', '.woff2', '.woff', '.ttf', '.png', '.svg'])
+                        allowed_exts=['.js', '.css', '.json', '.woff2', '.woff', '.ttf',
+                                      '.png', '.svg', '.jpg', '.jpeg', '.webp', '.avif', '.gif', '.ico'])
 
 page_pairs = []
 for root, dirs, files in os.walk(LOCAL_OUT):
@@ -171,11 +172,17 @@ for root, dirs, files in os.walk(LOCAL_OUT):
         # The dashboard sidebar prefetches all its links, which is how it
         # surfaced: console 404s for /dashboard/testimonials and
         # /dashboard/subscribers.
+        # Image formats are listed explicitly below, and anything missing from
+        # that list is silently never uploaded: .webp was absent, so the client
+        # screenshots on the homepage 404'd while the build looked fine. Add new
+        # asset extensions here AND to the _next/static list above.
         is_rsc_payload = f.startswith('__next.') or f == 'index.txt'
         
         if (f.endswith('.html') or f.endswith('.xml') or f in ('robots.txt', 'llms.txt')
                 or f == '.htaccess' or f.endswith('.webmanifest')
-                or f.endswith('.png') or f.endswith('.jpg') or f.endswith('.svg')
+                or f.endswith('.png') or f.endswith('.jpg') or f.endswith('.jpeg')
+                or f.endswith('.svg') or f.endswith('.webp') or f.endswith('.avif')
+                or f.endswith('.gif') or f.endswith('.ico')
                 or f.endswith('.pdf') or is_rsc_payload
                 or (rel.startswith('research/') and f.endswith('.json'))):
             page_pairs.append((lp, rp))
