@@ -7,28 +7,28 @@ import { trackExperimentClick } from "@/lib/analytics";
 
 const proofPoints = [
   {
-    value: "SEO + PPC", label: "Primary Channels", color: "#2563EB",
-    icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>,
+    value: "From ₹25,000", label: "Published monthly plans", color: "#2563EB",
+    icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3h12M6 8h12M9.5 13H6l7 8M6 8c6 0 6 5 0 5"/></svg>,
   },
   {
-    value: "90 Days", label: "Roadmap Horizon", color: "#4338CA",
-    icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>,
+    value: "20+ live sites", label: "Client work you can open", color: "#4338CA",
+    icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18z"/></svg>,
   },
   {
-    value: "Weekly", label: "Reporting Cadence", color: "#7C3AED",
-    icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>,
+    value: "No lock-in", label: "Cancel with 15 days notice", color: "#7C3AED",
+    icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0"/></svg>,
   },
   {
-    value: "India-first", label: "Market Focus", color: "#FFB800",
-    icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>,
+    value: "Within 24h", label: "We reply to every enquiry", color: "#FFB800",
+    icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>,
   },
 ];
 
 const typewriterPhrases = [
-  "Find revenue leaks.",
-  "Prioritize search demand.",
-  "Improve paid efficiency.",
-  "Turn traffic into leads.",
+  "See which channel brings leads.",
+  "Stop paying for clicks that never convert.",
+  "Rank for what your buyers search.",
+  "Turn enquiries into customers.",
 ];
 
 const METRIC_CARDS = [
@@ -39,18 +39,6 @@ const METRIC_CARDS = [
   { label: "Performance",    value: "CWV",    sub: "Core Web Vitals",           color: "#4338CA", icon: "⚡", cls: "hv-card--bl" },
 ];
 
-const TICKER_ITEMS = [
-  "Technical SEO crawlability and indexation gaps",
-  "Google Ads budget waste and landing-page mismatch",
-  "Lead-form friction and conversion drop-off points",
-  "Content gaps by service, city, and buyer intent",
-  "Internal links, schema, and search snippet quality",
-  "WhatsApp, chatbot, and follow-up automation gaps",
-  "Technical SEO crawlability and indexation gaps",
-  "Google Ads budget waste and landing-page mismatch",
-  "Lead-form friction and conversion drop-off points",
-  "Content gaps by service, city, and buyer intent",
-];
 
 export default function HeroSection() {
   const canvasRef  = useRef<HTMLCanvasElement>(null);
@@ -109,8 +97,8 @@ export default function HeroSection() {
         .from(".hero__subtitle",     { opacity: 0, y: 16, duration: 0.5 }, 0.75)
         .from(".hero__ctas",         { opacity: 0, y: 16, duration: 0.4 }, 0.9)
         .from(".hero__trust",        { opacity: 0, duration: 0.4 }, 1.0)
-        .from(".hero__ticker-wrap",  { opacity: 0, duration: 0.4 }, 1.05)
         .from(".hero__answers",      { opacity: 0, duration: 0.4 }, 1.05)
+        .from(".hero__diff",         { opacity: 0, y: 12, duration: 0.4 }, 1.15)
         .from(".hero__stats",        { opacity: 0, y: 16, duration: 0.4 }, 1.2)
         .from(".hero__mobile-cards", { opacity: 0, y: 20, duration: 0.4 }, 1.3);
 
@@ -329,7 +317,7 @@ export default function HeroSection() {
 
           {/* Subtitle — direct, specific, benefit-led */}
           <p className="hero__subtitle">
-            We build and run search, ads and websites for businesses that want more enquiries — and we publish our prices, work month to month, and report on leads rather than rankings.
+            SEO, Google Ads and websites for businesses that want enquiries, not dashboards — with every lead tracked back to the channel that produced it.
           </p>
 
           {/* CTAs */}
@@ -376,28 +364,13 @@ export default function HeroSection() {
             <span className="hero__trust-dot" />
             <span className="hero__trust-item">
               <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M13 4L6 11 3 8" stroke="#2563EB" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-              Free growth audit
+              Free instant site audit
             </span>
             <span className="hero__trust-dot" />
             <span className="hero__trust-item">
               <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#4338CA" strokeWidth="1.5"/><path d="M8 5v3.5l2 1" stroke="#4338CA" strokeWidth="1.5" strokeLinecap="round"/></svg>
-              Results in 90 days
+              90-day plan, weekly reporting
             </span>
-          </div>
-
-          {/* Live focus ticker */}
-          <div className="hero__ticker-wrap">
-            <span className="hero__ticker-live">
-              <span className="hero__ticker-dot" />
-              Audit focus
-            </span>
-            <div className="hero__ticker-track">
-              <div className="hero__ticker-inner">
-                {TICKER_ITEMS.map((item, i) => (
-                  <span key={i} className="hero__ticker-item">{item}</span>
-                ))}
-              </div>
-            </div>
           </div>
 
           {/* The three questions a buyer asks first, answered before they scroll.
@@ -419,6 +392,15 @@ export default function HeroSection() {
               <span className="hero__answer-v">20+ live client sites</span>
               <span className="hero__answer-n">open them and judge for yourself</span>
             </Link>
+          </div>
+
+          {/* What makes us different from the bigger agencies a buyer is also
+               looking at. Every line here is verifiable on this site. */}
+          <div className="hero__diff">
+            <span className="hero__diff-lead">Why us, not a bigger agency</span>
+            <span className="hero__diff-item">You work with the people doing the work</span>
+            <span className="hero__diff-item">Every lead traced to its channel</span>
+            <span className="hero__diff-item">Free tools, no signup, nothing stored</span>
           </div>
 
           {/* Stats bar */}
@@ -577,7 +559,7 @@ export default function HeroSection() {
           font-weight: 700;
           line-height: 1.05;
           letter-spacing: -0.04em;
-          margin-bottom: 1.1rem;
+          margin-bottom: 0.85rem;
           font-family: var(--font-display);
         }
         .hero__title-accent {
@@ -600,7 +582,7 @@ export default function HeroSection() {
           font-size: clamp(1rem, 1.7vw, 1.22rem);
           font-weight: 600;
           color: var(--color-text-primary);
-          margin-bottom: 1.25rem;
+          margin-bottom: 0.9rem;
           min-height: 1.6em;
           font-family: var(--font-display);
           letter-spacing: -0.01em;
@@ -618,8 +600,8 @@ export default function HeroSection() {
         .hero__subtitle {
           font-size: clamp(0.9rem, 1.4vw, 1.05rem);
           color: var(--color-text-secondary);
-          line-height: 1.8; max-width: 520px;
-          margin-bottom: 2rem; font-weight: 400;
+          line-height: 1.7; max-width: 560px;
+          margin-bottom: 1.4rem; font-weight: 400;
         }
 
         /* ── CTA Buttons ── */
@@ -681,29 +663,13 @@ export default function HeroSection() {
         /* ── Trust micro-copy ── */
         .hero__trust {
           display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
-          margin-bottom: 1.25rem;
+          margin-bottom: 1rem;
         }
         .hero__trust-item { display: flex; align-items: center; gap: 4px; font-size: 0.73rem; color: var(--color-text-secondary); font-weight: 500; }
         .hero__trust-dot { width: 3px; height: 3px; border-radius: 50%; background: rgba(15, 23, 42, 0.2); flex-shrink: 0; }
 
-        /* ── Ticker ── */
-        .hero__ticker-wrap { display: flex; align-items: center; gap: 10px; margin-bottom: 1.5rem; overflow: hidden; max-width: 100%; }
-        .hero__ticker-live {
-          display: flex; align-items: center; gap: 5px;
-          font-size: 0.6rem; font-weight: 700; color: #7C3AED; letter-spacing: 0.08em; text-transform: uppercase; flex-shrink: 0;
-          background: rgba(124,58,237,0.1); border: 1px solid rgba(124,58,237,0.25);
-          border-radius: 100px; padding: 3px 8px;
-        }
-        .hero__ticker-dot { width: 5px; height: 5px; border-radius: 50%; background: #7C3AED; animation: badge-pulse 1.2s ease-in-out infinite; }
-        .hero__ticker-track { flex: 1; overflow: hidden; mask-image: linear-gradient(90deg,transparent,black 8%,black 92%,transparent); -webkit-mask-image: linear-gradient(90deg,transparent,black 8%,black 92%,transparent); }
-        .hero__ticker-inner { display: flex; white-space: nowrap; animation: ticker-scroll 32s linear infinite; }
-        .hero__ticker-inner:hover { animation-play-state: paused; }
-        @keyframes ticker-scroll { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
-        .hero__ticker-item { font-size: 0.7rem; color: var(--color-text-secondary); padding: 0 2rem; position: relative; }
-        .hero__ticker-item::after { content:"·"; position:absolute; right:0; top:50%; transform:translateY(-50%); color:rgba(15, 23, 42, 0.15); }
-
         /* ── Social proof ── */
-        .hero__answers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 1.75rem; max-width: 620px; }
+        .hero__answers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 1rem; max-width: 640px; }
         .hero__answer { display: flex; flex-direction: column; gap: 1px; padding: 12px 14px; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-bg-card); text-decoration: none; transition: border-color .2s, transform .2s; }
         .hero__answer:hover, .hero__answer:focus-visible { border-color: #2563EB; transform: translateY(-2px); }
         .hero__answer-k { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-muted, var(--color-text-secondary)); font-weight: 700; }
@@ -717,6 +683,26 @@ export default function HeroSection() {
         .hero__proof-avatars .hero__avatar:first-child { margin-left: 0; }
         .hero__proof-stars { color: #FFB800; font-size: 0.75rem; margin-bottom: 2px; }
         .hero__proof-text { font-size: 0.78rem; color: var(--color-text-secondary); }
+
+        /* ── Differentiator strip ── */
+        .hero__diff {
+          display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+          margin-bottom: 1rem;
+        }
+        .hero__diff-lead {
+          font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+          color: #7C3AED;
+        }
+        .hero__diff-item {
+          font-size: 0.72rem; font-weight: 600; color: var(--color-text-secondary);
+          background: rgba(37,99,235,0.06);
+          border: 1px solid rgba(37,99,235,0.16);
+          border-radius: 100px; padding: 4px 11px;
+          transition: border-color .2s, transform .2s;
+        }
+        .hero__diff-item:hover { border-color: rgba(37,99,235,0.4); transform: translateY(-1px); }
+        @media (prefers-reduced-motion: reduce) { .hero__diff-item { transition: none; } .hero__diff-item:hover { transform: none; } }
+        @media (max-width: 600px) { .hero__diff-lead { display: none; } .hero__diff-item { font-size: 0.68rem; } }
 
         /* ── Stats bar ── */
         .hero__stats {
@@ -895,7 +881,6 @@ export default function HeroSection() {
           .hero-stat__icon-wrap { width: 32px; height: 32px; border-radius: 8px; }
           .hero-stat__value { font-size: 0.88rem; }
           .hero-stat__label { font-size: 0.6rem; }
-          .hero__ticker-live { display: none; }
           .hero__proof { flex-wrap: wrap; }
           .hero__badge { font-size: 0.65rem; white-space: normal; }
           .hero__mobile-cards-grid { grid-template-columns: repeat(3,1fr); }
