@@ -1,59 +1,44 @@
-name: Hostinger Security Remediation Audit
+name: Hostinger SSH Host Key Discovery
 
-# This PR workflow is deliberately read-only. The underlying script contains a
-# separate, confirmation-gated quarantine mode, but this workflow never invokes
-# it. Production quarantine requires an explicit approval after reviewing this
-# audit artifact.
+# Temporary no-credential workflow. It discovers public SSH host-key
+# fingerprints so the production remediation can pin Hostinger's identity.
 on:
   push:
     branches:
       - security/remediate-hostinger-incident
     paths:
       - .github/workflows/hostinger-security-remediation.yml
-      - scripts/hostinger_security_quarantine.py
   workflow_dispatch:
 
 permissions:
   contents: read
 
-concurrency:
-  group: hostinger-security-remediation-audit
-  cancel-in-progress: false
-
 jobs:
-  audit-candidates:
-    name: Verify exact quarantine candidates (read-only)
+  discover-host-key:
+    name: Discover public Hostinger SSH fingerprints
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 5
 
     steps:
       - name: Checkout remediation branch
         uses: actions/checkout@v5
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+      - name: Run remediation safety tests
+        run: python -m unittest scripts.tests.test_hostinger_security_quarantine
 
-      - name: Install pinned SFTP dependency
-        run: python -m pip install --disable-pip-version-check "paramiko==3.5.1"
+      - name: Record public host keys and SHA-256 fingerprints
+        run: |
+          set -euo pipefail
+          ssh-keyscan -T 20 -p 65002 92.112.189.51 > hostinger-known-hosts
+          test -s hostinger-known-hosts
+          ssh-keygen -lf hostinger-known-hosts -E sha256 | tee hostinger-host-key-fingerprints.txt
 
-      - name: Verify candidate paths and hashes without changing Hostinger
-        env:
-          SFTP_HOST: ${{ secrets.SFTP_HOST }}
-          SFTP_PORT: ${{ secrets.SFTP_PORT }}
-          SFTP_USER: ${{ secrets.SFTP_USER }}
-          SFTP_KEY: ${{ secrets.SFTP_KEY }}
-          SFTP_KEY_PASSPHRASE: ${{ secrets.SFTP_KEY_PASSPHRASE }}
-          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
-          SECURITY_EVIDENCE: security-evidence.json
-        run: python scripts/hostinger_security_quarantine.py --mode audit --incident-id incident-2026-10-10
-
-      - name: Upload private evidence
-        if: always()
+      - name: Upload public host-key evidence
         uses: actions/upload-artifact@v4
         with:
-          name: hostinger-security-evidence-${{ github.run_id }}
-          path: security-evidence.json
+          name: hostinger-host-key-evidence-${{ github.run_id }}
+          path: |
+            hostinger-known-hosts
+            hostinger-host-key-fingerprints.txt
           if-no-files-found: error
           retention-days: 3
