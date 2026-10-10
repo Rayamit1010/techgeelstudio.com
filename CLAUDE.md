@@ -10,7 +10,7 @@
 - Host: `92.112.189.51:65002` | User: `u604181275` | Pass: **not stored here** — read from `.deploy-credentials` (gitignored) or the `SFTP_PASSWORD` env var. `deploy_backend.py` prefers the SSH key at `.deploy-key/gh-deploy-key`. NOTE: this line used to hold the password in plaintext; it is still in git history (commit 10a9ddd), so the credential should be rotated.
 - Web root: `/home/u604181275/domains/techgeekstudio.com/public_html`
 - Laravel base: `{web_root}/api`
-- DB: host=`127.0.0.1` db=`u604181275_Techgeekstudio` (capital T) user=same pass=`Techgeekstudio@#2026`
+- DB: host=`127.0.0.1` db=`u604181275_Techgeekstudio` (capital T) user=same. Password is not stored in the repository; read it from the server environment. The credential previously committed here must be rotated.
 
 ## Critical Python/SSH Patterns
 - **Always use heredoc**: `python - << 'PYEOF' ... PYEOF` not `python -c "..."` (Windows quote issues)
