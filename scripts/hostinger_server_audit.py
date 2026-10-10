@@ -58,13 +58,21 @@ BLOCKED_FILE_GLOBS = {
 }
 BLOCKED_NAME_FRAGMENTS = {
     "credential", "service-account", "service_account", "private-key",
-    "private_key", "access-token", "access_token",
+    "private_key",
 }
 BLOCKED_DIR_NAMES = {
     ".git", ".svn", ".hg", "node_modules", "vendor", "uploads", "upload",
     "backups", "backup", "logs", "sessions", "tmp", "temp", ".cache",
 }
 GENERATED_DIR_NAMES = {".next", "_next", "dist", "build", "coverage"}
+PRIORITY_SOURCE_PREFIXES = (
+    "public_html/api/",
+    "public_html/social-autopilot/",
+)
+EMAIL_ROUTE_PREFIX = "public_html/dashboard/email/"
+BLOCKED_SNAPSHOT_PREFIXES = (
+    "public_html/api/storage/",
+)
 BLOCKED_DIR_SUFFIXES = {
     "storage/logs", "storage/framework/cache", "storage/framework/sessions",
     "storage/framework/views", "bootstrap/cache", "wp-content/uploads",
@@ -167,16 +175,55 @@ def generated_directory(relative_path: str) -> bool:
 
 def snapshot_candidate(relative_path: str, size: int) -> tuple[bool, str]:
     name = posixpath.basename(relative_path)
+    lowered_path = relative_path.lower()
     if blocked_file(name):
         return False, "sensitive_or_archive"
     if generated_directory(posixpath.dirname(relative_path)):
         return False, "generated_output"
     if size > MAX_FILE_BYTES:
         return False, "file_size_cap"
+    if any(lowered_path.startswith(prefix) for prefix in BLOCKED_SNAPSHOT_PREFIXES):
+        return False, "private_runtime_data"
+
     extension = posixpath.splitext(name)[1].lower()
-    if name.lower() in {item.lower() for item in SOURCE_NAMES} or extension in SOURCE_EXTENSIONS:
-        return True, "source"
-    return False, "non_source"
+    is_source_type = (
+        name.lower() in {item.lower() for item in SOURCE_NAMES}
+        or extension in SOURCE_EXTENSIONS
+    )
+
+    # Prioritize actual application source. The remaining public_html tree is a
+    # generated Next.js export and is useful in the manifest, but copying every
+    # RSC/HTML payload consumes the artifact cap before Laravel source arrives.
+    if any(lowered_path.startswith(prefix) for prefix in PRIORITY_SOURCE_PREFIXES):
+        return (is_source_type, "source" if is_source_type else "non_source")
+
+    # Preserve the compiled email route for the server-only dashboard check.
+    if lowered_path.startswith(EMAIL_ROUTE_PREFIX):
+        return (
+            extension in {".html", ".txt", ".json"},
+            "email_route" if extension in {".html", ".txt", ".json"} else "non_source",
+        )
+
+    # Root PHP/config files are security-relevant; social history is required
+    # to validate what the server-side posting automation recorded.
+    parent = posixpath.dirname(lowered_path)
+    if parent == "public_html" and (extension == ".php" or name in {".htaccess", "robots.txt", "sitemap.xml"}):
+        return True, "root_config"
+    if lowered_path == "public_html/social/history.json":
+        return True, "social_history"
+
+    return False, "generated_site_output"
+
+
+def directory_priority(relative_path: str) -> tuple[int, str]:
+    lowered = relative_path.lower().rstrip("/") + "/"
+    if lowered.startswith("public_html/api/"):
+        return (0, lowered)
+    if lowered.startswith("public_html/social-autopilot/"):
+        return (1, lowered)
+    if lowered.startswith(EMAIL_ROUTE_PREFIX):
+        return (2, lowered)
+    return (10, lowered)
 
 
 def safe_local_path(relative_path: str) -> Path:
@@ -263,6 +310,7 @@ def main() -> int:
                         manifest["directories_skipped"].append(relative_path)
                     else:
                         queue.append(remote_path)
+                        queue.sort(key=lambda path: directory_priority(normalise_relative(path)))
                     continue
 
                 if not stat.S_ISREG(mode):
