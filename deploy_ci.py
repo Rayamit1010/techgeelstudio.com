@@ -18,7 +18,9 @@ PREFER THE KEY. Password auth is what trips Hostinger's brute-force detector,
 and once it fires it blocks the connecting IP outright — which is what makes
 the deploy fail with bare timeouts. Key auth does not feed that counter.
 """
-import paramiko, os, sys, time, io
+import base64, hashlib, io, os, sys, time
+
+import paramiko
 
 HOST        = os.environ.get('SFTP_HOST', '92.112.189.51')
 PORT        = int(os.environ.get('SFTP_PORT', '65002'))
@@ -30,6 +32,32 @@ KEY_PASS    = os.environ.get('SFTP_KEY_PASSPHRASE') or None
 LOCAL_OUT   = os.environ.get('LOCAL_OUT', './frontend/out')
 REMOTE_ROOT = os.environ.get('REMOTE_ROOT', '/home/u604181275/domains/techgeekstudio.com/public_html')
 BATCH_SIZE  = 25
+
+
+DEFAULT_HOST_KEY_FINGERPRINTS = "SHA256:tkfbr+nemSQUrfdrMyKUmmXacFX4S8bdQhBZaCrc/wI,SHA256:agVN9cCpFPs774lJJhXxbLOSsZ/zSOrwjRntx7nIJ/E,SHA256:hGLPp+9STUdzLVZbck/dQCxxSmgVNZqycUVt0OfrNno"
+EXPECTED_HOST_KEY_FINGERPRINTS = {
+    value.strip()
+    for value in os.environ.get(
+        "SFTP_HOST_KEY_SHA256",
+        DEFAULT_HOST_KEY_FINGERPRINTS,
+    ).split(",")
+    if value.strip()
+}
+
+
+class PinnedHostKeyPolicy(paramiko.MissingHostKeyPolicy):
+    """Reject SSH servers whose public key is not explicitly pinned."""
+
+    def missing_host_key(self, client, hostname, server_key):
+        fingerprint = "SHA256:" + base64.b64encode(
+            hashlib.sha256(server_key.asbytes()).digest()
+        ).decode("ascii").rstrip("=")
+        if fingerprint not in EXPECTED_HOST_KEY_FINGERPRINTS:
+            raise paramiko.SSHException(
+                "Hostinger SSH host key did not match a pinned fingerprint"
+            )
+        client.get_host_keys().add(hostname, server_key.get_name(), server_key)
+
 
 
 def load_key():
@@ -89,7 +117,7 @@ def make_sftp(retries=8, base_delay=15, max_delay=120):
     for attempt in range(1, retries + 1):
         try:
             c = paramiko.SSHClient()
-            c.set_missing_host_key_policy(paramiko.AutoAddPolicy())
+            c.set_missing_host_key_policy(PinnedHostKeyPolicy())
             kwargs = dict(
                 timeout=60,         # socket connect timeout
                 banner_timeout=30,  # SSH banner timeout

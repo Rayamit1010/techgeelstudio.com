@@ -2,11 +2,39 @@
 Upload changed backend PHP files to Hostinger.
 Skips ALL env files (.env, .env.*), vendor/, storage/, database.sqlite.
 """
-import paramiko, os, sys
+import base64, hashlib, os, sys
+
+import paramiko
 
 HOST = os.environ.get("SFTP_HOST", "92.112.189.51")
 PORT = int(os.environ.get("SFTP_PORT", "65002"))
 USER = os.environ.get("SFTP_USER", "u604181275")
+
+
+DEFAULT_HOST_KEY_FINGERPRINTS = "SHA256:tkfbr+nemSQUrfdrMyKUmmXacFX4S8bdQhBZaCrc/wI,SHA256:agVN9cCpFPs774lJJhXxbLOSsZ/zSOrwjRntx7nIJ/E,SHA256:hGLPp+9STUdzLVZbck/dQCxxSmgVNZqycUVt0OfrNno"
+EXPECTED_HOST_KEY_FINGERPRINTS = {
+    value.strip()
+    for value in os.environ.get(
+        "SFTP_HOST_KEY_SHA256",
+        DEFAULT_HOST_KEY_FINGERPRINTS,
+    ).split(",")
+    if value.strip()
+}
+
+
+class PinnedHostKeyPolicy(paramiko.MissingHostKeyPolicy):
+    """Reject SSH servers whose public key is not explicitly pinned."""
+
+    def missing_host_key(self, client, hostname, server_key):
+        fingerprint = "SHA256:" + base64.b64encode(
+            hashlib.sha256(server_key.asbytes()).digest()
+        ).decode("ascii").rstrip("=")
+        if fingerprint not in EXPECTED_HOST_KEY_FINGERPRINTS:
+            raise paramiko.SSHException(
+                "Hostinger SSH host key did not match a pinned fingerprint"
+            )
+        client.get_host_keys().add(hostname, server_key.get_name(), server_key)
+
 
 REPO_ROOT      = os.path.dirname(os.path.abspath(__file__))
 LOCAL_BACKEND  = os.environ.get("LOCAL_BACKEND", os.path.join(REPO_ROOT, "backend"))
@@ -61,7 +89,7 @@ def _password():
 
 def _connect():
     c = paramiko.SSHClient()
-    c.set_missing_host_key_policy(paramiko.AutoAddPolicy())
+    c.set_missing_host_key_policy(PinnedHostKeyPolicy())
 
     key_path = os.environ.get("SFTP_KEY_PATH", DEFAULT_KEY)
     if os.path.isfile(key_path):
