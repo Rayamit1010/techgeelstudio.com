@@ -10,6 +10,7 @@ on:
     paths:
       - .github/workflows/hostinger-server-audit.yml
       - scripts/hostinger_server_audit.py
+      - scripts/compare_hostinger_snapshot.py
 
 permissions:
   contents: read
@@ -65,6 +66,11 @@ jobs:
           AUDIT_MAX_TOTAL_BYTES: "104857600"
           AUDIT_MAX_FILES: "30000"
         run: python scripts/hostinger_server_audit.py
+
+      - name: Compare Hostinger source with repository
+        env:
+          AUDIT_OUTPUT: audit-output
+        run: python scripts/compare_hostinger_snapshot.py
 
       - name: Write audit summary
         if: always()
