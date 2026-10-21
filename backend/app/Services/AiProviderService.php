@@ -14,6 +14,7 @@ class AiProviderService
 
     /** Which agent is running, so spend can be attributed. Set by BaseAgent. */
     private static ?string $agentKey = null;
+    private static ?int $clientId = null;
 
     /** Token counts from the most recent HTTP response, or null if it gave none. */
     private ?array $lastUsage = null;
@@ -900,6 +901,11 @@ class AiProviderService
         self::$agentKey = $agentKey;
     }
 
+    public static function attributeToClient(?int $clientId): void
+    {
+        self::$clientId = $clientId;
+    }
+
     /**
      * Pull token counts out of a provider response.
      *
@@ -937,6 +943,7 @@ class AiProviderService
         try {
             AiUsage::create([
                 'agent_key'          => $caller ?? self::$agentKey,
+                'client_id'          => self::$clientId,
                 'provider'           => $provider,
                 'model'              => mb_substr((string) $usage['model'], 0, 80),
                 'prompt_tokens'      => $usage['input'],
@@ -962,6 +969,7 @@ class AiProviderService
         try {
             AiUsage::create([
                 'agent_key'  => $caller,
+                'client_id'  => self::$clientId,
                 'provider'   => 'cache',
                 'model'      => 'cache',
                 'cost_known' => true,

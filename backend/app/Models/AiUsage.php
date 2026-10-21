@@ -15,7 +15,7 @@ class AiUsage extends Model
     public $timestamps = false;
 
     protected $fillable = [
-        'agent_key', 'provider', 'model',
+        'agent_key', 'client_id', 'provider', 'model',
         'prompt_tokens', 'completion_tokens', 'total_tokens',
         'estimated_cost_usd', 'cost_known',
         'latency_ms', 'success', 'error', 'created_at',
@@ -26,6 +26,7 @@ class AiUsage extends Model
         'cost_known'         => 'boolean',
         'success'            => 'boolean',
         'created_at'         => 'datetime',
+        'client_id'          => 'integer',
     ];
 
     /** Spend since midnight, in USD. */

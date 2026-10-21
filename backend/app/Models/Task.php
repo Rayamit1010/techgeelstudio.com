@@ -10,6 +10,7 @@ class Task extends Model
     protected $fillable = [
         'title', 'description', 'status', 'priority',
         'due_date', 'assignee', 'client_name', 'lead_id',
+        'client_id',
     ];
 
     protected $casts = [
@@ -19,5 +20,10 @@ class Task extends Model
     public function lead(): BelongsTo
     {
         return $this->belongsTo(Lead::class);
+    }
+
+    public function client(): BelongsTo
+    {
+        return $this->belongsTo(Client::class);
     }
 }

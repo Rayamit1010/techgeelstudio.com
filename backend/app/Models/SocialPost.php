@@ -25,7 +25,7 @@ class SocialPost extends Model
         'media_prompt', 'media_url', 'media_type',
         'status', 'scheduled_at', 'posted_at', 'best_time_suggestion',
         'impressions', 'likes', 'comments', 'shares', 'clicks', 'engagement_rate',
-        'user_id', 'extra',
+        'user_id', 'client_id', 'extra',
     ];
 
     protected $casts = [
@@ -42,6 +42,11 @@ class SocialPost extends Model
         'shares'          => 'integer',
         'clicks'          => 'integer',
     ];
+
+    public function client()
+    {
+        return $this->belongsTo(Client::class);
+    }
 
     /** Calculate engagement rate from current counters */
     public function recomputeEngagementRate(): float

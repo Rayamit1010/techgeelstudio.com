@@ -8,7 +8,9 @@
     "post": "node index.js",
     "dry": "DRY_RUN=1 node index.js",
     "topic": "node topics.js",
-    "render": "node render.js"
+    "render": "node render.js",
+    "test": "node --test tests/*.test.js",
+    "health": "node health.js"
   },
   "dependencies": {
     "ffmpeg-static": "^5.3.0",

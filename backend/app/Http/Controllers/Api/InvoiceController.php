@@ -36,6 +36,7 @@ class InvoiceController extends Controller
     public function store(Request $req): JsonResponse
     {
         $data = $req->validate([
+            'client_id'           => 'nullable|exists:clients,id',
             'client_name'         => 'required|string|max:255',
             'client_email'        => 'required|email|max:255',
             'client_phone'        => 'nullable|string|max:50',

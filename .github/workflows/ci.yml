@@ -7,6 +7,28 @@ on:
     branches: [main]
 
 jobs:
+  social-autopilot:
+    name: Social Autopilot (Node)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: social-autopilot
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: social-autopilot/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Run tests
+        run: npm test
+      - name: Verify runtime dependencies
+        run: npm run health
+
   # ─────────────────────────────────────────
   # Frontend — TypeScript check + build
   # ─────────────────────────────────────────
