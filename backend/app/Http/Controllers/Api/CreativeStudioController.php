@@ -1,0 +1,56 @@
+<?php
+namespace App\Http\Controllers\Api;
+use App\Http\Controllers\Controller;
+use App\Models\AiProvider;
+use App\Models\ClientBrandProfile;
+use App\Models\CreativeApproval;
+use App\Models\CreativeCampaign;
+use App\Models\CreativeProject;
+use App\Models\CreativeQualityReport;
+use App\Models\CreativeRender;
+use App\Services\CreativeQualityService;
+use App\Services\CreativeTimelineService;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+
+class CreativeStudioController extends Controller {
+    public function campaigns(Request $r): JsonResponse { return response()->json(CreativeCampaign::withCount('assets')->when($r->filled('client_id'),fn($q)=>$q->where('client_id',$r->integer('client_id')))->latest()->paginate(min($r->integer('limit',30),100))); }
+    public function createCampaign(Request $r): JsonResponse {
+        $d=$r->validate(['client_id'=>'required|exists:clients,id','brand_profile_id'=>'nullable|exists:client_brand_profiles,id','name'=>'required|string|max:200','industry'=>'nullable|string|max:120','audience'=>'required|array','geography'=>'nullable|string|max:160','language'=>'nullable|string|max:20','objective'=>'required|in:reach,awareness,engagement,traffic,leads,appointments,sales,retargeting','offer'=>'nullable|string|max:3000','message'=>'nullable|string|max:5000','cta'=>'nullable|string|max:255','destination_url'=>'nullable|url|max:500','utm'=>'nullable|array','budget'=>'nullable|numeric|min:0','currency'=>'nullable|string|max:10','platforms'=>'required|array|min:1','platforms.*'=>'string|max:40']);
+        if(!empty($d['brand_profile_id']) && !ClientBrandProfile::whereKey($d['brand_profile_id'])->where('client_id',$d['client_id'])->exists()) abort(422,'Brand profile does not belong to this client.');
+        return response()->json(CreativeCampaign::create($d),201);
+    }
+    public function projects(Request $r): JsonResponse { return response()->json(CreativeProject::with(['scenes','renders'])->when($r->filled('client_id'),fn($q)=>$q->where('client_id',$r->integer('client_id')))->latest()->paginate(min($r->integer('limit',30),100))); }
+    public function createProject(Request $r): JsonResponse {
+        $d=$r->validate(['client_id'=>'required|exists:clients,id','campaign_id'=>'nullable|exists:creative_campaigns,id','title'=>'required|string|max:200','format'=>'required|in:reel,story,carousel,post,short,thumbnail','settings'=>'nullable|array','scenes'=>'nullable|array|max:50']);
+        if(!empty($d['campaign_id']) && !CreativeCampaign::whereKey($d['campaign_id'])->where('client_id',$d['client_id'])->exists()) abort(422,'Campaign does not belong to this client.');
+        $scenes=$d['scenes']??[]; unset($d['scenes']); $project=CreativeProject::create($d);
+        if($scenes) $project=(new CreativeTimelineService())->replaceScenes($project,$scenes,1);
+        return response()->json($project->load('scenes'),201);
+    }
+    public function replaceTimeline(Request $r,CreativeProject $project): JsonResponse {
+        $d=$r->validate(['expected_version'=>'required|integer|min:1','scenes'=>'required|array|min:1|max:50','scenes.*.scene_type'=>'nullable|in:hook,content,proof,cta,transition','scenes.*.duration_ms'=>'nullable|integer|min:250|max:120000','scenes.*.content'=>'nullable|array','scenes.*.layers'=>'nullable|array','scenes.*.audio'=>'nullable|array','scenes.*.asset_key'=>'nullable|string|max:255']);
+        return response()->json((new CreativeTimelineService())->replaceScenes($project,$d['scenes'],$d['expected_version']));
+    }
+    public function quality(Request $r,CreativeProject $project,CreativeQualityService $service): JsonResponse {
+        $d=$r->validate(['signals'=>'required|array','mandatory_checks'=>'required|array']); $result=$service->score($d['signals'],$d['mandatory_checks']);
+        $report=CreativeQualityReport::updateOrCreate(['creative_project_id'=>$project->id,'project_version'=>$project->version],$result);
+        return response()->json($report);
+    }
+    public function approve(Request $r,CreativeProject $project): JsonResponse {
+        $d=$r->validate(['decision'=>'required|in:approved,rejected,changes_requested','feedback'=>'nullable|string|max:5000']);
+        $approval=CreativeApproval::updateOrCreate(['creative_project_id'=>$project->id,'project_version'=>$project->version],['status'=>$d['decision'],'feedback'=>$d['feedback']??null,'reviewer_type'=>'admin','reviewer_id'=>$r->user()->id,'decided_at'=>now()]);
+        $project->update(['approval_status'=>$d['decision'],'status'=>$d['decision']==='approved'?'approved':'review']); return response()->json($approval);
+    }
+    public function queueRender(Request $r,CreativeProject $project): JsonResponse {
+        abort_unless($project->approval_status==='approved',422,'Project must be approved before rendering.');
+        $quality=CreativeQualityReport::where('creative_project_id',$project->id)->where('project_version',$project->version)->first();
+        abort_unless($quality?->passed,422,'Project must pass mandatory creative QA before rendering.');
+        $key=$r->validate(['idempotency_key'=>'nullable|uuid'])['idempotency_key']??(string)Str::uuid();
+        $render=CreativeRender::firstOrCreate(['idempotency_key'=>$key],['creative_project_id'=>$project->id,'project_version'=>$project->version,'status'=>'queued']);
+        abort_unless($render->creative_project_id===$project->id,409,'Idempotency key belongs to another render.'); return response()->json($render,201);
+    }
+    public function cancelRender(CreativeRender $render): JsonResponse { abort_if(in_array($render->status,['ready','failed'],true),409,'Finished render cannot be cancelled.'); $render->update(['status'=>'cancelled','cancelled_at'=>now()]); return response()->json($render); }
+    public function providers(): JsonResponse { return response()->json(AiProvider::orderBy('priority')->get()); }
+}

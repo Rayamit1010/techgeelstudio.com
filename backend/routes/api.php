@@ -29,6 +29,7 @@ use App\Http\Controllers\Api\AgentController;
 use App\Http\Controllers\Api\WhatsappController;
 use App\Http\Controllers\Api\GoogleOAuthController;
 use App\Http\Controllers\Api\PaymentController;
+use App\Http\Controllers\Api\CreativeStudioController;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
@@ -294,6 +295,19 @@ Route::middleware(['auth:sanctum', \App\Http\Middleware\EnsureAdmin::class, \App
         Route::post('/posts/{post}/schedule',          [\App\Http\Controllers\Api\SocialMediaController::class, 'schedule']);
         Route::post('/posts/{post}/mark-posted',       [\App\Http\Controllers\Api\SocialMediaController::class, 'markPosted']);
         Route::patch('/posts/{post}/engagement',       [\App\Http\Controllers\Api\SocialMediaController::class, 'updateEngagement']);
+    });
+
+    Route::prefix('dashboard/creative')->group(function () {
+        Route::get('/campaigns', [CreativeStudioController::class, 'campaigns']);
+        Route::post('/campaigns', [CreativeStudioController::class, 'createCampaign']);
+        Route::get('/projects', [CreativeStudioController::class, 'projects']);
+        Route::post('/projects', [CreativeStudioController::class, 'createProject']);
+        Route::put('/projects/{project}/timeline', [CreativeStudioController::class, 'replaceTimeline']);
+        Route::post('/projects/{project}/quality', [CreativeStudioController::class, 'quality']);
+        Route::post('/projects/{project}/approval', [CreativeStudioController::class, 'approve']);
+        Route::post('/projects/{project}/render', [CreativeStudioController::class, 'queueRender']);
+        Route::post('/renders/{render}/cancel', [CreativeStudioController::class, 'cancelRender']);
+        Route::get('/providers', [CreativeStudioController::class, 'providers']);
     });
 
     // Dashboard — Analytics
