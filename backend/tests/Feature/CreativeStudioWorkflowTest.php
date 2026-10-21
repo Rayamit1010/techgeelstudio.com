@@ -31,10 +31,22 @@ class CreativeStudioWorkflowTest extends TestCase {
         $project=$this->postJson('/api/dashboard/creative/projects',['client_id'=>$client->id,'title'=>'Blocked','format'=>'post'])->assertCreated()->json();
         $this->postJson("/api/dashboard/creative/projects/{$project['id']}/render",[])->assertStatus(422);
     }
+    public function test_quality_requires_real_license_dimension_and_branding_gates(): void {
+        $client=Client::create(['name'=>'QA','email'=>'qa@test.local','password'=>'secret123','status'=>'active']);
+        $project=$this->postJson('/api/dashboard/creative/projects',['client_id'=>$client->id,'title'=>'QA','format'=>'post'])->assertCreated()->json();
+        $signals=array_fill_keys(['hook','hierarchy','readability','motion','brand','story','cta','platform','accessibility','technical'],90);
+        $this->postJson("/api/dashboard/creative/projects/{$project['id']}/quality",['signals'=>$signals,'mandatory_checks'=>['anything'=>true]])->assertStatus(422);
+    }
     public function test_metrics_are_tenant_scoped_and_report_missing_data(): void {
         $client=Client::create(['name'=>'Metrics','email'=>'metrics@test.local','password'=>'secret123','status'=>'active']);
         $this->postJson('/api/dashboard/creative/metrics',['client_id'=>$client->id,'platform'=>'instagram','metric_date'=>'2026-10-21','metrics'=>['impressions'=>1000,'clicks'=>25],'missing_metrics'=>['revenue'],'source'=>'meta_graph'])->assertCreated();
         $this->getJson('/api/dashboard/creative/analytics?client_id='.$client->id)->assertOk()->assertJsonPath('totals.impressions',1000)->assertJsonPath('missing_data.0','revenue');
+    }
+    public function test_metrics_reject_a_campaign_from_another_client(): void {
+        $first=Client::create(['name'=>'First','email'=>'first-metrics@test.local','password'=>'secret123','status'=>'active']);
+        $second=Client::create(['name'=>'Second','email'=>'second-metrics@test.local','password'=>'secret123','status'=>'active']);
+        $campaign=$this->postJson('/api/dashboard/creative/campaigns',['client_id'=>$first->id,'name'=>'First campaign','audience'=>['owners'],'objective'=>'leads','platforms'=>['instagram']])->assertCreated()->json();
+        $this->postJson('/api/dashboard/creative/metrics',['client_id'=>$second->id,'campaign_id'=>$campaign['id'],'platform'=>'instagram','metric_date'=>'2026-10-21','metrics'=>['clicks'=>1],'source'=>'test'])->assertStatus(422);
     }
     public function test_brand_and_licensed_asset_workflow(): void {
         Storage::fake('local');

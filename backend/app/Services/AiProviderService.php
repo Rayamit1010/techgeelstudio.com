@@ -901,9 +901,15 @@ class AiProviderService
         self::$agentKey = $agentKey;
     }
 
-    public static function attributeToClient(?int $clientId): void
+    public static function withClientAttribution(?int $clientId, callable $operation): mixed
     {
+        $previous = self::$clientId;
         self::$clientId = $clientId;
+        try {
+            return $operation();
+        } finally {
+            self::$clientId = $previous;
+        }
     }
 
     /**
