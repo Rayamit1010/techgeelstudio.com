@@ -7,6 +7,8 @@ use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 use Illuminate\Support\Facades\Queue;
 use App\Jobs\RenderCreativeProject;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 class CreativeStudioWorkflowTest extends TestCase {
     use RefreshDatabase;
     protected function setUp(): void { parent::setUp(); config(['creative.enabled'=>true]); Sanctum::actingAs(User::factory()->create()); }
@@ -33,5 +35,14 @@ class CreativeStudioWorkflowTest extends TestCase {
         $client=Client::create(['name'=>'Metrics','email'=>'metrics@test.local','password'=>'secret123','status'=>'active']);
         $this->postJson('/api/dashboard/creative/metrics',['client_id'=>$client->id,'platform'=>'instagram','metric_date'=>'2026-10-21','metrics'=>['impressions'=>1000,'clicks'=>25],'missing_metrics'=>['revenue'],'source'=>'meta_graph'])->assertCreated();
         $this->getJson('/api/dashboard/creative/analytics?client_id='.$client->id)->assertOk()->assertJsonPath('totals.impressions',1000)->assertJsonPath('missing_data.0','revenue');
+    }
+    public function test_brand_and_licensed_asset_workflow(): void {
+        Storage::fake('local');
+        $client=Client::create(['name'=>'Brand','email'=>'brand@test.local','password'=>'secret123','status'=>'active']);
+        $brand=$this->postJson('/api/dashboard/creative/brands',['client_id'=>$client->id,'name'=>'Primary','voice'=>['tone'=>'direct']])->assertCreated()->json();
+        $this->postJson("/api/dashboard/creative/brands/{$brand['id']}/activate")->assertOk()->assertJsonPath('status','active');
+        $asset=$this->post('/api/dashboard/creative/assets',['client_id'=>$client->id,'asset_type'=>'reference','license_type'=>'client-owned','file'=>UploadedFile::fake()->create('reference.mp4',100,'video/mp4')],['Accept'=>'application/json'])->assertCreated()->json();
+        $this->postJson("/api/dashboard/creative/assets/{$asset['id']}/approve")->assertOk()->assertJsonPath('approved',true);
+        $this->postJson("/api/dashboard/creative/assets/{$asset['id']}/analyze-reference",['duration_ms'=>12000,'cut_count'=>6,'hook_type'=>'question'])->assertOk()->assertJsonPath('safety.copies_source_content',false);
     }
 }

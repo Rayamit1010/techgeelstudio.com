@@ -311,6 +311,13 @@ Route::middleware(['auth:sanctum', \App\Http\Middleware\EnsureAdmin::class, \App
         Route::put('/providers/{provider}', [CreativeStudioController::class, 'updateProvider']);
         Route::post('/metrics', [CreativeStudioController::class, 'recordMetrics']);
         Route::get('/analytics', [CreativeStudioController::class, 'analytics']);
+        Route::get('/brands', [CreativeStudioController::class, 'brands']);
+        Route::post('/brands', [CreativeStudioController::class, 'createBrand']);
+        Route::post('/brands/{brand}/activate', [CreativeStudioController::class, 'activateBrand']);
+        Route::get('/assets', [CreativeStudioController::class, 'assets']);
+        Route::post('/assets', [CreativeStudioController::class, 'uploadAsset']);
+        Route::post('/assets/{asset}/approve', [CreativeStudioController::class, 'approveAsset']);
+        Route::post('/assets/{asset}/analyze-reference', [CreativeStudioController::class, 'analyzeReference']);
     });
 
     // Dashboard — Analytics
