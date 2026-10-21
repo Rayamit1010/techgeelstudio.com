@@ -8,13 +8,16 @@ use App\Models\CreativeCampaign;
 use App\Models\CreativeProject;
 use App\Models\CreativeQualityReport;
 use App\Models\CreativeRender;
+use App\Models\CreativeMetric;
 use App\Services\CreativeQualityService;
 use App\Services\CreativeTimelineService;
+use App\Jobs\RenderCreativeProject;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
 class CreativeStudioController extends Controller {
+    public function __construct() { abort_unless(config('creative.enabled'),404); }
     public function campaigns(Request $r): JsonResponse { return response()->json(CreativeCampaign::withCount('assets')->when($r->filled('client_id'),fn($q)=>$q->where('client_id',$r->integer('client_id')))->latest()->paginate(min($r->integer('limit',30),100))); }
     public function createCampaign(Request $r): JsonResponse {
         $d=$r->validate(['client_id'=>'required|exists:clients,id','brand_profile_id'=>'nullable|exists:client_brand_profiles,id','name'=>'required|string|max:200','industry'=>'nullable|string|max:120','audience'=>'required|array','geography'=>'nullable|string|max:160','language'=>'nullable|string|max:20','objective'=>'required|in:reach,awareness,engagement,traffic,leads,appointments,sales,retargeting','offer'=>'nullable|string|max:3000','message'=>'nullable|string|max:5000','cta'=>'nullable|string|max:255','destination_url'=>'nullable|url|max:500','utm'=>'nullable|array','budget'=>'nullable|numeric|min:0','currency'=>'nullable|string|max:10','platforms'=>'required|array|min:1','platforms.*'=>'string|max:40']);
@@ -49,8 +52,13 @@ class CreativeStudioController extends Controller {
         abort_unless($quality?->passed,422,'Project must pass mandatory creative QA before rendering.');
         $key=$r->validate(['idempotency_key'=>'nullable|uuid'])['idempotency_key']??(string)Str::uuid();
         $render=CreativeRender::firstOrCreate(['idempotency_key'=>$key],['creative_project_id'=>$project->id,'project_version'=>$project->version,'status'=>'queued']);
-        abort_unless($render->creative_project_id===$project->id,409,'Idempotency key belongs to another render.'); return response()->json($render,201);
+        abort_unless($render->creative_project_id===$project->id,409,'Idempotency key belongs to another render.');
+        if($render->wasRecentlyCreated) RenderCreativeProject::dispatch($render->id);
+        return response()->json($render,201);
     }
     public function cancelRender(CreativeRender $render): JsonResponse { abort_if(in_array($render->status,['ready','failed'],true),409,'Finished render cannot be cancelled.'); $render->update(['status'=>'cancelled','cancelled_at'=>now()]); return response()->json($render); }
     public function providers(): JsonResponse { return response()->json(AiProvider::orderBy('priority')->get()); }
+    public function updateProvider(Request $r,AiProvider $provider): JsonResponse { $d=$r->validate(['enabled'=>'sometimes|boolean','priority'=>'sometimes|integer|min:1|max:1000']);$provider->update($d);return response()->json($provider); }
+    public function recordMetrics(Request $r): JsonResponse { $d=$r->validate(['client_id'=>'required|exists:clients,id','campaign_id'=>'nullable|exists:creative_campaigns,id','creative_project_id'=>'nullable|exists:creative_projects,id','platform'=>'required|string|max:30','variant_key'=>'nullable|string|max:80','metric_date'=>'required|date','metrics'=>'required|array','missing_metrics'=>'nullable|array','source'=>'required|string|max:60']); if(!empty($d['creative_project_id'])&&!CreativeProject::whereKey($d['creative_project_id'])->where('client_id',$d['client_id'])->exists())abort(422,'Creative project does not belong to this client.');$metric=CreativeMetric::updateOrCreate(['creative_project_id'=>$d['creative_project_id']??null,'platform'=>$d['platform'],'variant_key'=>$d['variant_key']??null,'metric_date'=>$d['metric_date']],$d);return response()->json($metric,201); }
+    public function analytics(Request $r): JsonResponse { $clientId=$r->validate(['client_id'=>'required|exists:clients,id'])['client_id'];$rows=CreativeMetric::where('client_id',$clientId)->where('metric_date','>=',now()->subDays(90))->get();$totals=[];foreach($rows as $row)foreach($row->metrics as $key=>$value)if(is_numeric($value))$totals[$key]=($totals[$key]??0)+(float)$value;return response()->json(['period_days'=>90,'records'=>$rows->count(),'totals'=>$totals,'missing_data'=>$rows->flatMap(fn($m)=>$m->missing_metrics??[])->unique()->values()]); }
 }

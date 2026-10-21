@@ -5,10 +5,13 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
+use Illuminate\Support\Facades\Queue;
+use App\Jobs\RenderCreativeProject;
 class CreativeStudioWorkflowTest extends TestCase {
     use RefreshDatabase;
-    protected function setUp(): void { parent::setUp(); Sanctum::actingAs(User::factory()->create()); }
+    protected function setUp(): void { parent::setUp(); config(['creative.enabled'=>true]); Sanctum::actingAs(User::factory()->create()); }
     public function test_campaign_timeline_qa_approval_and_idempotent_render_flow(): void {
+        Queue::fake();
         $client=Client::create(['name'=>'Client','email'=>'creative@test.local','password'=>'secret123','status'=>'active']);
         $campaign=$this->postJson('/api/dashboard/creative/campaigns',['client_id'=>$client->id,'name'=>'Launch','audience'=>['owners'],'objective'=>'leads','platforms'=>['instagram'],'destination_url'=>'https://example.com/lead'])->assertCreated()->json();
         $project=$this->postJson('/api/dashboard/creative/projects',['client_id'=>$client->id,'campaign_id'=>$campaign['id'],'title'=>'Launch Reel','format'=>'reel','scenes'=>[['scene_type'=>'hook','duration_ms'=>1500,'content'=>['text'=>'Stop scrolling']]]])->assertCreated()->json();
@@ -19,10 +22,16 @@ class CreativeStudioWorkflowTest extends TestCase {
         $first=$this->postJson("/api/dashboard/creative/projects/{$project['id']}/render",['idempotency_key'=>$key])->assertCreated()->json();
         $second=$this->postJson("/api/dashboard/creative/projects/{$project['id']}/render",['idempotency_key'=>$key])->assertCreated()->json();
         $this->assertSame($first['id'],$second['id']);
+        Queue::assertPushed(RenderCreativeProject::class,1);
     }
     public function test_render_is_blocked_without_quality_and_approval(): void {
         $client=Client::create(['name'=>'Client','email'=>'blocked@test.local','password'=>'secret123','status'=>'active']);
         $project=$this->postJson('/api/dashboard/creative/projects',['client_id'=>$client->id,'title'=>'Blocked','format'=>'post'])->assertCreated()->json();
         $this->postJson("/api/dashboard/creative/projects/{$project['id']}/render",[])->assertStatus(422);
+    }
+    public function test_metrics_are_tenant_scoped_and_report_missing_data(): void {
+        $client=Client::create(['name'=>'Metrics','email'=>'metrics@test.local','password'=>'secret123','status'=>'active']);
+        $this->postJson('/api/dashboard/creative/metrics',['client_id'=>$client->id,'platform'=>'instagram','metric_date'=>'2026-10-21','metrics'=>['impressions'=>1000,'clicks'=>25],'missing_metrics'=>['revenue'],'source'=>'meta_graph'])->assertCreated();
+        $this->getJson('/api/dashboard/creative/analytics?client_id='.$client->id)->assertOk()->assertJsonPath('totals.impressions',1000)->assertJsonPath('missing_data.0','revenue');
     }
 }

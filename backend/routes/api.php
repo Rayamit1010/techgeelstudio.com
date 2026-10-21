@@ -308,6 +308,9 @@ Route::middleware(['auth:sanctum', \App\Http\Middleware\EnsureAdmin::class, \App
         Route::post('/projects/{project}/render', [CreativeStudioController::class, 'queueRender']);
         Route::post('/renders/{render}/cancel', [CreativeStudioController::class, 'cancelRender']);
         Route::get('/providers', [CreativeStudioController::class, 'providers']);
+        Route::put('/providers/{provider}', [CreativeStudioController::class, 'updateProvider']);
+        Route::post('/metrics', [CreativeStudioController::class, 'recordMetrics']);
+        Route::get('/analytics', [CreativeStudioController::class, 'analytics']);
     });
 
     // Dashboard — Analytics
