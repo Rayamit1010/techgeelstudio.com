@@ -9,6 +9,9 @@ use Illuminate\Support\Facades\Queue;
 use App\Jobs\RenderCreativeProject;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use App\Models\CreativeMetric;
+use App\Models\CreativeProject;
+use App\Models\CreativeRender;
 class CreativeStudioWorkflowTest extends TestCase {
     use RefreshDatabase;
     protected function setUp(): void { parent::setUp(); config(['creative.enabled'=>true]); Sanctum::actingAs(User::factory()->create()); }
@@ -47,6 +50,21 @@ class CreativeStudioWorkflowTest extends TestCase {
         $second=Client::create(['name'=>'Second','email'=>'second-metrics@test.local','password'=>'secret123','status'=>'active']);
         $campaign=$this->postJson('/api/dashboard/creative/campaigns',['client_id'=>$first->id,'name'=>'First campaign','audience'=>['owners'],'objective'=>'leads','platforms'=>['instagram']])->assertCreated()->json();
         $this->postJson('/api/dashboard/creative/metrics',['client_id'=>$second->id,'campaign_id'=>$campaign['id'],'platform'=>'instagram','metric_date'=>'2026-10-21','metrics'=>['clicks'=>1],'source'=>'test'])->assertStatus(422);
+    }
+    public function test_unattributed_metrics_for_two_clients_do_not_overwrite_each_other(): void {
+        $first=Client::create(['name'=>'First metric owner','email'=>'metric-owner-a@test.local','password'=>'secret123','status'=>'active']);
+        $second=Client::create(['name'=>'Second metric owner','email'=>'metric-owner-b@test.local','password'=>'secret123','status'=>'active']);
+        foreach([$first,$second] as $client)$this->postJson('/api/dashboard/creative/metrics',['client_id'=>$client->id,'platform'=>'instagram','metric_date'=>'2026-10-21','metrics'=>['clicks'=>$client->id],'source'=>'test'])->assertCreated();
+        $this->assertSame(2,CreativeMetric::count());
+        $this->assertSame([$first->id,$second->id],CreativeMetric::orderBy('client_id')->pluck('client_id')->all());
+    }
+    public function test_worker_rejects_a_queued_stale_project_version(): void {
+        $client=Client::create(['name'=>'Stale','email'=>'stale@test.local','password'=>'secret123','status'=>'active']);
+        $project=CreativeProject::create(['client_id'=>$client->id,'title'=>'Changed project','format'=>'post','version'=>2]);
+        $render=CreativeRender::create(['creative_project_id'=>$project->id,'project_version'=>1,'status'=>'queued']);
+        (new RenderCreativeProject($render->id))->handle();
+        $this->assertSame('failed',$render->fresh()->status);
+        $this->assertStringContainsString('Project changed',$render->fresh()->error);
     }
     public function test_brand_and_licensed_asset_workflow(): void {
         Storage::fake('local');

@@ -16,10 +16,11 @@ class RenderCreativeProject implements ShouldQueue {
     public function handle(): void {
         $render=CreativeRender::with('project.scenes')->findOrFail($this->renderId);
         if($render->cancelled_at || in_array($render->status,['ready','cancelled'],true)) return;
+        if($render->project->version!==$render->project_version){$render->update(['status'=>'failed','error'=>'Project changed after this render was queued. Review and queue the latest version.','completed_at'=>now()]);return;}
         $render->update(['status'=>'running','started_at'=>now(),'attempts'=>$render->attempts+1,'error'=>null]);
         $project=$render->project; $ext=in_array($project->format,['post','thumbnail'],true)?'jpg':($project->format==='carousel'?'json':'mp4');
         $dir="creative-renders/{$project->client_id}/{$project->id}"; Storage::disk('local')->makeDirectory($dir);
-        $input=storage_path("app/{$dir}/{$render->id}.json"); $output=storage_path("app/{$dir}/{$render->id}.{$ext}");
+        $input=Storage::disk('local')->path("{$dir}/{$render->id}.json"); $output=Storage::disk('local')->path("{$dir}/{$render->id}.{$ext}");
         file_put_contents($input,json_encode(['title'=>$project->title,'format'=>$project->format,'settings'=>$project->settings,'scenes'=>$project->scenes->toArray()],JSON_THROW_ON_ERROR));
         $script=base_path('../social-autopilot/timeline-render.js'); $process=new Process([config('creative.node_binary','node'),$script,$input,$output]); $process->setTimeout($this->timeout-15); $process->run();
         @unlink($input); if(!$process->isSuccessful() || !is_file($output)) throw new \RuntimeException('Creative render failed: '.mb_substr($process->getErrorOutput()?:$process->getOutput(),-1000));

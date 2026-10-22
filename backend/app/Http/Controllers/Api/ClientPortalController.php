@@ -71,7 +71,15 @@ class ClientPortalController extends Controller
     /** Project/task status for this client, scoped by immutable client id. */
     private function projects(Client $client): array
     {
-        return Task::where('client_id', $client->id)
+        $names = array_values(array_filter([$client->company, $client->name]));
+        return Task::where(function ($query) use ($client, $names) {
+            $query->where('client_id', $client->id);
+            if ($names) {
+                $query->orWhere(function ($legacy) use ($names) {
+                    $legacy->whereNull('client_id')->whereIn('client_name', $names);
+                });
+            }
+        })
             ->latest()
             ->limit(50)
             ->get(['id', 'title', 'status', 'priority', 'due_date', 'created_at'])
