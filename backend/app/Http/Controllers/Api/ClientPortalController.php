@@ -20,7 +20,7 @@ class ClientPortalController extends Controller
     public function overview(Request $request): JsonResponse
     {
         $client = $request->user();
-        $base   = Invoice::where('client_email', $client->email);
+        $base   = $this->clientInvoices($client);
 
         $outstanding = (clone $base)->whereIn('status', ['sent', 'overdue'])->sum('total');
 
@@ -43,7 +43,7 @@ class ClientPortalController extends Controller
     /** GET /api/client/invoices */
     public function invoices(Request $request): JsonResponse
     {
-        $list = Invoice::where('client_email', $request->user()->email)
+        $list = $this->clientInvoices($request->user())
             ->latest()
             ->get([
                 'id', 'invoice_number', 'items', 'subtotal', 'tax_percent', 'tax_amount',
@@ -57,7 +57,7 @@ class ClientPortalController extends Controller
     /** GET /api/client/invoices/{id} — scoped so a client can't read others' invoices. */
     public function invoice(Request $request, int $id): JsonResponse
     {
-        $invoice = Invoice::where('client_email', $request->user()->email)
+        $invoice = $this->clientInvoices($request->user())
             ->where('id', $id)
             ->first();
 
@@ -68,18 +68,35 @@ class ClientPortalController extends Controller
         return response()->json($invoice);
     }
 
-    /** Project/task status for this client (best-effort match by company/name). */
+    /** Project/task status for this client, scoped by immutable client id. */
     private function projects(Client $client): array
     {
         $names = array_values(array_filter([$client->company, $client->name]));
-        if (empty($names)) {
-            return [];
-        }
-
-        return Task::whereIn('client_name', $names)
+        return Task::where(function ($query) use ($client, $names) {
+            $query->where('client_id', $client->id);
+            if ($names) {
+                $query->orWhere(function ($legacy) use ($names) {
+                    $legacy->whereNull('client_id')->whereIn('client_name', $names);
+                });
+            }
+        })
             ->latest()
             ->limit(50)
             ->get(['id', 'title', 'status', 'priority', 'due_date', 'created_at'])
             ->toArray();
+    }
+
+    /**
+     * Prefer explicit tenant ownership. The email fallback is temporary
+     * compatibility for invoices created before client_id existed.
+     */
+    private function clientInvoices(Client $client)
+    {
+        return Invoice::where(function ($query) use ($client) {
+            $query->where('client_id', $client->id)
+                ->orWhere(function ($legacy) use ($client) {
+                    $legacy->whereNull('client_id')->where('client_email', $client->email);
+                });
+        });
     }
 }
