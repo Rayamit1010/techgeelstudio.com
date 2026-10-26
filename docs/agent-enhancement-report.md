@@ -120,6 +120,7 @@ Capability names below are the current grants, not proposed new permissions. Enh
 | `security_audit` | Read HTTP/database, write alerts, tighten secret modes | Add authenticated control checks, evidence retention, and remediation ticket links | P0 |
 | `devops_monitor` | Read HTTP/database, write alerts | Add latency/error budgets, uptime windows, and incident deduplication | P0 |
 | `integration_health` | Read HTTP/database, write alerts | Add per-integration freshness, credential-presence status (never values), and recovery guidance | P0 |
+| `email_accounts` | Read configured identities, write alerts; read-only | Inventory sender/admin/report identities, report SMTP readiness, and explicitly distinguish missing IMAP from connected inbox access | P0 |
 
 ## Email dashboard enhancement plan
 
