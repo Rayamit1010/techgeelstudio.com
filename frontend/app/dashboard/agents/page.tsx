@@ -19,6 +19,10 @@ interface Agent {
   run_count: number;
   success_count: number;
   fail_count: number;
+  fail_streak?: number;
+  retry_limit?: number;
+  health_status?: string;
+  success_rate?: number | null;
   config: Record<string, unknown>;
   autonomy?: "A" | "B" | "C";
   capabilities?: string[];
@@ -507,6 +511,7 @@ export default function AgentsPage() {
         <div className="agent-card__badges" aria-label="Agent safety and capability summary">
           <span className={`agent-badge autonomy-${(agent.autonomy || "A").toLowerCase()}`}>Autonomy {agent.autonomy || "A"}</span>
           <span className="agent-badge">{agent.capabilities?.length || 0} capabilities</span>
+          {(agent.fail_streak || 0) > 0 && <span className="agent-badge agent-badge-warning">{agent.fail_streak} failure streak</span>}
         </div>
 
         <div className="agent-card__stats">
