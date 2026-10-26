@@ -29,9 +29,10 @@ class MetaAccountController extends Controller
 
     public function setupStatus(): JsonResponse
     {
+        $connectedInstagram = MetaAccount::where('status', 'connected')->whereNotNull('instagram_account_id')->exists();
         return response()->json([
             'facebook_page' => (bool) config('services.facebook.page_token') && (bool) config('services.facebook.page_id'),
-            'instagram_business' => (bool) config('services.instagram.token') && (bool) config('services.instagram.business_id'),
+            'instagram_business' => ((bool) config('services.instagram.token') && (bool) config('services.instagram.business_id')) || $connectedInstagram,
             'meta_pixel' => (bool) config('services.meta.pixel_id'),
             'meta_capi' => (bool) config('services.meta.capi_token'),
         ]);
