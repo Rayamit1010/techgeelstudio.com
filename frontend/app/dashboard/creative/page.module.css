@@ -22,12 +22,17 @@
 .clientBar .select { max-width:320px; }
 .metaCard { margin-bottom:20px; }
 .cardIntro { margin:5px 0 0!important; font-size:13px; color:#66718a; line-height:1.5; }
+.legacyNotice { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:12px 14px; margin:16px 0 4px; border:1px solid #cdd3ff; border-radius:12px; background:#f5f6ff; color:#343b83; }
+.legacyNotice p { margin:0!important; font-size:13px; }
 .metaGrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:16px 0; }
 .metaGrid label { margin-top:0!important; }
 .tokenInput { letter-spacing:.04em; }
 .checkLabel { display:flex!important; align-items:center; gap:8px; padding-top:31px; }
 .checkLabel input { width:16px!important; height:16px; margin:0!important; }
 .metaAccounts { margin-top:18px; border-top:1px solid #edf0f5; }
+.setupStatus { display:grid; gap:7px; margin-top:18px; padding-top:16px; border-top:1px solid #edf0f5; font-size:12px; }
+.setupStatus strong { font-size:13px; color:#34405e; }
+.setupStatus a { color:#4e54dc; font-weight:700; text-decoration:none; }
 .metaAccount { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:13px 0; border-bottom:1px solid #edf0f5; }
 .metaAccount > div:first-child { display:grid; gap:4px; }
 .metaAccount small { color:#778198; font-size:12px; }

@@ -320,7 +320,9 @@ Route::middleware(['auth:sanctum', \App\Http\Middleware\EnsureAdmin::class, \App
         Route::post('/assets/{asset}/approve', [CreativeStudioController::class, 'approveAsset']);
         Route::post('/assets/{asset}/analyze-reference', [CreativeStudioController::class, 'analyzeReference']);
         Route::get('/meta-accounts', [MetaAccountController::class, 'index']);
+        Route::get('/meta-accounts/setup-status', [MetaAccountController::class, 'setupStatus']);
         Route::post('/meta-accounts', [MetaAccountController::class, 'connect']);
+        Route::post('/meta-accounts/import-legacy', [MetaAccountController::class, 'importLegacy']);
         Route::post('/meta-accounts/{account}/sync', [MetaAccountController::class, 'sync']);
         Route::delete('/meta-accounts/{account}', [MetaAccountController::class, 'disconnect']);
     });

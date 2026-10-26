@@ -22,8 +22,54 @@ class MetaAccountController extends Controller
 
         return response()->json([
             'workspace' => config('creative.default_company', 'TechGeekStudio.com'),
+            'legacy_configured' => (bool) config('services.facebook.page_token') && (bool) config('services.facebook.page_id'),
             'accounts' => $accounts,
         ]);
+    }
+
+    public function setupStatus(): JsonResponse
+    {
+        return response()->json([
+            'facebook_page' => (bool) config('services.facebook.page_token') && (bool) config('services.facebook.page_id'),
+            'instagram_business' => (bool) config('services.instagram.token') && (bool) config('services.instagram.business_id'),
+            'meta_pixel' => (bool) config('services.meta.pixel_id'),
+            'meta_capi' => (bool) config('services.meta.capi_token'),
+        ]);
+    }
+
+    /** Import the existing global Facebook Page credential into the encrypted account registry. */
+    public function importLegacy(Request $request): JsonResponse
+    {
+        $token = (string) config('services.facebook.page_token');
+        $pageId = (string) config('services.facebook.page_id');
+        if ($token === '' || $pageId === '') return response()->json(['message' => 'No existing Facebook Page credential is configured.'], 422);
+
+        try {
+            $page = $this->graph->page($token, $pageId);
+            $instagram = $page['instagram_business_account'] ?? [];
+            $account = MetaAccount::updateOrCreate(
+                ['provider_account_id' => $pageId, 'page_id' => $pageId],
+                [
+                    'client_id' => null,
+                    'user_id' => $request->user()?->id,
+                    'account_type' => 'business',
+                    'business_name' => $page['name'] ?? config('creative.default_company'),
+                    'page_name' => $page['name'] ?? null,
+                    'instagram_account_id' => $instagram['id'] ?? null,
+                    'instagram_username' => $instagram['username'] ?? null,
+                    'access_token' => $token,
+                    'scopes' => ['legacy_facebook_page_config'],
+                    'settings' => ['auto_publish' => false, 'source' => 'legacy_api_keys'],
+                    'status' => 'connected',
+                    'last_error' => null,
+                    'last_sync_at' => now(),
+                ]
+            );
+            return response()->json($this->publicAccount($account), 201);
+        } catch (\Throwable $error) {
+            Log::warning('Legacy Facebook credential import failed', ['page_id' => $pageId, 'error' => $error->getMessage()]);
+            return response()->json(['message' => 'The existing Facebook credential could not be verified with Meta. Recheck the Page token and Page ID.'], 422);
+        }
     }
 
     public function connect(Request $request): JsonResponse
