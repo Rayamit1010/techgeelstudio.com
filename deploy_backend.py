@@ -181,7 +181,12 @@ for cmd, must_succeed in artisan_steps:
     out = run(f"cd {REMOTE_BACKEND} && {PHP_CLI} artisan {cmd} 2>&1; echo EXIT=$?")
     ok = "EXIT=0" in out
     body = out.replace("EXIT=0", "").strip() or "(no output)"
-    print(f"  {'OK  ' if ok else 'FAIL'} artisan {cmd}: {body.splitlines()[-1][:110] if body else ''}")
+    # Keep the complete artisan output for failed migrations. The final line
+    # alone hides the SQL error that is needed to repair a production schema.
+    if ok:
+        print(f"  OK   artisan {cmd}: {body.splitlines()[-1][:110] if body else ''}")
+    else:
+        print(f"  FAIL artisan {cmd}:\n{body[-4000:] if body else '(no output)'}")
     if not ok and must_succeed:
         artisan_failed.append(cmd)
 
