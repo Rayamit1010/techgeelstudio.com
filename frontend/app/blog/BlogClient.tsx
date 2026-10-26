@@ -1,4 +1,5 @@
 "use client";
+import { contentText } from "@/lib/content-text";
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -72,7 +73,7 @@ export default function BlogClient({ initialPosts = [] }: BlogClientProps) {
       })
       .catch(() => setPosts(initialPosts.length > 0 ? initialPosts : fallbackPosts))
       .finally(() => setLoading(false));
-  }, []);
+  }, [initialPosts]);
 
   useGSAPWithRef(
     () => {
@@ -267,7 +268,7 @@ export default function BlogClient({ initialPosts = [] }: BlogClientProps) {
                         {featured.title}
                       </h2>
                       <p style={{ fontSize: "0.9rem", color: "var(--color-text-secondary)", lineHeight: 1.7 }}>
-                        {featured.excerpt}
+                        {contentText(featured.excerpt)}
                       </p>
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingTop: "1rem", borderTop: "1px solid var(--color-border)" }}>
                         <span style={{ fontSize: "0.75rem", color: "var(--color-text-muted)" }}>
@@ -331,7 +332,7 @@ export default function BlogClient({ initialPosts = [] }: BlogClientProps) {
                             {post.title}
                           </h3>
                           <p style={{ fontSize: "0.78rem", color: "var(--color-text-secondary)", lineHeight: 1.6 }}>
-                            {post.excerpt}
+                            {contentText(post.excerpt)}
                           </p>
                           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderTop: "1px solid var(--color-border)", paddingTop: "0.75rem" }}>
                             <span style={{ fontSize: "0.7rem", color: "var(--color-text-muted)" }}>

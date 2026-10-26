@@ -53,7 +53,7 @@ export default function TrustedBySection() {
 
       /* Header stats (20+/16+/12+) render statically in the markup and fade in
          with the header below — no JS counter that can flash "0". Numbers are
-         honest and conservative: the portfolio now lists 23 live client sites
+         honest and conservative: the portfolio now lists selected websites
          plus 8 case studies; 16 cities;
          12+ industries. Never re-inflate to "500+/98%". */
 
@@ -94,19 +94,19 @@ export default function TrustedBySection() {
       <div className="container trusted-header">
         <div className="tb-left">
           <p className="tb-eyebrow">Trusted by growth-focused brands</p>
-          <p className="tb-sub">12+ industries · India, US, UAE & beyond</p>
+          <p className="tb-sub">Selected websites · India and international markets</p>
           <Link href="/portfolio" style={{ display: "inline-block", marginTop: "0.6rem", color: "#2563EB", fontSize: "0.85rem", fontWeight: 600, textDecoration: "none" }}>
             See the real client sites we&apos;ve built →
           </Link>
         </div>
         <div className="tb-stats">
           {[
-            { label: "Projects", value: 20 },
-            { label: "Cities", value: 16 },
-            { label: "Industries", value: 12 },
+            { label: "Websites", value: "Selected" },
+            { label: "Markets", value: "India + global" },
+            { label: "Proof", value: "Open links" },
           ].map(({ label, value }) => (
             <div key={label} className="tb-stat">
-              <span className="tb-stat-num">{value}+</span>
+              <span className="tb-stat-num">{value}</span>
               <span className="tb-stat-label">{label}</span>
             </div>
           ))}

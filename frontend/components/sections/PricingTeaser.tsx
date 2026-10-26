@@ -93,7 +93,7 @@ export default function PricingTeaser() {
             Plans That <span className="gradient-text-mint">Grow With You</span>
           </h2>
           <p className="pt-subtitle">
-            No hidden fees. No lock-in contracts. Every plan includes onboarding, strategy, and weekly reporting.
+            Monthly plans have no setup fee. Prices exclude GST and ad spend. Reporting follows your selected plan.
           </p>
         </div>
 

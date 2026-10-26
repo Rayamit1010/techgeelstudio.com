@@ -41,8 +41,8 @@ const advantages = [
       </svg>
     ),
     color: "#2563EB",
-    title: "Dedicated Growth Team",
-    desc: "Your dedicated team: strategist, SEO specialist, paid media expert, and content writer — focused exclusively on your account. Zero outsourcing.",
+    title: "Experienced Specialists",
+    desc: "Bring the right mix of strategy, SEO, paid media, content, and conversion skills to the priorities agreed for your engagement.",
   },
   {
     icon: (
@@ -191,7 +191,7 @@ export default function WhyUsSection() {
               <span className="why-stat-num">0</span>
               <span className="why-stat-days">Days</span>
             </div>
-            <div className="why-stat-label">Growth Roadmap — results visible in the first 30 days</div>
+            <div className="why-stat-label">Growth Roadmap — priorities agreed for the first 30 days</div>
             <div className="why-stat-badges">
               {["SEO", "PPC", "Content", "CRO"].map((tag) => (
                 <span key={tag} className="why-stat-badge">{tag}</span>

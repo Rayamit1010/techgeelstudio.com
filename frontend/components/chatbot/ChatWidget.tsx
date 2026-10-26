@@ -117,7 +117,7 @@ function smartFallback(input: string): { reply: string; quickReplies: string[] }
     return { reply: "You can inspect selected live work and delivery examples in our portfolio. We are moving toward proof visitors can verify instead of inflated claims. Check it here: https://techgeekstudio.com/portfolio", quickReplies: ["View Portfolio", "SEO Process", "Case Studies", "Book a Call"] };
 
   if (/(free|audit|trial|demo|check|review|analyse)/i.test(t))
-    return { reply: "Absolutely! We offer a **free SEO audit**, **Google Ads audit**, or **website performance review** — just share your URL and we send a detailed report within 24 hours. No strings attached. What's your website?", quickReplies: ["Free SEO Audit", "Free Ads Audit", "Website Review", "Get Started"] };
+    return { reply: "Absolutely! We offer a **free SEO audit**, **Google Ads audit**, or **website performance review** — just share your URL and we send a detailed report within one business day. No strings attached. What's your website?", quickReplies: ["Free SEO Audit", "Free Ads Audit", "Website Review", "Get Started"] };
 
   if (/(whatsapp|wa\.me|message)/i.test(t))
     return { reply: "WhatsApp us directly at **+91 93542 23369** 💬 Our team responds within 1 business day during business hours (10am–7pm IST).", quickReplies: ["Open WhatsApp", "Leave My Number", "Email Instead"] };
@@ -393,7 +393,7 @@ export default function ChatWidget() {
         setFormShown(true);
         setTimeout(() => {
           dispatch({ type: "ADD", msg: mkMsg("bot",
-            "Happy to put real numbers to that. Where should I send it? I'll come back within 24 hours — no cost, no obligation.",
+            "Happy to put real numbers to that. Where should I send it? I'll come back within one business day — no cost, no obligation.",
             { form: true },
           )});
         }, 700);
@@ -456,7 +456,7 @@ export default function ChatWidget() {
       setFormDone(true);
       trackChatbotLead(qualified);
       dispatch({ type: "ADD", msg: mkMsg("bot",
-        `Got it, ${name.split(" ")[0]} — I'll come back to you within 24 hours. Anything else you want to know meanwhile?`,
+        `Got it, ${name.split(" ")[0]} — I'll come back to you within one business day. Anything else you want to know meanwhile?`,
         { quickReplies: ["What do you charge?", "How long does SEO take?", "See your work"] },
       )});
     } catch {
@@ -502,7 +502,7 @@ export default function ChatWidget() {
       trackChatbotLead();
 
       dispatch({ type: "ADD", msg: mkMsg("bot",
-        `🎉 Thanks, **${final.name}**! We've got your details and someone from our team will reach out within 2 hours. You can also WhatsApp us at +91 93542 23369 for a faster response!`,
+        `🎉 Thanks, **${final.name}**! We've got your details and someone from our team will reach out within one business day. You can also WhatsApp us at +91 93542 23369 for a faster response!`,
         { quickReplies: ["WhatsApp Now", "View Our Services", "See Case Studies"] }
       )});
     } catch (err) {

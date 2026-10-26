@@ -1,3 +1,4 @@
+import { businessTerms } from "./business-terms";
 export interface FAQ {
   question: string;
   answer: string;
@@ -23,7 +24,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "How long does it take to see digital marketing results?",
-      answer: "Timelines vary by service: SEO typically shows measurable improvements within 3–6 months. PPC campaigns can generate leads within 48–72 hours of launch. Social media growth is usually visible within 30–60 days. We share weekly progress updates so you're never left wondering."
+      answer: "Timelines vary by service: SEO typically shows measurable improvements within 3–6 months. PPC campaigns can generate leads within 48–72 hours of launch. Social media growth is usually visible within 30–60 days. Reporting frequency follows your selected plan."
     },
     {
       question: "Do you work with small businesses and startups?",
@@ -63,7 +64,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "How do I get started with TechGeekStudio?",
-      answer: "Getting started is simple: (1) Click 'Get Free Audit' to receive your complimentary website analysis. (2) Schedule a free 30-minute strategy call with our team. (3) We'll propose a custom plan based on your goals and budget. (4) Upon approval, we onboard you within 48 hours. No long contracts, no hidden fees."
+      answer: "Getting started is simple: (1) Click 'Get Free Audit' to receive your complimentary website analysis. (2) Schedule a free 30-minute strategy call with our team. (3) We'll propose a custom plan based on your goals and budget. (4) After approval, we agree the onboarding schedule around the scope and access needed. Monthly plans require 15 days' written cancellation notice; annual terms are confirmed in your proposal."
     },
   ],
 
@@ -90,7 +91,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "What is TechGeekStudio's team size and expertise?",
-      answer: "Our team of 20+ specialists includes SEO strategists, PPC managers, AI engineers, content writers, web developers, graphic designers, and data analysts. Every team member is certified in their domain and trained in our AI-first methodology."
+      answer: "Our work spans strategy, SEO, paid media, content, web development and automation. Ask us who will be responsible for your project and which experience is relevant to your brief."
     },
     {
       question: "Has TechGeekStudio received any awards or recognition?",
@@ -110,7 +111,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "What core values guide TechGeekStudio?",
-      answer: "Our three core values are: (1) AI-First Thinking — we use AI at every step to make smarter, faster decisions. (2) Radical Transparency — real-time dashboards, honest reporting, no vanity metrics. (3) Results Over Everything — we optimize for revenue, leads, and growth — not impressions or follower counts."
+      answer: "Our values include: (1) AI-First Thinking — we use AI at every step to make smarter, faster decisions. (2) Radical Transparency — real-time dashboards, honest reporting, no vanity metrics. (3) Results Over Everything — we optimize for revenue, leads, and growth — not impressions or follower counts."
     },
     {
       question: "Does TechGeekStudio have case studies or success stories?",
@@ -189,7 +190,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "What is the minimum contract period for your SEO services?",
-      answer: "We recommend a minimum of 6 months to see meaningful SEO results — SEO is a long-term strategy. However, we offer month-to-month contracts with 30-day notice for cancellation. We don't believe in locking clients into contracts; we earn your business every month with results. Most clients stay with us for 2+ years."
+      answer: "We recommend a minimum of 6 months to see meaningful SEO results — SEO is a long-term strategy. However, we offer month-to-month contracts with 15 days' written notice for cancellation. We don't believe in locking clients into contracts; we earn your business every month with results. Most clients stay with us for 2+ years."
     },
   ],
 
@@ -287,7 +288,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "Do you respond to comments and messages (community management)?",
-      answer: "Yes. Community management — responding to comments, DMs, reviews, and mentions — is included in our service. Quick, genuine responses improve your brand reputation and algorithm visibility. We respond within 2 business hours during working days. Enterprise clients get extended coverage including weekends."
+      answer: "Yes. Community management — responding to comments, DMs, reviews, and mentions — is included in our service. Quick, genuine responses improve your brand reputation and algorithm visibility. Response coverage is agreed in your service scope. Enterprise clients get extended coverage including weekends."
     },
     {
       question: "Can you help with influencer marketing?",
@@ -322,7 +323,7 @@ export const faqData: Record<string, FAQ[]> = {
   "services/conversion-rate-optimization": [
     {
       question: "How much does conversion rate optimisation cost?",
-      answer: "Conversion rate optimisation is part of our Growth plan at ₹55,000/month (₹45,000/month billed annually), which also covers SEO, Google and Meta Ads and content. Landing pages are ₹15,000 one-time. There are no setup fees and plans are month-to-month."
+      answer: "Conversion rate optimisation is part of our Growth plan at ₹55,000/month (₹45,000/month billed annually), which also covers SEO, Google and Meta Ads and content. Landing pages are ₹15,000 one-time. There are no setup fees and monthly plans have no minimum term; annual terms are confirmed in your proposal."
     },
     {
       question: "Do you guarantee a conversion rate increase?",
@@ -880,11 +881,11 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "Do you offer monthly billing or annual contracts?",
-      answer: "We offer both. Monthly billing gives you flexibility — you can scale up, scale down, or cancel with 30 days' notice. Annual billing offers a 15–20% discount. For larger clients, we also offer quarterly billing options. There are no hidden fees and no penalty for early cancellation with annual plans (subject to terms)."
+      answer: "Monthly and annual billing are available. Annual rates are shown as a monthly equivalent and billed annually. " + businessTerms.cancellation
     },
     {
       question: "Are there any setup fees or onboarding charges?",
-      answer: "For SEO and content plans, there is a one-time onboarding fee (typically ₹5,000–10,000) to cover the initial audit, strategy development, and account setup. For web design projects, there are no ongoing fees — just the project cost. PPC management starts at our monthly fee with no setup charge."
+      answer: businessTerms.setup
     },
     {
       question: "Is the ad spend included in the pricing?",
@@ -900,7 +901,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "What is your cancellation policy?",
-      answer: "For monthly plans, you can cancel anytime with 30 days' written notice. For annual plans, you can cancel after 6 months with 30 days' notice (subject to pro-rated refund on remaining term). We believe in earning your business every month, not locking you in. If you're unhappy with results, we'll work to fix it before accepting a cancellation."
+      answer: businessTerms.cancellation
     },
     {
       question: "Are there discounts for NGOs or startups?",
@@ -908,7 +909,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "Do prices include GST?",
-      answer: "All prices listed on our website are exclusive of GST (Goods and Services Tax). GST at 18% will be applicable as per Indian tax regulations. We provide proper GST invoices for all payments. Our GSTIN is available on request for businesses claiming input tax credit."
+      answer: businessTerms.tax
     },
     {
       question: "Can I pay in installments for large projects?",
@@ -916,7 +917,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "What happens if I want to upgrade or downgrade my plan?",
-      answer: "Plan changes are flexible and straightforward. To upgrade, you can switch at any time — the additional fee is prorated. To downgrade, you give 30 days' notice and the new plan starts from the next billing cycle. We work with you to ensure the plan always fits your current stage of growth."
+      answer: "Contact us to change your plan. We confirm the scope, price adjustment and effective date in writing before the change takes effect."
     },
     {
       question: "Do you offer refunds if I'm not satisfied?",
@@ -927,7 +928,7 @@ export const faqData: Record<string, FAQ[]> = {
   contact: [
     {
       question: "How can I contact TechGeekStudio?",
-      answer: "You can reach us through multiple channels: our contact form on this page, email at hello@techgeekstudio.com, WhatsApp at +91 93542 23369, or phone at +91 93542 23369. Our AI chatbot Alex is available 24/7 on our website to answer initial questions and schedule consultations. We respond to all enquiries within 2 business hours."
+      answer: "You can reach us through multiple channels: our contact form on this page, email at hello@techgeekstudio.com, WhatsApp at +91 93542 23369, or phone at +91 93542 23369. Our AI chatbot Alex is available 24/7 on our website to answer initial questions and schedule consultations. Our enquiry response target is one business day."
     },
     {
       question: "What are TechGeekStudio's working hours?",
@@ -935,7 +936,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "How quickly do you respond to enquiries?",
-      answer: "We respond to all contact form submissions and emails within 2 business hours during working days. WhatsApp messages get a response within 30 minutes during business hours. Our AI chatbot responds instantly 24/7 for common queries and lead qualification. For scheduled consultation calls, we confirm within 1 business day."
+      answer: businessTerms.response
     },
     {
       question: "Do you offer a free consultation before I commit?",

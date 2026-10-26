@@ -177,7 +177,7 @@ export default function CtaBanner({ serviceSlug }: { serviceSlug?: string | null
           <ul className="cta-trust-list">
             {[
               "No long-term contracts",
-              "48-hour onboarding",
+              "Onboarding schedule agreed with you",
               "Clear roadmap before any proposal",
               "Dedicated account manager",
             ].map((item) => (
@@ -218,7 +218,7 @@ export default function CtaBanner({ serviceSlug }: { serviceSlug?: string | null
             <div className="cta-success">
               <div className="cta-success__icon">🎉</div>
               <h3>You&apos;re on the list!</h3>
-              <p>Our team will reach out within 24 hours with your custom growth roadmap.</p>
+              <p>Our team will reach out within one business day to discuss your goals and next steps.</p>
             </div>
           ) : (
             <form className="cta-form" onSubmit={handleSubmit} noValidate>

@@ -21,11 +21,11 @@ export const metadata: Metadata = {
     absolute: "AI-Powered Digital Marketing Agency India | TechGeekStudio",
   },
   description:
-    "SEO, Google Ads, websites and lead tracking from a Delhi-based team, for businesses in India, the UK, Australia and the UAE. Published prices from ₹25,000/month, month-to-month, with 20+ live client sites you can open.",
+    "SEO, Google Ads, websites and lead tracking from a Delhi-based team. Published prices from ₹25,000/month, with clear scope and practical next steps.",
   alternates: { canonical: "https://techgeekstudio.com" },
   openGraph: {
     title: "AI-Powered Digital Marketing Agency India | TechGeekStudio",
-    description: "SEO, Google Ads, websites and lead tracking from a Delhi-based team. Published prices from ₹25,000/month, month to month, with live client sites you can open.",
+    description: "SEO, Google Ads, websites and lead tracking from a Delhi-based team. Published prices from ₹25,000/month, with selected websites you can inspect.",
     type: "website",
     images: [
       {
