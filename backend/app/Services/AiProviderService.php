@@ -90,7 +90,14 @@ class AiProviderService
         // costs nothing, so it must not be refused for being over one.
         $ttl      = $caller ? (int) (config("ai.cache_ttl.{$caller}") ?? 0) : 0;
         $cacheKey = $ttl > 0
-            ? 'ai:reply:' . hash('sha256', json_encode([$systemPrompt, $history, $userMessage, $maxTokens, $tier]))
+            // Prompts can contain scraped pages with a broken byte sequence.
+            // A cache key must never turn that into a fatal json_encode error;
+            // replacing invalid bytes is safe because this key is only a
+            // cache identity, not content sent to a provider.
+            ? 'ai:reply:' . hash('sha256', json_encode(
+                [$systemPrompt, $history, $userMessage, $maxTokens, $tier],
+                JSON_INVALID_UTF8_SUBSTITUTE | JSON_UNESCAPED_UNICODE
+            ))
             : null;
 
         if ($cacheKey && is_string($hit = Cache::get($cacheKey)) && trim($hit) !== '') {

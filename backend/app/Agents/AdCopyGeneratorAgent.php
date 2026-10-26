@@ -180,9 +180,8 @@ PROMPT;
     {
         $raw = self::plain($raw);
         $variants = [];
-        for ($i = 1; $i <= $count; $i++) {
-            preg_match("/VARIANT {$i}\s*:?(.*?)(?=VARIANT " . ($i + 1) . "\b|$)/si", $raw, $match);
-            $block = $match[1] ?? '';
+        $blocks = $this->variantBlocks($raw, $count);
+        foreach ($blocks as $block) {
             $variants[] = [
                 'h1'      => $this->extractLine($block, 'H1'),
                 'h2'      => $this->extractLine($block, 'H2'),
@@ -199,9 +198,8 @@ PROMPT;
     {
         $raw = self::plain($raw);
         $variants = [];
-        for ($i = 1; $i <= $count; $i++) {
-            preg_match("/VARIANT {$i}\s*:?(.*?)(?=VARIANT " . ($i + 1) . "\b|$)/si", $raw, $match);
-            $block = $match[1] ?? '';
+        $blocks = $this->variantBlocks($raw, $count);
+        foreach ($blocks as $block) {
             $variants[] = [
                 'hook'     => $this->extractLine($block, 'HOOK'),
                 'body'     => $this->extractLine($block, 'BODY'),
@@ -210,6 +208,28 @@ PROMPT;
             ];
         }
         return array_filter($variants, fn($v) => !empty($v['hook']));
+    }
+
+    /**
+     * Split the common model formats: VARIANT 1, Variant #1, and numbered
+     * markdown headings. The old parser required the exact uppercase label,
+     * so otherwise-valid replies produced zero variants and a false failure.
+     */
+    private function variantBlocks(string $raw, int $count): array
+    {
+        $matches = [];
+        preg_match_all('/(?:^|\n)\s*(?:#+\s*)?(?:\*\*)?\s*(?:variant\s*#?\s*|(?:\d+)\s*[.)]\s*variant\s*)(\d+)(?:\s*\*\*)?\s*:?(.*?)(?=(?:\n\s*(?:#+\s*)?(?:\*\*)?\s*(?:variant\s*#?\s*|(?:\d+)\s*[.)]\s*variant\s*)\d+)|$)/is', $raw, $matches, PREG_SET_ORDER);
+
+        $blocks = [];
+        foreach ($matches as $match) {
+            $index = (int) ($match[1] ?? 0);
+            if ($index >= 1 && $index <= $count) {
+                $blocks[$index] = trim($match[2] ?? '');
+            }
+        }
+
+        // Preserve requested order and tolerate a model that omitted a number.
+        return array_values($blocks);
     }
 
     private function extractLine(string $block, string $key): string

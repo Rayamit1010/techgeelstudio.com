@@ -108,6 +108,17 @@ QUALITY: 7/10";
         $this->assertSame('Talk to us today.', $variants[0]['d2']);
     }
 
+    public function test_ad_copy_parser_accepts_numbered_variant_headings(): void
+    {
+        $reply = "### Variant #1\n- H1: SEO for Delhi businesses\n- H2: Get found locally\n- H3: Start today\n- D1: Practical SEO help.\n- D2: Book a free audit.\n\n2. Variant 2:\nH1: Better leads\nH2: Grow with confidence\nH3: Talk to TechGeek\nD1: Strategy built for your goals.\nD2: Contact our team.";
+
+        $variants = (new \App\Agents\AdCopyGeneratorAgent())->parseGoogleForTest($reply, 2);
+
+        $this->assertCount(2, $variants);
+        $this->assertSame('SEO for Delhi businesses', $variants[0]['h1']);
+        $this->assertSame('Better leads', $variants[1]['h1']);
+    }
+
     public function test_competitor_fingerprint_ignores_urls_order_and_dates_but_not_new_topics(): void
     {
         $a = "[SEO trends](https://x.com/a?v=123) [Content ideas](https://x.com/b) Posted 12 Sep";
