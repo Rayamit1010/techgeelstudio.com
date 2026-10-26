@@ -159,6 +159,10 @@ class SettingsController extends Controller
         'META_APP_SECRET' => 'services.meta.app_secret',
         'CREATIVE_RENDER_TIMEOUT_SECONDS' => 'creative.render_timeout_seconds',
         'QUEUE_CONNECTION'        => 'queue.default',
+        'FACEBOOK_PAGE_ACCESS_TOKEN' => 'services.facebook.page_token',
+        'FACEBOOK_PAGE_ID' => 'services.facebook.page_id',
+        'INSTAGRAM_ACCESS_TOKEN' => 'services.instagram.token',
+        'INSTAGRAM_BUSINESS_ID' => 'services.instagram.business_id',
     ];
 
     /** GET /api/dashboard/settings/api-keys */
