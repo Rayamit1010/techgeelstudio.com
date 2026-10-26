@@ -21,7 +21,7 @@ export default function CreativeStudioPage() {
   const request = useCallback(async (path: string, init?: RequestInit) => {
     const response = await fetch(`${BACKEND}${path}`, { ...init, headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json", Accept: "application/json", ...init?.headers } });
     const contentType = response.headers.get("content-type") || ""; const data = contentType.includes("json") ? await response.json() : null;
-    if (!response.ok) { const failure = new Error(data?.message || (response.status === 404 ? "Creative Studio is paused until its production services are enabled." : "Creative Studio request failed.")) as ApiError; failure.status = response.status; throw failure; }
+    if (!response.ok) { const fallback = response.status === 404 ? "Creative Studio is paused until its production services are enabled." : `Creative Studio request failed (${response.status}) at ${path}.`; const failure = new Error(data?.message && data.message !== "Server Error" ? data.message : fallback) as ApiError; failure.status = response.status; throw failure; }
     return data;
   }, [token]);
 
