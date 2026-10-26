@@ -1,0 +1,8 @@
+import type { Metadata } from "next";
+import AuthorityGuide from "@/components/sections/AuthorityGuide";
+export const metadata: Metadata = { title: "How AI Search Chooses Sources", description: "An evidence-first checklist for making important website claims understandable and verifiable in AI-assisted search.", alternates: { canonical: "https://techgeekstudio.com/guides/ai-search-visibility/how-ai-search-chooses-sources" } };
+export default function Page() { return <AuthorityGuide slug="how-ai-search-chooses-sources" eyebrow="AI search visibility guide" title="How AI Search Chooses Sources: An Evidence-First Checklist" description="AI-assisted answers are not a new shortcut around trust. They still need clear entities, useful pages, and evidence a reader can inspect." sections={[
+  { heading: "Start with the question, not a buzzword", body: "Write down the real buyer question your page should answer. Then identify the product, market, audience, and constraints that must be present for the answer to be useful. This prevents a vague “AI visibility” project from becoming a list of cosmetic edits." },
+  { heading: "Make the source inspectable", body: "Give important statements a stable URL, a clear heading, an accountable author or organisation, a date where freshness matters, and links to supporting material. Separate what you observed from what you infer, and label examples that are illustrative." },
+  { heading: "Test the answer like a buyer", body: "Ask several natural-language questions, record the exact wording and date, and compare the answer with the source pages you control. Treat inclusion as an observation, not a ranking promise. Repeat after meaningful content or technical changes." },
+]} />; }
