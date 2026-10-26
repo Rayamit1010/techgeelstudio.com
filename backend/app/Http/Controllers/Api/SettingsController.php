@@ -79,6 +79,7 @@ class SettingsController extends Controller
 
         // Creative Studio runtime (safe to manage from the admin dashboard)
         'CREATIVE_STUDIO_ENABLED',
+        'CREATIVE_DEFAULT_COMPANY',
         'CREATIVE_NODE_BINARY',
         'CREATIVE_RENDER_SCRIPT',
         'CREATIVE_MONTHLY_BUDGET_USD',
@@ -95,6 +96,9 @@ class SettingsController extends Controller
         // ── Marketing / Conversions API ───────────────────────────────────────
         'META_PIXEL_ID',
         'META_CAPI_TOKEN',
+        'META_GRAPH_URL',
+        'META_APP_ID',
+        'META_APP_SECRET',
 
         // ── Security / CAPTCHA ────────────────────────────────────────────────
         'CLOUDFLARE_TURNSTILE_SITE_KEY',
@@ -146,9 +150,13 @@ class SettingsController extends Controller
         'GSC_REFRESH_TOKEN'       => 'services.google.gsc_refresh',
         'FILESYSTEM_DISK'         => 'filesystems.default',
         'CREATIVE_STUDIO_ENABLED' => 'creative.enabled',
+        'CREATIVE_DEFAULT_COMPANY' => 'creative.default_company',
         'CREATIVE_NODE_BINARY'    => 'creative.node_binary',
         'CREATIVE_RENDER_SCRIPT'  => 'creative.render_script',
         'CREATIVE_MONTHLY_BUDGET_USD' => 'creative.monthly_budget_usd',
+        'META_GRAPH_URL' => 'services.meta.graph_url',
+        'META_APP_ID' => 'services.meta.app_id',
+        'META_APP_SECRET' => 'services.meta.app_secret',
         'CREATIVE_RENDER_TIMEOUT_SECONDS' => 'creative.render_timeout_seconds',
         'QUEUE_CONNECTION'        => 'queue.default',
     ];

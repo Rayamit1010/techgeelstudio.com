@@ -208,6 +208,9 @@ return [
     'meta' => [
         'pixel_id'   => env('META_PIXEL_ID'),
         'capi_token' => env('META_CAPI_TOKEN'),
+        'graph_url'  => env('META_GRAPH_URL', 'https://graph.facebook.com/v21.0'),
+        'app_id'     => env('META_APP_ID'),
+        'app_secret' => env('META_APP_SECRET'),
     ],
 
     /*

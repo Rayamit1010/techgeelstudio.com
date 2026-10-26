@@ -30,6 +30,7 @@ use App\Http\Controllers\Api\WhatsappController;
 use App\Http\Controllers\Api\GoogleOAuthController;
 use App\Http\Controllers\Api\PaymentController;
 use App\Http\Controllers\Api\CreativeStudioController;
+use App\Http\Controllers\Api\MetaAccountController;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
@@ -318,6 +319,10 @@ Route::middleware(['auth:sanctum', \App\Http\Middleware\EnsureAdmin::class, \App
         Route::post('/assets', [CreativeStudioController::class, 'uploadAsset']);
         Route::post('/assets/{asset}/approve', [CreativeStudioController::class, 'approveAsset']);
         Route::post('/assets/{asset}/analyze-reference', [CreativeStudioController::class, 'analyzeReference']);
+        Route::get('/meta-accounts', [MetaAccountController::class, 'index']);
+        Route::post('/meta-accounts', [MetaAccountController::class, 'connect']);
+        Route::post('/meta-accounts/{account}/sync', [MetaAccountController::class, 'sync']);
+        Route::delete('/meta-accounts/{account}', [MetaAccountController::class, 'disconnect']);
     });
 
     // Dashboard — Analytics

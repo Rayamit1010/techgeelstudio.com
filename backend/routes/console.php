@@ -19,6 +19,9 @@ Schedule::command('email:process-campaigns')->everyMinute()->withoutOverlapping(
 Schedule::command('queue:work database --stop-when-empty --max-time=45 --tries=3')
     ->everyMinute()->withoutOverlapping(1);
 
+// Keep connected Meta Pages/Instagram accounts healthy for guarded automation.
+Schedule::command('meta:sync-accounts')->everyFifteenMinutes()->withoutOverlapping(5);
+
 // Legacy daily blog generator intentionally left unscheduled.
 // SEO Autopilot is now the single source of truth for automated SEO publishing.
 
