@@ -1,0 +1,8 @@
+import type { Metadata } from "next";
+import AuthorityGuide from "@/components/sections/AuthorityGuide";
+export const metadata: Metadata = { title: "Robots, Structured Data, and AI Crawler Access", description: "A practical checklist for reviewing robots rules, canonical URLs, rendering, and structured data without promising AI search inclusion.", alternates: { canonical: "https://techgeekstudio.com/guides/ai-search-visibility/ai-crawler-access" } };
+export default function Page() { return <AuthorityGuide slug="ai-crawler-access" eyebrow="AI search visibility guide" title="Robots.txt, Structured Data, and AI Crawler Access" description="Technical accessibility is the foundation: if a page cannot be fetched, rendered, or associated with the right entity, its content is harder to evaluate." sections={[
+  { heading: "Review access before adding markup", body: "Check that important pages return a successful response, are linked from the site, use the intended canonical URL, and are not accidentally blocked by robots rules or noindex metadata. Test the public URL, not only a local development copy." },
+  { heading: "Use structured data that matches the page", body: "Add only schemas that describe visible content: organisation details for the organisation, Article data for an article, and FAQPage only when the questions and answers are visible and unique. Structured data clarifies a page; it does not create evidence that is not there." },
+  { heading: "Keep a change log", body: "Record the URL, change, date, test result, and any uncertainty. This makes future visibility checks reproducible and stops a team from attributing a change to an outcome it did not measure." },
+]} />; }
