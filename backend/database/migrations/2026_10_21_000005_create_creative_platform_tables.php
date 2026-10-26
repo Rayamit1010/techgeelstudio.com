@@ -4,7 +4,10 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     public function up(): void {
-        Schema::create('ai_providers', function (Blueprint $table) {
+        $create = static function (string $name, Closure $definition): void {
+            if (!Schema::hasTable($name)) Schema::create($name, $definition);
+        };
+        $create('ai_providers', function (Blueprint $table) {
             $table->id(); $table->string('provider_key',60)->unique(); $table->string('name',120);
             $table->json('capabilities'); $table->json('models')->nullable(); $table->json('pricing')->nullable();
             $table->json('limits')->nullable(); $table->json('privacy')->nullable(); $table->json('license')->nullable();
@@ -13,7 +16,7 @@ return new class extends Migration {
             $table->unsignedInteger('average_latency_ms')->nullable(); $table->timestamp('checked_at')->nullable(); $table->timestamps();
             $table->index(['enabled','priority']);
         });
-        Schema::create('creative_campaigns', function (Blueprint $table) {
+        $create('creative_campaigns', function (Blueprint $table) {
             $table->id(); $table->uuid('campaign_uid')->unique(); $table->foreignId('client_id')->constrained('clients')->cascadeOnDelete();
             $table->foreignId('brand_profile_id')->nullable()->constrained('client_brand_profiles')->nullOnDelete();
             $table->string('name',200); $table->string('industry',120)->nullable(); $table->json('audience');
@@ -23,7 +26,7 @@ return new class extends Migration {
             $table->decimal('budget',12,2)->nullable(); $table->string('currency',10)->default('INR'); $table->json('platforms');
             $table->string('status',24)->default('draft'); $table->timestamps(); $table->index(['client_id','status']);
         });
-        Schema::create('creative_assets', function (Blueprint $table) {
+        $create('creative_assets', function (Blueprint $table) {
             $table->id(); $table->foreignId('client_id')->constrained('clients')->cascadeOnDelete();
             $table->foreignId('campaign_id')->nullable()->constrained('creative_campaigns')->nullOnDelete();
             $table->string('asset_type',40); $table->string('name',200); $table->string('storage_path',500);
@@ -32,13 +35,13 @@ return new class extends Migration {
             $table->timestamp('license_expires_at')->nullable(); $table->boolean('approved')->default(false); $table->timestamps();
             $table->index(['client_id','asset_type']);
         });
-        Schema::create('creative_quality_reports', function (Blueprint $table) {
+        $create('creative_quality_reports', function (Blueprint $table) {
             $table->id(); $table->foreignId('creative_project_id')->constrained('creative_projects')->cascadeOnDelete();
             $table->unsignedInteger('project_version'); $table->decimal('score',5,2); $table->json('subscores');
             $table->json('mandatory_checks'); $table->json('warnings')->nullable(); $table->boolean('passed')->default(false);
             $table->string('rubric_version',30); $table->timestamps(); $table->unique(['creative_project_id','project_version']);
         });
-        Schema::create('creative_experiments', function (Blueprint $table) {
+        $create('creative_experiments', function (Blueprint $table) {
             $table->id(); $table->foreignId('campaign_id')->constrained('creative_campaigns')->cascadeOnDelete();
             $table->string('hypothesis',500); $table->string('status',24)->default('draft'); $table->string('primary_metric',60);
             $table->unsignedInteger('minimum_sample_size')->default(100); $table->json('variants'); $table->json('results')->nullable();
