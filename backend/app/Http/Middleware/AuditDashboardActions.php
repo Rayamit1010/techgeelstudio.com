@@ -20,6 +20,7 @@ class AuditDashboardActions
 {
     /** Route path fragments that map to a human-readable module name */
     private const MODULE_MAP = [
+        'dashboard/mailbox'     => 'mailbox',
         'dashboard/leads'       => 'leads',
         'dashboard/blogs'       => 'blogs',
         'dashboard/email'       => 'email_campaigns',
@@ -83,6 +84,10 @@ class AuditDashboardActions
 
         // Sanitize request body — strip secrets before storing
         $body = $this->sanitizeBody($request->except(['password', 'new_password', 'html_body', 'text_body']));
+        // Mail content/recipients/credentials never belong in a general audit log.
+        if (str_contains($path, 'dashboard/mailbox')) {
+            $body = $request->only(['confirmed', 'seen']);
+        }
 
         try {
             AuditLog::create([

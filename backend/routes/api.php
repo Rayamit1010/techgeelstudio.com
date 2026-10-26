@@ -31,6 +31,7 @@ use App\Http\Controllers\Api\GoogleOAuthController;
 use App\Http\Controllers\Api\PaymentController;
 use App\Http\Controllers\Api\CreativeStudioController;
 use App\Http\Controllers\Api\MetaAccountController;
+use App\Http\Controllers\Api\MailboxController;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
@@ -375,6 +376,24 @@ Route::middleware(['auth:sanctum', \App\Http\Middleware\EnsureAdmin::class, \App
         Route::delete('/{invoice}',       [InvoiceController::class, 'destroy']);
         Route::post('/{invoice}/send',    [InvoiceController::class, 'send']);
         Route::get('/{invoice}/pdf',      [InvoiceController::class, 'downloadPdf']);
+    });
+
+    // Human-operated mailbox. Every route inherits admin authentication and audit.
+    Route::prefix('dashboard/mailbox')->middleware('throttle:60,1')->group(function () {
+        Route::get('/accounts', [MailboxController::class, 'index']);
+        Route::post('/accounts', [MailboxController::class, 'connect'])->middleware('throttle:5,1');
+        Route::put('/accounts/{account}/credentials', [MailboxController::class, 'credentials'])->middleware('throttle:5,1');
+        Route::get('/accounts/{account}/folders', [MailboxController::class, 'folders']);
+        Route::get('/accounts/{account}/messages', [MailboxController::class, 'messages']);
+        Route::get('/accounts/{account}/message', [MailboxController::class, 'show']);
+        Route::get('/accounts/{account}/attachment', [MailboxController::class, 'attachment']);
+        Route::patch('/accounts/{account}/flags', [MailboxController::class, 'flags']);
+        Route::post('/accounts/{account}/move', [MailboxController::class, 'move']);
+        Route::post('/accounts/{account}/trash', [MailboxController::class, 'trash']);
+        Route::get('/accounts/{account}/drafts', [MailboxController::class, 'drafts']);
+        Route::post('/accounts/{account}/drafts', [MailboxController::class, 'saveDraft']);
+        Route::put('/accounts/{account}/drafts/{draft}', [MailboxController::class, 'saveDraft']);
+        Route::post('/accounts/{account}/drafts/{draft}/send', [MailboxController::class, 'send'])->middleware('throttle:5,1');
     });
 
     // Dashboard — Email Automation

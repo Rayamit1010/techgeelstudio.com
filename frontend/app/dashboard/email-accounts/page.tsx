@@ -1,90 +1,71 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useState } from "react";
 import { useAuth } from "@/contexts/AuthContext";
+import MailboxWorkspace from "./MailboxWorkspace";
+import { Account, errorMessage, useMailboxData, useMailboxRequest } from "./mailbox-client";
+import styles from "./page.module.css";
 
-type Agent = {
-  agent_key: string;
-  name: string;
-  description: string;
-  department: string | null;
-  enabled: boolean;
-  autonomy: string;
-  last_status: string | null;
-  last_summary: string | null;
-  capabilities: string[];
-  next_run_in: string;
-};
+function MailPage() {
+  const request = useMailboxRequest();
+  const [revision, setRevision] = useState(0);
+  const [selected, setSelected] = useState<number | null>(null);
+  const [connectOpen, setConnectOpen] = useState(false);
+  const [label, setLabel] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [replacement, setReplacement] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const { data, error: loadError, loading } = useMailboxData<{ accounts: Account[]; imap_available: boolean; provider: string }>("/accounts", revision);
+  const account = data?.accounts.find(a => a.id === selected) ?? data?.accounts[0];
+
+  async function connect() {
+    setBusy(true); setError("");
+    try {
+      const response = await request("/accounts", { method: "POST", body: JSON.stringify({ label, email, password }) });
+      const payload: { account: Account } = await response.json();
+      setPassword(""); setLabel(""); setEmail(""); setConnectOpen(false);
+      setSelected(payload.account.id); setRevision(r => r + 1);
+    } catch (e) { setError(errorMessage(e)); }
+    finally { setPassword(""); setBusy(false); }
+  }
+
+  async function updatePassword() {
+    if (!account) return;
+    setBusy(true); setError("");
+    try {
+      await request(`/accounts/${account.id}/credentials`, { method: "PUT", body: JSON.stringify({ password: replacement }) });
+      setRevision(r => r + 1);
+    } catch (e) { setError(errorMessage(e)); }
+    finally { setReplacement(""); setBusy(false); }
+  }
+
+  return <main className={styles.page}>
+    <header className={styles.hero}><div><p className={styles.eyebrow}>TECHGEEKSTUDIO · MAIL WORKSPACE</p><h1>Your mail, in one place.</h1><p>Browse folders, read conversations, reply and manage your connected Hostinger Email accounts.</p></div><a href="/dashboard/agents">Agent dashboard →</a></header>
+    <div className={styles.toolbar}><button className={styles.primary} disabled={busy} onClick={() => setConnectOpen(v => !v)}>{connectOpen ? "Hide connection form" : "Connect mailbox"}</button><a href="/dashboard/automation">Automation outbox</a><a href="/dashboard/email">Email campaigns</a></div>
+    <p className={styles.safety}>Private to your admin login. Mail is loaded directly from connected accounts. No inbox contents are sent to an AI model. Sending requires your review; deletion moves mail to Trash.</p>
+    {(error || loadError) && <p role="alert" className={styles.error}>{error || loadError}</p>}
+    {loading && <p role="status">Loading connected mailboxes…</p>}
+    {data && !data.imap_available && <p role="alert" className={styles.error}>Server setup required: enable the PHP IMAP extension in Hostinger. Mailbox reading and connection checks are unavailable until this is enabled.</p>}
+    {(connectOpen || data?.accounts.length === 0) && <section className={styles.connection}><h2>Connect a Hostinger Email mailbox</h2><p>Connect each mailbox you want to manage. Use its mailbox password, not your Hostinger account password. Titan, Gmail and Microsoft 365 accounts are not supported by this adapter.</p>
+      <form onSubmit={e => { e.preventDefault(); void connect(); }}>
+        <label>Account label<input required maxLength={100} autoComplete="off" value={label} onChange={e => setLabel(e.target.value)} placeholder="Amit · Digital Marketing" disabled={busy} /></label>
+        <label>Email address<input required type="email" maxLength={254} autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} placeholder="amit.ray@techgeekstudio.com" disabled={busy} /></label>
+        <label>Mailbox password<input required type="password" maxLength={512} autoComplete="new-password" value={password} onChange={e => setPassword(e.target.value)} disabled={busy} /></label>
+        <p className={styles.muted}>IMAP over TLS, port 993. SMTP over TLS, port 465. Credentials are encrypted on the server and never returned to the browser.</p>
+        <button className={styles.primary} disabled={busy || !data?.imap_available}>{busy ? "Checking connection…" : "Verify & connect"}</button>
+      </form>
+    </section>}
+    {account && <><div className={styles.accountBar}><label>Mailbox<select value={account.id} disabled={busy} onChange={e => { if (window.confirm("Switch mailbox? Save any open draft changes first.")) setSelected(Number(e.target.value)); }}>{data?.accounts.map(a => <option key={a.id} value={a.id}>{a.label} · {a.email}</option>)}</select></label>
+      <details><summary>Update password</summary><form onSubmit={e => { e.preventDefault(); void updatePassword(); }}><label>New mailbox password<input type="password" required autoComplete="new-password" maxLength={512} value={replacement} onChange={e => setReplacement(e.target.value)} disabled={busy} /></label><button disabled={busy}>Verify & update</button></form></details></div>
+      <MailboxWorkspace key={account.id} account={account} /></>}
+  </main>;
+}
 
 export default function EmailAccountsAgentPage() {
-  const { token } = useAuth() as { token: string | null };
-  const backend = process.env.NEXT_PUBLIC_BACKEND_URL || "";
-  const [agent, setAgent] = useState<Agent | null>(null);
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(true);
-
-  const load = useCallback(async () => {
-    if (!token) return;
-    setLoading(true);
-    try {
-      const response = await fetch(`${backend}/api/dashboard/agents/email_accounts`, {
-        headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
-      });
-      const payload = await response.json();
-      if (!response.ok) throw new Error(payload.message || "Email Accounts Agent could not load.");
-      setAgent(payload.data);
-      setError("");
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Email Accounts Agent could not load.");
-    } finally {
-      setLoading(false);
-    }
-  }, [backend, token]);
-
-  useEffect(() => { void load(); }, [load]);
-
-  return (
-    <main className="mail-agent-page">
-      <header className="mail-agent-hero">
-        <div>
-          <p className="mail-agent-kicker">AUTOMATION · DEVOPS</p>
-          <h1>Email Accounts Agent</h1>
-          <p>Manage reviewed email drafts and transport readiness from one controlled workspace.</p>
-        </div>
-        <div className="mail-agent-actions">
-          <a href="/dashboard/automation" className="mail-agent-secondary">Open Control Panel</a>
-          <button onClick={() => void load()} className="mail-agent-primary">Refresh status</button>
-        </div>
-      </header>
-
-      {error && <div className="mail-agent-alert" role="alert">{error}</div>}
-      {loading && !agent ? <div className="mail-agent-card">Loading agent status…</div> : agent && (
-        <>
-          <section className="mail-agent-grid" aria-label="Agent status">
-            <div className="mail-agent-card"><span>Status</span><strong className={agent.enabled ? "good" : "muted"}>{agent.enabled ? "Enabled" : "Disabled"}</strong><small>{agent.last_status || "Not run yet"}</small></div>
-            <div className="mail-agent-card"><span>Autonomy</span><strong>Level {agent.autonomy}</strong><small>Outbound actions remain reviewable</small></div>
-            <div className="mail-agent-card"><span>Next scheduled check</span><strong>{agent.next_run_in}</strong><small>Configured identity and transport inventory</small></div>
-          </section>
-
-          <section className="mail-agent-layout">
-            <article className="mail-agent-card mail-agent-card--main">
-              <div className="mail-agent-card-head"><div><h2>What this agent can do</h2><p>{agent.description}</p></div><span className="mail-agent-badge">Human review required</span></div>
-              <div className="mail-agent-capabilities">{agent.capabilities.map((capability) => <span key={capability}>{capability}</span>)}</div>
-              <div className="mail-agent-note"><strong>Safety boundary</strong><p>Credentials stay server-side. The agent does not expose inbox contents. Sending and destructive actions are routed through the authenticated Control Panel and are recorded for review.</p></div>
-            </article>
-            <aside className="mail-agent-card"><h2>Latest run</h2><p className="mail-agent-summary">{agent.last_summary || "No run has been recorded yet."}</p><a href="/dashboard/agents" className="mail-agent-link">View all agents →</a></aside>
-          </section>
-        </>
-      )}
-
-      <style>{`
-        .mail-agent-page{max-width:1180px;margin:0 auto;padding:clamp(1rem,3vw,2.5rem);color:var(--color-text-primary)}
-        .mail-agent-hero{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;margin-bottom:1.5rem;padding:clamp(1.2rem,3vw,2rem);border-radius:20px;background:linear-gradient(135deg,#0f172a,#1e1b4b);color:#fff;box-shadow:0 16px 40px rgba(15,23,42,.16)}
-        .mail-agent-kicker{margin:0 0 .5rem;color:#a5b4fc;font-size:.7rem;font-weight:800;letter-spacing:.12em}.mail-agent-hero h1{margin:0;font-size:clamp(1.65rem,4vw,2.4rem);letter-spacing:-.03em}.mail-agent-hero p:not(.mail-agent-kicker){margin:.65rem 0 0;color:#cbd5e1;max-width:600px;line-height:1.5}
-        .mail-agent-actions{display:flex;gap:.6rem;flex-wrap:wrap}.mail-agent-actions a,.mail-agent-actions button{font:inherit;font-size:.8rem;font-weight:700;border-radius:10px;padding:.65rem .9rem;cursor:pointer;text-decoration:none}.mail-agent-primary{border:0;background:#818cf8;color:#fff}.mail-agent-secondary{border:1px solid #64748b;color:#fff;background:transparent}
-        .mail-agent-alert{padding:.8rem 1rem;margin-bottom:1rem;border:1px solid #fecaca;border-radius:10px;background:#fef2f2;color:#991b1b}.mail-agent-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem;margin-bottom:.9rem}.mail-agent-card{padding:1.1rem;border:1px solid var(--color-border);border-radius:16px;background:var(--color-bg-card);box-shadow:0 6px 18px rgba(15,23,42,.04)}.mail-agent-card span{display:block;color:var(--color-text-muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em}.mail-agent-card strong{display:block;margin:.45rem 0 .25rem;font-size:1.2rem}.mail-agent-card small{color:var(--color-text-muted)}.good{color:#047857}.muted{color:var(--color-text-muted)}
-        .mail-agent-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:.9rem}.mail-agent-card--main{min-height:230px}.mail-agent-card h2{margin:0;font-size:1rem}.mail-agent-card p{color:var(--color-text-muted);line-height:1.55}.mail-agent-card-head{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start}.mail-agent-badge{color:#92400e!important;background:#fef3c7;border-radius:999px;padding:.3rem .6rem;font-size:.66rem!important;text-transform:none!important;white-space:nowrap}.mail-agent-capabilities{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.3rem 0}.mail-agent-capabilities span{padding:.45rem .65rem;border:1px solid #c7d2fe;border-radius:8px;background:#eef2ff;color:#3730a3;font-size:.76rem;font-weight:700}.mail-agent-note{padding:.8rem 1rem;border-left:3px solid #818cf8;background:rgba(129,140,248,.08)}.mail-agent-note p{margin:.3rem 0 0;font-size:.82rem}.mail-agent-summary{min-height:80px}.mail-agent-link{font-size:.82rem;font-weight:700;color:#4f46e5;text-decoration:none}@media(max-width:720px){.mail-agent-hero{align-items:flex-start;flex-direction:column}.mail-agent-actions{width:100%}.mail-agent-actions a,.mail-agent-actions button{flex:1;text-align:center}.mail-agent-grid,.mail-agent-layout{grid-template-columns:1fr}.mail-agent-card-head{flex-direction:column}}
-      `}</style>
-    </main>
-  );
+  const { token, loading } = useAuth();
+  if (loading) return <p role="status">Checking sign-in…</p>;
+  if (!token) return <p>Please sign in to manage your mailboxes.</p>;
+  return <MailPage key={token} />;
 }
