@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 /**
  * Official Hostinger partner badge (partnership approved 2026-09-14).
@@ -24,8 +25,7 @@ export function HostingerPartnerBadge({ width = 160, variant = "brand-light" }: 
       className="hostinger-badge"
       aria-label="TechGeekStudio is an official Hostinger Partner. Opens Hostinger's partner page."
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt="Hostinger Partner" width={width} height={Math.round((width * 30) / 80)} loading="lazy" decoding="async" />
+      <Image src={src} alt="Hostinger Partner" width={width} height={Math.round((width * 30) / 80)} loading="lazy" />
     </a>
   );
 }
