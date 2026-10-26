@@ -425,8 +425,11 @@ Route::middleware(['auth:sanctum', \App\Http\Middleware\EnsureAdmin::class, \App
     // Dashboard — Automation control panel (approvals, AI spend, fleet health)
     Route::prefix('dashboard/automation')->group(function () {
         Route::get('/',                                [\App\Http\Controllers\Api\AutomationController::class, 'overview']);
+        Route::post('/drafts',                         [\App\Http\Controllers\Api\AutomationController::class, 'createDraft']);
+        Route::patch('/drafts/{draft}',                [\App\Http\Controllers\Api\AutomationController::class, 'updateDraft']);
         Route::post('/drafts/{draft}/send',            [\App\Http\Controllers\Api\AutomationController::class, 'sendDraft']);
         Route::post('/drafts/{draft}/discard',         [\App\Http\Controllers\Api\AutomationController::class, 'discardDraft']);
+        Route::delete('/drafts/{draft}',               [\App\Http\Controllers\Api\AutomationController::class, 'deleteDraft']);
         Route::post('/tasks/{task}/{action}',          [\App\Http\Controllers\Api\AutomationController::class, 'decideTask'])
             ->whereIn('action', ['approve', 'resolve', 'dismiss']);
     });

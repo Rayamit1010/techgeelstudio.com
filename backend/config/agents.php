@@ -170,8 +170,10 @@ return [
         // Reports which integrations are reachable. Reads config presence
         // and recorded outcomes; never a credential value.
         'integration_health'      => ['db.read', 'http.read', 'alerts.write'],
-        // Inventory only: no mailbox read, send, delete, or reply capability.
-        'email_accounts'          => ['db.read', 'alerts.write'],
+        // Email operations are exposed through the admin-authenticated outbox:
+        // drafts can be created/edited, sends require human review, and delete
+        // is a reversible discard. No raw mailbox credentials are exposed.
+        'email_accounts'          => ['db.read', 'alerts.write', 'mail.draft', 'mail.edit', 'mail.send', 'mail.delete'],
     ],
 
     /*
@@ -179,6 +181,9 @@ return [
     | publicly, or spends money is B or C — never A.
     */
     'autonomy' => [
+        // Outbound email remains human-gated: the agent prepares the action,
+        // while the owner reviews, edits, sends, or discards it in the panel.
+        'email_accounts'          => 'B',
         'lead_nurture'            => 'B',
         'follow_up_sequencer'     => 'B',
         'stale_lead_reactivation' => 'B',

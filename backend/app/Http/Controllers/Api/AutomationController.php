@@ -143,6 +143,53 @@ class AutomationController extends Controller
         return response()->json(['message' => 'Sent to ' . implode(', ', $draft->to), 'draft' => $draft->only(['id', 'status'])]);
     }
 
+    /** POST /api/dashboard/automation/drafts — create a human-authored email draft. */
+    public function createDraft(Request $request): JsonResponse
+    {
+        $data = $this->validatedDraft($request);
+        $data['agent_key'] = 'email_accounts';
+        $data['status'] = AgentOutbox::PENDING;
+        $data['fingerprint'] = $this->draftFingerprint($data);
+        $data['attempts'] = 1;
+
+        $draft = AgentOutbox::create($data);
+
+        return response()->json([
+            'message' => 'Email draft created. It must be reviewed before sending.',
+            'draft' => $draft->only(['id', 'agent_key', 'to', 'cc', 'from_address', 'from_name', 'subject', 'html_body', 'text_body', 'status']),
+        ], 201);
+    }
+
+    /** PATCH /api/dashboard/automation/drafts/{draft} — edit a pending draft. */
+    public function updateDraft(Request $request, AgentOutbox $draft): JsonResponse
+    {
+        if ($draft->status !== AgentOutbox::PENDING) {
+            return response()->json(['message' => "This draft was already {$draft->status}."], 409);
+        }
+
+        $data = $this->validatedDraft($request, true);
+        // A draft has one canonical body. Editing one representation clears
+        // the other so the sender cannot accidentally deliver stale HTML.
+        if (array_key_exists('text_body', $data) && ! array_key_exists('html_body', $data)) {
+            $data['html_body'] = null;
+        } elseif (array_key_exists('html_body', $data) && ! array_key_exists('text_body', $data)) {
+            $data['text_body'] = null;
+        }
+        $merged = array_merge($draft->only(['to', 'cc', 'from_address', 'from_name', 'subject', 'html_body', 'text_body']), $data);
+        $draft->update(array_merge($data, ['fingerprint' => $this->draftFingerprint($merged)]));
+
+        return response()->json([
+            'message' => 'Draft updated.',
+            'draft' => $draft->fresh()->only(['id', 'agent_key', 'to', 'cc', 'from_address', 'from_name', 'subject', 'html_body', 'text_body', 'status']),
+        ]);
+    }
+
+    /** DELETE /api/dashboard/automation/drafts/{draft} — discard, never hard-delete. */
+    public function deleteDraft(Request $request, AgentOutbox $draft): JsonResponse
+    {
+        return $this->discardDraft($request, $draft);
+    }
+
     /** POST /api/dashboard/automation/drafts/{draft}/discard */
     public function discardDraft(Request $request, AgentOutbox $draft): JsonResponse
     {
@@ -227,6 +274,62 @@ class AutomationController extends Controller
                 'send_error'      => $d->send_error,
                 'created_at'      => $d->created_at?->toIso8601String(),
             ])->all();
+    }
+
+    /** @return array<string, mixed> */
+    private function validatedDraft(Request $request, bool $partial = false): array
+    {
+        $rules = [
+            'to'           => ($partial ? 'sometimes' : 'required') . '|array|min:1|max:50',
+            'to.*'         => 'email:rfc|max:254',
+            'cc'           => 'nullable|array|max:50',
+            'cc.*'         => 'email:rfc|max:254',
+            'from_address' => 'nullable|email:rfc|max:254',
+            'from_name'    => 'nullable|string|max:120',
+            'subject'      => ($partial ? 'sometimes' : 'required') . '|string|max:500',
+            'html_body'    => 'nullable|string|max:1000000',
+            'text_body'    => 'nullable|string|max:500000',
+        ];
+        $data = $request->validate($rules);
+
+        if (! $partial && blank($data['html_body'] ?? null) && blank($data['text_body'] ?? null)) {
+            abort(response()->json(['message' => 'An email draft needs html_body or text_body.'], 422));
+        }
+
+        if (array_key_exists('from_address', $data) && filled($data['from_address'])) {
+            $allowed = array_filter(array_map('strtolower', [
+                (string) config('mail.from.address'),
+                (string) config('mail.mailers.smtp.username'),
+                (string) config('services.admin.email'),
+                (string) env('REPORTS_FROM_EMAIL'),
+                (string) env('RESEND_FROM_EMAIL'),
+            ]));
+            if (! in_array(strtolower($data['from_address']), $allowed, true)) {
+                abort(response()->json(['message' => 'The from_address is not a configured TechGeekStudio sender.'], 422));
+            }
+            $data['from_address'] = strtolower($data['from_address']);
+        }
+
+        foreach (['to', 'cc'] as $key) {
+            if (isset($data[$key])) {
+                $data[$key] = array_values(array_unique(array_map('strtolower', $data[$key])));
+            }
+        }
+
+        return $data;
+    }
+
+    /** @param array<string, mixed> $data */
+    private function draftFingerprint(array $data): string
+    {
+        return hash('sha256', json_encode([
+            'agent' => 'email_accounts',
+            'to' => $data['to'] ?? [],
+            'cc' => $data['cc'] ?? [],
+            'subject' => $data['subject'] ?? '',
+            'html' => $data['html_body'] ?? '',
+            'text' => $data['text_body'] ?? '',
+        ], JSON_UNESCAPED_SLASHES));
     }
 
     /** Waiting for a person: open approval requests, and recent escalations nobody closed. */

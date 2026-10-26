@@ -124,6 +124,9 @@ export default function AutomationPage() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [openDraft, setOpenDraft] = useState<number | null>(null);
+  const [editingDraft, setEditingDraft] = useState<number | null>(null);
+  const [newDraftOpen, setNewDraftOpen] = useState(false);
+  const [draftForm, setDraftForm] = useState({ to: "", subject: "", text_body: "" });
   const [agentFilter, setAgentFilter] = useState<"attention" | "all">("attention");
   const [toast, setToast] = useState<{ msg: string; ok: boolean } | null>(null);
 
@@ -155,7 +158,7 @@ export default function AutomationPage() {
   }, [load]);
 
   /** Send an action, show the server's own message, then re-read the real state. */
-  const act = async (key: string, url: string, method: "POST" | "PATCH" = "POST", body?: object) => {
+  const act = async (key: string, url: string, method: "POST" | "PATCH" | "DELETE" = "POST", body?: object) => {
     setBusy(key);
     try {
       const res = await fetch(`${B}${url}`, { method, headers, body: body ? JSON.stringify(body) : undefined });
@@ -207,7 +210,12 @@ export default function AutomationPage() {
             What needs your decision, what AI is costing, and whether every agent is working. Refreshes every minute.
           </p>
         </div>
-        <button className="auto-btn" onClick={load}>Refresh</button>
+        <div className="auto-actions">
+          <button className="auto-btn auto-btn--primary" onClick={() => setNewDraftOpen(!newDraftOpen)}>
+            {newDraftOpen ? "Close draft form" : "New email draft"}
+          </button>
+          <button className="auto-btn" onClick={load}>Refresh</button>
+        </div>
       </header>
 
       {error && <div className="auto-error" role="alert">{error} Showing the last loaded data.</div>}
@@ -241,6 +249,28 @@ export default function AutomationPage() {
       <section className="auto-section">
         <h2 className="auto-h2">Waiting for you</h2>
 
+        {newDraftOpen && (
+          <article className="auto-card auto-card--compose">
+            <div className="auto-card__top"><span className="auto-pill auto-pill--warn">New email draft</span></div>
+            <div className="auto-compose-grid">
+              <label>To<input value={draftForm.to} onChange={(e) => setDraftForm({ ...draftForm, to: e.target.value })} placeholder="person@example.com, another@example.com" /></label>
+              <label>Subject<input value={draftForm.subject} onChange={(e) => setDraftForm({ ...draftForm, subject: e.target.value })} /></label>
+              <label className="auto-compose-wide">Message<textarea rows={6} value={draftForm.text_body} onChange={(e) => setDraftForm({ ...draftForm, text_body: e.target.value })} /></label>
+            </div>
+            <div className="auto-actions">
+              <button className="auto-btn auto-btn--primary" disabled={busy !== null} onClick={() => {
+                const to = draftForm.to.split(",").map((v) => v.trim()).filter(Boolean);
+                if (!to.length || !draftForm.subject.trim() || !draftForm.text_body.trim()) {
+                  notify("Add at least one recipient, a subject, and a message.", false); return;
+                }
+                act("new-draft", "/api/dashboard/automation/drafts", "POST", { to, subject: draftForm.subject, text_body: draftForm.text_body });
+                setDraftForm({ to: "", subject: "", text_body: "" }); setNewDraftOpen(false);
+              }}>Save draft</button>
+              <button className="auto-btn" onClick={() => setNewDraftOpen(false)}>Cancel</button>
+            </div>
+          </article>
+        )}
+
         {waiting === 0 && (
           <p className="auto-empty">
             Nothing is waiting for you. Customer emails the agents write, and anything they escalate, will appear here.
@@ -259,7 +289,12 @@ export default function AutomationPage() {
             {d.channel !== "whatsapp" && (
               <p className="auto-muted">To {d.to.join(", ")}{d.cc?.length ? ` · cc ${d.cc.join(", ")}` : ""}</p>
             )}
-            {openDraft === d.id ? (
+            {editingDraft === d.id ? (
+              <div className="auto-compose-grid">
+                <label>Subject<input defaultValue={d.subject} id={`subject-${d.id}`} /></label>
+                <label className="auto-compose-wide">Message<textarea rows={8} defaultValue={d.text_body || d.html_body || ""} id={`body-${d.id}`} /></label>
+              </div>
+            ) : openDraft === d.id ? (
               d.html_body ? (
                 <iframe className="auto-frame" title={`Draft: ${d.subject}`} sandbox="" srcDoc={d.html_body} />
               ) : (
@@ -276,6 +311,13 @@ export default function AutomationPage() {
               <button className="auto-btn" onClick={() => setOpenDraft(openDraft === d.id ? null : d.id)}>
                 {openDraft === d.id ? "Hide email" : "Read full email"}
               </button>
+              {d.channel === "email" && <button className="auto-btn" disabled={busy !== null} onClick={() => setEditingDraft(editingDraft === d.id ? null : d.id)}>{editingDraft === d.id ? "Cancel edit" : "Edit"}</button>}
+              {editingDraft === d.id && <button className="auto-btn auto-btn--primary" disabled={busy !== null} onClick={() => {
+                const subject = (document.getElementById(`subject-${d.id}`) as HTMLInputElement)?.value || "";
+                const text_body = (document.getElementById(`body-${d.id}`) as HTMLTextAreaElement)?.value || "";
+                act(`edit${d.id}`, `/api/dashboard/automation/drafts/${d.id}`, "PATCH", { subject, text_body });
+                setEditingDraft(null);
+              }}>Save changes</button>}
               <button
                 className="auto-btn auto-btn--primary"
                 disabled={busy !== null || d.has_attachments}
@@ -294,6 +336,9 @@ export default function AutomationPage() {
               >
                 Discard
               </button>
+              <button className="auto-btn" disabled={busy !== null} onClick={() => {
+                if (window.confirm(`Delete this draft for ${d.to.join(", ")}?`)) act(`delete${d.id}`, `/api/dashboard/automation/drafts/${d.id}`, "DELETE");
+              }}>Delete</button>
             </div>
           </article>
         ))}
@@ -504,6 +549,13 @@ function Styles() {
       .auto-error { background: #FEF2F2; color: #991B1B; border: 1px solid #FCA5A5; border-radius: 10px; padding: 0.8rem 1rem; font-size: 0.85rem; display: flex; gap: 1rem; align-items: center; }
 
       .auto-card { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: 12px; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.45rem; }
+      .auto-card--compose { border-color: var(--color-mint); }
+      .auto-compose-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
+      .auto-compose-grid label { display: flex; flex-direction: column; gap: 0.3rem; color: var(--color-text-muted); font-size: 0.72rem; font-weight: 700; }
+      .auto-compose-grid input, .auto-compose-grid textarea { font: inherit; font-size: 0.82rem; color: var(--color-text-primary); background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 7px; padding: 0.55rem 0.65rem; width: 100%; box-sizing: border-box; }
+      .auto-compose-grid textarea { resize: vertical; line-height: 1.45; }
+      .auto-compose-wide { grid-column: 1 / -1; }
+      @media (max-width: 680px) { .auto-compose-grid { grid-template-columns: 1fr; } .auto-compose-wide { grid-column: auto; } }
       .auto-card__top { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
       .auto-card__title { font-size: 0.95rem; font-weight: 700; color: var(--color-text-primary); margin: 0; text-wrap: balance; }
       .auto-preview { font-size: 0.82rem; color: var(--color-text-secondary); margin: 0; line-height: 1.5; max-width: 75ch; }

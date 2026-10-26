@@ -3,13 +3,12 @@
 namespace App\Agents;
 
 /**
- * Read-only email identity and mailbox readiness inventory.
+ * Email identity and controlled mailbox-operation inventory.
  *
- * This agent deliberately never reads message bodies and never sends, deletes,
- * or replies to mail. It reports the configured identities and whether the
- * application has enough transport configuration to support them. IMAP
- * access remains explicitly "not configured" until a provider-specific,
- * encrypted mailbox connection is added.
+ * The agent never exposes credentials or reads mailbox contents. Message
+ * compose/edit/send/discard actions are kept in the admin-authenticated
+ * outbox and always remain reviewable. IMAP access remains explicitly
+ * "not configured" until a provider-specific, encrypted connection exists.
  */
 class EmailAccountsAgent extends BaseAgent
 {
@@ -41,7 +40,8 @@ class EmailAccountsAgent extends BaseAgent
             'accounts' => $accounts,
             'smtp' => $smtpReady ? 'ready' : 'not_configured',
             'imap' => $imapReady ? 'ready' : 'not_configured',
-            'read_only' => true,
+            'read_only' => false,
+            'operations' => ['draft', 'edit', 'send_after_review', 'discard'],
         ]);
     }
 
