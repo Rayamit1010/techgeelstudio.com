@@ -521,6 +521,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
   useEffect(() => {
     // If we already have a valid initial post AND the slug matches the URL, skip fetch
     if (initialPost && (initialPost.id || initialPost.title) && (slug === realSlug)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setLoading(false);
       return;
     }
