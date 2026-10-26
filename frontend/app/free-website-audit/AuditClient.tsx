@@ -76,9 +76,10 @@ export default function AuditClient() {
   useEffect(() => {
     const handed = new URLSearchParams(window.location.search).get("url");
     if (!handed) return;
+    // The URL handoff is an intentional one-time hydration bridge from the homepage.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setUrl(handed);
     void doAudit(handed);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const unlock = async (e: React.FormEvent) => {

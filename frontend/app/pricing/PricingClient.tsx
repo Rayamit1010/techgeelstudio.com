@@ -4,6 +4,7 @@ import { useState, useRef } from "react";
 import Link from "next/link";
 import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
 import CtaBanner from "@/components/sections/CtaBanner";
+import BreakEvenCalculator from "@/components/sections/BreakEvenCalculator";
 import { useExperiment } from "@/components/common/Experiment";
 import { trackExperimentClick, trackPricingCTA } from "@/lib/analytics";
 
@@ -490,7 +491,7 @@ export default function PricingClient() {
                   ))}
                 </div>
                 <Link
-                  href="/contact"
+                  href={`/contact/?plan=${encodeURIComponent(plan.name)}`}
                   onClick={() => { trackPricingCTA(plan.name); trackExperimentClick("pricing_cta", pricingCta); }}
                   style={{
                     width: "100%",
@@ -515,7 +516,7 @@ export default function PricingClient() {
         </div>
       </section>
 
-      <ROICalculator />
+      <BreakEvenCalculator />
 
       <p className="container" style={{ color: "var(--color-text-secondary)", marginBottom: "1rem" }}>Prices exclude applicable GST and advertising spend. Annual rates are monthly equivalents, billed annually; confirm the annual commitment and refund terms before payment.</p>
       <CtaBanner />

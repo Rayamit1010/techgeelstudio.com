@@ -20,7 +20,7 @@ export function HostingerPartnerBadge({ width = 160, variant = "brand-light" }: 
     <a
       href={HOSTINGER_REFERRAL_URL}
       target="_blank"
-      rel="sponsored noopener noreferrer"
+      rel="sponsored nofollow noopener noreferrer"
       className="hostinger-badge"
       aria-label="TechGeekStudio is an official Hostinger Partner. Opens Hostinger's partner page."
     >
