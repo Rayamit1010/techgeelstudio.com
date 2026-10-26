@@ -14,7 +14,15 @@ export function marketMetadata(m: MarketData): Metadata {
     title: m.metaTitle,
     description: m.metaDescription,
     keywords: m.keywords,
-    alternates: { canonical: url },
+    alternates: {
+      canonical: url,
+      languages: {
+        "en-GB": "https://techgeekstudio.com/uk/",
+        "en-AU": "https://techgeekstudio.com/australia/",
+        "en-AE": "https://techgeekstudio.com/uae/",
+        "x-default": "https://techgeekstudio.com/",
+      },
+    },
     openGraph: {
       type: "website",
       title: `${m.metaTitle} | TechGeekStudio`,

@@ -1,6 +1,7 @@
 "use client";
 import { useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
 
 
@@ -129,7 +130,7 @@ export default function TrustedBySection() {
                 tabIndex={i >= clients.length ? -1 : undefined}
               >
                 <span className="tb-shot-frame">
-                  <img src={`/clients/${c.slug}.webp`} alt={`${c.name} website built by TechGeekStudio`} width={640} height={400} loading="lazy" decoding="async" />
+                  <Image src={`/clients/${c.slug}.webp`} alt={`${c.name} website built by TechGeekStudio`} width={640} height={400} loading="lazy" />
                   <span className="tb-shot-open">Open site ↗</span>
                 </span>
                 <span className="tb-shot-meta">
