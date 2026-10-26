@@ -34,6 +34,9 @@ class AgentController extends Controller
                 'success_count'=> $record->success_count,
                 'fail_count'   => $record->fail_count,
                 'config'       => $record->config ?? [],
+                'autonomy'     => config("agents.autonomy.{$record->agent_key}", 'A'),
+                'capabilities' => config("agents.permissions.{$record->agent_key}", []),
+                'health'       => ! $record->enabled ? 'disabled' : ($record->last_status === 'failed' ? 'attention' : 'healthy'),
             ];
         }, $agents);
 
@@ -61,6 +64,9 @@ class AgentController extends Controller
                 'success_count'=> $record->success_count,
                 'fail_count'   => $record->fail_count,
                 'config'       => $record->config ?? [],
+                'autonomy'     => config("agents.autonomy.{$record->agent_key}", 'A'),
+                'capabilities' => config("agents.permissions.{$record->agent_key}", []),
+                'health'       => ! $record->enabled ? 'disabled' : ($record->last_status === 'failed' ? 'attention' : 'healthy'),
             ],
         ]);
     }
