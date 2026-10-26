@@ -1,4 +1,5 @@
 "use client";
+import TermsAtGlance from "@/components/sections/TermsAtGlance";
 import { useState, useRef } from "react";
 import Link from "next/link";
 import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
@@ -69,6 +70,8 @@ const plans = [
   },
 ];
 
+// Kept for the pricing content model; add-ons are not currently rendered.
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const addons = [
   { name: "Extra Blog Posts", price: "₹3,500/post", desc: "SEO-optimized, AI-assisted, human-edited" },
   { name: "Landing Page Design", price: "₹15,000 one-time", desc: "Conversion-focused, mobile-first" },
@@ -408,6 +411,7 @@ export default function PricingClient() {
         </div>
       </section>
 
+      <div className="container"><TermsAtGlance /></div>
       <section className="section-padding" style={{ background: "var(--color-bg)" }} ref={plansRef}>
         <div className="container">
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1.5rem" }}>
@@ -513,31 +517,7 @@ export default function PricingClient() {
 
       <ROICalculator />
 
-      <section className="section-padding" style={{ background: "var(--color-bg)" }}>
-        <div className="container" style={{ maxWidth: 760 }}>
-          <div style={{ textAlign: "center", marginBottom: "3rem" }}>
-            <span className="section-label">FAQ</span>
-            <h2>Pricing Questions Answered</h2>
-          </div>
-          {[
-            { q: "Are there setup fees?", a: "No setup fees for any plan. You pay only the monthly rate from day one." },
-            { q: "Can I cancel anytime?", a: "Yes. All plans are month-to-month. We request 15 days notice but there are no penalties for cancelling." },
-            { q: "Is ad spend included in the price?", a: "No. Our fees cover management and strategy. Ad spend goes directly to Google/Meta and is separate." },
-            { q: "Do you work with businesses outside India?", a: "Yes! We work with clients globally. Pricing for non-India clients is in USD — contact us for rates." },
-            { q: "What if I don't see results?", a: "We set realistic targets before execution, review progress transparently, and adjust the roadmap when data shows a better path." },
-          ].map(({ q, a }) => (
-            <details key={q} style={{ padding: "1.25rem 0", borderBottom: "1px solid var(--color-border)" }}>
-              <summary style={{ fontWeight: 600, cursor: "pointer", color: "var(--color-text-primary)", listStyle: "none", display: "flex", justifyContent: "space-between" }}>
-                {q}
-              </summary>
-              <p style={{ marginTop: "0.75rem", fontSize: "0.875rem", color: "var(--color-text-secondary)", lineHeight: 1.7 }}>
-                {a}
-              </p>
-            </details>
-          ))}
-        </div>
-      </section>
-
+      <p className="container" style={{ color: "var(--color-text-secondary)", marginBottom: "1rem" }}>Prices exclude applicable GST and advertising spend. Annual rates are monthly equivalents, billed annually; confirm the annual commitment and refund terms before payment.</p>
       <CtaBanner />
     </>
   );

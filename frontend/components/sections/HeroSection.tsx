@@ -11,15 +11,15 @@ const proofPoints = [
     icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3h12M6 8h12M9.5 13H6l7 8M6 8c6 0 6 5 0 5"/></svg>,
   },
   {
-    value: "16 live sites", label: "Client work you can open", color: "#4338CA",
+    value: "Selected work", label: "Websites you can inspect", color: "#4338CA",
     icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18z"/></svg>,
   },
   {
-    value: "No lock-in", label: "Cancel with 15 days notice", color: "#7C3AED",
+    value: "Monthly plans", label: "Cancel with 15 days written notice", color: "#7C3AED",
     icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0"/></svg>,
   },
   {
-    value: "Within 24h", label: "We reply to every enquiry", color: "#FFB800",
+    value: "1 business day", label: "We reply to every enquiry", color: "#FFB800",
     icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>,
   },
 ];
@@ -388,7 +388,7 @@ export default function HeroSection() {
             <span className="hero__trust-dot" />
             <span className="hero__trust-item">
               <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#4338CA" strokeWidth="1.5"/><path d="M8 5v3.5l2 1" stroke="#4338CA" strokeWidth="1.5" strokeLinecap="round"/></svg>
-              90-day plan, weekly reporting
+              90-day plan, reporting by plan
             </span>
           </div>
 
@@ -408,7 +408,7 @@ export default function HeroSection() {
             </Link>
             <Link href="/portfolio" className="hero__answer sheen">
               <span className="hero__answer-k">What proof</span>
-              <span className="hero__answer-v">16 live client sites</span>
+              <span className="hero__answer-v">Selected websites you can inspect</span>
               <span className="hero__answer-n">open them and judge for yourself</span>
             </Link>
           </div>
@@ -419,7 +419,7 @@ export default function HeroSection() {
             <span className="hero__diff-lead">Why us, not a bigger agency</span>
             <span className="hero__diff-item">You work with the people doing the work</span>
             <span className="hero__diff-item">Every lead traced to its channel</span>
-            <span className="hero__diff-item">Free tools, no signup, nothing stored</span>
+            <span className="hero__diff-item">Free tools with no signup required</span>
           </div>
 
           {/* Stats bar */}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
+import { businessTerms } from "@/lib/business-terms";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
@@ -40,7 +41,7 @@ const sections = [
   },
   {
     title: "8. Termination",
-    content: `Either party may terminate a service engagement with 30 days' written notice. We reserve the right to terminate immediately for non-payment or breach of these terms.`,
+    content: `${businessTerms.cancellation} Annual terms, project milestones, and any exceptions are confirmed in the applicable written proposal or service agreement. We reserve the right to terminate immediately for non-payment or breach of these terms.`,
   },
   {
     title: "9. Governing Law",

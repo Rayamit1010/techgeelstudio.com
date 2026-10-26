@@ -15,7 +15,7 @@ const values = [
   { icon: "🎯", title: "Results First", desc: "Every decision is driven by data and measured by ROI." },
   { icon: "🤖", title: "AI-Augmented", desc: "We use AI as a force multiplier for human creativity." },
   { icon: "🔍", title: "Radical Transparency", desc: "You'll always know what we're doing and how it's performing." },
-  { icon: "🚀", title: "Speed Without Compromise", desc: "48-hour onboarding. Weekly deliverables. We move fast." },
+  { icon: "🚀", title: "Speed Without Compromise", desc: "Clear milestones and an onboarding schedule agreed around your scope and access." },
   { icon: "🤝", title: "Partnership Mindset", desc: "We win when you win." },
   { icon: "📈", title: "Compound Growth", desc: "We build systems that get stronger over time." },
 ];

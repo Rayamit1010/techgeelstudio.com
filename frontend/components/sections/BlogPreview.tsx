@@ -1,6 +1,7 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { contentText } from "@/lib/content-text";
 import Image from "next/image";
 import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
 
@@ -156,7 +157,7 @@ export default function BlogPreview({ initialPosts = [] }: BlogPreviewProps) {
                           <span className="blog-read">{post.reading_time} min read</span>
                         </div>
                         <h3 className="blog-card__title">{post.title}</h3>
-                        <p className="blog-card__excerpt">{post.excerpt}</p>
+                        <p className="blog-card__excerpt">{contentText(post.excerpt)}</p>
                         <div className="blog-card__footer">
                           <span className="blog-date">{formatDate(post.published_at)}</span>
                           <span className="blog-cta" style={{ color: catColor }}>Read More →</span>

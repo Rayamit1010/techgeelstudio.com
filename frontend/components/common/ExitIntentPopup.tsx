@@ -307,7 +307,7 @@ export default function ExitIntentPopup() {
               </h2>
 
               <p style={{ fontSize: "0.875rem", lineHeight: 1.6, color: "rgba(15, 23, 42, 0.6)", margin: "0 0 1.1rem" }}>
-                Tell us what you need — our experts will reach out within <strong>2 hours</strong> with
+                Tell us what you need — our experts will reach out within <strong>one business day</strong> with
                 a personalised strategy, completely free.
               </p>
 
@@ -315,7 +315,7 @@ export default function ExitIntentPopup() {
                 {[
                   "Dedicated expert matched to your service",
                   "Custom strategy tailored to your business goals",
-                  "Response within 2 hours — no spam, ever",
+                  "Response within one business day — no spam, ever",
                 ].map((item) => (
                   <li key={item} style={{ display: "flex", alignItems: "flex-start", gap: "0.5rem", fontSize: "0.815rem", color: "rgba(15, 23, 42, 0.72)", lineHeight: 1.45 }}>
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0, marginTop: "1px" }}>
@@ -533,7 +533,7 @@ export default function ExitIntentPopup() {
               </form>
 
               <p style={{ textAlign: "center", fontSize: "0.7rem", color: "rgba(15, 23, 42, 0.3)", margin: "0.6rem 0 0" }}>
-                🔒 No spam. We respond within 2 business hours.
+                🔒 No spam. We respond within one business day.
               </p>
             </>
           ) : (
@@ -546,7 +546,7 @@ export default function ExitIntentPopup() {
               </div>
               <h3 style={{ fontSize: "1.5rem", fontWeight: 800, color: "#0F172A", margin: 0 }}>Request Received! 🎉</h3>
               <p style={{ fontSize: "0.875rem", color: "rgba(15, 23, 42, 0.62)", lineHeight: 1.6, margin: 0 }}>
-                Our expert will reach out to you within <strong>2 hours</strong> with
+                Our expert will reach out to you within <strong>one business day</strong> with
                 a personalised strategy for your business. Check your inbox!
               </p>
               <button

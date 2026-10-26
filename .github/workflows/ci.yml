@@ -47,12 +47,15 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v5
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
           cache-dependency-path: frontend/package-lock.json
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Content rendering regression tests
+        run: node --experimental-strip-types --test scripts/content-text.test.mjs
 
       - name: TypeScript check
         run: npx tsc --noEmit

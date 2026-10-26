@@ -56,7 +56,10 @@ export default function ContactClient() {
   // effect, not during render, so the static HTML and first paint match.
   useEffect(() => {
     const preset = leadServiceFromParam(new URLSearchParams(window.location.search).get("service"));
-    if (preset) setForm((f) => ({ ...f, service_interest: f.service_interest || preset }));
+    if (preset) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setForm((f) => ({ ...f, service_interest: f.service_interest || preset }));
+    }
   }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -97,7 +100,7 @@ export default function ContactClient() {
     { icon: "📧", label: "Email", value: "hello@techgeekstudio.com", href: "mailto:hello@techgeekstudio.com", onClick: undefined },
     { icon: "📱", label: "Phone / WhatsApp", value: "+91 93542 23369", href: "tel:+919354223369", onClick: undefined },
     { icon: "📍", label: "Location", value: "Delhi, India (Remote-first)", href: "#", onClick: undefined },
-    { icon: "🕐", label: "Response Time", value: "Within 2 hours", href: "#", onClick: undefined },
+    { icon: "🕐", label: "Response Time", value: "Within 1 business day", href: "#", onClick: undefined },
   ];
 
   return (
@@ -108,7 +111,7 @@ export default function ContactClient() {
             <span className="section-label">Get in Touch</span>
             <h1>Let&apos;s Grow Your <span className="gradient-text-mint">Business</span></h1>
             <p className="contact-lead">
-              Fill the form for a free 30-minute strategy session — or WhatsApp us directly for an instant response.
+              Fill the form for a free 30-minute strategy session — or WhatsApp us directly if you prefer a chat.
             </p>
             {/* Instant booking strip */}
             <div style={{ display:"flex", gap:"12px", flexWrap:"wrap", marginTop:"24px" }}>
@@ -143,7 +146,7 @@ export default function ContactClient() {
               ) : status === "success" ? (
                 <div className="contact-success">
                   <div className="success-icon">✅</div>
-                  <h3>Got it! Amit will call within 2 hours.</h3>
+                  <h3>Got it! We&apos;ll reply within 1 business day.</h3>
                   <p>Check your WhatsApp and email — we&apos;ll confirm your free 30-min strategy session shortly.</p>
                 </div>
               ) : (
@@ -225,7 +228,7 @@ export default function ContactClient() {
                     <span>💬</span>
                     <div>
                       <strong>WhatsApp Us</strong>
-                      <span>Fastest response — typically in minutes</span>
+                      <span>Response target — within 1 business day</span>
                     </div>
                   </a>
                   <a href="https://calendly.com/techgeekstudio/strategy-call" target="_blank" rel="noopener noreferrer" className="quick-link quick-link--calendly">

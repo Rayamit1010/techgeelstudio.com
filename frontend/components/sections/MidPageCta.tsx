@@ -55,7 +55,7 @@ export default function MidPageCta({ heading, sub, primaryLabel, primaryHref, wa
           </a>
         </div>
         <p style={{ fontSize: "0.78rem", color: "rgba(15, 23, 42, 0.35)", marginTop: "14px" }}>
-          No lock-in contracts · Free audit included · Response within 2 hours
+          No lock-in contracts · Free audit included · Response within one business day
         </p>
       </div>
     </section>
