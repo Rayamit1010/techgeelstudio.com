@@ -20,13 +20,13 @@ use Illuminate\Support\Str;
 
 class CreativeStudioController extends Controller {
     public function __construct() { abort_unless(config('creative.enabled'),404); }
-    public function campaigns(Request $r): JsonResponse { return response()->json(CreativeCampaign::withCount('assets')->when($r->filled('client_id'),fn($q)=>$q->where('client_id',$r->integer('client_id')))->latest()->paginate(min($r->integer('limit',30),100))); }
+    public function campaigns(Request $r): JsonResponse { try { return response()->json(CreativeCampaign::withCount('assets')->when($r->filled('client_id'),fn($q)=>$q->where('client_id',$r->integer('client_id')))->latest()->paginate(min($r->integer('limit',30),100))); } catch (\Throwable $e) { report($e); return response()->json(['message'=>'Creative campaigns are unavailable: '.$e->getMessage()],503); } }
     public function createCampaign(Request $r): JsonResponse {
         $d=$r->validate(['client_id'=>'required|exists:clients,id','brand_profile_id'=>'nullable|exists:client_brand_profiles,id','name'=>'required|string|max:200','industry'=>'nullable|string|max:120','audience'=>'required|array','geography'=>'nullable|string|max:160','language'=>'nullable|string|max:20','objective'=>'required|in:reach,awareness,engagement,traffic,leads,appointments,sales,retargeting','offer'=>'nullable|string|max:3000','message'=>'nullable|string|max:5000','cta'=>'nullable|string|max:255','destination_url'=>'nullable|url|max:500','utm'=>'nullable|array','budget'=>'nullable|numeric|min:0','currency'=>'nullable|string|max:10','platforms'=>'required|array|min:1','platforms.*'=>'string|max:40']);
         if(!empty($d['brand_profile_id']) && !ClientBrandProfile::whereKey($d['brand_profile_id'])->where('client_id',$d['client_id'])->exists()) abort(422,'Brand profile does not belong to this client.');
         return response()->json(CreativeCampaign::create($d),201);
     }
-    public function projects(Request $r): JsonResponse { return response()->json(CreativeProject::with(['scenes','renders'])->when($r->filled('client_id'),fn($q)=>$q->where('client_id',$r->integer('client_id')))->latest()->paginate(min($r->integer('limit',30),100))); }
+    public function projects(Request $r): JsonResponse { try { return response()->json(CreativeProject::with(['scenes','renders'])->when($r->filled('client_id'),fn($q)=>$q->where('client_id',$r->integer('client_id')))->latest()->paginate(min($r->integer('limit',30),100))); } catch (\Throwable $e) { report($e); return response()->json(['message'=>'Creative projects are unavailable: '.$e->getMessage()],503); } }
     public function createProject(Request $r): JsonResponse {
         $d=$r->validate(['client_id'=>'required|exists:clients,id','campaign_id'=>'nullable|exists:creative_campaigns,id','title'=>'required|string|max:200','format'=>'required|in:reel,story,carousel,post,short,thumbnail','settings'=>'nullable|array','scenes'=>'nullable|array|max:50']);
         if(!empty($d['campaign_id']) && !CreativeCampaign::whereKey($d['campaign_id'])->where('client_id',$d['client_id'])->exists()) abort(422,'Campaign does not belong to this client.');
