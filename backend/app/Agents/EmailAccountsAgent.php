@@ -1,0 +1,74 @@
+<?php
+
+namespace App\Agents;
+
+/**
+ * Read-only email identity and mailbox readiness inventory.
+ *
+ * This agent deliberately never reads message bodies and never sends, deletes,
+ * or replies to mail. It reports the configured identities and whether the
+ * application has enough transport configuration to support them. IMAP
+ * access remains explicitly "not configured" until a provider-specific,
+ * encrypted mailbox connection is added.
+ */
+class EmailAccountsAgent extends BaseAgent
+{
+    protected function key(): string
+    {
+        return 'email_accounts';
+    }
+
+    protected function run(): AgentResult
+    {
+        $accounts = $this->configuredAccounts();
+        $smtpReady = filled(config('mail.mailers.smtp.host'))
+            && filled(config('mail.mailers.smtp.username'));
+        $imapReady = filled(config('mail.imap.host'))
+            && filled(config('mail.imap.username'));
+
+        foreach ($accounts as $account) {
+            $this->info(sprintf('%s (%s): configured identity', $account['address'], $account['purpose']));
+        }
+
+        $summary = sprintf(
+            '%d configured email identity(ies); SMTP %s; IMAP %s',
+            count($accounts),
+            $smtpReady ? 'ready' : 'not configured',
+            $imapReady ? 'ready' : 'not configured',
+        );
+
+        return AgentResult::success($summary, [
+            'accounts' => $accounts,
+            'smtp' => $smtpReady ? 'ready' : 'not_configured',
+            'imap' => $imapReady ? 'ready' : 'not_configured',
+            'read_only' => true,
+        ]);
+    }
+
+    /** @return array<int, array{key:string,address:string,purpose:string}> */
+    private function configuredAccounts(): array
+    {
+        $candidates = [
+            ['key' => 'primary_sender', 'address' => config('mail.from.address'), 'purpose' => 'primary sender'],
+            ['key' => 'smtp_username', 'address' => config('mail.mailers.smtp.username'), 'purpose' => 'SMTP account'],
+            ['key' => 'admin_notifications', 'address' => config('services.admin.email'), 'purpose' => 'admin notifications'],
+            ['key' => 'reports_sender', 'address' => env('REPORTS_FROM_EMAIL'), 'purpose' => 'reports sender'],
+            ['key' => 'resend_sender', 'address' => env('RESEND_FROM_EMAIL'), 'purpose' => 'Resend sender'],
+        ];
+
+        $seen = [];
+        $accounts = [];
+
+        foreach ($candidates as $candidate) {
+            $address = strtolower(trim((string) $candidate['address']));
+            if ($address === '' || ! filter_var($address, FILTER_VALIDATE_EMAIL) || isset($seen[$address])) {
+                continue;
+            }
+
+            $seen[$address] = true;
+            $accounts[] = $candidate + ['address' => $address];
+        }
+
+        return $accounts;
+    }
+}

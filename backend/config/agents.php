@@ -98,7 +98,7 @@ return [
         'devops' => [
             'label'   => 'DevOps',
             'manager' => null,
-            'agents'  => ['devops_monitor', 'integration_health'],
+            'agents'  => ['devops_monitor', 'integration_health', 'email_accounts'],
         ],
     ],
 
@@ -170,6 +170,8 @@ return [
         // Reports which integrations are reachable. Reads config presence
         // and recorded outcomes; never a credential value.
         'integration_health'      => ['db.read', 'http.read', 'alerts.write'],
+        // Inventory only: no mailbox read, send, delete, or reply capability.
+        'email_accounts'          => ['db.read', 'alerts.write'],
     ],
 
     /*

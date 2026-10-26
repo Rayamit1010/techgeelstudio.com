@@ -458,6 +458,7 @@ abstract class BaseAgent
             new \App\Agents\SecurityAuditAgent(),
             new \App\Agents\DevOpsMonitorAgent(),
             new \App\Agents\IntegrationHealthAgent(),
+            new \App\Agents\EmailAccountsAgent(),
             new \App\Agents\SearchConsoleAgent(),
             new \App\Agents\BacklinkProspectorAgent(),
             new \App\Agents\SeoManagerAgent(),
