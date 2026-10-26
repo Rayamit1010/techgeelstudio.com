@@ -14,6 +14,11 @@ Artisan::command('inspire', function () {
 // Email campaigns — process queued campaigns in batches every minute (shared-hosting safe)
 Schedule::command('email:process-campaigns')->everyMinute()->withoutOverlapping(5);
 
+// Creative renders use the database queue. Shared Hostinger has no persistent
+// worker, so drain a bounded batch from the existing scheduler tick instead.
+Schedule::command('queue:work database --stop-when-empty --max-time=45 --tries=3')
+    ->everyMinute()->withoutOverlapping(1);
+
 // Legacy daily blog generator intentionally left unscheduled.
 // SEO Autopilot is now the single source of truth for automated SEO publishing.
 

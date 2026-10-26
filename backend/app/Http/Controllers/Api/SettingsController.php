@@ -77,6 +77,14 @@ class SettingsController extends Controller
         'MAIL_FROM_ADDRESS',
         'ADMIN_EMAIL',
 
+        // Creative Studio runtime (safe to manage from the admin dashboard)
+        'CREATIVE_STUDIO_ENABLED',
+        'CREATIVE_NODE_BINARY',
+        'CREATIVE_RENDER_SCRIPT',
+        'CREATIVE_MONTHLY_BUDGET_USD',
+        'CREATIVE_RENDER_TIMEOUT_SECONDS',
+        'QUEUE_CONNECTION',
+
         // ── Payments ──────────────────────────────────────────────────────────
         'RAZORPAY_KEY_ID',
         'RAZORPAY_KEY_SECRET',
@@ -137,6 +145,12 @@ class SettingsController extends Controller
         // config:cache happened to rebuild.
         'GSC_REFRESH_TOKEN'       => 'services.google.gsc_refresh',
         'FILESYSTEM_DISK'         => 'filesystems.default',
+        'CREATIVE_STUDIO_ENABLED' => 'creative.enabled',
+        'CREATIVE_NODE_BINARY'    => 'creative.node_binary',
+        'CREATIVE_RENDER_SCRIPT'  => 'creative.render_script',
+        'CREATIVE_MONTHLY_BUDGET_USD' => 'creative.monthly_budget_usd',
+        'CREATIVE_RENDER_TIMEOUT_SECONDS' => 'creative.render_timeout_seconds',
+        'QUEUE_CONNECTION'        => 'queue.default',
     ];
 
     /** GET /api/dashboard/settings/api-keys */

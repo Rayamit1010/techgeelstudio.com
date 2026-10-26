@@ -36,6 +36,7 @@ CREATIVE_NODE_BINARY=node
 CREATIVE_MONTHLY_BUDGET_USD=0
 CREATIVE_RENDER_TIMEOUT_SECONDS=420
 QUEUE_CONNECTION=database
+CREATIVE_RENDER_SCRIPT=/home/u604181275/social-autopilot/timeline-render.js
 ```
 
 Keep the feature flag off until migrations, Node dependencies, FFmpeg, writable private storage, and a persistent queue worker are ready.
