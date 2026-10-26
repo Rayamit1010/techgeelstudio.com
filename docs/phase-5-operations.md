@@ -25,3 +25,9 @@
 ## Capacity note
 
 The 10-million-visits-per-month target requires measuring real traffic, cache-hit rate, origin response time, and database load before committing to a capacity number. The monitor provides an early warning signal; it is not a substitute for a controlled load test or Hostinger plan limits review.
+
+## Phase 5 validation record
+
+- Bounded public benchmark: 100 homepage requests at concurrency 5, zero failures, p50 317 ms, p95 799 ms, maximum 948 ms (26 October 2026). This is a smoke benchmark only and is not a claim that the site can sustain 10 million visits without a production load plan.
+- Hostinger inventory: one active Business Web Hosting plan, seven enabled websites, and HTTPS redirects active on the primary domain. The connected Hostinger API does not expose Shared-plan CPU/memory history or backup/restore verification; those must be confirmed in hPanel or with a planned restore drill.
+- Billing review: the hosting subscription is auto-renewing. One separate `.COM` domain subscription is non-renewing with a 14 December 2026 expiry; it is not the primary `techgeekstudio.com` subscription but should be renewed or retired before its deadline.
