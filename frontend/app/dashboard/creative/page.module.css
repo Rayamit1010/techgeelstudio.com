@@ -1,0 +1,37 @@
+.page { max-width:1280px; margin:0 auto; padding:32px; color:#17213b; }
+.hero { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:24px; }
+.hero h1 { margin:6px 0 8px; font-size:clamp(28px,4vw,40px); letter-spacing:-.03em; }
+.eyebrow,.label { color:#5b5be8; font-size:11px; font-weight:800; letter-spacing:.12em; }
+.subtitle,.card p,.clientBar p { color:#66718a; margin:0; line-height:1.55; }
+.secondaryButton,.primaryButton,.tealButton { border:0; border-radius:12px; padding:12px 18px; font-weight:800; cursor:pointer; transition:transform .18s ease, box-shadow .18s ease, opacity .18s ease; }
+.secondaryButton { background:#fff; border:1px solid #d9deea; color:#34405e; }
+.primaryButton { background:#5156df; color:#fff; box-shadow:0 10px 20px rgba(81,86,223,.18); }
+.tealButton { background:#087d73; color:#fff; box-shadow:0 10px 20px rgba(8,125,115,.16); }
+.primaryButton:hover,.tealButton:hover,.secondaryButton:hover { transform:translateY(-1px); }
+.primaryButton:disabled,.tealButton:disabled,.secondaryButton:disabled { cursor:not-allowed; opacity:.55; transform:none; }
+.paused,.error { display:flex; gap:14px; align-items:flex-start; border-radius:16px; padding:16px 18px; margin-bottom:20px; }
+.paused { background:linear-gradient(115deg,#eef2ff,#f5f3ff); border:1px solid #cdd3ff; color:#30336f; }
+.paused p { margin:6px 0 0; color:#565d7e; line-height:1.5; }
+.paused code { font-size:12px; background:#fff; padding:2px 5px; border-radius:5px; }
+.statusIcon { width:28px; height:28px; display:grid; place-items:center; border-radius:50%; background:#5b5be8; color:#fff; font-weight:800; }
+.error { background:#fff1f2; border:1px solid #fecdd3; color:#b42339; }
+.clientBar,.card { background:#fff; border:1px solid #e5e8f0; border-radius:18px; box-shadow:0 8px 28px rgba(30,43,76,.06); }
+.clientBar { display:flex; justify-content:space-between; align-items:center; gap:20px; padding:18px 20px; margin-bottom:20px; }
+.clientBar p { margin-top:5px; font-size:13px; }
+.select,.card input,.card textarea,.card select { width:100%; box-sizing:border-box; border:1px solid #d8deea; border-radius:11px; background:#fff; color:#273250; padding:12px 13px; font:inherit; }
+.clientBar .select { max-width:320px; }
+.formGrid,.contentGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; margin-bottom:20px; }
+.card { padding:22px; }
+.cardHeading { display:flex; gap:12px; margin-bottom:18px; }
+.cardHeading h2,.sectionHeading h2 { margin:0; font-size:18px; letter-spacing:-.02em; }
+.cardHeading p { margin-top:4px; font-size:13px; }
+.step { flex:0 0 34px; height:34px; display:grid; place-items:center; border-radius:10px; background:#eef0ff; color:#4e54dc; font-size:12px; font-weight:800; }
+.card label { display:block; color:#47516b; font-size:13px; font-weight:700; margin-top:13px; }
+.card label input,.card label select,.card label textarea { margin-top:7px; }
+.card textarea { min-height:92px; resize:vertical; }
+.guardrail { display:flex; gap:9px; align-items:center; margin:16px 0; padding:11px 12px; border-radius:11px; background:#eefbf8; color:#116b61; }
+.guardrail span { font-weight:900; }.guardrail p { color:#276f68; font-size:13px; }
+.sectionHeading { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }.sectionHeading span { color:#6a738a; font-size:12px; font-weight:700; }
+.empty { padding:18px 0 4px; font-size:14px; }.listItem { display:grid; gap:5px; padding:13px 0; border-top:1px solid #edf0f5; }.listItem strong { font-size:14px; }.listItem small,.provider small { color:#778198; font-size:12px; }
+.metric,.provider { display:flex; justify-content:space-between; gap:12px; padding:11px 0; border-top:1px solid #edf0f5; }.metric strong { color:#3842c5; }.warning { color:#a05a00!important; font-size:13px; margin-top:14px!important; }.provider span { display:grid; gap:3px; }.provider b { font-size:11px; white-space:nowrap; }.ready { color:#0c8761; }.off { color:#8b94a7; }
+@media (max-width:760px) { .page { padding:20px 14px 32px; }.hero,.clientBar { align-items:stretch; flex-direction:column; }.secondaryButton { width:100%; }.clientBar .select { max-width:none; }.formGrid,.contentGrid { grid-template-columns:1fr; gap:14px; }.card { padding:18px; }.paused { padding:14px; }.paused p { font-size:13px; } }
