@@ -100,6 +100,14 @@ class EmailAutomationController extends Controller
 
         $total = $q->count();
 
+        if ($total === 0) {
+            return response()->json([
+                'message' => 'This campaign has no eligible subscribed recipients.',
+                'status'  => $campaign->status,
+                'estimated' => 0,
+            ], 422);
+        }
+
         // Reset progress counter and mark as queued — cron will pick it up within 60 s
         $campaign->update([
             'status'     => 'queued',
