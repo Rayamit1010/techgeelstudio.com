@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 use App\Agents\WhatsAppAiAgent;
 use App\Http\Controllers\Controller;
 use App\Models\Lead;
+use App\Models\AgentTask;
 use App\Services\AiProviderService;
 use App\Services\LeadScoringService;
 use App\Services\WhatsappService;
@@ -109,6 +110,7 @@ class WhatsappController extends Controller
                     $ai      = app(AiProviderService::class);
                     $aiAgent = new WhatsAppAiAgent();
                     $intent  = $aiAgent->detectIntent($text);
+                    $this->escalateIfNeeded($lead, $intent, $text);
                     $reply   = $text !== ''
                         ? $aiAgent->generateReply($ai, $lead, $text, $intent)
                         : '';
@@ -135,6 +137,7 @@ class WhatsappController extends Controller
                         $ai      = app(AiProviderService::class);
                         $aiAgent = new WhatsAppAiAgent();
                         $intent  = $aiAgent->detectIntent($text);
+                        $this->escalateIfNeeded($existing, $intent, $text);
                         $reply   = $aiAgent->generateReply($ai, $existing, $text, $intent);
                         $this->wa->sendText($phone, $reply);
 
@@ -190,5 +193,26 @@ class WhatsappController extends Controller
                 ->whereDate('created_at', today())
                 ->count(),
         ]);
+    }
+
+    private function escalateIfNeeded(Lead $lead, string $intent, string $text): void
+    {
+        if (! in_array($intent, ['support'], true) || str_contains((string) $lead->notes, '[wa-escalated]')) {
+            return;
+        }
+
+        AgentTask::create([
+            'department'        => 'operations',
+            'assigned_agent'    => 'support_classifier',
+            'objective'         => 'Human WhatsApp support follow-up required',
+            'context'           => ['lead_id' => $lead->id, 'phone_last4' => substr((string) $lead->phone, -4)],
+            'inputs'            => ['message' => mb_substr($text, 0, 1000), 'channel' => 'whatsapp'],
+            'priority'          => 'high',
+            'status'            => AgentTask::APPROVAL_REQUIRED,
+            'risk'              => 'customer-facing support issue',
+            'approval_required' => true,
+        ]);
+
+        $lead->update(['notes' => trim(($lead->notes ?? '') . ' [wa-escalated:' . now()->toDateTimeString() . ']')]);
     }
 }
