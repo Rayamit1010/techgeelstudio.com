@@ -3,6 +3,7 @@ namespace App\Services;
 
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use App\Models\Lead;
 
 class WhatsappService
 {
@@ -27,6 +28,20 @@ class WhatsappService
 
     public function sendText(string $to, string $message): bool
     {
+        $phone = $this->normalizePhone($to);
+
+        // Respect WhatsApp opt-outs across every agent, not just the inbound
+        // webhook. This is the final safety gate before an outbound request.
+        if ($phone !== '' && Lead::where('source_type', 'whatsapp')
+            ->where('phone', $phone)
+            ->where('notes', 'like', '%[wa-opted-out]%')
+            ->exists()) {
+            Log::info('[WhatsApp] Outbound suppressed for opted-out contact', [
+                'phone' => substr($phone, -4),
+            ]);
+            return false;
+        }
+
         // Returns false because nothing was sent; callers that only mark a lead
         // as messaged on success will draft it again, and identical drafts fold.
         if ($this->holdForApproval($to, $message)) {
@@ -39,7 +54,8 @@ class WhatsappService
         }
 
         try {
-            $res = Http::timeout(10)
+            $res = Http::retry(2, 250)
+                ->timeout(10)
                 ->withToken($this->token)
                 ->post(self::API . "/{$this->phoneId}/messages", [
                     'messaging_product' => 'whatsapp',
@@ -96,6 +112,16 @@ class WhatsappService
             Log::error('[WhatsApp] parseIncoming error: ' . $e->getMessage());
             return null;
         }
+    }
+
+    public function isOptOut(string $message): bool
+    {
+        return preg_match('/\b(stop|unsubscribe|opt.?out|remove me|do not message|不要|रोकें)\b/i', $message) === 1;
+    }
+
+    public function normalizePhoneNumber(string $phone): string
+    {
+        return $this->normalizePhone($phone);
     }
 
     /**
