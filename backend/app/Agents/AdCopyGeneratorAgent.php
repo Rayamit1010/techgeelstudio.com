@@ -190,6 +190,9 @@ PROMPT;
     private function parseGoogleAdVariants(string $raw, int $count): array
     {
         $raw = self::plain($raw);
+        if ($structured = $this->structuredVariants($raw, 'google', $count)) {
+            return $structured;
+        }
         $variants = [];
         $blocks = $this->variantBlocks($raw, $count);
         foreach ($blocks as $block) {
@@ -208,6 +211,9 @@ PROMPT;
     private function parseMetaAdVariants(string $raw, int $count): array
     {
         $raw = self::plain($raw);
+        if ($structured = $this->structuredVariants($raw, 'meta', $count)) {
+            return $structured;
+        }
         $variants = [];
         $blocks = $this->variantBlocks($raw, $count);
         foreach ($blocks as $block) {
@@ -219,6 +225,67 @@ PROMPT;
             ];
         }
         return array_filter($variants, fn($v) => !empty($v['hook']));
+    }
+
+    /**
+     * Groq's structured replies are often JSON despite the text format prompt.
+     * Accept both a top-level list and {"variants": [...]} so valid copy is
+     * not discarded simply because the model chose a safer response format.
+     */
+    private function structuredVariants(string $raw, string $type, int $count): array
+    {
+        $candidate = trim(preg_replace('/^```(?:json)?\s*|\s*```$/i', '', $raw));
+        $decoded = json_decode($candidate, true);
+
+        if (!is_array($decoded)) {
+            $start = min(array_filter([
+                strpos($candidate, '['),
+                strpos($candidate, '{'),
+            ], static fn ($value) => $value !== false) ?: [0]);
+            $json = substr($candidate, $start);
+            $decoded = json_decode($json, true);
+        }
+
+        if (isset($decoded['variants']) && is_array($decoded['variants'])) {
+            $decoded = $decoded['variants'];
+        }
+        if (!is_array($decoded) || !array_is_list($decoded)) {
+            return [];
+        }
+
+        $variants = [];
+        foreach (array_slice($decoded, 0, $count) as $item) {
+            if (!is_array($item)) {
+                continue;
+            }
+            if ($type === 'google') {
+                $headlines = array_values(array_filter((array) ($item['headlines'] ?? []), 'is_scalar'));
+                $descriptions = array_values(array_filter((array) ($item['descriptions'] ?? []), 'is_scalar'));
+                $variant = [
+                    'h1' => (string) ($item['h1'] ?? $item['headline1'] ?? $headlines[0] ?? ''),
+                    'h2' => (string) ($item['h2'] ?? $item['headline2'] ?? $headlines[1] ?? ''),
+                    'h3' => (string) ($item['h3'] ?? $item['headline3'] ?? $headlines[2] ?? ''),
+                    'd1' => (string) ($item['d1'] ?? $item['description1'] ?? $descriptions[0] ?? ''),
+                    'd2' => (string) ($item['d2'] ?? $item['description2'] ?? $descriptions[1] ?? ''),
+                    'quality' => (string) ($item['quality'] ?? $item['quality_score'] ?? $item['score'] ?? ''),
+                ];
+                if ($variant['h1'] !== '') {
+                    $variants[] = $variant;
+                }
+            } else {
+                $variant = [
+                    'hook' => (string) ($item['hook'] ?? $item['opening'] ?? ''),
+                    'body' => (string) ($item['body'] ?? $item['copy'] ?? ''),
+                    'cta' => (string) ($item['cta'] ?? $item['call_to_action'] ?? ''),
+                    'headline' => (string) ($item['headline'] ?? $item['title'] ?? ''),
+                ];
+                if ($variant['hook'] !== '') {
+                    $variants[] = $variant;
+                }
+            }
+        }
+
+        return $variants;
     }
 
     /**

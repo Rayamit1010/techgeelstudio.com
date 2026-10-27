@@ -119,6 +119,21 @@ QUALITY: 7/10";
         $this->assertSame('Better leads', $variants[1]['h1']);
     }
 
+    public function test_ad_copy_parser_accepts_structured_json_from_ai_provider(): void
+    {
+        $reply = json_encode([
+            'variants' => [
+                ['headlines' => ['SEO for Delhi', 'Get found locally', 'Start today'], 'descriptions' => ['Practical SEO help.', 'Book a free audit.'], 'quality_score' => 8],
+            ],
+        ]);
+
+        $variants = (new \App\Agents\AdCopyGeneratorAgent())->parseGoogleForTest($reply, 3);
+
+        $this->assertCount(1, $variants);
+        $this->assertSame('SEO for Delhi', $variants[0]['h1']);
+        $this->assertSame('Book a free audit.', $variants[0]['d2']);
+    }
+
     public function test_competitor_fingerprint_ignores_urls_order_and_dates_but_not_new_topics(): void
     {
         $a = "[SEO trends](https://x.com/a?v=123) [Content ideas](https://x.com/b) Posted 12 Sep";
