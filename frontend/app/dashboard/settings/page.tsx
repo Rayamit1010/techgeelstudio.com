@@ -12,11 +12,13 @@ export default function SettingsPage() {
   const [openaiKey, setOpenaiKey] = useState("");
   const [geminiKey, setGeminiKey] = useState("");
   const [grokKey, setGrokKey] = useState("");
+  const [groqKey, setGroqKey] = useState("");
   const [openrouterKey, setOpenrouterKey] = useState("");
   const [claudeModel, setClaudeModel] = useState("claude-sonnet-4-6");
   const [openaiModel, setOpenaiModel] = useState("gpt-4o");
   const [geminiModel, setGeminiModel] = useState("gemini-2.0-flash");
   const [grokModel, setGrokModel] = useState("grok-3");
+  const [groqModel, setGroqModel] = useState("openai/gpt-oss-120b");
   const [openrouterModel, setOpenrouterModel] = useState("openai/gpt-4o");
   const [savingAi, setSavingAi] = useState(false);
   const [aiSaveStatus, setAiSaveStatus] = useState<"" | "saved" | "error">("");
@@ -46,6 +48,7 @@ export default function SettingsPage() {
           if (data.openai_model) setOpenaiModel(data.openai_model);
           if (data.gemini_model) setGeminiModel(data.gemini_model);
           if (data.grok_model) setGrokModel(data.grok_model);
+          if (data.groq_model) setGroqModel(data.groq_model);
           if (data.openrouter_model) setOpenrouterModel(data.openrouter_model);
           // Keys are masked — don't prefill for security
         }
@@ -69,12 +72,14 @@ export default function SettingsPage() {
         openai_model: openaiModel,
         gemini_model: geminiModel,
         grok_model: grokModel,
+        groq_model: groqModel,
         openrouter_model: openrouterModel,
       };
       if (claudeKey.trim()) body.claude_api_key = claudeKey;
       if (openaiKey.trim()) body.openai_api_key = openaiKey;
       if (geminiKey.trim()) body.gemini_api_key = geminiKey;
       if (grokKey.trim()) body.grok_api_key = grokKey;
+      if (groqKey.trim()) body.groq_api_key = groqKey;
       if (openrouterKey.trim()) body.openrouter_api_key = openrouterKey;
 
       const res = await fetch(`${BACKEND}/api/dashboard/settings/ai`, {
@@ -149,7 +154,7 @@ export default function SettingsPage() {
           <div className="settings-card__header">
             <div>
               <h3>🤖 AI Provider Configuration</h3>
-              <p>Switch between Claude, OpenAI, Gemini, Grok, or OpenRouter. Manage models and API keys. For full key management, visit the <a href="/dashboard/api-keys" style={{ color: "var(--color-mint)" }}>API Keys page</a>.</p>
+              <p>Switch between Claude, OpenAI, Gemini, Grok, GroqCloud, or OpenRouter. Manage models and API keys. For full key management, visit the <a href="/dashboard/api-keys" style={{ color: "var(--color-mint)" }}>API Keys page</a>.</p>
             </div>
           </div>
 
@@ -187,6 +192,14 @@ export default function SettingsPage() {
                   <div className="provider-sub">grok-3, grok-3-mini</div>
                 </div>
                 {aiProvider === "grok" && <span className="provider-active-badge grok">Active</span>}
+              </button>
+              <button className={`provider-btn ${aiProvider === "groq" ? "active groq" : ""}`} onClick={() => setAiProvider("groq")}>
+                <div className="provider-logo">⚡</div>
+                <div>
+                  <div className="provider-name">GroqCloud</div>
+                  <div className="provider-sub">GPT OSS 120B, GPT OSS 20B · Fast</div>
+                </div>
+                {aiProvider === "groq" && <span className="provider-active-badge groq">Active</span>}
               </button>
               <button className={`provider-btn ${aiProvider === "openrouter" ? "active openrouter" : ""}`} onClick={() => setAiProvider("openrouter")}>
                 <div className="provider-logo">🔀</div>
@@ -267,6 +280,23 @@ export default function SettingsPage() {
                   <select value={grokModel} onChange={(e) => setGrokModel(e.target.value)} disabled={aiProvider !== "grok"}>
                     <option value="grok-3">grok-3 (Recommended)</option>
                     <option value="grok-3-mini">grok-3-mini (Fast)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div className="settings-section">
+              <h4 className={aiProvider !== "groq" ? "section-dim" : ""}>GroqCloud</h4>
+              <div className="form-row-2">
+                <div className="form-group">
+                  <label>API Key (leave blank to keep existing)</label>
+                  <input type="password" value={groqKey} onChange={(e) => setGroqKey(e.target.value)}
+                    placeholder="gsk_•••• (blank = keep current)" disabled={aiProvider !== "groq"} />
+                </div>
+                <div className="form-group">
+                  <label>Model</label>
+                  <select value={groqModel} onChange={(e) => setGroqModel(e.target.value)} disabled={aiProvider !== "groq"}>
+                    <option value="openai/gpt-oss-120b">GPT OSS 120B (Recommended)</option>
+                    <option value="openai/gpt-oss-20b">GPT OSS 20B (Fast)</option>
                   </select>
                 </div>
               </div>
