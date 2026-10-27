@@ -3,16 +3,15 @@ name: Daily Social Post (FB + Instagram)
 # Trending-topic post to Facebook + Instagram, every day.
 # 05:30 UTC = 11:00 AM IST. Also runnable on demand (with a dry-run option).
 on:
-  # SCHEDULE INTENTIONALLY REMOVED — the daily post now runs from the host's own
-  # cron (30 5 * * * = 11:00 IST), registered in hPanel and calling
-  # social-autopilot/run-on-server.sh.
+  # Hostinger cron remains the preferred on-the-minute trigger. This GitHub
+  # schedule is a recovery fallback when the host cron is paused or fails.
   #
   # GitHub's scheduler is best-effort and was firing this job 1-3 HOURS after the
   # 11:00 IST target (Aug 2 13:12, Aug 3 14:14, Aug 5 13:28, Aug 7 12:09). The
-  # host fires on the minute. Leaving both enabled would post twice a day, so
-  # only manual dispatch remains here — useful for testing or a catch-up run if
-  # the server cron is ever down. index.js's postedToday() guard still prevents
-  # a duplicate if both somehow run on the same day.
+  # host fires on the minute. The guard prevents a duplicate if both run on one
+  # day, while the fallback covers a silent host-cron outage.
+  schedule:
+    - cron: '30 5 * * *' # 05:30 UTC = 11:00 IST
   workflow_dispatch:
     inputs:
       dry_run:
@@ -31,6 +30,7 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
 

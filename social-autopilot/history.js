@@ -93,10 +93,9 @@ function seen(list, headline) {
 /**
  * Has a post already gone out for this UTC date?
  *
- * The workflow fires at several times because GitHub's scheduler is best-effort
- * — observed 2-3 HOURS late on the contended :30 slot — so a single cron often
- * missed the 11:00 IST target entirely. Multiple windows mean one of them lands
- * near the target; this guard means only the first one actually posts.
+ * Hostinger cron is the primary trigger and the GitHub schedule is a recovery
+ * fallback. Either may arrive first; this guard means only the first successful
+ * trigger actually posts for the UTC day.
  *
  * Fails OPEN: if history can't be read (SFTP down) it returns false, so the
  * agent still posts rather than silently skipping the day.

@@ -1,6 +1,7 @@
 # Social Autopilot — daily FB + Instagram posts
 
-Every day at **11:00 AM IST** a GitHub Action:
+Every day at **11:00 AM IST** the social autopilot runs from Hostinger cron,
+with the GitHub Action as a guarded recovery fallback:
 
 1. Picks a **trending digital-marketing topic** (AI-generated, grounded in real
    Google-Trends-India signals; falls back to a curated bank if the AI key is absent).
@@ -68,8 +69,10 @@ DRY_RUN=1 FB_TOKEN=… node index.js                  # full dry run
 ```
 
 ## Change the time
-Edit the cron in [`.github/workflows/daily-social.yml`](../.github/workflows/daily-social.yml).
-`30 5 * * *` = 05:30 UTC = 11:00 IST. GitHub cron is always UTC.
+Change the Hostinger hPanel cron and the fallback schedule in
+[`.github/workflows/daily-social.yml`](../.github/workflows/daily-social.yml)
+together. The fallback uses `30 5 * * *` (05:30 UTC = 11:00 IST); GitHub cron
+is always UTC. `postedToday()` prevents the two triggers from double-posting.
 
 ## Add Threads (optional — reuses the whole pipeline)
 Threads has its own API host + token (`graph.threads.net`; scopes `threads_basic`,
