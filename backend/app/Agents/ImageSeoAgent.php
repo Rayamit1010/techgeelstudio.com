@@ -55,6 +55,7 @@ class ImageSeoAgent extends BaseAgent
 
         $ai         = app(AiProviderService::class);
         $processed  = $failed = 0;
+        $providerUnavailable = false;
 
         foreach ($blogs as $blog) {
             try {
@@ -79,11 +80,16 @@ class ImageSeoAgent extends BaseAgent
 
             } catch (\Throwable $e) {
                 $this->warning("Image SEO failed for blog #{$blog->id}: " . $e->getMessage());
+                $providerUnavailable = $providerUnavailable || $this->isAiProviderUnavailable($e);
                 $failed++;
             }
         }
 
         $summary = "Image SEO — processed:{$processed} failed:{$failed}";
+        if ($processed === 0 && $failed > 0 && $providerUnavailable) {
+            return AgentResult::skipped('AI provider unavailable — image SEO will retry automatically');
+        }
+
         return $processed > 0
             ? AgentResult::success($summary, compact('processed', 'failed'))
             : AgentResult::skipped('no images processed');

@@ -43,12 +43,14 @@ class AdCopyGeneratorAgent extends BaseAgent
 
         // Scrape landing page for messaging context
         $pageContent = $this->fetchPageContent($landingPageUrl);
+        $googleFailure = $metaFailure = null;
 
         // Generate Google Ads copy
         try {
             $googleCopy = $this->generateGoogleAdsCopy($ai, $pageContent, $campaignObjective, $targetIndustry, $googleVariants);
         } catch (\Throwable $e) {
             $this->warning('Google Ads copy generation failed: ' . $e->getMessage());
+            $googleFailure = $e->getMessage();
             $googleCopy = [];
         }
 
@@ -57,6 +59,7 @@ class AdCopyGeneratorAgent extends BaseAgent
             $metaCopy = $this->generateMetaAdsCopy($ai, $pageContent, $campaignObjective, $targetIndustry, $metaVariants);
         } catch (\Throwable $e) {
             $this->warning('Meta Ads copy generation failed: ' . $e->getMessage());
+            $metaFailure = $e->getMessage();
             $metaCopy = [];
         }
 
@@ -64,6 +67,14 @@ class AdCopyGeneratorAgent extends BaseAgent
         // run, so the first run on 2026-09-14 - three good AI replies, zero
         // parsed variants - showed as healthy in the control panel.
         if (empty($googleCopy) && empty($metaCopy)) {
+            $providerFailure = collect([$googleFailure ?? null, $metaFailure ?? null])
+                ->filter()
+                ->first(fn ($message) => $this->isAiProviderUnavailable($message));
+
+            if ($providerFailure) {
+                return AgentResult::skipped('AI provider unavailable — copy generation will retry automatically');
+            }
+
             return AgentResult::failure('No usable ad copy: the AI replies could not be parsed into variants');
         }
 
