@@ -9,6 +9,9 @@ on:
       - "deploy_backend.py"
       - ".github/workflows/deploy-backend.yml"
 
+permissions:
+  contents: read
+
 concurrency:
   group: deploy-backend-production
   cancel-in-progress: false
@@ -21,6 +24,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
+
+      - name: Deployment regression tests (offline)
+        run: python3 -m unittest discover -s tests -p 'test_deploy_backend.py' -v
 
       - name: Setup Python
         uses: actions/setup-python@v5
