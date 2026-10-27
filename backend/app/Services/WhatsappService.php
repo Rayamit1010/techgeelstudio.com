@@ -32,10 +32,12 @@ class WhatsappService
 
         // Respect WhatsApp opt-outs across every agent, not just the inbound
         // webhook. This is the final safety gate before an outbound request.
-        if ($phone !== '' && Lead::where('source_type', 'whatsapp')
+        $optedOut = $phone !== '' && Lead::where('source_type', 'whatsapp')
             ->where('phone', $phone)
-            ->where('notes', 'like', '%[wa-opted-out]%')
-            ->exists()) {
+            ->get(['notes'])
+            ->contains(fn (Lead $lead): bool => str_contains((string) $lead->notes, '[wa-opted-out'));
+
+        if ($optedOut) {
             Log::info('[WhatsApp] Outbound suppressed for opted-out contact', [
                 'phone' => substr($phone, -4),
             ]);

@@ -132,7 +132,14 @@ class AutomationControlTest extends TestCase
         config(['services.whatsapp.token' => 't', 'services.whatsapp.phone_id' => 'p']);
         \Illuminate\Support\Facades\Http::fake();
 
-        \App\Models\Lead::factory()->create([
+        \App\Models\Lead::create([
+            'name' => 'Opt-out contact',
+            'email' => 'optout@example.com',
+            'phone' => '919876543210',
+            'source_type' => 'whatsapp',
+            'notes' => '[wa-opted-out:2026-01-01]',
+        ]);
+        $this->assertDatabaseHas('leads', [
             'phone' => '919876543210',
             'source_type' => 'whatsapp',
             'notes' => '[wa-opted-out:2026-01-01]',
