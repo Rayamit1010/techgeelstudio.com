@@ -48,11 +48,14 @@ class SettingsController extends Controller
         'REDDIT_USERNAME',
         'REDDIT_PASSWORD',
         'GMB_LOCATION_ID',
+        'GOOGLE_PLACES_API_KEY',
+        'GOOGLE_PLACE_ID',
 
         // ── WhatsApp ──────────────────────────────────────────────────────────
         'WHATSAPP_TOKEN',
         'WHATSAPP_PHONE_ID',
         'WHATSAPP_VERIFY_TOKEN',
+        'WHATSAPP_APP_SECRET',
 
         // ── Analytics & SEO ───────────────────────────────────────────────────
         'GOOGLE_SEARCH_CONSOLE_SITE',
@@ -76,6 +79,11 @@ class SettingsController extends Controller
         'MAIL_ENCRYPTION',
         'MAIL_FROM_ADDRESS',
         'ADMIN_EMAIL',
+        'MAIL_IMAP_HOST',
+        'MAIL_IMAP_PORT',
+        'MAIL_IMAP_USERNAME',
+        'MAIL_IMAP_PASSWORD',
+        'MAIL_IMAP_ENCRYPTION',
 
         // Creative Studio runtime (safe to manage from the admin dashboard)
         'CREATIVE_STUDIO_ENABLED',
@@ -163,6 +171,17 @@ class SettingsController extends Controller
         'FACEBOOK_PAGE_ID' => 'services.facebook.page_id',
         'INSTAGRAM_ACCESS_TOKEN' => 'services.instagram.token',
         'INSTAGRAM_BUSINESS_ID' => 'services.instagram.business_id',
+        'GOOGLE_PLACES_API_KEY' => 'services.google_places.key',
+        'GOOGLE_PLACE_ID' => 'services.google_places.place_id',
+        'WHATSAPP_TOKEN' => 'services.whatsapp.token',
+        'WHATSAPP_PHONE_ID' => 'services.whatsapp.phone_id',
+        'WHATSAPP_VERIFY_TOKEN' => 'services.whatsapp.verify_token',
+        'WHATSAPP_APP_SECRET' => 'services.whatsapp.app_secret',
+        'MAIL_IMAP_HOST' => 'mail.imap.host',
+        'MAIL_IMAP_PORT' => 'mail.imap.port',
+        'MAIL_IMAP_USERNAME' => 'mail.imap.username',
+        'MAIL_IMAP_PASSWORD' => 'mail.imap.password',
+        'MAIL_IMAP_ENCRYPTION' => 'mail.imap.encryption',
     ];
 
     /** GET /api/dashboard/settings/api-keys */

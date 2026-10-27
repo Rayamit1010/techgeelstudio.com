@@ -99,6 +99,16 @@ return [
 
     ],
 
+    // Optional mailbox read access for the Email Accounts Agent. The agent
+    // only reports readiness unless an IMAP client is explicitly invoked.
+    'imap' => [
+        'host'       => env('MAIL_IMAP_HOST'),
+        'port'       => env('MAIL_IMAP_PORT', 993),
+        'username'   => env('MAIL_IMAP_USERNAME'),
+        'password'   => env('MAIL_IMAP_PASSWORD'),
+        'encryption' => env('MAIL_IMAP_ENCRYPTION', 'ssl'),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Global "From" Address
