@@ -390,7 +390,7 @@ export default function SettingsPage() {
               { label: "Database", value: "MySQL 8.0" },
               { label: "Auth", value: "Laravel Sanctum (Bearer Token)" },
               { label: "Deployment", value: "Hostinger PHP + Vercel (Next.js)" },
-              { label: "AI Stack", value: `Claude / OpenAI / Gemini / Grok / OpenRouter (${aiProvider} active)` },
+              { label: "AI Stack", value: `Claude / OpenAI / Gemini / Grok / GroqCloud / OpenRouter (${aiProvider} active)` },
               { label: "Admin Login", value: "admin@techgeekstudio.com" },
               { label: "Admin Password", value: "TechGeek@2025!" },
             ].map(({ label, value }) => (
