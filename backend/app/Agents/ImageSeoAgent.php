@@ -55,6 +55,7 @@ class ImageSeoAgent extends BaseAgent
 
         $ai         = app(AiProviderService::class);
         $processed  = $failed = 0;
+        $providerUnavailable = false;
 
         foreach ($blogs as $blog) {
             try {
@@ -79,11 +80,16 @@ class ImageSeoAgent extends BaseAgent
 
             } catch (\Throwable $e) {
                 $this->warning("Image SEO failed for blog #{$blog->id}: " . $e->getMessage());
+                $providerUnavailable = $providerUnavailable || $this->isAiProviderUnavailable($e);
                 $failed++;
             }
         }
 
         $summary = "Image SEO — processed:{$processed} failed:{$failed}";
+        if ($processed === 0 && $failed > 0 && $providerUnavailable) {
+            return AgentResult::skipped('AI provider unavailable — image SEO will retry automatically');
+        }
+
         return $processed > 0
             ? AgentResult::success($summary, compact('processed', 'failed'))
             : AgentResult::skipped('no images processed');
@@ -91,9 +97,17 @@ class ImageSeoAgent extends BaseAgent
 
     private function generateAltText(AiProviderService $ai, \App\Models\Blog $blog): string
     {
-        $title   = $blog->title ?? '';
-        $keyword = $blog->target_keyword ?? '';
-        $excerpt = substr(strip_tags($blog->excerpt ?? $blog->content ?? ''), 0, 200);
+        // Scraped/editor content occasionally contains a stray non-UTF-8 byte.
+        // Avoid cutting a multibyte character in half and scrub invalid input
+        // before it reaches AiProviderService's JSON cache key.
+        $scrub = static function ($value): string {
+            $value = (string) ($value ?? '');
+            $clean = @iconv('UTF-8', 'UTF-8//IGNORE', $value);
+            return $clean === false ? '' : $clean;
+        };
+        $title   = $scrub($blog->title ?? '');
+        $keyword = $scrub($blog->target_keyword ?? '');
+        $excerpt = mb_substr($scrub(strip_tags($blog->excerpt ?? $blog->content ?? '')), 0, 200);
 
         $prompt = <<<PROMPT
 Write an SEO-optimized image alt text for a blog featured image.

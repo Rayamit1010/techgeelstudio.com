@@ -126,4 +126,36 @@ class AutomationControlTest extends TestCase
     {
         $this->getJson('/api/dashboard/automation')->assertUnauthorized();
     }
+
+    public function test_whatsapp_opt_out_is_respected_by_every_outbound_agent(): void
+    {
+        config(['services.whatsapp.token' => 't', 'services.whatsapp.phone_id' => 'p']);
+        \Illuminate\Support\Facades\Http::fake();
+
+        \App\Models\Lead::create([
+            'name' => 'Opt-out contact',
+            'email' => 'optout@example.com',
+            'phone' => '919876543210',
+            'source_type' => 'whatsapp',
+            'notes' => '[wa-opted-out:2026-01-01]',
+        ]);
+        $this->assertDatabaseHas('leads', [
+            'phone' => '919876543210',
+            'source_type' => 'whatsapp',
+            'notes' => '[wa-opted-out:2026-01-01]',
+        ]);
+
+        $this->assertFalse((new \App\Services\WhatsappService())->sendText('+91 98765 43210', 'Please stop'));
+        \Illuminate\Support\Facades\Http::assertNothingSent();
+    }
+
+    public function test_whatsapp_opt_out_detection_covers_common_commands(): void
+    {
+        $service = new \App\Services\WhatsappService();
+
+        $this->assertTrue($service->isOptOut('STOP'));
+        $this->assertTrue($service->isOptOut('Please unsubscribe me'));
+        $this->assertTrue($service->isOptOut('opt-out'));
+        $this->assertFalse($service->isOptOut('Tell me about SEO pricing'));
+    }
 }

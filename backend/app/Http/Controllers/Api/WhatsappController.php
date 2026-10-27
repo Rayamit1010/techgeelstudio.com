@@ -4,12 +4,14 @@ namespace App\Http\Controllers\Api;
 use App\Agents\WhatsAppAiAgent;
 use App\Http\Controllers\Controller;
 use App\Models\Lead;
+use App\Models\AgentTask;
 use App\Services\AiProviderService;
 use App\Services\LeadScoringService;
 use App\Services\WhatsappService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Cache;
 
 class WhatsappController extends Controller
 {
@@ -72,7 +74,15 @@ class WhatsappController extends Controller
                 return response()->json(['status' => 'ok']);
             }
 
-            $phone = preg_replace('/[^0-9]/', '', $msg['from']);
+            // Meta can retry webhook deliveries. Process each message once so
+            // retries cannot create duplicate leads or duplicate replies.
+            $messageKey = (string) ($msg['msg_id'] ?? '');
+            if ($messageKey !== '' && ! Cache::add('whatsapp:message:' . $messageKey, true, now()->addDay())) {
+                return response()->json(['status' => 'ok', 'duplicate' => true]);
+            }
+
+            $phone = $this->wa->normalizePhoneNumber($msg['from']);
+            $text  = trim((string) ($msg['text'] ?? ''));
 
             // Create lead if first contact
             $existing = Lead::where('phone', $phone)
@@ -83,24 +93,51 @@ class WhatsappController extends Controller
                 $lead = Lead::create([
                     'name'        => $msg['name'],
                     'phone'       => $phone,
-                    'message'     => $msg['text'],
+                    'message'     => $text,
                     'source_type' => 'whatsapp',
                     'status'      => 'new',
                 ]);
                 $this->scorer->scoreAndSave($lead);
 
-                // Send welcome message for first contact
-                $this->wa->sendWelcome($phone, $msg['name']);
+                if ($this->wa->isOptOut($text)) {
+                    $lead->update(['notes' => '[wa-opted-out:' . now()->toDateTimeString() . ']']);
+                    return response()->json(['status' => 'ok']);
+                }
+
+                // A first message gets a useful AI answer immediately; fall
+                // back to the deterministic welcome when AI is unavailable.
+                try {
+                    $ai      = app(AiProviderService::class);
+                    $aiAgent = new WhatsAppAiAgent();
+                    $intent  = $aiAgent->detectIntent($text);
+                    $this->escalateIfNeeded($lead, $intent, $text);
+                    $reply   = $text !== ''
+                        ? $aiAgent->generateReply($ai, $lead, $text, $intent)
+                        : '';
+                    $sent = $reply !== '' && $this->wa->sendText($phone, $reply);
+                    if ($sent) {
+                        $lead->update(['notes' => '[wa-ai-replied:' . now()->toDateTimeString() . '] [wa-intent:' . $intent . ']']);
+                    } else {
+                        $this->wa->sendWelcome($phone, $msg['name']);
+                    }
+                } catch (\Throwable $aiEx) {
+                    Log::warning('[WhatsApp] First-message AI reply failed: ' . $aiEx->getMessage());
+                    $this->wa->sendWelcome($phone, $msg['name']);
+                }
             } else {
                 // ── AI Real-Time Reply (AGENT-04) ──────────────────────
                 // For returning contacts, generate and send an AI reply immediately.
                 // Only reply if the message is non-empty text.
-                $text = trim($msg['text'] ?? '');
                 if ($text && strlen($text) >= 3) {
+                    if ($this->wa->isOptOut($text)) {
+                        $existing->update(['notes' => trim(($existing->notes ?? '') . ' [wa-opted-out:' . now()->toDateTimeString() . ']')]);
+                        return response()->json(['status' => 'ok']);
+                    }
                     try {
                         $ai      = app(AiProviderService::class);
                         $aiAgent = new WhatsAppAiAgent();
                         $intent  = $aiAgent->detectIntent($text);
+                        $this->escalateIfNeeded($existing, $intent, $text);
                         $reply   = $aiAgent->generateReply($ai, $existing, $text, $intent);
                         $this->wa->sendText($phone, $reply);
 
@@ -156,5 +193,26 @@ class WhatsappController extends Controller
                 ->whereDate('created_at', today())
                 ->count(),
         ]);
+    }
+
+    private function escalateIfNeeded(Lead $lead, string $intent, string $text): void
+    {
+        if (! in_array($intent, ['support'], true) || str_contains((string) $lead->notes, '[wa-escalated]')) {
+            return;
+        }
+
+        AgentTask::create([
+            'department'        => 'operations',
+            'assigned_agent'    => 'support_classifier',
+            'objective'         => 'Human WhatsApp support follow-up required',
+            'context'           => ['lead_id' => $lead->id, 'phone_last4' => substr((string) $lead->phone, -4)],
+            'inputs'            => ['message' => mb_substr($text, 0, 1000), 'channel' => 'whatsapp'],
+            'priority'          => 2,
+            'status'            => AgentTask::APPROVAL_REQUIRED,
+            'risk'              => 'high',
+            'approval_required' => true,
+        ]);
+
+        $lead->update(['notes' => trim(($lead->notes ?? '') . ' [wa-escalated:' . now()->toDateTimeString() . ']')]);
     }
 }
