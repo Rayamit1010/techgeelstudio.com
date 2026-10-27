@@ -77,6 +77,20 @@ class AiProviderService
         int $maxTokens = 1024,
         ?string $tier = null
     ): string {
+        // Scraped content can contain broken byte sequences. Normalize all
+        // provider-bound text once so JSON encoding never fails downstream.
+        $userMessage = self::normalizeUtf8($userMessage);
+        $systemPrompt = self::normalizeUtf8($systemPrompt);
+        $history = array_map(static function (array $message): array {
+            foreach (['role', 'content'] as $field) {
+                if (array_key_exists($field, $message)) {
+                    $message[$field] = self::normalizeUtf8((string) $message[$field]);
+                }
+            }
+
+            return $message;
+        }, $history);
+
         // Every call gets an owner. Only agents set one explicitly, so the blog
         // autopilot, the chatbot and the dashboard tools - 48% of all tokens -
         // were recorded against nobody and could not be budgeted or tuned.
@@ -156,6 +170,17 @@ class AiProviderService
         throw new \RuntimeException(
             ($errors || $paused) ? "All AI providers failed or are paused - {$detail}" : 'No AI provider has an API key configured.'
         );
+    }
+
+    private static function normalizeUtf8(string $value): string
+    {
+        if (preg_match('//u', $value) === 1) {
+            return $value;
+        }
+
+        $clean = @iconv('UTF-8', 'UTF-8//IGNORE', $value);
+
+        return $clean === false ? '' : $clean;
     }
 
     /**
