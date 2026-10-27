@@ -207,9 +207,9 @@ class WhatsappController extends Controller
             'objective'         => 'Human WhatsApp support follow-up required',
             'context'           => ['lead_id' => $lead->id, 'phone_last4' => substr((string) $lead->phone, -4)],
             'inputs'            => ['message' => mb_substr($text, 0, 1000), 'channel' => 'whatsapp'],
-            'priority'          => 'high',
+            'priority'          => 2,
             'status'            => AgentTask::APPROVAL_REQUIRED,
-            'risk'              => 'customer-facing support issue',
+            'risk'              => 'high',
             'approval_required' => true,
         ]);
 
