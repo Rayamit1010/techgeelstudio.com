@@ -550,7 +550,8 @@ async function renderCarousel(raw, outDir, themeIndex) {
   return paths;
 }
 
-module.exports = { renderPost, renderCarousel };
+// Share the same measured, outlined brand typography with native vertical layouts.
+module.exports = { renderPost, renderCarousel, typography: { tp, measure, wrapByWidth } };
 
 if (require.main === module) {
   const [category, headline, subtext, out, theme, pts] = process.argv.slice(2);

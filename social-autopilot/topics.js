@@ -32,15 +32,13 @@ const { pillarForToday } = require("./strategy");
 
 async function fetchIndiaTrends() {
   try {
-    const res = await fetch("https://trends.google.com/trends/trendingsearches/daily/rss?geo=IN", {
+    const res = await fetch("https://trends.google.com/trending/rss?geo=IN", {
       headers: { "User-Agent": "Mozilla/5.0" },
+      signal: AbortSignal.timeout(10000),
     });
     if (!res.ok) return [];
     const xml = await res.text();
-    const titles = [...xml.matchAll(/<title>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?<\/title>/g)]
-      .map((m) => m[1].trim())
-      .filter((t) => t && !/Daily Search Trends/i.test(t));
-    return titles.slice(0, 12);
+    return require('./trend-signals').parseSearchTrends(xml);
   } catch {
     return [];
   }
@@ -63,7 +61,8 @@ const FABRICATED_PROOF = [
 ];
 
 function claimsFabricatedProof(obj) {
-  const text = [obj.headline, obj.subtext, obj.hook, obj.facebook, obj.instagram, obj.caption]
+  const text = [obj.headline, obj.subtext, obj.hook, obj.facebook, obj.instagram, obj.caption,
+    obj.instagramBrief ? JSON.stringify(obj.instagramBrief) : '']
     .filter(Boolean).join("  ");
   return FABRICATED_PROOF.find((re) => re.test(text)) || null;
 }
@@ -71,7 +70,7 @@ function claimsFabricatedProof(obj) {
 async function generateWithAI(trends, pillar, avoid = [], perf = null) {
   if (!GEMINI_KEY && !AI_KEY) return null;   // no provider configured → use the bank
   const today = new Date().toISOString().slice(0, 10);
-  const trendLine = trends.length ? `Trending in India today: ${trends.join(", ")}.` : "";
+  const trendLine = trends.length ? `Search-interest suggestions from an RSS feed (not verified Instagram trends): ${trends.join(", ")}.` : "No verified current trend signal; use a useful evergreen topic.";
   const avoidLine = avoid.length
     ? `Do NOT repeat these recent posts (pick a different angle/headline): ${avoid.slice(0, 12).map((h) => `"${h}"`).join(", ")}.\n\n`
     : "";
@@ -131,7 +130,8 @@ async function generateWithAI(trends, pillar, avoid = [], perf = null) {
     '  "facebook":  full Facebook caption (hook + body + CTA), 150-320 chars, 2-3 emoji, NO hashtags\n' +
     '  "instagram": full Instagram caption (hook + body + CTA), 150-400 chars, 2-4 emoji, NO hashtags\n' +
     '  "hashtags":  { "primary": [3-4 broad niche tags], "niche": [4-6 specific tags], "local": [2-3 Delhi/India tags] }, each starting with #\n' +
-    '  "seo_keywords": [3-6 search phrases this post targets]';
+    '  "seo_keywords": [3-6 search phrases this post targets]' +
+    (process.env.INSTAGRAM_CREATIVE_V2 === '1' ? require('./instagram-plan').generationInstructions() : '');
 
   try {
     let raw = null;
@@ -240,6 +240,16 @@ async function generateWithAI(trends, pillar, avoid = [], perf = null) {
     obj.subtext = obj.subtext || "";
     obj._source = "ai";
     obj._pillar = pillar.label;
+    if (obj.instagramBrief) {
+      try {
+        // Model-provided sources are not editorial verification. Do not trust them as news.
+        obj.instagramBrief.source = { kind: 'evergreen' };
+        obj.instagramBrief = require('./instagram-plan').validateBrief(obj.instagramBrief);
+      } catch (error) {
+        console.warn('Instagram storyboard rejected; keeping the static post:', error.message);
+        delete obj.instagramBrief;
+      }
+    }
     return obj;
   } catch (e) {
     console.warn("AI generation error:", e.message);
@@ -583,6 +593,9 @@ async function getTodayTopic(avoid = [], perf = null) {
   t.pillar = pillar.label;
   t.trends = trends;
   t.captions = buildCaptions(t);
+  if (process.env.INSTAGRAM_CREATIVE_V2 === '1' && t.instagramBrief) {
+    t.captions.instagram = require('./instagram-plan').captionFor(t.instagramBrief);
+  }
   t.fullCaption = t.captions.facebook; // backwards-compatible default
   return t;
 }

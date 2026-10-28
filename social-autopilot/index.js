@@ -105,8 +105,23 @@ function statusRow(name, id, err, link) {
     Array.isArray(topic.points) &&
     topic.points.filter(Boolean).length === 3;
 
-  let slidePaths = null;
-  if (wantsCarousel) {
+  let slidePaths = null, nativeReelPath = null;
+  const nativeCreative = process.env.INSTAGRAM_CREATIVE_V2 === '1';
+  if (nativeCreative && topic.instagramBrief) {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'tgs-ig-v2-'));
+    const output = path.join(root, 'bundle');
+    try {
+      const manifest = await require('./instagram-render').renderBundle(topic.instagramBrief, output, {
+        stillsOnly: process.env.NO_REEL === '1',
+      });
+      slidePaths = manifest.carousel.map(file => path.join(output, file));
+      nativeReelPath = manifest.reel ? path.join(output, manifest.reel) : null;
+      log(`Native Instagram creative: ${manifest.duration}s; preview bundle: ${output}`);
+    } catch (error) {
+      log('Native creative failed quality/render checks; keeping static fallback:', error.message);
+    }
+  }
+  if (wantsCarousel && !slidePaths) {
     const dir = path.join(os.tmpdir(), `tgs-carousel-${date}`);
     fs.mkdirSync(dir, { recursive: true });
     try {
@@ -162,14 +177,13 @@ function statusRow(name, id, err, link) {
     imageUrl = slideUrls[0];               // cover doubles as the preview
     log(`Slides hosted: ${slideUrls.length}`);
 
-    // Turn the same slides into a vertical Reel. Instagram distributes Reels to
-    // NON-followers; a carousel mostly reaches people who already follow us, so
-    // on an account with no audience the Reel is the one with reach upside.
-    // Best-effort: if encoding or hosting fails we simply post the carousel.
-    if (process.env.NO_REEL !== "1") {
+    // V2 requires a validated 30–60-second storyboard. Missing/invalid scripts
+    // remain static posts; do not pad thin copy merely to reach a duration.
+    // The legacy path remains unchanged until the new design is enabled.
+    if (process.env.NO_REEL !== "1" && (!nativeCreative || nativeReelPath)) {
       try {
-        const mp4 = path.join(os.tmpdir(), `tgs-reel-${date}.mp4`);
-        await video.buildReel(slidePaths, mp4);
+        const mp4 = nativeReelPath || path.join(os.tmpdir(), `tgs-reel-${date}.mp4`);
+        if (!nativeReelPath) await video.buildReel(slidePaths, mp4);
         reelUrl = await uploadImage(mp4, `daily-${date}.mp4`);
         log(`Reel built and hosted: ${reelUrl} (${(fs.statSync(mp4).size / 1048576).toFixed(2)}MB)`);
       } catch (e) {
@@ -228,7 +242,7 @@ function statusRow(name, id, err, link) {
   // LinkedIn — only if LINKEDIN_TOKEN + LINKEDIN_ORG_ID are configured.
   if (!SKIP_LINKEDIN && process.env.LINKEDIN_TOKEN && process.env.LINKEDIN_ORG_ID) {
     try {
-      results.linkedin = await postLinkedIn(localPath, topic.fullCaption);
+      results.linkedin = await postLinkedIn(slidePaths?.[0] || localPath, topic.fullCaption);
       log("✅ LinkedIn:", results.linkedin);
     } catch (e) {
       results.linkedinError = e.message;
@@ -253,6 +267,10 @@ function statusRow(name, id, err, link) {
       category: topic.category || null,
       headline: topic.headline,
       hook: topic.hook || null,
+      creativeId: nativeReelPath ? topic.instagramBrief?.id || null : null,
+      creativeHook: nativeReelPath ? topic.instagramBrief?.scenes?.[0]?.headline || null : null,
+      reelDuration: nativeReelPath ? topic.instagramBrief?.seconds || null : null,
+      instagramFormat: results.instagramFormat || (slidePaths ? 'carousel' : 'image'),
       blogSlug: topic._blogSlug || null,   // so a post is only promoted once
       fbId: results.facebook || null,
       igId: results.instagram || null,
