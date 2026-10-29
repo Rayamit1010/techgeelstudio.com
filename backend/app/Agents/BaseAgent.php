@@ -308,7 +308,7 @@ abstract class BaseAgent
 
     // ── Public entry point ─────────────────────────────────────────────────
 
-    public function execute(): AgentResult
+    public function execute(bool $force = false): AgentResult
     {
         // V2 fleet guard: prevent overlapping cron ticks, manual runs, and
         // event wakes from executing the same agent concurrently. A lock
@@ -327,7 +327,7 @@ abstract class BaseAgent
         }
 
         try {
-            return $this->executeUnlocked();
+            return $this->executeUnlocked($force);
         } finally {
             if ($lock) {
                 try { $lock->release(); } catch (\Throwable) { /* best effort */ }
@@ -335,7 +335,7 @@ abstract class BaseAgent
         }
     }
 
-    private function executeUnlocked(): AgentResult
+    private function executeUnlocked(bool $force = false): AgentResult
     {
         $this->runId      = Str::uuid()->toString();
         $this->record     = AgentRun::firstOrCreate(['agent_key' => $this->key()]);
@@ -370,7 +370,7 @@ abstract class BaseAgent
             return $this->recordWake($this->wakeResult, $tasksDone);
         }
 
-        if (!$this->record->isDue()) {
+        if (!$force && !$this->record->isDue()) {
             return $tasksDone > 0
                 ? AgentResult::success("processed {$tasksDone} queued task(s)", ['tasks' => $tasksDone])
                 : AgentResult::skipped('cooldown not elapsed');

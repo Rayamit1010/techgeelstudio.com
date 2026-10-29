@@ -1770,7 +1770,7 @@ MD;
     {
         try {
             $agent = new \App\Agents\OnPageSeoFixAgent();
-            $result = $agent->execute();
+            $result = $agent->execute(true);
 
             return response()->json([
                 'status'  => $result->success ? 'success' : 'failed',
