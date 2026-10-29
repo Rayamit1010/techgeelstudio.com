@@ -494,7 +494,13 @@ export default function AgentsPage() {
       >
         <div className="agent-card__header">
           <div className="agent-card__title-row">
-            <span className="agent-category-icon">{CATEGORY_ICON[agent.category] || "🤖"}</span>
+            <span className="agent-category-icon" aria-hidden="true">
+              <span className="agent-category-icon__base">{CATEGORY_ICON[agent.category] || "🤖"}</span>
+              <span className="agent-category-icon__glasses" aria-hidden="true">
+                <span />
+                <span />
+              </span>
+            </span>
             <div>
               <div className="agent-name">{agent.name}</div>
               <div className="agent-schedule">{SCHEDULE_LABELS[agent.schedule] || agent.schedule}</div>
@@ -884,7 +890,11 @@ export default function AgentsPage() {
         .agent-card.disabled { opacity: 0.55; }
         .agent-card__header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 0.65rem; gap: 0.5rem; }
         .agent-card__title-row { display: flex; align-items: flex-start; gap: 0.65rem; }
-        .agent-category-icon { font-size: 1.4rem; line-height: 1; flex-shrink: 0; margin-top: 1px; }
+        .agent-category-icon { position: relative; display: inline-flex; width: 1.65rem; height: 1.65rem; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+        .agent-category-icon__base { font-size: 1.4rem; line-height: 1; filter: saturate(1.05); }
+        .agent-category-icon__glasses { position: absolute; left: 50%; top: 48%; display: flex; gap: 1px; transform: translate(-50%, -50%); pointer-events: none; }
+        .agent-category-icon__glasses::after { content: ""; position: absolute; left: 50%; top: 4px; width: 3px; height: 1px; transform: translateX(-50%); background: currentColor; opacity: 0.9; }
+        .agent-category-icon__glasses span { display: block; width: 7px; height: 5px; border: 1.5px solid currentColor; border-radius: 2px; background: rgba(255,255,255,0.28); box-shadow: 0 0 2px rgba(15,23,42,0.18); }
         .agent-name { font-size: 0.88rem; font-weight: 700; color: var(--color-text-primary); line-height: 1.2; }
         .agent-schedule { font-size: 0.7rem; color: var(--color-text-muted); margin-top: 0.2rem; }
         .agent-card__controls { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
