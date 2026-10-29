@@ -1,6 +1,6 @@
 # Phase 0 Release Report
 
-**Status:** Complete locally; deployment intentionally not performed.  
+**Status:** Deployed and verified on Hostinger.  
 **Scope:** measurement and safety foundation only.
 
 ## Delivered
@@ -23,6 +23,10 @@
 
 The local checkout does not include the configured SQLite database file, so database-backed command execution and the PHPUnit bootstrap could not run end-to-end in this Windows/OneDrive checkout. This is a local test-environment limitation, not a production result. The production smoke test must run after deployment against the Hostinger database.
 
-## Production gate
+## Production verification
 
-Not deployed. Before deployment, run migrations/config checks in the deployment environment, execute the health command with `--dry-run`, verify the hourly hPanel cron/scheduler path, and confirm the alert mailbox receives a controlled test. Phase 1 remains paused until this release report is approved.
+- Hostinger hPanel cron is active for `* * * * * /opt/alt/php82/usr/bin/php /home/u604181275/domains/techgeekstudio.com/public_html/api/artisan schedule:run`.
+- Hostinger hPanel cron is active for `*/15 * * * * /opt/alt/php84/usr/bin/php /home/u604181275/domains/techgeekstudio.com/public_html/api/artisan agents:health`.
+- Live Hostinger cron output: `Agents enabled: 42 | healthy: 42 | overdue: 0 | failing: 0`.
+- Public production smoke checks returned HTTP 200 for the homepage and `/api/health`.
+- Phase 1 remains paused until separately approved.
