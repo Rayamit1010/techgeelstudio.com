@@ -1,4 +1,38 @@
 {
+  "real-estate": [
+    {
+      "title": "How Real Estate Developers in India Generate Qualified Leads Online",
+      "href": "/blog/how-real-estate-developers-in-india-generate-qualified-leads-online-dmfO/",
+      "summary": "Real estate lead generation India is a phrase you’ll see on almost every digital‑marketing forum these days. If you’re a developer, you already kno..."
+    },
+    {
+      "title": "AI Marketing Automation for Real Estate in India: Faster Lead Response, Better Nurture, Less Waste",
+      "href": "/blog/ai-marketing-automation-for-real-estate-india-guide/",
+      "summary": "A practical guide to AI marketing automation for Indian real-estate teams covering lead routing, follow-up, nurture, CRM handoff, and where…"
+    }
+  ],
+  "local-businesses": [
+    {
+      "title": "Best CRM Automation for Small Businesses in India",
+      "href": "/blog/best-crm-automation-for-small-businesses-in-india-PKDB/",
+      "summary": "If you run a small business in India, you’ve probably heard the buzz around crm automation small business. The promise is simple: less manual data…"
+    },
+    {
+      "title": "Google Ads Mistakes That Waste Budget for Small Businesses",
+      "href": "/blog/google-ads-mistakes-that-waste-budget-for-small-businesses-FnMN/",
+      "summary": "Published: 2026 --- Running Google Ads is like driving a rickshaw through Mumbai traffic. One wrong turn and you end up stuck in a jam that eats…"
+    },
+    {
+      "title": "Local SEO Pricing: What a Delhi Business Should Budget",
+      "href": "/blog/local-seo-pricing-what-a-delhi-business-should-budget-gA3Z/",
+      "summary": "Local SEO is the engine that drives foot traffic, phone calls, and online orders for a Delhi‑based business. If you’re scanning proposals,…"
+    },
+    {
+      "title": "CRM Development for Small Business in India: When Custom Beats Another Spreadsheet",
+      "href": "/blog/crm-development-for-small-business-india-guide/",
+      "summary": "A practical guide for Indian small businesses deciding between spreadsheets, off-the-shelf CRM tools, custom development, and workflow automation."
+    }
+  ],
   "ecommerce": [
     {
       "title": "Shopify vs WordPress for an Indian Business: Cost, SEO and Speed",
@@ -6,48 +40,21 @@
       "summary": "When you sit down to launch an online store in 2026, the first line of debate is always Shopify vs WordPress. Both platforms can power a thriving..."
     },
     {
-      "title": "Ai Automation For Ecommerce India Examples — Complete Guide 2026",
-      "href": "/blog/ai-automation-for-ecommerce-india-examples-complete-guide-2026-Z0eZ/",
-      "summary": "Ai Automation For Ecommerce India Examples is one of the most effective strategies for growing your business online in India. Wh..."
+      "title": "Shopify SEO Agency India: A Practical Growth Playbook for 2026",
+      "href": "/blog/shopify-seo-agency-india-growth-playbook/",
+      "summary": "A practical Shopify SEO guide for Indian brands covering collections, technical fixes, content, and how to evaluate the right agency partner."
     },
     {
-      "title": "Ecommerce SEO India 2026",
-      "href": "/blog/ecommerce-seo-india-2026-pRtN/",
-      "summary": "As we dive into 2026, it's clear that having a solid ecommerce SEO strategy India 2026 is crucial for online businesses. You'll notice that the…"
-    },
-    {
-      "title": "Shopify Store India",
-      "href": "/blog/shopify-store-india-m1a6/",
-      "summary": "If you're looking to start an ecommerce business in India, you'll want to consider shopify store development india as a viable option. With..."
+      "title": "SEO Agency for D2C Brands in India: What Actually Drives Organic Revenue",
+      "href": "/blog/seo-agency-for-d2c-brands-india-guide/",
+      "summary": "How Indian D2C brands should evaluate an SEO agency, prioritize category pages, and turn organic search into repeatable revenue."
     }
   ],
-  "local-businesses": [
+  "healthcare": [
     {
-      "title": "AI Automation Pricing: What Small Businesses Actually Pay",
-      "href": "/blog/ai-automation-pricing-what-small-businesses-actually-pay-t1D7/",
-      "summary": "Ai Automation Cost is one of the most effective strategies for growing your business online in India. Whether you're a startup in Bangalore or an…"
-    },
-    {
-      "title": "Local Seo For Restaurants India Guide — Complete Guide 2026",
-      "href": "/blog/local-seo-for-restaurants-india-guide-complete-guide-2026-jIDp/",
-      "summary": "Local Seo For Restaurants India Guide is one of the most effective strategies for growing your business online in India. Whether you'..."
-    },
-    {
-      "title": "Best Crm For Small Businesses India 2026 — Complete Guide 2026",
-      "href": "/blog/best-crm-for-small-businesses-india-2026-complete-guide-2026-JHEQ/",
-      "summary": "Best Crm For Small Businesses India 2026 is one of the most effective strategies for growing your business online in India. Whethe..."
-    },
-    {
-      "title": "How To Choose Seo Agency India Small Business — Complete Guide 2026",
-      "href": "/blog/how-to-choose-seo-agency-india-small-business-complete-guide-2026-L2p1/",
-      "summary": "How To Choose Seo Agency India Small Business is one of the most effective strategies for growing your business online in Ind..."
-    }
-  ],
-  "hospitality": [
-    {
-      "title": "Local Seo For Restaurants India Guide — Complete Guide 2026",
-      "href": "/blog/local-seo-for-restaurants-india-guide-complete-guide-2026-jIDp/",
-      "summary": "Local Seo For Restaurants India Guide is one of the most effective strategies for growing your business online in India. Whether you'..."
+      "title": "Local SEO for Dentists in India: How Clinics Win Maps, Calls, and High-Intent Patients",
+      "href": "/blog/local-seo-for-dentists-india-guide/",
+      "summary": "A practical local SEO guide for dentists in India covering Google Business Profile, treatment pages, reviews, and how clinics turn visibility into…"
     }
   ],
   "saas": [
