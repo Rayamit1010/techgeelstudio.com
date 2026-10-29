@@ -1,0 +1,398 @@
+# ============================================================
+# TechGeekStudio — Apache / Hostinger .htaccess
+# Static Next.js export (NEXT_EXPORT=true → /out uploaded to Hostinger)
+# ============================================================
+
+Options -MultiViews -Indexes
+DirectoryIndex index.html
+
+# ── Security Headers ────────────────────────────────────────
+<IfModule mod_headers.c>
+  Header always set X-Frame-Options "DENY"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-XSS-Protection "1; mode=block"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # Force HTTPS for a year (site is HTTPS-only). Safe: no rendering impact.
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+  # Conservative CSP: hardens base-uri / plugins / clickjacking WITHOUT restricting
+  # scripts, styles, images or connections (so it cannot break the app). A full
+  # script-src policy should be rolled out via a CDN in report-only mode first.
+  Header always set Content-Security-Policy "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+
+  # Cache static assets aggressively (1 year)
+  <FilesMatch "\.(js|css|woff2?|ttf|eot|svg|png|jpg|jpeg|gif|webp|avif|ico)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # No-cache HTML (always revalidate)
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+# ── Gzip Compression ────────────────────────────────────────
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript
+  AddOutputFilterByType DEFLATE application/javascript application/json
+  AddOutputFilterByType DEFLATE image/svg+xml font/woff2
+</IfModule>
+
+# ── Rewrite Rules ───────────────────────────────────────────
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Force HTTPS
+  RewriteCond %{HTTPS} off
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # Remove www (comment out if you prefer www)
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+  # ── Block WordPress attack paths ─────────────────────────
+  RewriteRule ^wp-login\.php$  - [F,L]
+  RewriteRule ^xmlrpc\.php$    - [F,L]
+  RewriteRule ^wp-cron\.php$   - [F,L]
+
+  # ── Pruned duplicate blog posts → their pillar (Sept 2026) ────────
+  # 151 posts earned 1 click in 90 days because the autopilot generated
+  # keyword permutations of the same article. blog:prune-duplicates
+  # unpublished 43 of them onto 21 pillars; these keep the old URLs
+  # working and pass their authority on. Reversible with
+  # `php artisan blog:prune-duplicates --restore` plus removing this block.
+RewriteRule ^blog/e-commerce-mobile-app-development-company-in-india-complete-guide-2026-Oadv/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/top-mobile-app-development-companies-in-india-complete-guide-2026-6owc/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/custom-mobile-app-development-in-india-complete-guide-2026-KIfq/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/mobile-app-development-outsourcing-in-india-complete-guide-2026-G7ER/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/custom-mobile-app-development-company-in-india-complete-guide-2026-xN68/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/mobile-app-design-and-development-in-india-complete-guide-2026-DMI1/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/on-demand-mobile-app-development-company-in-india-complete-guide-2026-PNYK/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/indian-mobile-app-development-companies-complete-guide-2026-mmS9/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/best-mobile-app-development-companies-in-india-complete-guide-2026-6ahA/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/top-mobile-app-development-company-india-vk6Q/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/mobile-app-development-company-in-india-complete-guide-2026-kUD8/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/top-mobile-app-development-companies-india-complete-guide-2026-2bDK/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/leading-mobile-app-development-companies-india-complete-guide-2026-1JJ7/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/best-app-development-companies-in-india-complete-guide-2026-3ezV/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/mobile-app-development-services-in-india-complete-guide-2026-Omow/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/mobile-app-development-framework-in-india-complete-guide-2026-pYFP/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/mobile-app-development-services-india-complete-guide-2026-dgdG/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/app-development-firms-india-complete-guide-2026-q1UQ/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/app-development-agency-india-complete-guide-2026-m6GE/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/best-mobile-app-devs-india-YlBB/?$ /blog/best-india-app-developers-aiBH/ [R=301,L]
+  RewriteRule ^blog/best-mobile-app-developers-india-complete-guide-2026-7aCN/?$ /blog/best-india-app-developers-aiBH/ [R=301,L]
+  RewriteRule ^blog/hire-mobile-app-developers-india-complete-guide-2026-kDis/?$ /blog/best-india-app-developers-aiBH/ [R=301,L]
+  RewriteRule ^blog/ui-ux-design-services-india-complete-guide-2026-jpeg/?$ /services/ui-ux/ [R=301,L]
+  RewriteRule ^blog/ui-ux-design-agency-india-complete-guide-2026-iaJm/?$ /services/ui-ux/ [R=301,L]
+  RewriteRule ^blog/mobile-app-development-cost-in-india-complete-guide-2026-dkbX/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/mobile-app-development-india-cost-complete-guide-2026-dIJu/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/local-seo-services-complete-guide-2026/?$ /blog/local-seo-for-dentists-india-guide/ [R=301,L]
+  RewriteRule ^blog/ai-marketing-automation-india-Z7p9/?$ /blog/ai-marketing-automation-for-real-estate-india-guide/ [R=301,L]
+  RewriteRule ^blog/digital-marketing-agency-india-ultimate-guide-Em2L/?$ /services/ai-automation/ [R=301,L]
+  RewriteRule ^blog/best-digital-marketing-agency-in-noida-complete-guide-2026-Dx6Q/?$ /locations/noida/ [R=301,L]
+  RewriteRule ^blog/seo-agency-india-complete-guide-2026-kgNI/?$ /services/seo/ [R=301,L]
+  RewriteRule ^blog/social-media-marketing-company-india-complete-guide-2026-syW7/?$ /blog/how-to-choose-an-seo-agency-12-questions-to-ask-before-you-sign-UuD9/ [R=301,L]
+  RewriteRule ^blog/performance-marketing-agency-india-complete-guide-2026-mu1T/?$ /blog/performance-marketing-india-complete-guide-2026-gpHM/ [R=301,L]
+  RewriteRule ^blog/web-design-company-india-complete-guide-2026-EvII/?$ /services/web-design/ [R=301,L]
+  RewriteRule ^blog/graphic-design-agency-india-complete-guide-2026-XkUY/?$ /services/graphic-design/ [R=301,L]
+  RewriteRule ^blog/shopify-store-india-m1a6/?$ /services/shopify/ [R=301,L]
+  RewriteRule ^blog/ppc-management-services-india-complete-guide-2026-DAQD/?$ /blog/ppc-management-agency-india-k1qZ/ [R=301,L]
+  RewriteRule ^blog/content-marketing-agency-india-complete-guide-2026-J0gl/?$ /services/content-marketing/ [R=301,L]
+  RewriteRule ^blog/digital-marketing-services-mumbai-complete-guide-2026-Zm23/?$ /blog/digital-marketing-mumbai-07yf/ [R=301,L]
+  RewriteRule ^blog/crm-development-company-india-complete-guide-2026-jUR4/?$ /services/crm/ [R=301,L]
+  RewriteRule ^blog/cms-development-company-india-complete-guide-2026-5vzl/?$ /services/cms-development/ [R=301,L]
+  RewriteRule ^blog/android-app-development-company-india-complete-guide-2026-QGUU/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/app-development-process-in-india-complete-guide-2026-JV2E/?$ /services/app-development/ [R=301,L]
+
+  # ── Editorial merge: app-development permutations (Sept 2026) ────────
+  # 22 app-development posts remained after the automated prune; most were
+  # the same article rewritten per city. Twelve merged onto four pillars
+  # (choose a company / market / cost / process) via blog:prune-duplicates --map.
+RewriteRule ^blog/bangalore-app-dev-ckjc/?$ /blog/best-india-app-developers-aiBH/ [R=301,L]
+  RewriteRule ^blog/mobile-app-development-companies-in-delhi-complete-guide-2026-26A3/?$ /blog/best-india-app-developers-aiBH/ [R=301,L]
+  RewriteRule ^blog/mobile-app-development-companies-in-mumbai-complete-guide-2026-0rsL/?$ /blog/best-india-app-developers-aiBH/ [R=301,L]
+  RewriteRule ^blog/mobile-app-development-companies-in-hyderabad-complete-guide-2026-IqM3/?$ /blog/best-india-app-developers-aiBH/ [R=301,L]
+  RewriteRule ^blog/mobile-app-development-companies-in-chennai-complete-guide-2026-vqJ9/?$ /blog/best-india-app-developers-aiBH/ [R=301,L]
+  RewriteRule ^blog/leading-app-development-companies-in-india-complete-guide-2026-8TC9/?$ /blog/best-india-app-developers-aiBH/ [R=301,L]
+  RewriteRule ^blog/top-mobile-app-development-agency-near-me-2026-guide-4alv/?$ /blog/best-india-app-developers-aiBH/ [R=301,L]
+  RewriteRule ^blog/mobile-application-development-services-in-india-complete-guide-2026-4w0X/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/mobile-app-development-services-for-startups-in-india-complete-guide-2026-HdEt/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/native-app-development-india-complete-guide-2026-wZ1y/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/affordable-app-development-india-complete-guide-2026-5x69/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/how-to-develop-a-mobile-app-in-india-complete-guide-2026-KrU6/?$ /services/app-development/ [R=301,L]
+
+  # ── Fallback-template posts → their topic's service page (Sept 2026) ──
+  # When every AI provider failed, the autopilot published one canned article
+  # with the keyword swapped in: 48 of 96 posts, full of claims nobody
+  # measured. Unpublished by blog:purge-fallback; the autopilot no longer
+  # publishes fallback text at all.
+RewriteRule ^blog/automate-digital-marketing-complete-guide-2026/?$ /services/ai-automation/ [R=301,L]
+  RewriteRule ^blog/video-content-marketing-for-indian-brands-youtube-complete-guide-2026-nGWW/?$ /services/content-marketing/ [R=301,L]
+  RewriteRule ^blog/what-is-best-ai-agent-development-company-in-usa-complete-guide-2026-admI/?$ /services/ai-agents/ [R=301,L]
+  RewriteRule ^blog/web-development-company-near-me-complete-guide-2026-mivG/?$ /services/local-seo/ [R=301,L]
+  RewriteRule ^blog/seo-services-india-complete-guide-2026-uGV7/?$ /services/seo/ [R=301,L]
+  RewriteRule ^blog/social-media-marketing-agency-india-complete-guide-2026-nZiq/?$ /blog/how-to-choose-an-seo-agency-12-questions-to-ask-before-you-sign-UuD9/ [R=301,L]
+  RewriteRule ^blog/website-development-company-delhi-complete-guide-2026-3b6E/?$ /services/web-design/ [R=301,L]
+  RewriteRule ^blog/shopify-development-india-complete-guide-2026-HYpB/?$ /services/shopify/ [R=301,L]
+  RewriteRule ^blog/seo-company-bangalore-complete-guide-2026-5Fm3/?$ /services/seo/ [R=301,L]
+  RewriteRule ^blog/best-seo-company-noida-complete-guide-2026-OAlT/?$ /services/seo/ [R=301,L]
+  RewriteRule ^blog/ai-agent-development-company-india-complete-guide-2026-BAD7/?$ /services/ai-agents/ [R=301,L]
+  RewriteRule ^blog/ai-automation-services-india-complete-guide-2026-1FRy/?$ /services/ai-automation/ [R=301,L]
+  RewriteRule ^blog/ai-marketing-agency-india-complete-guide-2026-IEtU/?$ /services/ai-marketing/ [R=301,L]
+  RewriteRule ^blog/mobile-app-design-company-india-complete-guide-2026-8y1r/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/web-design-bangalore-D54N/?$ /services/web-design/ [R=301,L]
+  RewriteRule ^blog/crm-software-india-QtEx/?$ /services/crm/ [R=301,L]
+  RewriteRule ^blog/choose-digital-marketing-agency-india-6KCm/?$ /blog/how-to-choose-an-seo-agency-12-questions-to-ask-before-you-sign-UuD9/ [R=301,L]
+  RewriteRule ^blog/app-development-cost-india-2026-breakdown-complete-guide-2026-Cp0S/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/digital-marketing-budget-for-small-business-india-complete-guide-2026-xSGX/?$ /tools/marketing-roi-calculator/ [R=301,L]
+  RewriteRule ^blog/how-to-choose-seo-agency-india-small-business-complete-guide-2026-L2p1/?$ /blog/how-to-choose-an-seo-agency-12-questions-to-ask-before-you-sign-UuD9/ [R=301,L]
+  RewriteRule ^blog/india-mobile-app-development-market-complete-guide-2026-k2Fn/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/how-to-generate-leads-from-instagram-india-complete-guide-2026-NfsC/?$ /services/social-media/ [R=301,L]
+  RewriteRule ^blog/whatsapp-marketing-best-practices-india-2026-complete-guide-2026-MF36/?$ /services/whatsapp-marketing/ [R=301,L]
+  RewriteRule ^blog/how-to-get-backlinks-for-indian-website-free-complete-guide-2026-dOWs/?$ /services/web-design/ [R=301,L]
+  RewriteRule ^blog/what-does-google-ads-management-cost-in-india-complete-guide-2026-mwsc/?$ /services/ppc/ [R=301,L]
+  RewriteRule ^blog/shopify-vs-woocommerce-indian-ecommerce-2026-complete-guide-2026-5ODX/?$ /services/shopify/ [R=301,L]
+  RewriteRule ^blog/best-crm-for-small-businesses-india-2026-complete-guide-2026-JHEQ/?$ /services/crm/ [R=301,L]
+  RewriteRule ^blog/email-marketing-open-rates-india-2026-complete-guide-2026-1ExH/?$ /services/whatsapp-marketing/ [R=301,L]
+  RewriteRule ^blog/website-speed-optimization-tips-india-complete-guide-2026-460K/?$ /services/web-design/ [R=301,L]
+  RewriteRule ^blog/how-to-reduce-cost-per-lead-google-ads-india-complete-guide-2026-u7Qj/?$ /services/ppc/ [R=301,L]
+  RewriteRule ^blog/local-seo-for-restaurants-india-guide-complete-guide-2026-jIDp/?$ /services/local-seo/ [R=301,L]
+  RewriteRule ^blog/ai-automation-for-ecommerce-india-examples-complete-guide-2026-Z0eZ/?$ /services/shopify/ [R=301,L]
+  RewriteRule ^blog/digital-marketing-budget-calculator-india-complete-guide-2026-OIpU/?$ /tools/marketing-roi-calculator/ [R=301,L]
+  RewriteRule ^blog/content-marketing-for-saas-startups-india-complete-guide-2026-a8CZ/?$ /services/content-marketing/ [R=301,L]
+  RewriteRule ^blog/android-app-development-company-in-india-complete-guide-2026-tlRt/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/ui-ux-design-best-practices-india-2026-complete-guide-2026-ZKvJ/?$ /services/ui-ux/ [R=301,L]
+  RewriteRule ^blog/react-native-app-development-company-in-india-complete-guide-2026-QqYq/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/app-design-and-development-india-complete-guide-2026-LEaH/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/ios-app-development-company-in-india-complete-guide-2026-3hR5/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/mobile-app-development-process-in-india-complete-guide-2026-9A5K/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/best-search-strategy-complete-guide-2026-rg1y/?$ /services/seo/ [R=301,L]
+  RewriteRule ^blog/best-vibe-coding-tools-complete-guide-2026-pLfz/?$ /services/web-development/ [R=301,L]
+  RewriteRule ^blog/google-search-console-vs-google-analytics-complete-guide-2026-D1Qh/?$ /guides/technical-seo-basics/ [R=301,L]
+  RewriteRule ^blog/content-search-vs-ediscovery-complete-guide-2026-HZcB/?$ /blog/ [R=301,L]
+  RewriteRule ^blog/august-spam-update-2025-essential-guide-for-indian-businesses-GhrV/?$ /services/seo/ [R=301,L]
+  RewriteRule ^blog/search-console-performance-report-guide-for-indian-businesses-2026-Ihhv/?$ /guides/technical-seo-basics/ [R=301,L]
+  RewriteRule ^blog/ranking-chatgpt-vs-gemini-best-choice-for-indian-businesses-2026-7rpr/?$ /services/ai-marketing/ [R=301,L]
+  RewriteRule ^blog/ai-automation-pricing-what-small-businesses-actually-pay-t1D7/?$ /services/ai-automation/ [R=301,L]
+
+  # ── Fabricated or duplicate posts (Sept 2026) ────────
+  RewriteRule ^blog/microsoft-clarity-pricing-in-2026-free-tool-hidden-costs-explained-XBFy/?$ /blog/ [R=301,L]
+  RewriteRule ^blog/shopify-vs-woocommerce-best-choice-for-indian-businesses-Vbrs/?$ /blog/shopify-vs-wordpress-for-an-indian-business-cost-seo-and-speed-Npur/ [R=301,L]
+  RewriteRule ^blog/what-is-best-ai-agent-development-company-in-usa-complete-guide-for-indian-businesses-2026-xKaZ/?$ /services/ai-agents/ [R=301,L]
+  RewriteRule ^blog/best-digital-marketing-agency-in-noida-complete-guide-for-indian-businesses-2026-bTUX/?$ /locations/noida/ [R=301,L]
+  RewriteRule ^blog/how-to-choose-a-mobile-app-development-company-in-india-2026-aooe/?$ /blog/best-india-app-developers-aiBH/ [R=301,L]
+  # Invented results, invented internal tests, invented pricing tables, an
+  # off-topic post, and generic posts that duplicated our own service pages.
+  RewriteRule ^blog/best-step-by-step-drawing-app-complete-guide-2026-Rsiq/?$ /blog/ [R=301,L]
+  RewriteRule ^blog/best-chatgpt-rank-trackers-2026-measure-ai-seo-wins-8AY7/?$ /services/ai-marketing/ [R=301,L]
+  RewriteRule ^blog/chatgpt-ads-cost-complete-guide-2026-KMSl/?$ /services/ppc/ [R=301,L]
+  RewriteRule ^blog/reduce-customer-acquisition-cost-shopify-india-2026/?$ /services/shopify/ [R=301,L]
+  RewriteRule ^blog/whatsapp-marketing-automation-india-2026-playbook/?$ /services/whatsapp-marketing/ [R=301,L]
+  RewriteRule ^blog/web-design-agency-india-complete-guide-2026-PcRz/?$ /services/web-design/ [R=301,L]
+  RewriteRule ^blog/graphic-design-company-india-complete-guide-2026-cyV0/?$ /services/graphic-design/ [R=301,L]
+  RewriteRule ^blog/content-marketing-india-ltZW/?$ /services/content-marketing/ [R=301,L]
+  RewriteRule ^blog/ai-chatbot-development-india-9M4F/?$ /services/ai-agents/ [R=301,L]
+  RewriteRule ^blog/whatsapp-marketing-for-business-india-complete-guide-2026-yc3K/?$ /services/whatsapp-marketing/ [R=301,L]
+  RewriteRule ^blog/cms-development-india-3Nfy/?$ /services/cms-development/ [R=301,L]
+  RewriteRule ^blog/ecommerce-seo-india-2026-pRtN/?$ /services/ecommerce-seo/ [R=301,L]
+  RewriteRule ^blog/best-seo-tools-india-2026-n8gf/?$ /services/seo/ [R=301,L]
+  RewriteRule ^blog/seo-india-timeline-wT6E/?$ /services/seo/ [R=301,L]
+  RewriteRule ^blog/mobile-software-development-india-Rdbt/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/google-my-business-india-Seg0/?$ /services/local-seo/ [R=301,L]
+  RewriteRule ^blog/seo-vs-google-ads-which-is-better-india-complete-guide-2026-BCTy/?$ /guides/seo-vs-ppc/ [R=301,L]
+
+  # ── WordPress legacy slug → Next.js 301 redirects ────────
+  RewriteRule ^seo-services/?$               /services/seo/ [R=301,L]
+  RewriteRule ^seo-company-india/?$          /services/seo/ [R=301,L]
+  RewriteRule ^seo-agency/?$                 /services/seo/ [R=301,L]
+  RewriteRule ^ppc-management/?$             /services/ppc/ [R=301,L]
+  RewriteRule ^google-ads-management/?$      /services/ppc/ [R=301,L]
+  RewriteRule ^social-media-marketing/?$     /services/social-media/ [R=301,L]
+  RewriteRule ^social-media-agency/?$        /services/social-media/ [R=301,L]
+  RewriteRule ^web-design-services/?$        /services/web-design/ [R=301,L]
+
+  # City name aliases (modern spelling -> existing slug)
+  RewriteRule ^locations/bengaluru/?$        /locations/bangalore/ [R=301,L]
+  RewriteRule ^website-design-india/?$       /services/web-design/ [R=301,L]
+  RewriteRule ^content-marketing-services/?$ /services/content-marketing/ [R=301,L]
+  RewriteRule ^graphic-design-services/?$    /services/graphic-design/ [R=301,L]
+  RewriteRule ^shopify-development/?$        /services/shopify/ [R=301,L]
+  RewriteRule ^app-development/?$            /services/app-development/ [R=301,L]
+  RewriteRule ^mobile-app-development/?$     /services/app-development/ [R=301,L]
+  RewriteRule ^crm-development/?$            /services/crm/ [R=301,L]
+  RewriteRule ^custom-crm/?$                 /services/crm/ [R=301,L]
+
+  # Retired pages still served live (found 2026-09-13). The deploy is
+  # additive, so removing a route from the build leaves its old HTML on the
+  # server — and these three had no redirect, so they kept answering 200
+  # with index,follow and a SELF-referencing canonical. Google had no reason
+  # to treat them as anything but real pages:
+  #  - /privacy/ was an outdated privacy policy, live and indexable
+  #    alongside the current /privacy-policy/ — two policies at once
+  #  - /get-seo-audit/ was a retired lead magnet
+  #  - /portfolio/_placeholder/ is an SSG build artifact titled 'Case Study'
+  RewriteRule ^privacy/?$                   /privacy-policy/ [R=301,L]
+  RewriteRule ^get-seo-audit/?$             /free-audit/ [R=301,L]
+  RewriteRule ^portfolio/_placeholder/?$    /portfolio/ [R=301,L]
+  RewriteRule ^cms-development/?$            /services/cms-development/ [R=301,L]
+  RewriteRule ^ui-ux-design/?$               /services/ui-ux/ [R=301,L]
+  RewriteRule ^ai-automation/?$              /services/ai-automation/ [R=301,L]
+  RewriteRule ^ai-agents/?$                  /services/ai-agents/ [R=301,L]
+  RewriteRule ^about-us/?$                   /about/ [R=301,L]
+  RewriteRule ^our-work/?$                   /portfolio/ [R=301,L]
+  RewriteRule ^get-quote/?$                  /contact/ [R=301,L]
+  RewriteRule ^get-a-quote/?$                /contact/ [R=301,L]
+  RewriteRule ^free-consultation/?$          /contact/ [R=301,L]
+  RewriteRule ^hire-us/?$                    /contact/ [R=301,L]
+  RewriteRule ^digital-marketing-services/?$ /services/ [R=301,L]
+  RewriteRule ^our-services/?$               /services/ [R=301,L]
+
+  # ── /case-studies consolidated into /portfolio (301) ────────
+  # The case-studies section was merged into the stronger, API-driven
+  # /portfolio hub. Blanket-redirect the hub + every old detail/short/stale
+  # slug to /portfolio/ so all ranking equity consolidates there.
+  RewriteRule ^case-studies(/.*)?$                   /portfolio/ [R=301,L]
+
+  # ── Retired overseas city pages → parent service (301) ──────
+  # Seven cities were retired on 2026-08-23. Over the preceding 90 days their
+  # 63 pages drew 652 Search Console impressions and ZERO clicks, at average
+  # positions of 75-90; new-york was never indexed. They were also the least
+  # credible pages on the site — a Delhi agency does not service Frankfurt.
+  #
+  # These rules are what actually retires them: the SFTP deploy is additive and
+  # never deletes files removed from the build, so the old HTML stays on disk.
+  # Redirect rules are evaluated before static files are served, so the 301
+  # shadows the orphaned page.
+  #
+  # Each service/city goes to its own service page rather than a generic hub,
+  # so the redirect stays topically relevant and keeps whatever equity exists.
+  RewriteRule ^services/([^/]+)/(dubai|frankfurt|london|new-york|singapore|sydney|toronto)/?$   /services/$1/ [R=301,L]
+  RewriteRule ^locations/(dubai|frankfurt|london|new-york|singapore|sydney|toronto)/?$          /locations/ [R=301,L]
+
+  # ── Old WordPress /blogs/* → new /blog/ hub (301) ──────────
+  # The WP posts were NOT migrated 1:1 (new content has entirely different
+  # slugs), so slug-preserving redirects landed on a noindexed placeholder, and
+  # /blogs/category/* wasn't caught at all → 404. Consolidate every old blog URL
+  # — index, posts, and categories — straight to the blog hub.
+  RewriteRule ^blogs(/.*)?$      /blog/ [R=301,L]
+
+  # ── Blog duplicate → canonical (301): consolidate orphaned duplicate pages ──
+  RewriteRule ^blog/ai-agent-development-company-india-complete-guide-2026-xpWU/?$ /services/ai-agents/ [R=301,L]
+  RewriteRule ^blog/ai-automation-services-india-complete-guide-2026-oo0I/?$ /services/ai-automation/ [R=301,L]
+  RewriteRule ^blog/ai-marketing-agency-india-complete-guide-2026-0nGV/?$ /services/ai-marketing/ [R=301,L]
+  RewriteRule ^blog/android-app-development-company-india-complete-guide-2026-sdov/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/best-mobile-app-developers-india-complete-guide-2026-Ss3k/?$ /blog/best-india-app-developers-aiBH/ [R=301,L]
+  RewriteRule ^blog/best-seo-company-noida-complete-guide-2026-mkUV/?$ /services/seo/ [R=301,L]
+  RewriteRule ^blog/cms-development-company-india-complete-guide-2026-lmNL/?$ /services/cms-development/ [R=301,L]
+  RewriteRule ^blog/content-marketing-agency-india-complete-guide-2026-UzL1/?$ /services/content-marketing/ [R=301,L]
+  RewriteRule ^blog/crm-development-company-india-complete-guide-2026-9LBy/?$ /services/crm/ [R=301,L]
+  RewriteRule ^blog/digital-marketing-services-mumbai-complete-guide-2026-use6/?$ /blog/digital-marketing-mumbai-07yf/ [R=301,L]
+  RewriteRule ^blog/graphic-design-agency-india-complete-guide-2026-i2t6/?$ /services/graphic-design/ [R=301,L]
+  RewriteRule ^blog/hire-mobile-app-developers-india-complete-guide-2026-H6Mo/?$ /blog/best-india-app-developers-aiBH/ [R=301,L]
+  RewriteRule ^blog/leading-mobile-app-development-companies-india-complete-guide-2026-uFSu/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/mobile-app-design-company-india-complete-guide-2026-dgcL/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/mobile-app-development-india-cost-complete-guide-2026-5rA6/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/mobile-app-development-services-india-complete-guide-2026-5LRd/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/performance-marketing-agency-india-complete-guide-2026-uGoO/?$ /blog/performance-marketing-india-complete-guide-2026-gpHM/ [R=301,L]
+  RewriteRule ^blog/ppc-management-services-india-complete-guide-2026-uNZG/?$ /blog/ppc-management-agency-india-k1qZ/ [R=301,L]
+  RewriteRule ^blog/seo-company-bangalore-complete-guide-2026-1N81/?$ /services/seo/ [R=301,L]
+  RewriteRule ^blog/seo-services-india-complete-guide-2026-e3ZF/?$ /services/seo/ [R=301,L]
+  RewriteRule ^blog/shopify-development-india-complete-guide-2026-yCd8/?$ /services/shopify/ [R=301,L]
+  RewriteRule ^blog/shopify-vs-woocommerce-for-indian-businesses-complete-guide-for-indian-businesses-2026-7azZ/?$ /blog/shopify-vs-wordpress-for-an-indian-business-cost-seo-and-speed-Npur/ [R=301,L]
+  RewriteRule ^blog/social-media-marketing-agency-india-complete-guide-2026-DIvG/?$ /blog/how-to-choose-an-seo-agency-12-questions-to-ask-before-you-sign-UuD9/ [R=301,L]
+  RewriteRule ^blog/top-mobile-app-development-companies-india-complete-guide-2026-QoBx/?$ /services/app-development/ [R=301,L]
+  RewriteRule ^blog/ui-ux-design-agency-india-complete-guide-2026-7vUg/?$ /services/ui-ux/ [R=301,L]
+  RewriteRule ^blog/web-design-company-india-complete-guide-2026-Drb6/?$ /services/web-design/ [R=301,L]
+  RewriteRule ^blog/website-development-company-delhi-complete-guide-2026-pEA4/?$ /services/web-design/ [R=301,L]
+
+  # ── Soft 404 fix: blog page without 4-char suffix → correct slug (301) ──
+  RewriteRule ^blog/web-development-company-near-me-complete-guide-2026/?$ /services/local-seo/ [R=301,L]
+
+  # ── Blog category pages → 410 Gone (tell Google to deindex immediately) ─
+  RewriteRule ^blog/category/.*$ - [G,L]
+
+  # WordPress archive redirects
+  RewriteRule ^category/.*$    /blog/ [R=301,L]
+  RewriteRule ^tag/.*$         /blog/ [R=301,L]
+  RewriteRule ^author/.*$      /blog/ [R=301,L]
+  RewriteRule ^feed/?$         / [R=301,L]
+  RewriteRule ^comments/feed/? / [R=301,L]
+
+  # WordPress query params → clean URLs
+  RewriteCond %{QUERY_STRING} ^p=
+  RewriteRule ^$ /? [R=301,L]
+  RewriteCond %{QUERY_STRING} ^page_id=
+  RewriteRule ^$ /? [R=301,L]
+  RewriteCond %{QUERY_STRING} ^s=
+  RewriteRule ^$ /blog/? [R=301,L]
+  RewriteCond %{QUERY_STRING} ^cat=
+  RewriteRule ^$ /blog/? [R=301,L]
+  RewriteCond %{QUERY_STRING} ^tag=
+  RewriteRule ^$ /blog/? [R=301,L]
+
+  # ── Route /api/* to Laravel backend (MUST be before static rules) ──
+  RewriteCond %{REQUEST_URI} ^/api(/.*)?$
+  RewriteRule ^api(/.*)?$ api/public/index.php [L,QSA]
+
+  # ── Canonical trailing slash: 301 non-slash → slash (SEO) ────────────────
+  # The site is built with Next.js trailingSlash:true, so every page's canonical
+  # is the slash URL (e.g. /contact/). Without this, the non-slash URL /contact
+  # is served 200 (the directory rule below rewrites it to /contact/index.html)
+  # with a canonical to /contact/ — which Google reports as "Alternate page with
+  # proper canonical tag" (duplicate). Redirect any non-/api, non-file,
+  # extension-less path that lacks a trailing slash to its slash form so every
+  # page resolves to a single canonical URL. Runs AFTER the explicit legacy/blog
+  # redirects and the /api rule, BEFORE the static-serving rules. No loop: the
+  # target ends in "/", so the rule never re-fires.
+  RewriteCond %{REQUEST_URI} !^/api
+  RewriteCond %{REQUEST_URI} !/$
+  RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]+$
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^(.+)$ /$1/ [R=301,L]
+
+  # ── Next.js static export SPA routing ────────────────────
+  # Serve existing files directly
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ - [L]
+
+  # Serve existing directories (with trailing slash)
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^(.*)$ $1/index.html [L]
+
+  # Try /path/index.html (trailingSlash: true)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{DOCUMENT_ROOT}/%{REQUEST_URI}/index.html -f
+  RewriteRule ^(.*)$ /$1/index.html [L]
+
+  # Try /path.html
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{DOCUMENT_ROOT}/%{REQUEST_URI}.html -f
+  RewriteRule ^(.*)$ /$1.html [L]
+
+  # ── Removed/renamed portfolio detail slugs → hub (301) ──
+  # Only reached when no static page exists for the slug (valid slugs are
+  # served by the static rules above with [L]). Fixes old case-study slugs like
+  # /portfolio/b2b-saas-seo-pipeline/ that would otherwise 404.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^portfolio/[^/]+/?$ /portfolio/ [R=301,L]
+
+  # ── Blog post SPA fallback (dynamic slugs not pre-built) ──
+  RewriteCond %{REQUEST_URI} ^/blog/[^/]+/?$
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/[^/]+/?$ /blog/_placeholder/index.html [L]
+
+  # Final fallback → proper 404 (ErrorDocument 404 handles the custom page)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ - [R=404,L]
+</IfModule>
+
+# ── Custom error pages ──────────────────────────────────────
+ErrorDocument 404 /404.html
+ErrorDocument 500 /500.html

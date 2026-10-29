@@ -1,0 +1,393 @@
+1:"$Sreact.fragment"
+3:"/_next/static/chunks/27e2u1-8g6zqk.js"
+4:"/_next/static/chunks/2b_pyui685_v_.js"
+5:"/_next/static/chunks/1cd5iye1yir9o.js"
+6:I[83642,["$3","$4","$5"],"AuthProvider"]
+11:I[68027,["$3","$4","$5"],"default",1]
+:HL["/_next/static/chunks/30sz5mu6j0eq_.css","style"]
+:HL["/_next/static/media/Inter-s.p.0gsaq8ukbf34m.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/JetBrainsMono-s.p.2rmhnsrc80fag.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSans-s.p.1nsast9qgxif8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSansItalic-s.p.3ay2isny9j-bi.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/Syne-s.p.0q5yk5_7q8isg.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2:Ta03,{"@context":"https://schema.org","@graph":[{"@type":["Organization","LocalBusiness","ProfessionalService"],"@id":"https://techgeekstudio.com/#organization","name":"TechGeekStudio","url":"https://techgeekstudio.com","logo":{"@type":"ImageObject","url":"https://techgeekstudio.com/favicon-192x192.png","width":192,"height":192},"image":"https://techgeekstudio.com/og/home.png","description":"Delhi-based digital marketing agency specialising in SEO, Google Ads, social media, conversion-focused websites and AI automation for businesses in India, the US, the UK, the Middle East and Australia.","telephone":"+919354223369","email":"hello@techgeekstudio.com","address":{"@type":"PostalAddress","streetAddress":"E-23, Harijan Basti","addressLocality":"Delhi","addressRegion":"Delhi","postalCode":"110096","addressCountry":"IN"},"geo":{"@type":"GeoCoordinates","latitude":28.6063,"longitude":77.3152},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"19:00"}],"priceRange":"₹₹","currenciesAccepted":"INR","paymentAccepted":"Cash, Credit Card, UPI, Bank Transfer","areaServed":["India","United States","United Kingdom","United Arab Emirates","Saudi Arabia","Australia"],"knowsAbout":["Search engine optimization","Local SEO","Google Ads","Pay-per-click advertising","Social media marketing","Content marketing","Email marketing","WhatsApp marketing","Conversion rate optimization","Lead generation","Web design","Shopify development","AI automation","AI agents","CRM development","Mobile app development"],"serviceType":["SEO Services","PPC Advertising","Social Media Marketing","Web Design","AI Automation","Content Marketing","Graphic Design","Mobile App Development","CRM Development"],"founder":{"@type":"Person","name":"Amit Ray","jobTitle":"Founder & CEO"},"sameAs":["https://www.linkedin.com/company/techgeekstudio","https://www.instagram.com/techgeekstudio","https://twitter.com/techgeekstudio","https://www.facebook.com/profile.php?id=61591901880669","https://in.pinterest.com/techgeekstudio/"]},{"@type":"WebSite","@id":"https://techgeekstudio.com/#website","url":"https://techgeekstudio.com","name":"TechGeekStudio","description":"India's AI-Powered Digital Marketing Agency","publisher":{"@id":"https://techgeekstudio.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://techgeekstudio.com/blog?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}d:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$Lf","p":false,"v":null}}]]
+b:[["children",{"s":"uk","h":512,"d":{"r":"$Lc","p":false,"v":"$d"},"c":"$Qe"}]]
+0:{"P":null,"c":["","uk",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/27e2u1-8g6zqk.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/2b_pyui685_v_.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/1cd5iye1yir9o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"kIn5da_variable p5xfBG_variable _6jmlyq_variable SUfubq_variable","children":[["$","head",null,{"children":[["$","meta",null,{"name":"theme-color","content":"#F8F9FA"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"children":[["$","a",null,{"href":"#main-content","className":"skip-nav","children":"Skip to main content"}],["$","$L6",null,{"children":"$L7"}],"$L8","$L9","$La"]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":"$L10","p":false,"v":null}},"m":"$undefined","G":["$11",["$L12"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"mifCgTJLuS64tUfUnybv5"}
+13:I[65898,["$3","$4","$5"],"default"]
+14:I[57201,["$3","$4","$5"],"default"]
+15:I[14434,["$3","$4","$5"],"default"]
+16:I[7988,["$3","$4","$5"],"default"]
+17:I[39756,["$3","$4","$5"],"default"]
+18:"/_next/static/chunks/06wsb2315vvly.js"
+19:I[98168,["$3","$4","$5","$18"],"default"]
+1a:I[37457,["$3","$4","$5"],"default"]
+26:I[79520,["$3","$4","$5"],""]
+2d:"ViewportBoundary"
+2e:I[97367,["$3","$4","$5"],"$2d"]
+30:"MetadataBoundary"
+31:I[97367,["$3","$4","$5"],"$30"]
+32:"$Sreact.suspense"
+1b:T2126,
+        @keyframes floatUp {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-18px); }
+        }
+        @keyframes glowPulse {
+          0%, 100% { text-shadow: 0 0 20px #2563EB, 0 0 40px #2563EB, 0 0 80px #2563EB33; }
+          50% { text-shadow: 0 0 40px #4338CA, 0 0 80px #4338CA, 0 0 120px #4338CA55; }
+        }
+        @keyframes scanLine {
+          0% { top: -2px; }
+          100% { top: 100%; }
+        }
+        @keyframes fadeInUp {
+          from { opacity: 0; transform: translateY(30px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes borderGlow {
+          0%, 100% { border-color: #2563EB44; box-shadow: 0 0 12px #2563EB22; }
+          50% { border-color: #4338CA66; box-shadow: 0 0 20px #4338CA33; }
+        }
+        @keyframes spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+        @keyframes counterSpin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(-360deg); }
+        }
+        @keyframes particleFloat {
+          0% { opacity: 0; transform: translateY(0) scale(0); }
+          20% { opacity: 1; transform: translateY(-20px) scale(1); }
+          80% { opacity: 1; }
+          100% { opacity: 0; transform: translateY(-80px) scale(0.5); }
+        }
+
+        .not-found-wrap {
+          min-height: 100vh;
+          background: #F8F9FA;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding: 2rem 1.5rem;
+          position: relative;
+          overflow: hidden;
+          font-family: system-ui, -apple-system, sans-serif;
+        }
+        .not-found-wrap::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background:
+            radial-gradient(ellipse 60% 40% at 30% 20%, #4338CA18 0%, transparent 60%),
+            radial-gradient(ellipse 50% 35% at 75% 75%, #7C3AED14 0%, transparent 55%),
+            radial-gradient(ellipse 40% 30% at 60% 10%, #2563EB10 0%, transparent 50%);
+          pointer-events: none;
+        }
+        .grid-bg {
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(#2563EB08 1px, transparent 1px),
+            linear-gradient(90deg, #2563EB08 1px, transparent 1px);
+          background-size: 60px 60px;
+          pointer-events: none;
+        }
+        .four-o-four {
+          font-size: clamp(7rem, 22vw, 16rem);
+          font-weight: 700;
+          line-height: 1;
+          letter-spacing: -0.04em;
+          color: transparent;
+          -webkit-text-stroke: 2px #2563EB;
+          animation: floatUp 4s ease-in-out infinite, glowPulse 3s ease-in-out infinite;
+          position: relative;
+          user-select: none;
+        }
+        .four-o-four::after {
+          content: '404';
+          position: absolute;
+          inset: 0;
+          color: #2563EB;
+          opacity: 0.05;
+          filter: blur(12px);
+          transform: scale(1.02);
+        }
+        .scanner-box {
+          position: relative;
+          display: inline-block;
+          overflow: hidden;
+        }
+        .scan-line {
+          position: absolute;
+          left: 0;
+          right: 0;
+          height: 2px;
+          background: linear-gradient(90deg, transparent, #2563EB, transparent);
+          animation: scanLine 2.5s linear infinite;
+          pointer-events: none;
+        }
+        .orbit-ring {
+          position: absolute;
+          border-radius: 50%;
+          border: 1px solid #4338CA33;
+          pointer-events: none;
+        }
+        .orbit-ring-1 {
+          width: 400px; height: 400px;
+          top: 50%; left: 50%;
+          margin-top: -200px; margin-left: -200px;
+          animation: spin 20s linear infinite;
+        }
+        .orbit-ring-2 {
+          width: 600px; height: 600px;
+          top: 50%; left: 50%;
+          margin-top: -300px; margin-left: -300px;
+          border-color: #7C3AED18;
+          animation: counterSpin 30s linear infinite;
+        }
+        .orbit-dot {
+          position: absolute;
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          top: -3px;
+          left: 50%;
+          margin-left: -3px;
+          box-shadow: 0 0 8px #2563EB;
+        }
+        .content-block {
+          text-align: center;
+          z-index: 10;
+          animation: fadeInUp 0.7s ease-out both;
+        }
+        .badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: #2563EB15;
+          border: 1px solid #2563EB40;
+          border-radius: 50px;
+          padding: 6px 16px;
+          font-size: 0.78rem;
+          color: #2563EB;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          margin-bottom: 1.5rem;
+        }
+        .badge-dot {
+          width: 6px; height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          display: inline-block;
+          box-shadow: 0 0 6px #2563EB;
+        }
+        .headline {
+          font-size: clamp(1.5rem, 4vw, 2.25rem);
+          font-weight: 700;
+          color: #fff;
+          margin: 1rem 0 0.75rem;
+          line-height: 1.2;
+          animation: fadeInUp 0.7s ease-out 0.1s both;
+        }
+        .sub {
+          color: #6b7280;
+          font-size: 1rem;
+          max-width: 480px;
+          margin: 0 auto 2.5rem;
+          line-height: 1.6;
+          animation: fadeInUp 0.7s ease-out 0.2s both;
+        }
+        .cta-row {
+          display: flex;
+          gap: 1rem;
+          justify-content: center;
+          flex-wrap: wrap;
+          margin-bottom: 3rem;
+          animation: fadeInUp 0.7s ease-out 0.3s both;
+        }
+        .btn-primary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: linear-gradient(135deg, #2563EB, #00cc7a);
+          color: #F8F9FA;
+          font-weight: 700;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          text-decoration: none;
+          transition: transform 0.2s, box-shadow 0.2s;
+          box-shadow: 0 4px 20px #2563EB44;
+        }
+        .btn-primary:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 30px #2563EB66;
+        }
+        .btn-secondary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: transparent;
+          color: #e5e7eb;
+          font-weight: 600;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          border: 1px solid #374151;
+          text-decoration: none;
+          transition: border-color 0.2s, color 0.2s, transform 0.2s;
+        }
+        .btn-secondary:hover {
+          border-color: #4338CA88;
+          color: #c084fc;
+          transform: translateY(-2px);
+        }
+        .quick-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 0.75rem;
+          max-width: 560px;
+          width: 100%;
+          margin: 0 auto;
+          animation: fadeInUp 0.7s ease-out 0.4s both;
+        }
+        @media (max-width: 480px) {
+          .quick-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        .quick-card {
+          background: #F1F5F9;
+          border: 1px solid #1f2937;
+          border-radius: 12px;
+          padding: 14px 12px;
+          text-decoration: none;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 4px;
+          transition: border-color 0.25s, transform 0.2s, background 0.25s;
+          text-align: center;
+        }
+        .quick-card:hover {
+          border-color: #2563EB55;
+          background: #2563EB08;
+          transform: translateY(-3px);
+          animation: borderGlow 2s ease-in-out infinite;
+        }
+        .quick-icon {
+          font-size: 1.4rem;
+          line-height: 1;
+          margin-bottom: 2px;
+        }
+        .quick-label {
+          font-size: 0.85rem;
+          font-weight: 600;
+          color: #e5e7eb;
+        }
+        .quick-desc {
+          font-size: 0.7rem;
+          color: #4b5563;
+        }
+        .error-code {
+          margin-top: 3rem;
+          font-family: monospace;
+          font-size: 0.72rem;
+          color: #1f2937;
+          animation: fadeInUp 0.7s ease-out 0.5s both;
+        }
+      7:["$","$L13",null,{"children":[["$","$L14",null,{}],["$","$L15",null,{}],["$","$L16",null,{}],["$","main",null,{"id":"main-content","children":["$","$L17",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L19",null,{"children":["$","$L1a",null,{}]}],"templateStyles":[],"templateScripts":[["$","script","script-0",{"src":"/_next/static/chunks/06wsb2315vvly.js","async":true,"nonce":"$undefined"}]],"notFound":[[["$","style",null,{"children":"$1b"}],"$L1c"],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],"$L1d","$L1e","$L1f","$L20","$L21","$L22","$L23","$L24","$L25"]}]
+8:["$","$L26",null,{"id":"ga4-gtm","strategy":"lazyOnload","src":"https://www.googletagmanager.com/gtag/js?id=G-2EWTKRB03K"}]
+9:["$","$L26",null,{"id":"ga4-config","strategy":"afterInteractive","children":"\n          window.dataLayer = window.dataLayer || [];\n          function gtag(){dataLayer.push(arguments);}\n          gtag('js', new Date());\n          gtag('config', 'G-2EWTKRB03K', { page_path: window.location.pathname });\n        "}]
+a:["","","","",["$","$L26",null,{"id":"ms-clarity","strategy":"lazyOnload","children":"\n          (function(c,l,a,r,i,t,y){\n            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};\n            t=l.createElement(r);t.async=1;t.src=\"https://www.clarity.ms/tag/\"+i;\n            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);\n          })(window, document, \"clarity\", \"script\", \"xm6bumnalq\");\n        "}]]
+c:["$","$1","c",{"children":[null,["$","$L17",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1a",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+27:Tdf9,{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What about UK GDPR?","acceptedAnswer":{"@type":"Answer","text":"Personal data you share stays covered by UK GDPR, and India is not on the UK's list of countries with adequacy. In practice that means a written agreement and appropriate safeguards, such as the UK's International Data Transfer Agreement or the addendum to the EU clauses. We'll sign a data processing agreement if your policy requires one, and we prefer to be added as a user to your tools rather than receive exports of customer data. This is what we do in practice, not legal advice — check it against your own DPO or solicitor."}},{"@type":"Question","name":"How do we know the work is real?","acceptedAnswer":{"@type":"Answer","text":"We haven't published UK case studies, and we won't borrow someone else's. What we can show you are live client sites you can open yourself, the accounts we'd be working in, and references you can speak to. Start with a small, scoped piece of work before a retainer if you'd rather see the work than read about it."}},{"@type":"Question","name":"Who actually does the work?","acceptedAnswer":{"@type":"Answer","text":"Our own team in Delhi. We don't resell your project to another agency, and you'll know who is on your account and can talk to them directly."}},{"@type":"Question","name":"What if the time difference becomes a problem?","acceptedAnswer":{"@type":"Answer","text":"It usually shows up as slow approvals rather than slow work. We keep a standing weekly call in your morning, send written updates you can read before your day starts, and make decisions asynchronously where we can, so work doesn't wait a day for a yes."}},{"@type":"Question","name":"What about VAT and invoicing?","acceptedAnswer":{"@type":"Answer","text":"We invoice from India. How VAT applies to services bought from outside the UK depends on your registration and the reverse-charge rules, so confirm the treatment with your accountant before you sign. We'll put the currency, payment method and schedule in the agreement."}},{"@type":"Question","name":"Do you have an office in the UK?","acceptedAnswer":{"@type":"Answer","text":"No. We're in East Delhi, India, and work with UK clients remotely. If a supplier tells you they have a London office when the work happens elsewhere, ask who sits in it."}},{"@type":"Question","name":"How much does it cost?","acceptedAnswer":{"@type":"Answer","text":"Our plans start at ₹25,000/month, with Growth at ₹55,000 and Scale at ₹1,20,000, and lower rates when billed annually. Websites are quoted per project. Ad spend goes to Google or Meta separately. See the pricing page for what each plan includes."}},{"@type":"Question","name":"Can you work with our existing developer or in-house marketer?","acceptedAnswer":{"@type":"Answer","text":"Yes, and it often works well: we handle search, ads and tracking while your team owns the product and the brand. We'll agree who changes what so two people aren't editing the same thing."}},{"@type":"Question","name":"Will my site be written in British English?","acceptedAnswer":{"@type":"Answer","text":"Yes. Spelling, currency, dates and phrasing follow UK conventions, and we'll use your own terminology where you have it."}},{"@type":"Question","name":"What happens if we want to stop?","acceptedAnswer":{"@type":"Answer","text":"Monthly plans are month to month, with no lock-in. Your accounts, site and data are already in your name, so stopping is an email rather than an extraction project."}}]}f:["$","$1","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"@id\":\"https://techgeekstudio.com/uk#service\",\"name\":\"Digital marketing services for businesses in United Kingdom\",\"serviceType\":\"Digital Marketing\",\"description\":\"A Delhi-based SEO, Google Ads and web team working with UK businesses remotely. Honest about what offshore does and doesn't solve, how the hours overlap, UK GDPR and who owns your accounts.\",\"areaServed\":{\"@type\":\"Country\",\"name\":\"United Kingdom\"},\"provider\":{\"@type\":\"Organization\",\"@id\":\"https://techgeekstudio.com/#organization\",\"name\":\"TechGeekStudio\",\"url\":\"https://techgeekstudio.com\"},\"url\":\"https://techgeekstudio.com/uk\"}"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$27"}}],"$L28","$L29","$L2a"],["$L2b"],"$L2c"]}]
+10:["$","$1","h",{"children":[null,["$","$L2e",null,{"children":"$L2f"}],["$","$L31",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$32",null,{"name":"Next.Metadata","children":"$L33"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+12:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+34:"/_next/static/chunks/1rl3_qp-kn8lx.js"
+35:I[22016,["$3","$4","$5","$34"],""]
+36:I[95051,["$3","$4","$5"],"default"]
+37:I[87392,["$3","$4","$5"],"default"]
+38:I[2247,["$3","$4","$5"],"default"]
+39:I[32754,["$3","$4","$5"],"default"]
+3a:I[64925,["$3","$4","$5"],"default"]
+3b:I[53202,["$3","$4","$5"],"default"]
+3c:I[89283,["$3","$4","$5"],"default"]
+3d:I[4345,["$3","$4","$5"],"default"]
+3e:I[46420,["$3","$4","$5"],"default"]
+46:I[97367,["$3","$4","$5"],"OutletBoundary"]
+d:C
+1c:["$","div",null,{"className":"not-found-wrap","children":[["$","div",null,{"className":"grid-bg"}],["$","div",null,{"className":"orbit-ring orbit-ring-1","children":["$","div",null,{"className":"orbit-dot"}]}],["$","div",null,{"className":"orbit-ring orbit-ring-2"}],["$","div",null,{"className":"content-block","children":[["$","div",null,{"className":"badge","children":[["$","span",null,{"className":"badge-dot"}],"Error 404"]}],["$","div",null,{"className":"scanner-box","children":[["$","div",null,{"className":"scan-line"}],["$","div",null,{"className":"four-o-four","aria-hidden":"true","children":"404"}]]}],["$","h1",null,{"className":"headline","children":["Lost in the"," ",["$","span",null,{"style":{"color":"#2563EB"},"children":"Digital Space?"}]]}],["$","p",null,{"className":"sub","children":"The page you're looking for doesn't exist or may have been moved. Let us guide you back to something useful."}],["$","div",null,{"className":"cta-row","children":[["$","$L35",null,{"href":"/","className":"btn-primary","children":"⌂ Go Home"}],["$","$L35",null,{"href":"/contact/","className":"btn-secondary","children":"✉ Contact Us"}]]}],["$","nav",null,{"aria-label":"Quick navigation","children":["$","div",null,{"className":"quick-grid","children":[["$","$L35","/",{"href":"/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⌂"}],["$","span",null,{"className":"quick-label","children":"Home"}],["$","span",null,{"className":"quick-desc","children":"Back to start"}]]}],["$","$L35","/services/",{"href":"/services/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⚡"}],["$","span",null,{"className":"quick-label","children":"Services"}],["$","span",null,{"className":"quick-desc","children":"What we do"}]]}],["$","$L35","/blog/",{"href":"/blog/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✍"}],["$","span",null,{"className":"quick-label","children":"Blog"}],["$","span",null,{"className":"quick-desc","children":"Expert insights"}]]}],["$","$L35","/portfolio/",{"href":"/portfolio/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◈"}],["$","span",null,{"className":"quick-label","children":"Portfolio"}],["$","span",null,{"className":"quick-desc","children":"Our work"}]]}],["$","$L35","/about/",{"href":"/about/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◎"}],["$","span",null,{"className":"quick-label","children":"About"}],["$","span",null,{"className":"quick-desc","children":"Our story"}]]}],["$","$L35","/contact/",{"href":"/contact/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✉"}],["$","span",null,{"className":"quick-label","children":"Contact"}],["$","span",null,{"className":"quick-desc","children":"Get in touch"}]]}]]}]}],["$","p",null,{"className":"error-code","children":"TechGeekStudio · HTTP 404 · Page not found"}]]}]]}]
+1d:["$","$L36",null,{}]
+1e:["$","$L37",null,{}]
+1f:["$","$L38",null,{}]
+20:["$","$L39",null,{}]
+21:["$","$L3a",null,{}]
+22:["$","$L3b",null,{}]
+23:["$","$L3c",null,{}]
+24:["$","$L3d",null,{}]
+25:["$","$L3e",null,{}]
+28:["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://techgeekstudio.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"United Kingdom\",\"item\":\"https://techgeekstudio.com/uk\"}]}"}}]
+29:["$","main",null,{"className":"mk","children":[["$","section",null,{"className":"mk-hero","children":["$","div",null,{"className":"container","children":[["$","span",null,{"className":"section-label","children":"United Kingdom"}],["$","h1",null,{"children":"Digital Marketing for UK Businesses, From a Team in India"}],["$","p",null,{"className":"mk-sub","children":"SEO, Google Ads, websites and tracking for UK companies that want senior attention without a London agency's retainer. We work remotely from Delhi, and we're straight about what that means."}],["$","div",null,{"className":"mk-cta-row","children":[["$","$L35",null,{"href":"/contact/?service=SEO","className":"btn btn-primary","children":"Talk to us about your market"}],["$","$L35",null,{"href":"/free-website-audit/","className":"btn btn-outline","children":"Check your site first"}]]}],["$","ul",null,{"className":"mk-facts","children":[["$","li","We're based in East Delhi, India. We have no UK office and don't pretend to: everything runs remotely, the way most agency work already does.",{"children":"We're based in East Delhi, India. We have no UK office and don't pretend to: everything runs remotely, the way most agency work already does."}],["$","li","Our working day overlaps your morning and early afternoon, so you get same-day answers rather than overnight ones.",{"children":"Our working day overlaps your morning and early afternoon, so you get same-day answers rather than overnight ones."}],["$","li","Our prices are published in Indian rupees on our pricing page. We'll confirm the invoicing currency and payment method with you before anything is signed.",{"children":"Our prices are published in Indian rupees on our pricing page. We'll confirm the invoicing currency and payment method with you before anything is signed."}]]}]]}]}],["$","section",null,{"className":"mk-section","children":["$","div",null,{"className":"container","children":[["$","span",null,{"className":"section-label","children":"What we do"}],["$","h2",null,{"children":["Services for ","the UK"]}],["$","div",null,{"className":"mk-grid","children":[["$","div","SEO",{"className":"mk-card","children":[["$","span",null,{"className":"mk-icon","aria-hidden":"true","children":"🔍"}],["$","h3",null,{"children":"SEO"}],["$","p",null,{"children":"Technical fixes, service and location pages, and content aimed at the searches your UK customers actually use."}]]}],["$","div","Google Ads",{"className":"mk-card","children":[["$","span",null,{"className":"mk-icon","aria-hidden":"true","children":"📣"}],["$","h3",null,{"children":"Google Ads"}],["$","p",null,{"children":"Search and Performance Max campaigns with conversion tracking, call tracking and regular search-term reviews."}]]}],["$","div","Websites and landing pages",{"className":"mk-card","children":[["$","span",null,{"className":"mk-icon","aria-hidden":"true","children":"🌐"}],["$","h3",null,{"children":"Websites and landing pages"}],["$","p",null,{"children":"WordPress, Shopify and custom builds, designed to load fast and turn visitors into enquiries."}]]}],["$","div","E-commerce",{"className":"mk-card","children":[["$","span",null,{"className":"mk-icon","aria-hidden":"true","children":"🛒"}],["$","h3",null,{"children":"E-commerce"}],["$","p",null,{"children":"Shopify and WooCommerce stores: product pages, feeds, and campaigns that account for margin, not just revenue."}]]}],["$","div","Tracking and reporting",{"className":"mk-card","children":[["$","span",null,{"className":"mk-icon","aria-hidden":"true","children":"📊"}],["$","h3",null,{"children":"Tracking and reporting"}],["$","p",null,{"children":"Analytics, conversion tracking and lead attribution set up so you can see which channel pays for itself."}]]}],["$","div","AI automation",{"className":"mk-card","children":[["$","span",null,{"className":"mk-icon","aria-hidden":"true","children":"🤖"}],["$","h3",null,{"children":"AI automation"}],["$","p",null,{"children":"Lead qualification, follow-up and reporting workflows that run without adding headcount."}]]}]]}]]}]}],["$","section",null,{"className":"mk-section mk-section--alt","children":"$L3f"}],"$L40","$L41","$L42","$L43","$L44"]}]
+45:Td5e,
+        .mk-hero { padding: clamp(90px, 11vw, 124px) 0 clamp(32px, 5vw, 48px); background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-dark) 100%); border-bottom: 1px solid var(--color-border); }
+        .mk-hero h1 { font-size: clamp(1.9rem, 4.2vw, 2.9rem); line-height: 1.15; margin: 0.75rem 0 1rem; max-width: 20ch; text-wrap: balance; letter-spacing: -0.02em; }
+        .mk-sub { font-size: 1.1rem; line-height: 1.7; color: var(--color-text-secondary); max-width: 62ch; margin: 0 0 1.75rem; }
+        .mk-cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2rem; }
+        .mk-facts { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; max-width: 72ch; }
+        .mk-facts li { position: relative; padding-left: 1.5rem; color: var(--color-text-secondary); line-height: 1.7; }
+        .mk-facts li::before { content: "✓"; position: absolute; left: 0; color: #2563EB; font-weight: 700; }
+        .mk-section { padding: clamp(48px, 7vw, 80px) 0; }
+        .mk-section--alt { background: var(--color-bg-card); border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
+        .mk-section h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 800; margin: 0.75rem 0 1.75rem; text-wrap: balance; }
+        .mk-narrow { max-width: 780px; }
+        .mk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+        .mk-grid--2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+        .mk-card { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 16px; padding: 1.35rem 1.45rem; }
+        .mk-section--alt .mk-card { background: var(--color-bg-card); }
+        .mk-icon { font-size: 1.6rem; display: block; margin-bottom: 0.5rem; }
+        .mk-card h3 { font-size: 1.05rem; margin: 0 0 0.5rem; }
+        .mk-card p { color: var(--color-text-secondary); line-height: 1.7; margin: 0; font-size: 0.95rem; }
+        .mk-hours-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 4vw, 3rem); align-items: start; }
+        @media (max-width: 880px) { .mk-hours-wrap { grid-template-columns: 1fr; } }
+        .mk-hours { margin: 0; padding-left: 1.2rem; color: var(--color-text-secondary); line-height: 1.8; }
+        .mk-hours li { margin-bottom: 0.5rem; }
+        .mk-steps { display: grid; gap: 1rem; }
+        .mk-step { display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem; align-items: start; }
+        .mk-step__n { font-weight: 800; color: #2563EB; font-variant-numeric: tabular-nums; }
+        .mk-step h3 { font-size: 1rem; margin: 0 0 0.25rem; }
+        .mk-step p { margin: 0; color: var(--color-text-secondary); line-height: 1.65; font-size: 0.92rem; }
+        .mk-q { border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-bg); padding: 1rem 1.15rem; margin-bottom: 0.65rem; }
+        .mk-section--alt .mk-q { background: var(--color-bg-card); }
+        .mk-q summary { cursor: pointer; font-weight: 600; color: var(--color-text-primary); line-height: 1.5; }
+        .mk-q p { color: var(--color-text-secondary); line-height: 1.75; margin: 0.7rem 0 0; }
+        .mk-links { display: grid; gap: 0.6rem; margin-top: 2rem; }
+        .mk-link { color: #2563EB; font-weight: 600; text-decoration: none; }
+        .mk-link:hover, .mk-link:focus-visible { text-decoration: underline; }
+      49:I[93977,["$3","$4","$5","$34"],"default"]
+4a:I[27201,["$3","$4","$5"],"IconMark"]
+2a:["$","style",null,{"children":"$45"}]
+2b:["$","script","script-0",{"src":"/_next/static/chunks/1rl3_qp-kn8lx.js","async":true,"nonce":"$undefined"}]
+2c:["$","$L46",null,{"children":["$","$32",null,{"name":"Next.MetadataOutlet","children":"$@47"}]}]
+3f:["$","div",null,{"className":"container","children":[["$","span",null,{"className":"section-label","children":"Why work with us"}],["$","h2",null,{"children":"What you get, and what you give up"}],["$","div",null,{"className":"mk-grid mk-grid--2","children":[["$","div","Senior time, not junior time",{"className":"mk-card","children":[["$","h3",null,{"children":"Senior time, not junior time"}],["$","p",null,{"children":"Cost is why most UK businesses look abroad in the first place, and we won't pretend otherwise: the same monthly budget buys more experienced attention from Delhi than it does in London. What you give up is a supplier in your own time zone, which is the trade to weigh."}]]}],["$","div","One team for search, ads and the website",{"className":"mk-card","children":[["$","h3",null,{"children":"One team for search, ads and the website"}],["$","p",null,{"children":"Most problems we find aren't campaign problems. They're a slow page, a broken form, or tracking that never recorded the lead. We fix the site and the campaigns together instead of sending you to another supplier."}]]}],["$","div","You keep your accounts",{"className":"mk-card","children":[["$","h3",null,{"children":"You keep your accounts"}],["$","p",null,{"children":"Your Google Ads, Analytics, Search Console, domain and hosting stay in your name, with us added as a user. If we part ways, nothing has to be rebuilt and you take your history with you."}]]}],["$","div","Written in English, for British readers",{"className":"mk-card","children":[["$","h3",null,{"children":"Written in English, for British readers"}],["$","p",null,{"children":"Pages and ads are written in British English and reviewed for the way your customers phrase things, not translated from a template."}]]}]]}]]}]
+40:["$","section",null,{"className":"mk-section","children":["$","div",null,{"className":"container mk-hours-wrap","children":[["$","div",null,{"children":[["$","span",null,{"className":"section-label","children":"Time zones"}],["$","h2",null,{"children":"How the hours actually work"}],["$","ul",null,{"className":"mk-hours","children":[["$","li","India is on IST (UTC+5:30) all year — we don't change clocks.",{"children":"India is on IST (UTC+5:30) all year — we don't change clocks."}],["$","li","In British Summer Time we're 4½ hours ahead of you; in winter, 5½ hours.",{"children":"In British Summer Time we're 4½ hours ahead of you; in winter, 5½ hours."}],["$","li","That puts your 9am–1:30pm inside our normal working day, most of the year. Calls are usually easiest in your morning.",{"children":"That puts your 9am–1:30pm inside our normal working day, most of the year. Calls are usually easiest in your morning."}],["$","li","Anything you send in your afternoon is normally answered by the time you start the next day.",{"children":"Anything you send in your afternoon is normally answered by the time you start the next day."}],["$","li","For anything urgent, there's WhatsApp and email — not a ticket queue.",{"children":"For anything urgent, there's WhatsApp and email — not a ticket queue."}]]}]]}],["$","div",null,{"className":"mk-steps","children":[["$","span",null,{"className":"section-label","children":"How we start"}],[["$","div","01",{"className":"mk-step","children":[["$","span",null,{"className":"mk-step__n","children":"01"}],["$","div",null,{"children":[["$","h3",null,{"children":"A call in your morning"}],["$","p",null,{"children":"Thirty minutes on what you sell, who buys it, and what you've already tried. No pitch deck."}]]}]]}],["$","div","02",{"className":"mk-step","children":[["$","span",null,{"className":"mk-step__n","children":"02"}],["$","div",null,{"children":[["$","h3",null,{"children":"We look before we quote"}],["$","p",null,{"children":"We check your site, tracking, Search Console and ads if you have them, and tell you what we'd do first and what we'd leave alone."}]]}]]}],["$","div","03",{"className":"mk-step","children":[["$","span",null,{"className":"mk-step__n","children":"03"}],["$","div",null,{"children":[["$","h3",null,{"children":"A scoped start"}],["$","p",null,{"children":"A fixed first piece of work with a clear deliverable, so you can judge us on output rather than promises."}]]}]]}],["$","div","04",{"className":"mk-step","children":[["$","span",null,{"className":"mk-step__n","children":"04"}],["$","div",null,{"children":[["$","h3",null,{"children":"Monthly, with the numbers"}],["$","p",null,{"children":"Reporting that shows leads and where they came from, not a screenshot of rankings."}]]}]]}]]]}]]}]}]
+41:["$","section",null,{"className":"mk-section mk-section--alt","children":["$","div",null,{"className":"container mk-narrow","children":[["$","span",null,{"className":"section-label","children":"Fair questions"}],["$","h2",null,{"children":"The things buyers abroad actually ask"}],[["$","details","What about UK GDPR?",{"className":"mk-q","children":[["$","summary",null,{"children":"What about UK GDPR?"}],["$","p",null,{"children":"Personal data you share stays covered by UK GDPR, and India is not on the UK's list of countries with adequacy. In practice that means a written agreement and appropriate safeguards, such as the UK's International Data Transfer Agreement or the addendum to the EU clauses. We'll sign a data processing agreement if your policy requires one, and we prefer to be added as a user to your tools rather than receive exports of customer data. This is what we do in practice, not legal advice — check it against your own DPO or solicitor."}]]}],["$","details","How do we know the work is real?",{"className":"mk-q","children":[["$","summary",null,{"children":"How do we know the work is real?"}],["$","p",null,{"children":"We haven't published UK case studies, and we won't borrow someone else's. What we can show you are live client sites you can open yourself, the accounts we'd be working in, and references you can speak to. Start with a small, scoped piece of work before a retainer if you'd rather see the work than read about it."}]]}],["$","details","Who actually does the work?",{"className":"mk-q","children":[["$","summary",null,{"children":"Who actually does the work?"}],["$","p",null,{"children":"Our own team in Delhi. We don't resell your project to another agency, and you'll know who is on your account and can talk to them directly."}]]}],["$","details","What if the time difference becomes a problem?",{"className":"mk-q","children":[["$","summary",null,{"children":"What if the time difference becomes a problem?"}],["$","p",null,{"children":"It usually shows up as slow approvals rather than slow work. We keep a standing weekly call in your morning, send written updates you can read before your day starts, and make decisions asynchronously where we can, so work doesn't wait a day for a yes."}]]}],["$","details","What about VAT and invoicing?",{"className":"mk-q","children":[["$","summary",null,{"children":"What about VAT and invoicing?"}],["$","p",null,{"children":"We invoice from India. How VAT applies to services bought from outside the UK depends on your registration and the reverse-charge rules, so confirm the treatment with your accountant before you sign. We'll put the currency, payment method and schedule in the agreement."}]]}]]]}]}]
+48:T4c9,
+        .cpromo { padding: clamp(40px, 6vw, 64px) 0; border-top: 1px solid var(--color-border); background: var(--color-bg); }
+        .cpromo__title { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; margin: 0.75rem 0 1.5rem; text-wrap: balance; }
+        .cpromo__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+        .cpromo__card { display: flex; flex-direction: column; gap: 0.4rem; padding: 1.25rem 1.35rem; border-radius: 16px; border: 1px solid var(--color-border); background: var(--color-bg-card); color: var(--color-text-primary); text-decoration: none; transition: border-color 0.2s, transform 0.2s; }
+        .cpromo__card:hover, .cpromo__card:focus-visible { border-color: #2563EB; transform: translateY(-2px); }
+        .cpromo__icon { font-size: 1.5rem; }
+        .cpromo__name { font-weight: 700; font-size: 1.02rem; }
+        .cpromo__desc { color: var(--color-text-secondary); font-size: 0.9rem; line-height: 1.6; }
+        .cpromo__go { color: #2563EB; font-weight: 600; font-size: 0.85rem; margin-top: 0.2rem; }
+        @media (prefers-reduced-motion: reduce) { .cpromo__card { transition: none; } .cpromo__card:hover { transform: none; } }
+      42:["$","section",null,{"className":"cpromo","children":[["$","div",null,{"className":"container","children":[["$","span",null,{"className":"section-label","children":"Free Calculators"}],["$","h2",null,{"className":"cpromo__title","children":"Work out the numbers first"}],["$","div",null,{"className":"cpromo__grid","children":[["$","$L35","/tools/marketing-roi-calculator/",{"href":"/tools/marketing-roi-calculator/","className":"cpromo__card","children":[["$","span",null,{"className":"cpromo__icon","aria-hidden":"true","children":"💹"}],["$","span",null,{"className":"cpromo__name","children":"Marketing ROI Calculator"}],["$","span",null,{"className":"cpromo__desc","children":"See the return, cost per customer and payback on a marketing budget, agency fees included."}],["$","span",null,{"className":"cpromo__go","children":"Open the calculator →"}]]}],["$","$L35","/tools/seo-roi-calculator/",{"href":"/tools/seo-roi-calculator/","className":"cpromo__card","children":[["$","span",null,{"className":"cpromo__icon","aria-hidden":"true","children":"📈"}],["$","span",null,{"className":"cpromo__name","children":"SEO ROI Calculator"}],["$","span",null,{"className":"cpromo__desc","children":"Estimate the leads, customers and revenue organic search could bring in."}],["$","span",null,{"className":"cpromo__go","children":"Open the calculator →"}]]}]]}]]}],["$","style",null,{"children":"$48"}]]}]
+43:["$","section",null,{"className":"mk-section","children":["$","div",null,{"className":"container mk-narrow","children":[["$","span",null,{"className":"section-label","children":"FAQs"}],["$","h2",null,{"children":["Working with us from ","the UK"]}],[["$","details","Do you have an office in the UK?",{"className":"mk-q","children":[["$","summary",null,{"children":"Do you have an office in the UK?"}],["$","p",null,{"children":"No. We're in East Delhi, India, and work with UK clients remotely. If a supplier tells you they have a London office when the work happens elsewhere, ask who sits in it."}]]}],["$","details","How much does it cost?",{"className":"mk-q","children":[["$","summary",null,{"children":"How much does it cost?"}],["$","p",null,{"children":"Our plans start at ₹25,000/month, with Growth at ₹55,000 and Scale at ₹1,20,000, and lower rates when billed annually. Websites are quoted per project. Ad spend goes to Google or Meta separately. See the pricing page for what each plan includes."}]]}],["$","details","Can you work with our existing developer or in-house marketer?",{"className":"mk-q","children":[["$","summary",null,{"children":"Can you work with our existing developer or in-house marketer?"}],["$","p",null,{"children":"Yes, and it often works well: we handle search, ads and tracking while your team owns the product and the brand. We'll agree who changes what so two people aren't editing the same thing."}]]}],["$","details","Will my site be written in British English?",{"className":"mk-q","children":[["$","summary",null,{"children":"Will my site be written in British English?"}],["$","p",null,{"children":"Yes. Spelling, currency, dates and phrasing follow UK conventions, and we'll use your own terminology where you have it."}]]}],["$","details","What happens if we want to stop?",{"className":"mk-q","children":[["$","summary",null,{"children":"What happens if we want to stop?"}],["$","p",null,{"children":"Monthly plans are month to month, with no lock-in. Your accounts, site and data are already in your name, so stopping is an email rather than an extraction project."}]]}]],["$","div",null,{"className":"mk-links","children":[["$","$L35","/guides/outsource-digital-marketing-to-india/",{"href":"/guides/outsource-digital-marketing-to-india/","className":"mk-link","children":["How to outsource digital marketing to India"," →"]}],["$","$L35","/free-website-audit/",{"href":"/free-website-audit/","className":"mk-link","children":["Check your site with the free website audit"," →"]}],["$","$L35","/tools/marketing-roi-calculator/",{"href":"/tools/marketing-roi-calculator/","className":"mk-link","children":["See whether the budget pays for itself"," →"]}],["$","$L35","/pricing/",{"href":"/pricing/","className":"mk-link","children":["Our pricing"," →"]}]]}]]}]}]
+44:["$","$L49",null,{}]
+2f:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+33:[["$","title","0",{"children":"Digital Marketing Agency for UK Businesses (Based in India) | TechGeekStudio"}],["$","meta","1",{"name":"description","content":"A Delhi-based SEO, Google Ads and web team working with UK businesses remotely. Honest about what offshore does and doesn't solve, how the hours overlap, UK GDPR and who owns your accounts."}],["$","meta","2",{"name":"author","content":"TechGeekStudio"}],["$","meta","3",{"name":"keywords","content":"digital marketing agency for uk businesses, outsource seo to india, indian seo agency uk, offshore digital marketing uk, white label seo india uk"}],["$","meta","4",{"name":"creator","content":"TechGeekStudio"}],["$","meta","5",{"name":"robots","content":"index, follow"}],["$","meta","6",{"name":"googlebot","content":"index, follow"}],["$","link","7",{"rel":"canonical","href":"https://techgeekstudio.com/uk/"}],["$","link","8",{"rel":"alternate","hrefLang":"en-GB","href":"https://techgeekstudio.com/uk/"}],["$","link","9",{"rel":"alternate","hrefLang":"en-AU","href":"https://techgeekstudio.com/australia/"}],["$","link","10",{"rel":"alternate","hrefLang":"en-AE","href":"https://techgeekstudio.com/uae/"}],["$","link","11",{"rel":"alternate","hrefLang":"x-default","href":"https://techgeekstudio.com/"}],["$","meta","12",{"property":"og:title","content":"Digital Marketing Agency for UK Businesses (Based in India) | TechGeekStudio"}],["$","meta","13",{"property":"og:description","content":"A Delhi-based SEO, Google Ads and web team working with UK businesses remotely. Honest about what offshore does and doesn't solve, how the hours overlap, UK GDPR and who owns your accounts."}],["$","meta","14",{"property":"og:url","content":"https://techgeekstudio.com/uk/"}],["$","meta","15",{"property":"og:locale","content":"en_GB"}],["$","meta","16",{"property":"og:image","content":"https://techgeekstudio.com/og/market-uk.png"}],["$","meta","17",{"property":"og:image:width","content":"1200"}],["$","meta","18",{"property":"og:image:height","content":"630"}],["$","meta","19",{"property":"og:image:alt","content":"Digital Marketing Agency for UK Businesses (Based in India)"}],["$","meta","20",{"property":"og:type","content":"website"}],["$","meta","21",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","22",{"name":"twitter:title","content":"Digital Marketing Agency for UK Businesses (Based in India) | TechGeekStudio"}],["$","meta","23",{"name":"twitter:description","content":"A Delhi-based SEO, Google Ads and web team working with UK businesses remotely. Honest about what offshore does and doesn't solve, how the hours overlap, UK GDPR and who owns your accounts."}],["$","meta","24",{"name":"twitter:image","content":"https://techgeekstudio.com/og/market-uk.png"}],["$","link","25",{"rel":"icon","href":"/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","link","26",{"rel":"icon","href":"/favicon.svg","type":"image/svg+xml"}],["$","link","27",{"rel":"icon","href":"/favicon-32x32.png","type":"image/png","sizes":"32x32"}],["$","link","28",{"rel":"icon","href":"/favicon-16x16.png","type":"image/png","sizes":"16x16"}],["$","link","29",{"rel":"icon","href":"/favicon.ico","type":"image/x-icon"}],["$","link","30",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png","sizes":"180x180"}],["$","link","31",{"rel":"icon","href":"/favicon-192x192.png","sizes":"192x192"}],["$","$L4a","32",{}]]
+47:null

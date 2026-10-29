@@ -1,0 +1,346 @@
+1:"$Sreact.fragment"
+f:"/_next/static/chunks/27e2u1-8g6zqk.js"
+10:"/_next/static/chunks/2b_pyui685_v_.js"
+11:"/_next/static/chunks/1cd5iye1yir9o.js"
+12:I[68027,["$f","$10","$11"],"default",1]
+:HL["/_next/static/chunks/30sz5mu6j0eq_.css","style"]
+:HL["/_next/static/media/Inter-s.p.0gsaq8ukbf34m.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/JetBrainsMono-s.p.2rmhnsrc80fag.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSans-s.p.1nsast9qgxif8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSansItalic-s.p.3ay2isny9j-bi.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/Syne-s.p.0q5yk5_7q8isg.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2:Ta03,{"@context":"https://schema.org","@graph":[{"@type":["Organization","LocalBusiness","ProfessionalService"],"@id":"https://techgeekstudio.com/#organization","name":"TechGeekStudio","url":"https://techgeekstudio.com","logo":{"@type":"ImageObject","url":"https://techgeekstudio.com/favicon-192x192.png","width":192,"height":192},"image":"https://techgeekstudio.com/og/home.png","description":"Delhi-based digital marketing agency specialising in SEO, Google Ads, social media, conversion-focused websites and AI automation for businesses in India, the US, the UK, the Middle East and Australia.","telephone":"+919354223369","email":"hello@techgeekstudio.com","address":{"@type":"PostalAddress","streetAddress":"E-23, Harijan Basti","addressLocality":"Delhi","addressRegion":"Delhi","postalCode":"110096","addressCountry":"IN"},"geo":{"@type":"GeoCoordinates","latitude":28.6063,"longitude":77.3152},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"19:00"}],"priceRange":"₹₹","currenciesAccepted":"INR","paymentAccepted":"Cash, Credit Card, UPI, Bank Transfer","areaServed":["India","United States","United Kingdom","United Arab Emirates","Saudi Arabia","Australia"],"knowsAbout":["Search engine optimization","Local SEO","Google Ads","Pay-per-click advertising","Social media marketing","Content marketing","Email marketing","WhatsApp marketing","Conversion rate optimization","Lead generation","Web design","Shopify development","AI automation","AI agents","CRM development","Mobile app development"],"serviceType":["SEO Services","PPC Advertising","Social Media Marketing","Web Design","AI Automation","Content Marketing","Graphic Design","Mobile App Development","CRM Development"],"founder":{"@type":"Person","name":"Amit Ray","jobTitle":"Founder & CEO"},"sameAs":["https://www.linkedin.com/company/techgeekstudio","https://www.instagram.com/techgeekstudio","https://twitter.com/techgeekstudio","https://www.facebook.com/profile.php?id=61591901880669","https://in.pinterest.com/techgeekstudio/"]},{"@type":"WebSite","@id":"https://techgeekstudio.com/#website","url":"https://techgeekstudio.com","name":"TechGeekStudio","description":"India's AI-Powered Digital Marketing Agency","publisher":{"@id":"https://techgeekstudio.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://techgeekstudio.com/blog?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}9:X
+c:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$Ld","p":false,"v":null}}]]
+a:[["children",{"s":"lead-generation","h":512,"d":{"r":"$Lb","p":false,"v":"$9"},"c":"$Qc"}]]
+7:[["children",{"s":"services","h":512,"d":{"r":"$L8","p":false,"v":"$9"},"c":"$Qa"}]]
+0:{"P":null,"c":["","services","lead-generation",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/27e2u1-8g6zqk.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/2b_pyui685_v_.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/1cd5iye1yir9o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"kIn5da_variable p5xfBG_variable _6jmlyq_variable SUfubq_variable","children":[["$","head",null,{"children":[["$","meta",null,{"name":"theme-color","content":"#F8F9FA"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"children":[["$","a",null,{"href":"#main-content","className":"skip-nav","children":"Skip to main content"}],"$L3","$L4","$L5","$L6"]}]]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":"$Le","p":false,"v":null}},"m":"$undefined","G":["$12",["$L13"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"mifCgTJLuS64tUfUnybv5"}
+14:I[83642,["$f","$10","$11"],"AuthProvider"]
+15:I[65898,["$f","$10","$11"],"default"]
+16:I[57201,["$f","$10","$11"],"default"]
+17:I[14434,["$f","$10","$11"],"default"]
+18:I[7988,["$f","$10","$11"],"default"]
+19:I[39756,["$f","$10","$11"],"default"]
+1a:"/_next/static/chunks/06wsb2315vvly.js"
+1b:I[98168,["$f","$10","$11","$1a"],"default"]
+1c:I[37457,["$f","$10","$11"],"default"]
+28:I[79520,["$f","$10","$11"],""]
+29:"/_next/static/chunks/1mjz6_o_2xzg2.js"
+2a:"/_next/static/chunks/1wlse_8fzxjph.js"
+2b:"/_next/static/chunks/09rnzkug_ldo2.js"
+2c:I[28046,["$f","$10","$11","$29","$2a","$2b"],"default"]
+32:"ViewportBoundary"
+33:I[97367,["$f","$10","$11"],"$32"]
+35:"MetadataBoundary"
+36:I[97367,["$f","$10","$11"],"$35"]
+37:"$Sreact.suspense"
+1d:T2126,
+        @keyframes floatUp {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-18px); }
+        }
+        @keyframes glowPulse {
+          0%, 100% { text-shadow: 0 0 20px #2563EB, 0 0 40px #2563EB, 0 0 80px #2563EB33; }
+          50% { text-shadow: 0 0 40px #4338CA, 0 0 80px #4338CA, 0 0 120px #4338CA55; }
+        }
+        @keyframes scanLine {
+          0% { top: -2px; }
+          100% { top: 100%; }
+        }
+        @keyframes fadeInUp {
+          from { opacity: 0; transform: translateY(30px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes borderGlow {
+          0%, 100% { border-color: #2563EB44; box-shadow: 0 0 12px #2563EB22; }
+          50% { border-color: #4338CA66; box-shadow: 0 0 20px #4338CA33; }
+        }
+        @keyframes spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+        @keyframes counterSpin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(-360deg); }
+        }
+        @keyframes particleFloat {
+          0% { opacity: 0; transform: translateY(0) scale(0); }
+          20% { opacity: 1; transform: translateY(-20px) scale(1); }
+          80% { opacity: 1; }
+          100% { opacity: 0; transform: translateY(-80px) scale(0.5); }
+        }
+
+        .not-found-wrap {
+          min-height: 100vh;
+          background: #F8F9FA;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding: 2rem 1.5rem;
+          position: relative;
+          overflow: hidden;
+          font-family: system-ui, -apple-system, sans-serif;
+        }
+        .not-found-wrap::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background:
+            radial-gradient(ellipse 60% 40% at 30% 20%, #4338CA18 0%, transparent 60%),
+            radial-gradient(ellipse 50% 35% at 75% 75%, #7C3AED14 0%, transparent 55%),
+            radial-gradient(ellipse 40% 30% at 60% 10%, #2563EB10 0%, transparent 50%);
+          pointer-events: none;
+        }
+        .grid-bg {
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(#2563EB08 1px, transparent 1px),
+            linear-gradient(90deg, #2563EB08 1px, transparent 1px);
+          background-size: 60px 60px;
+          pointer-events: none;
+        }
+        .four-o-four {
+          font-size: clamp(7rem, 22vw, 16rem);
+          font-weight: 700;
+          line-height: 1;
+          letter-spacing: -0.04em;
+          color: transparent;
+          -webkit-text-stroke: 2px #2563EB;
+          animation: floatUp 4s ease-in-out infinite, glowPulse 3s ease-in-out infinite;
+          position: relative;
+          user-select: none;
+        }
+        .four-o-four::after {
+          content: '404';
+          position: absolute;
+          inset: 0;
+          color: #2563EB;
+          opacity: 0.05;
+          filter: blur(12px);
+          transform: scale(1.02);
+        }
+        .scanner-box {
+          position: relative;
+          display: inline-block;
+          overflow: hidden;
+        }
+        .scan-line {
+          position: absolute;
+          left: 0;
+          right: 0;
+          height: 2px;
+          background: linear-gradient(90deg, transparent, #2563EB, transparent);
+          animation: scanLine 2.5s linear infinite;
+          pointer-events: none;
+        }
+        .orbit-ring {
+          position: absolute;
+          border-radius: 50%;
+          border: 1px solid #4338CA33;
+          pointer-events: none;
+        }
+        .orbit-ring-1 {
+          width: 400px; height: 400px;
+          top: 50%; left: 50%;
+          margin-top: -200px; margin-left: -200px;
+          animation: spin 20s linear infinite;
+        }
+        .orbit-ring-2 {
+          width: 600px; height: 600px;
+          top: 50%; left: 50%;
+          margin-top: -300px; margin-left: -300px;
+          border-color: #7C3AED18;
+          animation: counterSpin 30s linear infinite;
+        }
+        .orbit-dot {
+          position: absolute;
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          top: -3px;
+          left: 50%;
+          margin-left: -3px;
+          box-shadow: 0 0 8px #2563EB;
+        }
+        .content-block {
+          text-align: center;
+          z-index: 10;
+          animation: fadeInUp 0.7s ease-out both;
+        }
+        .badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: #2563EB15;
+          border: 1px solid #2563EB40;
+          border-radius: 50px;
+          padding: 6px 16px;
+          font-size: 0.78rem;
+          color: #2563EB;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          margin-bottom: 1.5rem;
+        }
+        .badge-dot {
+          width: 6px; height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          display: inline-block;
+          box-shadow: 0 0 6px #2563EB;
+        }
+        .headline {
+          font-size: clamp(1.5rem, 4vw, 2.25rem);
+          font-weight: 700;
+          color: #fff;
+          margin: 1rem 0 0.75rem;
+          line-height: 1.2;
+          animation: fadeInUp 0.7s ease-out 0.1s both;
+        }
+        .sub {
+          color: #6b7280;
+          font-size: 1rem;
+          max-width: 480px;
+          margin: 0 auto 2.5rem;
+          line-height: 1.6;
+          animation: fadeInUp 0.7s ease-out 0.2s both;
+        }
+        .cta-row {
+          display: flex;
+          gap: 1rem;
+          justify-content: center;
+          flex-wrap: wrap;
+          margin-bottom: 3rem;
+          animation: fadeInUp 0.7s ease-out 0.3s both;
+        }
+        .btn-primary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: linear-gradient(135deg, #2563EB, #00cc7a);
+          color: #F8F9FA;
+          font-weight: 700;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          text-decoration: none;
+          transition: transform 0.2s, box-shadow 0.2s;
+          box-shadow: 0 4px 20px #2563EB44;
+        }
+        .btn-primary:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 30px #2563EB66;
+        }
+        .btn-secondary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: transparent;
+          color: #e5e7eb;
+          font-weight: 600;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          border: 1px solid #374151;
+          text-decoration: none;
+          transition: border-color 0.2s, color 0.2s, transform 0.2s;
+        }
+        .btn-secondary:hover {
+          border-color: #4338CA88;
+          color: #c084fc;
+          transform: translateY(-2px);
+        }
+        .quick-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 0.75rem;
+          max-width: 560px;
+          width: 100%;
+          margin: 0 auto;
+          animation: fadeInUp 0.7s ease-out 0.4s both;
+        }
+        @media (max-width: 480px) {
+          .quick-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        .quick-card {
+          background: #F1F5F9;
+          border: 1px solid #1f2937;
+          border-radius: 12px;
+          padding: 14px 12px;
+          text-decoration: none;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 4px;
+          transition: border-color 0.25s, transform 0.2s, background 0.25s;
+          text-align: center;
+        }
+        .quick-card:hover {
+          border-color: #2563EB55;
+          background: #2563EB08;
+          transform: translateY(-3px);
+          animation: borderGlow 2s ease-in-out infinite;
+        }
+        .quick-icon {
+          font-size: 1.4rem;
+          line-height: 1;
+          margin-bottom: 2px;
+        }
+        .quick-label {
+          font-size: 0.85rem;
+          font-weight: 600;
+          color: #e5e7eb;
+        }
+        .quick-desc {
+          font-size: 0.7rem;
+          color: #4b5563;
+        }
+        .error-code {
+          margin-top: 3rem;
+          font-family: monospace;
+          font-size: 0.72rem;
+          color: #1f2937;
+          animation: fadeInUp 0.7s ease-out 0.5s both;
+        }
+      3:["$","$L14",null,{"children":["$","$L15",null,{"children":[["$","$L16",null,{}],["$","$L17",null,{}],["$","$L18",null,{}],["$","main",null,{"id":"main-content","children":["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1b",null,{"children":["$","$L1c",null,{}]}],"templateStyles":[],"templateScripts":[["$","script","script-0",{"src":"/_next/static/chunks/06wsb2315vvly.js","async":true,"nonce":"$undefined"}]],"notFound":[[["$","style",null,{"children":"$1d"}],"$L1e"],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],"$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27"]}]}]
+4:["$","$L28",null,{"id":"ga4-gtm","strategy":"lazyOnload","src":"https://www.googletagmanager.com/gtag/js?id=G-2EWTKRB03K"}]
+5:["$","$L28",null,{"id":"ga4-config","strategy":"afterInteractive","children":"\n          window.dataLayer = window.dataLayer || [];\n          function gtag(){dataLayer.push(arguments);}\n          gtag('js', new Date());\n          gtag('config', 'G-2EWTKRB03K', { page_path: window.location.pathname });\n        "}]
+6:["","","","",["$","$L28",null,{"id":"ms-clarity","strategy":"lazyOnload","children":"\n          (function(c,l,a,r,i,t,y){\n            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};\n            t=l.createElement(r);t.async=1;t.src=\"https://www.clarity.ms/tag/\"+i;\n            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);\n          })(window, document, \"clarity\", \"script\", \"xm6bumnalq\");\n        "}]]
+8:["$","$1","c",{"children":[null,["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1c",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+b:["$","$1","c",{"children":[null,["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1c",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+d:["$","$1","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"name\":\"Lead Generation Services\",\"serviceType\":\"Lead generation\",\"description\":\"Multi-channel lead generation for businesses: paid search and social campaigns, SEO for buying-intent searches, conversion-focused landing pages, lead qualification, automated follow-up and channel-level reporting.\",\"url\":\"https://techgeekstudio.com/services/lead-generation\",\"provider\":{\"@type\":\"Organization\",\"@id\":\"https://techgeekstudio.com/#organization\",\"name\":\"TechGeekStudio\"},\"areaServed\":[{\"@type\":\"Country\",\"name\":\"India\"},{\"@type\":\"Country\",\"name\":\"United States\"},{\"@type\":\"Country\",\"name\":\"United Kingdom\"},{\"@type\":\"Country\",\"name\":\"United Arab Emirates\"},{\"@type\":\"Country\",\"name\":\"Australia\"}],\"offers\":{\"@type\":\"Offer\",\"price\":\"25000\",\"priceCurrency\":\"INR\",\"availability\":\"https://schema.org/InStock\"}}"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://techgeekstudio.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Services\",\"item\":\"https://techgeekstudio.com/services\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Lead Generation\",\"item\":\"https://techgeekstudio.com/services/lead-generation\"}]}"}}],["$","$L2c",null,{"hideSchemas":true,"slug":"lead-generation","color":"#4338CA","badge":"Lead Generation","title":"More Enquiries.","titleHighlight":"Traced Back to Their Source.","subtitle":"We run the channels that bring buyers to you, qualify every enquiry, follow up fast, and show you which channel produced each lead, so you spend more where it works and less where it doesn't.","heroStats":[{"value":"Channels","label":"Search, Ads & Social"},{"value":"Qualify","label":"Every Enquiry"},{"value":"Track","label":"Leads by Source"}],"services":[{"title":"Lead Generation Strategy","desc":"We work out what a customer is worth to you, what you can afford per qualified lead, and which channels your buyers actually use, before any money is spent."},{"title":"Google Ads Lead Campaigns","desc":"Search campaigns built around buying-intent keywords, with negative keywords, call tracking and conversion tracking set up before launch."},{"title":"Meta & LinkedIn Lead Ads","desc":"Facebook, Instagram and LinkedIn campaigns with instant forms or landing pages, audience testing and creative refreshed before it goes stale."},{"title":"SEO for Buying-Intent Searches","desc":"Service, location and comparison pages that rank for the searches people make when they're ready to hire, not just to learn."},{"title":"Landing Pages That Convert","desc":"One page per offer, with a clear promise, proof you can show, and a short form. Built fast enough that paid clicks aren't wasted."},{"title":"Lead Qualification","desc":"Two-step forms and qualifying questions that capture budget, timeline and goal, so your team knows who to call first."},{"title":"Speed-to-Lead Automation","desc":"Instant email and WhatsApp replies, reminders for your team and nurture sequences for leads who aren't ready yet."},{"title":"CRM Pipeline & Attribution","desc":"Every lead stored with its source, campaign and landing page, then followed through meeting, proposal and won or lost, with revenue by channel."}],"process":[{"step":"01","title":"Audit & Numbers","desc":"Review your current tracking, website and campaigns, and agree a target cost per qualified lead from your own margins."},{"step":"02","title":"Offer & Landing Pages","desc":"Sharpen the offer for each service and build landing pages and forms that qualify as they capture."},{"step":"03","title":"Launch Channels","desc":"Start with the one or two channels most likely to work for your market, with conversion tracking verified first."},{"step":"04","title":"Qualify & Follow Up","desc":"Route leads to your team instantly, score them, and nurture the ones who aren't ready to buy yet."},{"step":"05","title":"Report & Reallocate","desc":"Monthly reporting on leads, qualified leads, meetings and sales by channel, and budget moved to what's working."}],"faq":[],"longForm":[{"heading":"Lead Generation Is a System, Not a Channel","body":["Most businesses that say lead generation doesn't work have tried one piece of it in isolation: an ad campaign sending traffic to a home page, an SEO retainer with no landing pages, or a stream of enquiries nobody calls back for two days. Each piece can look fine on its own report while the business still gets too few customers.","We treat lead generation as one connected system. Channels bring the right people in. Landing pages and forms turn them into enquiries and tell you how serious they are. Follow-up turns enquiries into conversations. Tracking tells you which channel produced each customer, so next month's budget goes where it earned its keep. When one part is weak, the whole system underperforms, which is why we look at all of it."]},{"heading":"Start From What a Customer Is Worth","body":["Before choosing channels, we work out the numbers that decide whether lead generation can be profitable for you: your average sale value, how many qualified leads it takes to win one customer, and how much you're comfortable spending to win that customer. From those three figures you get an affordable cost per qualified lead, and a monthly budget that comes from your economics rather than a guess.","This matters because a lead that looks cheap can be expensive. Ten low-quality enquiries that never convert cost more than two good ones that do. Setting the target around qualified leads and sales, not raw form fills, keeps every decision after that honest."]},{"heading":"Choosing the Right Channels for Your Market","body":["Different buyers search in different places. People who need a plumber, a clinic or a lawyer today search on Google, often on their phone, so search ads and local SEO come first. Buyers of considered purchases such as property, education or home interiors research over weeks, so a mix of search, Meta retargeting and nurture works better. B2B buyers are reachable on LinkedIn and through search for specific problems and comparisons.","We usually start with one or two channels and do them properly rather than spreading a small budget across five. Once tracking shows which channel produces qualified leads at a sustainable cost, we scale that channel and test the next one."]},{"heading":"Landing Pages and Forms That Qualify","body":["Sending paid traffic to a general home page is one of the most common ways lead budgets get wasted. Visitors who clicked an ad about one service should land on a page about exactly that service, with the promise from the ad repeated, the next step obvious, and a form short enough to finish on a phone.","We use two-step forms where the first step asks only for the essentials, then a second step collects business name, website, goal, budget and timeline. People who complete step two tell you they're serious; people who only complete step one still become a lead you can follow up. Either way, your team sees who to call first."]},{"heading":"Speed-to-Lead: The Part Most Businesses Skip","body":["An enquiry is at its warmest in the first few minutes after someone submits it. Every hour it waits, the buyer has more time to contact a competitor or lose interest. Many businesses pay for good leads and then lose them to slow, inconsistent follow-up.","We set up an instant acknowledgement by email or WhatsApp, an alert to the right person on your team, and reminders if nobody responds. Leads who aren't ready to buy get a short nurture sequence that keeps you in mind without spamming them. Every message sent on your behalf follows your approval rules, so nothing goes out in your name that you haven't agreed to."]},{"heading":"Knowing Which Channel Produced Each Customer","body":["Platform dashboards each claim credit for the same sale, and none of them know which leads your team actually closed. Without your own attribution you can't tell whether Google, Meta or organic search is paying for itself.","We record the source, campaign, landing page and first page visited for every lead, then follow it through your pipeline: contacted, qualified, meeting booked, proposal sent, and won or lost, with the deal value. Monthly reporting shows leads, qualified leads, meetings and revenue for each channel, which is the information you need to move budget with confidence."]},{"heading":"Lead Generation for Businesses in India and Abroad","body":["We're based in Delhi and work with businesses across India, and remotely with clients in the United States, the United Kingdom, the Middle East and Australia. The fundamentals don't change by country, but the details do: search behaviour, ad costs, the platforms people prefer, privacy expectations and the tone that builds trust.","For Indian markets we lean on search, WhatsApp follow-up and local SEO. For overseas buyers we pay closer attention to consent, email-based nurture and proof that a business outside their country can deliver. Either way, the campaigns are built around your customers, not a template."]},{"heading":"What We Need From You","body":["Lead generation works best as a partnership. We need access to your ad accounts, analytics and website, which stay owned by you. We need to understand your offer, your best customers and what makes a lead qualified. And we need someone on your side who follows up leads quickly and tells us which ones turned into business.","That last part is the most valuable. When we know which leads became customers, we can optimise campaigns for sales rather than form fills, and the quality of what you receive improves month after month."]}]}],"$L2d"],["$L2e","$L2f","$L30"],"$L31"]}]
+e:["$","$1","h",{"children":[null,["$","$L33",null,{"children":"$L34"}],["$","$L36",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$37",null,{"name":"Next.Metadata","children":"$L38"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+13:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+39:I[22016,["$f","$10","$11"],""]
+3a:I[95051,["$f","$10","$11"],"default"]
+3b:I[87392,["$f","$10","$11"],"default"]
+3c:I[2247,["$f","$10","$11"],"default"]
+3d:I[32754,["$f","$10","$11"],"default"]
+3e:I[64925,["$f","$10","$11"],"default"]
+3f:I[53202,["$f","$10","$11"],"default"]
+40:I[89283,["$f","$10","$11"],"default"]
+41:I[4345,["$f","$10","$11"],"default"]
+42:I[46420,["$f","$10","$11"],"default"]
+43:I[29748,["$f","$10","$11","$29","$2a","$2b"],"default"]
+44:I[97367,["$f","$10","$11"],"OutletBoundary"]
+9:C
+1e:["$","div",null,{"className":"not-found-wrap","children":[["$","div",null,{"className":"grid-bg"}],["$","div",null,{"className":"orbit-ring orbit-ring-1","children":["$","div",null,{"className":"orbit-dot"}]}],["$","div",null,{"className":"orbit-ring orbit-ring-2"}],["$","div",null,{"className":"content-block","children":[["$","div",null,{"className":"badge","children":[["$","span",null,{"className":"badge-dot"}],"Error 404"]}],["$","div",null,{"className":"scanner-box","children":[["$","div",null,{"className":"scan-line"}],["$","div",null,{"className":"four-o-four","aria-hidden":"true","children":"404"}]]}],["$","h1",null,{"className":"headline","children":["Lost in the"," ",["$","span",null,{"style":{"color":"#2563EB"},"children":"Digital Space?"}]]}],["$","p",null,{"className":"sub","children":"The page you're looking for doesn't exist or may have been moved. Let us guide you back to something useful."}],["$","div",null,{"className":"cta-row","children":[["$","$L39",null,{"href":"/","className":"btn-primary","children":"⌂ Go Home"}],["$","$L39",null,{"href":"/contact/","className":"btn-secondary","children":"✉ Contact Us"}]]}],["$","nav",null,{"aria-label":"Quick navigation","children":["$","div",null,{"className":"quick-grid","children":[["$","$L39","/",{"href":"/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⌂"}],["$","span",null,{"className":"quick-label","children":"Home"}],["$","span",null,{"className":"quick-desc","children":"Back to start"}]]}],["$","$L39","/services/",{"href":"/services/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⚡"}],["$","span",null,{"className":"quick-label","children":"Services"}],["$","span",null,{"className":"quick-desc","children":"What we do"}]]}],["$","$L39","/blog/",{"href":"/blog/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✍"}],["$","span",null,{"className":"quick-label","children":"Blog"}],["$","span",null,{"className":"quick-desc","children":"Expert insights"}]]}],["$","$L39","/portfolio/",{"href":"/portfolio/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◈"}],["$","span",null,{"className":"quick-label","children":"Portfolio"}],["$","span",null,{"className":"quick-desc","children":"Our work"}]]}],["$","$L39","/about/",{"href":"/about/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◎"}],["$","span",null,{"className":"quick-label","children":"About"}],["$","span",null,{"className":"quick-desc","children":"Our story"}]]}],["$","$L39","/contact/",{"href":"/contact/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✉"}],["$","span",null,{"className":"quick-label","children":"Contact"}],["$","span",null,{"className":"quick-desc","children":"Get in touch"}]]}]]}]}],["$","p",null,{"className":"error-code","children":"TechGeekStudio · HTTP 404 · Page not found"}]]}]]}]
+46:I[27201,["$f","$10","$11"],"IconMark"]
+1f:["$","$L3a",null,{}]
+20:["$","$L3b",null,{}]
+21:["$","$L3c",null,{}]
+22:["$","$L3d",null,{}]
+23:["$","$L3e",null,{}]
+24:["$","$L3f",null,{}]
+25:["$","$L40",null,{}]
+26:["$","$L41",null,{}]
+27:["$","$L42",null,{}]
+2d:["$","$L43",null,{"pageSlug":"services/lead-generation","title":"Lead Generation FAQs","subtitle":"How our lead generation works, what it costs, and what to expect in the first months."}]
+2e:["$","script","script-0",{"src":"/_next/static/chunks/1mjz6_o_2xzg2.js","async":true,"nonce":"$undefined"}]
+2f:["$","script","script-1",{"src":"/_next/static/chunks/1wlse_8fzxjph.js","async":true,"nonce":"$undefined"}]
+30:["$","script","script-2",{"src":"/_next/static/chunks/09rnzkug_ldo2.js","async":true,"nonce":"$undefined"}]
+31:["$","$L44",null,{"children":["$","$37",null,{"name":"Next.MetadataOutlet","children":"$@45"}]}]
+34:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+38:[["$","title","0",{"children":"Lead Generation Services India | Qualified Leads, Tracked to Source | TechGeekStudio"}],["$","meta","1",{"name":"description","content":"Lead generation services for Indian businesses: Google and Meta Ads, SEO, landing pages, lead qualification and fast follow-up, with every enquiry tracked back to the channel that produced it."}],["$","meta","2",{"name":"author","content":"TechGeekStudio"}],["$","meta","3",{"name":"keywords","content":"lead generation services india, lead generation agency india, b2b lead generation india, lead generation company delhi, qualified leads"}],["$","meta","4",{"name":"creator","content":"TechGeekStudio"}],["$","meta","5",{"name":"robots","content":"index, follow"}],["$","meta","6",{"name":"googlebot","content":"index, follow"}],["$","link","7",{"rel":"canonical","href":"https://techgeekstudio.com/services/lead-generation/"}],["$","meta","8",{"property":"og:title","content":"Lead Generation Services India | TechGeekStudio"}],["$","meta","9",{"property":"og:description","content":"Google and Meta Ads, SEO, landing pages and lead follow-up, with every enquiry tracked back to the channel that produced it."}],["$","meta","10",{"property":"og:url","content":"https://techgeekstudio.com/services/lead-generation/"}],["$","meta","11",{"property":"og:image","content":"https://techgeekstudio.com/og/lead-generation.png"}],["$","meta","12",{"property":"og:image:width","content":"1200"}],["$","meta","13",{"property":"og:image:height","content":"630"}],["$","meta","14",{"property":"og:image:alt","content":"TechGeekStudio Lead Generation Services"}],["$","meta","15",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","16",{"name":"twitter:title","content":"Lead Generation Services India | TechGeekStudio"}],["$","meta","17",{"name":"twitter:description","content":"Qualified leads from Google, Meta and search, tracked to the channel that produced them."}],["$","meta","18",{"name":"twitter:image","content":"https://techgeekstudio.com/og/lead-generation.png"}],["$","link","19",{"rel":"icon","href":"/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","link","20",{"rel":"icon","href":"/favicon.svg","type":"image/svg+xml"}],["$","link","21",{"rel":"icon","href":"/favicon-32x32.png","type":"image/png","sizes":"32x32"}],["$","link","22",{"rel":"icon","href":"/favicon-16x16.png","type":"image/png","sizes":"16x16"}],["$","link","23",{"rel":"icon","href":"/favicon.ico","type":"image/x-icon"}],["$","link","24",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png","sizes":"180x180"}],["$","link","25",{"rel":"icon","href":"/favicon-192x192.png","sizes":"192x192"}],["$","$L46","26",{}]]
+45:null

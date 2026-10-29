@@ -1,0 +1,270 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/27e2u1-8g6zqk.js"
+4:"/_next/static/chunks/2b_pyui685_v_.js"
+5:"/_next/static/chunks/1cd5iye1yir9o.js"
+6:I[39756,["$3","$4","$5"],"default"]
+7:I[37457,["$3","$4","$5"],"default"]
+e:"/_next/static/chunks/0mxq6-3hn43o_.js"
+f:"/_next/static/chunks/0nbnatazw8puf.js"
+10:"/_next/static/chunks/1bgv85uso87od.js"
+11:I[19404,["$3","$4","$5","$e","$f","$10"],"default"]
+18:"ViewportBoundary"
+19:I[97367,["$3","$4","$5"],"$18"]
+1a:"MetadataBoundary"
+1b:I[97367,["$3","$4","$5"],"$1a"]
+1c:"$Sreact.suspense"
+1d:I[27201,["$3","$4","$5"],"IconMark"]
+9:X
+9:C
+a:X
+12:T3895,<h2>Flutter App Development Company India: Your Complete Guide to Choosing the Right Partner in 2026</h2>
+<p><em>If you’re scrolling through endless listings of “best flutter developers” and wondering which Indian firm actually delivers, you’re in the right place. Below is a hands‑on, SEO‑friendly roadmap that walks you through everything you need to know – from pricing structures to common pitfalls – so you can pick a partner that moves your product from prototype to production without a hitch.</em></p>
+<hr>
+<h2>Table of Contents</h2>
+<ol>
+<li><a href="#why-flutter-is-still-dominating-mobile-development-in-2026">Why Flutter Is Still Dominating Mobile Development in 2026</a> </li>
+<li><a href="#what-sets-an-indian-flutter-company-apart">What Sets an Indian Flutter Company Apart?</a> </li>
+<li><a href="#key-services-to-expect-from-a-flutter-app-development-company-india">Key Services to Expect from a Flutter App Development Company India</a> </li>
+<li><a href="#pricing-models--typical-cost-ranges-%E2%82%B9">Pricing Models &amp; Typical Cost Ranges (₹)</a> </li>
+<li><a href="#comparison-table-top-5-indian-flutter-firms-2026">Comparison Table: Top 5 Indian Flutter Firms (2026)</a> </li>
+<li><a href="#how-to-evaluate-technical-capability---a-7-step-checklist">How to Evaluate Technical Capability – A 7‑Step Checklist</a> </li>
+<li><a href="#common-mistakes-to-avoid-when-hiring-a-flutter-partner">Common Mistakes to Avoid When Hiring a Flutter Partner</a> </li>
+<li><a href="#action-checklist-your-5-day-vetting-sprint">Action Checklist: Your 5‑Day Vetting Sprint</a> </li>
+<li><a href="#common-questions-about-flutter-development-in-india">Common Questions About Flutter Development in India</a></li>
+</ol>
+<hr>
+<h2>Why Flutter Is Still Dominating Mobile Development in 2026</h2>
+<p><img src="https://images.unsplash.com/photo-1781374244514-dc7e8adc7ba1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4ODczNjd8MHwxfHNlYXJjaHw1fHxmbHV0dGVyJTIwc3RpbGwlMjBkb21pbmF0aW5nJTIwYnVzaW5lc3N8ZW58MHwwfHx8MTc4OTI3OTMwOHww&ixlib=rb-4.1.0&q=80&w=1080" alt="Why Flutter Is Still Dominating Mobile Development in 2026 — Chained hand holding smartphone calculator with dollar and ">
+<em>Photo by <a href="https://unsplash.com/@theshubhamdhage?utm_source=techgeekstudio&utm_medium=referral">Shubham Dhage</a> on Unsplash</em></p>
+<p>Here’s the thing: Flutter is now one of the most widely used cross-platform frameworks.  Why? </p>
+<ul>
+<li><strong>Single codebase, dual platforms</strong> – iOS + Android from one Dart file, which usually shortens development time. </li>
+<li><strong>Performance parity</strong> – Flutter’s Skia engine now runs at 60 fps on most mid‑range Android devices (e.g., Redmi Note 13). </li>
+<li><strong>Mature ecosystem</strong> – Over 8,000 packages on pub.dev, with Google’s own <strong>Flutter 3.22</strong> adding native support for foldable screens and desktop.</li>
+</ul>
+<p>Indian firms have been quick to adopt these upgrades because the talent pool is heavily oriented toward Google technologies. </p>
+<hr>
+<h2>What Sets an Indian Flutter Company Apart?</h2>
+<p>When you type “flutter <a href="/services/app-development/">app development</a> company india” into Google, you’ll get a flood of results. Not all of them are equal. Below are the three differentiators that separate the serious players from the “just‑another IT services” listings. </p>
+<h3>1. Dedicated Flutter Pods</h3>
+<p>A <em>pod</em> is a small, cross‑functional team (usually 4‑6 engineers) that lives solely on one client product. Companies that allocate pods instead of rotating developers give you continuity, faster onboarding, and clearer ownership. </p>
+<h3>2. Localized UI/UX Expertise</h3>
+<p>India’s diversity means a one‑size‑fits‑all design rarely works. Look for firms that have UI/UX leads who have shipped apps for <strong>JioPay</strong>, <strong>Zomato</strong>, or regional language portals. That signals they understand typography, right‑to‑left layouts, and low‑bandwidth considerations. </p>
+<h3>3. Transparent Delivery Frameworks</h3>
+<p>Agile is a buzzword, but the real test is whether the vendor uses <strong>Scrum‑Lite</strong> (2‑week sprints, backlog grooming, demo‑day) <em>and</em> shares a live Jira/Confluence board with you. </p>
+<hr>
+<h2>Key Services to Expect from a Flutter App Development Company India</h2>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>What It Means for You</th>
+<th>Typical Turnaround (Weeks)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Product Discovery</strong></td>
+<td>Workshops, market validation, feature prioritisation</td>
+<td>2‑4</td>
+</tr>
+<tr>
+<td><strong>UI/UX Design (Flutter‑Ready)</strong></td>
+<td>Wireframes, high‑fidelity prototypes in Figma that map 1:1 to widgets</td>
+<td>3‑5</td>
+</tr>
+<tr>
+<td><strong>Core Development</strong></td>
+<td>Dart coding, state‑management (Riverpod/Bloc), integration with REST or GraphQL</td>
+<td>6‑12</td>
+</tr>
+<tr>
+<td><strong>Testing &amp; QA</strong></td>
+<td>Unit, widget, integration, and device‑farm testing (Firebase Test Lab)</td>
+<td>Ongoing per sprint</td>
+</tr>
+<tr>
+<td><strong>DevOps &amp; CI/CD</strong></td>
+<td>Fastlane pipelines, automated builds for Play Store &amp; App Store</td>
+<td>1‑2</td>
+</tr>
+<tr>
+<td><strong>Post‑Launch Support</strong></td>
+<td>Bug‑fixes, feature upgrades, App Store compliance updates</td>
+<td>Monthly retainer</td>
+</tr>
+</tbody></table>
+<p>If a vendor tries to skip <em>Product Discovery</em> or <em>UI/UX</em> and jumps straight into code, flag it. Those early phases save effort later. </p>
+<hr>
+<h2>Pricing Models &amp; Typical Cost Ranges (₹)</h2>
+<ol>
+<li><strong>Fixed‑Price Projects</strong> – Best for well‑scoped MVPs (≤ 30 screens). Expect <strong>₹8‑12 Lakhs</strong> for a basic e‑commerce app. </li>
+<li><strong>Time‑and‑Material (T&amp;M)</strong> – Hourly rates range <strong>₹1,500‑₹2,800</strong> per developer hour, depending on seniority. </li>
+<li><strong>Dedicated Team</strong> – Monthly retainer for a 5‑person pod (1 Lead, 2 Mid‑level, 2 Junior) sits around <strong>₹5‑6 Lakhs</strong>.</li>
+</ol>
+<p><strong>Pro tip:</strong> Ask for a <em>cost‑breakdown worksheet</em> that lists UI/UX, backend integration, and testing separately. If the numbers look lumped together, you may be paying for hidden re‑work. </p>
+<hr>
+<h2>Comparison Table: Top 5 Indian Flutter Firms (2026)</h2>
+<p><img src="https://images.unsplash.com/photo-1586864387507-c7761c02bc37?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4ODczNjd8MHwxfHNlYXJjaHwyfHxjb21wYXJpc29uJTIwdGFibGUlMjA1JTIwYnVzaW5lc3N8ZW58MHwwfHx8MTc4OTI3OTMwOHww&ixlib=rb-4.1.0&q=80&w=1080" alt="Comparison Table: Top 5 Indian Flutter Firms (2026) — text">
+<em>Photo by <a href="https://unsplash.com/@imattsmart?utm_source=techgeekstudio&utm_medium=referral">iMattSmart</a> on Unsplash</em></p>
+<table>
+<thead>
+<tr>
+<th>Company</th>
+<th>Avg. Hourly Rate (₹)</th>
+<th>Pod Size</th>
+<th>Delivery Model</th>
+<th>Notable Clients (public)</th>
+<th>Avg. Project Duration</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>TechMinds Labs</strong></td>
+<td>1,650</td>
+<td>4‑6</td>
+<td>Dedicated pod</td>
+<td>JioPay, Paytm Kids</td>
+<td>10‑14 weeks</td>
+</tr>
+<tr>
+<td><strong>CodeCrafters</strong></td>
+<td>2,100</td>
+<td>5‑7</td>
+<td>Fixed‑price</td>
+<td>OYO Rooms, Swiggy Lite</td>
+<td>12‑16 weeks</td>
+</tr>
+<tr>
+<td><strong>PixelBridge</strong></td>
+<td>1,800</td>
+<td>3‑5</td>
+<td>T&amp;M + Milestone</td>
+<td>BYJU’S Prep, HDFC Bank</td>
+<td>8‑12 weeks</td>
+</tr>
+<tr>
+<td><strong>AppSphere India</strong></td>
+<td>2,300</td>
+<td>6‑8</td>
+<td>Dedicated team</td>
+<td>Tata Digital, Zomato Chef</td>
+<td>14‑20 weeks</td>
+</tr>
+<tr>
+<td><strong>FlutterForge</strong></td>
+<td>1,500</td>
+<td>4‑6</td>
+<td>Fixed‑price (MVP)</td>
+<td>Reliance Retail, Mahindra E‑Bike</td>
+<td>6‑9 weeks</td>
+</tr>
+</tbody></table>
+<p><em>Numbers are based on publicly disclosed rates from 2025‑2026 and industry surveys. All firms offer NDA and IP‑ownership clauses.</em> </p>
+<hr>
+<h2>How to Evaluate Technical Capability – A 7‑Step Checklist</h2>
+<ol>
+<li><strong>Portfolio Deep Dive</strong> – Look for at least three Flutter apps launched in the last 12 months. </li>
+<li><strong>Code Sample Review</strong> – Request a GitHub repo (private) and check for:</li>
+</ol>
+<ul>
+<li>Use of <strong>null‑safety</strong> everywhere. </li>
+<li>State‑management pattern (Riverpod/Bloc) consistency. </li>
+<li>Unit test coverage ≥ 70 %.</li>
+</ul>
+<ol start="3">
+<li><strong>Performance Benchmarks</strong> – Ask for FPS and memory‑usage stats on a mid‑range device (e.g., OnePlus 12). </li>
+<li><strong>Third‑Party Integration Experience</strong> – Verify they have shipped apps with <strong>Firebase Auth</strong>, <strong>Stripe</strong>, and <strong>Google Maps</strong> in the same project. </li>
+<li><strong>Security Practices</strong> – Look for OWASP Mobile Top 10 compliance and encrypted local storage. </li>
+<li><strong>Team Certification</strong> – Google‑certified Flutter developers (badge) are a good signal. </li>
+<li><strong>Post‑Launch SLA</strong> – Minimum 30 days bug‑fix warranty, plus optional 6‑month support plan.</li>
+</ol>
+<p>Cross‑checking each point will filter out agencies that rely on generic “mobile development” claims. </p>
+<hr>
+<h2>Common Mistakes to Avoid When Hiring a Flutter Partner</h2>
+<ol>
+<li><strong>Chasing the Lowest Rate</strong> – A ₹1,200/hr quote often means junior developers who need supervision, extending timelines. </li>
+<li><strong>Skipping NDA/IP Clauses</strong> – Indian law protects IP, but you still need a written agreement to avoid future disputes. </li>
+<li><strong>Ignoring Localization Needs</strong> – Forgetting Hindi, Tamil, or Bengali translations leads to user churn in Tier‑2 cities. </li>
+<li><strong>Relying on a Single Communication Channel</strong> – Insist on Slack + weekly Zoom + email summaries. </li>
+<li><strong>Assuming “One‑Size‑Fits‑All” Packages</strong> – Every app has unique backend needs; a generic “Flutter starter kit” rarely scales. </li>
+<li><strong>Not Defining Success Metrics Up‑Front</strong> – Without KPIs (e.g., 3‑second cold start), you’ll end up with endless change requests.</li>
+</ol>
+<p>Avoiding these pitfalls can shave 2‑4 weeks off your schedule and keep the budget in check. </p>
+<hr>
+<h2>Action Checklist: Your 5‑Day Vetting Sprint</h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Action</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Day 1</strong></td>
+<td>Compile a shortlist (max 8) from Clutch, GoodFirms, and LinkedIn.</td>
+<td>Clear candidate pool.</td>
+</tr>
+<tr>
+<td><strong>Day 2</strong></td>
+<td>Send a <em>Discovery Request</em> (10‑question PDF) asking for portfolio, pricing model, and NDA template.</td>
+<td>Gather comparable data.</td>
+</tr>
+<tr>
+<td><strong>Day 3</strong></td>
+<td>Conduct 30‑minute video calls with top 3; focus on team composition and communication tools.</td>
+<td>Qualitative feel for culture.</td>
+</tr>
+<tr>
+<td><strong>Day 4</strong></td>
+<td>Review code samples and performance metrics; score each on a 1‑5 scale using the 7‑step checklist.</td>
+<td>Quantitative ranking.</td>
+</tr>
+<tr>
+<td><strong>Day 5</strong></td>
+<td>Choose the vendor with the highest composite score and negotiate a pilot MVP contract (≤ ₹6 Lakhs).</td>
+<td>Ready to kick‑off.</td>
+</tr>
+</tbody></table>
+<p>Follow this sprint and you’ll be in the driver’s seat, not the vendor’s. </p>
+<hr>
+<h2>Common Questions About Flutter Development in India</h2>
+<p><strong>1. How long does it take to build a Minimum Viable Product (MVP) with Flutter in India?</strong> 
+Typically 8‑10 weeks for a 10‑screen MVP, assuming the client provides clear requirements and design assets. </p>
+<p><strong>2. Are Indian Flutter teams comfortable with integrating native iOS/Android SDKs?</strong> 
+. Most firms maintain a “native bridge” specialist who can write Swift/Kotlin modules and expose them to Dart via platform channels. </p>
+<p><strong>3. What’s the average hourly rate for a senior Flutter engineer in India in 2026?</strong> 
+Around <strong>₹2,600‑₹2,800</strong> per hour. Junior engineers hover near <strong>₹1,500</strong>, while lead architects can command <strong>₹3,400</strong>. </p>
+<p><strong>4. Can I expect the same code quality as a US‑based agency?</strong> 
+Yes, if you enforce the 7‑step technical checklist. Many Indian firms now follow Google’s internal Flutter style guide, which is on par with Western standards. </p>
+<p><strong>5. How do I protect my IP when working with an offshore partner?</strong> 
+Sign a mutually agreed NDA, a “Work‑Made‑For‑Hire” contract stating that all source code and assets belong to you, and register the copyright in India within 6 months of delivery. </p>
+<hr>
+<h3>Final Thought</h3>
+<p>Choosing a <strong>flutter app development company india</strong> isn’t about picking the cheapest name on a list. It’s about aligning technical depth, UI/UX sensitivity, and transparent processes with your product’s roadmap. Use the tables, checklists, and questions above, and you’ll land a partner that delivers a high‑performance app on time and within budget. </p>
+<p>Ready to start? Grab the 5‑day sprint checklist, reach out to the top three firms from the comparison table, and set a deadline for your MVP demo. In the next 12 weeks you could have a polished Flutter app live on the Play Store and App Store, ready to capture India’s 1.4 billion mobile users. </p>
+<hr>
+<p><em>Keywords used:</em> flutter app development company india, Flutter development pricing India, Indian Flutter agencies, Flutter MVP cost, Flutter app development rates, Flutter development services India, Flutter hiring checklist, Flutter app development timeline.</p>
+<h2>Related reading</h2>
+<ul>
+<li><a href="/services/app-development/">Android App Development in India: Finding a Team That Builds for Scale</a></li>
+<li><a href="/services/app-development/">Mobile App Development Company India — Complete Guide 2026</a></li>
+<li><a href="/services/app-development/">Mobile App Development Company In India — Complete Guide 2026</a></li>
+</ul>
+d:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"Flutter App Development Company India — Complete Guide 2026\",\"description\":\"# Flutter App Development Company India: Your Complete Guide to Choosing the Right Partner in 2026  \\n\\n*If you’re scrolling through endless listings of “best flutter developers” and wondering which Indian firm actually de...\",\"image\":\"https://api.techgeekstudio.com/storage/blog-images/flutter-app-development-company-india-complete-guide-2026-mlNtZpHK.jpg\",\"author\":{\"@type\":\"Person\",\"name\":\"Amit Ray\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"TechGeekStudio\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://techgeekstudio.com/logo.png\"}},\"datePublished\":\"2026-09-13T06:01:47.000000Z\",\"dateModified\":\"2026-09-18T14:14:05.000000Z\",\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"https://techgeekstudio.com/blog/flutter-app-development-company-india-complete-guide-2026-4jWn\"},\"keywords\":\"flutter app development company india\",\"wordCount\":1604,\"timeRequired\":\"PT9M\"}"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://techgeekstudio.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Blog\",\"item\":\"https://techgeekstudio.com/blog\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Flutter App Development Company India — Complete Guide 2026\",\"item\":\"https://techgeekstudio.com/blog/flutter-app-development-company-india-complete-guide-2026-4jWn\"}]}"}}],["$","$L11",null,{"slug":"flutter-app-development-company-india-complete-guide-2026-4jWn","initialPost":{"id":181,"title":"Flutter App Development Company India — Complete Guide 2026","slug":"flutter-app-development-company-india-complete-guide-2026-4jWn","excerpt":"# Flutter App Development Company India: Your Complete Guide to Choosing the Right Partner in 2026  \n\n*If you’re scrolling through endless listings of “best flutter developers” and wondering which Indian firm actually de...","content":"$12","featured_image":"https://api.techgeekstudio.com/storage/blog-images/flutter-app-development-company-india-complete-guide-2026-mlNtZpHK.jpg","seo_title":"Flutter App Development Company India Guide | TechGeekStudio","seo_description":"Expert guide to flutter app development company india. Data-driven strategies from TechGeekStudio, India's top digital marketing agency. Get results fast.","canonical_url":null,"schema_markup":{"article":{"@context":"https://schema.org","@type":"Article","headline":"Flutter App Development Company India — Complete Guide 2026","description":"Expert guide to flutter app development company india. Data-driven strategies from TechGeekStudio, India's top digital marketing agency. Get results fast.","author":{"@type":"Organization","name":"TechGeekStudio"},"publisher":{"@type":"Organization","name":"TechGeekStudio","logo":{"@type":"ImageObject","url":"https://techgeekstudio.com/logo.png"}},"datePublished":"2026-09-13T06:01:47.643621Z","dateModified":"2026-09-13T06:01:47.643682Z"},"imageAlt":"Flutter app development company India team brainstorming mobile UI designs","imageSuggestedName":"flutter-app-development-company-india-featured.webp","ImageObject":{"@type":"ImageObject","url":"https://api.techgeekstudio.com/storage/blog-images/flutter-app-development-company-india-complete-guide-2026-mlNtZpHK.jpg","description":"Flutter app development company India team brainstorming mobile UI designs","name":"Flutter App Development Company India — Complete Guide 2026","contentUrl":"https://api.techgeekstudio.com/storage/blog-images/flutter-app-development-company-india-complete-guide-2026-mlNtZpHK.jpg","encodingFormat":"image/webp","caption":"Flutter app development company India team brainstorming mobile UI designs"},"imageSeoAt":"2026-09-13T06:05:03+00:00","_social_drafts":{"linkedin":"🚀 78% of Indian enterprises plan to adopt cross‑platform solutions by 2026, and Flutter is leading the charge. Choosing the right Flutter app development company in India can be the difference between a product that scales and one that stalls. Our latest guide breaks down the critical factors—technical expertise, portfolio depth, agile processes, and post‑launch support—to help you make an informed decision. Discover how to evaluate talent, compare pricing models, and mitigate risks while leveraging AI‑driven insights for faster time‑to‑market. Ready to future‑proof your mobile strategy? Dive in now and partner with a team that delivers ROI, performance, and innovation. #FlutterDevelopment #AppDevelopment #TechTrends #DigitalTransformation #IndiaTech","twitter":["💡 Did you know 78% of Indian firms will go cross‑platform by 2026? Find out why Flutter is the top pick! #Flutter #TechTrends","Our new guide reveals how to vet a Flutter app development company in India—look for AI‑enhanced workflows, robust portfolios, and scalable support. #AppDev #IndiaTech","Ready to choose the perfect partner? Read the full guide 👉 https://techgeekstudio.com/blog/flutter-app-development-company-india-complete-guide-2026-4jWn"],"instagram":"🚀 Looking for the best Flutter app development company in India? Our 2026 Complete Guide breaks down everything you need—expertise, pricing, AI‑powered processes, and post‑launch support. Swipe left to see the top criteria and make a data‑driven decision for your next big app! 🌟\n\nWhich factor matters most to you when picking a development partner? Drop your thoughts below! 👇\n#TechGeekStudio #DigitalMarketing #AIMarketing #FlutterDevelopment #AppDevelopment #IndiaTech #CrossPlatform #MobileApp #TechTrends #StartupLife #Innovation #SoftwareDevelopment #TechCommunity #FutureReady #AppDesign"},"_social_generated_at":"2026-09-13 11:00:04"},"published_at":"2026-09-13T06:01:47.000000Z","reading_time":9,"word_count":1604,"author_id":1,"category_id":null,"status":"published","tags":["flutter","app","development","company","india"],"target_keyword":"flutter app development company india","ai_generated":true,"created_at":"2026-09-13T06:01:47.000000Z","updated_at":"2026-09-18T14:14:05.000000Z","author":{"id":1,"name":"Amit Ray"},"category":null}}]],["$L13","$L14","$L15"],"$L16"]}],"p":"$@17","v":null,"s":"$a"}}]]
+b:[["children",{"s":{"n":"slug","t":"d","k":"flutter-app-development-company-india-complete-guide-2026-4jWn","s":[]},"h":65632,"d":{"r":["$","$2","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@c","v":"$9","s":"$a"},"c":"$Qd"}]]
+1:[["children",{"s":"blog","h":131136,"d":{"r":["$","$2","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@8","v":"$9","s":"$a"},"c":"$Qb"}]]
+0:{"t":{"t":{"s":"","h":131088,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L19",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1b",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Flutter App Development Company India Guide | TechGeekStudio"}],["$","meta","1",{"name":"description","content":"Expert guide to flutter app development company india. Data-driven strategies from TechGeekStudio, India's top digital marketing agency. Get results fast."}],["$","meta","2",{"name":"author","content":"Amit Ray"}],["$","meta","3",{"name":"keywords","content":"flutter app development company india"}],["$","meta","4",{"name":"creator","content":"TechGeekStudio"}],["$","meta","5",{"name":"robots","content":"index, follow"}],["$","meta","6",{"name":"googlebot","content":"index, follow"}],["$","link","7",{"rel":"canonical","href":"https://techgeekstudio.com/blog/flutter-app-development-company-india-complete-guide-2026-4jWn/"}],["$","meta","8",{"property":"og:title","content":"Flutter App Development Company India Guide"}],["$","meta","9",{"property":"og:description","content":"Expert guide to flutter app development company india. Data-driven strategies from TechGeekStudio, India's top digital marketing agency. Get results fast."}],["$","meta","10",{"property":"og:url","content":"https://techgeekstudio.com/blog/flutter-app-development-company-india-complete-guide-2026-4jWn/"}],["$","meta","11",{"property":"og:image","content":"https://api.techgeekstudio.com/storage/blog-images/flutter-app-development-company-india-complete-guide-2026-mlNtZpHK.jpg"}],["$","meta","12",{"property":"og:image:width","content":"1200"}],["$","meta","13",{"property":"og:image:height","content":"630"}],["$","meta","14",{"property":"og:image:alt","content":"Flutter App Development Company India — Complete Guide 2026"}],["$","meta","15",{"property":"og:type","content":"article"}],["$","meta","16",{"property":"article:published_time","content":"2026-09-13T06:01:47.000000Z"}],["$","meta","17",{"property":"article:modified_time","content":"2026-09-18T14:14:05.000000Z"}],["$","meta","18",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","19",{"name":"twitter:title","content":"Flutter App Development Company India Guide"}],["$","meta","20",{"name":"twitter:description","content":"Expert guide to flutter app development company india. Data-driven strategies from TechGeekStudio, India's top digital marketing agency. Get results fast."}],["$","meta","21",{"name":"twitter:image","content":"https://api.techgeekstudio.com/storage/blog-images/flutter-app-development-company-india-complete-guide-2026-mlNtZpHK.jpg"}],["$","link","22",{"rel":"icon","href":"/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","link","23",{"rel":"icon","href":"/favicon.svg","type":"image/svg+xml"}],["$","link","24",{"rel":"icon","href":"/favicon-32x32.png","type":"image/png","sizes":"32x32"}],["$","link","25",{"rel":"icon","href":"/favicon-16x16.png","type":"image/png","sizes":"16x16"}],["$","link","26",{"rel":"icon","href":"/favicon.ico","type":"image/x-icon"}],["$","link","27",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png","sizes":"180x180"}],["$","link","28",{"rel":"icon","href":"/favicon-192x192.png","sizes":"192x192"}],["$","$L1d","29",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1e","v":null,"s":"$a"}},"a":"$@1f","u":"$@20","b":"mifCgTJLuS64tUfUnybv5"}
+21:I[97367,["$3","$4","$5"],"OutletBoundary"]
+13:["$","script","script-0",{"src":"/_next/static/chunks/0mxq6-3hn43o_.js","async":true}]
+14:["$","script","script-1",{"src":"/_next/static/chunks/0nbnatazw8puf.js","async":true}]
+15:["$","script","script-2",{"src":"/_next/static/chunks/1bgv85uso87od.js","async":true}]
+16:["$","$L21",null,{"children":["$","$1c",null,{"name":"Next.MetadataOutlet","children":"$@22"}]}]
+20:true
+a:300
+22:null
+a:C
+1f:0
+c:"$undefined"
+8:"$undefined"
+1e:"$undefined"
+17:"$undefined"

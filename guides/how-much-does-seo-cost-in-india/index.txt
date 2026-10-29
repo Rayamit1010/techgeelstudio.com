@@ -1,0 +1,400 @@
+1:"$Sreact.fragment"
+f:"/_next/static/chunks/27e2u1-8g6zqk.js"
+10:"/_next/static/chunks/2b_pyui685_v_.js"
+11:"/_next/static/chunks/1cd5iye1yir9o.js"
+12:I[68027,["$f","$10","$11"],"default",1]
+:HL["/_next/static/chunks/30sz5mu6j0eq_.css","style"]
+:HL["/_next/static/media/Inter-s.p.0gsaq8ukbf34m.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/JetBrainsMono-s.p.2rmhnsrc80fag.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSans-s.p.1nsast9qgxif8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSansItalic-s.p.3ay2isny9j-bi.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/Syne-s.p.0q5yk5_7q8isg.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2:Ta03,{"@context":"https://schema.org","@graph":[{"@type":["Organization","LocalBusiness","ProfessionalService"],"@id":"https://techgeekstudio.com/#organization","name":"TechGeekStudio","url":"https://techgeekstudio.com","logo":{"@type":"ImageObject","url":"https://techgeekstudio.com/favicon-192x192.png","width":192,"height":192},"image":"https://techgeekstudio.com/og/home.png","description":"Delhi-based digital marketing agency specialising in SEO, Google Ads, social media, conversion-focused websites and AI automation for businesses in India, the US, the UK, the Middle East and Australia.","telephone":"+919354223369","email":"hello@techgeekstudio.com","address":{"@type":"PostalAddress","streetAddress":"E-23, Harijan Basti","addressLocality":"Delhi","addressRegion":"Delhi","postalCode":"110096","addressCountry":"IN"},"geo":{"@type":"GeoCoordinates","latitude":28.6063,"longitude":77.3152},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"19:00"}],"priceRange":"₹₹","currenciesAccepted":"INR","paymentAccepted":"Cash, Credit Card, UPI, Bank Transfer","areaServed":["India","United States","United Kingdom","United Arab Emirates","Saudi Arabia","Australia"],"knowsAbout":["Search engine optimization","Local SEO","Google Ads","Pay-per-click advertising","Social media marketing","Content marketing","Email marketing","WhatsApp marketing","Conversion rate optimization","Lead generation","Web design","Shopify development","AI automation","AI agents","CRM development","Mobile app development"],"serviceType":["SEO Services","PPC Advertising","Social Media Marketing","Web Design","AI Automation","Content Marketing","Graphic Design","Mobile App Development","CRM Development"],"founder":{"@type":"Person","name":"Amit Ray","jobTitle":"Founder & CEO"},"sameAs":["https://www.linkedin.com/company/techgeekstudio","https://www.instagram.com/techgeekstudio","https://twitter.com/techgeekstudio","https://www.facebook.com/profile.php?id=61591901880669","https://in.pinterest.com/techgeekstudio/"]},{"@type":"WebSite","@id":"https://techgeekstudio.com/#website","url":"https://techgeekstudio.com","name":"TechGeekStudio","description":"India's AI-Powered Digital Marketing Agency","publisher":{"@id":"https://techgeekstudio.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://techgeekstudio.com/blog?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}9:X
+c:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$Ld","p":false,"v":null}}]]
+a:[["children",{"s":{"n":"slug","t":"d","k":"how-much-does-seo-cost-in-india","s":["ai-search-visibility"]},"h":66048,"d":{"r":"$Lb","p":false,"v":"$9"},"c":"$Qc"}]]
+7:[["children",{"s":"guides","h":131584,"d":{"r":"$L8","p":false,"v":"$9"},"c":"$Qa"}]]
+0:{"P":null,"c":["","guides","how-much-does-seo-cost-in-india",""],"q":"","i":false,"t":{"t":{"s":"","h":131600,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/27e2u1-8g6zqk.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/2b_pyui685_v_.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/1cd5iye1yir9o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"kIn5da_variable p5xfBG_variable _6jmlyq_variable SUfubq_variable","children":[["$","head",null,{"children":[["$","meta",null,{"name":"theme-color","content":"#F8F9FA"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"children":[["$","a",null,{"href":"#main-content","className":"skip-nav","children":"Skip to main content"}],"$L3","$L4","$L5","$L6"]}]]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":"$Le","p":false,"v":null}},"m":"$undefined","G":["$12",["$L13"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"mifCgTJLuS64tUfUnybv5"}
+14:I[83642,["$f","$10","$11"],"AuthProvider"]
+15:I[65898,["$f","$10","$11"],"default"]
+16:I[57201,["$f","$10","$11"],"default"]
+17:I[14434,["$f","$10","$11"],"default"]
+18:I[7988,["$f","$10","$11"],"default"]
+19:I[39756,["$f","$10","$11"],"default"]
+1a:"/_next/static/chunks/06wsb2315vvly.js"
+1b:I[98168,["$f","$10","$11","$1a"],"default"]
+1c:I[37457,["$f","$10","$11"],"default"]
+28:I[79520,["$f","$10","$11"],""]
+2a:I[97367,["$f","$10","$11"],"OutletBoundary"]
+2b:"$Sreact.suspense"
+2d:"ViewportBoundary"
+2e:I[97367,["$f","$10","$11"],"$2d"]
+30:"MetadataBoundary"
+31:I[97367,["$f","$10","$11"],"$30"]
+1d:T2126,
+        @keyframes floatUp {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-18px); }
+        }
+        @keyframes glowPulse {
+          0%, 100% { text-shadow: 0 0 20px #2563EB, 0 0 40px #2563EB, 0 0 80px #2563EB33; }
+          50% { text-shadow: 0 0 40px #4338CA, 0 0 80px #4338CA, 0 0 120px #4338CA55; }
+        }
+        @keyframes scanLine {
+          0% { top: -2px; }
+          100% { top: 100%; }
+        }
+        @keyframes fadeInUp {
+          from { opacity: 0; transform: translateY(30px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes borderGlow {
+          0%, 100% { border-color: #2563EB44; box-shadow: 0 0 12px #2563EB22; }
+          50% { border-color: #4338CA66; box-shadow: 0 0 20px #4338CA33; }
+        }
+        @keyframes spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+        @keyframes counterSpin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(-360deg); }
+        }
+        @keyframes particleFloat {
+          0% { opacity: 0; transform: translateY(0) scale(0); }
+          20% { opacity: 1; transform: translateY(-20px) scale(1); }
+          80% { opacity: 1; }
+          100% { opacity: 0; transform: translateY(-80px) scale(0.5); }
+        }
+
+        .not-found-wrap {
+          min-height: 100vh;
+          background: #F8F9FA;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding: 2rem 1.5rem;
+          position: relative;
+          overflow: hidden;
+          font-family: system-ui, -apple-system, sans-serif;
+        }
+        .not-found-wrap::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background:
+            radial-gradient(ellipse 60% 40% at 30% 20%, #4338CA18 0%, transparent 60%),
+            radial-gradient(ellipse 50% 35% at 75% 75%, #7C3AED14 0%, transparent 55%),
+            radial-gradient(ellipse 40% 30% at 60% 10%, #2563EB10 0%, transparent 50%);
+          pointer-events: none;
+        }
+        .grid-bg {
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(#2563EB08 1px, transparent 1px),
+            linear-gradient(90deg, #2563EB08 1px, transparent 1px);
+          background-size: 60px 60px;
+          pointer-events: none;
+        }
+        .four-o-four {
+          font-size: clamp(7rem, 22vw, 16rem);
+          font-weight: 700;
+          line-height: 1;
+          letter-spacing: -0.04em;
+          color: transparent;
+          -webkit-text-stroke: 2px #2563EB;
+          animation: floatUp 4s ease-in-out infinite, glowPulse 3s ease-in-out infinite;
+          position: relative;
+          user-select: none;
+        }
+        .four-o-four::after {
+          content: '404';
+          position: absolute;
+          inset: 0;
+          color: #2563EB;
+          opacity: 0.05;
+          filter: blur(12px);
+          transform: scale(1.02);
+        }
+        .scanner-box {
+          position: relative;
+          display: inline-block;
+          overflow: hidden;
+        }
+        .scan-line {
+          position: absolute;
+          left: 0;
+          right: 0;
+          height: 2px;
+          background: linear-gradient(90deg, transparent, #2563EB, transparent);
+          animation: scanLine 2.5s linear infinite;
+          pointer-events: none;
+        }
+        .orbit-ring {
+          position: absolute;
+          border-radius: 50%;
+          border: 1px solid #4338CA33;
+          pointer-events: none;
+        }
+        .orbit-ring-1 {
+          width: 400px; height: 400px;
+          top: 50%; left: 50%;
+          margin-top: -200px; margin-left: -200px;
+          animation: spin 20s linear infinite;
+        }
+        .orbit-ring-2 {
+          width: 600px; height: 600px;
+          top: 50%; left: 50%;
+          margin-top: -300px; margin-left: -300px;
+          border-color: #7C3AED18;
+          animation: counterSpin 30s linear infinite;
+        }
+        .orbit-dot {
+          position: absolute;
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          top: -3px;
+          left: 50%;
+          margin-left: -3px;
+          box-shadow: 0 0 8px #2563EB;
+        }
+        .content-block {
+          text-align: center;
+          z-index: 10;
+          animation: fadeInUp 0.7s ease-out both;
+        }
+        .badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: #2563EB15;
+          border: 1px solid #2563EB40;
+          border-radius: 50px;
+          padding: 6px 16px;
+          font-size: 0.78rem;
+          color: #2563EB;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          margin-bottom: 1.5rem;
+        }
+        .badge-dot {
+          width: 6px; height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          display: inline-block;
+          box-shadow: 0 0 6px #2563EB;
+        }
+        .headline {
+          font-size: clamp(1.5rem, 4vw, 2.25rem);
+          font-weight: 700;
+          color: #fff;
+          margin: 1rem 0 0.75rem;
+          line-height: 1.2;
+          animation: fadeInUp 0.7s ease-out 0.1s both;
+        }
+        .sub {
+          color: #6b7280;
+          font-size: 1rem;
+          max-width: 480px;
+          margin: 0 auto 2.5rem;
+          line-height: 1.6;
+          animation: fadeInUp 0.7s ease-out 0.2s both;
+        }
+        .cta-row {
+          display: flex;
+          gap: 1rem;
+          justify-content: center;
+          flex-wrap: wrap;
+          margin-bottom: 3rem;
+          animation: fadeInUp 0.7s ease-out 0.3s both;
+        }
+        .btn-primary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: linear-gradient(135deg, #2563EB, #00cc7a);
+          color: #F8F9FA;
+          font-weight: 700;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          text-decoration: none;
+          transition: transform 0.2s, box-shadow 0.2s;
+          box-shadow: 0 4px 20px #2563EB44;
+        }
+        .btn-primary:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 30px #2563EB66;
+        }
+        .btn-secondary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: transparent;
+          color: #e5e7eb;
+          font-weight: 600;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          border: 1px solid #374151;
+          text-decoration: none;
+          transition: border-color 0.2s, color 0.2s, transform 0.2s;
+        }
+        .btn-secondary:hover {
+          border-color: #4338CA88;
+          color: #c084fc;
+          transform: translateY(-2px);
+        }
+        .quick-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 0.75rem;
+          max-width: 560px;
+          width: 100%;
+          margin: 0 auto;
+          animation: fadeInUp 0.7s ease-out 0.4s both;
+        }
+        @media (max-width: 480px) {
+          .quick-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        .quick-card {
+          background: #F1F5F9;
+          border: 1px solid #1f2937;
+          border-radius: 12px;
+          padding: 14px 12px;
+          text-decoration: none;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 4px;
+          transition: border-color 0.25s, transform 0.2s, background 0.25s;
+          text-align: center;
+        }
+        .quick-card:hover {
+          border-color: #2563EB55;
+          background: #2563EB08;
+          transform: translateY(-3px);
+          animation: borderGlow 2s ease-in-out infinite;
+        }
+        .quick-icon {
+          font-size: 1.4rem;
+          line-height: 1;
+          margin-bottom: 2px;
+        }
+        .quick-label {
+          font-size: 0.85rem;
+          font-weight: 600;
+          color: #e5e7eb;
+        }
+        .quick-desc {
+          font-size: 0.7rem;
+          color: #4b5563;
+        }
+        .error-code {
+          margin-top: 3rem;
+          font-family: monospace;
+          font-size: 0.72rem;
+          color: #1f2937;
+          animation: fadeInUp 0.7s ease-out 0.5s both;
+        }
+      3:["$","$L14",null,{"children":["$","$L15",null,{"children":[["$","$L16",null,{}],["$","$L17",null,{}],["$","$L18",null,{}],["$","main",null,{"id":"main-content","children":["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1b",null,{"children":["$","$L1c",null,{}]}],"templateStyles":[],"templateScripts":[["$","script","script-0",{"src":"/_next/static/chunks/06wsb2315vvly.js","async":true,"nonce":"$undefined"}]],"notFound":[[["$","style",null,{"children":"$1d"}],"$L1e"],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],"$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27"]}]}]
+4:["$","$L28",null,{"id":"ga4-gtm","strategy":"lazyOnload","src":"https://www.googletagmanager.com/gtag/js?id=G-2EWTKRB03K"}]
+5:["$","$L28",null,{"id":"ga4-config","strategy":"afterInteractive","children":"\n          window.dataLayer = window.dataLayer || [];\n          function gtag(){dataLayer.push(arguments);}\n          gtag('js', new Date());\n          gtag('config', 'G-2EWTKRB03K', { page_path: window.location.pathname });\n        "}]
+6:["","","","",["$","$L28",null,{"id":"ms-clarity","strategy":"lazyOnload","children":"\n          (function(c,l,a,r,i,t,y){\n            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};\n            t=l.createElement(r);t.async=1;t.src=\"https://www.clarity.ms/tag/\"+i;\n            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);\n          })(window, document, \"clarity\", \"script\", \"xm6bumnalq\");\n        "}]]
+8:["$","$1","c",{"children":[null,["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1c",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+b:["$","$1","c",{"children":[null,["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1c",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+d:["$","$1","c",{"children":["$L29",[["$","script","script-0",{"src":"/_next/static/chunks/1rl3_qp-kn8lx.js","async":true,"nonce":"$undefined"}]],["$","$L2a",null,{"children":["$","$2b",null,{"name":"Next.MetadataOutlet","children":"$@2c"}]}]]}]
+e:["$","$1","h",{"children":[null,["$","$L2e",null,{"children":"$L2f"}],["$","$L31",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$2b",null,{"name":"Next.Metadata","children":"$L32"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+13:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+33:"/_next/static/chunks/1rl3_qp-kn8lx.js"
+34:I[22016,["$f","$10","$11","$33"],""]
+35:I[95051,["$f","$10","$11"],"default"]
+36:I[87392,["$f","$10","$11"],"default"]
+37:I[2247,["$f","$10","$11"],"default"]
+38:I[32754,["$f","$10","$11"],"default"]
+39:I[64925,["$f","$10","$11"],"default"]
+3a:I[53202,["$f","$10","$11"],"default"]
+3b:I[89283,["$f","$10","$11"],"default"]
+3c:I[4345,["$f","$10","$11"],"default"]
+3d:I[46420,["$f","$10","$11"],"default"]
+9:C
+1e:["$","div",null,{"className":"not-found-wrap","children":[["$","div",null,{"className":"grid-bg"}],["$","div",null,{"className":"orbit-ring orbit-ring-1","children":["$","div",null,{"className":"orbit-dot"}]}],["$","div",null,{"className":"orbit-ring orbit-ring-2"}],["$","div",null,{"className":"content-block","children":[["$","div",null,{"className":"badge","children":[["$","span",null,{"className":"badge-dot"}],"Error 404"]}],["$","div",null,{"className":"scanner-box","children":[["$","div",null,{"className":"scan-line"}],["$","div",null,{"className":"four-o-four","aria-hidden":"true","children":"404"}]]}],["$","h1",null,{"className":"headline","children":["Lost in the"," ",["$","span",null,{"style":{"color":"#2563EB"},"children":"Digital Space?"}]]}],["$","p",null,{"className":"sub","children":"The page you're looking for doesn't exist or may have been moved. Let us guide you back to something useful."}],["$","div",null,{"className":"cta-row","children":[["$","$L34",null,{"href":"/","className":"btn-primary","children":"⌂ Go Home"}],["$","$L34",null,{"href":"/contact/","className":"btn-secondary","children":"✉ Contact Us"}]]}],["$","nav",null,{"aria-label":"Quick navigation","children":["$","div",null,{"className":"quick-grid","children":[["$","$L34","/",{"href":"/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⌂"}],["$","span",null,{"className":"quick-label","children":"Home"}],["$","span",null,{"className":"quick-desc","children":"Back to start"}]]}],["$","$L34","/services/",{"href":"/services/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⚡"}],["$","span",null,{"className":"quick-label","children":"Services"}],["$","span",null,{"className":"quick-desc","children":"What we do"}]]}],["$","$L34","/blog/",{"href":"/blog/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✍"}],["$","span",null,{"className":"quick-label","children":"Blog"}],["$","span",null,{"className":"quick-desc","children":"Expert insights"}]]}],["$","$L34","/portfolio/",{"href":"/portfolio/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◈"}],["$","span",null,{"className":"quick-label","children":"Portfolio"}],["$","span",null,{"className":"quick-desc","children":"Our work"}]]}],["$","$L34","/about/",{"href":"/about/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◎"}],["$","span",null,{"className":"quick-label","children":"About"}],["$","span",null,{"className":"quick-desc","children":"Our story"}]]}],["$","$L34","/contact/",{"href":"/contact/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✉"}],["$","span",null,{"className":"quick-label","children":"Contact"}],["$","span",null,{"className":"quick-desc","children":"Get in touch"}]]}]]}]}],["$","p",null,{"className":"error-code","children":"TechGeekStudio · HTTP 404 · Page not found"}]]}]]}]
+1f:["$","$L35",null,{}]
+20:["$","$L36",null,{}]
+21:["$","$L37",null,{}]
+22:["$","$L38",null,{}]
+23:["$","$L39",null,{}]
+24:["$","$L3a",null,{}]
+25:["$","$L3b",null,{}]
+26:["$","$L3c",null,{}]
+27:["$","$L3d",null,{}]
+3e:T67f,{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does SEO cost per month in India?","acceptedAnswer":{"@type":"Answer","text":"For most small-to-mid businesses, a genuine ongoing SEO retainer commonly ranges from about ₹15,000 to ₹75,000 per month in 2026. Freelancers and starter packages can be lower; competitive or national campaigns run higher. The right figure depends on your competition, site health and how fast you want results."}},{"@type":"Question","name":"Is SEO cheaper than Google Ads?","acceptedAnswer":{"@type":"Answer","text":"Over time, usually yes. Ads stop the moment you stop paying, while SEO builds an asset that keeps returning traffic after the work is done. SEO costs more upfront in patience — it takes months to compound — but the cost per lead typically falls over time, whereas ad costs tend to rise."}},{"@type":"Question","name":"How long before SEO pays off?","acceptedAnswer":{"@type":"Answer","text":"Most businesses see meaningful movement in 3–6 months and stronger compounding returns by 9–12 months, depending on competition and starting point. Anyone promising first-page rankings in a few weeks is either targeting terms nobody searches or using tactics that risk a penalty."}},{"@type":"Question","name":"Should I hire a freelancer or an agency?","acceptedAnswer":{"@type":"Answer","text":"A skilled freelancer can be great value for a focused scope; an agency brings a team across strategy, content, technical and links, which matters for larger or faster programmes. Judge either on the quality of their thinking and past work, not just the price."}}]}29:[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"@id\":\"https://techgeekstudio.com/guides/how-much-does-seo-cost-in-india#article\",\"headline\":\"How Much Does SEO Cost in India? (2026 Pricing Guide)\",\"description\":\"A straight answer on SEO pricing in India — real market ranges for freelancers, agencies and enterprise, what actually drives the cost, and how to budget without getting burned.\",\"datePublished\":\"2026-07-30\",\"dateModified\":\"2026-07-30\",\"author\":{\"@type\":\"Organization\",\"name\":\"TechGeekStudio\",\"url\":\"https://techgeekstudio.com\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"TechGeekStudio\",\"url\":\"https://techgeekstudio.com\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://techgeekstudio.com/og/home.png\"}},\"mainEntityOfPage\":\"https://techgeekstudio.com/guides/how-much-does-seo-cost-in-india\",\"articleSection\":\"SEO\"}"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://techgeekstudio.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Guides\",\"item\":\"https://techgeekstudio.com/guides\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"How Much Does SEO Cost in India? (2026 Pricing Guide)\",\"item\":\"https://techgeekstudio.com/guides/how-much-does-seo-cost-in-india\"}]}"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$3e"}}],["$","main",null,{"className":"gd-wrap","children":[["$","nav",null,{"className":"gd-crumbs","aria-label":"Breadcrumb","children":[["$","$L34",null,{"href":"/","children":"Home"}],"$L3f","$L40","$L41","$L42"]}],"$L43","$L44","$L45","$L46"]}],"$L47"]
+4e:I[93977,["$f","$10","$11","$33"],"default"]
+3f:["$","span",null,{"children":"/"}]
+40:["$","$L34",null,{"href":"/guides","children":"Guides"}]
+41:["$","span",null,{"children":"/"}]
+42:["$","span",null,{"className":"gd-crumb-current","children":"SEO"}]
+43:["$","header",null,{"className":"gd-head","children":[["$","span",null,{"className":"gd-badge","children":["SEO"," Guide"]}],["$","h1",null,{"children":"How Much Does SEO Cost in India? (2026 Pricing Guide)"}],["$","p",null,{"className":"gd-excerpt","children":"A straight answer on SEO pricing in India — real market ranges for freelancers, agencies and enterprise, what actually drives the cost, and how to budget without getting burned."}],["$","p",null,{"className":"gd-meta","children":[9," min read · Updated ","July 30, 2026"]}]]}]
+44:["$","div",null,{"className":"gd-layout","children":[["$","aside",null,{"className":"gd-toc","children":[["$","p",null,{"className":"gd-toc-title","children":"On this page"}],["$","ul",null,{"children":[[["$","li","short-answer",{"children":["$","a",null,{"href":"#short-answer","children":"The short answer"}]}],["$","li","models",{"children":["$","a",null,{"href":"#models","children":"The three ways SEO is priced"}]}],["$","li","what-drives-cost",{"children":["$","a",null,{"href":"#what-drives-cost","children":"What actually drives the price"}]}],["$","li","cheap-seo",{"children":["$","a",null,{"href":"#cheap-seo","children":"Why ₹5,000-a-month SEO usually fails"}]}],["$","li","budget",{"children":["$","a",null,{"href":"#budget","children":"How to budget sensibly"}]}]],["$","li",null,{"children":["$","a",null,{"href":"#faq","children":"FAQs"}]}]]}]]}],["$","article",null,{"className":"gd-article","children":[["$","p",null,{"className":"gd-intro","children":"\"How much does SEO cost?\" is the first question every business owner asks — and most agencies dodge it. This guide gives you honest market ranges for India in 2026, explains what you're actually paying for, and shows you how to tell a fair quote from a waste of money. SEO is an investment with a lag, not a switch you flip, so understanding the pricing helps you budget for results rather than disappointment."}],[["$","section","short-answer",{"id":"short-answer","className":"gd-section","children":[["$","h2",null,{"children":"The short answer"}],[["$","p","0",{"children":"In India, most small-to-mid businesses pay somewhere between ₹15,000 and ₹75,000 per month for a genuine, ongoing SEO retainer in 2026. Freelancers and very small packages can start lower; competitive niches and enterprise programmes run well above it. One-off project work (an audit, a technical fix, a migration) is usually quoted as a fixed fee rather than monthly."}],["$","p","1",{"children":"Those are ranges, not a quote — the right number for you depends on your market, your competition and how fast you want to move. The section below explains what moves the needle."}]],"$undefined"]}],["$","section","models",{"id":"models","className":"gd-section","children":[["$","h2",null,{"children":"The three ways SEO is priced"}],[["$","p","0",{"children":"Agencies and freelancers typically price SEO one of three ways. Knowing which model you're being sold helps you compare like with like:"}]],["$","ul",null,{"className":"gd-list","children":[["$","li","0",{"children":"Monthly retainer — the most common. You pay a fixed monthly fee for an ongoing programme (strategy, content, technical work, links, reporting). Best for sustained growth."}],["$","li","1",{"children":"Project / fixed-scope — a defined piece of work for a fixed price: a technical audit, a site migration, a one-time on-page overhaul. Best when you need a specific problem solved."}],["$","li","2",{"children":"Performance / commission — you pay partly based on rankings or traffic. Sounds attractive but often comes with thin fundamentals and short-term tactics; treat with caution."}]]}]]}],["$","section","what-drives-cost",{"id":"what-drives-cost","className":"gd-section","children":[["$","h2",null,{"children":"What actually drives the price"}],[["$","p","0",{"children":"Two businesses can get quotes 3× apart for good reason. The main factors:"}]],["$","ul",null,{"className":"gd-list","children":[["$","li","0",{"children":"Competition — ranking a local service in a small town is far cheaper than ranking a national e-commerce brand against deep-pocketed competitors."}],["$","li","1",{"children":"Current site health — a fast, well-structured site needs less remedial work than a slow, broken one carrying years of technical debt."}],["$","li","2",{"children":"Scope — national and multi-city SEO, or large product catalogues, need more content and more links than a single-location business."}],"$L48","$L49"]}]]}],"$L4a","$L4b"],"$L4c","$L4d"]}]]}]
+45:["$","section",null,{"className":"gd-more","children":[["$","h2",null,{"children":"Keep reading"}],["$","div",null,{"className":"gd-more-grid","children":[["$","$L34","seo-vs-ppc",{"href":"/guides/seo-vs-ppc","className":"gd-more-card","children":[["$","span",null,{"className":"gd-more-cat","children":"SEO"}],["$","span",null,{"className":"gd-more-title","children":"SEO vs PPC: Which Is Right for Your Business?"}],["$","span",null,{"className":"gd-more-read","children":[8," min read →"]}]]}],["$","$L34","technical-seo-basics",{"href":"/guides/technical-seo-basics","className":"gd-more-card","children":[["$","span",null,{"className":"gd-more-cat","children":"SEO"}],["$","span",null,{"className":"gd-more-title","children":"Technical SEO Basics: A Beginner's Checklist"}],["$","span",null,{"className":"gd-more-read","children":[7," min read →"]}]]}]]}]]}]
+46:["$","$L4e",null,{}]
+4f:T13e1,
+        .gd-wrap { color: var(--color-text-primary); }
+        .gd-crumbs { max-width: 1080px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; font-size: 0.8rem; color: var(--color-text-muted); padding: 1.25rem 1.25rem 0; }
+        .gd-crumbs a { color: var(--color-text-secondary); text-decoration: none; }
+        .gd-crumbs a:hover { color: #2563EB; }
+        .gd-crumb-current { color: var(--color-text-primary); }
+        .gd-head { max-width: 1080px; margin: 0 auto; padding: 1.5rem 1.25rem 1rem; }
+        .gd-badge { display: inline-block; background: rgba(67,56,202,0.12); color: #4338CA; border: 1px solid rgba(67,56,202,0.3); border-radius: 100px; padding: 0.3rem 0.9rem; font-size: 0.75rem; font-weight: 700; margin-bottom: 1rem; }
+        .gd-head h1 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); line-height: 1.15; margin: 0 0 1rem; }
+        .gd-excerpt { font-size: clamp(1rem, 2vw, 1.2rem); color: var(--color-text-secondary); line-height: 1.6; max-width: 720px; margin: 0 0 0.75rem; }
+        .gd-meta { font-size: 0.82rem; color: var(--color-text-muted); margin: 0; }
+        .gd-layout { max-width: 1080px; margin: 0 auto; padding: 1.5rem 1.25rem; display: grid; grid-template-columns: 240px 1fr; gap: 2.5rem; align-items: start; }
+        @media (max-width: 860px) { .gd-layout { grid-template-columns: 1fr; gap: 1rem; } .gd-toc { position: static !important; } }
+        .gd-toc { position: sticky; top: 90px; }
+        .gd-toc-title { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-muted); font-weight: 700; margin: 0 0 0.75rem; }
+        .gd-toc ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; border-left: 2px solid var(--color-border, rgba(15, 23, 42, 0.1)); }
+        .gd-toc a { display: block; padding-left: 0.9rem; color: var(--color-text-secondary); text-decoration: none; font-size: 0.85rem; line-height: 1.4; }
+        .gd-toc a:hover { color: #2563EB; }
+        .gd-article { max-width: 720px; }
+        .gd-intro { font-size: 1.1rem; line-height: 1.8; color: var(--color-text-secondary); margin: 0 0 2rem; }
+        .gd-section { margin-bottom: 2rem; scroll-margin-top: 90px; }
+        .gd-section h2 { font-size: clamp(1.3rem, 3vw, 1.7rem); margin: 0 0 1rem; }
+        .gd-section p { font-size: 0.98rem; line-height: 1.8; color: var(--color-text-secondary); margin: 0 0 1rem; }
+        .gd-list { margin: 0 0 1rem; padding-left: 1.25rem; display: grid; gap: 0.5rem; }
+        .gd-list li { font-size: 0.95rem; line-height: 1.6; color: var(--color-text-secondary); }
+        .gd-faq { display: grid; gap: 0.75rem; }
+        .gd-faq-item { background: var(--color-bg-card, rgba(15, 23, 42, 0.03)); border: 1px solid var(--color-border, rgba(15, 23, 42, 0.08)); border-radius: 12px; padding: 0.4rem 1.1rem; }
+        .gd-faq-item summary { cursor: pointer; font-weight: 600; padding: 0.7rem 0; font-size: 0.95rem; list-style: none; }
+        .gd-faq-item summary::-webkit-details-marker { display: none; }
+        .gd-faq-item summary::after { content: "+"; float: right; color: #2563EB; font-weight: 800; }
+        .gd-faq-item[open] summary::after { content: "−"; }
+        .gd-faq-item p { font-size: 0.9rem; line-height: 1.7; color: var(--color-text-secondary); margin: 0 0 0.8rem; }
+        .gd-related { margin-top: 2.5rem; background: linear-gradient(135deg, rgba(67,56,202,0.1), rgba(37,99,235,0.06)); border: 1px solid rgba(67,56,202,0.25); border-radius: 16px; padding: 1.5rem; }
+        .gd-related h2 { font-size: 1.2rem; margin: 0 0 0.5rem; }
+        .gd-related p { font-size: 0.9rem; color: var(--color-text-secondary); margin: 0 0 1rem; }
+        .gd-related-links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+        .gd-related-link { background: rgba(15, 23, 42, 0.05); border: 1px solid var(--color-border, rgba(15, 23, 42, 0.12)); border-radius: 8px; padding: 0.6rem 1rem; font-size: 0.85rem; font-weight: 600; color: var(--color-text-primary); text-decoration: none; }
+        .gd-related-link:hover { border-color: #2563EB; color: #2563EB; }
+        .gd-more { max-width: 1080px; margin: 3rem auto 0; padding: 0 1.25rem; }
+        .gd-more h2 { font-size: 1.4rem; margin: 0 0 1.25rem; }
+        .gd-more-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+        .gd-more-card { display: flex; flex-direction: column; gap: 0.5rem; background: var(--color-bg-card, rgba(15, 23, 42, 0.03)); border: 1px solid var(--color-border, rgba(15, 23, 42, 0.08)); border-radius: 14px; padding: 1.25rem; text-decoration: none; transition: border-color 0.2s, transform 0.2s; }
+        .gd-more-card:hover { border-color: #2563EB; transform: translateY(-3px); }
+        .gd-more-cat { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: #4338CA; font-weight: 700; }
+        .gd-more-title { font-size: 1rem; font-weight: 700; color: var(--color-text-primary); line-height: 1.4; }
+        .gd-more-read { font-size: 0.8rem; color: #2563EB; font-weight: 600; }
+      50:I[27201,["$f","$10","$11"],"IconMark"]
+47:["$","style",null,{"children":"$4f"}]
+48:["$","li","3",{"children":"Content volume — content is where a lot of SEO budget goes; more pages and more depth cost more to produce and maintain."}]
+49:["$","li","4",{"children":"Speed — moving fast (more content and links per month) costs more than a slow, steady programme."}]
+4a:["$","section","cheap-seo",{"id":"cheap-seo","className":"gd-section","children":[["$","h2",null,{"children":"Why ₹5,000-a-month SEO usually fails"}],[["$","p","0",{"children":"If a quote looks too good to be true, it almost always is. At the very bottom of the market, the economics simply don't allow for real strategy, quality content or genuine links — so the \"work\" tends to be automated reports, spun articles and spammy backlinks that can actively harm your site."}],["$","p","1",{"children":"Cheap SEO is the most expensive kind, because you pay for it twice: once for the service, and again to undo the damage. If budget is tight, it's better to buy a smaller scope of real work than a large scope of fake work."}]],"$undefined"]}]
+4b:["$","section","budget",{"id":"budget","className":"gd-section","children":[["$","h2",null,{"children":"How to budget sensibly"}],[["$","p","0",{"children":"Think of SEO as a share of the revenue you expect it to generate, not a cost to minimise. Start from the value of a customer: if a new client is worth ₹50,000 to you and SEO can realistically bring a handful a month, a ₹30–40k retainer is a strong return, not an expense."}],["$","p","1",{"children":"Use the SEO ROI calculator below to sanity-check any quote against the traffic and revenue it could return — that turns \"is this expensive?\" into \"does this pay back?\", which is the only question that matters."}]],"$undefined"]}]
+4c:["$","section",null,{"id":"faq","className":"gd-section","children":[["$","h2",null,{"children":"Frequently asked questions"}],["$","div",null,{"className":"gd-faq","children":[["$","details","How much does SEO cost per month in India?",{"className":"gd-faq-item","children":[["$","summary",null,{"children":"How much does SEO cost per month in India?"}],["$","p",null,{"children":"For most small-to-mid businesses, a genuine ongoing SEO retainer commonly ranges from about ₹15,000 to ₹75,000 per month in 2026. Freelancers and starter packages can be lower; competitive or national campaigns run higher. The right figure depends on your competition, site health and how fast you want results."}]]}],["$","details","Is SEO cheaper than Google Ads?",{"className":"gd-faq-item","children":[["$","summary",null,{"children":"Is SEO cheaper than Google Ads?"}],["$","p",null,{"children":"Over time, usually yes. Ads stop the moment you stop paying, while SEO builds an asset that keeps returning traffic after the work is done. SEO costs more upfront in patience — it takes months to compound — but the cost per lead typically falls over time, whereas ad costs tend to rise."}]]}],["$","details","How long before SEO pays off?",{"className":"gd-faq-item","children":[["$","summary",null,{"children":"How long before SEO pays off?"}],["$","p",null,{"children":"Most businesses see meaningful movement in 3–6 months and stronger compounding returns by 9–12 months, depending on competition and starting point. Anyone promising first-page rankings in a few weeks is either targeting terms nobody searches or using tactics that risk a penalty."}]]}],["$","details","Should I hire a freelancer or an agency?",{"className":"gd-faq-item","children":[["$","summary",null,{"children":"Should I hire a freelancer or an agency?"}],["$","p",null,{"children":"A skilled freelancer can be great value for a focused scope; an agency brings a team across strategy, content, technical and links, which matters for larger or faster programmes. Judge either on the quality of their thinking and past work, not just the price."}]]}]]}]]}]
+4d:["$","section",null,{"className":"gd-related","children":[["$","h2",null,{"children":"Put this into action"}],["$","p",null,{"children":"Ready to act on this? These can help:"}],["$","div",null,{"className":"gd-related-links","children":[["$","$L34","/services/seo",{"href":"/services/seo","className":"gd-related-link","children":["SEO Services"," →"]}],["$","$L34","/tools/seo-roi-calculator",{"href":"/tools/seo-roi-calculator","className":"gd-related-link","children":["SEO ROI Calculator"," →"]}],["$","$L34","/pricing",{"href":"/pricing","className":"gd-related-link","children":["See Our Pricing"," →"]}]]}]]}]
+2f:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+2c:null
+32:[["$","title","0",{"children":"How Much Does SEO Cost in India? (2026 Pricing Guide) | TechGeekStudio"}],["$","meta","1",{"name":"description","content":"A straight answer on SEO pricing in India — real market ranges for freelancers, agencies and enterprise, what actually drives the cost, and how to budget without getting burned."}],["$","meta","2",{"name":"author","content":"TechGeekStudio"}],["$","meta","3",{"name":"creator","content":"TechGeekStudio"}],["$","meta","4",{"name":"robots","content":"index, follow"}],["$","meta","5",{"name":"googlebot","content":"index, follow"}],["$","link","6",{"rel":"canonical","href":"https://techgeekstudio.com/guides/how-much-does-seo-cost-in-india/"}],["$","meta","7",{"property":"og:title","content":"How Much Does SEO Cost in India? (2026 Pricing Guide) | TechGeekStudio"}],["$","meta","8",{"property":"og:description","content":"A straight answer on SEO pricing in India — real market ranges for freelancers, agencies and enterprise, what actually drives the cost, and how to budget without getting burned."}],["$","meta","9",{"property":"og:url","content":"https://techgeekstudio.com/guides/how-much-does-seo-cost-in-india/"}],["$","meta","10",{"property":"og:image","content":"https://techgeekstudio.com/og/blog.png"}],["$","meta","11",{"property":"og:image:width","content":"1200"}],["$","meta","12",{"property":"og:image:height","content":"630"}],["$","meta","13",{"property":"og:image:alt","content":"How Much Does SEO Cost in India? (2026 Pricing Guide)"}],["$","meta","14",{"property":"og:type","content":"article"}],["$","meta","15",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","16",{"name":"twitter:title","content":"How Much Does SEO Cost in India? (2026 Pricing Guide) | TechGeekStudio"}],["$","meta","17",{"name":"twitter:description","content":"A straight answer on SEO pricing in India — real market ranges for freelancers, agencies and enterprise, what actually drives the cost, and how to budget without getting burned."}],["$","meta","18",{"name":"twitter:image","content":"https://techgeekstudio.com/og/blog.png"}],["$","link","19",{"rel":"icon","href":"/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","link","20",{"rel":"icon","href":"/favicon.svg","type":"image/svg+xml"}],["$","link","21",{"rel":"icon","href":"/favicon-32x32.png","type":"image/png","sizes":"32x32"}],["$","link","22",{"rel":"icon","href":"/favicon-16x16.png","type":"image/png","sizes":"16x16"}],["$","link","23",{"rel":"icon","href":"/favicon.ico","type":"image/x-icon"}],["$","link","24",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png","sizes":"180x180"}],["$","link","25",{"rel":"icon","href":"/favicon-192x192.png","sizes":"192x192"}],["$","$L50","26",{}]]
