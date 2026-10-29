@@ -1,18 +1,24 @@
 {
+  "lead-generation": [
+    {
+      "title": "How Real Estate Developers in India Generate Qualified Leads Online",
+      "href": "/blog/how-real-estate-developers-in-india-generate-qualified-leads-online-dmfO/",
+      "category": "Lead generation",
+      "summary": "Real estate lead generation India is a phrase you’ll see on almost every digital‑marketing forum these days. If you’re a developer, you already kno..."
+    },
+    {
+      "title": "AI Chatbot vs Live Chat: Which Captures More Leads?",
+      "href": "/blog/ai-chatbot-vs-live-chat-which-captures-more-leads-DJIi/",
+      "category": "Lead generation",
+      "summary": "In the Indian digital landscape, every marketer asks the same question: ai chatbot vs live chat—which tool will actually turn a visitor into a…"
+    }
+  ],
   "technical-seo": [
     {
       "title": "Technical SEO Audit Checklist for Growing Websites",
       "href": "/blog/technical-seo-audit-checklist-for-growing-websites-Fv7V/",
       "category": "Technical SEO",
       "summary": "When a site starts pulling in real traffic, the buzz about rankings turns into a panic about crawl errors, slow load times, and lost conversions.…"
-    }
-  ],
-  "lead-generation": [
-    {
-      "title": "AI Chatbot vs Live Chat: Which Captures More Leads?",
-      "href": "/blog/ai-chatbot-vs-live-chat-which-captures-more-leads-DJIi/",
-      "category": "Lead generation",
-      "summary": "In the Indian digital landscape, every marketer asks the same question: ai chatbot vs live chat—which tool will actually turn a visitor into a…"
     }
   ],
   "marketing-automation": [
