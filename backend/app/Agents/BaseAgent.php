@@ -7,6 +7,7 @@ use App\Models\AgentRun;
 use App\Models\AgentTask;
 use App\Services\AiProviderService;
 use App\Services\TaskEngine;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 
 /**
@@ -266,6 +267,33 @@ abstract class BaseAgent
     // ── Public entry point ─────────────────────────────────────────────────
 
     public function execute(): AgentResult
+    {
+        // V2 fleet guard: prevent overlapping cron ticks, manual runs, and
+        // event wakes from executing the same agent concurrently. A lock
+        // failure is treated as a quiet skip; the next scheduled tick can
+        // safely retry without creating duplicate sends or publishes.
+        $lock = null;
+        try {
+            $lock = Cache::lock('agent:v2:run:' . $this->key(), 900);
+            if (! $lock->get()) {
+                return AgentResult::skipped('another run is already in progress');
+            }
+        } catch (\Throwable) {
+            // Some local test stores do not implement atomic locks. Preserve
+            // existing execution behavior there; production stores do.
+            $lock = null;
+        }
+
+        try {
+            return $this->executeUnlocked();
+        } finally {
+            if ($lock) {
+                try { $lock->release(); } catch (\Throwable) { /* best effort */ }
+            }
+        }
+    }
+
+    private function executeUnlocked(): AgentResult
     {
         $this->runId      = Str::uuid()->toString();
         $this->record     = AgentRun::firstOrCreate(['agent_key' => $this->key()]);
