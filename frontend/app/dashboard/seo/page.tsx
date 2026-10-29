@@ -95,22 +95,6 @@ function renderMarkdown(md: string): string {
   return DOMPurify.sanitize(html);
 }
 
-const CHECKLIST = [
-  { done: true,  priority: "high",   text: "Enable HTTPS / SSL certificate" },
-  { done: true,  priority: "high",   text: "Submit sitemap to Google Search Console" },
-  { done: true,  priority: "high",   text: "Configure robots.txt correctly" },
-  { done: true,  priority: "medium", text: "Set up canonical tags on all pages" },
-  { done: true,  priority: "medium", text: "Add Open Graph meta tags for social sharing" },
-  { done: false, priority: "high",   text: "Add schema markup to all blog posts" },
-  { done: false, priority: "high",   text: "Register in Google Search Console" },
-  { done: false, priority: "medium", text: "Compress all images to WebP format" },
-  { done: false, priority: "medium", text: "Implement breadcrumb navigation with schema" },
-  { done: false, priority: "medium", text: "Set up Google Analytics 4" },
-  { done: false, priority: "low",    text: "Build 10 high-quality backlinks this month" },
-  { done: false, priority: "low",    text: "Create topic cluster content around main services" },
-];
-const doneCount = CHECKLIST.filter((c) => c.done).length;
-
 interface AutopilotConfig {
   enabled: boolean; blogs_per_day: number; auto_publish: boolean;
   content_tone: string; seed_keyword: string | null;
@@ -214,6 +198,16 @@ interface TechIssue {
   data: Record<string, unknown> | null;
   resolved: boolean;
   created_at: string;
+}
+interface SiteAudit {
+  core_web_vitals: { lcp: string | null; fid: string | null; inp: string | null; cls: string | null; score: number };
+  mobile_score: number | null;
+  technical_score: number;
+  pagespeed_score: number | null;
+  issues: { type: string; message: string; fix: string; action?: "pagespeed" | "technical" | "on_page" | "content_plan"; priority?: "high" | "medium" | "low"; impact?: string }[];
+  published_pages: number;
+  open_alerts: number;
+  last_checked: string;
 }
 
 /* ══════════════════════════════════════════════
@@ -319,6 +313,9 @@ export default function SeoAutopilotPage() {
   const [seoHealth, setSeoHealth] = useState<SeoHealth | null>(null);
   const [seoFixes, setSeoFixes] = useState<SeoFixItem[]>([]);
   const [techIssues, setTechIssues] = useState<TechIssue[]>([]);
+  const [siteAudit, setSiteAudit] = useState<SiteAudit | null>(null);
+  const [siteAuditLoading, setSiteAuditLoading] = useState(false);
+  const [siteAuditErr, setSiteAuditErr] = useState("");
   const [autoFixLoading, setAutoFixLoading] = useState(false);
   const [fixRunning, setFixRunning] = useState(false);
   const [techRunning, setTechRunning] = useState(false);
@@ -423,6 +420,21 @@ export default function SeoAutopilotPage() {
     } finally { setAutoFixLoading(false); }
   }, [token, BACKEND]);
 
+  const fetchSiteAudit = useCallback(async () => {
+    if (!token) return;
+    setSiteAuditLoading(true); setSiteAuditErr("");
+    try {
+      const r = await fetch(`${BACKEND}/api/dashboard/seo/audit`, { headers: { Authorization: `Bearer ${token}` } });
+      const d = await r.json();
+      if (!r.ok || !d?.data) throw new Error(d?.message || "Live SEO audit unavailable");
+      setSiteAudit(d.data as SiteAudit);
+    } catch (e) {
+      setSiteAuditErr(e instanceof Error ? e.message : "Live SEO audit unavailable");
+    } finally { setSiteAuditLoading(false); }
+  }, [token, BACKEND]);
+
+  useEffect(() => { if (activeTab === "audit") fetchSiteAudit(); }, [activeTab, fetchSiteAudit]);
+
   useEffect(() => { if (activeTab === "auto-fix") fetchAutoFix(); }, [activeTab, fetchAutoFix]);
 
   const handleRunOnPageFix = async () => {
@@ -447,6 +459,24 @@ export default function SeoAutopilotPage() {
       await fetchAutoFix();
     } catch { setAutoFixMsg("Error running technical audit"); }
     finally { setTechRunning(false); }
+  };
+
+  const handleAuditAction = async (action?: SiteAudit["issues"][number]["action"]) => {
+    if (action === "content_plan") {
+      setActiveTab("content-plan");
+      return;
+    }
+    if (action === "on_page") {
+      setActiveTab("auto-fix");
+      setAutoFixTab("fixes");
+      await handleRunOnPageFix();
+      return;
+    }
+    if (action === "technical" || action === "pagespeed") {
+      setActiveTab("auto-fix");
+      setAutoFixTab("technical");
+      await handleRunTechnicalAudit();
+    }
   };
 
   const handleResolveTechIssue = async (id: number) => {
@@ -751,7 +781,6 @@ export default function SeoAutopilotPage() {
       ? Math.round(keywords.filter((k) => k.current_position).reduce((s, k) => s + (k.current_position ?? 0), 0) / keywords.filter((k) => k.current_position).length)
       : null,
   };
-  const progressPct = Math.round((doneCount / CHECKLIST.length) * 100);
 
   /* ═══════════════════════════════════
      RENDER
@@ -1249,12 +1278,27 @@ export default function SeoAutopilotPage() {
       ═══════════════════════════════════ */}
       {activeTab === "audit" && (
         <div>
+          {siteAuditErr && <div className="seo-error">⚠ {siteAuditErr}</div>}
+          {siteAuditLoading && <div className="card" style={{ padding: "1rem", marginBottom: "1rem" }}>Running live SEO audit…</div>}
           <div className="audit-grid">
             {[
-              { title: "Core Web Vitals", score: 95, color: "#2563EB", icon: "⚡", items: ["LCP: 1.2s ✓", "FID: 8ms ✓", "CLS: 0.02 ✓", "TTFB: 180ms ✓"] },
-              { title: "Mobile Usability", score: 100, color: "#2563EB", icon: "📱", items: ["Responsive design ✓", "Touch targets OK ✓", "Font size OK ✓", "No intrusive interstitials ✓"] },
-              { title: "Technical SEO",   score: 88,  color: "#FFB800", icon: "🔧", items: ["Sitemap present ✓", "Robots.txt OK ✓", "Schema markup: partial ⚠", "Canonical tags: partial ⚠"] },
-              { title: "Page Speed",      score: 92,  color: "#2563EB", icon: "🚀", items: ["Images optimized ✓", "CSS/JS minified ✓", "Lazy loading ✓", "HTTP/2 enabled ✓"] },
+              { title: "Core Web Vitals", score: siteAudit?.core_web_vitals?.score ?? 0, color: (siteAudit?.core_web_vitals?.score ?? 0) >= 80 ? "#2563EB" : "#FFB800", icon: "⚡", items: [
+                `LCP: ${siteAudit?.core_web_vitals?.lcp ?? "Not measured"}`,
+                `INP/FID: ${siteAudit?.core_web_vitals?.inp ?? siteAudit?.core_web_vitals?.fid ?? "Not measured"}`,
+                `CLS: ${siteAudit?.core_web_vitals?.cls ?? "Not measured"}`,
+              ] },
+              { title: "Mobile Usability", score: siteAudit?.mobile_score ?? 0, color: (siteAudit?.mobile_score ?? 0) >= 90 ? "#2563EB" : "#FFB800", icon: "📱", items: [
+                siteAudit?.mobile_score == null ? "Live PageSpeed data unavailable" : `Mobile performance: ${siteAudit.mobile_score}/100`,
+                "Measured from live production URL",
+              ] },
+              { title: "Technical SEO", score: siteAudit?.technical_score ?? 0, color: (siteAudit?.technical_score ?? 0) >= 80 ? "#2563EB" : "#FFB800", icon: "🔧", items: [
+                `${siteAudit?.published_pages ?? 0} published pages checked`,
+                `${siteAudit?.open_alerts ?? 0} unresolved technical alerts`,
+              ] },
+              { title: "Page Speed", score: siteAudit?.pagespeed_score ?? 0, color: (siteAudit?.pagespeed_score ?? 0) >= 80 ? "#2563EB" : "#FFB800", icon: "🚀", items: [
+                siteAudit?.pagespeed_score == null ? "Live PageSpeed data unavailable" : `Mobile score: ${siteAudit.pagespeed_score}/100`,
+                siteAudit?.last_checked ? `Checked ${safeDate(siteAudit.last_checked)}` : "Not checked yet",
+              ] },
             ].map((a) => (
               <div key={a.title} className="audit-card card">
                 <div className="audit-icon">{a.icon}</div>
@@ -1277,16 +1321,21 @@ export default function SeoAutopilotPage() {
             {/* Issues */}
             <div className="card" style={{ flex: 1, padding: "1.5rem" }}>
               <h4 style={{ marginBottom: "1rem", fontSize: "0.9rem", fontWeight: 700 }}>⚠ Technical Issues</h4>
-              {[
-                { sev: "high",   text: "Schema markup missing on blog posts — impacts rich snippets" },
-                { sev: "high",   text: "Not registered in Google Search Console" },
-                { sev: "medium", text: "5 images not converted to WebP — affects page speed" },
-                { sev: "medium", text: "Breadcrumb navigation not implemented" },
-                { sev: "low",    text: "Consider adding FAQ schema to service pages" },
-              ].map(({ sev, text }) => (
-                <div key={text} className="issue-row">
-                  <span className={`issue-dot ${sev}`} />
-                  <span className="issue-text">{text}</span>
+              {!siteAudit && !siteAuditLoading && <div className="issue-text">Run the live audit to see measured issues.</div>}
+              {siteAudit?.issues.length === 0 && <div className="issue-text">✓ No measured issues found.</div>}
+              {(siteAudit?.issues ?? []).map((issue, index) => (
+                <div key={`issue-${index}`} className="issue-row">
+                  <span className={`issue-dot ${issue.priority === "high" || issue.type === "critical" ? "high" : issue.priority === "medium" || issue.type === "warning" ? "medium" : "low"}`} />
+                  <span className="issue-text" style={{ flex: 1 }}>
+                    <span style={{ display: "flex", gap: "0.4rem", alignItems: "center", flexWrap: "wrap" }}>
+                      {issue.message}
+                      {issue.priority && <small className="strat-badge" style={{ color: issue.priority === "high" ? "#7C3AED" : "#B45309" }}>{issue.priority} priority</small>}
+                    </span>
+                    <small style={{ display: "block", marginTop: 4, opacity: 0.75 }}>→ {issue.fix}{issue.impact ? ` · Impact: ${issue.impact}` : ""}</small>
+                  </span>
+                  {issue.action && <button className="btn btn-outline" style={{ fontSize: "0.7rem", padding: "0.35rem 0.55rem", whiteSpace: "nowrap" }} onClick={() => handleAuditAction(issue.action)}>
+                    {issue.action === "content_plan" ? "Plan content" : issue.action === "on_page" ? "Run on-page fix" : "Run technical check"}
+                  </button>}
                 </div>
               ))}
             </div>
@@ -1295,27 +1344,22 @@ export default function SeoAutopilotPage() {
             <div className="card" style={{ flex: 1, padding: "1.5rem" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.25rem" }}>
                 <div>
-                  <h4 style={{ fontWeight: 700, fontSize: "0.9rem" }}>SEO Checklist</h4>
-                  <p style={{ fontSize: "0.75rem", color: "var(--color-text-secondary)", marginTop: "0.2rem" }}>{doneCount} / {CHECKLIST.length} done</p>
+                  <h4 style={{ fontWeight: 700, fontSize: "0.9rem" }}>Live audit summary</h4>
+                  <p style={{ fontSize: "0.75rem", color: "var(--color-text-secondary)", marginTop: "0.2rem" }}>{siteAudit ? `${siteAudit.published_pages} published pages measured` : "No live measurement yet"}</p>
                 </div>
-                <div className="progress-ring-sm" style={{ background: `conic-gradient(#2563EB ${progressPct * 3.6}deg, var(--color-border) 0)` }}>
-                  <div className="progress-pct">{progressPct}%</div>
+                <div className="progress-ring-sm" style={{ background: `conic-gradient(#2563EB ${(siteAudit?.technical_score ?? 0) * 3.6}deg, var(--color-border) 0)` }}>
+                  <div className="progress-pct">{siteAudit?.technical_score ?? 0}</div>
                 </div>
               </div>
               <div className="checklist-groups">
-                {(["high", "medium", "low"] as const).map((priority) => {
-                  const items = CHECKLIST.filter((c) => c.priority === priority);
-                  return (
-                    <div key={priority} className="checklist-group">
-                      <div className="checklist-group__title"><span className={`priority-dot ${priority}`} />{priority.charAt(0).toUpperCase() + priority.slice(1)} Priority</div>
-                      {items.map(({ done, text }) => (
-                        <div key={text} className={`checklist-item ${done ? "done" : ""}`}>
-                          <span className="check-icon">{done ? "✓" : "○"}</span><span>{text}</span>
-                        </div>
-                      ))}
-                    </div>
-                  );
-                })}
+                <div className="checklist-group">
+                  <div className="checklist-group__title"><span className="priority-dot high" />Measured next actions</div>
+                  {(siteAudit?.issues ?? []).slice(0, 6).map((issue, index) => (
+                    <div key={`next-${index}`} className="checklist-item"><span className="check-icon">→</span><span>{issue.fix}</span></div>
+                  ))}
+                  {siteAudit && siteAudit.issues.length === 0 && <div className="checklist-item done"><span className="check-icon">✓</span><span>No live issues detected</span></div>}
+                  {!siteAudit && <div className="checklist-item"><span className="check-icon">○</span><span>Open this tab to run the live audit</span></div>}
+                </div>
               </div>
             </div>
           </div>
