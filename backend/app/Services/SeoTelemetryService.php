@@ -120,6 +120,7 @@ class SeoTelemetryService
 
         $alerts = $this->syncRankingAlertsForUser($userId);
         Cache::forget("seo_audit_{$userId}");
+        Cache::forget("seo_audit_v2_{$userId}");
 
         if ($checked === 0) {
             return [
@@ -245,8 +246,32 @@ class SeoTelemetryService
 
     public function getAuditSnapshotForUser(int $userId): array
     {
-        return Cache::remember("seo_audit_{$userId}", 3600, function () use ($userId) {
-            $pageSpeed = $this->getPageSpeedSnapshot()[0] ?? [];
+        return Cache::remember("seo_audit_v2_{$userId}", 3600, function () use ($userId) {
+            // The dashboard health view must stay fast. A fresh Lighthouse
+            // run can take 30–90 seconds per strategy, so never block the
+            // normal audit request on two external calls. The explicit
+            // PageSpeed endpoint (or the technical audit action) remains the
+            // place that refreshes this cache; this view reports the latest
+            // measured snapshot and clearly says when none exists yet.
+            $siteUrl = $this->normalizeSiteUrl(config('services.frontend.url'));
+            $cachedPageSpeed = $siteUrl
+                ? Cache::get('seo_pagespeed_' . md5($siteUrl))
+                : null;
+            $pageSpeed = is_array($cachedPageSpeed) && isset($cachedPageSpeed[0])
+                ? $cachedPageSpeed[0]
+                : [
+                    'status' => 'not_run',
+                    'message' => config('services.pagespeed.key')
+                        ? 'Live PageSpeed has not been run yet. Use Run Technical Audit or PageSpeed refresh to measure it.'
+                        : 'PageSpeed Insights API key is not configured, so live Core Web Vitals data is unavailable.',
+                    'mobile_score' => null,
+                    'desktop_score' => null,
+                    'lcp' => null,
+                    'fid' => null,
+                    'inp' => null,
+                    'cls' => null,
+                    'ttfb' => null,
+                ];
             $publishedBlogs = Blog::where('author_id', $userId)->where('status', 'published');
 
             $publishedCount = (clone $publishedBlogs)->count();
@@ -404,6 +429,7 @@ class SeoTelemetryService
         $alert->forceFill(['resolved' => true])->save();
 
         Cache::forget("seo_audit_{$userId}");
+        Cache::forget("seo_audit_v2_{$userId}");
 
         return $alert->refresh();
     }
