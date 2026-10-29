@@ -68,6 +68,17 @@ class SocialAutoPublishAgent extends BaseAgent
                 $meta = is_array($post->schema_markup) ? $post->schema_markup : [];
                 $meta['_social_drafts']     = $drafts;
                 $meta['_social_generated_at'] = now()->toDateTimeString();
+                // Phase 1 visibility gate: every generated asset carries
+                // provenance and an explicit approval state. Drafts must not
+                // be mistaken for published social content.
+                $meta['_social_metadata'] = [
+                    'source_type'   => 'blog',
+                    'source_id'     => $post->id,
+                    'source_url'    => 'https://techgeekstudio.com/blog/' . $post->slug,
+                    'generated_by'  => $this->key(),
+                    'approval_status' => 'draft',
+                    'generated_at'  => now()->toIso8601String(),
+                ];
                 unset($meta['_needs_social'], $meta['_published_by_agent']);
 
                 $post->update(['schema_markup' => $meta]);
@@ -123,10 +134,43 @@ Guidelines:
 PROMPT;
 
         try {
-            return $ai->chatJson($prompt, 'You are an expert social media content strategist.', 800, null, $raw);
+            $result = $ai->chatJson($prompt, 'You are an expert social media content strategist.', 800, null, $raw);
+
+            // Store one consistent, schedulable asset shape regardless of the
+            // provider's platform-keyed JSON response. This prevents approval
+            // and scheduling code from accidentally treating copy strings as
+            // draft records.
+            $drafts = [];
+            foreach (['linkedin', 'twitter', 'instagram'] as $platform) {
+                if (!array_key_exists($platform, $result)) {
+                    continue;
+                }
+
+                $copy = $result[$platform];
+                if (is_array($copy)) {
+                    $copy = implode("\n\n", array_map('strval', $copy));
+                }
+
+                $drafts[] = [
+                    'platform' => $platform,
+                    'copy' => (string) $copy,
+                    'url' => $url,
+                    'status' => 'pending',
+                    'created' => now()->toIso8601String(),
+                ];
+            }
+
+            return $drafts ?: ['raw' => (string) json_encode($result)];
         } catch (\UnexpectedValueException) {
             // Still not JSON after a repair pass: keep the text for a human.
-            return ['raw' => (string) $raw];
+            return [[
+                'platform' => 'linkedin',
+                'copy' => (string) $raw,
+                'url' => $url,
+                'status' => 'pending',
+                'created' => now()->toIso8601String(),
+                'parse_warning' => true,
+            ]];
         }
     }
 }
