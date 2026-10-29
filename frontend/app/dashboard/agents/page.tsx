@@ -494,13 +494,7 @@ export default function AgentsPage() {
       >
         <div className="agent-card__header">
           <div className="agent-card__title-row">
-            <span className="agent-category-icon" aria-hidden="true">
-              <span className="agent-category-icon__base">{CATEGORY_ICON[agent.category] || "🤖"}</span>
-              <span className="agent-category-icon__glasses" aria-hidden="true">
-                <span />
-                <span />
-              </span>
-            </span>
+            <span className="agent-category-icon" aria-hidden="true">{CATEGORY_ICON[agent.category] || "🤖"}</span>
             <div>
               <div className="agent-name">{agent.name}</div>
               <div className="agent-schedule">{SCHEDULE_LABELS[agent.schedule] || agent.schedule}</div>
@@ -846,10 +840,10 @@ export default function AgentsPage() {
         .agents-subtitle { color: var(--color-text-muted); font-size: 0.85rem; margin: 0; }
 
         .agents-toolbar { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
-        .agents-search { display: flex; align-items: center; gap: 0.55rem; flex: 1 1 280px; min-width: 220px; color: var(--color-text-muted); background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: 9px; padding: 0.55rem 0.75rem; }
+        .agents-search { display: flex; align-items: center; gap: 0.55rem; flex: 1 1 280px; min-width: 220px; color: var(--color-text-muted); background: rgba(255,255,255,0.58); border: 1px solid rgba(255,255,255,0.86); border-radius: 11px; padding: 0.55rem 0.75rem; box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 8px 20px rgba(67,56,202,0.06); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
         .agents-search input { border: 0; outline: 0; background: transparent; color: var(--color-text-primary); width: 100%; font-size: 0.8rem; }
         .agents-search:focus-within { border-color: rgba(37,99,235,0.55); box-shadow: 0 0 0 3px rgba(37,99,235,0.08); }
-        .agents-filter select { appearance: auto; border: 1px solid var(--color-border); border-radius: 9px; background: var(--color-bg-card); color: var(--color-text-secondary); padding: 0.58rem 0.7rem; font-size: 0.78rem; }
+        .agents-filter select { appearance: auto; border: 1px solid rgba(255,255,255,0.86); border-radius: 11px; background: rgba(255,255,255,0.58); color: var(--color-text-secondary); padding: 0.58rem 0.7rem; font-size: 0.78rem; box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 8px 20px rgba(67,56,202,0.06); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
         .agents-filter-count { color: var(--color-text-muted); font-size: 0.72rem; }
         .agents-last-updated { color: var(--color-text-muted); font-size: 0.68rem; margin-left: auto; }
         .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
@@ -860,8 +854,9 @@ export default function AgentsPage() {
         /* Stats */
         .agents-stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; }
         .agents-stat-card {
-          background: var(--color-bg-card); border: 1px solid var(--color-border);
-          border-radius: 12px; padding: 1.1rem 1.25rem;
+          background: linear-gradient(145deg, rgba(255,255,255,0.7), rgba(245,247,255,0.46)); border: 1px solid rgba(255,255,255,0.88);
+          border-radius: 14px; padding: 1.1rem 1.25rem; box-shadow: 0 10px 26px rgba(67,56,202,0.07), inset 0 1px 0 rgba(255,255,255,0.8);
+          backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
         }
         .agents-stat-val { font-size: 1.8rem; font-weight: 800; line-height: 1; }
         .agents-stat-label { font-size: 0.72rem; color: var(--color-text-muted); margin-top: 0.35rem; text-transform: uppercase; letter-spacing: 0.06em; }
@@ -879,22 +874,20 @@ export default function AgentsPage() {
 
         /* Agent card */
         .agent-card {
-          background: var(--color-bg-card); border: 1px solid var(--color-border);
-          border-radius: 14px; padding: 1.1rem 1.2rem;
-          cursor: pointer; transition: border-color 0.2s, transform 0.15s;
+          background: linear-gradient(145deg, rgba(255,255,255,0.72), rgba(245,247,255,0.48));
+          border: 1px solid rgba(255,255,255,0.9); border-radius: 16px; padding: 1.1rem 1.2rem;
+          box-shadow: 0 12px 30px rgba(67,56,202,0.08), inset 0 1px 0 rgba(255,255,255,0.78);
+          backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+          cursor: pointer; transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
           position: relative;
         }
-        .agent-card:hover { border-color: rgba(67,56,202,0.4); transform: translateY(-1px); }
+        .agent-card:hover { border-color: rgba(37,99,235,0.45); transform: translateY(-2px); box-shadow: 0 16px 34px rgba(67,56,202,0.14), inset 0 1px 0 rgba(255,255,255,0.92); }
         .agent-card:focus-visible { outline: 3px solid rgba(37,99,235,0.35); outline-offset: 2px; }
-        .agent-card.selected { border-color: rgba(37,99,235,0.5); background: rgba(37,99,235,0.03); }
+        .agent-card.selected { border-color: rgba(37,99,235,0.55); background: linear-gradient(145deg, rgba(219,234,254,0.72), rgba(238,242,255,0.58)); box-shadow: 0 16px 34px rgba(37,99,235,0.14), inset 0 1px 0 rgba(255,255,255,0.9); }
         .agent-card.disabled { opacity: 0.55; }
         .agent-card__header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 0.65rem; gap: 0.5rem; }
         .agent-card__title-row { display: flex; align-items: flex-start; gap: 0.65rem; }
-        .agent-category-icon { position: relative; display: inline-flex; width: 1.65rem; height: 1.65rem; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
-        .agent-category-icon__base { font-size: 1.4rem; line-height: 1; filter: saturate(1.05); }
-        .agent-category-icon__glasses { position: absolute; left: 50%; top: 48%; display: flex; gap: 1px; transform: translate(-50%, -50%); pointer-events: none; }
-        .agent-category-icon__glasses::after { content: ""; position: absolute; left: 50%; top: 4px; width: 3px; height: 1px; transform: translateX(-50%); background: currentColor; opacity: 0.9; }
-        .agent-category-icon__glasses span { display: block; width: 7px; height: 5px; border: 1.5px solid currentColor; border-radius: 2px; background: rgba(255,255,255,0.28); box-shadow: 0 0 2px rgba(15,23,42,0.18); }
+        .agent-category-icon { display: inline-flex; width: 1.65rem; height: 1.65rem; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; font-size: 1.4rem; line-height: 1; }
         .agent-name { font-size: 0.88rem; font-weight: 700; color: var(--color-text-primary); line-height: 1.2; }
         .agent-schedule { font-size: 0.7rem; color: var(--color-text-muted); margin-top: 0.2rem; }
         .agent-card__controls { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
@@ -1029,8 +1022,10 @@ export default function AgentsPage() {
 
         /* Logs panel */
         .agents-logs-panel {
-          background: var(--color-bg-card); border: 1px solid var(--color-border);
-          border-radius: 14px; overflow: hidden; position: sticky; top: 80px;
+          background: linear-gradient(145deg, rgba(255,255,255,0.68), rgba(245,247,255,0.44)); border: 1px solid rgba(255,255,255,0.88);
+          border-radius: 16px; overflow: hidden; position: sticky; top: 80px;
+          box-shadow: 0 14px 32px rgba(67,56,202,0.09), inset 0 1px 0 rgba(255,255,255,0.82);
+          backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
           max-height: calc(100vh - 140px); display: flex; flex-direction: column;
         }
         .logs-panel__header {
