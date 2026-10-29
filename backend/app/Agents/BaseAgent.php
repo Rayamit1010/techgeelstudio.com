@@ -55,6 +55,33 @@ abstract class BaseAgent
     }
 
     /**
+     * Return the agent's effective runtime contract for dashboards and audits.
+     *
+     * This deliberately reports capability names and lifecycle flags only —
+     * never secrets or provider credentials. Reading from AgentRun first means
+     * an operator can safely narrow a single agent without changing the global
+     * registry configuration.
+     */
+    public function capabilityProfile(): array
+    {
+        $record = $this->getRecord();
+
+        return [
+            'agent_key'        => $this->key(),
+            'department'       => $record->department,
+            'role'             => $record->role,
+            'autonomy'         => $record->autonomy ?? config("agents.autonomy.{$this->key()}", 'A'),
+            'permissions'      => $record->permissions ?? config("agents.permissions.{$this->key()}", []),
+            'handles_tasks'    => $this->handlesTasks(),
+            'event_driven'     => $this->wakesOnEvents(),
+            'schedule'         => $record->schedule,
+            'retry_limit'      => (int) $record->retry_limit,
+            'health_status'    => $record->health_status,
+            'kpis'             => $record->kpis ?? [],
+        ];
+    }
+
+    /**
      * Least privilege: may this agent do the thing it is about to do?
      *
      * Denies by default. An agent with no permissions granted can do nothing

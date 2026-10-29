@@ -39,8 +39,9 @@ class AgentController extends Controller
                 'success_rate' => $record->run_count > 0 ? round(($record->success_count / $record->run_count) * 100, 1) : null,
                 'config'       => $record->config ?? [],
                 'autonomy'     => config("agents.autonomy.{$record->agent_key}", 'A'),
-                'capabilities' => config("agents.permissions.{$record->agent_key}", []),
-                'health'       => ! $record->enabled ? 'disabled' : ($record->last_status === 'failed' ? 'attention' : 'healthy'),
+                'capabilities' => $record->permissions ?? config("agents.permissions.{$record->agent_key}", []),
+                'capability_profile' => $agent->capabilityProfile(),
+                'health'       => ! $record->enabled ? 'disabled' : (in_array($record->health_status, ['failing', 'overdue'], true) || $record->last_status === 'failed' ? 'attention' : 'healthy'),
             ];
         }, $agents);
 
@@ -51,6 +52,8 @@ class AgentController extends Controller
     public function show(string $key): JsonResponse
     {
         $record = AgentRun::where('agent_key', $key)->firstOrFail();
+        $agent = BaseAgent::only([$key]);
+        $agent = $agent ? reset($agent) : null;
 
         return response()->json([
             'data' => [
@@ -73,8 +76,9 @@ class AgentController extends Controller
                 'success_rate' => $record->run_count > 0 ? round(($record->success_count / $record->run_count) * 100, 1) : null,
                 'config'       => $record->config ?? [],
                 'autonomy'     => config("agents.autonomy.{$record->agent_key}", 'A'),
-                'capabilities' => config("agents.permissions.{$record->agent_key}", []),
-                'health'       => ! $record->enabled ? 'disabled' : ($record->last_status === 'failed' ? 'attention' : 'healthy'),
+                'capabilities' => $record->permissions ?? config("agents.permissions.{$record->agent_key}", []),
+                'capability_profile' => $agent?->capabilityProfile(),
+                'health'       => ! $record->enabled ? 'disabled' : (in_array($record->health_status, ['failing', 'overdue'], true) || $record->last_status === 'failed' ? 'attention' : 'healthy'),
             ],
         ]);
     }
