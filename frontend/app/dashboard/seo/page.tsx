@@ -210,6 +210,19 @@ interface SiteAudit {
   last_checked: string;
 }
 
+function inferAuditAction(issue: SiteAudit["issues"][number]): NonNullable<SiteAudit["issues"][number]["action"]> {
+  if (issue.action) return issue.action;
+  const text = `${issue.message} ${issue.fix}`.toLowerCase();
+  if (text.includes("thin content") || text.includes("expand thin")) return "content_plan";
+  if (text.includes("title") || text.includes("description") || text.includes("schema") || text.includes("meta")) return "on_page";
+  return "technical";
+}
+
+function inferAuditPriority(issue: SiteAudit["issues"][number]): "high" | "medium" | "low" {
+  if (issue.priority) return issue.priority;
+  return issue.type === "critical" || issue.type === "warning" ? "high" : "medium";
+}
+
 /* ══════════════════════════════════════════════
    PAGE COMPONENT
 ══════════════════════════════════════════════ */
@@ -1324,19 +1337,23 @@ export default function SeoAutopilotPage() {
               {!siteAudit && !siteAuditLoading && <div className="issue-text">Run the live audit to see measured issues.</div>}
               {siteAudit?.issues.length === 0 && <div className="issue-text">✓ No measured issues found.</div>}
               {(siteAudit?.issues ?? []).map((issue, index) => (
-                <div key={`issue-${index}`} className="issue-row">
-                  <span className={`issue-dot ${issue.priority === "high" || issue.type === "critical" ? "high" : issue.priority === "medium" || issue.type === "warning" ? "medium" : "low"}`} />
+                (() => {
+                  const action = inferAuditAction(issue);
+                  const priority = inferAuditPriority(issue);
+                  return <div key={`issue-${index}`} className="issue-row">
+                  <span className={`issue-dot ${priority === "high" ? "high" : priority === "medium" ? "medium" : "low"}`} />
                   <span className="issue-text" style={{ flex: 1 }}>
                     <span style={{ display: "flex", gap: "0.4rem", alignItems: "center", flexWrap: "wrap" }}>
                       {issue.message}
-                      {issue.priority && <small className="strat-badge" style={{ color: issue.priority === "high" ? "#7C3AED" : "#B45309" }}>{issue.priority} priority</small>}
+                      <small className="strat-badge" style={{ color: priority === "high" ? "#7C3AED" : "#B45309" }}>{priority} priority</small>
                     </span>
                     <small style={{ display: "block", marginTop: 4, opacity: 0.75 }}>→ {issue.fix}{issue.impact ? ` · Impact: ${issue.impact}` : ""}</small>
                   </span>
-                  {issue.action && <button className="btn btn-outline" style={{ fontSize: "0.7rem", padding: "0.35rem 0.55rem", whiteSpace: "nowrap" }} onClick={() => handleAuditAction(issue.action)}>
-                    {issue.action === "content_plan" ? "Plan content" : issue.action === "on_page" ? "Run on-page fix" : "Run technical check"}
-                  </button>}
-                </div>
+                  <button className="btn btn-outline" style={{ fontSize: "0.7rem", padding: "0.35rem 0.55rem", whiteSpace: "nowrap" }} onClick={() => handleAuditAction(action)}>
+                    {action === "content_plan" ? "Plan content" : action === "on_page" ? "Run on-page fix" : "Run technical check"}
+                  </button>
+                </div>;
+                })()
               ))}
             </div>
 
