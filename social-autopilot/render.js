@@ -30,6 +30,7 @@ try {
 
 const W = 1080, H = 1080, M = 88;              // canvas + side margin
 const CW = W - M * 2;                          // content width (904)
+const REEL_W = 1080, REEL_H = 1920, REEL_M = 92;
 
 /* Light palette, aligned to the site's tokens. */
 const BG      = "#FFFFFF";
@@ -457,6 +458,107 @@ async function writeSlide(inner, accent, outPath) {
   return outPath;
 }
 
+/** Write a native 9:16 scene. Reels must be composed vertically, not made by
+ * padding a square card with empty space. */
+async function writeReelScene(inner, accent, outPath) {
+  const svg = `<svg width="${REEL_W}" height="${REEL_H}" xmlns="http://www.w3.org/2000/svg">
+  ${slideDefs(accent)}
+  ${inner}
+</svg>`;
+  if (/NaN|undefined|Infinity/.test(svg)) {
+    throw new Error("reel scene: SVG contains a non-finite value — refusing to publish");
+  }
+  await sharp(Buffer.from(svg)).jpeg({ quality: 92, chromaSubsampling: "4:4:4" }).toFile(outPath);
+  return outPath;
+}
+
+function reelChrome(accent, counter) {
+  return (
+    `<rect width="${REEL_W}" height="${REEL_H}" fill="${BG}"/>` +
+    `<rect width="${REEL_W}" height="${REEL_H}" fill="url(#dots)"/>` +
+    `<rect x="0" y="0" width="12" height="${REEL_H}" fill="${accent}"/>` +
+    `<rect x="${REEL_M}" y="82" width="54" height="54" rx="14" fill="url(#mark)"/>` +
+    tp("xb", "TG", REEL_M + 27, 119, 21, "#FFFFFF", { anchor: "middle" }) +
+    tp("sb", "TechGeekStudio", REEL_M + 70, 119, 24, INK) +
+    tp("md", counter, REEL_W - REEL_M, 119, 18, MUTE, { anchor: "end", tracking: 1.3 })
+  );
+}
+
+function reelFooter(accent, label = "SAVE THIS") {
+  return (
+    `<rect x="${REEL_M}" y="1790" width="${REEL_W - REEL_M * 2}" height="2" fill="${HAIR}"/>` +
+    tp("sb", label, REEL_M, 1848, 20, accent, { tracking: 2.2 }) +
+    tp("md", "techgeekstudio.com", REEL_W - REEL_M, 1848, 22, INK, { anchor: "end" })
+  );
+}
+
+/**
+ * Render a Reel as true vertical scenes: hook → three value beats → CTA.
+ * Text is intentionally large and subtitle-safe so the same asset works with
+ * voiceover or native audio layered later by video.js.
+ */
+async function renderReelScenes(raw, outDir, themeIndex) {
+  const t = {
+    category: clean(raw.category || "Digital Marketing"),
+    headline: clean(raw.headline),
+    hook: clean(raw.hook || raw.headline),
+    subtext: clean(raw.subtext),
+    points: Array.isArray(raw.points) ? raw.points.map(clean).filter(Boolean).slice(0, 3) : [],
+  };
+  if (t.points.length !== 3) throw new Error(`reel scenes need exactly 3 points, got ${t.points.length}`);
+  fs.mkdirSync(outDir, { recursive: true });
+  const th = THEMES[(themeIndex ?? Math.floor(Date.now() / 86400000)) % THEMES.length];
+  const accent = th.accent;
+  const paths = [];
+  const file = (n) => path.join(outDir, `reel-${n}.jpg`);
+  const maxW = REEL_W - REEL_M * 2;
+
+  // 1 — hook: readable in the first second and strong as the Reel cover.
+  {
+    const h = fitLines(t.hook, "xb", { maxLines: 5, tracking: -1.7, maxW, budgetH: 650, fsMax: 104, fsMin: 54, lhRatio: 1.03 });
+    const y0 = 530;
+    let inner = reelChrome(accent, "01 / 05") +
+      tp("sb", t.category.toUpperCase(), REEL_M, 310, 22, accent, { tracking: 2.4 }) +
+      headline(h.lines, REEL_M, y0, h.fsize, h.lh, accent);
+    const after = y0 + (h.lines.length - 1) * h.lh + 82;
+    if (t.subtext) {
+      const s = fitLines(t.subtext, "md", { maxLines: 3, maxW, fsMax: 34, fsMin: 28, lhRatio: 1.2 });
+      inner += s.lines.map((l, i) => tp("md", l, REEL_M, after + i * s.lh, s.fsize, BODY)).join("");
+    }
+    inner += reelFooter(accent, "WATCH THE FIX");
+    paths.push(await writeReelScene(inner, accent, file(1)));
+  }
+
+  // 2-4 — one visual beat per scene; each gets a progress number and ample air.
+  for (let i = 0; i < 3; i++) {
+    const h = fitLines(t.points[i], "xb", { maxLines: 4, tracking: -1.5, maxW, budgetH: 520, fsMax: 92, fsMin: 48, lhRatio: 1.06 });
+    const badgeY = 455;
+    const y0 = 715;
+    const inner = reelChrome(accent, `0${i + 2} / 05`) +
+      `<circle cx="${REEL_M + 56}" cy="${badgeY}" r="56" fill="${accent}"/>` +
+      tp("xb", String(i + 1), REEL_M + 56, badgeY + 20, 56, "#FFFFFF", { anchor: "middle" }) +
+      h.lines.map((l, k) => tp("xb", l, REEL_M, y0 + k * h.lh, h.fsize, INK, { tracking: -1.5 })).join("") +
+      tp("md", "ONE PRACTICAL MOVE", REEL_M, 1340, 22, accent, { tracking: 2.2 }) +
+      reelFooter(accent, "SAVE THIS STEP");
+    paths.push(await writeReelScene(inner, accent, file(i + 2)));
+  }
+
+  // 5 — CTA: deliberately different from the hook and safe for a cover grid.
+  {
+    const h = fitLines("Want this done for you?", "xb", { maxLines: 3, maxW, budgetH: 400, fsMax: 92, fsMin: 54, lhRatio: 1.06 });
+    const y0 = 610;
+    const btnW = Math.round(measure("sb", "Book a free audit", 28) + 88);
+    const inner = reelChrome(accent, "05 / 05") +
+      headline(h.lines, REEL_M, y0, h.fsize, h.lh, accent) +
+      tp("md", "Get a clear growth plan in 24 hours.", REEL_M, 980, 34, BODY) +
+      `<rect x="${REEL_M}" y="1080" width="${btnW}" height="82" rx="41" fill="${accent}"/>` +
+      tp("sb", "Book a free audit", REEL_M + 44, 1133, 28, "#FFFFFF") +
+      reelFooter(accent, "LINK IN BIO");
+    paths.push(await writeReelScene(inner, accent, file(5)));
+  }
+  return paths;
+}
+
 /**
  * Render a 5-slide carousel: cover → 3 takeaways → CTA.
  *
@@ -550,7 +652,7 @@ async function renderCarousel(raw, outDir, themeIndex) {
   return paths;
 }
 
-module.exports = { renderPost, renderCarousel };
+module.exports = { renderPost, renderCarousel, renderReelScenes, REEL_W, REEL_H };
 
 if (require.main === module) {
   const [category, headline, subtext, out, theme, pts] = process.argv.slice(2);

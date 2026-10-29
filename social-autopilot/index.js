@@ -17,7 +17,7 @@ const os = require("os");
 const path = require("path");
 const fs = require("fs");
 const { getTodayTopic } = require("./topics");
-const { renderPost, renderCarousel } = require("./render");
+const { renderPost, renderCarousel, renderReelScenes } = require("./render");
 const { resolveTargets, uploadImage, postFacebook, postInstagram, postInstagramCarousel, postFacebookAlbum, postInstagramReel, postThreads, postLinkedIn } = require("./publish");
 const history = require("./history");
 const insights = require("./insights");
@@ -153,7 +153,7 @@ function statusRow(name, id, err, link) {
 
   // 4) Host the image(s) publicly — Meta fetches them by URL, so every slide
   //    needs its own reachable address.
-  let imageUrl, slideUrls = null, reelUrl = null;
+  let imageUrl, slideUrls = null, reelUrl = null, reelScenePaths = null, reelCoverUrl = null;
   if (slidePaths) {
     slideUrls = [];
     for (const [i, p] of slidePaths.entries()) {
@@ -162,19 +162,25 @@ function statusRow(name, id, err, link) {
     imageUrl = slideUrls[0];               // cover doubles as the preview
     log(`Slides hosted: ${slideUrls.length}`);
 
-    // Turn the same slides into a vertical Reel. Instagram distributes Reels to
-    // NON-followers; a carousel mostly reaches people who already follow us, so
-    // on an account with no audience the Reel is the one with reach upside.
-    // Best-effort: if encoding or hosting fails we simply post the carousel.
+    // Render a separate native 9:16 composition. Reusing square slides here
+    // created empty bands and made the Reel feel like a repackaged carousel.
+    // Best-effort: if encoding or hosting fails we still publish the carousel.
     if (process.env.NO_REEL !== "1") {
       try {
+        const reelDir = path.join(os.tmpdir(), `tgs-reel-scenes-${date}`);
+        reelScenePaths = await renderReelScenes(topic, reelDir);
+        reelCoverUrl = await uploadImage(reelScenePaths[0], `daily-${date}-reel-cover.jpg`);
         const mp4 = path.join(os.tmpdir(), `tgs-reel-${date}.mp4`);
-        await video.buildReel(slidePaths, mp4);
+        await video.buildReel(reelScenePaths, mp4, {
+          audioPath: process.env.REEL_AUDIO_PATH || null,
+        });
         reelUrl = await uploadImage(mp4, `daily-${date}.mp4`);
         log(`Reel built and hosted: ${reelUrl} (${(fs.statSync(mp4).size / 1048576).toFixed(2)}MB)`);
       } catch (e) {
         log("Reel unavailable, carousel only:", e.message);
         reelUrl = null;
+        reelScenePaths = null;
+        reelCoverUrl = null;
       }
     }
   } else {
@@ -200,7 +206,7 @@ function statusRow(name, id, err, link) {
     try {
       const igCaption = topic.captions?.instagram || topic.fullCaption;
       results.instagram = reelUrl
-        ? await postInstagramReel(targets, reelUrl, igCaption, slideUrls?.[0])
+        ? await postInstagramReel(targets, reelUrl, igCaption, reelCoverUrl)
         : slideUrls
           ? await postInstagramCarousel(targets, slideUrls, igCaption)
           : await postInstagram(targets, imageUrl, igCaption);
@@ -253,6 +259,11 @@ function statusRow(name, id, err, link) {
       category: topic.category || null,
       headline: topic.headline,
       hook: topic.hook || null,
+      creativeVersion: reelUrl ? "reel-native-v2" : slideUrls ? "carousel-v2" : "image-v1",
+      format: reelUrl ? "reel" : slideUrls ? "carousel" : "image",
+      durationSeconds: reelUrl && reelScenePaths ? video.reelDuration(reelScenePaths.length) : null,
+      cta: topic.cta || "Link in bio",
+      creativeStyle: topic.creativeStyle || null,
       blogSlug: topic._blogSlug || null,   // so a post is only promoted once
       fbId: results.facebook || null,
       igId: results.instagram || null,
@@ -281,6 +292,11 @@ function statusRow(name, id, err, link) {
         hashtags: topic.hashtags || null,
         mediaUrl: imageUrl,
         mediaType: reelUrl ? "reel" : slideUrls ? "carousel" : "image",
+        creativeVersion: reelUrl ? "reel-native-v2" : slideUrls ? "carousel-v2" : "image-v1",
+        format: reelUrl ? "reel" : slideUrls ? "carousel" : "image",
+        durationSeconds: reelUrl && reelScenePaths ? video.reelDuration(reelScenePaths.length) : null,
+        cta: topic.cta || "Link in bio",
+        creativeStyle: topic.creativeStyle || null,
         slides: slideUrls || null,
         blogSlug: topic._blogSlug || null,
         fbId: results.facebook || null,

@@ -5,7 +5,9 @@ with the GitHub Action as a guarded recovery fallback:
 
 1. Picks a **trending digital-marketing topic** (AI-generated, grounded in real
    Google-Trends-India signals; falls back to a curated bank if the AI key is absent).
-2. Renders an on-brand **1080×1080 creative** (`sharp` + SVG — no browser).
+2. Renders an on-brand **1080×1080 carousel** plus a native **1080×1920 Reel**
+   (`sharp` + SVG — no browser). Reels use a hook scene, three value beats,
+   and a CTA scene instead of padding square cards into a vertical canvas.
 3. Uploads it to `techgeekstudio.com/social/` via SFTP (so it's a public URL).
 4. Publishes to the **Facebook Page** and the **linked Instagram Business account**
    via the Graph API.
@@ -50,6 +52,11 @@ Repo → **Settings → Secrets and variables → Actions → New repository sec
 Optional **Variables** (not secrets): `FB_PAGE_NAME` (default `techgeekstudio`),
 `REMOTE_SOCIAL_DIR` (default `/home/u604181275/domains/techgeekstudio.com/public_html/social`),
 `OPENROUTER_MODEL` (default `openai/gpt-4o-mini`).
+
+For an original or licensed Reel soundtrack, set `REEL_AUDIO_PATH` to a local
+audio file available to the Hostinger cron. If it is unset, the encoder adds a
+short silent AAC track so the Reel remains deterministic and Instagram-safe;
+the creative is still fully usable with native audio added in Instagram.
 
 ---
 
@@ -103,6 +110,7 @@ token exists, so do one manual `workflow_dispatch` run to confirm on activation.
 ## Files
 - `topics.js` — trending-topic selection (Trends RSS + AI + fallback bank)
 - `render.js` — pro creative generator (embedded Poppins in `fonts/`, JPEG out)
+- `video.js` — native 9:16 Reel encoder with optional audio and mobile-safe H.264/AAC output
 - `publish.js` — Facebook + Instagram Graph API + image hosting
 - `upload_image.py` — SFTP upload via paramiko (Node's ssh2 client hangs on
   Hostinger's SSH; the CI workflow `pip install`s paramiko automatically)

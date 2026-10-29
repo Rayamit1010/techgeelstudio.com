@@ -75,6 +75,11 @@ class SocialRecordCommand extends Command
                         'external_id' => $externalId,
                         'blog_slug'   => $data['blogSlug'] ?? null,
                         'slides'      => $data['slides'] ?? null,
+                        'creative_version' => $data['creativeVersion'] ?? null,
+                        'format'      => $data['format'] ?? ($data['mediaType'] ?? null),
+                        'duration_seconds' => $data['durationSeconds'] ?? null,
+                        'cta'         => $data['cta'] ?? null,
+                        'creative_style' => $data['creativeStyle'] ?? null,
                     ],
                 ]
             );

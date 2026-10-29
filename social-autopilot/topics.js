@@ -26,7 +26,7 @@ const WA = "+91 93542 23369";
 const AUDIT = "techgeekstudio.com/free-audit";
 
 const { brandBrief } = require("./brand");
-const { pillarForToday } = require("./strategy");
+const { pillarForToday, creativeStyleForToday } = require("./strategy");
 
 /* ---------------------------------------------------------------- trends --- */
 
@@ -71,6 +71,7 @@ function claimsFabricatedProof(obj) {
 async function generateWithAI(trends, pillar, avoid = [], perf = null) {
   if (!GEMINI_KEY && !AI_KEY) return null;   // no provider configured → use the bank
   const today = new Date().toISOString().slice(0, 10);
+  const creativeStyle = creativeStyleForToday();
   const trendLine = trends.length ? `Trending in India today: ${trends.join(", ")}.` : "";
   const avoidLine = avoid.length
     ? `Do NOT repeat these recent posts (pick a different angle/headline): ${avoid.slice(0, 12).map((h) => `"${h}"`).join(", ")}.\n\n`
@@ -113,7 +114,8 @@ async function generateWithAI(trends, pillar, avoid = [], perf = null) {
 
   const user =
     `Today is ${today}. ${trendLine}\n\n` +
-    `TODAY'S CONTENT PILLAR: ${pillar.label}. ${pillar.directive}\n\n` +
+    `TODAY'S CONTENT PILLAR: ${pillar.label}. ${pillar.directive}\n` +
+    `CREATIVE STYLE FOR TODAY: ${creativeStyle}. Make the first line usable as a spoken Reel hook and as on-screen text.\n\n` +
     avoidLine +
     perfLine +
     "Build the post around a specific, useful angle from the business's services. Only tie to " +
@@ -132,6 +134,8 @@ async function generateWithAI(trends, pillar, avoid = [], perf = null) {
     '  "instagram": full Instagram caption (hook + body + CTA), 150-400 chars, 2-4 emoji, NO hashtags\n' +
     '  "hashtags":  { "primary": [3-4 broad niche tags], "niche": [4-6 specific tags], "local": [2-3 Delhi/India tags] }, each starting with #\n' +
     '  "seo_keywords": [3-6 search phrases this post targets]';
+    // Keep output compact and machine-safe; the renderer supplies the visual
+    // structure while the model supplies the idea and hook.
 
   try {
     let raw = null;
@@ -478,7 +482,13 @@ const BANK = [
 
 function fromBank() {
   const day = Math.floor(Date.now() / 86400000); // days since epoch
-  const t = { ...BANK[day % BANK.length], _source: "bank" };
+  const t = {
+    ...BANK[day % BANK.length],
+    hook: BANK[day % BANK.length].headline,
+    points: ["Find the first gap", "Fix one step today", "Measure the change"],
+    cta: "Link in bio",
+    _source: "bank",
+  };
   return t;
 }
 
@@ -581,6 +591,7 @@ async function getTodayTopic(avoid = [], perf = null) {
   const ai = await generateWithAI(trends, pillar, avoid, perf);
   const t = ai || fromBank();
   t.pillar = pillar.label;
+  t.creativeStyle = creativeStyleForToday();
   t.trends = trends;
   t.captions = buildCaptions(t);
   t.fullCaption = t.captions.facebook; // backwards-compatible default

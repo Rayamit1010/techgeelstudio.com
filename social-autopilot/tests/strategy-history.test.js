@@ -1,12 +1,13 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { pillarForToday, dayNumber, ROTATION } = require('../strategy');
+const { pillarForToday, creativeStyleForToday, dayNumber, ROTATION } = require('../strategy');
 const { seen, postedToday, pillarPerformance } = require('../history');
 
 test('strategy is deterministic for the same UTC date', () => {
   const date = new Date('2026-10-21T12:00:00Z');
   assert.deepEqual(pillarForToday(date), pillarForToday(new Date(date)));
   assert.equal(dayNumber(date) % ROTATION.length, dayNumber(new Date(date)) % ROTATION.length);
+  assert.equal(creativeStyleForToday(date), creativeStyleForToday(new Date(date)));
 });
 
 test('history deduplication is case and punctuation insensitive', () => {

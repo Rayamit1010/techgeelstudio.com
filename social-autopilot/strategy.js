@@ -61,6 +61,17 @@ const ROTATION = [
   "authority", "case_study", "bts", "promo",
 ];
 
+// Visual formats rotate independently from the pillar so the feed does not
+// become a predictable sequence of identical cards.
+const CREATIVE_STYLES = [
+  "founder POV",
+  "myth vs reality",
+  "three-step teardown",
+  "before and after",
+  "quick audit checklist",
+  "question-led explainer",
+];
+
 /** Day number since epoch (UTC) — stable per calendar day. */
 function dayNumber(d = new Date()) {
   return Math.floor(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) / 86400000);
@@ -72,4 +83,8 @@ function pillarForToday(date = new Date()) {
   return { key, ...PILLARS[key] };
 }
 
-module.exports = { PILLARS, ROTATION, pillarForToday, dayNumber };
+function creativeStyleForToday(date = new Date()) {
+  return CREATIVE_STYLES[dayNumber(date) % CREATIVE_STYLES.length];
+}
+
+module.exports = { PILLARS, ROTATION, CREATIVE_STYLES, pillarForToday, creativeStyleForToday, dayNumber };
