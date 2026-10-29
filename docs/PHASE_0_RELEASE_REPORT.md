@@ -28,5 +28,5 @@ The local checkout does not include the configured SQLite database file, so data
 - Hostinger hPanel cron is active for `* * * * * /opt/alt/php82/usr/bin/php /home/u604181275/domains/techgeekstudio.com/public_html/api/artisan schedule:run`.
 - Hostinger hPanel cron is active for `*/15 * * * * /opt/alt/php84/usr/bin/php /home/u604181275/domains/techgeekstudio.com/public_html/api/artisan agents:health`.
 - Live Hostinger cron output: `Agents enabled: 42 | healthy: 42 | overdue: 0 | failing: 0`.
-- Public production smoke checks returned HTTP 200 for the homepage and `/api/health`.
+- Public production smoke check returned HTTP 200 for `/api/health`. The homepage currently returns HTTP 403 from Hostinger HCDN and should be handled as a separate hosting/site-access issue; this does not affect the API health command verification.
 - Phase 1 remains paused until separately approved.
