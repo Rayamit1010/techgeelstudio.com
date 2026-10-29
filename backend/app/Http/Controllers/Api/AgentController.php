@@ -184,6 +184,7 @@ class AgentController extends Controller
                     'target_keyword' => $blog->target_keyword,
                     'drafts'       => $meta['_social_drafts'],
                     'generated_at' => $meta['_social_generated_at'] ?? null,
+                    'metadata'     => $meta['_social_metadata'] ?? null,
                 ];
             })
             ->values();
@@ -193,7 +194,7 @@ class AgentController extends Controller
 
     /**
      * POST /api/dashboard/agents/social-drafts/{blog}/approve
-     * Mark social drafts as approved — clears the _social_drafts flag after review.
+     * Mark social drafts as approved while retaining the immutable provenance trail.
      * Optionally accepts edited copy in the request body.
      */
     public function approveSocialDraft(Request $request, int $blogId): JsonResponse
@@ -205,15 +206,27 @@ class AgentController extends Controller
             return response()->json(['message' => 'No pending drafts for this blog'], 404);
         }
 
-        // Optionally store edited copy if provided
+        // Optionally store edited copy if provided. Approval is explicit per asset
+        // so the scheduler can safely pick up only reviewed variants.
         $edited = $request->input('edited_drafts');
         if ($edited && is_array($edited)) {
             $meta['_social_drafts'] = $edited;
         }
 
+        $meta['_social_drafts'] = array_map(function (array $draft): array {
+            $draft['status'] = 'approved';
+            $draft['approved_at'] = now()->toIso8601String();
+            return $draft;
+        }, array_values($meta['_social_drafts']));
+
         $meta['_social_approved']    = true;
-        $meta['_social_approved_at'] = now()->toDateTimeString();
-        unset($meta['_social_drafts'], $meta['_needs_social']); // clear drafts after approval
+        $meta['_social_approved_at'] = now()->toIso8601String();
+        $meta['_social_metadata'] = array_merge($meta['_social_metadata'] ?? [], [
+            'approval_status' => 'approved',
+            'approved_at' => $meta['_social_approved_at'],
+            'approved_by' => auth()->id(),
+        ]);
+        unset($meta['_needs_social']);
 
         $blog->update(['schema_markup' => $meta]);
 
@@ -229,8 +242,22 @@ class AgentController extends Controller
         $blog = Blog::findOrFail($blogId);
         $meta = is_array($blog->schema_markup) ? $blog->schema_markup : [];
 
-        unset($meta['_social_drafts'], $meta['_needs_social'], $meta['_social_generated_at']);
-        $meta['_social_dismissed_at'] = now()->toDateTimeString();
+        unset($meta['_needs_social']);
+        $meta['_social_dismissed_at'] = now()->toIso8601String();
+        $meta['_social_metadata'] = array_merge($meta['_social_metadata'] ?? [], [
+            'approval_status' => 'rejected',
+            'rejected_at' => $meta['_social_dismissed_at'],
+            'rejected_by' => auth()->id(),
+        ]);
+
+        // Keep the audit record but make the assets ineligible for scheduling.
+        if (!empty($meta['_social_drafts']) && is_array($meta['_social_drafts'])) {
+            $meta['_social_drafts'] = array_map(function (array $draft): array {
+                $draft['status'] = 'rejected';
+                $draft['rejected_at'] = now()->toIso8601String();
+                return $draft;
+            }, array_values($meta['_social_drafts']));
+        }
 
         $blog->update(['schema_markup' => $meta]);
 
