@@ -55,8 +55,8 @@ Optional **Variables** (not secrets): `FB_PAGE_NAME` (default `techgeekstudio`),
 
 For an original or licensed Reel soundtrack, set `REEL_AUDIO_PATH` to a local
 audio file available to the Hostinger cron. If it is unset, the encoder adds a
-short silent AAC track so the Reel remains deterministic and Instagram-safe;
-the creative is still fully usable with native audio added in Instagram.
+quiet, original synthesized ambient pulse as the sound bed, avoiding copyright
+risk while keeping the Reel audio-enabled.
 
 ---
 

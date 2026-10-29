@@ -61,7 +61,10 @@ function buildReel(slidePaths, outPath, options = {}) {
     if (options.audioPath) {
       args.push("-i", options.audioPath);
     } else {
-      args.push("-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100");
+      args.push(
+        "-f", "lavfi", "-i",
+        "aevalsrc=0.015*sin(2*PI*220*t)*(0.55+0.45*sin(2*PI*0.5*t))+0.008*sin(2*PI*330*t):s=44100:d=15"
+      );
     }
 
     // Per-slide: preserve the native vertical composition, then add a slow
@@ -104,8 +107,9 @@ function buildReel(slidePaths, outPath, options = {}) {
       "-movflags", "+faststart",
     );
 
-    // A silent track keeps playback deterministic while allowing operators to
-    // add licensed/original audio later without changing the scene renderer.
+    // With no external track, synthesize a very quiet original ambient pulse.
+    // This avoids copyright risk and means every automated Reel has a sound
+    // bed; operators can still override it with a licensed/original file.
     args.push("-map", `${audioIndex}:a:0`, "-c:a", "aac", "-b:a", options.audioPath ? "128k" : "96k", "-shortest");
     args.push("-y", outPath);
 
