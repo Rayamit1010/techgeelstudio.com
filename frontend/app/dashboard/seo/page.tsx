@@ -204,7 +204,7 @@ interface SiteAudit {
   mobile_score: number | null;
   technical_score: number;
   pagespeed_score: number | null;
-  issues: { type: string; message: string; fix: string }[];
+  issues: { type: string; message: string; fix: string; action?: "pagespeed" | "technical" | "on_page" | "content_plan"; priority?: "high" | "medium" | "low"; impact?: string }[];
   published_pages: number;
   open_alerts: number;
   last_checked: string;
@@ -459,6 +459,24 @@ export default function SeoAutopilotPage() {
       await fetchAutoFix();
     } catch { setAutoFixMsg("Error running technical audit"); }
     finally { setTechRunning(false); }
+  };
+
+  const handleAuditAction = async (action?: SiteAudit["issues"][number]["action"]) => {
+    if (action === "content_plan") {
+      setActiveTab("content-plan");
+      return;
+    }
+    if (action === "on_page") {
+      setActiveTab("auto-fix");
+      setAutoFixTab("fixes");
+      await handleRunOnPageFix();
+      return;
+    }
+    if (action === "technical" || action === "pagespeed") {
+      setActiveTab("auto-fix");
+      setAutoFixTab("technical");
+      await handleRunTechnicalAudit();
+    }
   };
 
   const handleResolveTechIssue = async (id: number) => {
@@ -1307,8 +1325,17 @@ export default function SeoAutopilotPage() {
               {siteAudit?.issues.length === 0 && <div className="issue-text">✓ No measured issues found.</div>}
               {(siteAudit?.issues ?? []).map((issue, index) => (
                 <div key={`issue-${index}`} className="issue-row">
-                  <span className={`issue-dot ${issue.type === "warning" ? "medium" : issue.type === "critical" ? "high" : "low"}`} />
-                  <span className="issue-text">{issue.message}<small style={{ display: "block", marginTop: 4, opacity: 0.75 }}>→ {issue.fix}</small></span>
+                  <span className={`issue-dot ${issue.priority === "high" || issue.type === "critical" ? "high" : issue.priority === "medium" || issue.type === "warning" ? "medium" : "low"}`} />
+                  <span className="issue-text" style={{ flex: 1 }}>
+                    <span style={{ display: "flex", gap: "0.4rem", alignItems: "center", flexWrap: "wrap" }}>
+                      {issue.message}
+                      {issue.priority && <small className="strat-badge" style={{ color: issue.priority === "high" ? "#7C3AED" : "#B45309" }}>{issue.priority} priority</small>}
+                    </span>
+                    <small style={{ display: "block", marginTop: 4, opacity: 0.75 }}>→ {issue.fix}{issue.impact ? ` · Impact: ${issue.impact}` : ""}</small>
+                  </span>
+                  {issue.action && <button className="btn btn-outline" style={{ fontSize: "0.7rem", padding: "0.35rem 0.55rem", whiteSpace: "nowrap" }} onClick={() => handleAuditAction(issue.action)}>
+                    {issue.action === "content_plan" ? "Plan content" : issue.action === "on_page" ? "Run on-page fix" : "Run technical check"}
+                  </button>}
                 </div>
               ))}
             </div>
