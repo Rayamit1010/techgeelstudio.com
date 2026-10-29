@@ -36,6 +36,11 @@ Schedule::command('seo:autopilot --phase=weekly')->weeklyOn(1, '07:00')->without
 // All other agents (30min/hourly/daily/weekly) will simply be skipped when not due.
 Schedule::command('agents:run')->everyFiveMinutes()->withoutOverlapping(4);
 
+// Independent health monitor: it must not share the runner it watches. It is
+// read-only and stays quiet when healthy; failures and overdue/skip streaks
+// are emailed with a 12-hour suppression window.
+Schedule::command('agents:health')->hourly()->withoutOverlapping(5);
+
 // ── Housekeeping ──────────────────────────────────────────────────────────────
 // agent_logs grew to 34,310 rows / 11.5 MB by 2026-09-11 at ~1,600 rows a day
 // since May, with nothing ever deleting one — the same unbounded growth that
