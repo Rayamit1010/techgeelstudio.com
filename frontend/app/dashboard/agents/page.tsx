@@ -26,6 +26,15 @@ interface Agent {
   config: Record<string, unknown>;
   autonomy?: "A" | "B" | "C";
   capabilities?: string[];
+  capability_profile?: {
+    permissions?: string[];
+    autonomy?: "A" | "B" | "C";
+    handles_tasks?: boolean;
+    event_driven?: boolean;
+    role?: string | null;
+    department?: string | null;
+    retry_limit?: number;
+  } | null;
   health?: "healthy" | "attention" | "disabled";
 }
 
@@ -259,6 +268,8 @@ export default function AgentsPage() {
   const [logsFilter, setLogsFilter] = useState<string>("all");
   const [agentQuery, setAgentQuery] = useState("");
   const [agentStatusFilter, setAgentStatusFilter] = useState<"all" | "healthy" | "attention" | "disabled">("all");
+  const [agentCategoryFilter, setAgentCategoryFilter] = useState("all");
+  const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
   const [toast, setToast] = useState<{ msg: string; type: "success" | "error" } | null>(null);
   const [configDraft, setConfigDraft] = useState<Record<string, string | number | boolean>>({});
   const [configSaving, setConfigSaving] = useState(false);
@@ -280,6 +291,7 @@ export default function AgentsPage() {
       if (!res.ok) throw new Error("Failed to fetch agents");
       const json = await res.json();
       setAgents(json.data || []);
+      setLastUpdated(new Date());
       setError(null);
     } catch (e: unknown) {
       setError((e as Error).message);
@@ -430,10 +442,11 @@ export default function AgentsPage() {
 
   const filteredAgents = agents.filter((agent) => {
     const query = agentQuery.trim().toLowerCase();
-    const matchesQuery = !query || [agent.name, agent.agent_key, agent.description, agent.category]
+    const matchesQuery = !query || [agent.name, agent.agent_key, agent.description, agent.category, ...(agent.capabilities || [])]
       .some((value) => value.toLowerCase().includes(query));
     const matchesStatus = agentStatusFilter === "all" || agent.health === agentStatusFilter;
-    return matchesQuery && matchesStatus;
+    const matchesCategory = agentCategoryFilter === "all" || agent.category === agentCategoryFilter;
+    return matchesQuery && matchesStatus && matchesCategory;
   });
 
   const grouped = filteredAgents.reduce((acc, agent) => {
@@ -448,6 +461,9 @@ export default function AgentsPage() {
     enabled: agents.filter((a) => a.enabled).length,
     running: agents.filter((a) => a.last_status === "running").length,
     failed: agents.filter((a) => a.last_status === "failed").length,
+    attention: agents.filter((a) => a.health === "attention").length,
+    successRate: agents.reduce((sum, agent) => sum + (agent.run_count > 0 ? (agent.success_count / agent.run_count) * 100 : 0), 0) / Math.max(1, agents.filter((a) => a.run_count > 0).length),
+    eventDriven: agents.filter((a) => a.capability_profile?.event_driven).length,
   };
 
   // ── Render helpers ────────────────────────────────────────────────────────────
@@ -626,7 +642,17 @@ export default function AgentsPage() {
             <option value="disabled">Disabled</option>
           </select>
         </label>
-        {(agentQuery || agentStatusFilter !== "all") && <span className="agents-filter-count">Showing {filteredAgents.length} of {agents.length}</span>}
+        <label className="agents-filter">
+          <span className="sr-only">Filter agent department</span>
+          <select value={agentCategoryFilter} onChange={(event) => setAgentCategoryFilter(event.target.value)}>
+            <option value="all">All departments</option>
+            {[...new Set(agents.map((agent) => agent.category).filter(Boolean))].sort().map((category) => (
+              <option key={category} value={category}>{category.split("_").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ")}</option>
+            ))}
+          </select>
+        </label>
+        {(agentQuery || agentStatusFilter !== "all" || agentCategoryFilter !== "all") && <span className="agents-filter-count">Showing {filteredAgents.length} of {agents.length}</span>}
+        {lastUpdated && <span className="agents-last-updated" aria-live="polite">Updated {lastUpdated.toLocaleTimeString()}</span>}
       </div>
 
       {/* Stats row */}
@@ -635,7 +661,9 @@ export default function AgentsPage() {
           { label: "Total Agents", val: stats.total, color: "#0F172A" },
           { label: "Enabled", val: stats.enabled, color: "#2563EB" },
           { label: "Currently Running", val: stats.running, color: "#4338CA" },
-          { label: "Last Run Failed", val: stats.failed, color: stats.failed > 0 ? "#7C3AED" : "#8888AA" },
+          { label: "Needs Attention", val: stats.attention, color: stats.attention > 0 ? "#7C3AED" : "#8888AA" },
+          { label: "Fleet Success", val: `${Math.round(stats.successRate)}%`, color: stats.successRate >= 80 ? "#2563EB" : "#FF9D00" },
+          { label: "Event Driven", val: stats.eventDriven, color: "#0F766E" },
         ].map(({ label, val, color }) => (
           <div key={label} className="agents-stat-card">
             <div className="agents-stat-val" style={{ color }}>{val}</div>
@@ -665,7 +693,7 @@ export default function AgentsPage() {
             <div className="agents-empty">
               <strong>No agents match these filters.</strong>
               <span>Try a broader search or reset the status filter.</span>
-              <button type="button" className="btn-secondary" onClick={() => { setAgentQuery(""); setAgentStatusFilter("all"); }}>Reset filters</button>
+              <button type="button" className="btn-secondary" onClick={() => { setAgentQuery(""); setAgentStatusFilter("all"); setAgentCategoryFilter("all"); }}>Reset filters</button>
             </div>
           )}
         </div>
@@ -677,9 +705,22 @@ export default function AgentsPage() {
             if (!selectedKey) return null;
             const selectedAgent = agents.find((a) => a.agent_key === selectedKey);
             const fields = AGENT_CONFIG_SCHEMA[selectedKey] ?? [];
-            if (!selectedAgent || fields.length === 0) return null;
+            if (!selectedAgent) return null;
             return (
-              <div className="cfg-section">
+              <>
+              <div className="agent-detail-section">
+                <div className="cfg-header"><span>Capability profile</span><span className="cfg-agent-name">{selectedAgent.name}</span></div>
+                <div className="agent-detail-grid">
+                  <span><b>Autonomy</b>{selectedAgent.autonomy || "A"}</span>
+                  <span><b>Role</b>{selectedAgent.capability_profile?.role || "Specialist"}</span>
+                  <span><b>Trigger</b>{selectedAgent.capability_profile?.event_driven ? "Event + schedule" : "Schedule"}</span>
+                  <span><b>Retries</b>{selectedAgent.capability_profile?.retry_limit ?? selectedAgent.retry_limit ?? 0}</span>
+                </div>
+                <div className="agent-permission-list">
+                  {(selectedAgent.capability_profile?.permissions || selectedAgent.capabilities || []).map((permission) => <span key={permission}>{permission}</span>)}
+                </div>
+              </div>
+              {fields.length > 0 && <div className="cfg-section">
                 <div className="cfg-header">
                   <span>
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ verticalAlign: "middle", marginRight: "0.35rem" }}>
@@ -741,7 +782,8 @@ export default function AgentsPage() {
                     )}
                   </button>
                 </div>
-              </div>
+              </div>}
+              </>
             );
           })()}
 
@@ -803,13 +845,14 @@ export default function AgentsPage() {
         .agents-search:focus-within { border-color: rgba(37,99,235,0.55); box-shadow: 0 0 0 3px rgba(37,99,235,0.08); }
         .agents-filter select { appearance: auto; border: 1px solid var(--color-border); border-radius: 9px; background: var(--color-bg-card); color: var(--color-text-secondary); padding: 0.58rem 0.7rem; font-size: 0.78rem; }
         .agents-filter-count { color: var(--color-text-muted); font-size: 0.72rem; }
+        .agents-last-updated { color: var(--color-text-muted); font-size: 0.68rem; margin-left: auto; }
         .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
         .agents-empty { display: flex; flex-direction: column; align-items: center; gap: 0.45rem; padding: 3rem 1rem; border: 1px dashed var(--color-border); border-radius: 14px; color: var(--color-text-muted); text-align: center; }
         .agents-empty strong { color: var(--color-text-primary); }
         .agents-empty .btn-secondary { margin-top: 0.5rem; }
 
         /* Stats */
-        .agents-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+        .agents-stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; }
         .agents-stat-card {
           background: var(--color-bg-card); border: 1px solid var(--color-border);
           border-radius: 12px; padding: 1.1rem 1.25rem;
@@ -918,6 +961,12 @@ export default function AgentsPage() {
           background: var(--color-bg); padding: 0.15rem 0.6rem; border-radius: 100px;
           border: 1px solid var(--color-border);
         }
+        .agent-detail-section { border-bottom: 1px solid var(--color-border); background: rgba(15,118,110,0.035); }
+        .agent-detail-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.55rem; padding: 0.75rem 1rem; }
+        .agent-detail-grid span { display: flex; flex-direction: column; gap: 0.15rem; color: var(--color-text-secondary); font-size: 0.72rem; }
+        .agent-detail-grid b { color: var(--color-text-muted); font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.06em; }
+        .agent-permission-list { display: flex; flex-wrap: wrap; gap: 0.35rem; padding: 0 1rem 0.85rem; }
+        .agent-permission-list span { border: 1px solid rgba(15,118,110,0.2); background: rgba(15,118,110,0.06); color: #0F766E; border-radius: 999px; padding: 0.2rem 0.45rem; font-size: 0.62rem; }
         .cfg-fields {
           display: flex; flex-direction: column; gap: 0.625rem; padding: 0.875rem 1rem 1rem;
         }
@@ -1026,7 +1075,8 @@ export default function AgentsPage() {
           .agents-logs-panel { position: static; max-height: 420px; }
         }
         @media (max-width: 768px) {
-          .agents-stats { grid-template-columns: repeat(2, 1fr); }
+          .agents-stats { grid-template-columns: repeat(3, 1fr); }
+          .agents-last-updated { width: 100%; margin-left: 0; }
         }
         @media (max-width: 480px) {
           .agents-stats { grid-template-columns: 1fr 1fr; }

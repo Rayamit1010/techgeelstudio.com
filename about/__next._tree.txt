@@ -6,4 +6,4 @@
 :HL["/_next/static/media/Syne-s.p.0q5yk5_7q8isg.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"about","h":64,"c":"$Q2"}]]
-0:{"b":"mifCgTJLuS64tUfUnybv5","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"K1ZbM7NMlQyiXU8gz-uZt","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
