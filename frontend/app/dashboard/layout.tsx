@@ -632,7 +632,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         .dash-site-link:hover { border-color: var(--color-mint); color: var(--color-mint); }
 
         /* ─── Content ─── */
-        .dash-content { flex: 1; padding: 2rem; overflow-x: hidden; }
+        .dash-content { flex: 1; width: 100%; min-width: 0; box-sizing: border-box; padding: 2rem; overflow-x: hidden; }
+        .dash-content img, .dash-content video, .dash-content canvas { max-width: 100%; height: auto; }
+        .dash-content table { max-width: 100%; }
 
         /* ─── Mobile overlay ─── */
         .dash-overlay { display: none; }
@@ -670,6 +672,17 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           .dash-topbar { padding: 0 1rem; }
           .bc-link { display: none; }
           .bc-sep { display: none; }
+          .dash-content { padding: 1rem 0.75rem 5.5rem; }
+          .dash-topbar__right { gap: 0.35rem; }
+          .dash-site-link { padding: 0.35rem 0.5rem; }
+          .notifs-dropdown { position: fixed; top: 64px; left: 0.75rem; right: 0.75rem; width: auto; }
+        }
+
+        @media (max-width: 420px) {
+          .dash-topbar { padding: 0 0.7rem; gap: 0.5rem; }
+          .dash-topbar__left { gap: 0.45rem; }
+          .dash-topbar__right .dash-site-link { display: none; }
+          .bc-current { max-width: 42vw; }
         }
 
         /* ─── Bottom Nav ─── */
