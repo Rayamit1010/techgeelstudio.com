@@ -155,6 +155,30 @@ abstract class BaseAgent
         }
     }
 
+    /**
+     * Provider outages are an operational dependency problem, not an agent
+     * logic failure. Agents that catch provider exceptions internally can use
+     * the same classification as execute(), so the dashboard does not turn a
+     * quota/auth outage into a misleading red failure streak.
+     */
+    protected function isAiProviderUnavailable(\Throwable|string $error): bool
+    {
+        $message = strtolower($error instanceof \Throwable ? $error->getMessage() : $error);
+
+        foreach ([
+            'all ai providers', 'api key missing', 'incorrect api key',
+            'invalid api key', 'unauthorized', 'quota', 'exceeded', 'billing',
+            'insufficient_quota', 'rate limit', 'timed out', 'curl error 28',
+            'service unavailable', 'bad gateway', 'budget reached',
+        ] as $needle) {
+            if (str_contains($message, $needle)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     // ── Delegated work ─────────────────────────────────────────────────────
 
     /**
@@ -284,7 +308,7 @@ abstract class BaseAgent
 
     // ── Public entry point ─────────────────────────────────────────────────
 
-    public function execute(): AgentResult
+    public function execute(bool $force = false): AgentResult
     {
         // V2 fleet guard: prevent overlapping cron ticks, manual runs, and
         // event wakes from executing the same agent concurrently. A lock
@@ -303,7 +327,7 @@ abstract class BaseAgent
         }
 
         try {
-            return $this->executeUnlocked();
+            return $this->executeUnlocked($force);
         } finally {
             if ($lock) {
                 try { $lock->release(); } catch (\Throwable) { /* best effort */ }
@@ -311,7 +335,7 @@ abstract class BaseAgent
         }
     }
 
-    private function executeUnlocked(): AgentResult
+    private function executeUnlocked(bool $force = false): AgentResult
     {
         $this->runId      = Str::uuid()->toString();
         $this->record     = AgentRun::firstOrCreate(['agent_key' => $this->key()]);
@@ -346,7 +370,7 @@ abstract class BaseAgent
             return $this->recordWake($this->wakeResult, $tasksDone);
         }
 
-        if (!$this->record->isDue()) {
+        if (!$force && !$this->record->isDue()) {
             return $tasksDone > 0
                 ? AgentResult::success("processed {$tasksDone} queued task(s)", ['tasks' => $tasksDone])
                 : AgentResult::skipped('cooldown not elapsed');
@@ -411,17 +435,7 @@ abstract class BaseAgent
 
             // Detect AI provider outages (quota, billing, auth) — skip gracefully
             // rather than counting as a hard failure.
-            $isAiOutage = str_contains($msg, 'quota')
-                || str_contains($msg, 'exceeded')
-                || str_contains($msg, 'billing')
-                || str_contains($msg, 'API key missing')
-                || str_contains($msg, 'Unauthorized')
-                || str_contains($msg, 'insufficient_quota')
-                || str_contains($msg, 'rate limit')
-                || str_contains($msg, 'All AI providers')
-                || str_contains($msg, 'budget reached');
-
-            if ($isAiOutage) {
+            if ($this->isAiProviderUnavailable($msg)) {
                 $this->warning('AI provider unavailable — skipped: ' . $msg);
                 $this->record->update([
                     'last_run_at'  => now(),
@@ -555,6 +569,7 @@ abstract class BaseAgent
             new \App\Agents\SecurityAuditAgent(),
             new \App\Agents\DevOpsMonitorAgent(),
             new \App\Agents\IntegrationHealthAgent(),
+            new \App\Agents\EmailAccountsAgent(),
             new \App\Agents\SearchConsoleAgent(),
             new \App\Agents\BacklinkProspectorAgent(),
             new \App\Agents\SeoManagerAgent(),
