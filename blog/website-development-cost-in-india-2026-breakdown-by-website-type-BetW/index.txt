@@ -1,0 +1,523 @@
+1:"$Sreact.fragment"
+f:"/_next/static/chunks/27e2u1-8g6zqk.js"
+10:"/_next/static/chunks/2b_pyui685_v_.js"
+11:"/_next/static/chunks/1cd5iye1yir9o.js"
+12:I[68027,["$f","$10","$11"],"default",1]
+:HL["/_next/static/chunks/30sz5mu6j0eq_.css","style"]
+:HL["/_next/static/media/Inter-s.p.0gsaq8ukbf34m.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/JetBrainsMono-s.p.2rmhnsrc80fag.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSans-s.p.1nsast9qgxif8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSansItalic-s.p.3ay2isny9j-bi.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/Syne-s.p.0q5yk5_7q8isg.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2:Ta03,{"@context":"https://schema.org","@graph":[{"@type":["Organization","LocalBusiness","ProfessionalService"],"@id":"https://techgeekstudio.com/#organization","name":"TechGeekStudio","url":"https://techgeekstudio.com","logo":{"@type":"ImageObject","url":"https://techgeekstudio.com/favicon-192x192.png","width":192,"height":192},"image":"https://techgeekstudio.com/og/home.png","description":"Delhi-based digital marketing agency specialising in SEO, Google Ads, social media, conversion-focused websites and AI automation for businesses in India, the US, the UK, the Middle East and Australia.","telephone":"+919354223369","email":"hello@techgeekstudio.com","address":{"@type":"PostalAddress","streetAddress":"E-23, Harijan Basti","addressLocality":"Delhi","addressRegion":"Delhi","postalCode":"110096","addressCountry":"IN"},"geo":{"@type":"GeoCoordinates","latitude":28.6063,"longitude":77.3152},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"19:00"}],"priceRange":"₹₹","currenciesAccepted":"INR","paymentAccepted":"Cash, Credit Card, UPI, Bank Transfer","areaServed":["India","United States","United Kingdom","United Arab Emirates","Saudi Arabia","Australia"],"knowsAbout":["Search engine optimization","Local SEO","Google Ads","Pay-per-click advertising","Social media marketing","Content marketing","Email marketing","WhatsApp marketing","Conversion rate optimization","Lead generation","Web design","Shopify development","AI automation","AI agents","CRM development","Mobile app development"],"serviceType":["SEO Services","PPC Advertising","Social Media Marketing","Web Design","AI Automation","Content Marketing","Graphic Design","Mobile App Development","CRM Development"],"founder":{"@type":"Person","name":"Amit Ray","jobTitle":"Founder & CEO"},"sameAs":["https://www.linkedin.com/company/techgeekstudio","https://www.instagram.com/techgeekstudio","https://twitter.com/techgeekstudio","https://www.facebook.com/profile.php?id=61591901880669","https://in.pinterest.com/techgeekstudio/"]},{"@type":"WebSite","@id":"https://techgeekstudio.com/#website","url":"https://techgeekstudio.com","name":"TechGeekStudio","description":"India's AI-Powered Digital Marketing Agency","publisher":{"@id":"https://techgeekstudio.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://techgeekstudio.com/blog?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}9:X
+c:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$Ld","p":false,"v":null}}]]
+a:[["children",{"s":{"n":"slug","t":"d","k":"website-development-cost-in-india-2026-breakdown-by-website-type-BetW","s":[]},"h":66048,"d":{"r":"$Lb","p":false,"v":"$9"},"c":"$Qc"}]]
+7:[["children",{"s":"blog","h":131584,"d":{"r":"$L8","p":false,"v":"$9"},"c":"$Qa"}]]
+0:{"P":null,"c":["","blog","website-development-cost-in-india-2026-breakdown-by-website-type-BetW",""],"q":"","i":false,"t":{"t":{"s":"","h":131600,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/27e2u1-8g6zqk.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/2b_pyui685_v_.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/1cd5iye1yir9o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"kIn5da_variable p5xfBG_variable _6jmlyq_variable SUfubq_variable","children":[["$","head",null,{"children":[["$","meta",null,{"name":"theme-color","content":"#F8F9FA"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"children":[["$","a",null,{"href":"#main-content","className":"skip-nav","children":"Skip to main content"}],"$L3","$L4","$L5","$L6"]}]]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":"$Le","p":false,"v":null}},"m":"$undefined","G":["$12",["$L13"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"mifCgTJLuS64tUfUnybv5"}
+14:I[83642,["$f","$10","$11"],"AuthProvider"]
+15:I[65898,["$f","$10","$11"],"default"]
+16:I[57201,["$f","$10","$11"],"default"]
+17:I[14434,["$f","$10","$11"],"default"]
+18:I[7988,["$f","$10","$11"],"default"]
+19:I[39756,["$f","$10","$11"],"default"]
+1a:"/_next/static/chunks/06wsb2315vvly.js"
+1b:I[98168,["$f","$10","$11","$1a"],"default"]
+1c:I[37457,["$f","$10","$11"],"default"]
+28:I[79520,["$f","$10","$11"],""]
+2a:I[97367,["$f","$10","$11"],"OutletBoundary"]
+2b:"$Sreact.suspense"
+2d:"ViewportBoundary"
+2e:I[97367,["$f","$10","$11"],"$2d"]
+30:"MetadataBoundary"
+31:I[97367,["$f","$10","$11"],"$30"]
+1d:T2126,
+        @keyframes floatUp {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-18px); }
+        }
+        @keyframes glowPulse {
+          0%, 100% { text-shadow: 0 0 20px #2563EB, 0 0 40px #2563EB, 0 0 80px #2563EB33; }
+          50% { text-shadow: 0 0 40px #4338CA, 0 0 80px #4338CA, 0 0 120px #4338CA55; }
+        }
+        @keyframes scanLine {
+          0% { top: -2px; }
+          100% { top: 100%; }
+        }
+        @keyframes fadeInUp {
+          from { opacity: 0; transform: translateY(30px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes borderGlow {
+          0%, 100% { border-color: #2563EB44; box-shadow: 0 0 12px #2563EB22; }
+          50% { border-color: #4338CA66; box-shadow: 0 0 20px #4338CA33; }
+        }
+        @keyframes spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+        @keyframes counterSpin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(-360deg); }
+        }
+        @keyframes particleFloat {
+          0% { opacity: 0; transform: translateY(0) scale(0); }
+          20% { opacity: 1; transform: translateY(-20px) scale(1); }
+          80% { opacity: 1; }
+          100% { opacity: 0; transform: translateY(-80px) scale(0.5); }
+        }
+
+        .not-found-wrap {
+          min-height: 100vh;
+          background: #F8F9FA;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding: 2rem 1.5rem;
+          position: relative;
+          overflow: hidden;
+          font-family: system-ui, -apple-system, sans-serif;
+        }
+        .not-found-wrap::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background:
+            radial-gradient(ellipse 60% 40% at 30% 20%, #4338CA18 0%, transparent 60%),
+            radial-gradient(ellipse 50% 35% at 75% 75%, #7C3AED14 0%, transparent 55%),
+            radial-gradient(ellipse 40% 30% at 60% 10%, #2563EB10 0%, transparent 50%);
+          pointer-events: none;
+        }
+        .grid-bg {
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(#2563EB08 1px, transparent 1px),
+            linear-gradient(90deg, #2563EB08 1px, transparent 1px);
+          background-size: 60px 60px;
+          pointer-events: none;
+        }
+        .four-o-four {
+          font-size: clamp(7rem, 22vw, 16rem);
+          font-weight: 700;
+          line-height: 1;
+          letter-spacing: -0.04em;
+          color: transparent;
+          -webkit-text-stroke: 2px #2563EB;
+          animation: floatUp 4s ease-in-out infinite, glowPulse 3s ease-in-out infinite;
+          position: relative;
+          user-select: none;
+        }
+        .four-o-four::after {
+          content: '404';
+          position: absolute;
+          inset: 0;
+          color: #2563EB;
+          opacity: 0.05;
+          filter: blur(12px);
+          transform: scale(1.02);
+        }
+        .scanner-box {
+          position: relative;
+          display: inline-block;
+          overflow: hidden;
+        }
+        .scan-line {
+          position: absolute;
+          left: 0;
+          right: 0;
+          height: 2px;
+          background: linear-gradient(90deg, transparent, #2563EB, transparent);
+          animation: scanLine 2.5s linear infinite;
+          pointer-events: none;
+        }
+        .orbit-ring {
+          position: absolute;
+          border-radius: 50%;
+          border: 1px solid #4338CA33;
+          pointer-events: none;
+        }
+        .orbit-ring-1 {
+          width: 400px; height: 400px;
+          top: 50%; left: 50%;
+          margin-top: -200px; margin-left: -200px;
+          animation: spin 20s linear infinite;
+        }
+        .orbit-ring-2 {
+          width: 600px; height: 600px;
+          top: 50%; left: 50%;
+          margin-top: -300px; margin-left: -300px;
+          border-color: #7C3AED18;
+          animation: counterSpin 30s linear infinite;
+        }
+        .orbit-dot {
+          position: absolute;
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          top: -3px;
+          left: 50%;
+          margin-left: -3px;
+          box-shadow: 0 0 8px #2563EB;
+        }
+        .content-block {
+          text-align: center;
+          z-index: 10;
+          animation: fadeInUp 0.7s ease-out both;
+        }
+        .badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: #2563EB15;
+          border: 1px solid #2563EB40;
+          border-radius: 50px;
+          padding: 6px 16px;
+          font-size: 0.78rem;
+          color: #2563EB;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          margin-bottom: 1.5rem;
+        }
+        .badge-dot {
+          width: 6px; height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          display: inline-block;
+          box-shadow: 0 0 6px #2563EB;
+        }
+        .headline {
+          font-size: clamp(1.5rem, 4vw, 2.25rem);
+          font-weight: 700;
+          color: #fff;
+          margin: 1rem 0 0.75rem;
+          line-height: 1.2;
+          animation: fadeInUp 0.7s ease-out 0.1s both;
+        }
+        .sub {
+          color: #6b7280;
+          font-size: 1rem;
+          max-width: 480px;
+          margin: 0 auto 2.5rem;
+          line-height: 1.6;
+          animation: fadeInUp 0.7s ease-out 0.2s both;
+        }
+        .cta-row {
+          display: flex;
+          gap: 1rem;
+          justify-content: center;
+          flex-wrap: wrap;
+          margin-bottom: 3rem;
+          animation: fadeInUp 0.7s ease-out 0.3s both;
+        }
+        .btn-primary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: linear-gradient(135deg, #2563EB, #00cc7a);
+          color: #F8F9FA;
+          font-weight: 700;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          text-decoration: none;
+          transition: transform 0.2s, box-shadow 0.2s;
+          box-shadow: 0 4px 20px #2563EB44;
+        }
+        .btn-primary:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 30px #2563EB66;
+        }
+        .btn-secondary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: transparent;
+          color: #e5e7eb;
+          font-weight: 600;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          border: 1px solid #374151;
+          text-decoration: none;
+          transition: border-color 0.2s, color 0.2s, transform 0.2s;
+        }
+        .btn-secondary:hover {
+          border-color: #4338CA88;
+          color: #c084fc;
+          transform: translateY(-2px);
+        }
+        .quick-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 0.75rem;
+          max-width: 560px;
+          width: 100%;
+          margin: 0 auto;
+          animation: fadeInUp 0.7s ease-out 0.4s both;
+        }
+        @media (max-width: 480px) {
+          .quick-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        .quick-card {
+          background: #F1F5F9;
+          border: 1px solid #1f2937;
+          border-radius: 12px;
+          padding: 14px 12px;
+          text-decoration: none;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 4px;
+          transition: border-color 0.25s, transform 0.2s, background 0.25s;
+          text-align: center;
+        }
+        .quick-card:hover {
+          border-color: #2563EB55;
+          background: #2563EB08;
+          transform: translateY(-3px);
+          animation: borderGlow 2s ease-in-out infinite;
+        }
+        .quick-icon {
+          font-size: 1.4rem;
+          line-height: 1;
+          margin-bottom: 2px;
+        }
+        .quick-label {
+          font-size: 0.85rem;
+          font-weight: 600;
+          color: #e5e7eb;
+        }
+        .quick-desc {
+          font-size: 0.7rem;
+          color: #4b5563;
+        }
+        .error-code {
+          margin-top: 3rem;
+          font-family: monospace;
+          font-size: 0.72rem;
+          color: #1f2937;
+          animation: fadeInUp 0.7s ease-out 0.5s both;
+        }
+      3:["$","$L14",null,{"children":["$","$L15",null,{"children":[["$","$L16",null,{}],["$","$L17",null,{}],["$","$L18",null,{}],["$","main",null,{"id":"main-content","children":["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1b",null,{"children":["$","$L1c",null,{}]}],"templateStyles":[],"templateScripts":[["$","script","script-0",{"src":"/_next/static/chunks/06wsb2315vvly.js","async":true,"nonce":"$undefined"}]],"notFound":[[["$","style",null,{"children":"$1d"}],"$L1e"],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],"$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27"]}]}]
+4:["$","$L28",null,{"id":"ga4-gtm","strategy":"lazyOnload","src":"https://www.googletagmanager.com/gtag/js?id=G-2EWTKRB03K"}]
+5:["$","$L28",null,{"id":"ga4-config","strategy":"afterInteractive","children":"\n          window.dataLayer = window.dataLayer || [];\n          function gtag(){dataLayer.push(arguments);}\n          gtag('js', new Date());\n          gtag('config', 'G-2EWTKRB03K', { page_path: window.location.pathname });\n        "}]
+6:["","","","",["$","$L28",null,{"id":"ms-clarity","strategy":"lazyOnload","children":"\n          (function(c,l,a,r,i,t,y){\n            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};\n            t=l.createElement(r);t.async=1;t.src=\"https://www.clarity.ms/tag/\"+i;\n            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);\n          })(window, document, \"clarity\", \"script\", \"xm6bumnalq\");\n        "}]]
+8:["$","$1","c",{"children":[null,["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1c",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+b:["$","$1","c",{"children":[null,["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1c",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+d:["$","$1","c",{"children":["$L29",[["$","script","script-0",{"src":"/_next/static/chunks/0mxq6-3hn43o_.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/0nbnatazw8puf.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/1bgv85uso87od.js","async":true,"nonce":"$undefined"}]],["$","$L2a",null,{"children":["$","$2b",null,{"name":"Next.MetadataOutlet","children":"$@2c"}]}]]}]
+e:["$","$1","h",{"children":[null,["$","$L2e",null,{"children":"$L2f"}],["$","$L31",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$2b",null,{"name":"Next.Metadata","children":"$L32"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+13:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+33:I[22016,["$f","$10","$11"],""]
+34:I[95051,["$f","$10","$11"],"default"]
+35:I[87392,["$f","$10","$11"],"default"]
+36:I[2247,["$f","$10","$11"],"default"]
+37:I[32754,["$f","$10","$11"],"default"]
+38:I[64925,["$f","$10","$11"],"default"]
+39:I[53202,["$f","$10","$11"],"default"]
+3a:I[89283,["$f","$10","$11"],"default"]
+3b:I[4345,["$f","$10","$11"],"default"]
+3c:I[46420,["$f","$10","$11"],"default"]
+9:C
+1e:["$","div",null,{"className":"not-found-wrap","children":[["$","div",null,{"className":"grid-bg"}],["$","div",null,{"className":"orbit-ring orbit-ring-1","children":["$","div",null,{"className":"orbit-dot"}]}],["$","div",null,{"className":"orbit-ring orbit-ring-2"}],["$","div",null,{"className":"content-block","children":[["$","div",null,{"className":"badge","children":[["$","span",null,{"className":"badge-dot"}],"Error 404"]}],["$","div",null,{"className":"scanner-box","children":[["$","div",null,{"className":"scan-line"}],["$","div",null,{"className":"four-o-four","aria-hidden":"true","children":"404"}]]}],["$","h1",null,{"className":"headline","children":["Lost in the"," ",["$","span",null,{"style":{"color":"#2563EB"},"children":"Digital Space?"}]]}],["$","p",null,{"className":"sub","children":"The page you're looking for doesn't exist or may have been moved. Let us guide you back to something useful."}],["$","div",null,{"className":"cta-row","children":[["$","$L33",null,{"href":"/","className":"btn-primary","children":"⌂ Go Home"}],["$","$L33",null,{"href":"/contact/","className":"btn-secondary","children":"✉ Contact Us"}]]}],["$","nav",null,{"aria-label":"Quick navigation","children":["$","div",null,{"className":"quick-grid","children":[["$","$L33","/",{"href":"/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⌂"}],["$","span",null,{"className":"quick-label","children":"Home"}],["$","span",null,{"className":"quick-desc","children":"Back to start"}]]}],["$","$L33","/services/",{"href":"/services/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⚡"}],["$","span",null,{"className":"quick-label","children":"Services"}],["$","span",null,{"className":"quick-desc","children":"What we do"}]]}],["$","$L33","/blog/",{"href":"/blog/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✍"}],["$","span",null,{"className":"quick-label","children":"Blog"}],["$","span",null,{"className":"quick-desc","children":"Expert insights"}]]}],["$","$L33","/portfolio/",{"href":"/portfolio/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◈"}],["$","span",null,{"className":"quick-label","children":"Portfolio"}],["$","span",null,{"className":"quick-desc","children":"Our work"}]]}],["$","$L33","/about/",{"href":"/about/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◎"}],["$","span",null,{"className":"quick-label","children":"About"}],["$","span",null,{"className":"quick-desc","children":"Our story"}]]}],["$","$L33","/contact/",{"href":"/contact/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✉"}],["$","span",null,{"className":"quick-label","children":"Contact"}],["$","span",null,{"className":"quick-desc","children":"Get in touch"}]]}]]}]}],["$","p",null,{"className":"error-code","children":"TechGeekStudio · HTTP 404 · Page not found"}]]}]]}]
+1f:["$","$L34",null,{}]
+20:["$","$L35",null,{}]
+21:["$","$L36",null,{}]
+22:["$","$L37",null,{}]
+23:["$","$L38",null,{}]
+24:["$","$L39",null,{}]
+25:["$","$L3a",null,{}]
+26:["$","$L3b",null,{}]
+27:["$","$L3c",null,{}]
+3e:"/_next/static/chunks/0mxq6-3hn43o_.js"
+3f:"/_next/static/chunks/0nbnatazw8puf.js"
+40:"/_next/static/chunks/1bgv85uso87od.js"
+41:I[19404,["$f","$10","$11","$3e","$3f","$40"],"default"]
+3d:T400,{"@context":"https://schema.org","@type":"BlogPosting","headline":"Website Development Cost in India: 2026 Breakdown by Website Type","description":"# Website Development Cost in India: 2026 Breakdown by Website Type\n\n\"How much does a website cost?\" has the same honest answer as \"how much does a house cost?\": it depends what you're building. A one-page site for a loc...","image":"https://api.techgeekstudio.com/storage/blog-images/website-development-cost-in-india-2026-breakdown-by-website-type-HxBNEeGu.jpg","author":{"@type":"Person","name":"Amit Ray"},"publisher":{"@type":"Organization","name":"TechGeekStudio","logo":{"@type":"ImageObject","url":"https://techgeekstudio.com/logo.png"}},"datePublished":"2026-09-14T14:18:48.000000Z","dateModified":"2026-09-19T16:13:52.000000Z","mainEntityOfPage":{"@type":"WebPage","@id":"https://techgeekstudio.com/blog/website-development-cost-in-india-2026-breakdown-by-website-type-BetW"},"keywords":"website development cost india","wordCount":1650,"timeRequired":"PT9M"}42:T3794,<h2>Website Development Cost in India: 2026 Breakdown by Website Type</h2>
+<p>&quot;How much does a <a href="/tools/website-cost-calculator/">website cost</a>?&quot; has the same honest answer as &quot;how much does a house cost?&quot;: it depends what you&#39;re building. A one-page site for a local clinic and an online store with 2,000 products are both &quot;websites&quot;, but they are completely different projects.</p>
+<p>This guide breaks <a href="/services/web-design/">website development</a> cost in India down by website type, explains which features drive the price, separates one-time costs from the bills that keep coming, and shows you how to compare quotes line by line. We build websites too, so we&#39;ll be clear about what we charge as well.</p>
+<h2>The short answer</h2>
+<p>Website cost comes from three things:</p>
+<ol>
+<li><strong>The type of website</strong>, which sets how many pages, templates and features need to be built.</li>
+<li><strong>Who builds it and how</strong>: a template installed and filled in, a custom design on a platform like WordPress or Shopify, or a fully custom build.</li>
+<li><strong>What is included</strong>: copywriting, images, SEO setup, analytics, speed work, training and support are often the difference between two quotes that look similar.</li>
+</ol>
+<p>Our own published price is <strong>₹15,000 one-time for a conversion-focused landing page</strong>. Full websites are quoted after a short scoping call, because page count, content and integrations vary too much for a fixed price to be fair.</p>
+<h2>Website types and what drives their cost</h2>
+<p><img src="https://images.unsplash.com/photo-1657812159055-7bae416f386d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4ODczNjd8MHwxfHNlYXJjaHw0fHx3ZWJzaXRlJTIwdHlwZXMlMjBkcml2ZXMlMjBidXNpbmVzc3xlbnwwfDB8fHwxNzg5Mzk1NTI5fDA&ixlib=rb-4.1.0&q=80&w=1080" alt="Website types and what drives their cost — a group of white and black signs">
+<em>Photo by <a href="https://unsplash.com/@sixthcitysarah?utm_source=techgeekstudio&utm_medium=referral">sarah b</a> on Unsplash</em></p>
+<table>
+<thead>
+<tr>
+<th>Website type</th>
+<th>What it usually includes</th>
+<th>Biggest cost drivers</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Landing page</td>
+<td>One focused page for a single offer, with an enquiry form</td>
+<td>Copywriting, design quality, form and tracking setup</td>
+</tr>
+<tr>
+<td>Small business website</td>
+<td>Home, about, services, contact, a few service pages</td>
+<td>Number of unique page designs, content writing, local SEO setup</td>
+</tr>
+<tr>
+<td>Corporate or multi-service website</td>
+<td>Many service, industry and location pages, blog, careers</td>
+<td>Page templates, content volume, approvals, multilingual content</td>
+</tr>
+<tr>
+<td>Ecommerce store</td>
+<td>Product catalogue, cart, checkout, payments, shipping</td>
+<td>Number of products, variants, payment and shipping integrations, product photography</td>
+</tr>
+<tr>
+<td>Web application or portal</td>
+<td>Logins, dashboards, bookings, custom workflows</td>
+<td>Features, user roles, integrations, security and testing</td>
+</tr>
+</tbody></table>
+<h3>Landing pages</h3>
+<p>A <a href="/guides/high-converting-landing-page/">landing page</a> does one job: turn visitors from an ad or campaign into enquiries. It costs less than a website because there is only one page, but the parts that matter most (the headline, offer, form and tracking) still need skill. A cheap landing page with no conversion tracking makes it impossible to tell whether your ads are working.</p>
+<h3>Small business websites</h3>
+<p>For most service businesses, this is the right starting point. The cost rises with each <strong>unique</strong> page design. Ten service pages that share one template cost far less than ten pages designed individually. Content is the other big factor: if you supply the text and photos, the build is faster than if the developer has to write and source everything.</p>
+<h3>Corporate and multi-service websites</h3>
+<p>These take longer mainly because of content and coordination: more pages, more people approving them, and often more than one language. Build the page templates first, then fill them in, rather than designing every page from scratch.</p>
+<h3>Ecommerce stores</h3>
+<p>The platform matters here. A hosted platform such as Shopify charges a monthly subscription and sometimes app fees, but handles hosting and security. A WooCommerce store on WordPress has no platform subscription but needs hosting, updates and maintenance. Either way, payment gateways charge a fee on each transaction, so check each gateway&#39;s current rates. Uploading products with good photos and descriptions is often more work than building the store.</p>
+<h3>Web applications and portals</h3>
+<p>Anything with user accounts, bookings, dashboards or custom workflows is software, not a brochure site. Cost is driven by features and integrations, and testing matters much more. Start with the smallest version that solves the main problem, then add features once people are using it.</p>
+<h2>WordPress, Shopify or a custom build?</h2>
+<table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Upfront cost</th>
+<th>Ongoing cost</th>
+<th>Good for</th>
+<th>Trade-offs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>WordPress with a theme</td>
+<td>Lower</td>
+<td>Hosting, updates, premium plugins or theme renewals</td>
+<td>Content-heavy sites, blogs, service businesses</td>
+<td>Needs regular updates; too many plugins slow it down</td>
+</tr>
+<tr>
+<td>Shopify</td>
+<td>Lower to moderate</td>
+<td>Monthly subscription, app fees, transaction fees</td>
+<td>Online stores that want to launch without managing servers</td>
+<td>Less control over some features; recurring platform costs</td>
+</tr>
+<tr>
+<td>Custom build (for example Next.js)</td>
+<td>Higher</td>
+<td>Hosting and developer time for changes</td>
+<td>Fast sites, custom features, web apps</td>
+<td>Content edits may need a CMS or a developer</td>
+</tr>
+</tbody></table>
+<p>WordPress itself is free, open-source software. The costs come from design, development, hosting, premium themes or plugins, and maintenance.</p>
+<h2>One-time costs vs recurring costs</h2>
+<p>A quote for &quot;building the website&quot; rarely includes everything you will pay over the first year.</p>
+<p><strong>One-time costs</strong></p>
+<ul>
+<li>Design and development</li>
+<li>Copywriting and page content</li>
+<li>Photography, illustrations or stock images</li>
+<li>SEO setup: page titles, meta descriptions, redirects from any old site, XML sitemap</li>
+<li>Analytics and conversion tracking setup</li>
+<li>Product upload for ecommerce stores</li>
+</ul>
+<p><strong>Recurring costs</strong></p>
+<ul>
+<li><strong>Domain name</strong>, renewed every year</li>
+<li><strong>Hosting</strong>, from shared hosting for small sites to cloud hosting for busy ones</li>
+<li><strong>SSL certificate</strong>. Free certificates such as Let&#39;s Encrypt are widely supported by hosts, so you shouldn&#39;t need to pay extra for basic HTTPS</li>
+<li><strong>Platform subscriptions</strong> such as Shopify, and any paid apps or plugins</li>
+<li><strong>Maintenance</strong>: updates, backups, security monitoring and small fixes</li>
+<li><strong>Content updates</strong> if you pay someone to make changes</li>
+<li><strong>Email</strong> for your domain, if it isn&#39;t included with hosting</li>
+<li><strong>GST</strong> on services, which is generally 18% in India. Check whether quotes include it</li>
+</ul>
+<h2>What cheap quotes usually leave out</h2>
+<p>When one quote is far lower than the others, it is usually because something is missing. Ask whether these are included:</p>
+<ul>
+<li><strong>Content.</strong> Who writes the text? Placeholder text that never gets replaced is common.</li>
+<li><strong>Mobile design.</strong> Most visitors arrive on phones. Every page should be checked on a phone, not just resized.</li>
+<li><strong>Speed.</strong> Heavy themes, large images and many plugins make sites slow, and slow sites lose visitors.</li>
+<li><strong>SEO basics.</strong> Unique titles and descriptions, clean URLs, headings, and redirects from your old URLs so you don&#39;t lose existing rankings.</li>
+<li><strong>Tracking.</strong> Google Analytics 4 and conversion events for form submissions, calls and <a href="/services/whatsapp-marketing/">WhatsApp</a> clicks.</li>
+<li><strong>Forms that work.</strong> Enquiries delivered reliably to email or a <a href="/services/crm/">CRM</a>, with spam protection.</li>
+<li><strong>Backups and security updates.</strong></li>
+<li><strong>Ownership.</strong> You should own the domain, hosting account and website files, and receive every login at handover.</li>
+<li><strong>Training.</strong> Someone on your team should be able to update text and add a blog post.</li>
+</ul>
+<h2>How to compare website quotes</h2>
+<p><img src="https://images.unsplash.com/photo-1678690832311-bb6e361989ca?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4ODczNjd8MHwxfHNlYXJjaHwxfHxjb21wYXJlJTIwd2Vic2l0ZSUyMHF1b3RlcyUyMGJ1c2luZXNzfGVufDB8MHx8fDE3ODkzOTU1MzB8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="How to compare website quotes — a laptop computer sitting on top of a wooden desk">
+<em>Photo by <a href="https://unsplash.com/@carzmaiquez?utm_source=techgeekstudio&utm_medium=referral">Carriza Maiquez</a> on Unsplash</em></p>
+<ol>
+<li><strong>Write a one-page brief first.</strong> List the pages, features, integrations and who provides content. Send the same brief to everyone.</li>
+<li><strong>Ask for line items.</strong> Design, development, content, SEO setup, tracking and training priced separately.</li>
+<li><strong>Ask how many design revisions are included</strong> and what happens after that.</li>
+<li><strong>Ask for a timeline with milestones</strong>, and what the developer needs from you at each stage.</li>
+<li><strong>Check live sites they have built</strong> and try them on your phone.</li>
+<li><strong>Confirm what support costs after launch.</strong></li>
+<li><strong>Confirm ownership and handover</strong> in writing.</li>
+</ol>
+<h2>Common mistakes to avoid</h2>
+<ul>
+<li><strong>Starting design before the content exists.</strong> Designing around placeholder text leads to rework.</li>
+<li><strong>Choosing a platform because it&#39;s popular, not because it fits.</strong> A blog-heavy service business and a store with thousands of products need different tools.</li>
+<li><strong>Forgetting redirects when replacing an old site.</strong> Old pages with rankings or backlinks should point to their new equivalents.</li>
+<li><strong>Skipping conversion tracking.</strong> Without it, you can&#39;t tell whether the new site produces more enquiries.</li>
+<li><strong>Letting the developer own your domain or hosting.</strong> It makes leaving difficult and risky.</li>
+<li><strong>Treating launch as the finish line.</strong> A website needs updates, content and small improvements to keep earning.</li>
+</ul>
+<h2>What TechGeekStudio charges</h2>
+<ul>
+<li><strong>Landing page design: ₹15,000 one-time.</strong> A conversion-focused, mobile-first page for one offer.</li>
+<li><strong>Full websites, ecommerce stores and web applications</strong> are quoted after a free scoping call.</li>
+<li><strong>Web design updates</strong> are included in our Scale plan (₹1,20,000/month, or ₹99,000/month billed annually), alongside SEO, ads and content.</li>
+</ul>
+<p>Whoever builds your site, make sure mobile design, basic SEO setup and conversion tracking are in the quote, and that you own the domain, hosting and site files. A website you can&#39;t measure is a website you can&#39;t improve.</p>
+<h2>Your checklist before asking for quotes</h2>
+<ul>
+<li>Decide the website type and list the pages you need</li>
+<li>Decide who will write the content and supply photos</li>
+<li>List integrations: payments, bookings, CRM, WhatsApp, email</li>
+<li>Choose a platform that fits how you&#39;ll update the site</li>
+<li>Ask every developer for line items, timeline and revisions</li>
+<li>Confirm hosting, domain and maintenance costs for year one</li>
+<li>Confirm you will own everything at handover</li>
+</ul>
+<h2>Get a website development quote</h2>
+<p>Tell us what you want the website to do: bring enquiries, sell products or run a process. We&#39;ll recommend the simplest build that does it and give you a clear, itemised quote. <a href="/contact/?service=web-design">Get a website development quote</a>, or start with a <a href="/free-website-audit/">free website audit</a> of your current site.</p>
+<section class="faq-section">
+<h2>Frequently Asked Questions</h2>
+<div class="faq-item"><h3>How much does a landing page cost with TechGeekStudio?</h3><p>A conversion-focused, mobile-first landing page is ₹15,000 one-time. Full websites are quoted after a free scoping call.</p></div>
+<div class="faq-item"><h3>What recurring costs does a website have?</h3><p>A domain renewal, hosting, any platform subscription such as Shopify, paid plugins or apps, maintenance and backups, and GST on services. Basic SSL certificates are often free through your host.</p></div>
+<div class="faq-item"><h3>Is WordPress free?</h3><p>The WordPress software is free and open source. You still pay for design and development, hosting, any premium theme or plugins, and ongoing updates.</p></div>
+<div class="faq-item"><h3>Why are two website quotes so different?</h3><p>Usually because the scope differs: number of unique page designs, who writes the content, SEO setup, tracking, revisions and support after launch. Ask for line items to compare them.</p></div>
+<div class="faq-item"><h3>Who should own the domain and hosting?</h3><p>You should. Keep the domain and hosting in your business&#039;s name and receive every login at handover, so you can change developers without risk.</p></div>
+</section>
+
+<h2>Related reading</h2>
+<ul>
+<li><a href="/services/app-development/">App Development Cost India 2026 Breakdown — Complete Guide 2026</a></li>
+<li><a href="/services/web-design/">Web Development in Delhi: Why Most Business Websites Fail to Convert</a></li>
+<li><a href="/services/app-development/">Mobile App Development Cost in India: What You Actually Pay in 2026</a></li>
+</ul>
+43:I[27201,["$f","$10","$11"],"IconMark"]
+29:[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$3d"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://techgeekstudio.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Blog\",\"item\":\"https://techgeekstudio.com/blog\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Website Development Cost in India: 2026 Breakdown by Website Type\",\"item\":\"https://techgeekstudio.com/blog/website-development-cost-in-india-2026-breakdown-by-website-type-BetW\"}]}"}}],["$","$L41",null,{"slug":"website-development-cost-in-india-2026-breakdown-by-website-type-BetW","initialPost":{"id":184,"title":"Website Development Cost in India: 2026 Breakdown by Website Type","slug":"website-development-cost-in-india-2026-breakdown-by-website-type-BetW","excerpt":"# Website Development Cost in India: 2026 Breakdown by Website Type\n\n\"How much does a website cost?\" has the same honest answer as \"how much does a house cost?\": it depends what you're building. A one-page site for a loc...","content":"$42","featured_image":"https://api.techgeekstudio.com/storage/blog-images/website-development-cost-in-india-2026-breakdown-by-website-type-HxBNEeGu.jpg","seo_title":"Website Development Cost in India: 2026 Breakdown","seo_description":"What drives website cost in India by type, WordPress vs Shopify vs custom, one-time vs recurring costs, and how to compare quotes.","canonical_url":null,"schema_markup":{"article":{"@context":"https://schema.org","@type":"Article","headline":"Website Development Cost in India: 2026 Breakdown by Website Type","description":"What drives website cost in India by type, WordPress vs Shopify vs custom, one-time vs recurring costs, and how to compare quotes.","author":{"@type":"Organization","name":"TechGeekStudio"},"publisher":{"@type":"Organization","name":"TechGeekStudio","logo":{"@type":"ImageObject","url":"https://techgeekstudio.com/logo.png"}},"datePublished":"2026-09-14T14:18:48.467957Z","dateModified":"2026-09-14T14:18:48.468325Z"},"faq":{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does a landing page cost with TechGeekStudio?","acceptedAnswer":{"@type":"Answer","text":"A conversion-focused, mobile-first landing page is ₹15,000 one-time. Full websites are quoted after a free scoping call."}},{"@type":"Question","name":"What recurring costs does a website have?","acceptedAnswer":{"@type":"Answer","text":"A domain renewal, hosting, any platform subscription such as Shopify, paid plugins or apps, maintenance and backups, and GST on services. Basic SSL certificates are often free through your host."}},{"@type":"Question","name":"Is WordPress free?","acceptedAnswer":{"@type":"Answer","text":"The WordPress software is free and open source. You still pay for design and development, hosting, any premium theme or plugins, and ongoing updates."}},{"@type":"Question","name":"Why are two website quotes so different?","acceptedAnswer":{"@type":"Answer","text":"Usually because the scope differs: number of unique page designs, who writes the content, SEO setup, tracking, revisions and support after launch. Ask for line items to compare them."}},{"@type":"Question","name":"Who should own the domain and hosting?","acceptedAnswer":{"@type":"Answer","text":"You should. Keep the domain and hosting in your business's name and receive every login at handover, so you can change developers without risk."}}]},"_social_drafts":{"linkedin":"💡 Did you know the average cost of a custom website in India can range from ₹50,000 for a simple landing page to over ₹5 Lakhs for a full‑fledged e‑commerce platform? In our latest blog we break down the 2026 website development cost landscape by type – from static sites and blogs to complex SaaS portals and AI‑driven marketplaces. We’ve compiled real‑world pricing from top agencies, highlighted hidden fees, and mapped cost vs. ROI for each category. Whether you’re a startup budgeting for a MVP or an enterprise planning a digital transformation, this guide gives you the data to negotiate confidently and plan your budget strategically. Dive into the numbers, compare features, and discover how to get the most bang for your rupee.\n#WebsiteDevelopment #CostAnalysis #IndiaTech #DigitalTransformation #TechGeekStudio","twitter":["🚀 How much does a website REALLY cost in India in 2026? The answer isn’t a single number – it depends on type, features, and tech stack. #WebDev #Pricing","📊 Our deep‑dive shows: 1‑page sites start at ₹50K, corporate portals at ₹2 Lakhs, while AI‑powered e‑commerce can exceed ₹5 Lakhs. We also expose hidden costs you’ll face.","Ready to budget smarter? Read the full breakdown and plan your next site with confidence 👉 https://techgeekstudio.com/blog/website-development-cost-in-india-2026-breakdown-by-website-type-BetW"],"instagram":"💥 Curious about the real cost of building a website in India for 2026? Our new blog reveals the price tags behind every type – from sleek one‑page portfolios to AI‑driven e‑commerce giants. We’ve crunched the numbers, spotted hidden fees, and gave you a clear roadmap to budget like a pro. Swipe up to see which option fits your business goals and how to get the most value out of every rupee! 🚀\n\nWhat’s your dream website? Let us know in the comments! \n#TechGeekStudio #DigitalMarketing #AIMarketing #WebsiteDevelopment #CostBreakdown #IndiaTech #WebDesign #StartupLife #Ecommerce #SaaS #TechTrends #BusinessGrowth #MarketingStrategy #WebDev #Innovation"},"_social_generated_at":"2026-09-14 14:20:04","imageAlt":"Web developer creates cost chart for website development cost india","imageSuggestedName":"website-development-cost-india-featured.webp","ImageObject":{"@type":"ImageObject","url":"https://api.techgeekstudio.com/storage/blog-images/website-development-cost-in-india-2026-breakdown-by-website-type-HxBNEeGu.jpg","description":"Web developer creates cost chart for website development cost india","name":"Website Development Cost in India: 2026 Breakdown by Website Type","contentUrl":"https://api.techgeekstudio.com/storage/blog-images/website-development-cost-in-india-2026-breakdown-by-website-type-HxBNEeGu.jpg","encodingFormat":"image/webp","caption":"Web developer creates cost chart for website development cost india"},"imageSeoAt":"2026-09-14T14:20:05+00:00"},"published_at":"2026-09-14T14:18:48.000000Z","reading_time":9,"word_count":1650,"author_id":1,"category_id":null,"status":"published","tags":["website development cost india","website design price","wordpress vs shopify","landing page cost"],"target_keyword":"website development cost india","ai_generated":true,"created_at":"2026-09-14T14:18:48.000000Z","updated_at":"2026-09-19T16:13:52.000000Z","author":{"id":1,"name":"Amit Ray"},"category":null}}]]
+2f:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+2c:null
+32:[["$","title","0",{"children":"Website Development Cost in India: 2026 Breakdown | TechGeekStudio"}],["$","meta","1",{"name":"description","content":"What drives website cost in India by type, WordPress vs Shopify vs custom, one-time vs recurring costs, and how to compare quotes."}],["$","meta","2",{"name":"author","content":"Amit Ray"}],["$","meta","3",{"name":"keywords","content":"website development cost india"}],["$","meta","4",{"name":"creator","content":"TechGeekStudio"}],["$","meta","5",{"name":"robots","content":"index, follow"}],["$","meta","6",{"name":"googlebot","content":"index, follow"}],["$","link","7",{"rel":"canonical","href":"https://techgeekstudio.com/blog/website-development-cost-in-india-2026-breakdown-by-website-type-BetW/"}],["$","meta","8",{"property":"og:title","content":"Website Development Cost in India: 2026 Breakdown"}],["$","meta","9",{"property":"og:description","content":"What drives website cost in India by type, WordPress vs Shopify vs custom, one-time vs recurring costs, and how to compare quotes."}],["$","meta","10",{"property":"og:url","content":"https://techgeekstudio.com/blog/website-development-cost-in-india-2026-breakdown-by-website-type-BetW/"}],["$","meta","11",{"property":"og:image","content":"https://api.techgeekstudio.com/storage/blog-images/website-development-cost-in-india-2026-breakdown-by-website-type-HxBNEeGu.jpg"}],["$","meta","12",{"property":"og:image:width","content":"1200"}],["$","meta","13",{"property":"og:image:height","content":"630"}],["$","meta","14",{"property":"og:image:alt","content":"Website Development Cost in India: 2026 Breakdown by Website Type"}],["$","meta","15",{"property":"og:type","content":"article"}],["$","meta","16",{"property":"article:published_time","content":"2026-09-14T14:18:48.000000Z"}],["$","meta","17",{"property":"article:modified_time","content":"2026-09-19T16:13:52.000000Z"}],["$","meta","18",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","19",{"name":"twitter:title","content":"Website Development Cost in India: 2026 Breakdown"}],["$","meta","20",{"name":"twitter:description","content":"What drives website cost in India by type, WordPress vs Shopify vs custom, one-time vs recurring costs, and how to compare quotes."}],["$","meta","21",{"name":"twitter:image","content":"https://api.techgeekstudio.com/storage/blog-images/website-development-cost-in-india-2026-breakdown-by-website-type-HxBNEeGu.jpg"}],["$","link","22",{"rel":"icon","href":"/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","link","23",{"rel":"icon","href":"/favicon.svg","type":"image/svg+xml"}],["$","link","24",{"rel":"icon","href":"/favicon-32x32.png","type":"image/png","sizes":"32x32"}],["$","link","25",{"rel":"icon","href":"/favicon-16x16.png","type":"image/png","sizes":"16x16"}],["$","link","26",{"rel":"icon","href":"/favicon.ico","type":"image/x-icon"}],["$","link","27",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png","sizes":"180x180"}],["$","link","28",{"rel":"icon","href":"/favicon-192x192.png","sizes":"192x192"}],["$","$L43","29",{}]]

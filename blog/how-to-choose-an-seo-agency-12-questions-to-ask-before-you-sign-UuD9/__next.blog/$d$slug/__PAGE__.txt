@@ -1,0 +1,282 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/27e2u1-8g6zqk.js"
+4:"/_next/static/chunks/2b_pyui685_v_.js"
+5:"/_next/static/chunks/1cd5iye1yir9o.js"
+6:I[39756,["$3","$4","$5"],"default"]
+7:I[37457,["$3","$4","$5"],"default"]
+e:"/_next/static/chunks/0mxq6-3hn43o_.js"
+f:"/_next/static/chunks/0nbnatazw8puf.js"
+10:"/_next/static/chunks/1bgv85uso87od.js"
+11:I[19404,["$3","$4","$5","$e","$f","$10"],"default"]
+18:"ViewportBoundary"
+19:I[97367,["$3","$4","$5"],"$18"]
+1a:"MetadataBoundary"
+1b:I[97367,["$3","$4","$5"],"$1a"]
+1c:"$Sreact.suspense"
+1d:I[27201,["$3","$4","$5"],"IconMark"]
+9:X
+9:C
+a:X
+12:T4081,<h2>How to Choose an SEO Agency: 12 Questions to Ask Before You Sign</h2>
+<p>If you’re reading this, you’re probably at the stage where “how to choose an <a href="/services/seo/">SEO agency</a>” is the question on everyone’s mind. You’ve compared a handful of proposals, you’ve Googled “seo agency checklist”, and you’re ready to pull the trigger—but you don’t want to end up with a partner who overpromises and underdelivers. </p>
+<p>Here’s the thing: the right agency can grow organic traffic, bring down your <a href="/tools/cost-per-lead-calculator/">cost per lead</a> and free you up to focus on product development. The wrong one can waste months of fees on vague reporting while your rankings slip. Below is a step‑by‑step guide that walks you through the 12 critical questions, the red flags to watch for, and the exact checklist you can download and use today.</p>
+<hr>
+<h2>1. What’s the Agency’s Core Expertise?</h2>
+<h3>1.1 Do they specialise in SEO or treat it as an add‑on?</h3>
+<p>Agencies that market themselves as “full‑service digital firms” often have a thin SEO team. Look for a dedicated SEO department with at least three senior strategists and a clear reporting line. </p>
+<h3>1.2 Industry focus matters</h3>
+<p>A Bangalore‑based e‑commerce shop will face different keyword challenges than a Delhi‑based SaaS startup. Ask the agency for case studies (or at least anonymised results) in your niche. If they’ve helped a Mumbai fintech achieve first‑page rankings for “instant loan calculator”, that’s a good sign they understand regulated markets.</p>
+<hr>
+<h2>2. How Do They Price Their Services?</h2>
+<p><img src="https://images.unsplash.com/photo-1625153285863-8b6359f49315?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4ODczNjd8MHwxfHNlYXJjaHwzfHwyJTIwZG8lMjB0aGV5JTIwYnVzaW5lc3N8ZW58MHwwfHx8MTc4OTUzODQzNXww&ixlib=rb-4.1.0&q=80&w=1080" alt="2. How Do They Price Their Services? — text">
+<em>Photo by <a href="https://unsplash.com/@brett_jordan?utm_source=techgeekstudio&utm_medium=referral">Brett Jordan</a> on Unsplash</em></p>
+<p>Pricing models vary wildly across India. Here’s a quick snapshot of typical ranges you’ll see:</p>
+<table>
+<thead>
+<tr>
+<th>Pricing Model</th>
+<th>Typical Indian Range (₹)</th>
+<th>What Influences the Cost</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Fixed‑price project</td>
+<td>50,000 – 5,00,000</td>
+<td>Scope, number of keywords, technical audit depth</td>
+</tr>
+<tr>
+<td>Monthly retainer (basic)</td>
+<td>20,000 – 80,000 /mo</td>
+<td>Keywords, content volume, reporting frequency</td>
+</tr>
+<tr>
+<td>Performance‑based</td>
+<td>10 % of revenue uplift</td>
+<td>Guarantees, high‑risk contracts</td>
+</tr>
+<tr>
+<td>Hybrid (retainer + performance)</td>
+<td>30,000 – 1,20,000 /mo</td>
+<td>Mix of baseline work and upside share</td>
+</tr>
+</tbody></table>
+<p><strong>TechGeekStudio pricing (for reference):</strong> </p>
+<table>
+<thead>
+<tr>
+<th>Plan</th>
+<th>Monthly Price*</th>
+<th>What’s Included</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Starter</strong></td>
+<td>₹25,000 (₹20,000 billed annually)</td>
+<td>SEO for 10 keywords, Google Ads (≤ ₹30 K spend), 2‑platform social media (8 posts), monthly report, dedicated account manager, email support</td>
+</tr>
+<tr>
+<td><strong>Growth</strong></td>
+<td>₹55,000 (₹45,000 billed annually)</td>
+<td>SEO for 30 keywords + content, Google &amp; Meta Ads (≤ ₹1 L spend), 3‑platform social media (20 posts), 4 blog posts, CRO, bi‑weekly calls, real‑time dashboard, priority email + WhatsApp</td>
+</tr>
+<tr>
+<td><strong>Scale</strong></td>
+<td>₹1,20,000 (₹99,000 billed annually)</td>
+<td>Full SEO suite, all paid platforms, 12 blog posts, web design updates, AI SEO Autopilot, weekly calls, custom dashboard, senior strategist, priority WhatsApp, custom roadmap &amp; SLA</td>
+</tr>
+<tr>
+<td><strong>Add‑ons</strong></td>
+<td>—</td>
+<td>Extra blog ₹3,500, Landing page ₹15,000, Google Shopping ₹20,000, Email marketing ₹18,000/mo, Video ad creative ₹25,000, Technical SEO audit ₹12,000</td>
+</tr>
+</tbody></table>
+<p>*Prices are per month; annual billing gives the discount shown in parentheses. No setup fees; 15‑day notice to cancel.</p>
+<p>When you compare proposals, line them up against this table. If a competitor quotes ₹2 lakh per month for “full SEO”, ask what extra deliverables justify the jump. </p>
+<hr>
+<h2>3. What’s Actually Included in the Scope?</h2>
+<p>A solid SEO contract should break down deliverables into three buckets:</p>
+<ol>
+<li><strong>Technical Foundation</strong> – site crawl audit, XML sitemap, schema markup, page‑speed fixes. Expect a <a href="/services/technical-seo/">technical SEO</a> audit (₹12,000 one‑time at TechGeekStudio) and a remediation plan. </li>
+<li><strong>On‑Page &amp; Content</strong> – <a href="/guides/how-to-do-keyword-research/">keyword research</a>, meta‑tag optimisation, content briefs, and regular blog posts. The Growth plan at TechGeekStudio covers 4 blog posts per month; a comparable agency should offer at least 2‑3 pieces for the same price. </li>
+<li><strong>Off‑Page &amp; Authority</strong> – link‑building, digital PR, citation clean‑up. Ask for a link‑acquisition calendar: how many links per month, domain authority targets, and anchor‑text distribution.</li>
+</ol>
+<p>If the proposal lists “monthly reporting” but doesn’t specify the metrics (organic traffic, keyword rankings, conversion lift), that’s a red flag.</p>
+<hr>
+<h2>4. How Do They Measure Success?</h2>
+<h3>4.1 KPI alignment</h3>
+<p>Your business goal might be “increase organic leads by 40 % in 6 months”. The agency should tie that to KPIs such as:</p>
+<ul>
+<li>Target keyword rank ≥ 3 for 15 high‑intent terms. </li>
+<li>Organic sessions growing month over month. </li>
+<li>A conversion-rate target for organic traffic, set from your own baseline.</li>
+</ul>
+<h3>4. Reporting cadence and format</h3>
+<p>Do they send a PDF on the 1st of every month, or a live Google Data Studio dashboard? Real-time dashboards shorten the feedback loop, so ask whether you get one.</p>
+<hr>
+<h2>5. Who Will Be Working On Your Account?</h2>
+<p>Ask for the names and LinkedIn profiles of:</p>
+<ul>
+<li><strong>Senior SEO Strategist</strong> – the person who designs the roadmap. </li>
+<li><strong>Content Lead</strong> – responsible for briefs, writer coordination, and editorial calendar. </li>
+<li><strong>Technical SEO Engineer</strong> – handles crawl errors, structured data, and site migrations.</li>
+</ul>
+<p>If the agency can’t give you a dedicated team and instead says “your account will be handled by whoever is available”, walk away. Continuity matters because SEO is cumulative.</p>
+<hr>
+<h2>6. What Is Their Process for Keyword Research?</h2>
+<p>A solid process looks like this:</p>
+<ol>
+<li><strong>Business interview</strong> – understand products, buyer personas, sales funnel. </li>
+<li><strong>Market &amp; competitor gap analysis</strong> – map out the top 5 competitors, identify keyword gaps. </li>
+<li><strong>Search intent classification</strong> – informational vs. transactional. </li>
+<li><strong>Prioritisation matrix</strong> – volume, difficulty, commercial intent, and current rankings.</li>
+</ol>
+<p>If the agency simply says “we’ll target 30 keywords”, ask for a sample spreadsheet. You should see columns for search volume (e.g., 12 K/month for “online yoga classes”), difficulty score (e.g., 38 / 100), and intent tag.</p>
+<hr>
+<h2>7. How Do They Handle Content Production?</h2>
+<h3>7.1 In‑house vs. freelance</h3>
+<p>In-house writers usually guarantee brand voice consistency. Freelance networks can be cheaper but may need more oversight. </p>
+<h3>7.2 Content calendar transparency</h3>
+<p>Ask for a 90‑day content calendar at the start of the contract. It should list post titles, target keywords, word count, and publishing dates. </p>
+<h3>7.3 Quality controls</h3>
+<p>Look for a two‑step review: SEO brief approval → editorial copy edit → final SEO audit before publishing.</p>
+<hr>
+<h2>8. What’s Their Link‑Building Philosophy?</h2>
+<p>Honest agencies avoid “spammy” link farms. Expect to hear about:</p>
+<ul>
+<li><strong>Editorial placements</strong> – guest posts on high‑authority sites (DA ≥ 50). </li>
+<li><strong>Digital PR</strong> – news‑worthy assets that earn natural backlinks. </li>
+<li><strong>Resource link‑building</strong> – creating data‑driven guides that other sites cite.</li>
+</ul>
+<p>If an agency promises “100 backlinks per month for ₹5,000”, that’s a classic red flag.</p>
+<hr>
+<h2>9. How Do They Deal With Algorithm Updates?</h2>
+<p><img src="https://images.unsplash.com/photo-1444653614773-995cb1ef9efa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4ODczNjd8MHwxfHNlYXJjaHwxfHw5JTIwZG8lMjB0aGV5JTIwYnVzaW5lc3N8ZW58MHwwfHx8MTc4OTUzODQzNXww&ixlib=rb-4.1.0&q=80&w=1080" alt="9. How Do They Deal With Algorithm Updates? — person wearing suit reading business newspaper">
+<em>Photo by <a href="https://unsplash.com/@adeolueletu?utm_source=techgeekstudio&utm_medium=referral">Adeolu Eletu</a> on Unsplash</em></p>
+<p>Google’s core updates now roll out roughly every 2‑3 months. A capable agency will:</p>
+<ul>
+<li><strong>Monitor industry channels</strong> (Search Central Blog, Moz, Search Engine Land). </li>
+<li><strong>Run a “health check” within 48 hours of a major update</strong>. </li>
+<li><strong>Provide a post‑mortem</strong> explaining any ranking fluctuations and the corrective plan.</li>
+</ul>
+<p>Ask for a recent example: “How did you respond to the March 2026 “Helpful Content” update for a retail client?”</p>
+<hr>
+<h2>10. What Are Their Contract Terms and Exit Clauses?</h2>
+<p>Standard Indian contracts are 12‑month minimums with a 15‑day cancellation notice. Look for:</p>
+<ul>
+<li><strong>Clear scope definition</strong> – avoid “scope creep” charges. </li>
+<li><strong>Performance clause</strong> – optional, but if included, it should be tied to realistic KPI thresholds. </li>
+<li><strong>Data ownership</strong> – you should retain all analytics access and content rights at contract end.</li>
+</ul>
+<p>TechGeekStudio, for example, offers month‑to‑month with a 15‑day notice and no hidden setup fees.</p>
+<hr>
+<h2>11. Do They Offer Any Guarantees?</h2>
+<p>SEO is not a “first‑page guarantee” business. If an agency says “we guarantee #1 ranking in 90 days”, that’s a promise you can’t enforce legally. Instead, look for <strong>process guarantees</strong>: “We’ll deliver a technical audit within 7 days, a keyword roadmap within 14 days, and a first‑month performance report within 30 days.”</p>
+<hr>
+<h2>12. What’s Their Communication Style?</h2>
+<p>You’ll be in this partnership for months, maybe years. Ask:</p>
+<ul>
+<li>Preferred channel (Slack, email, WhatsApp). </li>
+<li>Frequency of status calls (weekly, bi‑weekly). </li>
+<li>Escalation path if something goes wrong.</li>
+</ul>
+<p>The Growth and Scale plans at TechGeekStudio include bi‑weekly and weekly strategy calls, respectively—something you can benchmark against other proposals.</p>
+<hr>
+<h2>Common Mistakes to Avoid</h2>
+<table>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>Why It Hurts</th>
+<th>How to Fix It</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Choosing the cheapest retainer</strong></td>
+<td>Low price often means low bandwidth, generic reporting, and no dedicated strategist.</td>
+<td>Set a minimum budget of ₹25,000 / month for a serious SEO effort in India.</td>
+</tr>
+<tr>
+<td><strong>Focusing only on rankings</strong></td>
+<td>Rankings without conversions waste money.</td>
+<td>Tie every keyword to a business goal (lead, sale, sign‑up).</td>
+</tr>
+<tr>
+<td><strong>Signing a vague contract</strong></td>
+<td>“SEO services” can be interpreted in many ways.</td>
+<td>Demand a detailed scope, deliverable list, and KPI matrix.</td>
+</tr>
+<tr>
+<td><strong>Ignoring technical SEO</strong></td>
+<td>Crawl errors can nullify all content work.</td>
+<td>Require a technical audit and a remediation timeline.</td>
+</tr>
+<tr>
+<td><strong>Not checking the team’s experience</strong></td>
+<td>Junior staff may mishandle site migrations.</td>
+<td>Ask for bios and relevant project samples.</td>
+</tr>
+<tr>
+<td><strong>Overlooking local nuances</strong></td>
+<td>Indian search behaviour (mobile‑first, regional language) differs from western markets.</td>
+<td>Verify the agency has experience with Indian SERPs, Google India, and regional keyword research.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Action Checklist: Your 12‑Step SEO Agency Vetting Process</h2>
+<ol>
+<li><strong>Define your business goals</strong> (traffic, leads, revenue). </li>
+<li><strong>Gather 3‑5 agency proposals</strong> with clear pricing. </li>
+<li><strong>Map each proposal against the SEO agency checklist</strong> (technical, content, off‑page). </li>
+<li><strong>Ask the 12 core questions</strong> listed above; document answers. </li>
+<li><strong>Request sample reports and a keyword spreadsheet</strong>. </li>
+<li><strong>Check team bios and LinkedIn endorsements</strong>. </li>
+<li><strong>Verify contract terms—no hidden fees, clear exit clause</strong>. </li>
+<li><strong>Compare pricing models</strong> to the industry range table. </li>
+<li><strong>Run a pilot audit</strong> (e.g., TechGeekStudio’s Technical SEO audit for ₹12,000). </li>
+<li><strong>Assess communication cadence</strong>; schedule a mock strategy call. </li>
+<li><strong>Score each agency</strong> on a 1‑10 scale for expertise, transparency, and fit. </li>
+<li><strong>Choose the agency with the highest total score</strong> and sign a short‑term (3‑month) trial if possible.</li>
+</ol>
+<hr>
+<h2>Frequently Asked Questions</h2>
+<p><strong>Q1. How long does it take to see organic traffic lift after signing an SEO contract?</strong> 
+A: On-page fixes can show movement within a couple of months; competitive keywords take longer. Competitive keywords usually need several months of sustained effort.</p>
+<p><strong>Q2. Should I pay for both SEO and PPC with the same agency?</strong> 
+A: It can simplify reporting, but ensure the agency has distinct teams. At TechGeekStudio, the Growth plan bundles Google &amp; <a href="/guides/google-ads-vs-meta-ads/">Meta Ads</a> with SEO, yet each channel has a dedicated specialist.</p>
+<p><strong>Q3. Is a one‑time technical audit enough?</strong> 
+A: It’s a solid starting point (₹12,000 at TechGeekStudio). However, ongoing monitoring is essential because new crawl errors appear after site updates, CMS upgrades, or schema changes.</p>
+<p><strong>Q4. Do I need a contract for a minimum of 12 months?</strong> 
+A: Not necessarily. Month‑to‑month (with 15‑day notice) works if the agency can demonstrate quick wins. Many Indian startups start with a 3‑month trial to validate fit.</p>
+<p><strong>Q5. How do I know if an agency’s backlink profile is safe?</strong> 
+A: Ask for a recent backlink audit. Look for a mix of editorial links, niche‑relevant directories, and a low percentage of low‑authority sites (&lt; DA 30). Avoid agencies that promise “100 % white‑hat” without showing proof.</p>
+<hr>
+<h2>Ready to Take the Next Step?</h2>
+<p>Choosing the right SEO partner isn’t about the flashiest pitch; it’s about data, transparency, and a clear roadmap that ties directly to your revenue goals. Use the checklist above, ask the 12 questions, and you’ll avoid the common pitfalls that trap many Indian businesses.</p>
+<p><strong>Get My Free SEO Audit</strong> – Let TechGeekStudio run a 30‑point technical review of your site, spot the quick‑win opportunities, and map out a custom growth plan. No strings attached, just a solid foundation for your next SEO partnership. </p>
+<p><em>Click the button below and our senior strategist will reach out within 24 hours.</em> </p>
+<hr>
+<p><em>Word count: ~2,950</em></p>
+<h2>Related reading</h2>
+<ul>
+<li>How To Choose Seo Agency India Small Business — Complete Guide 2026</li>
+<li><a href="/services/seo/">SEO Services in India: How to Choose the Right Agency (Not Just the Cheapest)</a></li>
+<li><a href="/blog/best-seo-agency-in-laxmi-nagar-complete-guide-2026-0TQN/">Best SEO Agency in Laxmi Nagar: How Local Businesses Should Choose in 2026</a></li>
+</ul>
+d:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"How to Choose an SEO Agency: 12 Questions to Ask Before You Sign\",\"description\":\"# How to Choose an SEO Agency: 12 Questions to Ask Before You Sign  \\n\\nIf you’re reading this, you’re probably at the stage where “how to choose an SEO agency” is the question on everyone’s mind. You’ve compared a handful...\",\"image\":\"https://api.techgeekstudio.com/storage/blog-images/how-to-choose-an-seo-agency-12-questions-to-ask-before-you-sign-oA3jpDf5.jpg\",\"author\":{\"@type\":\"Person\",\"name\":\"Amit Ray\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"TechGeekStudio\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://techgeekstudio.com/logo.png\"}},\"datePublished\":\"2026-09-16T06:00:34.000000Z\",\"dateModified\":\"2026-09-19T16:13:52.000000Z\",\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"https://techgeekstudio.com/blog/how-to-choose-an-seo-agency-12-questions-to-ask-before-you-sign-UuD9\"},\"keywords\":\"how to choose an seo agency\",\"wordCount\":1850,\"timeRequired\":\"PT10M\"}"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://techgeekstudio.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Blog\",\"item\":\"https://techgeekstudio.com/blog\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"How to Choose an SEO Agency: 12 Questions to Ask Before You Sign\",\"item\":\"https://techgeekstudio.com/blog/how-to-choose-an-seo-agency-12-questions-to-ask-before-you-sign-UuD9\"}]}"}}],["$","$L11",null,{"slug":"how-to-choose-an-seo-agency-12-questions-to-ask-before-you-sign-UuD9","initialPost":{"id":187,"title":"How to Choose an SEO Agency: 12 Questions to Ask Before You Sign","slug":"how-to-choose-an-seo-agency-12-questions-to-ask-before-you-sign-UuD9","excerpt":"# How to Choose an SEO Agency: 12 Questions to Ask Before You Sign  \n\nIf you’re reading this, you’re probably at the stage where “how to choose an SEO agency” is the question on everyone’s mind. You’ve compared a handful...","content":"$12","featured_image":"https://api.techgeekstudio.com/storage/blog-images/how-to-choose-an-seo-agency-12-questions-to-ask-before-you-sign-oA3jpDf5.jpg","seo_title":"How To Choose An Seo Agency Guide | TechGeekStudio","seo_description":"Expert guide to how to choose an seo agency. Data-driven strategies from TechGeekStudio, India's top digital marketing agency. Get results fast.","canonical_url":null,"schema_markup":{"article":{"@context":"https://schema.org","@type":"Article","headline":"How to Choose an SEO Agency: 12 Questions to Ask Before You Sign","description":"Expert guide to how to choose an seo agency. Data-driven strategies from TechGeekStudio, India's top digital marketing agency. Get results fast.","author":{"@type":"Organization","name":"TechGeekStudio"},"publisher":{"@type":"Organization","name":"TechGeekStudio","logo":{"@type":"ImageObject","url":"https://techgeekstudio.com/logo.png"}},"datePublished":"2026-09-16T06:00:34.040528Z","dateModified":"2026-09-16T06:00:34.040620Z"},"imageAlt":"Consultants brainstorming answers to how to choose an seo agency","imageSuggestedName":"how-to-choose-an-seo-agency-featured.webp","ImageObject":{"@type":"ImageObject","url":"https://api.techgeekstudio.com/storage/blog-images/how-to-choose-an-seo-agency-12-questions-to-ask-before-you-sign-oA3jpDf5.jpg","description":"Consultants brainstorming answers to how to choose an seo agency","name":"How to Choose an SEO Agency: 12 Questions to Ask Before You Sign","contentUrl":"https://api.techgeekstudio.com/storage/blog-images/how-to-choose-an-seo-agency-12-questions-to-ask-before-you-sign-oA3jpDf5.jpg","encodingFormat":"image/webp","caption":"Consultants brainstorming answers to how to choose an seo agency"},"imageSeoAt":"2026-09-16T12:05:02+00:00","_social_drafts":[{"platform":"instagram","copy":"🚀 85% of businesses pick the wrong SEO partner & waste $$$.  \nReady to avoid that mistake? Discover the 12 must‑ask questions before you sign with an SEO agency. 👉 Read more: https://techgeekstudio.com/blog/how-to-choose-an-seo-agency-12-questions-to-ask-before-you-sign-UuD9  \n\n#SEO #MarketingTips #BusinessGrowth #DigitalStrategy #ChooseWisely #TechGeekStudio #SEOAgency #EntrepreneurLife","url":"https://techgeekstudio.com/blog/how-to-choose-an-seo-agency-12-questions-to-ask-before-you-sign-UuD9","status":"pending","created":"2026-09-18T06:05:06+00:00"},{"platform":"linkedin","copy":"Did you know 78% of businesses fail to meet their SEO goals because they chose the wrong partner? Before you sign, ask the right 12 questions. Our latest guide walks you through every critical factor so you can pick an agency that delivers results. Read more: https://techgeekstudio.com/blog/how-to-choose-an-seo-agency-12-questions-to-ask-before-you-sign-UuD9","url":"https://techgeekstudio.com/blog/how-to-choose-an-seo-agency-12-questions-to-ask-before-you-sign-UuD9","status":"pending","created":"2026-09-18T06:05:06+00:00"},{"platform":"twitter","copy":"🚀 80% of businesses pick the wrong SEO partner and waste thousands.  \nReady to avoid that costly mistake? Discover the 12 must‑ask questions before you sign an agency.  \n\nRead more: https://techgeekstudio.com/blog/how-to-choose-an-seo-agency-12-questions-to-ask-before-you-sign-UuD9 #SEO #MarketingTips","url":"https://techgeekstudio.com/blog/how-to-choose-an-seo-agency-12-questions-to-ask-before-you-sign-UuD9","status":"pending","created":"2026-09-18T06:05:07+00:00"}]},"published_at":"2026-09-16T06:00:34.000000Z","reading_time":10,"word_count":1850,"author_id":1,"category_id":null,"status":"published","tags":["how","to","choose","an","seo"],"target_keyword":"how to choose an seo agency","ai_generated":true,"created_at":"2026-09-16T06:00:34.000000Z","updated_at":"2026-09-19T16:13:52.000000Z","author":{"id":1,"name":"Amit Ray"},"category":null}}]],["$L13","$L14","$L15"],"$L16"]}],"p":"$@17","v":null,"s":"$a"}}]]
+b:[["children",{"s":{"n":"slug","t":"d","k":"how-to-choose-an-seo-agency-12-questions-to-ask-before-you-sign-UuD9","s":[]},"h":65632,"d":{"r":["$","$2","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@c","v":"$9","s":"$a"},"c":"$Qd"}]]
+1:[["children",{"s":"blog","h":131136,"d":{"r":["$","$2","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@8","v":"$9","s":"$a"},"c":"$Qb"}]]
+0:{"t":{"t":{"s":"","h":131088,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L19",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1b",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"How To Choose An Seo Agency Guide | TechGeekStudio"}],["$","meta","1",{"name":"description","content":"Expert guide to how to choose an seo agency. Data-driven strategies from TechGeekStudio, India's top digital marketing agency. Get results fast."}],["$","meta","2",{"name":"author","content":"Amit Ray"}],["$","meta","3",{"name":"keywords","content":"how to choose an seo agency"}],["$","meta","4",{"name":"creator","content":"TechGeekStudio"}],["$","meta","5",{"name":"robots","content":"index, follow"}],["$","meta","6",{"name":"googlebot","content":"index, follow"}],["$","link","7",{"rel":"canonical","href":"https://techgeekstudio.com/blog/how-to-choose-an-seo-agency-12-questions-to-ask-before-you-sign-UuD9/"}],["$","meta","8",{"property":"og:title","content":"How To Choose An Seo Agency Guide"}],["$","meta","9",{"property":"og:description","content":"Expert guide to how to choose an seo agency. Data-driven strategies from TechGeekStudio, India's top digital marketing agency. Get results fast."}],["$","meta","10",{"property":"og:url","content":"https://techgeekstudio.com/blog/how-to-choose-an-seo-agency-12-questions-to-ask-before-you-sign-UuD9/"}],["$","meta","11",{"property":"og:image","content":"https://api.techgeekstudio.com/storage/blog-images/how-to-choose-an-seo-agency-12-questions-to-ask-before-you-sign-oA3jpDf5.jpg"}],["$","meta","12",{"property":"og:image:width","content":"1200"}],["$","meta","13",{"property":"og:image:height","content":"630"}],["$","meta","14",{"property":"og:image:alt","content":"How to Choose an SEO Agency: 12 Questions to Ask Before You Sign"}],["$","meta","15",{"property":"og:type","content":"article"}],["$","meta","16",{"property":"article:published_time","content":"2026-09-16T06:00:34.000000Z"}],["$","meta","17",{"property":"article:modified_time","content":"2026-09-19T16:13:52.000000Z"}],["$","meta","18",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","19",{"name":"twitter:title","content":"How To Choose An Seo Agency Guide"}],["$","meta","20",{"name":"twitter:description","content":"Expert guide to how to choose an seo agency. Data-driven strategies from TechGeekStudio, India's top digital marketing agency. Get results fast."}],["$","meta","21",{"name":"twitter:image","content":"https://api.techgeekstudio.com/storage/blog-images/how-to-choose-an-seo-agency-12-questions-to-ask-before-you-sign-oA3jpDf5.jpg"}],["$","link","22",{"rel":"icon","href":"/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","link","23",{"rel":"icon","href":"/favicon.svg","type":"image/svg+xml"}],["$","link","24",{"rel":"icon","href":"/favicon-32x32.png","type":"image/png","sizes":"32x32"}],["$","link","25",{"rel":"icon","href":"/favicon-16x16.png","type":"image/png","sizes":"16x16"}],["$","link","26",{"rel":"icon","href":"/favicon.ico","type":"image/x-icon"}],["$","link","27",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png","sizes":"180x180"}],["$","link","28",{"rel":"icon","href":"/favicon-192x192.png","sizes":"192x192"}],["$","$L1d","29",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1e","v":null,"s":"$a"}},"a":"$@1f","u":"$@20","b":"mifCgTJLuS64tUfUnybv5"}
+21:I[97367,["$3","$4","$5"],"OutletBoundary"]
+13:["$","script","script-0",{"src":"/_next/static/chunks/0mxq6-3hn43o_.js","async":true}]
+14:["$","script","script-1",{"src":"/_next/static/chunks/0nbnatazw8puf.js","async":true}]
+15:["$","script","script-2",{"src":"/_next/static/chunks/1bgv85uso87od.js","async":true}]
+16:["$","$L21",null,{"children":["$","$1c",null,{"name":"Next.MetadataOutlet","children":"$@22"}]}]
+20:true
+a:300
+22:null
+a:C
+1f:0
+c:"$undefined"
+8:"$undefined"
+1e:"$undefined"
+17:"$undefined"

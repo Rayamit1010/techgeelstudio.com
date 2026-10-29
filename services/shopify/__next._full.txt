@@ -1,0 +1,346 @@
+1:"$Sreact.fragment"
+f:"/_next/static/chunks/27e2u1-8g6zqk.js"
+10:"/_next/static/chunks/2b_pyui685_v_.js"
+11:"/_next/static/chunks/1cd5iye1yir9o.js"
+12:I[68027,["$f","$10","$11"],"default",1]
+:HL["/_next/static/chunks/30sz5mu6j0eq_.css","style"]
+:HL["/_next/static/media/Inter-s.p.0gsaq8ukbf34m.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/JetBrainsMono-s.p.2rmhnsrc80fag.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSans-s.p.1nsast9qgxif8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSansItalic-s.p.3ay2isny9j-bi.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/Syne-s.p.0q5yk5_7q8isg.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2:Ta03,{"@context":"https://schema.org","@graph":[{"@type":["Organization","LocalBusiness","ProfessionalService"],"@id":"https://techgeekstudio.com/#organization","name":"TechGeekStudio","url":"https://techgeekstudio.com","logo":{"@type":"ImageObject","url":"https://techgeekstudio.com/favicon-192x192.png","width":192,"height":192},"image":"https://techgeekstudio.com/og/home.png","description":"Delhi-based digital marketing agency specialising in SEO, Google Ads, social media, conversion-focused websites and AI automation for businesses in India, the US, the UK, the Middle East and Australia.","telephone":"+919354223369","email":"hello@techgeekstudio.com","address":{"@type":"PostalAddress","streetAddress":"E-23, Harijan Basti","addressLocality":"Delhi","addressRegion":"Delhi","postalCode":"110096","addressCountry":"IN"},"geo":{"@type":"GeoCoordinates","latitude":28.6063,"longitude":77.3152},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"19:00"}],"priceRange":"₹₹","currenciesAccepted":"INR","paymentAccepted":"Cash, Credit Card, UPI, Bank Transfer","areaServed":["India","United States","United Kingdom","United Arab Emirates","Saudi Arabia","Australia"],"knowsAbout":["Search engine optimization","Local SEO","Google Ads","Pay-per-click advertising","Social media marketing","Content marketing","Email marketing","WhatsApp marketing","Conversion rate optimization","Lead generation","Web design","Shopify development","AI automation","AI agents","CRM development","Mobile app development"],"serviceType":["SEO Services","PPC Advertising","Social Media Marketing","Web Design","AI Automation","Content Marketing","Graphic Design","Mobile App Development","CRM Development"],"founder":{"@type":"Person","name":"Amit Ray","jobTitle":"Founder & CEO"},"sameAs":["https://www.linkedin.com/company/techgeekstudio","https://www.instagram.com/techgeekstudio","https://twitter.com/techgeekstudio","https://www.facebook.com/profile.php?id=61591901880669","https://in.pinterest.com/techgeekstudio/"]},{"@type":"WebSite","@id":"https://techgeekstudio.com/#website","url":"https://techgeekstudio.com","name":"TechGeekStudio","description":"India's AI-Powered Digital Marketing Agency","publisher":{"@id":"https://techgeekstudio.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://techgeekstudio.com/blog?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}9:X
+c:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$Ld","p":false,"v":null}}]]
+a:[["children",{"s":"shopify","h":512,"d":{"r":"$Lb","p":false,"v":"$9"},"c":"$Qc"}]]
+7:[["children",{"s":"services","h":512,"d":{"r":"$L8","p":false,"v":"$9"},"c":"$Qa"}]]
+0:{"P":null,"c":["","services","shopify",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/27e2u1-8g6zqk.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/2b_pyui685_v_.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/1cd5iye1yir9o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"kIn5da_variable p5xfBG_variable _6jmlyq_variable SUfubq_variable","children":[["$","head",null,{"children":[["$","meta",null,{"name":"theme-color","content":"#F8F9FA"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"children":[["$","a",null,{"href":"#main-content","className":"skip-nav","children":"Skip to main content"}],"$L3","$L4","$L5","$L6"]}]]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":"$Le","p":false,"v":null}},"m":"$undefined","G":["$12",["$L13"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"mifCgTJLuS64tUfUnybv5"}
+14:I[83642,["$f","$10","$11"],"AuthProvider"]
+15:I[65898,["$f","$10","$11"],"default"]
+16:I[57201,["$f","$10","$11"],"default"]
+17:I[14434,["$f","$10","$11"],"default"]
+18:I[7988,["$f","$10","$11"],"default"]
+19:I[39756,["$f","$10","$11"],"default"]
+1a:"/_next/static/chunks/06wsb2315vvly.js"
+1b:I[98168,["$f","$10","$11","$1a"],"default"]
+1c:I[37457,["$f","$10","$11"],"default"]
+28:I[79520,["$f","$10","$11"],""]
+29:"/_next/static/chunks/1mjz6_o_2xzg2.js"
+2a:"/_next/static/chunks/1wlse_8fzxjph.js"
+2b:"/_next/static/chunks/09rnzkug_ldo2.js"
+2c:I[28046,["$f","$10","$11","$29","$2a","$2b"],"default"]
+32:"ViewportBoundary"
+33:I[97367,["$f","$10","$11"],"$32"]
+35:"MetadataBoundary"
+36:I[97367,["$f","$10","$11"],"$35"]
+37:"$Sreact.suspense"
+1d:T2126,
+        @keyframes floatUp {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-18px); }
+        }
+        @keyframes glowPulse {
+          0%, 100% { text-shadow: 0 0 20px #2563EB, 0 0 40px #2563EB, 0 0 80px #2563EB33; }
+          50% { text-shadow: 0 0 40px #4338CA, 0 0 80px #4338CA, 0 0 120px #4338CA55; }
+        }
+        @keyframes scanLine {
+          0% { top: -2px; }
+          100% { top: 100%; }
+        }
+        @keyframes fadeInUp {
+          from { opacity: 0; transform: translateY(30px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes borderGlow {
+          0%, 100% { border-color: #2563EB44; box-shadow: 0 0 12px #2563EB22; }
+          50% { border-color: #4338CA66; box-shadow: 0 0 20px #4338CA33; }
+        }
+        @keyframes spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+        @keyframes counterSpin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(-360deg); }
+        }
+        @keyframes particleFloat {
+          0% { opacity: 0; transform: translateY(0) scale(0); }
+          20% { opacity: 1; transform: translateY(-20px) scale(1); }
+          80% { opacity: 1; }
+          100% { opacity: 0; transform: translateY(-80px) scale(0.5); }
+        }
+
+        .not-found-wrap {
+          min-height: 100vh;
+          background: #F8F9FA;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding: 2rem 1.5rem;
+          position: relative;
+          overflow: hidden;
+          font-family: system-ui, -apple-system, sans-serif;
+        }
+        .not-found-wrap::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background:
+            radial-gradient(ellipse 60% 40% at 30% 20%, #4338CA18 0%, transparent 60%),
+            radial-gradient(ellipse 50% 35% at 75% 75%, #7C3AED14 0%, transparent 55%),
+            radial-gradient(ellipse 40% 30% at 60% 10%, #2563EB10 0%, transparent 50%);
+          pointer-events: none;
+        }
+        .grid-bg {
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(#2563EB08 1px, transparent 1px),
+            linear-gradient(90deg, #2563EB08 1px, transparent 1px);
+          background-size: 60px 60px;
+          pointer-events: none;
+        }
+        .four-o-four {
+          font-size: clamp(7rem, 22vw, 16rem);
+          font-weight: 700;
+          line-height: 1;
+          letter-spacing: -0.04em;
+          color: transparent;
+          -webkit-text-stroke: 2px #2563EB;
+          animation: floatUp 4s ease-in-out infinite, glowPulse 3s ease-in-out infinite;
+          position: relative;
+          user-select: none;
+        }
+        .four-o-four::after {
+          content: '404';
+          position: absolute;
+          inset: 0;
+          color: #2563EB;
+          opacity: 0.05;
+          filter: blur(12px);
+          transform: scale(1.02);
+        }
+        .scanner-box {
+          position: relative;
+          display: inline-block;
+          overflow: hidden;
+        }
+        .scan-line {
+          position: absolute;
+          left: 0;
+          right: 0;
+          height: 2px;
+          background: linear-gradient(90deg, transparent, #2563EB, transparent);
+          animation: scanLine 2.5s linear infinite;
+          pointer-events: none;
+        }
+        .orbit-ring {
+          position: absolute;
+          border-radius: 50%;
+          border: 1px solid #4338CA33;
+          pointer-events: none;
+        }
+        .orbit-ring-1 {
+          width: 400px; height: 400px;
+          top: 50%; left: 50%;
+          margin-top: -200px; margin-left: -200px;
+          animation: spin 20s linear infinite;
+        }
+        .orbit-ring-2 {
+          width: 600px; height: 600px;
+          top: 50%; left: 50%;
+          margin-top: -300px; margin-left: -300px;
+          border-color: #7C3AED18;
+          animation: counterSpin 30s linear infinite;
+        }
+        .orbit-dot {
+          position: absolute;
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          top: -3px;
+          left: 50%;
+          margin-left: -3px;
+          box-shadow: 0 0 8px #2563EB;
+        }
+        .content-block {
+          text-align: center;
+          z-index: 10;
+          animation: fadeInUp 0.7s ease-out both;
+        }
+        .badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: #2563EB15;
+          border: 1px solid #2563EB40;
+          border-radius: 50px;
+          padding: 6px 16px;
+          font-size: 0.78rem;
+          color: #2563EB;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          margin-bottom: 1.5rem;
+        }
+        .badge-dot {
+          width: 6px; height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          display: inline-block;
+          box-shadow: 0 0 6px #2563EB;
+        }
+        .headline {
+          font-size: clamp(1.5rem, 4vw, 2.25rem);
+          font-weight: 700;
+          color: #fff;
+          margin: 1rem 0 0.75rem;
+          line-height: 1.2;
+          animation: fadeInUp 0.7s ease-out 0.1s both;
+        }
+        .sub {
+          color: #6b7280;
+          font-size: 1rem;
+          max-width: 480px;
+          margin: 0 auto 2.5rem;
+          line-height: 1.6;
+          animation: fadeInUp 0.7s ease-out 0.2s both;
+        }
+        .cta-row {
+          display: flex;
+          gap: 1rem;
+          justify-content: center;
+          flex-wrap: wrap;
+          margin-bottom: 3rem;
+          animation: fadeInUp 0.7s ease-out 0.3s both;
+        }
+        .btn-primary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: linear-gradient(135deg, #2563EB, #00cc7a);
+          color: #F8F9FA;
+          font-weight: 700;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          text-decoration: none;
+          transition: transform 0.2s, box-shadow 0.2s;
+          box-shadow: 0 4px 20px #2563EB44;
+        }
+        .btn-primary:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 30px #2563EB66;
+        }
+        .btn-secondary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: transparent;
+          color: #e5e7eb;
+          font-weight: 600;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          border: 1px solid #374151;
+          text-decoration: none;
+          transition: border-color 0.2s, color 0.2s, transform 0.2s;
+        }
+        .btn-secondary:hover {
+          border-color: #4338CA88;
+          color: #c084fc;
+          transform: translateY(-2px);
+        }
+        .quick-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 0.75rem;
+          max-width: 560px;
+          width: 100%;
+          margin: 0 auto;
+          animation: fadeInUp 0.7s ease-out 0.4s both;
+        }
+        @media (max-width: 480px) {
+          .quick-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        .quick-card {
+          background: #F1F5F9;
+          border: 1px solid #1f2937;
+          border-radius: 12px;
+          padding: 14px 12px;
+          text-decoration: none;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 4px;
+          transition: border-color 0.25s, transform 0.2s, background 0.25s;
+          text-align: center;
+        }
+        .quick-card:hover {
+          border-color: #2563EB55;
+          background: #2563EB08;
+          transform: translateY(-3px);
+          animation: borderGlow 2s ease-in-out infinite;
+        }
+        .quick-icon {
+          font-size: 1.4rem;
+          line-height: 1;
+          margin-bottom: 2px;
+        }
+        .quick-label {
+          font-size: 0.85rem;
+          font-weight: 600;
+          color: #e5e7eb;
+        }
+        .quick-desc {
+          font-size: 0.7rem;
+          color: #4b5563;
+        }
+        .error-code {
+          margin-top: 3rem;
+          font-family: monospace;
+          font-size: 0.72rem;
+          color: #1f2937;
+          animation: fadeInUp 0.7s ease-out 0.5s both;
+        }
+      3:["$","$L14",null,{"children":["$","$L15",null,{"children":[["$","$L16",null,{}],["$","$L17",null,{}],["$","$L18",null,{}],["$","main",null,{"id":"main-content","children":["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1b",null,{"children":["$","$L1c",null,{}]}],"templateStyles":[],"templateScripts":[["$","script","script-0",{"src":"/_next/static/chunks/06wsb2315vvly.js","async":true,"nonce":"$undefined"}]],"notFound":[[["$","style",null,{"children":"$1d"}],"$L1e"],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],"$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27"]}]}]
+4:["$","$L28",null,{"id":"ga4-gtm","strategy":"lazyOnload","src":"https://www.googletagmanager.com/gtag/js?id=G-2EWTKRB03K"}]
+5:["$","$L28",null,{"id":"ga4-config","strategy":"afterInteractive","children":"\n          window.dataLayer = window.dataLayer || [];\n          function gtag(){dataLayer.push(arguments);}\n          gtag('js', new Date());\n          gtag('config', 'G-2EWTKRB03K', { page_path: window.location.pathname });\n        "}]
+6:["","","","",["$","$L28",null,{"id":"ms-clarity","strategy":"lazyOnload","children":"\n          (function(c,l,a,r,i,t,y){\n            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};\n            t=l.createElement(r);t.async=1;t.src=\"https://www.clarity.ms/tag/\"+i;\n            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);\n          })(window, document, \"clarity\", \"script\", \"xm6bumnalq\");\n        "}]]
+8:["$","$1","c",{"children":[null,["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1c",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+b:["$","$1","c",{"children":[null,["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1c",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+d:["$","$1","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"name\":\"Shopify Development Agency India\",\"description\":\"Expert Shopify development services — theme customization, app integration, Shopify Plus, speed optimization & Shopify SEO. Build your dream online store.\",\"url\":\"https://techgeekstudio.com/services/shopify\",\"provider\":{\"@type\":\"Organization\",\"@id\":\"https://techgeekstudio.com/#organization\",\"name\":\"TechGeekStudio\"},\"areaServed\":{\"@type\":\"Country\",\"name\":\"India\"}}"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://techgeekstudio.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Services\",\"item\":\"https://techgeekstudio.com/services\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Shopify Development\",\"item\":\"https://techgeekstudio.com/services/shopify\"}]}"}}],["$","$L2c",null,{"hideSchemas":true,"color":"#2563EB","badge":"Shopify Development","title":"Shopify Stores That","titleHighlight":"Sell While You Sleep.","subtitle":"Beautifully designed, blazing-fast Shopify stores engineered for conversions. From theme customization to custom app integrations — we build Shopify experiences that customers love and algorithms reward.","heroStats":[{"value":"Themes","label":"Custom Builds"},{"value":"Checkout","label":"Conversion Fixes"},{"value":"Speed","label":"Core Web Vitals Work"}],"services":[{"title":"Custom Shopify Theme Development","desc":"Pixel-perfect, mobile-first Shopify themes coded from scratch or customized from existing themes — built for speed, conversion, and your brand identity."},{"title":"Shopify Store Setup & Configuration","desc":"Complete store setup from scratch: product uploads, payment gateways, shipping zones, tax settings, domain connection, and analytics integration."},{"title":"Shopify App Integration","desc":"Seamless integration of essential Shopify apps — Klaviyo, Yotpo, ReCharge, Gorgias, ShipBob, and custom API integrations for any workflow."},{"title":"Shopify SEO Optimization","desc":"Technical SEO built into your Shopify store: structured data, optimized URL structure, image compression, and canonical tags for better organic rankings."},{"title":"Shopify Plus Development","desc":"Enterprise-grade Shopify Plus solutions with custom checkout extensions, Scripts, Flow automations, and B2B functionality for high-volume merchants."},{"title":"WooCommerce to Shopify Migration","desc":"Seamless migration from WooCommerce, Magento, BigCommerce, or custom platforms to Shopify — products, orders, customers, and SEO equity preserved."},{"title":"Speed & Performance Optimization","desc":"Audit and optimize your Shopify store for Core Web Vitals — lazy loading, code splitting, image optimization, and liquid template efficiency."},{"title":"Headless Shopify / Hydrogen","desc":"Future-proof headless commerce solutions using Shopify Hydrogen and Remix for brands that need maximum performance and custom frontend experiences."}],"process":[{"step":"01","title":"Store Audit & Planning","desc":"Review your current store (or goals), identify opportunities, and plan the architecture."},{"step":"02","title":"Design & Prototype","desc":"Figma mockups of every page reviewed and approved before a single line of code is written."},{"step":"03","title":"Development & Testing","desc":"Liquid coding, app integration, and rigorous QA testing across devices and browsers."},{"step":"04","title":"Launch & Optimize","desc":"Go-live support, post-launch monitoring, and ongoing CRO improvements to keep growing."}],"faq":[],"slug":"shopify","longForm":[{"heading":"Shopify Stores Built to Sell, Not Just Exist","body":["A Shopify store is not finished when it looks good — it is finished when it converts. Plenty of stores are visually polished yet leak revenue at every step, from slow product pages to a clumsy checkout. We build Shopify stores as conversion machines: fast, trustworthy, and engineered so that more of the traffic you already have turns into orders, and more of those buyers come back.","That means every decision — theme, layout, product storytelling, checkout flow, and post-purchase experience — is made with revenue and lifetime value in mind. The result is a store that does not just represent your brand online but actively grows it. And because we obsess over the metrics that matter — conversion rate, average order value, and repeat purchase rate — every change we ship is judged by its impact on revenue, not just how it looks in a design review."]},{"heading":"Conversion-First Storefront Design","body":["Most stores lose the majority of their potential revenue between a product view and a completed purchase. We design to close that gap: clear product imagery and descriptions, prominent and persuasive calls to action, trust signals near the buy button, and a streamlined path to checkout that removes every unnecessary step. Small frictions compound into lost sales, and we hunt them down systematically.","We apply conversion-rate-optimization principles throughout — social proof, urgency where appropriate, transparent shipping and returns, and a checkout designed to reassure rather than distract — so your store earns the maximum from every visitor."]},{"heading":"Speed and Mobile Performance at Scale","body":["Speed is revenue in e-commerce. Every extra second of load time measurably reduces conversions, and most Shopify traffic is on mobile. We optimize themes for fast loading and strong Core Web Vitals — compressing and lazy-loading images, trimming unnecessary apps and scripts, and keeping the storefront lean even as your catalog grows.","A fast, smooth mobile experience is often the single biggest lever on an e-commerce store's revenue, because it is exactly where most shoppers are and exactly where slow, clunky stores lose them."]},{"heading":"Custom Theme Development and Liquid","body":["Off-the-shelf themes get you started, but a store that stands out and converts well usually needs custom work. Our developers build and customize Shopify themes in Liquid, creating the exact storefront, product templates, and features your brand needs rather than forcing your business into a generic template. From custom product configurators to bespoke landing pages, we extend Shopify to fit you.","Custom development is done cleanly and maintainably, so your store stays fast and easy to update rather than becoming a tangle of conflicting apps and patches over time."]},{"heading":"Apps, Integrations, and Automation","body":["A modern store is a connected system. We integrate Shopify with the tools that run your business — inventory and order management, email and SMS platforms, reviews, loyalty programs, analytics, and your CRM or ERP. Where off-the-shelf apps fall short, we build custom integrations through Shopify's APIs.","We also automate the repetitive work: order routing, inventory syncing, abandoned-cart recovery, and post-purchase flows. Automation reduces manual effort and error while recovering revenue that would otherwise slip away."]},{"heading":"Payments, Shipping, and Indian Market Fit","body":["Selling in India has specific requirements, and we build for them. We integrate the payment methods Indian shoppers expect — UPI, net banking, cards, wallets, and EMI — through Razorpay, Shopify Payments, and other gateways, alongside international options for cross-border sellers. We configure shipping, taxes, and GST-compliant invoicing correctly so operations run smoothly from day one.","Getting these fundamentals right removes friction at the most critical moment — checkout — and keeps your back office clean as order volume grows."]},{"heading":"Shopify SEO Built In","body":["An e-commerce store with thousands of pages is an SEO opportunity most brands waste. We build Shopify SEO in from the start: optimized collection and product pages, product schema for rich results, clean URL structures, controlled faceted navigation to avoid crawl bloat, and fast rendering at scale. The aim is to capture high-intent shoppers from organic search, not just paid ads.","Because organic traffic compounds and does not carry a per-click cost, strong Shopify SEO steadily lowers your blended cost of acquisition and reduces dependence on rising ad prices."]},{"heading":"Migrations and Replatforming","body":["Moving to Shopify from WooCommerce, Magento, or a custom platform is a high-stakes project that can either unlock growth or wipe out hard-won SEO. We handle migrations carefully — preserving URLs and redirects, transferring products, customers, and order history accurately, and protecting your search rankings throughout. You get the benefits of Shopify without the traffic collapse a careless migration causes.","We benchmark before the move and monitor closely after launch, so any issue is caught and resolved before it costs you customers."]},{"heading":"Launch, CRO, and Ongoing Growth","body":["Launch is the starting line. After go-live we offer ongoing conversion-rate optimization and growth support — testing product pages, refining the checkout, improving site speed, and building the lifecycle flows that lift repeat purchase rate and customer lifetime value. E-commerce rewards continuous improvement, and a store that keeps getting better keeps compounding revenue.","Whether you need a one-time build or a long-term growth partner, we make sure your Shopify store stays fast, current, and increasingly effective at turning visitors into loyal customers."]},{"heading":"Shopify Plus and High-Volume Scaling","body":["As stores grow, their needs change. High-volume and enterprise brands often need Shopify Plus for its higher API limits, advanced checkout customization, automation through Shopify Flow, wholesale and B2B capabilities, and the ability to run multiple storefronts from one platform. We help established brands evaluate whether Plus is worth it and, when it is, build on it to support serious scale without sacrificing speed or reliability.","We also architect stores to scale gracefully from day one — keeping the theme lean, the app stack disciplined, and the data structured — so a store that starts small does not become slow and unmanageable as catalog size and order volume climb. Building for where you are headed, not just where you are today, saves expensive rework later."]}],"proofItems":[{"company":"Opulent Echoes","service":"Luxury Shopify storefront","href":"https://opulentechoes.com","summary":"A premium commerce experience built around product storytelling and polished collection flows.","outcome":"Stronger brand presentation and clearer buying paths for higher-intent sessions."},{"company":"Label Iris","service":"Made-to-order Shopify store","href":"https://labeliris.com","summary":"A luxury prêt-wear brand with made-to-order positioning, curated collections, and a Shopify build that supports high price-point fashion purchases.","outcome":"Stronger brand narrative, well-organized seasonal collections, and a confident buyer journey for high-consideration fashion orders."},{"company":"Fine Silver Jewels","service":"Catalog clarity and trust","href":"https://finesilverjewels.com","summary":"Product presentation focused on category clarity, purchase confidence, and brand feel.","outcome":"A better foundation for organic collection growth and conversion-led storefront improvements."}],"featuredReads":[{"title":"Shopify SEO Agency India Growth Playbook","href":"/blog/shopify-seo-agency-india-growth-playbook","category":"Shopify","summary":"How technical Shopify cleanup and content clusters support store growth together."},{"title":"SEO Agency for D2C Brands India","href":"/blog/seo-agency-for-d2c-brands-india-guide","category":"SEO","summary":"A D2C-focused organic growth view that pairs well with Shopify execution."},{"title":"Content Marketing for SaaS in India","href":"/blog/content-marketing-for-saas-india-pipeline-guide","category":"Content Marketing","summary":"A content pipeline model that also applies to higher-consideration commerce niches."}]}],"$L2d"],["$L2e","$L2f","$L30"],"$L31"]}]
+e:["$","$1","h",{"children":[null,["$","$L33",null,{"children":"$L34"}],["$","$L36",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$37",null,{"name":"Next.Metadata","children":"$L38"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+13:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+39:I[22016,["$f","$10","$11"],""]
+3a:I[95051,["$f","$10","$11"],"default"]
+3b:I[87392,["$f","$10","$11"],"default"]
+3c:I[2247,["$f","$10","$11"],"default"]
+3d:I[32754,["$f","$10","$11"],"default"]
+3e:I[64925,["$f","$10","$11"],"default"]
+3f:I[53202,["$f","$10","$11"],"default"]
+40:I[89283,["$f","$10","$11"],"default"]
+41:I[4345,["$f","$10","$11"],"default"]
+42:I[46420,["$f","$10","$11"],"default"]
+43:I[29748,["$f","$10","$11","$29","$2a","$2b"],"default"]
+44:I[97367,["$f","$10","$11"],"OutletBoundary"]
+9:C
+1e:["$","div",null,{"className":"not-found-wrap","children":[["$","div",null,{"className":"grid-bg"}],["$","div",null,{"className":"orbit-ring orbit-ring-1","children":["$","div",null,{"className":"orbit-dot"}]}],["$","div",null,{"className":"orbit-ring orbit-ring-2"}],["$","div",null,{"className":"content-block","children":[["$","div",null,{"className":"badge","children":[["$","span",null,{"className":"badge-dot"}],"Error 404"]}],["$","div",null,{"className":"scanner-box","children":[["$","div",null,{"className":"scan-line"}],["$","div",null,{"className":"four-o-four","aria-hidden":"true","children":"404"}]]}],["$","h1",null,{"className":"headline","children":["Lost in the"," ",["$","span",null,{"style":{"color":"#2563EB"},"children":"Digital Space?"}]]}],["$","p",null,{"className":"sub","children":"The page you're looking for doesn't exist or may have been moved. Let us guide you back to something useful."}],["$","div",null,{"className":"cta-row","children":[["$","$L39",null,{"href":"/","className":"btn-primary","children":"⌂ Go Home"}],["$","$L39",null,{"href":"/contact/","className":"btn-secondary","children":"✉ Contact Us"}]]}],["$","nav",null,{"aria-label":"Quick navigation","children":["$","div",null,{"className":"quick-grid","children":[["$","$L39","/",{"href":"/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⌂"}],["$","span",null,{"className":"quick-label","children":"Home"}],["$","span",null,{"className":"quick-desc","children":"Back to start"}]]}],["$","$L39","/services/",{"href":"/services/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⚡"}],["$","span",null,{"className":"quick-label","children":"Services"}],["$","span",null,{"className":"quick-desc","children":"What we do"}]]}],["$","$L39","/blog/",{"href":"/blog/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✍"}],["$","span",null,{"className":"quick-label","children":"Blog"}],["$","span",null,{"className":"quick-desc","children":"Expert insights"}]]}],["$","$L39","/portfolio/",{"href":"/portfolio/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◈"}],["$","span",null,{"className":"quick-label","children":"Portfolio"}],["$","span",null,{"className":"quick-desc","children":"Our work"}]]}],["$","$L39","/about/",{"href":"/about/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◎"}],["$","span",null,{"className":"quick-label","children":"About"}],["$","span",null,{"className":"quick-desc","children":"Our story"}]]}],["$","$L39","/contact/",{"href":"/contact/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✉"}],["$","span",null,{"className":"quick-label","children":"Contact"}],["$","span",null,{"className":"quick-desc","children":"Get in touch"}]]}]]}]}],["$","p",null,{"className":"error-code","children":"TechGeekStudio · HTTP 404 · Page not found"}]]}]]}]
+46:I[27201,["$f","$10","$11"],"IconMark"]
+1f:["$","$L3a",null,{}]
+20:["$","$L3b",null,{}]
+21:["$","$L3c",null,{}]
+22:["$","$L3d",null,{}]
+23:["$","$L3e",null,{}]
+24:["$","$L3f",null,{}]
+25:["$","$L40",null,{}]
+26:["$","$L41",null,{}]
+27:["$","$L42",null,{}]
+2d:["$","$L43",null,{"pageSlug":"services/shopify","title":"Shopify Development FAQs","subtitle":"Answers to the most common questions about our Shopify development services, timelines, and pricing."}]
+2e:["$","script","script-0",{"src":"/_next/static/chunks/1mjz6_o_2xzg2.js","async":true,"nonce":"$undefined"}]
+2f:["$","script","script-1",{"src":"/_next/static/chunks/1wlse_8fzxjph.js","async":true,"nonce":"$undefined"}]
+30:["$","script","script-2",{"src":"/_next/static/chunks/09rnzkug_ldo2.js","async":true,"nonce":"$undefined"}]
+31:["$","$L44",null,{"children":["$","$37",null,{"name":"Next.MetadataOutlet","children":"$@45"}]}]
+34:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+38:[["$","title","0",{"children":"Shopify Development & SEO Services India | TechGeekStudio"}],["$","meta","1",{"name":"description","content":"Shopify store design, custom theme development, app integrations, and Shopify SEO. We build D2C stores built to rank and convert from day one."}],["$","meta","2",{"name":"author","content":"TechGeekStudio"}],["$","meta","3",{"name":"keywords","content":"Shopify development India,Shopify agency India,custom Shopify store,Shopify Plus development,Shopify SEO"}],["$","meta","4",{"name":"creator","content":"TechGeekStudio"}],["$","meta","5",{"name":"robots","content":"index, follow"}],["$","meta","6",{"name":"googlebot","content":"index, follow"}],["$","link","7",{"rel":"canonical","href":"https://techgeekstudio.com/services/shopify/"}],["$","meta","8",{"property":"og:title","content":"Shopify Development & SEO Services India | TechGeekStudio"}],["$","meta","9",{"property":"og:description","content":"Shopify store design, custom theme development, app integrations, and Shopify SEO. D2C stores built to rank and convert."}],["$","meta","10",{"property":"og:url","content":"https://techgeekstudio.com/services/shopify/"}],["$","meta","11",{"property":"og:image","content":"https://techgeekstudio.com/og/shopify.png"}],["$","meta","12",{"property":"og:image:width","content":"1200"}],["$","meta","13",{"property":"og:image:height","content":"630"}],["$","meta","14",{"property":"og:image:alt","content":"TechGeekStudio Shopify"}],["$","meta","15",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","16",{"name":"twitter:title","content":"Shopify Development & SEO Services India | TechGeekStudio"}],["$","meta","17",{"name":"twitter:description","content":"Shopify store design, custom theme development, app integrations, and Shopify SEO. D2C stores built to rank and convert."}],["$","meta","18",{"name":"twitter:image","content":"https://techgeekstudio.com/og/shopify.png"}],["$","link","19",{"rel":"icon","href":"/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","link","20",{"rel":"icon","href":"/favicon.svg","type":"image/svg+xml"}],["$","link","21",{"rel":"icon","href":"/favicon-32x32.png","type":"image/png","sizes":"32x32"}],["$","link","22",{"rel":"icon","href":"/favicon-16x16.png","type":"image/png","sizes":"16x16"}],["$","link","23",{"rel":"icon","href":"/favicon.ico","type":"image/x-icon"}],["$","link","24",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png","sizes":"180x180"}],["$","link","25",{"rel":"icon","href":"/favicon-192x192.png","sizes":"192x192"}],["$","$L46","26",{}]]
+45:null

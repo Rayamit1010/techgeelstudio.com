@@ -1,0 +1,659 @@
+1:"$Sreact.fragment"
+f:"/_next/static/chunks/27e2u1-8g6zqk.js"
+10:"/_next/static/chunks/2b_pyui685_v_.js"
+11:"/_next/static/chunks/1cd5iye1yir9o.js"
+12:I[68027,["$f","$10","$11"],"default",1]
+:HL["/_next/static/chunks/30sz5mu6j0eq_.css","style"]
+:HL["/_next/static/media/Inter-s.p.0gsaq8ukbf34m.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/JetBrainsMono-s.p.2rmhnsrc80fag.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSans-s.p.1nsast9qgxif8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSansItalic-s.p.3ay2isny9j-bi.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/Syne-s.p.0q5yk5_7q8isg.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2:Ta03,{"@context":"https://schema.org","@graph":[{"@type":["Organization","LocalBusiness","ProfessionalService"],"@id":"https://techgeekstudio.com/#organization","name":"TechGeekStudio","url":"https://techgeekstudio.com","logo":{"@type":"ImageObject","url":"https://techgeekstudio.com/favicon-192x192.png","width":192,"height":192},"image":"https://techgeekstudio.com/og/home.png","description":"Delhi-based digital marketing agency specialising in SEO, Google Ads, social media, conversion-focused websites and AI automation for businesses in India, the US, the UK, the Middle East and Australia.","telephone":"+919354223369","email":"hello@techgeekstudio.com","address":{"@type":"PostalAddress","streetAddress":"E-23, Harijan Basti","addressLocality":"Delhi","addressRegion":"Delhi","postalCode":"110096","addressCountry":"IN"},"geo":{"@type":"GeoCoordinates","latitude":28.6063,"longitude":77.3152},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"19:00"}],"priceRange":"₹₹","currenciesAccepted":"INR","paymentAccepted":"Cash, Credit Card, UPI, Bank Transfer","areaServed":["India","United States","United Kingdom","United Arab Emirates","Saudi Arabia","Australia"],"knowsAbout":["Search engine optimization","Local SEO","Google Ads","Pay-per-click advertising","Social media marketing","Content marketing","Email marketing","WhatsApp marketing","Conversion rate optimization","Lead generation","Web design","Shopify development","AI automation","AI agents","CRM development","Mobile app development"],"serviceType":["SEO Services","PPC Advertising","Social Media Marketing","Web Design","AI Automation","Content Marketing","Graphic Design","Mobile App Development","CRM Development"],"founder":{"@type":"Person","name":"Amit Ray","jobTitle":"Founder & CEO"},"sameAs":["https://www.linkedin.com/company/techgeekstudio","https://www.instagram.com/techgeekstudio","https://twitter.com/techgeekstudio","https://www.facebook.com/profile.php?id=61591901880669","https://in.pinterest.com/techgeekstudio/"]},{"@type":"WebSite","@id":"https://techgeekstudio.com/#website","url":"https://techgeekstudio.com","name":"TechGeekStudio","description":"India's AI-Powered Digital Marketing Agency","publisher":{"@id":"https://techgeekstudio.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://techgeekstudio.com/blog?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}9:X
+c:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$Ld","p":false,"v":null}}]]
+a:[["children",{"s":{"n":"slug","t":"d","k":"social-media-management-packages-in-india-whats-included-3BJA","s":[]},"h":66048,"d":{"r":"$Lb","p":false,"v":"$9"},"c":"$Qc"}]]
+7:[["children",{"s":"blog","h":131584,"d":{"r":"$L8","p":false,"v":"$9"},"c":"$Qa"}]]
+0:{"P":null,"c":["","blog","social-media-management-packages-in-india-whats-included-3BJA",""],"q":"","i":false,"t":{"t":{"s":"","h":131600,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/27e2u1-8g6zqk.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/2b_pyui685_v_.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/1cd5iye1yir9o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"kIn5da_variable p5xfBG_variable _6jmlyq_variable SUfubq_variable","children":[["$","head",null,{"children":[["$","meta",null,{"name":"theme-color","content":"#F8F9FA"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"children":[["$","a",null,{"href":"#main-content","className":"skip-nav","children":"Skip to main content"}],"$L3","$L4","$L5","$L6"]}]]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":"$Le","p":false,"v":null}},"m":"$undefined","G":["$12",["$L13"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"mifCgTJLuS64tUfUnybv5"}
+14:I[83642,["$f","$10","$11"],"AuthProvider"]
+15:I[65898,["$f","$10","$11"],"default"]
+16:I[57201,["$f","$10","$11"],"default"]
+17:I[14434,["$f","$10","$11"],"default"]
+18:I[7988,["$f","$10","$11"],"default"]
+19:I[39756,["$f","$10","$11"],"default"]
+1a:"/_next/static/chunks/06wsb2315vvly.js"
+1b:I[98168,["$f","$10","$11","$1a"],"default"]
+1c:I[37457,["$f","$10","$11"],"default"]
+28:I[79520,["$f","$10","$11"],""]
+2a:I[97367,["$f","$10","$11"],"OutletBoundary"]
+2b:"$Sreact.suspense"
+2d:"ViewportBoundary"
+2e:I[97367,["$f","$10","$11"],"$2d"]
+30:"MetadataBoundary"
+31:I[97367,["$f","$10","$11"],"$30"]
+1d:T2126,
+        @keyframes floatUp {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-18px); }
+        }
+        @keyframes glowPulse {
+          0%, 100% { text-shadow: 0 0 20px #2563EB, 0 0 40px #2563EB, 0 0 80px #2563EB33; }
+          50% { text-shadow: 0 0 40px #4338CA, 0 0 80px #4338CA, 0 0 120px #4338CA55; }
+        }
+        @keyframes scanLine {
+          0% { top: -2px; }
+          100% { top: 100%; }
+        }
+        @keyframes fadeInUp {
+          from { opacity: 0; transform: translateY(30px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes borderGlow {
+          0%, 100% { border-color: #2563EB44; box-shadow: 0 0 12px #2563EB22; }
+          50% { border-color: #4338CA66; box-shadow: 0 0 20px #4338CA33; }
+        }
+        @keyframes spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+        @keyframes counterSpin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(-360deg); }
+        }
+        @keyframes particleFloat {
+          0% { opacity: 0; transform: translateY(0) scale(0); }
+          20% { opacity: 1; transform: translateY(-20px) scale(1); }
+          80% { opacity: 1; }
+          100% { opacity: 0; transform: translateY(-80px) scale(0.5); }
+        }
+
+        .not-found-wrap {
+          min-height: 100vh;
+          background: #F8F9FA;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding: 2rem 1.5rem;
+          position: relative;
+          overflow: hidden;
+          font-family: system-ui, -apple-system, sans-serif;
+        }
+        .not-found-wrap::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background:
+            radial-gradient(ellipse 60% 40% at 30% 20%, #4338CA18 0%, transparent 60%),
+            radial-gradient(ellipse 50% 35% at 75% 75%, #7C3AED14 0%, transparent 55%),
+            radial-gradient(ellipse 40% 30% at 60% 10%, #2563EB10 0%, transparent 50%);
+          pointer-events: none;
+        }
+        .grid-bg {
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(#2563EB08 1px, transparent 1px),
+            linear-gradient(90deg, #2563EB08 1px, transparent 1px);
+          background-size: 60px 60px;
+          pointer-events: none;
+        }
+        .four-o-four {
+          font-size: clamp(7rem, 22vw, 16rem);
+          font-weight: 700;
+          line-height: 1;
+          letter-spacing: -0.04em;
+          color: transparent;
+          -webkit-text-stroke: 2px #2563EB;
+          animation: floatUp 4s ease-in-out infinite, glowPulse 3s ease-in-out infinite;
+          position: relative;
+          user-select: none;
+        }
+        .four-o-four::after {
+          content: '404';
+          position: absolute;
+          inset: 0;
+          color: #2563EB;
+          opacity: 0.05;
+          filter: blur(12px);
+          transform: scale(1.02);
+        }
+        .scanner-box {
+          position: relative;
+          display: inline-block;
+          overflow: hidden;
+        }
+        .scan-line {
+          position: absolute;
+          left: 0;
+          right: 0;
+          height: 2px;
+          background: linear-gradient(90deg, transparent, #2563EB, transparent);
+          animation: scanLine 2.5s linear infinite;
+          pointer-events: none;
+        }
+        .orbit-ring {
+          position: absolute;
+          border-radius: 50%;
+          border: 1px solid #4338CA33;
+          pointer-events: none;
+        }
+        .orbit-ring-1 {
+          width: 400px; height: 400px;
+          top: 50%; left: 50%;
+          margin-top: -200px; margin-left: -200px;
+          animation: spin 20s linear infinite;
+        }
+        .orbit-ring-2 {
+          width: 600px; height: 600px;
+          top: 50%; left: 50%;
+          margin-top: -300px; margin-left: -300px;
+          border-color: #7C3AED18;
+          animation: counterSpin 30s linear infinite;
+        }
+        .orbit-dot {
+          position: absolute;
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          top: -3px;
+          left: 50%;
+          margin-left: -3px;
+          box-shadow: 0 0 8px #2563EB;
+        }
+        .content-block {
+          text-align: center;
+          z-index: 10;
+          animation: fadeInUp 0.7s ease-out both;
+        }
+        .badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: #2563EB15;
+          border: 1px solid #2563EB40;
+          border-radius: 50px;
+          padding: 6px 16px;
+          font-size: 0.78rem;
+          color: #2563EB;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          margin-bottom: 1.5rem;
+        }
+        .badge-dot {
+          width: 6px; height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          display: inline-block;
+          box-shadow: 0 0 6px #2563EB;
+        }
+        .headline {
+          font-size: clamp(1.5rem, 4vw, 2.25rem);
+          font-weight: 700;
+          color: #fff;
+          margin: 1rem 0 0.75rem;
+          line-height: 1.2;
+          animation: fadeInUp 0.7s ease-out 0.1s both;
+        }
+        .sub {
+          color: #6b7280;
+          font-size: 1rem;
+          max-width: 480px;
+          margin: 0 auto 2.5rem;
+          line-height: 1.6;
+          animation: fadeInUp 0.7s ease-out 0.2s both;
+        }
+        .cta-row {
+          display: flex;
+          gap: 1rem;
+          justify-content: center;
+          flex-wrap: wrap;
+          margin-bottom: 3rem;
+          animation: fadeInUp 0.7s ease-out 0.3s both;
+        }
+        .btn-primary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: linear-gradient(135deg, #2563EB, #00cc7a);
+          color: #F8F9FA;
+          font-weight: 700;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          text-decoration: none;
+          transition: transform 0.2s, box-shadow 0.2s;
+          box-shadow: 0 4px 20px #2563EB44;
+        }
+        .btn-primary:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 30px #2563EB66;
+        }
+        .btn-secondary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: transparent;
+          color: #e5e7eb;
+          font-weight: 600;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          border: 1px solid #374151;
+          text-decoration: none;
+          transition: border-color 0.2s, color 0.2s, transform 0.2s;
+        }
+        .btn-secondary:hover {
+          border-color: #4338CA88;
+          color: #c084fc;
+          transform: translateY(-2px);
+        }
+        .quick-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 0.75rem;
+          max-width: 560px;
+          width: 100%;
+          margin: 0 auto;
+          animation: fadeInUp 0.7s ease-out 0.4s both;
+        }
+        @media (max-width: 480px) {
+          .quick-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        .quick-card {
+          background: #F1F5F9;
+          border: 1px solid #1f2937;
+          border-radius: 12px;
+          padding: 14px 12px;
+          text-decoration: none;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 4px;
+          transition: border-color 0.25s, transform 0.2s, background 0.25s;
+          text-align: center;
+        }
+        .quick-card:hover {
+          border-color: #2563EB55;
+          background: #2563EB08;
+          transform: translateY(-3px);
+          animation: borderGlow 2s ease-in-out infinite;
+        }
+        .quick-icon {
+          font-size: 1.4rem;
+          line-height: 1;
+          margin-bottom: 2px;
+        }
+        .quick-label {
+          font-size: 0.85rem;
+          font-weight: 600;
+          color: #e5e7eb;
+        }
+        .quick-desc {
+          font-size: 0.7rem;
+          color: #4b5563;
+        }
+        .error-code {
+          margin-top: 3rem;
+          font-family: monospace;
+          font-size: 0.72rem;
+          color: #1f2937;
+          animation: fadeInUp 0.7s ease-out 0.5s both;
+        }
+      3:["$","$L14",null,{"children":["$","$L15",null,{"children":[["$","$L16",null,{}],["$","$L17",null,{}],["$","$L18",null,{}],["$","main",null,{"id":"main-content","children":["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1b",null,{"children":["$","$L1c",null,{}]}],"templateStyles":[],"templateScripts":[["$","script","script-0",{"src":"/_next/static/chunks/06wsb2315vvly.js","async":true,"nonce":"$undefined"}]],"notFound":[[["$","style",null,{"children":"$1d"}],"$L1e"],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],"$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27"]}]}]
+4:["$","$L28",null,{"id":"ga4-gtm","strategy":"lazyOnload","src":"https://www.googletagmanager.com/gtag/js?id=G-2EWTKRB03K"}]
+5:["$","$L28",null,{"id":"ga4-config","strategy":"afterInteractive","children":"\n          window.dataLayer = window.dataLayer || [];\n          function gtag(){dataLayer.push(arguments);}\n          gtag('js', new Date());\n          gtag('config', 'G-2EWTKRB03K', { page_path: window.location.pathname });\n        "}]
+6:["","","","",["$","$L28",null,{"id":"ms-clarity","strategy":"lazyOnload","children":"\n          (function(c,l,a,r,i,t,y){\n            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};\n            t=l.createElement(r);t.async=1;t.src=\"https://www.clarity.ms/tag/\"+i;\n            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);\n          })(window, document, \"clarity\", \"script\", \"xm6bumnalq\");\n        "}]]
+8:["$","$1","c",{"children":[null,["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1c",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+b:["$","$1","c",{"children":[null,["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1c",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+d:["$","$1","c",{"children":["$L29",[["$","script","script-0",{"src":"/_next/static/chunks/0mxq6-3hn43o_.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/0nbnatazw8puf.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/1bgv85uso87od.js","async":true,"nonce":"$undefined"}]],["$","$L2a",null,{"children":["$","$2b",null,{"name":"Next.MetadataOutlet","children":"$@2c"}]}]]}]
+e:["$","$1","h",{"children":[null,["$","$L2e",null,{"children":"$L2f"}],["$","$L31",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$2b",null,{"name":"Next.Metadata","children":"$L32"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+13:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+33:I[22016,["$f","$10","$11"],""]
+34:I[95051,["$f","$10","$11"],"default"]
+35:I[87392,["$f","$10","$11"],"default"]
+36:I[2247,["$f","$10","$11"],"default"]
+37:I[32754,["$f","$10","$11"],"default"]
+38:I[64925,["$f","$10","$11"],"default"]
+39:I[53202,["$f","$10","$11"],"default"]
+3a:I[89283,["$f","$10","$11"],"default"]
+3b:I[4345,["$f","$10","$11"],"default"]
+3c:I[46420,["$f","$10","$11"],"default"]
+9:C
+1e:["$","div",null,{"className":"not-found-wrap","children":[["$","div",null,{"className":"grid-bg"}],["$","div",null,{"className":"orbit-ring orbit-ring-1","children":["$","div",null,{"className":"orbit-dot"}]}],["$","div",null,{"className":"orbit-ring orbit-ring-2"}],["$","div",null,{"className":"content-block","children":[["$","div",null,{"className":"badge","children":[["$","span",null,{"className":"badge-dot"}],"Error 404"]}],["$","div",null,{"className":"scanner-box","children":[["$","div",null,{"className":"scan-line"}],["$","div",null,{"className":"four-o-four","aria-hidden":"true","children":"404"}]]}],["$","h1",null,{"className":"headline","children":["Lost in the"," ",["$","span",null,{"style":{"color":"#2563EB"},"children":"Digital Space?"}]]}],["$","p",null,{"className":"sub","children":"The page you're looking for doesn't exist or may have been moved. Let us guide you back to something useful."}],["$","div",null,{"className":"cta-row","children":[["$","$L33",null,{"href":"/","className":"btn-primary","children":"⌂ Go Home"}],["$","$L33",null,{"href":"/contact/","className":"btn-secondary","children":"✉ Contact Us"}]]}],["$","nav",null,{"aria-label":"Quick navigation","children":["$","div",null,{"className":"quick-grid","children":[["$","$L33","/",{"href":"/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⌂"}],["$","span",null,{"className":"quick-label","children":"Home"}],["$","span",null,{"className":"quick-desc","children":"Back to start"}]]}],["$","$L33","/services/",{"href":"/services/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⚡"}],["$","span",null,{"className":"quick-label","children":"Services"}],["$","span",null,{"className":"quick-desc","children":"What we do"}]]}],["$","$L33","/blog/",{"href":"/blog/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✍"}],["$","span",null,{"className":"quick-label","children":"Blog"}],["$","span",null,{"className":"quick-desc","children":"Expert insights"}]]}],["$","$L33","/portfolio/",{"href":"/portfolio/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◈"}],["$","span",null,{"className":"quick-label","children":"Portfolio"}],["$","span",null,{"className":"quick-desc","children":"Our work"}]]}],["$","$L33","/about/",{"href":"/about/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◎"}],["$","span",null,{"className":"quick-label","children":"About"}],["$","span",null,{"className":"quick-desc","children":"Our story"}]]}],["$","$L33","/contact/",{"href":"/contact/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✉"}],["$","span",null,{"className":"quick-label","children":"Contact"}],["$","span",null,{"className":"quick-desc","children":"Get in touch"}]]}]]}]}],["$","p",null,{"className":"error-code","children":"TechGeekStudio · HTTP 404 · Page not found"}]]}]]}]
+1f:["$","$L34",null,{}]
+20:["$","$L35",null,{}]
+21:["$","$L36",null,{}]
+22:["$","$L37",null,{}]
+23:["$","$L38",null,{}]
+24:["$","$L39",null,{}]
+25:["$","$L3a",null,{}]
+26:["$","$L3b",null,{}]
+27:["$","$L3c",null,{}]
+3d:"/_next/static/chunks/0mxq6-3hn43o_.js"
+3e:"/_next/static/chunks/0nbnatazw8puf.js"
+3f:"/_next/static/chunks/1bgv85uso87od.js"
+40:I[19404,["$f","$10","$11","$3d","$3e","$3f"],"default"]
+41:T5459,<h2>Social Media Management Packages in India: What’s Included</h2>
+<p>If you’ve typed <em><a href="/services/social-media/">social media management</a> packages india</em> into Google, you’re probably at the point where you’re ready to hand over the daily grind of posting, engaging, and reporting to a specialist. You want to compare providers, understand pricing models, and make sure you’re not signing up for a “nice‑to‑have” service that ends up being a money‑sink.  </p>
+<p>Here’s the thing: the Indian SMM market has exploded in the last three years. According to a report by <strong>Statista (2025)</strong>, ad spend on social media in India crossed <strong>₹12,000 crore</strong> and is expected to grow at <strong>18 % CAGR</strong> through 2028. That means agencies are hustling to differentiate their packages, and the jargon can be overwhelming.  </p>
+<p>In this guide we’ll break down everything you need to decide: decision criteria, typical pricing structures, what’s really included in a good package, red flags to watch, and the exact questions to ask before you sign on the dotted line. We’ll also compare TechGeekStudio’s published plans with a typical market range, so you can see where the value lies.  </p>
+<hr>
+<h2>1. How Indian Agencies Structure Their Packages</h2>
+<h3>1.1 Tiered pricing – the most common model</h3>
+<p>Most agencies in India sell SMM services in three tiers: <strong>Starter</strong>, <strong>Growth</strong>, and <strong>Scale</strong> (or similar naming). The tier determines three things:  </p>
+<ol>
+<li><strong>Number of platforms</strong> – usually 2‑3 for entry‑level, up to all five major ones (FB, IG, Twitter/X, LinkedIn, YouTube) for premium.  </li>
+<li><strong>Post volume</strong> – from 8‑10 posts per month in a starter bundle to 30‑40 in a scale bundle.  </li>
+<li><strong>Add‑on services</strong> – SEO, paid ads, blog content, conversion optimisation, reporting cadence, and the level of account management.</li>
+</ol>
+<h3>1.2 à la carte vs. bundled</h3>
+<p>Some providers let you pick a base “social media” fee and then add SEO, Google Ads, or video production as separate line items. Others bundle everything into a single price. The bundled approach is easier to budget for, but you need to verify you’re actually getting the services you need.  </p>
+<h3>1.3 Billing cadence</h3>
+<p>Monthly billing is standard, but many agencies offer a discount for <strong>annual prepaid</strong> contracts (usually 15‑20 % off). Look for a clear cancellation policy – 15 days notice is common and reasonable.  </p>
+<hr>
+<h2>2. Decision Criteria – What to Evaluate Before You Commit</h2>
+<p><img src="https://images.unsplash.com/photo-1477865300989-86ba6d4adcab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4ODczNjd8MHwxfHNlYXJjaHwzfHwyJTIwZGVjaXNpb24lMjBjcml0ZXJpYSUyMGJ1c2luZXNzfGVufDB8MHx8fDE3OTA2NjE2MzF8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="2. Decision Criteria – What to Evaluate Before You Commit — a close up of a cell phone on a table">
+<em>Photo by <a href="https://unsplash.com/@edhogilangpratama?utm_source=techgeekstudio&utm_medium=referral">Edho Pratama</a> on Unsplash</em></p>
+<h3>2.1 Alignment with business goals</h3>
+<ul>
+<li><strong>Lead generation vs. brand awareness</strong> – If you need qualified leads for a B2B SaaS product, you’ll want LinkedIn, thought‑leadership posts, and conversion‑rate optimisation. If you’re a fashion brand, Instagram Reels and influencer collaborations matter more.  </li>
+<li><strong>Sales funnel stage</strong> – Early‑stage startups often need content that builds trust; later‑stage firms need retargeting ads and CRO.</li>
+</ul>
+<h3>2.2 Platform expertise</h3>
+<p>Ask for case studies (or at least portfolio screenshots) that show work on the exact platforms you care about. Instagram’s algorithmic feed works differently than LinkedIn’s article‑first approach.  </p>
+<h3>2.3 Content quality &amp; cadence</h3>
+<p>A good package will include:  </p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Minimum Expectation</th>
+<th>Ideal (Growth‑tier)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Posts per month</td>
+<td>8‑12</td>
+<td>20‑30</td>
+</tr>
+<tr>
+<td>Visual assets</td>
+<td>Stock images</td>
+<td>Custom graphics + short videos</td>
+</tr>
+<tr>
+<td>Copywriting</td>
+<td>Basic captions</td>
+<td>Brand‑voice‑aligned copy with CTAs</td>
+</tr>
+<tr>
+<td>Community management</td>
+<td>1‑hour response window</td>
+<td>Real‑time monitoring during business hours</td>
+</tr>
+</tbody></table>
+<h3>2.4 Reporting &amp; analytics</h3>
+<p>You should receive a <strong>monthly performance report</strong> that includes: reach, engagement, follower growth, and a clear ROI metric (e.g., cost per lead). Some agencies offer a live dashboard; that’s a plus, especially if you need to tweak spend on the fly.  </p>
+<h3>2.5 Support &amp; account management</h3>
+<p>Dedicated account managers are a must for quick feedback loops. Look for <strong>bi‑weekly or weekly strategy calls</strong> if you’re in a growth phase.  </p>
+<h3>2.6 Pricing transparency</h3>
+<p>Avoid hidden fees. The only extra costs should be <strong>ad spend</strong>, which you pay directly to the platform, and any optional add‑ons you explicitly approve.  </p>
+<hr>
+<h2>3. Typical SMM Pricing in India (2026)</h2>
+<p>Below is a rough market snapshot. These numbers are compiled from publicly listed pricing on agency websites, industry forums, and informal surveys.  </p>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Platforms</th>
+<th>Posts / month</th>
+<th>Add‑ons included</th>
+<th>Monthly price (₹)</th>
+<th>Typical market range (₹)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Starter</td>
+<td>2 (FB, IG)</td>
+<td>8‑10</td>
+<td>Basic reporting</td>
+<td>20,000‑30,000</td>
+<td>18,000‑35,000</td>
+</tr>
+<tr>
+<td>Growth</td>
+<td>3‑4 (FB, IG, LinkedIn, YouTube)</td>
+<td>20‑25</td>
+<td>Blog posts, basic paid ads</td>
+<td>45,000‑65,000</td>
+<td>40,000‑80,000</td>
+</tr>
+<tr>
+<td>Scale</td>
+<td>5+ (All major)</td>
+<td>30‑40</td>
+<td>Full SEO, CRO, video, custom dashboards</td>
+<td>90,000‑150,000</td>
+<td>85,000‑200,000</td>
+</tr>
+</tbody></table>
+<p><strong>What drives the price?</strong>  </p>
+<ul>
+<li>Platform count – each additional platform adds design, copy, and scheduling work.  </li>
+<li>Post volume – more content equals higher creative workload.  </li>
+<li>Paid media management – agencies charge a % of ad spend or a flat fee for strategy, bid management, and optimisation.  </li>
+<li>Technical services – SEO, CRO, and AI‑driven reporting bump the price up significantly.</li>
+</ul>
+<hr>
+<h2>4. What’s Usually Included in a Good Package?</h2>
+<h3>4.1 Core social media deliverables</h3>
+<ol>
+<li><strong>Strategy &amp; calendar</strong> – A quarterly content plan aligned with business objectives.  </li>
+<li><strong>Content creation</strong> – Graphics, carousel posts, short‑form video (15‑60 s), and copy.  </li>
+<li><strong>Scheduling &amp; publishing</strong> – Using tools like Buffer, Sprout Social, or native platform schedulers.  </li>
+<li><strong>Community management</strong> – Responding to comments, DMs, and monitoring brand mentions.  </li>
+<li><strong>Paid media setup</strong> – Campaign structure, audience targeting, pixel implementation.</li>
+</ol>
+<h3>4.2 Ancillary services that add real value</h3>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Why it matters</th>
+<th>Typical inclusion level</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SEO</strong></td>
+<td>Drives organic traffic that supports social content</td>
+<td>Often bundled in Growth/Scale tiers</td>
+</tr>
+<tr>
+<td><strong>Conversion‑rate optimisation (CRO)</strong></td>
+<td>Turns social clicks into leads/sales</td>
+<td>Usually in Scale packages</td>
+</tr>
+<tr>
+<td><strong>Blog content</strong></td>
+<td>Supports thought leadership and SEO</td>
+<td>2‑4 posts/month in Growth</td>
+</tr>
+<tr>
+<td><strong>Real‑time dashboard</strong></td>
+<td>Lets you see KPI changes instantly</td>
+<td>Offered in higher tiers</td>
+</tr>
+<tr>
+<td><strong>WhatsApp support</strong></td>
+<td>Faster issue resolution for Indian clients</td>
+<td>Common in premium plans</td>
+</tr>
+</tbody></table>
+<h3>4.3 The TechGeekStudio package breakdown</h3>
+<p>Below is the exact pricing and deliverables published by <strong>TechGeekStudio</strong> (as of 2026).  </p>
+<table>
+<thead>
+<tr>
+<th>Plan</th>
+<th>Monthly price (billed monthly)</th>
+<th>Monthly price (billed annually)</th>
+<th>Platforms</th>
+<th>Posts / month</th>
+<th>Key add‑ons</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Starter</strong></td>
+<td>₹25,000</td>
+<td>₹20,000</td>
+<td>2 (any)</td>
+<td>8</td>
+<td>SEO (10 keywords), Google Ads (≤₹30 K spend), monthly report, dedicated manager, email support</td>
+</tr>
+<tr>
+<td><strong>Growth</strong></td>
+<td>₹55,000</td>
+<td>₹45,000</td>
+<td>3 (any)</td>
+<td>20</td>
+<td>SEO (30 keywords + content), Google &amp; Meta Ads (≤₹1 L spend), 4 blog posts, CRO, bi‑weekly calls, real‑time dashboard, priority email + WhatsApp</td>
+</tr>
+<tr>
+<td><strong>Scale</strong></td>
+<td>₹1,20,000</td>
+<td>₹99,000</td>
+<td>All relevant</td>
+<td>30‑40</td>
+<td>Full SEO suite, all paid platforms, 12 blog posts, web design updates, AI SEO Autopilot, weekly calls, custom dashboards, senior strategist, priority WhatsApp, custom roadmap &amp; SLA</td>
+</tr>
+</tbody></table>
+<p><strong>Add‑ons (optional, à la carte):</strong>  </p>
+<ul>
+<li>Extra blog post – ₹3,500 each  </li>
+<li>Landing page design – ₹15,000 one‑time  </li>
+<li>Google Shopping setup – ₹20,000 one‑time  </li>
+<li>Email marketing – ₹18,000/month  </li>
+<li>Video ad creative – ₹25,000 per video  </li>
+<li>Technical SEO audit – ₹12,000 one‑time</li>
+</ul>
+<p>No setup fees. Cancel with 15 days notice.  </p>
+<hr>
+<h2>5. Red Flags – What to Watch Out For</h2>
+<ol>
+<li><strong>Vague deliverables</strong> – “Unlimited posts” without a cap often means low‑quality filler content.  </li>
+<li><strong>No dedicated manager</strong> – Rotating account executives lead to inconsistent brand voice.  </li>
+<li><strong>Hidden ad‑management fees</strong> – Some agencies charge 15 % of ad spend on top of the package fee.  </li>
+<li><strong>Outdated reporting</strong> – PDFs sent once a month without live data make optimisation slow.  </li>
+<li><strong>One‑size‑fits‑all pricing</strong> – If a single price covers every platform for every industry, the agency is likely under‑resourcing.</li>
+</ol>
+<hr>
+<h2>6. Questions to Ask Before Signing</h2>
+<p><img src="https://images.unsplash.com/photo-1720289024474-946b6feabfcb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4ODczNjd8MHwxfHNlYXJjaHw1fHw2JTIwYXNrJTIwYmVmb3JlJTIwYnVzaW5lc3N8ZW58MHwwfHx8MTc5MDY2MTYzMnww&ixlib=rb-4.1.0&q=80&w=1080" alt="6. Questions to Ask Before Signing — A sign that says business as usual on it">
+<em>Photo by <a href="https://unsplash.com/@amutiomi?utm_source=techgeekstudio&utm_medium=referral">Miguel A Amutio</a> on Unsplash</em></p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>What a good answer looks like</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Which platforms will you manage for my brand?</strong></td>
+<td>Specific platforms with a rationale (e.g., “We’ll focus on Instagram and LinkedIn because your target is 25‑35‑year‑old urban professionals”).</td>
+</tr>
+<tr>
+<td><strong>How do you determine post frequency?</strong></td>
+<td>Data‑driven recommendation based on audience activity, industry benchmarks, and your resources.</td>
+</tr>
+<tr>
+<td><strong>Can I see a sample monthly report?</strong></td>
+<td>A dashboard screenshot with metrics like reach, engagement rate, click‑through, and cost per lead.</td>
+</tr>
+<tr>
+<td><strong>What is your content creation process?</strong></td>
+<td>Brief → concept → design → copy → internal review → client approval → scheduling.</td>
+</tr>
+<tr>
+<td><strong>How do you handle crisis management?</strong></td>
+<td>24‑hour response plan, escalation matrix, pre‑approved brand statements.</td>
+</tr>
+<tr>
+<td><strong>What’s the exact cancellation policy?</strong></td>
+<td>15 days written notice, no penalties, final invoice prorated.</td>
+</tr>
+<tr>
+<td><strong>Do you own the creative assets?</strong></td>
+<td>All graphics and videos are transferred to the client upon request.</td>
+</tr>
+<tr>
+<td><strong>How do you measure ROI?</strong></td>
+<td>Attribution model (UTM parameters, pixel tracking) linking social clicks to leads/sales.</td>
+</tr>
+<tr>
+<td><strong>Are there any additional fees I should expect?</strong></td>
+<td>Clear list of add‑ons, ad‑spend payment flow, and any platform‑specific costs.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>7. Common Mistakes to Avoid</h2>
+<ol>
+<li><strong>Choosing the cheapest tier</strong> – You may end up paying more in “add‑on” fees later.  </li>
+<li><strong>Ignoring audience insights</strong> – Posting at random times without data kills reach.  </li>
+<li><strong>Neglecting paid social</strong> – Organic reach on Facebook has dropped below 5 % in 2025; a modest ad budget is essential.  </li>
+<li><strong>Skipping the strategy phase</strong> – Jumping straight into posting leads to disjointed messaging.  </li>
+<li><strong>Forgetting to integrate with SEO</strong> – Social signals can boost SERP performance when you align keywords.</li>
+</ol>
+<h3>Quick Action Checklist</h3>
+<ul>
+<li><input disabled="" type="checkbox"> Define primary business goal (lead gen, brand lift, sales).  </li>
+<li><input disabled="" type="checkbox"> Identify top 2‑3 platforms where your audience lives.  </li>
+<li><input disabled="" type="checkbox"> Set a realistic post frequency (8‑12 for starter, 20+ for growth).  </li>
+<li><input disabled="" type="checkbox"> Request a sample monthly report and dashboard access.  </li>
+<li><input disabled="" type="checkbox"> Verify the agency provides a dedicated account manager.  </li>
+<li><input disabled="" type="checkbox"> Confirm ad‑spend handling and any %‑based fees.  </li>
+<li><input disabled="" type="checkbox"> Review cancellation terms and any hidden costs.  </li>
+<li><input disabled="" type="checkbox"> Align content calendar with product launches or festivals (e.g., Diwali, Holi).</li>
+</ul>
+<hr>
+<h2>8. Common Questions</h2>
+<h3>1. How much should I expect to pay for a <strong>social media management package in India</strong>?</h3>
+<p>The price range is wide. For a small e‑commerce brand, a <strong>Starter</strong> package (₹20‑30 K/month) is typical. Mid‑size B2B firms often opt for <strong>Growth</strong> (₹45‑65 K/month) to include LinkedIn and paid ads. Enterprises looking for full‑funnel support usually invest in a <strong>Scale</strong> package (₹90‑150 K/month).  </p>
+<h3>2. Is <strong>SMM pricing</strong> the same for all platforms?</h3>
+<p>No. Instagram and Facebook are generally cheaper because the creative assets are similar. LinkedIn and YouTube require more research, longer copy, and sometimes video production, which pushes the per‑platform cost up by 20‑30 %.  </p>
+<h3>3. Do agencies charge extra for <strong>community management</strong>?</h3>
+<p>Some do. Basic comment monitoring may be included, but real‑time DMs and reputation management often come as an add‑on (₹5 K‑10 K/month).  </p>
+<h3>4. What’s the difference between <strong>monthly reporting</strong> and a <strong>real‑time dashboard</strong>?</h3>
+<p>Monthly PDFs give a snapshot; a dashboard (e.g., Google Data Studio, Sprout Social) updates continuously, letting you spot a sudden drop in engagement and act within hours.  </p>
+<h3>5. How do I know if an agency’s <strong>ROI calculations</strong> are trustworthy?</h3>
+<p>Ask for a clear attribution model: UTM parameters on links, conversion pixels, and a defined look‑back window (usually 30‑90 days). They should be able to show you how a ₹10,000 ad spend translates into leads or sales.  </p>
+<hr>
+<h2>9. Final Thought – Choose the Package That Grows With You</h2>
+<p>Honestly, the best social media management package is the one that scales as your business does. Start with a clear goal, pick a tier that meets that goal without over‑paying for unused services, and keep an eye on the metrics that matter to you.  </p>
+<p>If you’re still on the fence, remember that the <strong>right agency</strong> will treat your brand like a partner, not a line item. They’ll give you a roadmap, transparent pricing, and the flexibility to add or drop services as the market shifts.  </p>
+<hr>
+<h3>Get Your Free Growth Plan</h3>
+<p>Ready to see how a tailored social media strategy can accelerate your brand? <strong>TechGeekStudio</strong> offers a complimentary Growth Plan that maps out platform selection, content cadence, and ad spend recommendations—no strings attached.  </p>
+<p><a href="/contact"><strong>Get Your Free Growth Plan</strong></a> today and take the first step toward measurable social growth.</p>
+<section class="faq-section">
+<h2>Frequently Asked Questions</h2>
+<div class="faq-item"><h3>What does a typical social media management package include in India?</h3><p>A standard package covers content creation, scheduling, community engagement, paid ad monitoring, and monthly analytics reports. Agencies often add platform‑specific strategies for Facebook, Instagram, LinkedIn, and Twitter.</p></div>
+<div class="faq-item"><h3>How much do social media management packages cost per month in India?</h3><p>Prices range from ₹10,000 for basic posting services to ₹1,00,000+ for full‑service enterprise solutions. The fee depends on the number of platforms, posting frequency, and ad spend management.</p></div>
+<div class="faq-item"><h3>Can I get a customised package for a startup in Bangalore?</h3><p>Yes, most Indian agencies offer a la‑carte options allowing you to pick only the services you need, such as content creation plus ad‑hoc reporting, which is ideal for startups with tight budgets.</p></div>
+<div class="faq-item"><h3>How do I evaluate the ROI of a social media management package?</h3><p>Track key metrics like follower growth, engagement rate, lead generation, and sales attributed to social campaigns. Agencies should provide a monthly dashboard that ties these metrics to your business goals.</p></div>
+<div class="faq-item"><h3>Is it better to hire a local agency or an international one for Indian markets?</h3><p>Local agencies understand regional trends, language nuances, and platform algorithms specific to India, often delivering more relevant content and better ad targeting than overseas firms.</p></div>
+<div class="faq-item"><h3>What are the common pitfalls when signing up for a social media package?</h3><p>Beware hidden fees for extra posts, ad‑spend management, or reporting. Also, ensure the contract specifies content ownership and response time for community management.</p></div>
+<div class="faq-item"><h3>How often should I expect content calendars to be delivered?</h3><p>Professional agencies usually share a 4‑week content calendar at least one week before the start of the month, allowing you to approve or request edits in a timely manner.</p></div>
+<div class="faq-item"><h3>Do Indian agencies handle paid advertising within the same package?</h3><p>Many offer integrated ad management, but it may be a separate line item. Clarify the daily/total ad spend limit and the cost per click or impression monitoring included.</p></div>
+<div class="faq-item"><h3>What is the turnaround time for crisis management on social platforms?</h3><p>Top agencies guarantee a response within 30‑60 minutes for high‑priority issues and a full action plan within 2‑4 hours to mitigate brand damage.</p></div>
+<div class="faq-item"><h3>Are there any legal compliance checks for Indian advertising standards?</h3><p>Reputable firms run content through the Advertising Standards Council of India (ASCI) guidelines and ensure all disclosures for paid partnerships are correctly placed.</p></div>
+<div class="faq-item"><h3>How can I track the performance of my campaigns in real time?</h3><p>Ask for access to a live analytics dashboard (Google Data Studio or agency portal) that updates metrics like reach, clicks, and conversion rates hourly.</p></div>
+<div class="faq-item"><h3>Do agencies provide training for my in‑house team?</h3><p>Some packages include monthly training webinars or SOP handbooks to help your staff understand scheduling tools, community guidelines, and basic analytics.</p></div>
+<div class="faq-item"><h3>What is the typical contract length for social media management in India?</h3><p>Contracts usually run 6 to 12 months, giving enough time to plan, execute, and measure strategies, though many agencies offer month‑to‑month options at a higher rate.</p></div>
+<div class="faq-item"><h3>How do I migrate my existing social media accounts to a new agency?</h3><p>Request a detailed handover checklist: account access, admin roles, content archives, and ad accounts. A smooth transition should take 1‑2 weeks with minimal posting disruption.</p></div>
+<div class="faq-item"><h3>Can I integrate my e‑commerce platform with the agency’s reporting tools?</h3><p>Yes, leading agencies can link Shopify, Magento, or WooCommerce to pull sales data into social reports, enabling you to see direct revenue impact from social campaigns.</p></div>
+</section>42:I[27201,["$f","$10","$11"],"IconMark"]
+29:[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"Social Media Management Packages in India: What’s Included\",\"description\":\"# Social Media Management Packages in India: What’s Included  \\n\\nIf you’ve typed *social media management packages india* into Google, you’re probably at the point where you’re ready to hand over the daily grind of postin...\",\"image\":\"https://techgeekstudio.com/storage/blog-images/social-media-management-packages-in-india-whats-included-Y2hhaYbu.jpg\",\"author\":{\"@type\":\"Person\",\"name\":\"Amit Ray\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"TechGeekStudio\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://techgeekstudio.com/logo.png\"}},\"datePublished\":\"2026-09-29T06:00:30.000000Z\",\"dateModified\":\"2026-09-29T06:00:35.000000Z\",\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"https://techgeekstudio.com/blog/social-media-management-packages-in-india-whats-included-3BJA\"},\"keywords\":\"social media management packages india\",\"wordCount\":2406,\"timeRequired\":\"PT13M\"}"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://techgeekstudio.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Blog\",\"item\":\"https://techgeekstudio.com/blog\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Social Media Management Packages in India: What’s Included\",\"item\":\"https://techgeekstudio.com/blog/social-media-management-packages-in-india-whats-included-3BJA\"}]}"}}],["$","$L40",null,{"slug":"social-media-management-packages-in-india-whats-included-3BJA","initialPost":{"id":193,"title":"Social Media Management Packages in India: What’s Included","slug":"social-media-management-packages-in-india-whats-included-3BJA","excerpt":"# Social Media Management Packages in India: What’s Included  \n\nIf you’ve typed *social media management packages india* into Google, you’re probably at the point where you’re ready to hand over the daily grind of postin...","content":"$41","featured_image":"https://techgeekstudio.com/storage/blog-images/social-media-management-packages-in-india-whats-included-Y2hhaYbu.jpg","seo_title":"Social Media Management Packages India – Prices & Features","seo_description":"Looking for the right social media management packages in India? Compare pricing, services, and ROI of top agencies. Get a free quote today and boost your ","canonical_url":null,"schema_markup":{"article":{"@context":"https://schema.org","@type":"Article","headline":"Social Media Management Packages in India: What’s Included","description":"Looking for the right social media management packages in India? Compare pricing, services, and ROI of top agencies. Get a free quote today and boost your brand!","author":{"@type":"Organization","name":"TechGeekStudio"},"publisher":{"@type":"Organization","name":"TechGeekStudio","logo":{"@type":"ImageObject","url":"https://techgeekstudio.com/logo.png"}},"datePublished":"2026-09-29T06:00:30.019760Z","dateModified":"2026-09-29T06:00:30.019914Z"},"faq":{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does a typical social media management package include in India?","acceptedAnswer":{"@type":"Answer","text":"A standard package covers content creation, scheduling, community engagement, paid ad monitoring, and monthly analytics reports. Agencies often add platform‑specific strategies for Facebook, Instagram, LinkedIn, and Twitter."}},{"@type":"Question","name":"How much do social media management packages cost per month in India?","acceptedAnswer":{"@type":"Answer","text":"Prices range from ₹10,000 for basic posting services to ₹1,00,000+ for full‑service enterprise solutions. The fee depends on the number of platforms, posting frequency, and ad spend management."}},{"@type":"Question","name":"Can I get a customised package for a startup in Bangalore?","acceptedAnswer":{"@type":"Answer","text":"Yes, most Indian agencies offer a la‑carte options allowing you to pick only the services you need, such as content creation plus ad‑hoc reporting, which is ideal for startups with tight budgets."}},{"@type":"Question","name":"How do I evaluate the ROI of a social media management package?","acceptedAnswer":{"@type":"Answer","text":"Track key metrics like follower growth, engagement rate, lead generation, and sales attributed to social campaigns. Agencies should provide a monthly dashboard that ties these metrics to your business goals."}},{"@type":"Question","name":"Is it better to hire a local agency or an international one for Indian markets?","acceptedAnswer":{"@type":"Answer","text":"Local agencies understand regional trends, language nuances, and platform algorithms specific to India, often delivering more relevant content and better ad targeting than overseas firms."}},{"@type":"Question","name":"What are the common pitfalls when signing up for a social media package?","acceptedAnswer":{"@type":"Answer","text":"Beware hidden fees for extra posts, ad‑spend management, or reporting. Also, ensure the contract specifies content ownership and response time for community management."}},{"@type":"Question","name":"How often should I expect content calendars to be delivered?","acceptedAnswer":{"@type":"Answer","text":"Professional agencies usually share a 4‑week content calendar at least one week before the start of the month, allowing you to approve or request edits in a timely manner."}},{"@type":"Question","name":"Do Indian agencies handle paid advertising within the same package?","acceptedAnswer":{"@type":"Answer","text":"Many offer integrated ad management, but it may be a separate line item. Clarify the daily/total ad spend limit and the cost per click or impression monitoring included."}},{"@type":"Question","name":"What is the turnaround time for crisis management on social platforms?","acceptedAnswer":{"@type":"Answer","text":"Top agencies guarantee a response within 30‑60 minutes for high‑priority issues and a full action plan within 2‑4 hours to mitigate brand damage."}},{"@type":"Question","name":"Are there any legal compliance checks for Indian advertising standards?","acceptedAnswer":{"@type":"Answer","text":"Reputable firms run content through the Advertising Standards Council of India (ASCI) guidelines and ensure all disclosures for paid partnerships are correctly placed."}},{"@type":"Question","name":"How can I track the performance of my campaigns in real time?","acceptedAnswer":{"@type":"Answer","text":"Ask for access to a live analytics dashboard (Google Data Studio or agency portal) that updates metrics like reach, clicks, and conversion rates hourly."}},{"@type":"Question","name":"Do agencies provide training for my in‑house team?","acceptedAnswer":{"@type":"Answer","text":"Some packages include monthly training webinars or SOP handbooks to help your staff understand scheduling tools, community guidelines, and basic analytics."}},{"@type":"Question","name":"What is the typical contract length for social media management in India?","acceptedAnswer":{"@type":"Answer","text":"Contracts usually run 6 to 12 months, giving enough time to plan, execute, and measure strategies, though many agencies offer month‑to‑month options at a higher rate."}},{"@type":"Question","name":"How do I migrate my existing social media accounts to a new agency?","acceptedAnswer":{"@type":"Answer","text":"Request a detailed handover checklist: account access, admin roles, content archives, and ad accounts. A smooth transition should take 1‑2 weeks with minimal posting disruption."}},{"@type":"Question","name":"Can I integrate my e‑commerce platform with the agency’s reporting tools?","acceptedAnswer":{"@type":"Answer","text":"Yes, leading agencies can link Shopify, Magento, or WooCommerce to pull sales data into social reports, enabling you to see direct revenue impact from social campaigns."}}]},"_social_drafts":{"linkedin":"🔍 78% of Indian brands say managing social media in‑house drains resources that could be spent on growth. That's why a strategic Social Media Management Package is a game‑changer. Our latest blog breaks down exactly what you get: tailored content calendars, AI‑driven post scheduling, community engagement, performance analytics, and crisis monitoring—all under one transparent SLA. Discover how to boost ROI, free up your team, and stay ahead of algorithm changes. Ready to transform your social presence? 🌐 Read the full breakdown now. #SocialMediaManagement #DigitalMarketingIndia #AIinMarketing #BrandGrowth #TechGeekStudio","twitter":["🚀 Ready to stop juggling posts, replies, and metrics? Dive into the ultimate guide on #SocialMediaManagementPackagesIndia – it's the shortcut brands are using to scale fast! 🌟","What’s inside a top‑tier package? AI‑powered content calendars, 24/7 community monitoring, real‑time analytics, and crisis control – all tailored for the Indian market.","Unlock the full package breakdown and see how you can amplify your brand today 👉 https://techgeekstudio.com/blog/social-media-management-packages-in-india-whats-included-3BJA"],"instagram":"💡 Feeling overwhelmed by the daily grind of posting, replying, and tracking results? Our new blog reveals exactly what’s packed inside a premium Social Media Management Package in India – from AI‑driven content calendars to real‑time analytics and crisis handling. It’s the roadmap to a stress‑free, high‑impact social presence. 🎯\n\nReady to level up your brand’s digital game? Check the link in bio! 🔗\n\n#TechGeekStudio #DigitalMarketing #AIMarketing #SocialMediaManagement #IndiaBusiness #BrandStrategy #ContentCreation #SocialMediaTips #MarketingAgency #GrowthHacking #OnlinePresence #MarketingStrategy #BusinessGrowth #SMMPackages #EntrepreneurLife"},"_social_generated_at":"2026-09-29 06:00:34","imageAlt":"Team reviewing social media management packages India on laptop and charts","imageSuggestedName":"social-media-management-packages-india-featured.webp","ImageObject":{"@type":"ImageObject","url":"https://techgeekstudio.com/storage/blog-images/social-media-management-packages-in-india-whats-included-Y2hhaYbu.jpg","description":"Team reviewing social media management packages India on laptop and charts","name":"Social Media Management Packages in India: What’s Included","contentUrl":"https://techgeekstudio.com/storage/blog-images/social-media-management-packages-in-india-whats-included-Y2hhaYbu.jpg","encodingFormat":"image/webp","caption":"Team reviewing social media management packages India on laptop and charts"},"imageSeoAt":"2026-09-29T06:00:35+00:00"},"published_at":"2026-09-29T06:00:30.000000Z","reading_time":13,"word_count":2406,"author_id":1,"category_id":null,"status":"published","tags":["social media packages india","digital marketing agency pricing","instagram management india","facebook page management","content calendar services","social media reporting india"],"target_keyword":"social media management packages india","ai_generated":true,"created_at":"2026-09-29T06:00:30.000000Z","updated_at":"2026-09-29T06:00:35.000000Z","author":{"id":1,"name":"Amit Ray"},"category":null}}]]
+2f:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+2c:null
+32:[["$","title","0",{"children":"Social Media Management Packages India – Prices & Features | TechGeekStudio"}],["$","meta","1",{"name":"description","content":"Looking for the right social media management packages in India? Compare pricing, services, and ROI of top agencies. Get a free quote today and boost your "}],["$","meta","2",{"name":"author","content":"Amit Ray"}],["$","meta","3",{"name":"keywords","content":"social media management packages india"}],["$","meta","4",{"name":"creator","content":"TechGeekStudio"}],["$","meta","5",{"name":"robots","content":"index, follow"}],["$","meta","6",{"name":"googlebot","content":"index, follow"}],["$","link","7",{"rel":"canonical","href":"https://techgeekstudio.com/blog/social-media-management-packages-in-india-whats-included-3BJA/"}],["$","meta","8",{"property":"og:title","content":"Social Media Management Packages India – Prices & Features"}],["$","meta","9",{"property":"og:description","content":"Looking for the right social media management packages in India? Compare pricing, services, and ROI of top agencies. Get a free quote today and boost your "}],["$","meta","10",{"property":"og:url","content":"https://techgeekstudio.com/blog/social-media-management-packages-in-india-whats-included-3BJA/"}],["$","meta","11",{"property":"og:image","content":"https://techgeekstudio.com/storage/blog-images/social-media-management-packages-in-india-whats-included-Y2hhaYbu.jpg"}],["$","meta","12",{"property":"og:image:width","content":"1200"}],["$","meta","13",{"property":"og:image:height","content":"630"}],["$","meta","14",{"property":"og:image:alt","content":"Social Media Management Packages in India: What’s Included"}],["$","meta","15",{"property":"og:type","content":"article"}],["$","meta","16",{"property":"article:published_time","content":"2026-09-29T06:00:30.000000Z"}],["$","meta","17",{"property":"article:modified_time","content":"2026-09-29T06:00:35.000000Z"}],["$","meta","18",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","19",{"name":"twitter:title","content":"Social Media Management Packages India – Prices & Features"}],["$","meta","20",{"name":"twitter:description","content":"Looking for the right social media management packages in India? Compare pricing, services, and ROI of top agencies. Get a free quote today and boost your "}],["$","meta","21",{"name":"twitter:image","content":"https://techgeekstudio.com/storage/blog-images/social-media-management-packages-in-india-whats-included-Y2hhaYbu.jpg"}],["$","link","22",{"rel":"icon","href":"/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","link","23",{"rel":"icon","href":"/favicon.svg","type":"image/svg+xml"}],["$","link","24",{"rel":"icon","href":"/favicon-32x32.png","type":"image/png","sizes":"32x32"}],["$","link","25",{"rel":"icon","href":"/favicon-16x16.png","type":"image/png","sizes":"16x16"}],["$","link","26",{"rel":"icon","href":"/favicon.ico","type":"image/x-icon"}],["$","link","27",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png","sizes":"180x180"}],["$","link","28",{"rel":"icon","href":"/favicon-192x192.png","sizes":"192x192"}],["$","$L42","29",{}]]
