@@ -203,6 +203,13 @@ class TechnicalSeoAgent extends BaseAgent
             $this->stats['urls_checked']++;
             $status = $response->status();
 
+            // A successful re-check is authoritative. Clear historical
+            // outages/timeouts for this URL so the dashboard reflects the
+            // current production state instead of accumulating stale alerts.
+            if ($status >= 200 && $status < 300) {
+                $this->resolveAlertsForUrl($url, ['404_error', 'server_error', 'timeout', 'unexpected_redirect']);
+            }
+
             // ── 404 / 5xx ────────────────────────────────────────────────────
             if ($status === 404) {
                 $this->createAlert('404_error', 'critical', $url,
@@ -241,6 +248,8 @@ class TechnicalSeoAgent extends BaseAgent
                 $this->createAlert('slow_page', 'medium', $url,
                     "Slow response: {$elapsed}ms. Google prefers under 2s TTFB.", ['response_ms' => $elapsed]);
                 $this->stats['issues_found']++;
+            } else {
+                $this->resolveAlertsForUrl($url, ['slow_page']);
             }
 
             // ── HTML checks (only on 200 HTML pages) ─────────────────────────
@@ -273,6 +282,8 @@ class TechnicalSeoAgent extends BaseAgent
                     null, "Add canonical: <link rel=\"canonical\" href=\"{$url}\"/>",
                     'pending', 'technical_seo');
                 $this->stats['issues_found']++;
+            } else {
+                $this->resolveAlertsForUrl($url, ['missing_canonical']);
             }
         }
 
@@ -283,6 +294,8 @@ class TechnicalSeoAgent extends BaseAgent
                 $this->createAlert('missing_og_image', 'medium', $url,
                     "No og:image meta tag. Social shares will show no preview image.", []);
                 $this->stats['issues_found']++;
+            } else {
+                $this->resolveAlertsForUrl($url, ['missing_og_image']);
             }
         }
 
@@ -296,6 +309,8 @@ class TechnicalSeoAgent extends BaseAgent
             $this->createAlert('multiple_h1', 'medium', $url,
                 "Multiple H1 tags ({$h1Count}) found. Should have exactly one H1.", ['h1_count' => $h1Count]);
             $this->stats['issues_found']++;
+        } else {
+            $this->resolveAlertsForUrl($url, ['missing_h1', 'multiple_h1']);
         }
 
         // ── Missing title tag ─────────────────────────────────────────────────
@@ -304,6 +319,8 @@ class TechnicalSeoAgent extends BaseAgent
             $this->createAlert('missing_title_tag', 'critical', $url,
                 "Missing or empty <title> tag. This is critical for SEO.", []);
             $this->stats['issues_found']++;
+        } else {
+            $this->resolveAlertsForUrl($url, ['missing_title_tag']);
         }
     }
 
@@ -357,18 +374,24 @@ class TechnicalSeoAgent extends BaseAgent
             $this->createAlert('poor_performance', 'high', $url,
                 "Mobile performance score is {$score}/100 — Google treats under 50 as poor.",
                 ['mobile_score' => $score, 'desktop_score' => $snapshot['desktop_score'] ?? null]);
+        } elseif ($score !== null) {
+            $this->resolveAlertsForUrl($url, ['poor_performance']);
         }
 
         if ($lcp !== null && (float) $lcp > 4.0) {
             $this->createAlert('poor_lcp', 'high', $url,
                 "Largest Contentful Paint is {$lcp}s — over Google's 4s 'poor' threshold.",
                 ['lcp' => $lcp]);
+        } elseif ($lcp !== null) {
+            $this->resolveAlertsForUrl($url, ['poor_lcp']);
         }
 
         if ($cls !== null && (float) $cls > 0.25) {
             $this->createAlert('poor_cls', 'medium', $url,
                 "Cumulative Layout Shift is {$cls} — over Google's 0.25 'poor' threshold.",
                 ['cls' => $cls]);
+        } elseif ($cls !== null) {
+            $this->resolveAlertsForUrl($url, ['poor_cls']);
         }
     }
 
@@ -487,6 +510,7 @@ class TechnicalSeoAgent extends BaseAgent
 
         if (!$exists) {
             SeoAlert::create([
+                'user_id'   => auth()->id(),
                 'type'      => $type,
                 'severity'  => $severity,
                 'page_url'  => $url,
@@ -498,5 +522,18 @@ class TechnicalSeoAgent extends BaseAgent
             $this->info("Alert: [{$severity}] {$type} — {$url}");
             $this->raiseEventFor($type, $severity, $url, $message);
         }
+    }
+
+    /** Resolve only alerts proven healthy by the current crawl. */
+    private function resolveAlertsForUrl(string $url, array $types): void
+    {
+        if ($types === []) {
+            return;
+        }
+
+        SeoAlert::where('page_url', $url)
+            ->whereIn('type', $types)
+            ->where('resolved', false)
+            ->update(['resolved' => true]);
     }
 }

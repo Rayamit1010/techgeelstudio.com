@@ -1786,6 +1786,9 @@ MD;
     public function runTechnicalAudit(Request $request)
     {
         try {
+            // A manual audit is an explicit operator action and must not be
+            // silently swallowed by the scheduled cooldown guard.
+            \App\Models\AgentRun::where('agent_key', 'technical_seo')->update(['last_run_at' => null]);
             $agent  = new \App\Agents\TechnicalSeoAgent();
             $result = $agent->execute();
 
