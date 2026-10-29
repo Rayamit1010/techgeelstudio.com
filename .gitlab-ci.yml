@@ -1,0 +1,114 @@
+stages:
+  - verify
+  - deploy
+
+workflow:
+  rules:
+    - if: '$CI_COMMIT_BRANCH'
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+
+variables:
+  GIT_DEPTH: "1"
+  NEXT_EXPORT: "true"
+  NEXT_PUBLIC_BACKEND_URL: "http://127.0.0.1:8000"
+  NEXT_PUBLIC_SITE_URL: "http://127.0.0.1:3001"
+
+social_autopilot:
+  stage: verify
+  image: node:20-bookworm
+  rules:
+    - changes:
+        - social-autopilot/**/*
+        - .gitlab-ci.yml
+    - when: manual
+      allow_failure: true
+  script:
+    - cd social-autopilot
+    - npm ci
+    - npm test
+    - npm run health
+
+frontend:
+  stage: verify
+  image: node:22-bookworm
+  rules:
+    - changes:
+        - frontend/**/*
+        - .gitlab-ci.yml
+    - when: manual
+      allow_failure: true
+  script:
+    - cd frontend
+    - npm ci
+    - node --experimental-strip-types --test scripts/content-text.test.mjs
+    - npx tsc --noEmit
+    - >-
+      npx eslint
+      app/about/AboutClient.tsx app/blog/BlogClient.tsx
+      app/blog/[slug]/BlogPostClient.tsx app/contact/ContactClient.tsx
+      app/page.tsx app/portfolio/PortfolioClient.tsx
+      app/portfolio/[slug]/PortfolioDetailClient.tsx app/portfolio/page.tsx
+      app/pricing/PricingClient.tsx app/pricing/page.tsx app/terms/page.tsx
+      components/chatbot/ChatWidget.tsx components/common/ExitIntentPopup.tsx
+      components/sections/BlogPreview.tsx components/sections/CtaBanner.tsx
+      components/sections/HeroSection.tsx components/sections/MidPageCta.tsx
+      components/sections/NewsletterSection.tsx components/sections/PricingTeaser.tsx
+      components/sections/StatsSection.tsx components/sections/TermsAtGlance.tsx
+      components/sections/TrustedBySection.tsx components/sections/WhyUsSection.tsx
+      lib/business-terms.ts lib/content-text.ts lib/faq-data.ts
+    - npm run build
+  artifacts:
+    when: always
+    expire_in: 7 days
+    paths:
+      - frontend/out/
+
+backend:
+  stage: verify
+  image: php:8.4-cli
+  rules:
+    - changes:
+        - backend/**/*
+        - .gitlab-ci.yml
+    - when: manual
+      allow_failure: true
+  before_script:
+    - apt-get update -qq
+    - apt-get install -yqq git unzip libsqlite3-dev libzip-dev libxml2-dev libonig-dev
+    - docker-php-ext-install pdo_sqlite mbstring xml curl zip
+    - php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
+    - php composer-setup.php --install-dir=/usr/local/bin --filename=composer
+    - rm composer-setup.php
+  script:
+    - cd backend
+    - composer install --prefer-dist --no-progress --no-interaction
+    - cp .env.example .env
+    - php artisan key:generate
+    - touch database/database.sqlite
+    - DB_CONNECTION=sqlite php artisan migrate --force
+    - DB_CONNECTION=sqlite php artisan test --log-junit junit.xml || TEST_EXIT=$?
+    - php tests/baseline-check.php junit.xml tests/known-failures.txt
+    - exit "${TEST_EXIT:-0}"
+  artifacts:
+    when: always
+    expire_in: 7 days
+    reports:
+      junit: backend/junit.xml
+
+deploy_backend:
+  stage: deploy
+  image: python:3.12-slim
+  needs:
+    - job: backend
+      artifacts: false
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $ENABLE_HOSTINGER_DEPLOY == "true"'
+      when: manual
+  before_script:
+    - pip install --disable-pip-version-check paramiko==3.5.1
+  script:
+    - python deploy_backend.py
+  environment:
+    name: production-api
+    url: https://api.techgeekstudio.com
+
