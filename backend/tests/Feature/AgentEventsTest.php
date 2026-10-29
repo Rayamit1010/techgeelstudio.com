@@ -11,6 +11,7 @@ use App\Models\Blog;
 use App\Models\Keyword;
 use App\Models\Lead;
 use App\Services\EventBus;
+use App\Services\TaskEngine;
 use App\Services\KeywordPoolService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
@@ -100,6 +101,27 @@ class AgentEventsTest extends TestCase
         $this->assertSame(1, $agent->sweeps, 'two events in one tick need one sweep');
         $this->assertSame(2, AgentTask::where('status', AgentTask::COMPLETED)->count());
         $this->assertStringStartsWith('woken by 2 event task(s)', AgentRun::where('agent_key', 'wake_test')->value('last_summary'));
+    }
+
+    public function test_stale_running_task_is_recovered_into_the_retry_ladder(): void
+    {
+        $task = AgentTask::create([
+            'department' => 'operations',
+            'assigned_agent' => 'wake_test',
+            'objective' => 'recover me',
+            'status' => AgentTask::RUNNING,
+            'started_at' => now()->subMinutes(25),
+            'max_retries' => 3,
+        ]);
+
+        $moved = (new TaskEngine())->tick();
+
+        $task->refresh();
+        $this->assertSame(1, $moved['recovered']);
+        $this->assertSame(AgentTask::RETRYING, $task->status);
+        $this->assertSame(1, $task->retry_count);
+        $this->assertNotNull($task->deadline);
+        $this->assertStringContainsString('stale worker lease', $task->error);
     }
 
     public function test_keyword_pool_refill_adds_only_distinct_useful_queries(): void

@@ -79,7 +79,49 @@ abstract class BaseAgent
             'retry_limit'      => (int) $record->retry_limit,
             'health_status'    => $record->health_status,
             'kpis'             => $record->kpis ?? [],
+            'execution_mode'   => $this->wakesOnEvents() ? 'event+schedule' : 'schedule',
+            'health_score'     => $this->healthScore($record),
+            'guardrails'       => [
+                'approval_required_for_outbound' => in_array(($record->autonomy ?? config("agents.autonomy.{$this->key()}", 'A')), ['B', 'C'], true),
+                'least_privilege' => true,
+                'concurrency_lock' => true,
+                'evidence_required' => $this->handlesTasks(),
+            ],
+            'budget'           => [
+                'daily_calls' => $record->config['ai_daily_calls'] ?? config('ai.budget.per_agent_daily_calls'),
+                'daily_usd'   => $record->cost_limit_usd ?: config('ai.budget.per_agent_daily_usd'),
+            ],
         ];
+    }
+
+    /** A stable 0-100 operational score used by the dashboard and reports. */
+    private function healthScore(AgentRun $record): int
+    {
+        if (! $record->enabled) return 0;
+        if ((int) $record->fail_streak >= 3 || $record->health_status === 'failing') return 25;
+        if ((int) $record->run_count === 0) return 70;
+
+        $successRate = ((int) $record->success_count / max(1, (int) $record->run_count)) * 100;
+        $penalty = min(30, (int) $record->fail_streak * 10);
+
+        return (int) max(40, min(100, round($successRate - $penalty)));
+    }
+
+    /** Runtime metadata every advanced agent can attach to an outbound call or log. */
+    protected function executionContext(array $extra = []): array
+    {
+        return array_merge([
+            'agent_key' => $this->key(),
+            'run_id'    => $this->runId ?? null,
+            'trigger'   => $this->wakeResult !== null ? 'event' : 'schedule',
+            'started_at'=> now()->toIso8601String(),
+        ], $extra);
+    }
+
+    /** Deterministic key for idempotent external side effects. */
+    protected function idempotencyKey(string $operation, string|int $subject): string
+    {
+        return hash('sha256', implode(':', [$this->key(), $operation, (string) $subject]));
     }
 
     /**
