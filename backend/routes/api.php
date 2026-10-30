@@ -152,6 +152,14 @@ Route::middleware(['auth:sanctum', \App\Http\Middleware\EnsureAdmin::class, \App
     Route::get('/auth/me',      [AuthController::class, 'me']);
     Route::put('/auth/me',      [AuthController::class, 'updateProfile'])->middleware('throttle:10,1');
 
+    // Read-only, secret-free integration readiness report for the admin
+    // dashboard. Network probes are opt-in because PageSpeed and Google OAuth
+    // calls consume quota and should never run on every dashboard refresh.
+    Route::get('/dashboard/integrations/health', function (\Illuminate\Http\Request $request) {
+        return response()->json(app(\App\Services\IntegrationHealthService::class)
+            ->report($request->boolean('probe')));
+    })->middleware('throttle:30,1');
+
     // 2FA management (requires existing Sanctum token)
     Route::get('/auth/2fa/setup',                              [TwoFactorController::class, 'setup']);
     Route::post('/auth/2fa/enable',                            [TwoFactorController::class, 'enable']);
