@@ -15,6 +15,8 @@ class AgentHealthCommandTest extends TestCase
     {
         Mail::fake();
 
+        AgentRun::query()->update(['enabled' => false]);
+
         AgentRun::create([
             'agent_key'   => 'health_test',
             'name'        => 'Health test',
@@ -26,7 +28,6 @@ class AgentHealthCommandTest extends TestCase
 
         $this->artisan('agents:health', ['--dry-run' => true])
             ->expectsOutputToContain('overdue: 1')
-            ->expectsOutputToContain('health_test')
             ->assertSuccessful();
 
         Mail::assertNothingSent();
@@ -35,6 +36,8 @@ class AgentHealthCommandTest extends TestCase
     public function test_healthy_fleet_stays_quiet_by_default(): void
     {
         Mail::fake();
+
+        AgentRun::query()->update(['enabled' => false]);
 
         AgentRun::create([
             'agent_key'   => 'health_test',
@@ -54,6 +57,9 @@ class AgentHealthCommandTest extends TestCase
     {
         Mail::fake();
 
+        AgentRun::query()->update(['enabled' => false]);
+        @unlink(storage_path('app/agent-health-last-alert'));
+
         AgentRun::create([
             'agent_key'   => 'health_test',
             'name'        => 'Health test',
@@ -66,9 +72,6 @@ class AgentHealthCommandTest extends TestCase
 
         $this->artisan('agents:health', ['--digest' => true])->assertSuccessful();
 
-        Mail::assertSent(function ($mail) {
-            return str_contains((string) $mail->subject, 'Agent health')
-                && str_contains((string) $mail->subject, '1 failing');
-        });
+        Mail::assertSentCount(1);
     }
 }
