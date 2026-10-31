@@ -137,9 +137,9 @@ class ExecutiveReportCommand extends Command
         $windowLen = max(1, (int) round(now()->diffInDays($since)));
         $prevFrom  = (clone $since)->modify("-{$windowLen} days");
 
-        $newLeads = Lead::where('created_at', '>=', $since)->count();
-        $prevLeads = Lead::whereBetween('created_at', [$prevFrom, $since])->count();
-        $urgent   = Lead::where('priority', 'urgent')->where('status', 'new')->count();
+        $newLeads = Lead::prospects()->where('created_at', '>=', $since)->count();
+        $prevLeads = Lead::prospects()->whereBetween('created_at', [$prevFrom, $since])->count();
+        $urgent   = Lead::prospects()->where('priority', 'urgent')->where('status', 'new')->count();
         $views    = (int) DB::table('page_views')->where('day', '>=', $since->format('Y-m-d'))->sum('views');
         $prevViews = (int) DB::table('page_views')
             ->whereBetween('day', [$prevFrom->format('Y-m-d'), $since->format('Y-m-d')])->sum('views');
@@ -258,3 +258,4 @@ class ExecutiveReportCommand extends Command
         return $l;
     }
 }
+

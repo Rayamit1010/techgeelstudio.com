@@ -25,7 +25,7 @@ class LeadNurtureAgent extends BaseAgent
         $maxRun   = (int) $this->cfg('max_per_run', 20);
 
         // Find leads in the nurture window that haven't been contacted yet
-        $leads = Lead::where('status', 'new')
+        $leads = Lead::prospects()->where('status', 'new')
             ->whereBetween('created_at', [
                 now()->subHours($maxHours),
                 now()->subHours($minHours),
@@ -49,18 +49,23 @@ class LeadNurtureAgent extends BaseAgent
         }
 
         $ai   = app(AiProviderService::class);
-        $sent = $failed = 0;
+        $sent = $held = $failed = 0;
 
         foreach ($leads as $lead) {
             try {
+                if (\App\Support\LeadContactDelivery::blocked($lead, 'auto-nurtured')) {
+                    $held++;
+                    continue;
+                }
                 $emailHtml = $this->generateNurtureEmail($ai, $lead);
-                $this->sendEmail($lead, $emailHtml);
+                if (! $this->sendEmail($lead, $emailHtml)) {
+                    $held++;
+                    $this->info('Nurture not submitted; awaiting approval', ['lead_id' => $lead->id]);
+                    continue;
+                }
 
                 // Mark as nurtured — append tag to notes
-                $lead->update([
-                    'notes'  => trim(($lead->notes ?? '') . ' [auto-nurtured:' . now()->toDateTimeString() . ']'),
-                    'status' => 'contacted',
-                ]);
+                \App\Support\LeadContactDelivery::submitted($lead, 'auto-nurtured');
 
                 $this->info("Nurture email sent", ['lead_id' => $lead->id, 'email' => $lead->email]);
                 $sent++;
@@ -71,9 +76,9 @@ class LeadNurtureAgent extends BaseAgent
             }
         }
 
-        $summary = "Sent {$sent} nurture email(s)" . ($failed ? ", {$failed} failed" : '');
-        return $sent > 0
-            ? AgentResult::success($summary, ['sent' => $sent, 'failed' => $failed])
+        $summary = "Nurture — submitted:{$sent} awaiting approval:{$held} failed:{$failed}";
+        return ($sent + $held) > 0
+            ? AgentResult::success($summary, compact('sent', 'held', 'failed'))
             : AgentResult::failure($summary, ['failed' => $failed]);
     }
 
@@ -139,13 +144,15 @@ PROMPT;
 HTML;
     }
 
-    private function sendEmail(Lead $lead, string $html): void
+    private function sendEmail(Lead $lead, string $html): bool
     {
-        Mail::html($html, function ($mail) use ($lead) {
+        return Mail::html($html, function ($mail) use ($lead) {
+            \App\Support\LeadContactDelivery::headers($mail, $lead, 'auto-nurtured');
             $service = $lead->service_interest ?? 'your enquiry';
             $mail->to($lead->email, $lead->name)
                  ->subject("Following up on your {$service} enquiry — TechGeekStudio")
                  ->from(config('mail.from.address', 'hello@techgeekstudio.com'), 'TechGeekStudio');
-        });
+        }) !== null;
     }
 }
+

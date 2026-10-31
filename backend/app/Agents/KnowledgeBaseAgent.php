@@ -144,7 +144,7 @@ class KnowledgeBaseAgent extends BaseAgent
 
     private function compileServiceDemand(): array
     {
-        $leads = Lead::whereNotNull('service_interest')
+        $leads = Lead::prospects()->whereNotNull('service_interest')
             ->where('created_at', '>=', now()->subMonths(3))
             ->pluck('service_interest');
 
@@ -226,3 +226,4 @@ CONTEXT;
         );
     }
 }
+

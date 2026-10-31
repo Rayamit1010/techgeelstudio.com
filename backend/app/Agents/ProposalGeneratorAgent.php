@@ -38,7 +38,7 @@ class ProposalGeneratorAgent extends BaseAgent
         $maxPerRun = (int)  $this->cfg('max_per_run', 5);
 
         // Find qualified leads without a proposal sent in the last 7 days
-        $leads = Lead::where('status', 'qualified')
+        $leads = Lead::prospects()->whereNull('unsubscribed_at')->where('status', 'qualified')
             ->whereNotNull('email')
             ->where(function ($q) {
                 $q->whereNull('notes')
@@ -58,15 +58,12 @@ class ProposalGeneratorAgent extends BaseAgent
 
         foreach ($leads as $lead) {
             try {
+                if (\App\Support\LeadContactDelivery::blocked($lead, 'proposal-sent')) { $drafted++; continue; }
                 $proposalHtml = $this->generateProposal($ai, $lead);
 
                 if ($autoSend) {
-                    $this->sendProposalEmail($lead, $proposalHtml);
-                    $lead->update([
-                        'notes' => trim(($lead->notes ?? '') .
-                            ' [proposal-sent:' . now()->toDateTimeString() . ']'
-                        ),
-                    ]);
+                    if (! $this->sendProposalEmail($lead, $proposalHtml)) { $drafted++; continue; }
+                    \App\Support\LeadContactDelivery::submitted($lead, 'proposal-sent');
                     $this->info('Proposal sent', ['lead_id' => $lead->id, 'email' => $lead->email]);
                     $sent++;
                 } else {
@@ -197,13 +194,15 @@ PROMPT;
 HTML;
     }
 
-    private function sendProposalEmail(Lead $lead, string $html): void
+    private function sendProposalEmail(Lead $lead, string $html): bool
     {
         $service = $lead->service_interest ?? 'your project';
-        Mail::html($html, function ($mail) use ($lead, $service) {
+        return Mail::html($html, function ($mail) use ($lead, $service) {
+            \App\Support\LeadContactDelivery::headers($mail, $lead, 'proposal-sent');
             $mail->to($lead->email, $lead->name)
                  ->subject("Your Custom {$service} Proposal from TechGeekStudio")
                  ->from(config('mail.from.address', 'hello@techgeekstudio.com'), 'TechGeekStudio');
-        });
+        }) !== null;
     }
 }
+

@@ -24,7 +24,7 @@ class StaleLeadReactivationAgent extends BaseAgent
         $maxDays = (int) $this->cfg('stale_days_max', 30);
         $maxRun  = (int) $this->cfg('max_per_run', 15);
 
-        $leads = Lead::where('status', 'contacted')
+        $leads = Lead::prospects()->where('status', 'contacted')
             ->whereBetween('updated_at', [
                 now()->subDays($maxDays),
                 now()->subDays($minDays),
@@ -43,16 +43,21 @@ class StaleLeadReactivationAgent extends BaseAgent
         }
 
         $ai   = app(AiProviderService::class);
-        $sent = $failed = 0;
+        $sent = $held = $failed = 0;
 
         foreach ($leads as $lead) {
             try {
+                if (\App\Support\LeadContactDelivery::blocked($lead, 'auto-reactivated')) {
+                    $held++;
+                    continue;
+                }
                 $emailHtml = $this->buildReactivationEmail($ai, $lead);
-                $this->dispatch($lead, $emailHtml);
+                if (! $this->dispatch($lead, $emailHtml)) {
+                    $held++;
+                    continue;
+                }
 
-                $lead->update([
-                    'notes' => trim(($lead->notes ?? '') . ' [auto-reactivated:' . now()->toDateTimeString() . ']'),
-                ]);
+                \App\Support\LeadContactDelivery::submitted($lead, 'auto-reactivated');
 
                 $this->info('Reactivation email sent', ['lead_id' => $lead->id]);
                 $sent++;
@@ -63,9 +68,9 @@ class StaleLeadReactivationAgent extends BaseAgent
             }
         }
 
-        $summary = "Reactivated {$sent} stale lead(s)" . ($failed ? ", {$failed} failed" : '');
-        return $sent > 0
-            ? AgentResult::success($summary, ['sent' => $sent, 'failed' => $failed])
+        $summary = "Reactivation — submitted:{$sent} awaiting approval:{$held} failed:{$failed}";
+        return ($sent + $held) > 0
+            ? AgentResult::success($summary, compact('sent', 'held', 'failed'))
             : AgentResult::failure($summary, ['failed' => $failed]);
     }
 
@@ -132,13 +137,15 @@ PROMPT;
 HTML;
     }
 
-    private function dispatch(Lead $lead, string $html): void
+    private function dispatch(Lead $lead, string $html): bool
     {
-        Mail::html($html, function ($mail) use ($lead) {
+        return Mail::html($html, function ($mail) use ($lead) {
+            \App\Support\LeadContactDelivery::headers($mail, $lead, 'auto-reactivated');
             $service = $lead->service_interest ?? 'your project';
             $mail->to($lead->email, $lead->name)
                  ->subject("Still thinking about {$service}? Let's pick up where we left off 🚀")
                  ->from(config('mail.from.address', 'hello@techgeekstudio.com'), 'TechGeekStudio');
-        });
+        }) !== null;
     }
 }
+

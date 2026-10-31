@@ -136,7 +136,7 @@ class LeadController extends Controller
         // Lead-magnet downloaders get an instant welcome email that re-delivers the asset.
         // We tag the lead so the generic LeadNurtureAgent doesn't also send a follow-up;
         // the FollowUpSequencerAgent still runs its D+1..D+30 drip on top of this.
-        if (in_array($lead->source_type, ['seo_checklist', 'lead_magnet', 'ppc_budget_template', 'google_ads_audit', 'local_seo_audit', 'website_cost_calculator'], true)) {
+        if (! $lead->is_test && in_array($lead->source_type, ['seo_checklist', 'lead_magnet', 'ppc_budget_template', 'google_ads_audit', 'local_seo_audit', 'website_cost_calculator'], true)) {
             try {
                 $this->sendLeadMagnetWelcome($lead);
                 $lead->update([
@@ -327,7 +327,7 @@ HTML;
     public function stats(): JsonResponse
     {
         $now = now();
-        $byStatus = Lead::selectRaw('status, COUNT(*) as count')
+        $byStatus = Lead::prospects()->selectRaw('status, COUNT(*) as count')
             ->groupBy('status')
             ->pluck('count', 'status')
             ->toArray();
@@ -335,14 +335,14 @@ HTML;
         $total      = array_sum($byStatus);
         $won        = $byStatus['won']        ?? 0;
 
-        $today    = Lead::whereDate('created_at', $now->toDateString())->count();
-        $thisWeek = Lead::whereBetween('created_at', [$now->copy()->startOfWeek(), $now->copy()->endOfWeek()])->count();
+        $today    = Lead::prospects()->whereDate('created_at', $now->toDateString())->count();
+        $thisWeek = Lead::prospects()->whereBetween('created_at', [$now->copy()->startOfWeek(), $now->copy()->endOfWeek()])->count();
 
         // 7-day trend (date → count)
         $trend = [];
         for ($i = 6; $i >= 0; $i--) {
             $date  = $now->copy()->subDays($i)->toDateString();
-            $count = Lead::whereDate('created_at', $date)->count();
+            $count = Lead::prospects()->whereDate('created_at', $date)->count();
             $trend[] = ['date' => $date, 'total' => $count];
         }
 
@@ -357,8 +357,8 @@ HTML;
             'total'           => $total,
             // 'converted' kept as an alias of won for older dashboard builds.
             'by_status'       => $pipeline + ['converted' => $won],
-            'revenue_won'     => (float) Lead::where('status', 'won')->sum('deal_value'),
-            'by_channel'      => Lead::selectRaw("COALESCE(channel, 'unknown') as channel, COUNT(*) as leads, SUM(CASE WHEN status = 'won' THEN 1 ELSE 0 END) as won, SUM(CASE WHEN status = 'won' THEN COALESCE(deal_value, 0) ELSE 0 END) as revenue")
+            'revenue_won'     => (float) Lead::prospects()->where('status', 'won')->sum('deal_value'),
+            'by_channel'      => Lead::prospects()->selectRaw("COALESCE(channel, 'unknown') as channel, COUNT(*) as leads, SUM(CASE WHEN status = 'won' THEN 1 ELSE 0 END) as won, SUM(CASE WHEN status = 'won' THEN COALESCE(deal_value, 0) ELSE 0 END) as revenue")
                 ->groupBy('channel')->orderByDesc('leads')->get(),
             'today'           => $today,
             'this_week'       => $thisWeek,
@@ -430,6 +430,7 @@ HTML;
     public function update(Request $request, Lead $lead): JsonResponse
     {
         $data = $request->validate([
+            'is_test'     => 'sometimes|boolean',
             'status'      => 'sometimes|in:' . implode(',', Lead::STATUSES) . ',converted',
             'deal_value'  => 'sometimes|nullable|numeric|min:0',
             'notes'       => 'sometimes|nullable|string',
@@ -503,3 +504,4 @@ HTML;
         return $value;
     }
 }
+

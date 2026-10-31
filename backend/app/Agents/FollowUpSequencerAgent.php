@@ -35,9 +35,10 @@ class FollowUpSequencerAgent extends BaseAgent
         // The old default "won,lost,spam" named two statuses leads.status does
         // not have and missed 'converted', so a lead who became a customer
         // stayed in the follow-up sequence.
-        $pauseStatuses = explode(',', $this->cfg('pause_statuses', 'won,lost'));
+        $pauseStatuses = array_unique(array_merge(['won', 'lost', 'converted'],
+            array_map('trim', explode(',', $this->cfg('pause_statuses', 'won,lost')))));
 
-        $leads = Lead::whereNotNull('email')
+        $leads = Lead::prospects()->whereNotNull('email')
             ->whereNull('unsubscribed_at')   // never contact opted-out leads
             ->whereNotIn('status', $pauseStatuses)
             ->where('created_at', '>=', now()->subDays(35))
@@ -54,7 +55,7 @@ class FollowUpSequencerAgent extends BaseAgent
 
         $ai          = app(AiProviderService::class);
         $wa          = $useWhatsApp ? app(WhatsappService::class) : null;
-        $emailed     = $whatsapped = $skipped = $failed = 0;
+        $emailed     = $held = $whatsapped = $skipped = $failed = 0;
 
         foreach ($leads as $lead) {
             try {
@@ -64,17 +65,20 @@ class FollowUpSequencerAgent extends BaseAgent
                 [$day, $tag] = $step;
 
                 $emailHtml = $this->generateFollowUp($ai, $lead, $day);
-                $this->sendEmail($lead, $emailHtml, $day);
+                if (! $this->sendEmail($lead, $emailHtml, $day)) {
+                    $held++;
+                    $this->info("Follow-up D+{$day} awaiting approval", ['lead_id' => $lead->id]);
+                    continue;
+                }
                 $emailed++;
 
                 if ($wa && $lead->phone && $day >= 3) {
-                    $this->sendWhatsApp($wa, $lead, $day);
-                    $whatsapped++;
+                    if ($this->sendWhatsApp($wa, $lead, $day)) {
+                        $whatsapped++;
+                    }
                 }
 
-                $lead->update([
-                    'notes' => trim(($lead->notes ?? '') . " [{$tag}:" . now()->toDateString() . ']'),
-                ]);
+                \App\Support\LeadContactDelivery::submitted($lead, $tag);
 
                 $this->info("Follow-up D+{$day} sent", ['lead_id' => $lead->id, 'day' => $day]);
 
@@ -84,9 +88,9 @@ class FollowUpSequencerAgent extends BaseAgent
             }
         }
 
-        $summary = "Sequences — emailed:{$emailed} whatsapp:{$whatsapped} skipped:{$skipped} failed:{$failed}";
-        return $emailed > 0
-            ? AgentResult::success($summary, compact('emailed', 'whatsapped', 'skipped', 'failed'))
+        $summary = "Sequences — submitted:{$emailed} awaiting approval:{$held} whatsapp:{$whatsapped} skipped:{$skipped} failed:{$failed}";
+        return ($emailed + $held) > 0
+            ? AgentResult::success($summary, compact('emailed', 'held', 'whatsapped', 'skipped', 'failed'))
             : AgentResult::skipped('all leads already sequenced or no due steps');
     }
 
@@ -101,6 +105,9 @@ class FollowUpSequencerAgent extends BaseAgent
             if (str_contains($notes, "[{$tag}:")) continue; // already sent
 
             if ($ageInDays >= $day) {
+                if (\App\Support\LeadContactDelivery::blocked($lead, $tag)) {
+                    return null;
+                }
                 return [$day, $tag];
             }
         }
@@ -188,7 +195,7 @@ PROMPT;
 HTML;
     }
 
-    private function sendEmail(Lead $lead, string $html, int $day): void
+    private function sendEmail(Lead $lead, string $html, int $day): bool
     {
         $subjects = [
             1  => "Quick follow-up on your enquiry — TechGeekStudio",
@@ -198,14 +205,15 @@ HTML;
             30 => "One last thought from TechGeekStudio",
         ];
 
-        Mail::html($html, function ($mail) use ($lead, $subjects, $day) {
+        return Mail::html($html, function ($mail) use ($lead, $subjects, $day) {
+            \App\Support\LeadContactDelivery::headers($mail, $lead, 'seq-d' . $day);
             $mail->to($lead->email, $lead->name)
                  ->subject($subjects[$day] ?? "Checking in — TechGeekStudio")
                  ->from(config('mail.from.address', 'hello@techgeekstudio.com'), 'TechGeekStudio');
-        });
+        }) !== null;
     }
 
-    private function sendWhatsApp(WhatsappService $wa, Lead $lead, int $day): void
+    private function sendWhatsApp(WhatsappService $wa, Lead $lead, int $day): bool
     {
         $name    = explode(' ', trim($lead->name))[0];
         $service = $lead->service_interest ?? 'digital marketing';
@@ -219,7 +227,9 @@ HTML;
 
         $msg = $messages[$day] ?? null;
         if ($msg) {
-            $wa->sendText($lead->phone, $msg);
+            return $wa->sendText($lead->phone, $msg);
         }
+        return false;
     }
 }
+
