@@ -59,7 +59,11 @@ export default function EmailAccountsAgentPage() {
   const testMailbox = async (id: number) => {
     if (!token) return; setTestingMailbox(id); setError("");
     try { const result = await dashboardMail.testAccount(token, id); await load(); setError(""); window.alert(`${result.result.message} ${result.result.folders} folders available.`); }
-    catch (e) { setError(e instanceof Error ? e.message : "Mailbox connection test failed."); } finally { setTestingMailbox(null); }
+    catch (e) {
+      await load();
+      // Refresh can clear or replace the alert; keep the connection-test error.
+      setError(e instanceof Error ? e.message : "Mailbox connection test failed.");
+    } finally { setTestingMailbox(null); }
   };
 
   return (

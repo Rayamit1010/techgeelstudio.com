@@ -63,8 +63,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Content and lead routing regression tests
-        run: node --experimental-strip-types --test scripts/content-text.test.mjs scripts/lead-route.test.mjs
+      - name: Content, lead routing and mailbox regression tests
+        run: node --experimental-strip-types --test scripts/content-text.test.mjs scripts/lead-route.test.mjs scripts/mailbox-connection.test.mjs
 
       - name: TypeScript check
         run: npx tsc --noEmit
