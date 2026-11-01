@@ -20,6 +20,23 @@ class MailController extends Controller
     public function folders(MailAccount $account): JsonResponse { return $this->run(fn()=>['folders'=>$this->mail->folders($account)]); }
     public function index(Request $request, MailAccount $account): JsonResponse { $d=$request->validate(['folder'=>['sometimes','string','max:200'],'search'=>['sometimes','nullable','string','max:200'],'limit'=>['sometimes','integer','between:1,100']]); return $this->run(fn()=>['messages'=>$this->mail->messages($account,$d['folder']??'INBOX',$d['search']??null,(int)($d['limit']??50))]); }
     public function show(Request $request, MailAccount $account, int $uid): JsonResponse { return $this->run(fn()=>['message'=>$this->mail->message($account,(string)$request->input('folder','INBOX'),$uid)]); }
+    public function triage(Request $request, MailAccount $account, int $uid, \App\Services\EmailReplyAgentService $reply): JsonResponse
+    {
+        return $this->run(function () use ($request, $account, $uid, $reply) {
+            $message = $this->mail->message($account, (string) $request->input('folder', 'INBOX'), $uid);
+            return ['triage' => $reply->triage($message)];
+        });
+    }
+    public function replyDraft(Request $request, MailAccount $account, int $uid, \App\Services\EmailReplyAgentService $reply): JsonResponse
+    {
+        return $this->run(fn () => $reply->createDraft($account, (string) $request->input('folder', 'INBOX'), $uid));
+    }
+    public function learnReply(Request $request, int $draft, \App\Services\EmailReplyAgentService $reply): JsonResponse
+    {
+        $data = $request->validate(['action' => ['required', 'in:approved,rejected,edited'], 'edited_body' => ['sometimes', 'nullable', 'string', 'max:20000']]);
+        $outbox = \App\Models\AgentOutbox::where('agent_key', 'email_reply')->findOrFail($draft);
+        return response()->json($reply->learn($outbox, $data['action'], $data['edited_body'] ?? null));
+    }
     public function flags(Request $request, MailAccount $account, int $uid): JsonResponse { $d=$request->validate(['folder'=>['sometimes','string','max:200'],'seen'=>['sometimes','boolean'],'flagged'=>['sometimes','boolean'],'answered'=>['sometimes','boolean']]); $this->mail->updateFlags($account,$d['folder']??'INBOX',$uid,$d); return response()->json(['message'=>'Message flags updated.']); }
     public function move(Request $request, MailAccount $account, int $uid): JsonResponse { $d=$request->validate(['folder'=>['sometimes','string','max:200'],'destination'=>['required','string','max:200']]); $this->mail->move($account,$d['folder']??'INBOX',$uid,$d['destination']); return response()->json(['message'=>'Message moved.']); }
     public function destroy(Request $request, MailAccount $account, int $uid): JsonResponse { $this->mail->delete($account,(string)$request->input('folder','INBOX'),$uid); return response()->json(['message'=>'Message deleted.']); }

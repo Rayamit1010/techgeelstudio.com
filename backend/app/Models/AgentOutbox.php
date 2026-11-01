@@ -18,7 +18,8 @@ class AgentOutbox extends Model
     protected $table = 'agent_outbox';
 
     protected $fillable = [
-        'agent_key', 'channel', 'to', 'cc', 'from_address', 'from_name', 'subject',
+        'agent_key', 'mail_account_id', 'source_folder', 'source_uid', 'triage', 'confidence', 'learning_state',
+        'channel', 'to', 'cc', 'from_address', 'from_name', 'subject',
         'html_body', 'text_body', 'has_attachments', 'fingerprint', 'attempts',
         'status', 'reviewed_by', 'reviewed_at', 'send_error', 'lead_id', 'lead_step', 'bcc',
     ];
@@ -29,6 +30,8 @@ class AgentOutbox extends Model
         'bcc'             => 'array',
         'has_attachments' => 'boolean',
         'reviewed_at'     => 'datetime',
+        'triage'          => 'array',
+        'confidence'      => 'integer',
     ];
 
     /** Hold a WhatsApp message. Same folding as email. */

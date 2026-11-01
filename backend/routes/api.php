@@ -172,6 +172,8 @@ Route::middleware(['auth:sanctum', \App\Http\Middleware\EnsureAdmin::class, \App
         Route::get('/{account}/folders', [\App\Http\Controllers\Api\MailController::class, 'folders']);
         Route::get('/{account}/messages', [\App\Http\Controllers\Api\MailController::class, 'index']);
         Route::get('/{account}/messages/{uid}', [\App\Http\Controllers\Api\MailController::class, 'show']);
+        Route::post('/{account}/messages/{uid}/triage', [\App\Http\Controllers\Api\MailController::class, 'triage']);
+        Route::post('/{account}/messages/{uid}/reply-draft', [\App\Http\Controllers\Api\MailController::class, 'replyDraft']);
         Route::patch('/{account}/messages/{uid}/flags', [\App\Http\Controllers\Api\MailController::class, 'flags']);
         Route::post('/{account}/messages/{uid}/move', [\App\Http\Controllers\Api\MailController::class, 'move']);
         Route::delete('/{account}/messages/{uid}', [\App\Http\Controllers\Api\MailController::class, 'destroy']);
@@ -181,6 +183,7 @@ Route::middleware(['auth:sanctum', \App\Http\Middleware\EnsureAdmin::class, \App
         Route::put('/{account}/rules/{rule}', [\App\Http\Controllers\Api\MailRuleController::class, 'update']);
         Route::delete('/{account}/rules/{rule}', [\App\Http\Controllers\Api\MailRuleController::class, 'destroy']);
         Route::post('/{account}/rules/{rule}/run', [\App\Http\Controllers\Api\MailRuleController::class, 'run']);
+        Route::post('/reply-drafts/{draft}/learn', [\App\Http\Controllers\Api\MailController::class, 'learnReply']);
     });
 
     // 2FA management (requires existing Sanctum token)
