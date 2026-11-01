@@ -97,11 +97,16 @@ class AutomationController extends Controller
         }
         $draft->refresh();
 
+        $submissionStarted = false;
         try {
             if ($draft->channel === 'whatsapp') {
                 $wa = app(\App\Services\WhatsappService::class);
-                if (! $wa->isConfigured() || ! $wa->sendText($draft->to[0] ?? '', (string) $draft->text_body)) {
-                    throw new \RuntimeException('WhatsApp is not connected or rejected the message.');
+                if (! $wa->isConfigured()) {
+                    throw new \RuntimeException('WhatsApp is not connected.');
+                }
+                $submissionStarted = true;
+                if (! $wa->sendText($draft->to[0] ?? '', (string) $draft->text_body)) {
+                    throw new \RuntimeException('WhatsApp submission could not be confirmed. Verify provider history before retrying.');
                 }
             } else {
                 $configure = function ($mail) use ($draft) {
@@ -110,15 +115,21 @@ class AutomationController extends Controller
                     if ($draft->bcc) $mail->bcc($draft->bcc);
                     if ($draft->from_address) $mail->from($draft->from_address, $draft->from_name);
                 };
+                $submissionStarted = true;
                 $receipt = $draft->html_body
                     ? Mail::html($draft->html_body, $configure)
                     : Mail::raw((string) $draft->text_body, $configure);
                 if ($receipt === null) {
+                    $submissionStarted = false;
                     throw new \RuntimeException('Mail submission was cancelled. The draft has not been sent.');
                 }
             }
         } catch (\Throwable $e) {
-            $draft->update(['status' => AgentOutbox::PENDING, 'send_error' => mb_substr($e->getMessage(), 0, 500)]);
+            // A timeout can happen after the provider accepted a message.
+            // Keep the atomic claim until a person verifies uncertain delivery;
+            // reopening it automatically could submit the same message twice.
+            $draft->update(['status' => $submissionStarted ? 'sending' : AgentOutbox::PENDING,
+                'send_error' => mb_substr($e->getMessage(), 0, 500)]);
             return response()->json(['message' => 'Sending failed: ' . mb_substr($e->getMessage(), 0, 200)], 502);
         }
 

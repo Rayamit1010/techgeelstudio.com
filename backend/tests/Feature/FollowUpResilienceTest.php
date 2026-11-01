@@ -237,6 +237,46 @@ class FollowUpResilienceTest extends TestCase
         $this->assertSame(3, AgentOutbox::count());
     }
 
+    public function test_uncertain_whatsapp_submission_stays_claimed_without_automatic_or_click_retries(): void
+    {
+        $lead = $this->lead('new', ['phone' => '12025550100']);
+        $draft = AgentOutbox::holdWhatsApp('follow_up_sequencer', $lead->phone, 'Hello', $lead->id, 'seq-d3-wa');
+        Http::fake(['graph.facebook.com/*' => Http::response(['error' => 'provider unavailable'], 503)]);
+        Sanctum::actingAs(User::factory()->create());
+        $this->postJson("/api/dashboard/automation/drafts/{$draft->id}/send")->assertStatus(502);
+        $this->assertSame('sending', $draft->fresh()->status);
+        $this->assertNotEmpty($draft->send_error);
+        $this->assertSame('new', $lead->fresh()->status);
+        $this->assertFalse(LeadContactDelivery::completed($lead, 'seq-d3-wa'));
+        $this->postJson("/api/dashboard/automation/drafts/{$draft->id}/send")->assertStatus(409);
+        Http::assertSentCount(1);
+    }
+
+    public function test_missing_whatsapp_credentials_leave_the_draft_pending_without_submission(): void
+    {
+        config(['services.whatsapp.token' => '']);
+        $lead = $this->lead('new', ['phone' => '12025550100']);
+        $draft = AgentOutbox::holdWhatsApp('follow_up_sequencer', $lead->phone, 'Hello', $lead->id, 'seq-d3-wa');
+        Sanctum::actingAs(User::factory()->create());
+        $this->postJson("/api/dashboard/automation/drafts/{$draft->id}/send")->assertStatus(502);
+        $this->assertSame('pending', $draft->fresh()->status);
+        Http::assertNothingSent();
+    }
+
+    public function test_uncertain_mail_exception_keeps_the_claim_instead_of_reopening_the_draft(): void
+    {
+        $lead = $this->lead();
+        $draft = $this->draft($lead, 'lead_nurture', 'auto-nurtured');
+        \Illuminate\Support\Facades\Event::listen(\Illuminate\Mail\Events\MessageSending::class,
+            fn () => throw new \RuntimeException('Transport connection interrupted'));
+        Sanctum::actingAs(User::factory()->create());
+        $this->postJson("/api/dashboard/automation/drafts/{$draft->id}/send")->assertStatus(502);
+        $this->assertSame('sending', $draft->fresh()->status);
+        $this->assertSame('new', $lead->fresh()->status);
+        $this->postJson("/api/dashboard/automation/drafts/{$draft->id}/send")->assertStatus(409);
+        $this->assertCount(0, app('mailer')->getSymfonyTransport()->messages());
+    }
+
     public function test_historical_email_markers_do_not_replay_old_whatsapp_touchpoints(): void
     {
         $this->agent('follow_up_sequencer');

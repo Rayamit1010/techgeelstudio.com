@@ -26,10 +26,67 @@ It flags only the two verified legacy tests, requiring both matching IDs and nam
 
 ## Validation
 
+The counts below describe the original `d4e9307` revision. Use the current PR
+head's hosted CI run for the follow-up resilience changes described below.
+
 - Full backend suite: 130 tests, 614 assertions, zero errors/failures/skips, using PHP 8.5.10 via the official PHP WASM CLI and the existing Composer lockfile. Native production PHP 8.4 verification remains a deployment check.
 - Frontend: TypeScript and production static export passed; 272 pages generated. Content and lead-route tests passed (6 tests).
 - Changed dashboard pages and route helper are included in the scoped CI lint gate; route tests are included in CI.
 - The new regression tests exercise the real array mail transport and listeners, including held/cancelled submissions, approval, CC/BCC preservation, duplicate submission, opt-outs, test exclusions and historical SEO reconciliation. They do not contact a real customer or prove inbox delivery.
+
+## Follow-up resilience repair — 1 November 2026
+
+- Proposal, nurture and reactivation selection excludes pending, discarded,
+  in-progress and sent touchpoints before the batch limit. The sequencer scans
+  candidates in bounded database chunks and counts available work rather than
+  held leads against its limit. Nonpositive limits disable preparation.
+- Email and WhatsApp have separate submission markers. New multichannel steps
+  record WhatsApp intent before attempting either channel; email approval or
+  failure cannot erase the outstanding WhatsApp work. Historical email markers
+  do not replay old WhatsApp messages. Day-30 WhatsApp drafts remain reviewable
+  after the email completes.
+- Linked WhatsApp drafts use a stable lead/step identity and recheck the current
+  phone and lead eligibility at approval. Discarded/in-progress/sent drafts are
+  retained rather than regenerated. Sent outbox records also serve as submission
+  evidence when a CRM notes update was interrupted.
+- An uncertain approved submission stays `sending` with its error visible in
+  the automation panel. A second send click returns 409. Missing WhatsApp
+  configuration and explicitly cancelled email return to `pending` because no
+  transport submission occurred. WhatsApp POSTs have no automatic HTTP retry:
+  provider acceptance followed by a timeout must not trigger an immediate
+  duplicate POST.
+- CI bounds job duration, cancels superseded CI runs, uses read-only repository
+  permissions and preserves JUnit reports for seven days. The test process itself
+  is a hard gate; an empty, malformed or failing test report cannot pass the
+  report validator. No failure was added to the known-failures baseline.
+- `FollowUpResilienceTest` covers blocked batches, channel approval order,
+  one-channel failures, recipient changes, legacy behavior, final-day drafts,
+  uncertain submissions and disabled limits. `CiTestReportTest` exercises the
+  actual report validator as a child process. Mail uses the array transport and
+  WhatsApp HTTP responses are faked; these tests send no customer messages.
+
+### When an approved submission remains `sending`
+
+Do not reset or bulk-resend the row. Check provider/mail logs against the draft
+recipient, channel and attempt time. If acceptance is confirmed, reconcile that
+specific draft and its lead step as submitted. If non-submission is confirmed,
+an operator may reopen only that draft for review. If evidence is inconclusive,
+retain the claim and investigate; SMTP acceptance still does not prove inbox
+delivery. The UI deliberately does not offer an unverified resend.
+
+### When CI fails before setup
+
+The original run 41223798895 failed with `runner_id=0` and no steps across all
+three jobs, matching earlier main-branch failures. Its November 1 retry executed
+on assigned runners and all three jobs passed. This establishes runner recovery,
+not the historical account/billing cause: the connector could not retrieve the
+original annotation bodies.
+
+If it recurs, inspect the GitHub job annotations before changing application code.
+Retry one CI job after runner access recovers, then run the full PR CI. Account
+restriction, payment, spending-cap and runner changes require the account owner's
+specific decision. These CI safeguards do not bypass GitHub account restrictions
+or rerun deployment/publishing workflows automatically.
 
 ## Deployment after explicit hosting approval
 

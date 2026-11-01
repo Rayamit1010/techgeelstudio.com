@@ -59,8 +59,9 @@ class WhatsappService
         }
 
         try {
-            $res = Http::retry(2, 250)
-                ->timeout(10)
+            // A POST timeout may follow provider acceptance. Without a provider
+            // idempotency key, retrying here can deliver the same text twice.
+            $res = Http::timeout(10)
                 ->withToken($this->token)
                 ->post(self::API . "/{$this->phoneId}/messages", [
                     'messaging_product' => 'whatsapp',
