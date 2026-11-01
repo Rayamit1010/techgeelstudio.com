@@ -11,6 +11,9 @@ class MailAccountService
 {
     public function test(MailAccount $account): array
     {
+        if (! function_exists('imap_open')) {
+            throw new RuntimeException('PHP IMAP is not enabled on the hosting runtime. Enable the IMAP extension before testing mailbox access.');
+        }
         $folders = $this->folders($account);
         $account->update(['status' => 'ready']);
         return ['status' => 'ready', 'folders' => count($folders), 'message' => 'IMAP connection verified.'];
@@ -21,7 +24,7 @@ class MailAccountService
         try {
             $prefix = $this->mailboxPrefix($account);
             $folders = @imap_list($stream, $prefix, '*') ?: [];
-            return array_values(array_map(function (string $folder): array {
+            return array_values(array_map(function (string $folder) use ($account): array {
                 // Return the provider-relative path. Passing the full IMAP
                 // connection string back to imap_open() would double-prefix
                 // the mailbox and makes Sent/Drafts/Junk appear empty.
