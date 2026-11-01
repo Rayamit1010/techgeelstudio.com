@@ -9,6 +9,12 @@ use RuntimeException;
 /** Live IMAP/SMTP operations for an encrypted mailbox account. */
 class MailAccountService
 {
+    public function test(MailAccount $account): array
+    {
+        $folders = $this->folders($account);
+        $account->update(['status' => 'ready']);
+        return ['status' => 'ready', 'folders' => count($folders), 'message' => 'IMAP connection verified.'];
+    }
     public function folders(MailAccount $account): array
     {
         $stream = $this->open($account, 'INBOX');

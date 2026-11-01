@@ -11,6 +11,11 @@ use RuntimeException;
 
 class MailController extends Controller
 {
+    public function test(MailAccount $account, MailAccountService $service): JsonResponse
+    {
+        try { return response()->json(['result' => $service->test($account)]); }
+        catch (RuntimeException $e) { $account->update(['status' => 'error']); return response()->json(['message' => $e->getMessage()], 503); }
+    }
     public function __construct(private MailAccountService $mail) {}
     public function folders(MailAccount $account): JsonResponse { return $this->run(fn()=>['folders'=>$this->mail->folders($account)]); }
     public function index(Request $request, MailAccount $account): JsonResponse { $d=$request->validate(['folder'=>['sometimes','string','max:200'],'search'=>['sometimes','nullable','string','max:200'],'limit'=>['sometimes','integer','between:1,100']]); return $this->run(fn()=>['messages'=>$this->mail->messages($account,$d['folder']??'INBOX',$d['search']??null,(int)($d['limit']??50))]); }
