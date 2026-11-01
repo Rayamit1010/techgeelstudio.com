@@ -23,9 +23,12 @@ class LeadNurtureAgent extends BaseAgent
         $minHours = (int) $this->cfg('delay_hours_min', 2);
         $maxHours = (int) $this->cfg('delay_hours_max', 12);
         $maxRun   = (int) $this->cfg('max_per_run', 20);
+        if ($maxRun <= 0) {
+            return AgentResult::skipped('nurture batch limit is disabled');
+        }
 
         // Find leads in the nurture window that haven't been contacted yet
-        $leads = Lead::prospects()->where('status', 'new')
+        $leads = \App\Support\LeadContactDelivery::available(Lead::prospects(), 'auto-nurtured')->where('status', 'new')
             ->whereBetween('created_at', [
                 now()->subHours($maxHours),
                 now()->subHours($minHours),
@@ -35,12 +38,13 @@ class LeadNurtureAgent extends BaseAgent
                 // auto-nurture nor a lead-magnet welcome (those are already handled).
                 $q->whereNull('notes')
                   ->orWhere(function ($q2) {
-                      $q2->where('notes', 'not like', '%[auto-nurtured]%')
+                      $q2->where('notes', 'not like', '%[auto-nurtured%')
                          ->where('notes', 'not like', '%[lead-magnet-welcome%');
                   });
             })
             ->whereNotNull('email')
             ->whereNull('unsubscribed_at')   // never contact opted-out leads
+            ->orderBy('id')
             ->limit($maxRun)
             ->get();
 
@@ -155,4 +159,3 @@ HTML;
         }) !== null;
     }
 }
-

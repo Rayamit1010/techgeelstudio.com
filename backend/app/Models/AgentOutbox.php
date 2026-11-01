@@ -32,11 +32,15 @@ class AgentOutbox extends Model
     ];
 
     /** Hold a WhatsApp message. Same folding as email. */
-    public static function holdWhatsApp(string $agentKey, string $phone, string $message): self
+    public static function holdWhatsApp(string $agentKey, string $phone, string $message, ?int $leadId = null, ?string $step = null): self
     {
-        $fingerprint = hash('sha256', json_encode([$agentKey, 'whatsapp', $phone, $message]));
+        $linked = $leadId && preg_match('/^[a-z0-9-]{1,40}$/', (string) $step);
+        $fingerprint = hash('sha256', json_encode($linked
+            ? [$agentKey, 'whatsapp', $phone, $leadId, $step]
+            : [$agentKey, 'whatsapp', $phone, $message]));
 
-        $existing = static::where('fingerprint', $fingerprint)->where('status', self::PENDING)->first();
+        $existing = static::where('fingerprint', $fingerprint)
+            ->when(! $linked, fn ($query) => $query->where('status', self::PENDING))->first();
         if ($existing) {
             $existing->increment('attempts');
 
@@ -45,6 +49,8 @@ class AgentOutbox extends Model
 
         return static::create([
             'agent_key'   => $agentKey,
+            'lead_id'     => $linked ? $leadId : null,
+            'lead_step'   => $linked ? $step : null,
             'channel'     => 'whatsapp',
             'to'          => [$phone],
             'subject'     => 'WhatsApp message',
@@ -108,6 +114,13 @@ class AgentOutbox extends Model
             if ($this->channel === 'email' && ! in_array(strtolower($lead->email), array_map('strtolower', $this->to ?: []), true)) {
                 return 'The draft recipient no longer matches its linked lead. Review the lead email address.';
             }
+            if ($this->channel === 'whatsapp') {
+                $phone = preg_replace('/\D/', '', (string) $lead->phone);
+                $recipients = array_map(fn ($to) => preg_replace('/\D/', '', (string) $to), $this->to ?: []);
+                if ($phone === '' || $recipients !== [$phone]) {
+                    return 'The draft recipient no longer matches its linked lead. Review the lead phone number.';
+                }
+            }
         }
         // Legacy drafts predate lead_id. Keep their opt-out/test protections.
         if (in_array($this->agent_key, ['lead_nurture', 'follow_up_sequencer', 'stale_lead_reactivation', 'subscriber_reengagement', 'proposal_generator'], true)) {
@@ -128,4 +141,3 @@ class AgentOutbox extends Model
         return null;
     }
 }
-

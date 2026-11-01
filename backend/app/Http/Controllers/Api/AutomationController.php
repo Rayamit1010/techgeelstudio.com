@@ -127,7 +127,7 @@ class AutomationController extends Controller
             'reviewed_by' => $this->reviewer($request),
             'reviewed_at' => now(), 'send_error' => null,
         ]);
-        if ($draft->channel === 'email' && $draft->lead_id && $draft->lead_step) {
+        if (in_array($draft->channel, ['email', 'whatsapp'], true) && $draft->lead_id && $draft->lead_step) {
             if ($lead = \App\Models\Lead::find($draft->lead_id)) {
                 \App\Support\LeadContactDelivery::submitted($lead, $draft->lead_step);
             }
@@ -411,4 +411,3 @@ class AutomationController extends Controller
         return (string) ($user?->email ?? $user?->name ?? 'dashboard');
     }
 }
-

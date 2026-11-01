@@ -23,18 +23,22 @@ class StaleLeadReactivationAgent extends BaseAgent
         $minDays = (int) $this->cfg('stale_days_min', 7);
         $maxDays = (int) $this->cfg('stale_days_max', 30);
         $maxRun  = (int) $this->cfg('max_per_run', 15);
+        if ($maxRun <= 0) {
+            return AgentResult::skipped('reactivation batch limit is disabled');
+        }
 
-        $leads = Lead::prospects()->where('status', 'contacted')
+        $leads = \App\Support\LeadContactDelivery::available(Lead::prospects(), 'auto-reactivated')->where('status', 'contacted')
             ->whereBetween('updated_at', [
                 now()->subDays($maxDays),
                 now()->subDays($minDays),
             ])
             ->where(function ($q) {
                 $q->whereNull('notes')
-                  ->orWhere('notes', 'not like', '%[auto-reactivated]%');
+                  ->orWhere('notes', 'not like', '%[auto-reactivated%');
             })
             ->whereNotNull('email')
             ->whereNull('unsubscribed_at')   // never contact opted-out leads
+            ->orderBy('id')
             ->limit($maxRun)
             ->get();
 
@@ -148,4 +152,3 @@ HTML;
         }) !== null;
     }
 }
-

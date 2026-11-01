@@ -36,9 +36,13 @@ class ProposalGeneratorAgent extends BaseAgent
     {
         $autoSend  = (bool) $this->cfg('auto_send', false);
         $maxPerRun = (int)  $this->cfg('max_per_run', 5);
+        if ($maxPerRun <= 0) {
+            return AgentResult::skipped('proposal batch limit is disabled');
+        }
 
         // Find qualified leads without a proposal sent in the last 7 days
-        $leads = Lead::prospects()->whereNull('unsubscribed_at')->where('status', 'qualified')
+        $leads = \App\Support\LeadContactDelivery::available(Lead::prospects(), 'proposal-sent')
+            ->whereNull('unsubscribed_at')->where('status', 'qualified')
             ->whereNotNull('email')
             ->where(function ($q) {
                 $q->whereNull('notes')
@@ -46,6 +50,7 @@ class ProposalGeneratorAgent extends BaseAgent
             })
             ->where('created_at', '>=', now()->subDays(30))
             ->orderByDesc('score')
+            ->orderBy('id')
             ->limit($maxPerRun)
             ->get();
 
@@ -205,4 +210,3 @@ HTML;
         }) !== null;
     }
 }
-
