@@ -245,7 +245,7 @@ class FollowUpResilienceTest extends TestCase
         Sanctum::actingAs(User::factory()->create());
         $this->postJson("/api/dashboard/automation/drafts/{$draft->id}/send")->assertStatus(502);
         $this->assertSame('sending', $draft->fresh()->status);
-        $this->assertNotEmpty($draft->send_error);
+        $this->assertNotEmpty($draft->fresh()->send_error);
         $this->assertSame('new', $lead->fresh()->status);
         $this->assertFalse(LeadContactDelivery::completed($lead, 'seq-d3-wa'));
         $this->postJson("/api/dashboard/automation/drafts/{$draft->id}/send")->assertStatus(409);
@@ -267,6 +267,9 @@ class FollowUpResilienceTest extends TestCase
     {
         $lead = $this->lead();
         $draft = $this->draft($lead, 'lead_nurture', 'auto-nurtured');
+        // MessageSending uses a halting dispatch. Replace the existing
+        // successful listener so this injected exception is actually reached.
+        \Illuminate\Support\Facades\Event::forget(\Illuminate\Mail\Events\MessageSending::class);
         \Illuminate\Support\Facades\Event::listen(\Illuminate\Mail\Events\MessageSending::class,
             fn () => throw new \RuntimeException('Transport connection interrupted'));
         Sanctum::actingAs(User::factory()->create());
