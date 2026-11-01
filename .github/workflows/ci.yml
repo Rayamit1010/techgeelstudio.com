@@ -113,12 +113,19 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v5
 
+      - name: Deployment guard regression tests
+        working-directory: .
+        run: python3 -m unittest discover -s tests_deploy -v
+
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
           extensions: pdo, pdo_sqlite, sqlite3, mbstring, xml, curl
           coverage: none
+
+      - name: Validate private release helper syntax
+        run: php -l ../scripts/release_guard.php
 
       - name: Install Composer dependencies
         run: composer install --prefer-dist --no-progress --no-interaction

@@ -101,4 +101,31 @@ or rerun deployment/publishing workflows automatically.
 
 ## Rollback
 
+### Automated release safeguards
+
+Main-branch CI success now triggers `Deploy Backend`; its successful completion
+triggers `Daily Blog Publish`. Each production workflow serializes its own runs
+and rejects a stale revision. A shared server lock prevents overlapping backend
+and frontend uploads, and the frontend checks the current backend/schema marker
+after acquiring that lock. Failed recovery or an interrupted job retains the
+lock; verify that no release is active before an operator clears it.
+
+The backend release takes a native MySQL/MariaDB dump and code archive in a
+private owner-only directory outside `public_html`. It acquires the agents'
+existing cache locks during maintenance, uploads through private staging files,
+and checks every upload and command exit. Migration and schema verification must
+pass before the site reopens. Known failures restore previous code without
+rolling back user data; failed recovery retains maintenance for investigation.
+
+The frontend backs up its current files, publishes hashed assets before pages,
+copies the repository root `.htaccess` last, and restores its prior archive if
+upload or health verification fails. API data and previous hashed assets/blog
+directories are preserved. The public `/.well-known/tgs-release.json` identifies
+the frontend/backend commit after successful deployment. Backup locations are
+recorded in the deployment log; database/config contents are never printed.
+
+The release requires the existing PHP 8.4 CLI, persistent cache locks, native
+database dump utility, tar, SSH/SFTP and the configured GitHub deployment secrets.
+If preflight cannot establish these, it stops before application uploads.
+
 Restore the prior application/frontend/Apache files if smoke checks fail, preserving the database backup and audit history. The added columns can remain while rollback is assessed. Keep customer-follow-up agents paused if restoring code that lacks test suppression or reliable submission tracking. The migration rollback deliberately does not reopen discarded test drafts.
