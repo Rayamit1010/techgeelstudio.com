@@ -57,4 +57,27 @@ class MailAccountManagementTest extends TestCase
         $this->assertNull($account->fresh()->connection);
         $this->assertSame('disabled', $account->fresh()->status);
     }
+
+    public function test_mailbox_operations_fail_closed_when_imap_is_unavailable(): void
+    {
+        Sanctum::actingAs(User::factory()->create(['role' => 'admin']));
+        $account = MailAccount::create([
+            'name' => 'Support',
+            'address' => 'support@example.com',
+            'provider' => 'custom',
+            'username' => 'support@example.com',
+            'connection' => [
+                'imap_host' => 'imap.example.com',
+                'password' => 'secret',
+            ],
+        ]);
+
+        if (function_exists('imap_open')) {
+            $this->markTestSkipped('The runtime has IMAP enabled; this test covers the local no-extension path.');
+        }
+
+        $this->getJson('/api/dashboard/mail/accounts/' . $account->id . '/folders')
+            ->assertStatus(503)
+            ->assertJsonPath('message', 'PHP IMAP extension is not enabled on this runtime.');
+    }
 }

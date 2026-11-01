@@ -2,6 +2,8 @@
 
 namespace App\Agents;
 
+use App\Models\MailAccount;
+
 /**
  * Email identity and controlled mailbox-operation inventory.
  *
@@ -20,10 +22,12 @@ class EmailAccountsAgent extends BaseAgent
     protected function run(): AgentResult
     {
         $accounts = $this->configuredAccounts();
+        $mailboxes = MailAccount::where('active', true)->get();
         $smtpReady = filled(config('mail.mailers.smtp.host'))
             && filled(config('mail.mailers.smtp.username'));
-        $imapReady = filled(config('mail.imap.host'))
-            && filled(config('mail.imap.username'));
+        $imapReady = $mailboxes->contains(fn (MailAccount $account) => filled(($account->connection ?? [])['imap_host'] ?? null)
+            && filled($account->username)
+            && filled(($account->connection ?? [])['password'] ?? null));
 
         foreach ($accounts as $account) {
             $this->info(sprintf('%s (%s): configured identity', $account['address'], $account['purpose']));
@@ -38,6 +42,7 @@ class EmailAccountsAgent extends BaseAgent
 
         return AgentResult::success($summary, [
             'accounts' => $accounts,
+            'mailboxes' => $mailboxes->map->safeSummary()->values()->all(),
             'smtp' => $smtpReady ? 'ready' : 'not_configured',
             'imap' => $imapReady ? 'ready' : 'not_configured',
             'read_only' => false,
