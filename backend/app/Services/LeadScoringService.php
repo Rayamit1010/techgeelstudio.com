@@ -139,7 +139,7 @@ class LeadScoringService
     public function rescoreAll(): int
     {
         $count = 0;
-        Lead::chunk(100, function ($leads) use (&$count) {
+        Lead::prospects()->chunk(100, function ($leads) use (&$count) {
             foreach ($leads as $lead) {
                 $this->scoreAndSave($lead);
                 $count++;
@@ -148,3 +148,4 @@ class LeadScoringService
         return $count;
     }
 }
+

@@ -94,7 +94,7 @@ class SupportClassifierAgent extends BaseAgent
         }
 
         // 2. Classify recent untagged leads (complaint detection)
-        $leads = Lead::where('created_at', '>=', now()->subHours(2))
+        $leads = Lead::prospects()->where('created_at', '>=', now()->subHours(2))
             ->where(function ($q) {
                 $q->whereNull('notes')
                   ->orWhere('notes', 'not like', '%[classified%');
@@ -194,3 +194,4 @@ HTML;
         });
     }
 }
+

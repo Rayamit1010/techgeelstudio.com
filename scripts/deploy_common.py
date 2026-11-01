@@ -1,0 +1,187 @@
+"""Checked SSH operations for the existing Hostinger production site."""
+import io
+import hashlib
+import errno
+import json
+import os
+from pathlib import Path
+import re
+import shlex
+import subprocess
+import time
+
+
+def quote(value):
+    return shlex.quote(str(value))
+
+
+def revision():
+    sha = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+    if not re.fullmatch(r'[a-f0-9]{40}', sha):
+        raise RuntimeError('Invalid checked-out release revision')
+    return sha
+
+
+class Release:
+    def __init__(self, client, sftp, user, sha, run_id):
+        if not re.fullmatch(r'[a-zA-Z0-9_-]+', user):
+            raise RuntimeError('Invalid SFTP_USER')
+        if not re.fullmatch(r'[a-f0-9]{40}', sha):
+            raise RuntimeError('Invalid release SHA')
+        if not re.fullmatch(r'[a-zA-Z0-9_-]+', run_id):
+            raise RuntimeError('Invalid release run identifier')
+        self.client, self.sftp, self.sha = client, sftp, sha
+        self.root = f'/home/{user}/domains/techgeekstudio.com/public_html'
+        self.api = self.root + '/api'
+        self.releases = f'/home/{user}/.tgs-releases'
+        self.backup = f'{self.releases}/{sha[:12]}-{run_id}'
+        self.backend_marker = f'{self.releases}/backend-current.json'
+        self.release_lock = self.releases + '/active-release.lock'
+        self.php = '/opt/alt/php84/usr/bin/php'
+        self.directories = set()
+
+    def run(self, command):
+        _, stdout, stderr = self.client.exec_command(command, timeout=600)
+        output = stdout.read().decode('utf-8', errors='replace')
+        error = stderr.read().decode('utf-8', errors='replace')
+        code = stdout.channel.recv_exit_status()
+        if code:
+            raise RuntimeError(f'Remote command exited {code}: {(output + error)[-2000:]}')
+        return output
+
+    def prepare(self):
+        self.run(f'umask 077 && mkdir -p {quote(self.backup)} && chmod 700 {quote(self.releases)} {quote(self.backup)}')
+
+    def acquire(self):
+        deadline = time.monotonic() + 600
+        while True:
+            try:
+                self.sftp.mkdir(self.release_lock)
+                with self.sftp.open(self.release_lock + '/owner', 'w') as stream:
+                    stream.write(self.backup)
+                return
+            except OSError as error:
+                if error.errno != errno.EEXIST:
+                    # SFTP servers can return a generic failure for mkdir on an
+                    # existing directory. Verify existence before waiting.
+                    try:
+                        self.sftp.stat(self.release_lock)
+                    except OSError:
+                        raise error
+                if time.monotonic() >= deadline:
+                    raise RuntimeError('Another production release is active; refusing overlapping uploads')
+                time.sleep(5)
+
+    def unlock_release(self):
+        with self.sftp.open(self.release_lock + '/owner', 'r') as stream:
+            owner = stream.read()
+        if isinstance(owner, bytes):
+            owner = owner.decode()
+        if owner != self.backup:
+            raise RuntimeError('Production release lock ownership changed; refusing to clear it')
+        self.sftp.remove(self.release_lock + '/owner')
+        self.sftp.rmdir(self.release_lock)
+
+    def mkdir(self, path):
+        if path in self.directories or path == '/':
+            return
+        self.mkdir(str(Path(path).parent))
+        try:
+            self.sftp.stat(path)
+        except FileNotFoundError:
+            self.sftp.mkdir(path)
+        self.directories.add(path)
+
+    def upload(self, source, destination):
+        self.mkdir(str(Path(destination).parent))
+        temporary = self.backup + '/staging/' + hashlib.sha256(destination.encode()).hexdigest()
+        self.mkdir(str(Path(temporary).parent))
+        self.sftp.put(str(source), temporary, confirm=True)
+        if self.sftp.stat(temporary).st_size != Path(source).stat().st_size:
+            raise RuntimeError(f'Incomplete upload: {destination}')
+        self.sftp.posix_rename(temporary, destination)
+
+    def write_json(self, path, data):
+        self.mkdir(str(Path(path).parent))
+        temporary = self.backup + '/staging/' + hashlib.sha256(path.encode()).hexdigest()
+        self.mkdir(str(Path(temporary).parent))
+        with self.sftp.open(temporary, 'w') as stream:
+            stream.write(json.dumps(data))
+        self.sftp.posix_rename(temporary, path)
+
+    def artisan(self, arguments):
+        return self.run(f'cd {quote(self.api)} && {quote(self.php)} artisan {arguments}')
+
+    def helper(self, mode):
+        return self.run(f'{quote(self.php)} {quote(self.backup + "/release_guard.php")} '
+                        f'{quote(self.api)} {quote(self.backup)} {quote(mode)}')
+
+    def archive(self, name, source, exclusions=()):
+        flags = ' '.join('--exclude=' + quote(x) for x in exclusions)
+        self.run(f'tar {flags} -czf {quote(self.backup + "/" + name)} -C {quote(source)} .')
+
+    def restore(self, name, destination, exclusions=()):
+        flags = ' '.join('--exclude=' + quote(x) for x in exclusions)
+        self.run(f'tar {flags} -xzf {quote(self.backup + "/" + name)} -C {quote(destination)}')
+
+    def verify_backend_marker(self):
+        with self.sftp.open(self.backend_marker, 'r') as stream:
+            marker = json.loads(stream.read())
+        if marker.get('commit') != self.sha or marker.get('schema_verified') is not True:
+            raise RuntimeError('Matching backend/schema has not completed; refusing frontend upload')
+
+    def health(self, path='/api/health'):
+        self.run('curl --fail --silent --show-error --max-time 45 --output /dev/null '
+                 + quote('https://techgeekstudio.com' + path))
+
+    def close(self):
+        self.sftp.close()
+        self.client.close()
+
+
+def connect():
+    import paramiko
+    user = os.environ.get('SFTP_USER', '')
+    if not user:
+        raise RuntimeError('SFTP_USER is required')
+    key_text, key_path = os.environ.get('SFTP_KEY', ''), os.environ.get('SFTP_KEY_PATH', '')
+    key = None
+    if key_text or key_path:
+        for cls in (paramiko.Ed25519Key, paramiko.RSAKey, paramiko.ECDSAKey):
+            try:
+                key = (cls.from_private_key(io.StringIO(key_text)) if key_text
+                       else cls.from_private_key_file(key_path))
+                break
+            except (ValueError, paramiko.SSHException):
+                continue
+        if key is None:
+            raise RuntimeError('Provided SSH key could not be parsed; refusing password fallback')
+    password = os.environ.get('SFTP_PASSWORD', '')
+    if key is None and not password:
+        raise RuntimeError('SFTP_KEY or SFTP_PASSWORD is required')
+    last_error = None
+    for attempt in range(3):
+        client = paramiko.SSHClient()
+        client.load_system_host_keys()
+        client.set_missing_host_key_policy(paramiko.AutoAddPolicy())
+        try:
+            client.connect(os.environ.get('SFTP_HOST', '92.112.189.51'),
+                           port=int(os.environ.get('SFTP_PORT') or '65002'), username=user,
+                           pkey=key, password=password if key is None else None,
+                           look_for_keys=False, allow_agent=False,
+                           timeout=45, banner_timeout=30, auth_timeout=30)
+            sftp = client.open_sftp()
+            sftp.get_channel().settimeout(120)
+            run_id = os.environ.get('GITHUB_RUN_ID', time.strftime('%Y%m%dT%H%M%S'))
+            run_id += '-' + os.environ.get('GITHUB_RUN_ATTEMPT', '1')
+            print('SSH authentication: ' + ('key' if key else 'password'))
+            return Release(client, sftp, user, revision(), run_id)
+        except paramiko.AuthenticationException:
+            client.close()
+            raise RuntimeError('SSH authentication rejected; refusing repeated login attempts') from None
+        except (OSError, paramiko.SSHException) as error:
+            client.close()
+            last_error = error
+            if attempt < 2:
+                time.sleep(10 * (attempt + 1))
+    raise RuntimeError(f'SSH connection unavailable after three attempts: {last_error}')

@@ -353,6 +353,15 @@ RewriteRule ^blog/automate-digital-marketing-complete-guide-2026/?$ /services/ai
   RewriteRule ^(.+)$ /$1/ [R=301,L]
 
   # ── Next.js static export SPA routing ────────────────────
+  # Lead detail IDs are created after the static build. Serve the exported
+  # template without changing the browser URL; Laravel still authorizes data.
+  RewriteCond %{DOCUMENT_ROOT}/dashboard/leads/0/index.html -f
+  RewriteRule ^dashboard/leads/[1-9][0-9]*/?$ /dashboard/leads/0/index.html [L]
+
+  # Next.js client navigation requests the template's RSC payload as well.
+  RewriteCond %{DOCUMENT_ROOT}/dashboard/leads/0/$1 -f
+  RewriteRule ^dashboard/leads/[1-9][0-9]*/([A-Za-z0-9_.$-]+\.txt)$ /dashboard/leads/0/$1 [L]
+
   # Serve existing files directly
   RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]
@@ -396,3 +405,4 @@ RewriteRule ^blog/automate-digital-marketing-complete-guide-2026/?$ /services/ai
 # ── Custom error pages ──────────────────────────────────────
 ErrorDocument 404 /404.html
 ErrorDocument 500 /500.html
+

@@ -56,13 +56,13 @@ class WeeklyAnalyticsAgent extends BaseAgent
         $twoWeeks = now()->subDays(14);
 
         // Current week
-        $leadsThisWeek = Lead::whereBetween('created_at', [$weekAgo, $now])->count();
-        $leadsLastWeek = Lead::whereBetween('created_at', [$twoWeeks, $weekAgo])->count();
+        $leadsThisWeek = Lead::prospects()->whereBetween('created_at', [$weekAgo, $now])->count();
+        $leadsLastWeek = Lead::prospects()->whereBetween('created_at', [$twoWeeks, $weekAgo])->count();
 
-        $newLeads       = Lead::where('status', 'new')->where('created_at', '>=', $weekAgo)->count();
-        $contactedLeads = Lead::where('status', 'contacted')->where('updated_at', '>=', $weekAgo)->count();
-        $qualifiedLeads = Lead::where('status', 'qualified')->where('updated_at', '>=', $weekAgo)->count();
-        $urgentLeads    = Lead::where('priority', 'urgent')->count();
+        $newLeads       = Lead::prospects()->where('status', 'new')->where('created_at', '>=', $weekAgo)->count();
+        $contactedLeads = Lead::prospects()->where('status', 'contacted')->where('updated_at', '>=', $weekAgo)->count();
+        $qualifiedLeads = Lead::prospects()->where('status', 'qualified')->where('updated_at', '>=', $weekAgo)->count();
+        $urgentLeads    = Lead::prospects()->where('priority', 'urgent')->count();
 
         // Revenue / Invoices
         $invoicesPaid    = Invoice::where('status', 'paid')->whereBetween('paid_at', [$weekAgo, $now])->count();
@@ -243,3 +243,4 @@ PROMPT;
 HTML;
     }
 }
+

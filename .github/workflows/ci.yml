@@ -6,10 +6,18 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   social-autopilot:
     name: Social Autopilot (Node)
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     defaults:
       run:
         working-directory: social-autopilot
@@ -35,6 +43,7 @@ jobs:
   frontend:
     name: Frontend (Next.js)
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     defaults:
       run:
@@ -54,8 +63,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Content rendering regression tests
-        run: node --experimental-strip-types --test scripts/content-text.test.mjs
+      - name: Content and lead routing regression tests
+        run: node --experimental-strip-types --test scripts/content-text.test.mjs scripts/lead-route.test.mjs
 
       - name: TypeScript check
         run: npx tsc --noEmit
@@ -78,6 +87,8 @@ jobs:
           components/sections/StatsSection.tsx components/sections/TermsAtGlance.tsx
           components/sections/TrustedBySection.tsx components/sections/WhyUsSection.tsx
           lib/business-terms.ts lib/content-text.ts lib/faq-data.ts
+          app/dashboard/automation/page.tsx app/dashboard/leads/page.tsx
+          app/dashboard/leads/[id]/LeadDetailClient.tsx lib/lead-route.ts
 
       - name: Build (static export)
         run: npm run build
@@ -92,6 +103,7 @@ jobs:
   backend:
     name: Backend (Laravel)
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     defaults:
       run:
@@ -101,12 +113,19 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v5
 
+      - name: Deployment guard regression tests
+        working-directory: .
+        run: python3 -m unittest discover -s tests_deploy -v
+
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
           extensions: pdo, pdo_sqlite, sqlite3, mbstring, xml, curl
           coverage: none
+
+      - name: Validate private release helper syntax
+        run: php -l ../scripts/release_guard.php
 
       - name: Install Composer dependencies
         run: composer install --prefer-dist --no-progress --no-interaction
@@ -122,20 +141,24 @@ jobs:
         env:
           DB_CONNECTION: sqlite
 
-      # The verdict comes from the baseline check below, not from this step.
-      #
-      # This step used to carry `continue-on-error: true` on its own, which made
-      # the whole job report SUCCESS with five tests failing — and a real bug in
-      # the blog-refresh pipeline sat behind that green tick unnoticed. The flag
-      # stays here only so the run always reaches the check; the check is what
-      # passes or fails the job.
+      # The baseline is empty. Any test-process failure must fail CI, including
+      # crashes that occur after PHPUnit writes a partial JUnit report.
       - name: Run tests
+        id: backend-tests
         run: php artisan test --log-junit junit.xml
-        continue-on-error: true
         env:
           DB_CONNECTION: sqlite
 
-      # Fails on any failure NOT recorded in tests/known-failures.txt.
-      # No continue-on-error here — this step decides the job.
+      # Keep report diagnostics even when the test process failed.
       - name: Fail on new test failures
+        if: ${{ always() && steps.backend-tests.outcome != 'skipped' }}
         run: php tests/baseline-check.php junit.xml tests/known-failures.txt
+
+      - name: Preserve backend test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-junit-${{ github.run_attempt }}
+          path: backend/junit.xml
+          if-no-files-found: warn
+          retention-days: 7

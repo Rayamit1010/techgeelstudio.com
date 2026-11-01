@@ -145,6 +145,26 @@ class TechnicalSeoAgent extends BaseAgent
                 });
         }
 
+        // Retired pages vanish from the published-blog query. Recheck their
+        // open findings too, rather than preserving historical faults forever.
+        $known = array_column($urls, 'url');
+        foreach (SeoAlert::where('resolved', false)->whereIn('type', [
+            '404_error', 'server_error', 'timeout', 'slow_page', 'missing_title_tag',
+            'missing_canonical', 'missing_h1', 'multiple_h1', 'missing_og_image',
+        ])->select('page_url')->distinct()->limit(200)->pluck('page_url') as $url) {
+            $parts = parse_url((string) $url);
+            if (($parts['scheme'] ?? '') !== 'https' || ($parts['host'] ?? '') !== 'techgeekstudio.com'
+                || isset($parts['user']) || isset($parts['pass']) || isset($parts['port'])
+                || str_starts_with($parts['path'] ?? '/', '/api/')
+                || str_starts_with($parts['path'] ?? '/', '/dashboard/')) {
+                continue;
+            }
+            if (! in_array($url, $known, true)) {
+                $urls[] = ['url' => $url, 'type' => 'historical', 'id' => null];
+                $known[] = $url;
+            }
+        }
+
         $this->info("Checking " . count($urls) . " URLs for technical SEO issues");
 
         // ── HTTP checks ──────────────────────────────────────────────────────
@@ -501,14 +521,21 @@ class TechnicalSeoAgent extends BaseAgent
 
     private function createAlert(string $type, string $severity, string $url, string $message, array $data): void
     {
-        // Only create if no unresolved alert of same type+url in last 7 days
-        $exists = SeoAlert::where('type', $type)
-            ->where('page_url', $url)
+        // Update an open finding instead of creating another copy each week.
+        // This also downgrades a formerly critical response that is now medium.
+        $existing = SeoAlert::where('type', $type)
+            ->whereIn('page_url', $this->urlAliases($url))
             ->where('resolved', false)
-            ->where('created_at', '>=', now()->subDays(7))
-            ->exists();
+            ->oldest('id')->first();
 
-        if (!$exists) {
+        if ($existing) {
+            $existing->update(compact('severity', 'message', 'data'));
+            SeoAlert::where('type', $type)->whereIn('page_url', $this->urlAliases($url))
+                ->where('resolved', false)->where('id', '!=', $existing->id)->update(['resolved' => true]);
+            return;
+        }
+
+        if (! $existing) {
             SeoAlert::create([
                 'user_id'   => auth()->id(),
                 'type'      => $type,
@@ -531,9 +558,19 @@ class TechnicalSeoAgent extends BaseAgent
             return;
         }
 
-        SeoAlert::where('page_url', $url)
+        SeoAlert::whereIn('page_url', $this->urlAliases($url))
             ->whereIn('type', $types)
             ->where('resolved', false)
             ->update(['resolved' => true]);
     }
+
+    private function urlAliases(string $url): array
+    {
+        if (parse_url($url, PHP_URL_QUERY) !== null || pathinfo(parse_url($url, PHP_URL_PATH) ?: '/', PATHINFO_EXTENSION)) {
+            return [$url];
+        }
+        $base = rtrim($url, '/');
+        return array_unique([$url, $base, $base . '/']);
+    }
 }
+
