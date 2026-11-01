@@ -23,6 +23,8 @@ class AgentHealthCommandTest extends TestCase
     {
         Mail::fake();
 
+        AgentRun::query()->update(['enabled' => false]);
+
         AgentRun::create([
             'agent_key'   => 'health_test',
             'name'        => 'Health test',
@@ -48,6 +50,8 @@ class AgentHealthCommandTest extends TestCase
     {
         Mail::fake();
 
+        AgentRun::query()->update(['enabled' => false]);
+
         AgentRun::create([
             'agent_key'   => 'health_test',
             'name'        => 'Health test',
@@ -65,6 +69,9 @@ class AgentHealthCommandTest extends TestCase
     public function test_failing_agent_is_alerted_and_digest_can_be_requested(): void
     {
         config(['mail.default' => 'array']);
+
+        AgentRun::query()->update(['enabled' => false]);
+        @unlink(storage_path('app/agent-health-last-alert'));
 
         AgentRun::create([
             'agent_key'   => 'health_test',
