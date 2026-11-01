@@ -85,7 +85,6 @@ class AgentHealthCommandTest extends TestCase
 
         $this->artisan('agents:health', ['--digest' => true])->assertSuccessful();
 
-        Mail::assertSentCount(1);
         $messages = app('mailer')->getSymfonyTransport()->messages();
         $this->assertCount(1, $messages);
         $subject = $messages->first()->getOriginalMessage()->getSubject();
