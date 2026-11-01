@@ -12,6 +12,7 @@ const QUICK_ACTIONS = [
   { id: "agents",     icon: "⚙️",  label: "AI Agents",           sub: "Autonomous background agents",     href: "/dashboard/agents",      kw: "agents automation background" },
   { id: "invoices",   icon: "💰",  label: "Invoices",            sub: "Billing & payments",               href: "/dashboard/invoices",    kw: "invoice billing payment" },
   { id: "email",      icon: "📧",  label: "Email Campaigns",     sub: "Campaign management",              href: "/dashboard/email",       kw: "email campaigns newsletter" },
+  { id: "mailbox",    icon: "✉️",  label: "Unified Mailbox",      sub: "Inbox, send and folders",           href: "/dashboard/mailbox",     kw: "mail inbox email account folders" },
   { id: "chatbot",    icon: "💬",  label: "Chatbot Inbox",       sub: "Conversation transcripts",         href: "/dashboard/chatbot",     kw: "chatbot chat inbox conversations" },
   { id: "social",     icon: "📱",  label: "Social Media AI",     sub: "7-platform content generator",    href: "/dashboard/social",      kw: "social instagram facebook twitter linkedin" },
   { id: "seo",        icon: "🔍",  label: "SEO Autopilot",       sub: "Keyword tracking & gap analysis",  href: "/dashboard/seo",         kw: "seo search optimisation keywords" },
