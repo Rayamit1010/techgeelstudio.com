@@ -47,7 +47,7 @@ class SubscriberReengagementAgent extends BaseAgent
         $sunset    = 0;
 
         // ── Phase A: re-engage disengaged subscribers ────────────────────────
-        $candidates = Lead::where('source_type', 'newsletter')
+        $candidates = Lead::prospects()->where('source_type', 'newsletter')
             ->whereNull('unsubscribed_at')
             ->where('created_at', '<=', now()->subDays($minAgeDays))
             ->where(fn ($q) => $q->whereNull('notes')->orWhere('notes', 'not like', '%[reengage:%'))
@@ -71,17 +71,18 @@ class SubscriberReengagementAgent extends BaseAgent
 
             if ($autoSend) {
                 try {
-                    $this->sendReengagement($sub);
+                    if (\App\Support\LeadContactDelivery::blocked($sub, 'reengage')) continue;
+                    if (! $this->sendReengagement($sub)) continue;
                 } catch (\Throwable $e) {
                     continue; // skip on send failure; retry next run
                 }
-                $sub->update(['notes' => trim(($sub->notes ?? '') . ' [reengage:' . now()->toDateTimeString() . ']')]);
+                \App\Support\LeadContactDelivery::submitted($sub, 'reengage');
             }
             $reengaged++;
         }
 
         // ── Phase B: sunset still-cold subscribers ───────────────────────────
-        $stale = Lead::where('source_type', 'newsletter')
+        $stale = Lead::prospects()->where('source_type', 'newsletter')
             ->whereNull('unsubscribed_at')
             ->where('notes', 'like', '%[reengage:%')
             ->where('notes', 'not like', '%[sunset:%')
@@ -124,7 +125,7 @@ class SubscriberReengagementAgent extends BaseAgent
         return AgentResult::success($summary, ['reengaged' => $reengaged, 'sunset' => $sunset]);
     }
 
-    private function sendReengagement(Lead $sub): void
+    private function sendReengagement(Lead $sub): bool
     {
         $name  = explode(' ', trim((string) $sub->name))[0] ?: 'there';
         $name  = $name === 'Subscriber' ? 'there' : $name;
@@ -157,10 +158,12 @@ class SubscriberReengagementAgent extends BaseAgent
 </div></body></html>
 HTML;
 
-        Mail::html($html, function ($mail) use ($sub) {
+        return Mail::html($html, function ($mail) use ($sub) {
+            \App\Support\LeadContactDelivery::headers($mail, $sub, 'reengage');
             $mail->to($sub->email, $sub->name)
                  ->subject('Still want our growth tips? 👀')
                  ->from(config('mail.from.address', 'hello@techgeekstudio.com'), 'TechGeekStudio');
-        });
+        }) !== null;
     }
 }
+

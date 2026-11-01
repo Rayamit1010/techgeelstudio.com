@@ -64,6 +64,11 @@ $walk = function ($node) use (&$walk, &$failed, &$total) {
 };
 $walk($xml);
 
+if ($total === 0) {
+    fwrite(STDERR, "baseline-check: no test cases were reported; refusing an empty success.\n");
+    exit(2);
+}
+
 $baseline = [];
 foreach (file($baselinePath, FILE_IGNORE_NEW_LINES) as $line) {
     $line = trim($line);

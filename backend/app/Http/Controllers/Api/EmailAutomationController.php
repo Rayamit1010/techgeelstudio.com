@@ -80,7 +80,7 @@ class EmailAutomationController extends Controller
 
         // Count recipients so the caller gets an estimate up-front.
         // Unsubscribed leads are never contacted (compliance).
-        $q = Lead::whereNotNull('email')->whereNull('unsubscribed_at');
+        $q = Lead::prospects()->whereNotNull('email')->whereNull('unsubscribed_at');
 
         switch ($campaign->segment) {
             case 'chatbot':
@@ -189,7 +189,7 @@ class EmailAutomationController extends Controller
             'sent_campaigns'  => EmailCampaign::where('status', 'sent')->count(),
             'draft_campaigns' => EmailCampaign::where('status', 'draft')->count(),
             'total_sent'      => (int) EmailCampaign::sum('sent_count'),
-            'total_leads'     => Lead::whereNotNull('email')->count(),
+            'total_leads'     => Lead::prospects()->whereNotNull('email')->count(),
         ]);
     }
 
@@ -230,3 +230,4 @@ class EmailAutomationController extends Controller
 HTML;
     }
 }
+

@@ -62,7 +62,7 @@ class NewsletterComposerAgent extends BaseAgent
         $week = now()->format('d M Y');
 
         // How many opted-in subscribers will this reach?
-        $subscriberCount = Lead::where('source_type', 'newsletter')
+        $subscriberCount = Lead::prospects()->where('source_type', 'newsletter')
             ->whereNull('unsubscribed_at')
             ->whereNotNull('email')
             ->count();
@@ -210,3 +210,4 @@ CARD;
 HTML;
     }
 }
+

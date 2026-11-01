@@ -7,11 +7,13 @@ import { useAuth } from "@/contexts/AuthContext";
 
 interface Draft {
   id: number;
+  status?: "pending" | "sending";
   agent_key: string;
   agent_name: string;
   channel: "email" | "whatsapp";
   to: string[];
   cc: string[] | null;
+  bcc?: string[] | null;
   subject: string;
   preview: string;
   html_body: string | null;
@@ -139,16 +141,17 @@ export default function AutomationPage() {
 
   const load = useCallback(async () => {
     if (!token) return;
-    try {
-      const res = await fetch(`${B}/api/dashboard/automation`, {
-        headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
-      });
+    return fetch(`${B}/api/dashboard/automation`, {
+      headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
+    }).then(res => {
       if (!res.ok) throw new Error(`The control panel could not load (HTTP ${res.status}).`);
-      setData(await res.json());
+      return res.json();
+    }).then(payload => {
+      setData(payload);
       setError(null);
-    } catch (e) {
+    }).catch(e => {
       setError(e instanceof Error ? e.message : "The control panel could not load.");
-    }
+    });
   }, [B, token]);
 
   useEffect(() => {
@@ -287,7 +290,7 @@ export default function AutomationPage() {
             </div>
             <h3 className="auto-card__title">{d.channel === "whatsapp" ? `WhatsApp to +${d.to[0]}` : d.subject}</h3>
             {d.channel !== "whatsapp" && (
-              <p className="auto-muted">To {d.to.join(", ")}{d.cc?.length ? ` · cc ${d.cc.join(", ")}` : ""}</p>
+              <p className="auto-muted">To {d.to.join(", ")}{d.cc?.length ? ` · cc ${d.cc.join(", ")}` : ""}{d.bcc?.length ? ` · bcc ${d.bcc.join(", ")}` : ""}</p>
             )}
             {editingDraft === d.id ? (
               <div className="auto-compose-grid">
@@ -303,6 +306,7 @@ export default function AutomationPage() {
             ) : (
               <p className="auto-preview">{d.preview}</p>
             )}
+            {d.status === "sending" && <p className="auto-bad">Submission is in progress or its outcome needs verification. Check delivery before retrying.</p>}
             {d.send_error && <p className="auto-bad">Last send failed: {d.send_error}</p>}
             {d.has_attachments && (
               <p className="auto-bad">This draft had attachments, which are not kept here. Send it from the record it was written for.</p>
@@ -311,8 +315,8 @@ export default function AutomationPage() {
               <button className="auto-btn" onClick={() => setOpenDraft(openDraft === d.id ? null : d.id)}>
                 {openDraft === d.id ? "Hide email" : "Read full email"}
               </button>
-              {d.channel === "email" && <button className="auto-btn" disabled={busy !== null} onClick={() => setEditingDraft(editingDraft === d.id ? null : d.id)}>{editingDraft === d.id ? "Cancel edit" : "Edit"}</button>}
-              {editingDraft === d.id && <button className="auto-btn auto-btn--primary" disabled={busy !== null} onClick={() => {
+              {d.channel === "email" && <button className="auto-btn" disabled={busy !== null || d.status === "sending"} onClick={() => setEditingDraft(editingDraft === d.id ? null : d.id)}>{editingDraft === d.id ? "Cancel edit" : "Edit"}</button>}
+              {editingDraft === d.id && <button className="auto-btn auto-btn--primary" disabled={busy !== null || d.status === "sending"} onClick={() => {
                 const subject = (document.getElementById(`subject-${d.id}`) as HTMLInputElement)?.value || "";
                 const text_body = (document.getElementById(`body-${d.id}`) as HTMLTextAreaElement)?.value || "";
                 act(`edit${d.id}`, `/api/dashboard/automation/drafts/${d.id}`, "PATCH", { subject, text_body });
@@ -320,7 +324,7 @@ export default function AutomationPage() {
               }}>Save changes</button>}
               <button
                 className="auto-btn auto-btn--primary"
-                disabled={busy !== null || d.has_attachments}
+                disabled={busy !== null || d.has_attachments || d.status === "sending"}
                 onClick={() => {
                   if (window.confirm(`Send "${d.subject}" to ${d.to.join(", ")}?`)) {
                     act(`d${d.id}`, `/api/dashboard/automation/drafts/${d.id}/send`);
@@ -331,12 +335,12 @@ export default function AutomationPage() {
               </button>
               <button
                 className="auto-btn"
-                disabled={busy !== null}
+                disabled={busy !== null || d.status === "sending"}
                 onClick={() => act(`d${d.id}`, `/api/dashboard/automation/drafts/${d.id}/discard`)}
               >
                 Discard
               </button>
-              <button className="auto-btn" disabled={busy !== null} onClick={() => {
+              <button className="auto-btn" disabled={busy !== null || d.status === "sending"} onClick={() => {
                 if (window.confirm(`Delete this draft for ${d.to.join(", ")}?`)) act(`delete${d.id}`, `/api/dashboard/automation/drafts/${d.id}`, "DELETE");
               }}>Delete</button>
             </div>

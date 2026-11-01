@@ -40,7 +40,7 @@ class WhatsAppAiAgent extends BaseAgent
         $delayMin     = (int)   $this->cfg('response_delay_min', 0);
 
         // WhatsApp leads with recent messages that haven't been AI-replied to
-        $leads = Lead::where('source_type', 'whatsapp')
+        $leads = Lead::prospects()->where('source_type', 'whatsapp')
             ->whereNotNull('phone')
             ->where('created_at', '>=', now()->subHours(24))
             ->where('created_at', '<=', now()->subMinutes($delayMin))
@@ -143,3 +143,4 @@ PROMPT;
         return $ai->generate($prompt, 'You are Alex, a helpful WhatsApp AI assistant for TechGeekStudio.', 400);
     }
 }
+

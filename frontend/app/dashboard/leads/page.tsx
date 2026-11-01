@@ -6,6 +6,7 @@ import { LeadImportModal } from "@/components/dashboard/LeadImportModal";
 
 interface Lead {
   id: number;
+  is_test?: boolean;
   name: string;
   email: string;
   phone: string | null;
@@ -57,6 +58,7 @@ export default function LeadsPage() {
   const [selected, setSelected] = useState<Lead | null>(null);
   const [notes, setNotes] = useState("");
   const [savingNotes, setSavingNotes] = useState(false);
+  const [savingTest, setSavingTest] = useState(false);
   const [notesSaved, setNotesSaved] = useState(false);
   const [deletingId, setDeletingId] = useState<number | null>(null);
   const [toast, setToast] = useState<{ msg: string; ok: boolean } | null>(null);
@@ -75,8 +77,11 @@ export default function LeadsPage() {
       const res = await fetch(`${BACKEND}/api/dashboard/leads?${params}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
+      if (!res.ok) throw new Error("Unable to load CRM records");
       const data = await res.json();
       setLeads(data?.data || data || []);
+    } catch {
+      setToast({ msg: "Couldn't load CRM records — please sign in again or retry", ok: false });
     } finally {
       setLoading(false);
     }
@@ -182,12 +187,32 @@ export default function LeadsPage() {
     setNotesSaved(false);
   };
 
+  const setTestRecord = async (lead: Lead, isTest: boolean) => {
+    setSavingTest(true);
+    try {
+      const res = await fetch(`${BACKEND}/api/dashboard/leads/${lead.id}`, {
+        method: "PUT", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ is_test: isTest }),
+      });
+      if (!res.ok) throw new Error("Save failed");
+      const updated: Lead = await res.json();
+      setLeads(previous => previous.map(item => item.id === updated.id ? updated : item));
+      setSelected(previous => previous?.id === updated.id ? updated : previous);
+      showToast(isTest ? "Test record excluded from automations and reports" : "Record restored as a prospect");
+    } catch {
+      showToast("Couldn't update test status — please retry", false);
+    } finally {
+      setSavingTest(false);
+    }
+  };
+
+  const prospects = leads.filter(lead => !lead.is_test);
   const stats = {
-    total: leads.length,
-    new: leads.filter(l => l.status === "new").length,
-    qualified: leads.filter(l => l.status === "qualified").length,
-    converted: leads.filter(l => l.status === "won").length,
-    convRate: leads.length > 0 ? Math.round((leads.filter(l => l.status === "won").length / leads.length) * 100) : 0,
+    total: prospects.length,
+    new: prospects.filter(l => l.status === "new").length,
+    qualified: prospects.filter(l => l.status === "qualified").length,
+    converted: prospects.filter(l => l.status === "won").length,
+    convRate: prospects.length > 0 ? Math.round((prospects.filter(l => l.status === "won").length / prospects.length) * 100) : 0,
   };
 
   return (
@@ -339,6 +364,7 @@ export default function LeadsPage() {
                   >
                     <td>
                       <div className="lead-name">{lead.name}</div>
+                      {lead.is_test && <span className="src-badge">Test record</span>}
                       <div className="lead-email">{lead.email}</div>
                       {lead.company && <div className="lead-company">{lead.company}</div>}
                     </td>
@@ -460,6 +486,11 @@ export default function LeadsPage() {
 
               <div className="panel-section">
                 <div className="panel-section__title">Internal Notes</div>
+                <label style={{ fontSize: "0.8rem" }}>
+                  <input type="checkbox" checked={!!selected.is_test} disabled={savingTest}
+                    onChange={event => setTestRecord(selected, event.target.checked)} />
+                  {" "}Test record — exclude from automations and reports
+                </label>
                 <textarea
                   className="notes-area"
                   value={notes}
@@ -574,3 +605,4 @@ export default function LeadsPage() {
     </div>
   );
 }
+
