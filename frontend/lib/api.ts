@@ -611,6 +611,11 @@ export interface MailMessage {
   date?: string | null; seen: boolean; flagged: boolean; answered: boolean; size: number;
   body?: string; headers?: Record<string, string>;
 }
+export interface MailRule {
+  id: number; mail_account_id: number; name: string; folder: string; from_contains?: string | null;
+  subject_contains?: string | null; action: "mark_read" | "flag" | "move"; destination?: string | null;
+  enabled: boolean; run_count: number; last_run_at?: string | null; last_error?: string | null;
+}
 
 export const dashboardMail = {
   accounts: (token: string) => request<{ accounts: MailAccountSummary[] }>("/dashboard/mail/accounts", { token }),
@@ -632,4 +637,14 @@ export const dashboardMail = {
     request<{ message: string }>(`/dashboard/mail/accounts/${accountId}/messages/${uid}?folder=${encodeURIComponent(folder)}`, { method: "DELETE", token }),
   send: (token: string, accountId: number, data: { to: string; cc?: string; subject: string; html_body?: string; text_body?: string; from_name?: string }) =>
     request<{ message: string }>(`/dashboard/mail/accounts/${accountId}/send`, { method: "POST", body: data, token }),
+  rules: (token: string, accountId: number) =>
+    request<{ rules: MailRule[] }>(`/dashboard/mail/accounts/${accountId}/rules`, { token }),
+  createRule: (token: string, accountId: number, data: Partial<MailRule>) =>
+    request<{ rule: MailRule }>(`/dashboard/mail/accounts/${accountId}/rules`, { method: "POST", body: data, token }),
+  updateRule: (token: string, accountId: number, ruleId: number, data: Partial<MailRule>) =>
+    request<{ rule: MailRule }>(`/dashboard/mail/accounts/${accountId}/rules/${ruleId}`, { method: "PUT", body: data, token }),
+  deleteRule: (token: string, accountId: number, ruleId: number) =>
+    request<{ message: string }>(`/dashboard/mail/accounts/${accountId}/rules/${ruleId}`, { method: "DELETE", token }),
+  runRule: (token: string, accountId: number, ruleId: number, limit = 50) =>
+    request<{ result: { matched: number; processed: number; action: string } }>(`/dashboard/mail/accounts/${accountId}/rules/${ruleId}/run`, { method: "POST", body: { limit }, token }),
 };
