@@ -595,3 +595,41 @@ export const dashboardWhatsapp = {
   send: (token: string, to: string, message: string) =>
     request<{ success: boolean; message: string }>("/dashboard/whatsapp/send", { method: "POST", body: { to, message }, token }),
 };
+
+// =============================================
+// MAILBOX (V2)
+// =============================================
+
+export interface MailAccountSummary {
+  id: number; name: string; address: string; provider: string; username?: string | null;
+  status: string; active: boolean; capabilities?: string[]; created_at?: string;
+}
+
+export interface MailFolder { name: string; mailbox: string; }
+export interface MailMessage {
+  uid: number; message_id?: string | null; subject: string; from: string; to: string;
+  date?: string | null; seen: boolean; flagged: boolean; answered: boolean; size: number;
+  body?: string; headers?: Record<string, string>;
+}
+
+export const dashboardMail = {
+  accounts: (token: string) => request<{ accounts: MailAccountSummary[] }>("/dashboard/mail/accounts", { token }),
+  folders: (token: string, accountId: number) => request<{ folders: MailFolder[] }>(`/dashboard/mail/accounts/${accountId}/folders`, { token }),
+  messages: (token: string, accountId: number, params?: { folder?: string; search?: string; limit?: number }) => {
+    const q = new URLSearchParams();
+    if (params?.folder) q.set("folder", params.folder);
+    if (params?.search) q.set("search", params.search);
+    if (params?.limit) q.set("limit", String(params.limit));
+    return request<{ messages: MailMessage[] }>(`/dashboard/mail/accounts/${accountId}/messages?${q}`, { token });
+  },
+  message: (token: string, accountId: number, uid: number, folder = "INBOX") =>
+    request<{ message: MailMessage }>(`/dashboard/mail/accounts/${accountId}/messages/${uid}?folder=${encodeURIComponent(folder)}`, { token }),
+  flags: (token: string, accountId: number, uid: number, data: { folder?: string; seen?: boolean; flagged?: boolean; answered?: boolean }) =>
+    request<{ message: string }>(`/dashboard/mail/accounts/${accountId}/messages/${uid}/flags`, { method: "PATCH", body: data, token }),
+  move: (token: string, accountId: number, uid: number, folder: string, destination: string) =>
+    request<{ message: string }>(`/dashboard/mail/accounts/${accountId}/messages/${uid}/move`, { method: "POST", body: { folder, destination }, token }),
+  remove: (token: string, accountId: number, uid: number, folder: string) =>
+    request<{ message: string }>(`/dashboard/mail/accounts/${accountId}/messages/${uid}?folder=${encodeURIComponent(folder)}`, { method: "DELETE", token }),
+  send: (token: string, accountId: number, data: { to: string; cc?: string; subject: string; html_body?: string; text_body?: string; from_name?: string }) =>
+    request<{ message: string }>(`/dashboard/mail/accounts/${accountId}/send`, { method: "POST", body: data, token }),
+};
