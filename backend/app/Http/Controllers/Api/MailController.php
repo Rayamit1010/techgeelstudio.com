@@ -14,7 +14,7 @@ class MailController extends Controller
     public function test(MailAccount $account, MailAccountService $service): JsonResponse
     {
         try { return response()->json(['result' => $service->test($account)]); }
-        catch (RuntimeException $e) { $account->update(['status' => 'error']); return response()->json(['message' => $e->getMessage()], 503); }
+        catch (\Throwable $e) { $account->update(['status' => 'error']); return response()->json(['message' => 'Mailbox test failed: ' . mb_substr($e->getMessage(), 0, 240)], 503); }
     }
     public function __construct(private MailAccountService $mail) {}
     public function folders(MailAccount $account): JsonResponse { return $this->run(fn()=>['folders'=>$this->mail->folders($account)]); }
