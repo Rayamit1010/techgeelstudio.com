@@ -619,6 +619,10 @@ export interface MailRule {
 
 export const dashboardMail = {
   accounts: (token: string) => request<{ accounts: MailAccountSummary[] }>("/dashboard/mail/accounts", { token }),
+  createAccount: (token: string, data: { name: string; address: string; provider: string; username: string; connection: Record<string, unknown>; active?: boolean }) =>
+    request<{ account: MailAccountSummary }>("/dashboard/mail/accounts", { method: "POST", body: data, token }),
+  updateAccount: (token: string, accountId: number, data: Record<string, unknown>) =>
+    request<{ account: MailAccountSummary }>(`/dashboard/mail/accounts/${accountId}`, { method: "PUT", body: data, token }),
   folders: (token: string, accountId: number) => request<{ folders: MailFolder[] }>(`/dashboard/mail/accounts/${accountId}/folders`, { token }),
   messages: (token: string, accountId: number, params?: { folder?: string; search?: string; limit?: number }) => {
     const q = new URLSearchParams();
