@@ -15,10 +15,16 @@ class MailAccountService
         try {
             $prefix = $this->mailboxPrefix($account);
             $folders = @imap_list($stream, $prefix, '*') ?: [];
-            return array_values(array_map(fn (string $folder) => [
-                'name' => $this->decodeFolder(str_replace($prefix, '', $folder)),
-                'mailbox' => $folder,
-            ], $folders));
+            return array_values(array_map(function (string $folder): array {
+                // Return the provider-relative path. Passing the full IMAP
+                // connection string back to imap_open() would double-prefix
+                // the mailbox and makes Sent/Drafts/Junk appear empty.
+                $path = $this->decodeFolder(str_replace($this->mailboxPrefix($account), '', $folder));
+                return [
+                    'name' => $this->folderLabel($path),
+                    'mailbox' => $path,
+                ];
+            }, $folders));
         } finally { @imap_close($stream); }
     }
 
@@ -125,6 +131,14 @@ class MailAccountService
     private function overview(int $uid, object $o): array { return ['uid'=>$uid,'message_id'=>$o->message_id??null,'subject'=>$this->decodeHeader($o->subject??''),'from'=>$this->decodeHeader($o->from??''),'to'=>$this->decodeHeader($o->to??''),'date'=>$o->date??null,'seen'=>!empty($o->seen),'flagged'=>!empty($o->flagged),'answered'=>!empty($o->answered),'size'=>(int)($o->size??0)]; }
     private function headers(mixed $stream, int $uid): array { $h=@imap_headerinfo($stream,$uid,FT_UID); return $h ? ['subject'=>$this->decodeHeader($h->subject??''),'from'=>$this->decodeHeader($h->fromaddress??''),'to'=>$this->decodeHeader($h->toaddress??''),'reply_to'=>$this->decodeHeader($h->reply_toaddress??''),'cc'=>$this->decodeHeader($h->ccaddress??'')] : []; }
     private function decodeFolder(string $folder): string { return function_exists('imap_utf7_decode') ? imap_utf7_decode($folder) : $folder; }
+    private function folderLabel(string $folder): string
+    {
+        $leaf = preg_replace('/^.*[.\\\\\/]/', '', $folder) ?: $folder;
+        return match (strtolower($leaf)) {
+            'inbox' => 'Inbox', 'sent', 'sent items' => 'Sent', 'drafts' => 'Drafts',
+            'junk', 'spam' => 'Spam', 'trash', 'deleted items' => 'Trash', default => $leaf,
+        };
+    }
     private function decodeHeader(string $value): string { return function_exists('imap_mime_header_decode') ? implode('', array_map(fn($p)=>$p->text??'', imap_mime_header_decode($value))) : $value; }
     private function decodeBody(string $body, int $encoding): string { return match($encoding){3=>base64_decode($body,true)?:'',4=>quoted_printable_decode($body),default=>$body}; }
 }
