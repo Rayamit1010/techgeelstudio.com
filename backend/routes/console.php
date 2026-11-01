@@ -13,6 +13,7 @@ Artisan::command('inspire', function () {
 
 // Email campaigns — process queued campaigns in batches every minute (shared-hosting safe)
 Schedule::command('email:process-campaigns')->everyMinute()->withoutOverlapping(5);
+Schedule::command('mail:process-rules')->everyFiveMinutes()->withoutOverlapping(4);
 
 // Creative renders use the database queue. Shared Hostinger has no persistent
 // worker, so drain a bounded batch from the existing scheduler tick instead.

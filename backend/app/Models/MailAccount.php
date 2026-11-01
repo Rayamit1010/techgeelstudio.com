@@ -43,4 +43,9 @@ class MailAccount extends Model
             'has_credentials' => filled($this->connection),
         ];
     }
+
+    public function rules()
+    {
+        return $this->hasMany(MailRule::class);
+    }
 }
