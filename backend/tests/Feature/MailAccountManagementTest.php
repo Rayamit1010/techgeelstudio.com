@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\MailAccount;
+use App\Models\MailRule;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
@@ -79,5 +80,24 @@ class MailAccountManagementTest extends TestCase
         $this->getJson('/api/dashboard/mail/accounts/' . $account->id . '/folders')
             ->assertStatus(503)
             ->assertJsonPath('message', 'PHP IMAP extension is not enabled on this runtime.');
+    }
+
+    public function test_admin_can_create_and_run_a_safe_mail_rule(): void
+    {
+        Sanctum::actingAs(User::factory()->create(['role' => 'admin']));
+        $account = MailAccount::create(['name' => 'Support', 'address' => 'support@example.com', 'provider' => 'custom']);
+
+        $response = $this->postJson("/api/dashboard/mail/accounts/{$account->id}/rules", [
+            'name' => 'Flag support mail', 'folder' => 'INBOX', 'from_contains' => 'support', 'action' => 'flag',
+        ]);
+
+        $response->assertCreated()->assertJsonPath('rule.action', 'flag');
+        $rule = MailRule::firstOrFail();
+        $this->assertSame($account->id, $rule->mail_account_id);
+        if (! function_exists('imap_open')) {
+            $this->postJson("/api/dashboard/mail/accounts/{$account->id}/rules/{$rule->id}/run")
+                ->assertStatus(503)
+                ->assertJsonPath('message', 'PHP IMAP extension is not enabled on this runtime.');
+        }
     }
 }

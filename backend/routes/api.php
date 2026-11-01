@@ -175,6 +175,11 @@ Route::middleware(['auth:sanctum', \App\Http\Middleware\EnsureAdmin::class, \App
         Route::post('/{account}/messages/{uid}/move', [\App\Http\Controllers\Api\MailController::class, 'move']);
         Route::delete('/{account}/messages/{uid}', [\App\Http\Controllers\Api\MailController::class, 'destroy']);
         Route::post('/{account}/send', [\App\Http\Controllers\Api\MailController::class, 'send']);
+        Route::get('/{account}/rules', [\App\Http\Controllers\Api\MailRuleController::class, 'index']);
+        Route::post('/{account}/rules', [\App\Http\Controllers\Api\MailRuleController::class, 'store']);
+        Route::put('/{account}/rules/{rule}', [\App\Http\Controllers\Api\MailRuleController::class, 'update']);
+        Route::delete('/{account}/rules/{rule}', [\App\Http\Controllers\Api\MailRuleController::class, 'destroy']);
+        Route::post('/{account}/rules/{rule}/run', [\App\Http\Controllers\Api\MailRuleController::class, 'run']);
     });
 
     // 2FA management (requires existing Sanctum token)
