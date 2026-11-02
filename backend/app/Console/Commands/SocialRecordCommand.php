@@ -46,7 +46,7 @@ class SocialRecordCommand extends Command
 
         // One row per platform — the dashboard filters by platform, and FB and
         // IG carry different captions and different post ids.
-        foreach (['facebook' => 'fbId', 'instagram' => 'igId'] as $platform => $idKey) {
+        foreach (['facebook' => 'fbId', 'instagram' => 'igId', 'linkedin' => 'linkedinId'] as $platform => $idKey) {
             $externalId = $data[$idKey] ?? null;
             if (! $externalId) {
                 continue;   // that network didn't publish; don't record a phantom
@@ -87,7 +87,7 @@ class SocialRecordCommand extends Command
         }
 
         if (! $written) {
-            $this->warn('Nothing recorded — no fbId or igId in the payload.');
+            $this->warn('Nothing recorded — no platform post id in the payload.');
             return self::SUCCESS;   // not an error: a fully failed publish is valid input
         }
 

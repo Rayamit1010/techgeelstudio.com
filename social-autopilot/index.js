@@ -267,6 +267,7 @@ function statusRow(name, id, err, link) {
       blogSlug: topic._blogSlug || null,   // so a post is only promoted once
       fbId: results.facebook || null,
       igId: results.instagram || null,
+      linkedinId: results.linkedin || null,
       ts: new Date().toISOString(),
     });
     history.save(hist);
@@ -288,6 +289,7 @@ function statusRow(name, id, err, link) {
         captions: {
           facebook: topic.captions?.facebook || topic.fullCaption,
           instagram: topic.captions?.instagram || topic.fullCaption,
+          linkedin: topic.captions?.linkedin || topic.fullCaption,
         },
         hashtags: topic.hashtags || null,
         mediaUrl: imageUrl,
@@ -301,6 +303,7 @@ function statusRow(name, id, err, link) {
         blogSlug: topic._blogSlug || null,
         fbId: results.facebook || null,
         igId: results.instagram || null,
+        linkedinId: results.linkedin || null,
         ts: new Date().toISOString(),
       });
       log(res.ok ? `Dashboard synced: ${res.detail}` : `Dashboard sync skipped: ${res.detail}`);
