@@ -626,6 +626,8 @@ export const dashboardMail = {
     request<{ account: MailAccountSummary }>(`/dashboard/mail/accounts/${accountId}`, { method: "PUT", body: data, token }),
   testAccount: (token: string, accountId: number) =>
     request<{ result: { status: string; folders: number; message: string } }>(`/dashboard/mail/accounts/${accountId}/test`, { method: "POST", token }),
+  testAllAccounts: (token: string) =>
+    request<{ results: Array<{ id: number; address: string; status: string; folders: number; message: string }>; summary: { total: number; ready: number; error: number } }>("/dashboard/mail/accounts/test-all", { method: "POST", token }),
   folders: (token: string, accountId: number) => request<{ folders: MailFolder[] }>(`/dashboard/mail/accounts/${accountId}/folders`, { token }),
   messages: (token: string, accountId: number, params?: { folder?: string; search?: string; limit?: number }) => {
     const q = new URLSearchParams();

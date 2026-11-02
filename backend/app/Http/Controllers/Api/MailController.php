@@ -16,6 +16,14 @@ class MailController extends Controller
         try { return response()->json(['result' => $service->test($account)]); }
         catch (\Throwable $e) { $account->update(['status' => 'error']); return response()->json(['message' => 'Mailbox test failed: ' . mb_substr($e->getMessage(), 0, 240)], 503); }
     }
+    public function testAll(MailAccountService $service): JsonResponse
+    {
+        $results = MailAccount::query()->where('active', true)->latest('id')->get()->map(function (MailAccount $account) use ($service): array {
+            try { $result = $service->test($account); return ['id' => $account->id, 'address' => $account->address, 'status' => 'ready', 'folders' => $result['folders'], 'message' => $result['message']]; }
+            catch (\Throwable $e) { $account->update(['status' => 'error']); return ['id' => $account->id, 'address' => $account->address, 'status' => 'error', 'folders' => 0, 'message' => mb_substr($e->getMessage(), 0, 240)]; }
+        })->values();
+        return response()->json(['results' => $results, 'summary' => ['total' => $results->count(), 'ready' => $results->where('status', 'ready')->count(), 'error' => $results->where('status', 'error')->count()]]);
+    }
     public function __construct(private MailAccountService $mail) {}
     public function folders(MailAccount $account): JsonResponse { return $this->run(fn()=>['folders'=>$this->mail->folders($account)]); }
     public function index(Request $request, MailAccount $account): JsonResponse { $d=$request->validate(['folder'=>['sometimes','string','max:200'],'search'=>['sometimes','nullable','string','max:200'],'limit'=>['sometimes','integer','between:1,100']]); return $this->run(fn()=>['messages'=>$this->mail->messages($account,$d['folder']??'INBOX',$d['search']??null,(int)($d['limit']??50))]); }
