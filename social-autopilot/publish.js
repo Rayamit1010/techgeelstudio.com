@@ -231,7 +231,10 @@ async function postThreads(imageUrl, text) {
 // token with w_organization_social + the numeric org id. Env-gated.
 // Flow: initialize image upload → PUT the bytes → create the post.
 const LI_BASE = "https://api.linkedin.com/rest";
-const LI_VERSION = process.env.LINKEDIN_VERSION || "202501";
+// Keep this overrideable because LinkedIn sunsets marketing versions; the
+// January 2026 release is current for this deployment and remains supported
+// longer than the older 2025 defaults.
+const LI_VERSION = process.env.LINKEDIN_VERSION || "202601";
 
 // LinkedIn "commentary" is Little-Text-Format: escape reserved chars that would
 // 422 the request or trigger accidental formatting. Leave # and @ for tags.
