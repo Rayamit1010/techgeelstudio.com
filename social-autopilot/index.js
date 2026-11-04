@@ -155,4 +155,4 @@ async function runLocked({ env, now, deps }) {
   }
 }
 if (require.main === module) run().catch(error => { console.error("FATAL:", error.message); process.exitCode = 1; });
-module.exports = { run };
+module.exports = { run, runtime };

@@ -1,0 +1,73 @@
+name: Deploy Social Runner
+
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/deploy-social.yml]
+  workflow_dispatch:
+    inputs:
+      publish_demo:
+        description: Publish the explicitly authorized one-time demo
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-social
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: social-autopilot/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install and verify social source
+        working-directory: social-autopilot
+        run: |
+          npm ci
+          npm test
+          npm run health
+      - name: Install pinned SSH dependency
+        run: python -m pip install --disable-pip-version-check paramiko==3.5.1
+      - name: Refuse a stale release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_SHA: ${{ github.sha }}
+        run: test "$(gh api repos/${{ github.repository }}/branches/main --jq .commit.sha)" = "$RELEASE_SHA"
+      - name: Deploy runner and optionally publish approved demo
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_PORT: ${{ secrets.SFTP_PORT }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          SFTP_KEY: ${{ secrets.SFTP_KEY }}
+          SFTP_KEY_PASSPHRASE: ${{ secrets.SFTP_KEY_PASSPHRASE }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          SFTP_HOST_KEY_SHA256: "SHA256:tkfbr+nemSQUrfdrMyKUmmXacFX4S8bdQhBZaCrc/wI,SHA256:agVN9cCpFPs774lJJhXxbLOSsZ/zSOrwjRntx7nIJ/E,SHA256:hGLPp+9STUdzLVZbck/dQCxxSmgVNZqycUVt0OfrNno"
+          RUN_APPROVED_DEMO: ${{ (github.event_name == 'push' && github.event.head_commit.message == 'Deploy approved social update and demo 2026-11-04') || inputs.publish_demo }}
+        run: |
+          if [ "$RUN_APPROVED_DEMO" = "true" ]; then
+            python scripts/deploy_social_release.py --demo-id social-upgrade-20261104 --demo-date 2026-11-04
+          else
+            python scripts/deploy_social_release.py
+          fi
+      - name: Preserve release and demo receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: social-release-${{ github.run_id }}
+          path: |
+            social-release-report.json
+            social-demo-result.json
+          if-no-files-found: warn
+          retention-days: 7

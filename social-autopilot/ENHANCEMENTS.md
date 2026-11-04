@@ -109,6 +109,25 @@ For a leftover `.publisher-lock`, first confirm that neither cron nor a recovery
 job is still running and reconcile any in-flight platform outcomes. Only then
 remove the orphaned lock manually. Do not remove a lock held by an active job.
 
+## Approved deployment and demo
+
+`Deploy Social Runner` stages and verifies source hashes, installs the locked
+dependencies, checks runtime health, holds the shared publishing lock and keeps
+the previous runner outside the web root. Failed live health restores that
+runner. It never changes social credentials, website files or database records.
+The workflow is manually runnable. Its initial exact release commit also runs
+the demo authorized on November 4; unrelated subsequent commits do not publish
+a demo automatically.
+
+`demo.js` requires an explicit approval flag, fixed date and unique demo ID.
+Its labelled text uses a private journal in `~/.tgs-social-demos`, independent
+media filenames and the normal shared publisher lock. It does not overwrite
+the normal daily journal or dashboard campaign. Successful/uncertain platform
+outcomes survive retries, including when a different platform failed. Receipts
+contain IDs, returned Meta permalinks, other platform links and failures.
+The workflow leaves the posts in place for the owner to delete; it never deletes
+them automatically. New adapters remain opt-in and no account is auto-connected.
+
 ## Sources and verification limits
 
 - Indian 2026 holiday dates: https://www.indiapost.gov.in/holidays-list
