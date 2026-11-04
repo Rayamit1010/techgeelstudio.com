@@ -29,12 +29,13 @@ function loadModule(path, modules, globals) {
 
 const flush = () => new Promise((resolve) => setImmediate(resolve));
 
-async function mount({ succeeds = false, refreshFailure, waitForRefresh, rejection } = {}) {
+async function mount({ succeeds = false, refreshFailure, waitForRefresh, waitForInitial, rejection } = {}) {
   const states = [];
   const effects = [];
   const calls = [];
   const alerts = [];
   let cursor = 0;
+  let stateUpdates = 0;
   let mounted = false;
   let status = succeeds ? 'error' : 'ready';
   let agentReads = 0;
@@ -60,6 +61,7 @@ async function mount({ succeeds = false, refreshFailure, waitForRefresh, rejecti
       }
       assert.ok(url.endsWith('/mail/accounts'), `Unexpected request: ${url}`);
       accountReads++;
+      if (accountReads === 1 && waitForInitial) await waitForInitial;
       if (accountReads > 1) {
         if (waitForRefresh) await waitForRefresh;
         if (accountReads === 2 && refreshFailure === 'accounts') return json({ message: 'Account refresh failed.' }, 500);
@@ -74,7 +76,7 @@ async function mount({ succeeds = false, refreshFailure, waitForRefresh, rejecti
       useState(initial) {
         const index = cursor++;
         if (!(index in states)) states[index] = initial;
-        return [states[index], (value) => { states[index] = value; }];
+        return [states[index], (value) => { stateUpdates++; states[index] = value; }];
       },
       useCallback: (callback) => callback,
       useEffect: (effect) => { if (!mounted) effects.push(effect); },
@@ -102,9 +104,13 @@ async function mount({ succeeds = false, refreshFailure, waitForRefresh, rejecti
   }
   view();
   mounted = true;
-  effects.forEach((effect) => effect());
+  const cleanups = effects.map((effect) => effect());
   await flush();
-  return { view, calls, alerts, accountReads: () => accountReads };
+  return {
+    view, calls, alerts, accountReads: () => accountReads,
+    stateUpdates: () => stateUpdates,
+    unmount: () => cleanups.forEach((cleanup) => cleanup?.()),
+  };
 }
 
 test('HTTP 503 refreshes a ready row to error and preserves the test error', async () => {
@@ -192,4 +198,16 @@ test('manual refresh replaces unavailable status with the persisted status after
   assert.doesNotMatch(page.view().row, /Status unavailable/);
   assert.equal(page.view().error, '');
   assert.equal(page.calls.filter(({ url }) => url.endsWith('/accounts/7/test')).length, 1);
+});
+
+test('a late initial refresh cannot update state after unmount', async () => {
+  let finishInitial;
+  const waitForInitial = new Promise((resolve) => { finishInitial = resolve; });
+  const page = await mount({ waitForInitial });
+  page.unmount();
+  const before = page.stateUpdates();
+  finishInitial();
+  await flush();
+  assert.equal(page.stateUpdates(), before);
+  assert.equal(page.view().row, '');
 });
