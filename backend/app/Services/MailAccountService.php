@@ -59,10 +59,13 @@ class MailAccountService
         try {
             $overview = @imap_fetch_overview($stream, (string) $uid, FT_UID)[0] ?? null;
             if (! $overview) throw new RuntimeException('Message not found.');
-            $body = @imap_fetchbody($stream, $uid, '1', FT_UID);
-            if (! $body) $body = @imap_body($stream, $uid, FT_UID) ?: '';
+            $structure = @imap_fetchstructure($stream, $uid, FT_UID);
+            if (! $structure) throw new RuntimeException('Could not read the message structure.');
+            $body = (new MailBodyReader())->read($structure, fn (?string $section) => $section === null
+                ? @imap_body($stream, $uid, FT_UID)
+                : @imap_fetchbody($stream, $uid, $section, FT_UID));
             return $this->overview($uid, $overview) + [
-                'body' => $this->decodeBody($body, (int) ($overview->encoding ?? 0)),
+                'body' => $body,
                 'headers' => $this->headers($stream, $uid),
             ];
         } finally { @imap_close($stream); }
@@ -149,5 +152,4 @@ class MailAccountService
         };
     }
     private function decodeHeader(string $value): string { return function_exists('imap_mime_header_decode') ? implode('', array_map(fn($p)=>$p->text??'', imap_mime_header_decode($value))) : $value; }
-    private function decodeBody(string $body, int $encoding): string { return match($encoding){3=>base64_decode($body,true)?:'',4=>quoted_printable_decode($body),default=>$body}; }
 }
