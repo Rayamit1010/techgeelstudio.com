@@ -9,7 +9,7 @@
     "dry": "DRY_RUN=1 node index.js",
     "topic": "node topics.js",
     "render": "node render.js",
-    "test": "node --test tests/*.test.js",
+    "test": "node --test tests/*.test.js && python3 -m unittest discover -s tests -p 'test_*.py'",
     "health": "node health.js",
     "preview": "node preview.js"
   },

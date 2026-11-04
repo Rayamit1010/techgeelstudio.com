@@ -6,7 +6,7 @@ const { fallbackTopic } = require("../content-quality");
 function fixture() {
   const hist = [], calls = [];
   const deps = {
-    history: { load: () => hist, save: () => true, pillarPerformance: () => ({ reason: "thin evidence", confident: false }), recentHeadlines: () => [] },
+    history: { acquireLock: () => () => {}, load: () => hist, save: () => true, pillarPerformance: () => ({ reason: "thin evidence", confident: false }), recentHeadlines: () => [] },
     collectContext: async () => ({ date: "2026-11-04", timezone: "Asia/Kolkata", trends: [], events: [], feeds: [] }),
     pillarForToday: () => ({ key: "authority" }), dayNumber: () => 1,
     getTodayTopic: async () => fallbackTopic(), renderPost: async (topic, file) => { calls.push("cover"); fs.writeFileSync(file, "cover"); },
@@ -61,4 +61,45 @@ test("an unlinked Instagram account is skipped without an upload or reconciliati
   assert.equal(uploads, 0);
   await run({ env, now, deps: f.deps });
   assert.equal(uploads, 0);
+});
+
+test("overlapping runs are excluded before history is read and release their lock after failure", async () => {
+  const f = fixture(); let locked = false, reads = 0, releaseTopic;
+  const gate = new Promise(resolve => { releaseTopic = resolve; });
+  f.deps.history.acquireLock = () => {
+    if (locked) throw new Error("another run may be active");
+    locked = true; return () => { locked = false; };
+  };
+  f.deps.history.load = () => { reads++; return f.hist; };
+  f.deps.getTodayTopic = async () => { await gate; throw new Error("generation unavailable"); };
+  const options = { env: { LINKEDIN_TOKEN: "li", LINKEDIN_ORG_ID: "123" }, now: new Date("2026-11-04T05:30:00Z"), deps: f.deps };
+  const first = run(options);
+  await assert.rejects(run(options), /another run may be active/);
+  assert.equal(reads, 1);
+  releaseTopic();
+  await assert.rejects(first, /generation unavailable/);
+  assert.equal(locked, false);
+  assert.deepEqual(f.calls, []);
+});
+
+test("dry previews neither acquire nor release a publishing lock", async t => {
+  const f = fixture();
+  f.deps.history.acquireLock = () => { throw new Error("must not acquire"); };
+  const output = await run({ env: { DRY_RUN: "1" }, now: new Date("2026-11-04T05:30:00Z"), deps: f.deps });
+  t.after(() => fs.rmSync(require("node:path").dirname(output.media.image), { recursive: true, force: true }));
+  assert.deepEqual(f.calls, ["cover"]);
+});
+
+test("incomplete prior analytics are collected again instead of remaining a permanent zero", async () => {
+  const f = fixture();
+  f.hist.push({ date: "2026-11-03", fbId: "previous", metrics: { score: null, complete: false } });
+  f.deps.resolveTargets = async () => ({ pageId: "page1", pageToken: "token", igUserId: null });
+  f.deps.uploadImage = async () => "https://example.org/cover.jpg";
+  f.deps.postFacebook = async () => "fb1";
+  f.deps.insights = { collect: async (token, fbId) => {
+    assert.equal(fbId, "previous"); return { complete: true, score: 0, status: "available" };
+  } };
+  await run({ env: { FB_TOKEN: "meta", SKIP_INSTAGRAM: "1" }, now: new Date("2026-11-04T05:30:00Z"), deps: f.deps });
+  assert.equal(f.hist[0].metrics.complete, true);
+  assert.equal(f.hist[0].metrics.score, 0);
 });

@@ -23,6 +23,12 @@ function summary(record, platforms) {
   return md;
 }
 async function run({ env = process.env, now = new Date(), deps = runtime() } = {}) {
+  if (env.DRY_RUN === "1") return runLocked({ env, now, deps });
+  const release = deps.history.acquireLock();
+  try { return await runLocked({ env, now, deps }); }
+  finally { release(); }
+}
+async function runLocked({ env, now, deps }) {
   const dry = env.DRY_RUN === "1";
   const date = localDate(now, env.SOCIAL_TIMEZONE || "Asia/Kolkata");
   const platforms = configuredPlatforms(env);
@@ -130,7 +136,8 @@ async function run({ env = process.env, now = new Date(), deps = runtime() } = {
       youtube: () => (deps.postYouTube || postYouTube)(reel, topic, { env }),
     };
     await publishPending(record, platforms, adapters, persist);
-    const previous = [...hist].reverse().find(e => e.date !== date && (e.fbId || e.igId) && !e.metrics);
+    const previous = [...hist].reverse().find(e => e.date !== date && (e.fbId || e.igId) &&
+      (!e.metrics || e.metrics.complete === false || e.metrics.fb?.error || e.metrics.ig?.error));
     if (targets && previous) {
       try { previous.metrics = await deps.insights.collect(targets.pageToken, previous.fbId, previous.igId); await persist(); } catch { log("Metrics unavailable; retained as missing."); }
     }

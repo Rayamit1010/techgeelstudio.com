@@ -13,9 +13,18 @@ publish a test post, change hosting settings, or migrate existing social content
 - Every platform receives separate captions and outcomes. Successful platform
   IDs survive a partial failure. A persisted in-flight or unknown outcome blocks
   an automatic repeat until a person reconciles the platform result.
-- Unreadable history stops publishing. Local history writes replace the file
-  atomically. This is not a distributed lock: keep the primary cron and recovery
-  workflow staggered; concurrent independent hosts still require a shared lock.
+- Unreadable, empty or inaccessible history stops publishing. Only a genuinely
+  absent journal initializes as empty. Local and SFTP writes replace the journal
+  atomically; an unsupported SFTP atomic rename stops the run safely.
+- Cron and the recovery workflow acquire the same `.publisher-lock` directory
+  in the configured social storage directory before reading history. Overlapping
+  publishers cannot send another post. A crashed run leaves the lock for manual
+  reconciliation; the agent never assumes that an old lock has expired.
+- Meta analytics distinguish available, partial and unavailable measurements.
+  Missing counts remain null and incomplete responses have no engagement score.
+  Incomplete and failed legacy measurements are excluded from strategy learning
+  and retried on a later publishing run. LinkedIn, Threads, X and YouTube metrics
+  are not collected by this integration and must be reported as missing data.
 - Recent Google Trends RSS headlines are filtered for date and business
   relevance. Optional additional public RSS feeds can be configured. Outages
   are recorded as missing data, not invented trends. Headlines provide research
@@ -81,7 +90,11 @@ regional sources; the bundled calendar focuses on India and selected UN days.
 ## Before activating new platforms
 
 1. Run tests and offline previews using the deployed dependency versions.
-2. Back up history.json, deploy the code, then verify npm run health.
+2. Back up history.json, drain any active publisher and deploy both the server
+   copy and recovery workflow code before resuming their triggers. Verify
+   npm run health. LOCAL_SOCIAL_DIR on the server and REMOTE_SOCIAL_DIR over
+   SFTP must refer to the same physical directory; an independent journal or
+   old publisher that does not acquire this lock cannot coordinate with it.
 3. Check current OAuth permissions and account ownership. Configure only the
    platforms intended for the rollout. A legacy record without a content
    snapshot defers additional platforms to the next posting day.
@@ -92,6 +105,9 @@ regional sources; the bundled calendar focuses on India and selected UN days.
 
 If an outcome is publishing/unknown, first inspect that account and reconcile
 the external ID in the journal. Do not clear the hold and rerun blindly.
+For a leftover `.publisher-lock`, first confirm that neither cron nor a recovery
+job is still running and reconcile any in-flight platform outcomes. Only then
+remove the orphaned lock manually. Do not remove a lock held by an active job.
 
 ## Sources and verification limits
 
@@ -104,6 +120,9 @@ the external ID in the journal. Do not clear the hold and rerun blindly.
 - X create-post API: https://github.com/xdevplatform/docs/blob/main/x-api/posts/manage-tweets/introduction.mdx
 
 Local tests use mocked provider responses and perform real JPEG/MP4 rendering.
+Storage tests use temporary local directories and an SFTP test double, including
+permission errors, atomic replacement failure and shared lock ownership. They
+do not establish that the live Hostinger SFTP server supports atomic rename.
 They do not verify OAuth grants, current quotas, live uploads, account visibility
 or lead conversions. Backend PHP checks and the complete frontend build must
 also pass hosted CI before deployment.
