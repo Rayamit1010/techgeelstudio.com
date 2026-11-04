@@ -263,7 +263,53 @@ function takeaways(points, yTop, accent, soft) {
  * @param {string} outPath
  * @param {number} [themeIndex]  override accent (default: rotates by day)
  */
+async function renderEditorialPost(raw, outPath, themeIndex) {
+  const th = THEMES[(themeIndex ?? Math.floor(Date.now() / 86400000)) % THEMES.length];
+  const title = clean(raw.headline || "A practical marketing checklist");
+  const category = clean(raw.category || "Digital Marketing").slice(0, 30).toUpperCase();
+  const points = (raw.points || []).slice(0, 3).map(clean);
+  const heading = fitLines(title, "xb", { maxLines: 3, maxW: 892, budgetH: 242, fsMax: 84, fsMin: 48, lhRatio: 1.1 });
+  const eventLabel = raw._event ? clean(raw._event.name + " / " + raw._event.date) : "ONE IDEA. THREE PRACTICAL STEPS.";
+  const heroY = 300;
+  const subY = heroY + (heading.lines.length - 1) * heading.lh + 62;
+  const subtitle = fitLines(clean(raw.subtext || ""), "md", { maxLines: 1, maxW: 888, fsMax: 27, fsMin: 23 });
+  const rows = points.map((point, i) => {
+    const y = 624 + i * 101;
+    const text = fitLines(point, "sb", { maxLines: 2, maxW: 742, fsMax: 34, fsMin: 26, lhRatio: 1.18 });
+    return `<rect x="82" y="${y - 37}" width="916" height="89" rx="18" fill="${i % 2 ? "#FFFFFF" : th.soft}"/>
+      <circle cx="119" cy="${y + 4}" r="23" fill="${th.accent}"/>
+      ${tp("sb", String(i + 1), 119, y + 13, 24, "#FFFFFF", { anchor: "middle" })}
+      ${text.lines.map((line, k) => tp("sb", line, 166, y + k * text.lh, text.fsize, INK)).join("")}`;
+  }).join("");
+  const cta = clean(raw.cta || "Save this checklist").slice(0, 26);
+  const ctaWidth = measure("sb", cta, 21) + 52;
+  const svg = `<svg width="1080" height="1080" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1080" height="1080" fill="#F8FAFC"/>
+    <rect x="82" y="68" width="56" height="56" rx="15" fill="${th.accent}"/>
+    ${tp("xb", "TG", 110, 105, 23, "#FFFFFF", { anchor: "middle" })}
+    ${tp("sb", "TechGeekStudio", 155, 94, 27, INK)}
+    ${tp("md", "PRACTICAL IDEAS FOR GROWING BUSINESSES", 156, 120, 13, BODY, { tracking: 1 })}
+    <rect x="0" y="166" width="1080" height="389" fill="#0F172A"/>
+    <circle cx="1000" cy="180" r="198" fill="${th.accent}" opacity=".16"/>
+    <circle cx="1000" cy="180" r="140" fill="none" stroke="${th.accent}" stroke-width="2" opacity=".35"/>
+    <rect x="82" y="201" width="7" height="22" rx="3" fill="#60A5FA"/>
+    ${tp("sb", category, 104, 220, 18, "#93C5FD", { tracking: 1.3 })}
+    ${heading.lines.map((line, i) => tp("xb", line, 82, heroY + i * heading.lh, heading.fsize, "#FFFFFF", { tracking: -1.1 })).join("")}
+    ${subtitle.lines.map(line => tp("md", line, 82, Math.min(subY, 527), subtitle.fsize, "#CBD5E1")).join("")}
+    ${rows}
+    <line x1="82" x2="998" y1="921" y2="921" stroke="#CBD5E1"/>
+    ${tp("md", clean(eventLabel).slice(0, 68), 82, 952, 16, BODY)}
+    ${tp("sb", "techgeekstudio.com", 82, 1009, 24, INK)}
+    <rect x="${998 - ctaWidth}" y="974" width="${ctaWidth}" height="54" rx="27" fill="${th.accent}"/>
+    ${tp("sb", cta, 998 - ctaWidth / 2, 1008, 21, "#FFFFFF", { anchor: "middle" })}
+  </svg>`;
+  if (/NaN|undefined|Infinity/.test(svg)) throw new Error("Invalid editorial layout");
+  await sharp(Buffer.from(svg)).jpeg({ quality: 92, chromaSubsampling: "4:4:4" }).toFile(outPath);
+  return outPath;
+}
+
 async function renderPost(raw, outPath, themeIndex) {
+  if (raw.designVersion !== "legacy") return renderEditorialPost(raw, outPath, themeIndex);
   // Sanitise every incoming string once, up front, so no downstream layout
   // maths is done against characters that will not be drawn.
   const t = {
@@ -545,15 +591,15 @@ async function renderReelScenes(raw, outDir, themeIndex) {
 
   // 5 — CTA: deliberately different from the hook and safe for a cover grid.
   {
-    const h = fitLines("Want this done for you?", "xb", { maxLines: 3, maxW, budgetH: 400, fsMax: 92, fsMin: 54, lhRatio: 1.06 });
+    const h = fitLines("Put one step into practice", "xb", { maxLines: 3, maxW, budgetH: 400, fsMax: 92, fsMin: 54, lhRatio: 1.06 });
     const y0 = 610;
-    const btnW = Math.round(measure("sb", "Book a free audit", 28) + 88);
+    const btnW = Math.round(measure("sb", clean(raw.cta || "Save this checklist"), 28) + 88);
     const inner = reelChrome(accent, "05 / 05") +
       headline(h.lines, REEL_M, y0, h.fsize, h.lh, accent) +
-      tp("md", "Get a clear growth plan in 24 hours.", REEL_M, 980, 34, BODY) +
+      tp("md", "Choose one step. Try it. Review the result.", REEL_M, 980, 34, BODY) +
       `<rect x="${REEL_M}" y="1080" width="${btnW}" height="82" rx="41" fill="${accent}"/>` +
-      tp("sb", "Book a free audit", REEL_M + 44, 1133, 28, "#FFFFFF") +
-      reelFooter(accent, "LINK IN BIO");
+      tp("sb", clean(raw.cta || "Save this checklist"), REEL_M + 44, 1133, 28, "#FFFFFF") +
+      reelFooter(accent, "SAVE FOR YOUR NEXT REVIEW");
     paths.push(await writeReelScene(inner, accent, file(5)));
   }
   return paths;
@@ -571,6 +617,7 @@ async function renderReelScenes(raw, outDir, themeIndex) {
  * @returns {Promise<string[]>} slide paths in order (Instagram needs 3-10).
  */
 async function renderCarousel(raw, outDir, themeIndex) {
+  fs.mkdirSync(outDir, { recursive: true });
   const t = {
     category: clean(raw.category || "Digital Marketing"),
     headline: clean(raw.headline),
@@ -629,7 +676,7 @@ async function renderCarousel(raw, outDir, themeIndex) {
 
   /* 5 — the ask. */
   {
-    const { lines, fsize, lh } = fitLines("Want this done for you?", "xb", {
+    const { lines, fsize, lh } = fitLines("Put one step into practice", "xb", {
       maxLines: 2, tracking: -1.5, fsMax: 84, fsMin: 52, lhRatio: 1.06,
     });
     // Flow everything from the headline block. Fixed y values collided the
@@ -638,13 +685,13 @@ async function renderCarousel(raw, outDir, themeIndex) {
     const hY = 400;
     const afterH = hY + (lines.length - 1) * lh + Math.round(fsize * 0.30) + 56;
     const btnY = afterH + 42 + 46;
-    const btnW = Math.round(measure("sb", "Link in bio", 26) + 72);
+    const btnW = Math.round(measure("sb", clean(raw.cta || "Save this checklist"), 26) + 72);
     const inner = slideChrome(accent, { counter: `${total}/${total}` }) +
       headline(lines, M, hY, fsize, lh, accent) +
-      tp("md", "Free website + SEO audit — 24-hour turnaround.", M, afterH, 30, BODY) +
-      tp("md", "No lock-in. No obligation.", M, afterH + 42, 30, BODY) +
+      tp("md", "Choose one step to put into practice.", M, afterH, 30, BODY) +
+      tp("md", "Keep this checklist for your next review.", M, afterH + 42, 30, BODY) +
       `<rect x="${M}" y="${btnY}" width="${btnW}" height="72" rx="36" fill="${accent}"/>` +
-      tp("sb", "Link in bio", M + 36, btnY + 46, 26, "#FFFFFF") +
+      tp("sb", clean(raw.cta || "Save this checklist"), M + 36, btnY + 46, 26, "#FFFFFF") +
       tp("sb", "techgeekstudio.com", M, 992, 25, INK);
     paths.push(await writeSlide(inner, accent, file(total)));
   }
@@ -659,7 +706,7 @@ if (require.main === module) {
   renderPost(
     {
       category: category || "Local SEO",
-      headline: headline || "90% of Buyers Check Google Before They Call",
+      headline: headline || "Make Your Google Profile Easier to Choose",
       subtext: subtext || "Is your business the one they find first?",
       points: pts ? pts.split("|") : undefined,
     },
@@ -667,3 +714,4 @@ if (require.main === module) {
     theme !== undefined && theme !== "" ? Number(theme) : undefined
   ).then((p) => console.log("rendered:", p));
 }
+

@@ -27,7 +27,7 @@ function localFile() {
 }
 
 /** Load the history array from the server (empty on any problem). */
-function load() {
+function load({ strict = false } = {}) {
   // SERVER MODE: read straight off disk. This host has no python3, so the
   // paramiko path below can't run there.
   const lf = localFile();
@@ -35,21 +35,25 @@ function load() {
     try {
       if (!fs.existsSync(lf)) return [];
       const j = JSON.parse(fs.readFileSync(lf, "utf8") || "[]");
-      return Array.isArray(j) ? j : [];
+      if (!Array.isArray(j)) throw new Error("history is not an array");
+      return j;
     } catch (e) {
-      console.warn("[history] local load failed — continuing without dedup:", e.message);
+      if (strict) throw new Error("Posting history is unreadable; refusing to publish without duplicate protection.");
+      console.warn("[history] local load unavailable");
       return [];
     }
   }
 
-  if (!sftpReady()) return [];
+  if (!sftpReady()) { if (strict) throw new Error("Configure LOCAL_SOCIAL_DIR or SFTP history storage before publishing."); return []; }
   try {
     const out = execFileSync(PY, [STORE, "get", FILE], { encoding: "utf8" });
     if (!out.trim()) return [];
     const j = JSON.parse(out);
-    return Array.isArray(j) ? j : [];
+    if (!Array.isArray(j)) throw new Error("history is not an array");
+    return j;
   } catch (e) {
-    console.warn("[history] load failed — continuing without dedup:", e.message);
+    if (strict) throw new Error("Posting history is unavailable; refusing to publish without duplicate protection.");
+    console.warn("[history] remote load unavailable");
     return [];
   }
 }
@@ -60,21 +64,28 @@ function save(list) {
   if (lf) {
     try {
       fs.mkdirSync(path.dirname(lf), { recursive: true });
-      fs.writeFileSync(lf, JSON.stringify(list.slice(-MAX), null, 1));
+      const tmp = lf + "." + process.pid + ".tmp";
+      fs.writeFileSync(tmp, JSON.stringify(list.slice(-MAX), null, 1));
+      fs.renameSync(tmp, lf);
+      return true;
     } catch (e) {
-      console.warn("[history] local save failed:", e.message);
+      console.warn("[history] local save failed");
+      return false;
     }
     return;
   }
 
-  if (!sftpReady()) return;
+  if (!sftpReady()) return false;
   try {
     const json = JSON.stringify(list.slice(-MAX), null, 1);
     const tmp = path.join(os.tmpdir(), "tgs-social-history.json");
     fs.writeFileSync(tmp, json);
     execFileSync(PY, [STORE, "put", FILE], { input: fs.readFileSync(tmp) });
+    fs.unlinkSync(tmp);
+    return true;
   } catch (e) {
-    console.warn("[history] save failed:", e.message);
+    console.warn("[history] save failed");
+    return false;
   }
 }
 
@@ -138,7 +149,7 @@ function pillarPerformance(list) {
       // whichever pillar happened to be scheduled that day. Entries with no
       // `source` predate this field and are kept — they cannot open the gate on
       // their own, since it also requires real total engagement.
-      && e.source !== "bank",
+      && !["bank", "calendar"].includes(e.source),
   );
   const totalScore = scored.reduce((s, e) => s + e.metrics.score, 0);
 
@@ -180,3 +191,4 @@ module.exports = {
   pillarPerformance, topPerformers,
   MIN_SCORED_POSTS, MIN_PER_PILLAR, MIN_TOTAL_SCORE,
 };
+

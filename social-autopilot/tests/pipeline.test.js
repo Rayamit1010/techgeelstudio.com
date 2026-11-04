@@ -1,0 +1,50 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const { run } = require("../index");
+const { fallbackTopic } = require("../content-quality");
+function fixture() {
+  const hist = [], calls = [];
+  const deps = {
+    history: { load: () => hist, save: () => true, pillarPerformance: () => ({ reason: "thin evidence", confident: false }), recentHeadlines: () => [] },
+    collectContext: async () => ({ date: "2026-11-04", timezone: "Asia/Kolkata", trends: [], events: [], feeds: [] }),
+    pillarForToday: () => ({ key: "authority" }), dayNumber: () => 1,
+    getTodayTopic: async () => fallbackTopic(), renderPost: async (topic, file) => { calls.push("cover"); fs.writeFileSync(file, "cover"); },
+    renderCarousel: async () => [], renderReelScenes: async () => ["scene1", "scene2"],
+    video: { buildReel: async (scenes, file) => fs.writeFileSync(file, "video"), reelDuration: () => 40 },
+    postLinkedIn: async file => { assert.ok(fs.existsSync(file)); calls.push("linkedin"); return "li1"; },
+    postYouTube: async file => { assert.ok(fs.existsSync(file)); calls.push("youtube"); return "yt1"; },
+    dashboard: { record: async () => {} },
+  };
+  return { deps, hist, calls };
+}
+test("LinkedIn and YouTube run independently of Meta and use existing local media", async () => {
+  const f = fixture();
+  const r = await run({ env: { LINKEDIN_TOKEN: "li", LINKEDIN_ORG_ID: "123", YOUTUBE_ENABLED: "1" }, now: new Date("2026-11-04T05:30:00Z"), deps: f.deps });
+  assert.equal(r.linkedinId, "li1"); assert.equal(r.youtubeId, "yt1"); assert.equal(f.hist.length, 1);
+  assert.deepEqual(f.calls, ["cover", "linkedin", "youtube"]);
+  await run({ env: { LINKEDIN_TOKEN: "li", LINKEDIN_ORG_ID: "123", YOUTUBE_ENABLED: "1" }, now: new Date("2026-11-04T05:30:00Z"), deps: f.deps });
+  assert.equal(f.calls.length, 3);
+});
+test("dry-run renders a preview without account lookup, hosting, uploading or history mutation", async t => {
+  const f = fixture(); let writes = 0;
+  f.deps.history.save = () => { writes++; return true; };
+  const output = await run({ env: { DRY_RUN: "1", YOUTUBE_ENABLED: "1" }, now: new Date("2026-11-04T05:30:00Z"), deps: f.deps });
+  t.after(() => fs.rmSync(require("node:path").dirname(output.media.image), { recursive: true, force: true }));
+  assert.equal(writes, 0); assert.equal(f.hist.length, 0); assert.deepEqual(f.calls, ["cover"]);
+});
+
+test("Meta setup failure cannot suppress an independently configured YouTube upload", async () => {
+  const f = fixture();
+  f.deps.resolveTargets = async () => { throw new Error("Meta unavailable"); };
+  await assert.rejects(run({ env: { FB_TOKEN: "meta", YOUTUBE_ENABLED: "1" }, now: new Date("2026-11-04T05:30:00Z"), deps: f.deps }), /Some platforms/);
+  assert.equal(f.hist[0].youtubeId, "yt1");
+  assert.equal(f.hist[0].platformResults.facebook.status, "failed");
+});
+
+test("legacy records never have their old content silently replaced when adding a platform", async () => {
+  const f = fixture();
+  f.hist.push({ date: "2026-11-04", fbId: "old-post", headline: "The original post" });
+  await assert.rejects(run({ env: { LINKEDIN_TOKEN: "li", LINKEDIN_ORG_ID: "123" }, now: new Date("2026-11-04T05:30:00Z"), deps: f.deps }), /Legacy record/);
+  assert.equal(f.hist[0].headline, "The original post"); assert.deepEqual(f.calls, []);
+});
