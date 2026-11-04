@@ -141,7 +141,10 @@ class MailAccountService
     }
     private function assertFolder(string $folder): void { if ($folder === '' || strlen($folder) > 200 || preg_match('/[\r\n{}]/', $folder)) throw new RuntimeException('Invalid mailbox folder.'); }
     private function overview(int $uid, object $o): array { return ['uid'=>$uid,'message_id'=>$o->message_id??null,'subject'=>$this->decodeHeader($o->subject??''),'from'=>$this->decodeHeader($o->from??''),'to'=>$this->decodeHeader($o->to??''),'date'=>$o->date??null,'seen'=>!empty($o->seen),'flagged'=>!empty($o->flagged),'answered'=>!empty($o->answered),'size'=>(int)($o->size??0)]; }
-    private function headers(mixed $stream, int $uid): array { $h=@imap_headerinfo($stream,$uid,FT_UID); return $h ? ['subject'=>$this->decodeHeader($h->subject??''),'from'=>$this->decodeHeader($h->fromaddress??''),'to'=>$this->decodeHeader($h->toaddress??''),'reply_to'=>$this->decodeHeader($h->reply_toaddress??''),'cc'=>$this->decodeHeader($h->ccaddress??'')] : []; }
+    private function headers(mixed $stream, int $uid): array
+    {
+        return (new MailHeaderReader())->read($uid, fn (int $messageUid, int $flags) => @imap_fetchheader($stream, $messageUid, $flags));
+    }
     private function decodeFolder(string $folder): string { return function_exists('imap_utf7_decode') ? imap_utf7_decode($folder) : $folder; }
     private function folderLabel(string $folder): string
     {
