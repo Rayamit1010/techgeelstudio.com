@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Client;
 use App\Models\MailAccount;
 use App\Models\User;
 use App\Services\MailAccountService;
@@ -61,12 +62,16 @@ class MailAccountConnectionTest extends TestCase
         $this->postJson("/api/dashboard/mail/accounts/{$account->id}/test")->assertUnauthorized();
     }
 
-    public function test_non_admin_cannot_probe_mailbox_connections(): void
+    public function test_client_portal_token_cannot_probe_mailbox_connections(): void
     {
-        Sanctum::actingAs(User::factory()->create(['role' => 'viewer']));
+        $client = Client::create([
+            'name' => 'Portal client', 'email' => 'client@example.com',
+            'company' => 'Example Co', 'password' => 'test-only-password', 'status' => 'active',
+        ]);
+        $token = $client->createToken('portal-test', ['client'])->plainTextToken;
         $account = MailAccount::create(['name' => 'Support', 'address' => 'support@example.com', 'provider' => 'custom']);
         $this->mock(MailAccountService::class, fn (MockInterface $mock) => $mock->shouldNotReceive('test'));
 
-        $this->postJson("/api/dashboard/mail/accounts/{$account->id}/test")->assertForbidden();
+        $this->withToken($token)->postJson("/api/dashboard/mail/accounts/{$account->id}/test")->assertForbidden();
     }
 }
