@@ -1,4 +1,8 @@
-# Social Autopilot — daily FB + Instagram posts
+# Social Autopilot
+
+The proposed multi-platform editorial upgrade, activation settings and offline
+preview workflow are documented in [ENHANCEMENTS.md](ENHANCEMENTS.md).
+
 
 Every day at **11:00 AM IST** the social autopilot runs from Hostinger cron,
 with the GitHub Action as a guarded recovery fallback:
@@ -115,3 +119,4 @@ token exists, so do one manual `workflow_dispatch` run to confirm on activation.
 - `upload_image.py` — SFTP upload via paramiko (Node's ssh2 client hangs on
   Hostinger's SSH; the CI workflow `pip install`s paramiko automatically)
 - `index.js` — daily orchestrator
+

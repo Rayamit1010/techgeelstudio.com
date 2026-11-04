@@ -27,3 +27,22 @@ test('learning remains unconfident without enough evidence', () => {
   assert.equal(result.confident, false);
 });
 
+test('calendar fallbacks cannot create a false learning signal for the assigned pillar', () => {
+  const result = pillarPerformance(Array.from({ length: 20 }, (_, i) => ({
+    pillar: i % 2 ? 'Authority' : 'Educational', source: 'calendar', metrics: { score: 50 },
+  })));
+  assert.equal(result.confident, false);
+});
+
+test('strict history reads stop on corruption before duplicate protection can be lost', t => {
+  const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tgs-history-'));
+  const previous = process.env.LOCAL_SOCIAL_DIR;
+  process.env.LOCAL_SOCIAL_DIR = dir;
+  t.after(() => { if (previous === undefined) delete process.env.LOCAL_SOCIAL_DIR; else process.env.LOCAL_SOCIAL_DIR = previous; fs.rmSync(dir, { recursive: true, force: true }); });
+  fs.writeFileSync(path.join(dir, 'history.json'), '{broken');
+  assert.throws(() => require('../history').load({ strict: true }), /refusing to publish/);
+  assert.equal(fs.readFileSync(path.join(dir, 'history.json'), 'utf8'), '{broken');
+});
+
+

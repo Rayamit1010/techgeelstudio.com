@@ -21,7 +21,7 @@ const path = require("path");
 const FFMPEG = process.env.FFMPEG_BIN || require("ffmpeg-static");
 
 const OUT_W = 1080, OUT_H = 1920;
-const SECONDS_PER_SLIDE = 3;      // readable beat; total Reel is 15 seconds
+const SECONDS_PER_SLIDE = 8;      // five readable scenes produce a 40-second Reel
 const FPS = 30;
 const BG = "white";               // matches the light creative; no black bars
 
@@ -50,7 +50,7 @@ function buildReel(slidePaths, outPath, options = {}) {
     const args = ["-filter_threads", "1", "-filter_complex_threads", "1"];
     for (const p of slidePaths) {
       // -loop 1 turns a still into a stream we can give a duration.
-      args.push("-loop", "1", "-t", String(SECONDS_PER_SLIDE), "-i", p);
+      args.push("-framerate", String(FPS), "-loop", "1", "-t", String(SECONDS_PER_SLIDE), "-i", p);
     }
 
     if (options.audioPath && !fs.existsSync(options.audioPath)) {
@@ -58,12 +58,13 @@ function buildReel(slidePaths, outPath, options = {}) {
     }
 
     const audioIndex = slidePaths.length;
+    const duration = reelDuration(slidePaths.length);
     if (options.audioPath) {
-      args.push("-i", options.audioPath);
+      args.push("-stream_loop", "-1", "-i", options.audioPath);
     } else {
       args.push(
         "-f", "lavfi", "-i",
-        "aevalsrc=0.015*sin(2*PI*220*t)*(0.55+0.45*sin(2*PI*0.5*t))+0.008*sin(2*PI*330*t):s=44100:d=15"
+        `aevalsrc=0.015*sin(2*PI*220*t)*(0.55+0.45*sin(2*PI*0.5*t))+0.008*sin(2*PI*330*t):s=44100:d=${duration}`
       );
     }
 
@@ -131,3 +132,4 @@ function reelDuration(slideCount) {
 }
 
 module.exports = { buildReel, reelDuration, OUT_W, OUT_H, SECONDS_PER_SLIDE };
+
