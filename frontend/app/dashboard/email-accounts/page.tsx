@@ -17,6 +17,17 @@ type Agent = {
   next_run_in: string;
 };
 
+async function fetchMailAccountStatus(backend: string, token: string) {
+  return Promise.allSettled([(async () => {
+    const response = await fetch(`${backend}/api/dashboard/agents/email_accounts`, {
+      headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
+    });
+    const payload = await response.json();
+    if (!response.ok) throw new Error(payload.message || "Email Accounts Agent could not load.");
+    return payload.data as Agent;
+  })(), dashboardMail.accounts(token).then((payload) => payload.accounts || [])]);
+}
+
 export default function EmailAccountsAgentPage() {
   const { token } = useAuth() as { token: string | null };
   const backend = process.env.NEXT_PUBLIC_BACKEND_URL || "";
@@ -30,17 +41,7 @@ export default function EmailAccountsAgentPage() {
   const [testingMailbox, setTestingMailbox] = useState<number | null>(null);
   const [testingAll, setTestingAll] = useState(false);
 
-  const load = useCallback(async () => {
-    if (!token) return "";
-    setLoading(true);
-    const [agentResult, accountsResult] = await Promise.allSettled([(async () => {
-      const response = await fetch(`${backend}/api/dashboard/agents/email_accounts`, {
-        headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
-      });
-      const payload = await response.json();
-      if (!response.ok) throw new Error(payload.message || "Email Accounts Agent could not load.");
-      return payload.data as Agent;
-    })(), dashboardMail.accounts(token).then((payload) => payload.accounts || [])]);
+  const applyStatus = useCallback(([agentResult, accountsResult]: Awaited<ReturnType<typeof fetchMailAccountStatus>>) => {
     const errors: string[] = [];
     if (agentResult.status === "fulfilled") {
       setAgent(agentResult.value);
@@ -58,9 +59,22 @@ export default function EmailAccountsAgentPage() {
     setError(refreshError);
     setLoading(false);
     return refreshError;
-  }, [backend, token]);
+  }, []);
 
-  useEffect(() => { void load(); }, [load]);
+  const load = useCallback(async () => {
+    if (!token) return "";
+    setLoading(true);
+    return applyStatus(await fetchMailAccountStatus(backend, token));
+  }, [backend, token, applyStatus]);
+
+  useEffect(() => {
+    if (!token) return;
+    let active = true;
+    void fetchMailAccountStatus(backend, token).then((status) => {
+      if (active) applyStatus(status);
+    });
+    return () => { active = false; };
+  }, [backend, token, applyStatus]);
 
   const saveMailbox = async (event: FormEvent) => {
     event.preventDefault(); if (!token) return; setSavingMailbox(true); setError("");

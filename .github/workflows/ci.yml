@@ -89,7 +89,7 @@ jobs:
           lib/business-terms.ts lib/content-text.ts lib/faq-data.ts
           app/dashboard/automation/page.tsx app/dashboard/leads/page.tsx
           app/dashboard/leads/[id]/LeadDetailClient.tsx lib/lead-route.ts
-          scripts/mailbox-connection.test.mjs
+          app/dashboard/email-accounts/page.tsx scripts/mailbox-connection.test.mjs
 
       - name: Build (static export)
         run: npm run build
