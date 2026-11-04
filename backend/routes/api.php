@@ -165,6 +165,7 @@ Route::middleware(['auth:sanctum', \App\Http\Middleware\EnsureAdmin::class, \App
     Route::prefix('dashboard/mail/accounts')->group(function () {
         Route::get('/',             [\App\Http\Controllers\Api\MailAccountController::class, 'index']);
         Route::post('/',            [\App\Http\Controllers\Api\MailAccountController::class, 'store']);
+        Route::post('/test-all',    [\App\Http\Controllers\Api\MailController::class, 'testAll']);
         Route::get('/{account}',    [\App\Http\Controllers\Api\MailAccountController::class, 'show']);
         Route::put('/{account}',    [\App\Http\Controllers\Api\MailAccountController::class, 'update']);
         Route::delete('/{account}', [\App\Http\Controllers\Api\MailAccountController::class, 'destroy']);

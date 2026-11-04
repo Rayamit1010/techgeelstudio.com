@@ -68,6 +68,24 @@ class Release:
                         self.sftp.stat(self.release_lock)
                     except OSError:
                         raise error
+                # A cancelled GitHub runner cannot execute the normal cleanup
+                # path, leaving the lock behind indefinitely. Deployments have
+                # a 30-minute job timeout, so a lock older than one hour is
+                # necessarily orphaned and can be recovered safely.
+                try:
+                    age = time.time() - self.sftp.stat(self.release_lock).st_mtime
+                    if age > 3600:
+                        try:
+                            self.sftp.remove(self.release_lock + '/owner')
+                        except OSError:
+                            pass
+                        try:
+                            self.sftp.rmdir(self.release_lock)
+                        except OSError:
+                            pass
+                        continue
+                except OSError:
+                    pass
                 if time.monotonic() >= deadline:
                     raise RuntimeError('Another production release is active; refusing overlapping uploads')
                 time.sleep(5)
