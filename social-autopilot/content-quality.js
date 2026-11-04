@@ -14,7 +14,10 @@ function qualityIssues(topic) {
 }
 function calendarIssues(topic, context) {
   const text = [topic.headline, topic.hook, topic.facebook, topic.instagram, topic.caption].filter(Boolean).join(" ").toLowerCase();
-  const mentioned = context.events.filter(event => text.includes(event.name.toLowerCase()));
+  const knownNames = new Set([...require("./editorial-calendar.json").map(e => e.name), ...context.events.map(e => e.name)]);
+  // Detect mentions using the whole registry, not only the 14-day research
+  // window. Otherwise "Christmas is today" would pass in November.
+  const mentioned = [...knownNames].filter(name => text.includes(name.toLowerCase()));
   if (!topic.event_name && !topic.event_date) return mentioned.length ? ["calendar mention needs verified event metadata"] : [];
   const event = context.events.find(e => e.name === topic.event_name && e.date === topic.event_date);
   if (!event) return ["event date is not in the verified calendar"];

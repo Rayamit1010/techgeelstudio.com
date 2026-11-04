@@ -19,6 +19,8 @@ test("only valid source-backed dates enter the calendar", () => {
 test("calendar grounding rejects invented dates and premature celebration", () => {
   const context = { events: [{ name: "Diwali", date: "2026-11-08", daysAway: 4 }] };
   assert.ok(calendarIssues({ headline: "Diwali is today" }, context).length);
+  assert.ok(calendarIssues({ headline: "Christmas is today", event_name: null, event_date: null }, context).length);
+  assert.ok(calendarIssues({ headline: "Happy Republic Day", event_name: null, event_date: null }, context).length);
   assert.ok(calendarIssues({ headline: "Diwali is today", event_name: "Diwali", event_date: "2026-11-08" }, context).length);
   assert.ok(calendarIssues({ headline: "Prepare for Diwali", event_name: "Diwali", event_date: "2026-11-04" }, context).length);
   assert.deepEqual(calendarIssues({ headline: "Prepare for Diwali", event_name: "Diwali", event_date: "2026-11-08" }, context), []);

@@ -7,7 +7,7 @@ const os = require("os");
 const path = require("path");
 const { localDate, collectContext } = require("./editorial");
 const { platformCaptions, qualityIssues } = require("./content-quality");
-const { IDS, configuredPlatforms, pendingPlatforms, publishPending, postX, postYouTube, PublishError } = require("./platform-adapters");
+const { IDS, configuredPlatforms, pendingPlatforms, publishPending, postX, postYouTube, PublishError, SkipPlatform } = require("./platform-adapters");
 function runtime() {
   return {
     history: require("./history"), ...require("./topics"), ...require("./render"),
@@ -31,7 +31,7 @@ async function run({ env = process.env, now = new Date(), deps = runtime() } = {
   if (!dry && !platforms.length) throw new Error("No publishing platforms configured.");
   const pending = pendingPlatforms(record, platforms);
   if (!dry && !pending.length) {
-    if (platforms.every(p => record?.[IDS[p]])) { log("Already recorded on every configured platform; skipped."); return record; }
+    if (platforms.every(p => record?.[IDS[p]] || record?.platformResults?.[p]?.status === "skipped")) { log("Already completed or explicitly skipped every configured platform."); return record; }
     throw new Error("Unconfirmed publishing attempt: reconcile platform history before retry.");
   }
   if (!dry && record && !record.topicPayload && Object.values(IDS).some(key => record[key])) {
@@ -116,12 +116,14 @@ async function run({ env = process.env, now = new Date(), deps = runtime() } = {
       facebook: () => metaCall(() => hosting.slides.length
         ? deps.postFacebookAlbum(targets, hosting.slides, topic.captions.facebook, topic.captions.facebookComment)
         : deps.postFacebook(targets, hosting.image, topic.captions.facebook, topic.captions.facebookComment)),
-      instagram: () => metaCall(() => {
-        if (!targets?.igUserId) throw new Error("No linked Instagram account");
+      instagram: () => {
+        if (targets && !targets.igUserId) throw new SkipPlatform("No Instagram account linked to the resolved Facebook page");
+        return metaCall(() => {
         return hosting.reel ? deps.postInstagramReel(targets, hosting.reel, topic.captions.instagram, hosting.cover)
           : hosting.slides.length ? deps.postInstagramCarousel(targets, hosting.slides, topic.captions.instagram)
             : deps.postInstagram(targets, hosting.image, topic.captions.instagram);
-      }),
+        });
+      },
       threads: () => metaCall(() => deps.postThreads(hosting.image, topic.captions.threads)),
       linkedin: async () => { try { return await deps.postLinkedIn(image, topic.captions.linkedin); } catch { throw new PublishError("LinkedIn request failed; reconcile before retry", true); } },
       twitter: () => (deps.postX || postX)(topic.captions.twitter, { env }),
@@ -139,7 +141,7 @@ async function run({ env = process.env, now = new Date(), deps = runtime() } = {
         mediaType: record.format, creativeVersion: record.creativeVersion, durationSeconds: record.durationSeconds, slides: hosting?.slides || null });
     } catch { log("Dashboard mirror unavailable; publishing record is preserved."); }
     log(summary(record, platforms));
-    if (platforms.some(p => !record[IDS[p]])) throw new Error("Some platforms remain failed or unconfirmed; see per-platform history.");
+    if (platforms.some(p => !record[IDS[p]] && record.platformResults?.[p]?.status !== "skipped")) throw new Error("Some platforms remain failed or unconfirmed; see per-platform history.");
     return record;
   } finally {
     if (!dry) fs.rmSync(dir, { recursive: true, force: true });

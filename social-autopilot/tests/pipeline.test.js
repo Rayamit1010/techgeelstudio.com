@@ -48,3 +48,17 @@ test("legacy records never have their old content silently replaced when adding 
   await assert.rejects(run({ env: { LINKEDIN_TOKEN: "li", LINKEDIN_ORG_ID: "123" }, now: new Date("2026-11-04T05:30:00Z"), deps: f.deps }), /Legacy record/);
   assert.equal(f.hist[0].headline, "The original post"); assert.deepEqual(f.calls, []);
 });
+
+test("an unlinked Instagram account is skipped without an upload or reconciliation hold", async () => {
+  const f = fixture(); let uploads = 0;
+  f.deps.resolveTargets = async () => ({ pageId: "page1", pageToken: "token", igUserId: null });
+  f.deps.uploadImage = async () => "https://example.org/cover.jpg";
+  f.deps.postFacebook = async () => "fb1";
+  f.deps.postInstagram = async () => { uploads++; throw new Error("must not upload"); };
+  const env = { FB_TOKEN: "meta" }, now = new Date("2026-11-04T05:30:00Z");
+  const record = await run({ env, now, deps: f.deps });
+  assert.equal(record.fbId, "fb1"); assert.equal(record.platformResults.instagram.status, "skipped");
+  assert.equal(uploads, 0);
+  await run({ env, now, deps: f.deps });
+  assert.equal(uploads, 0);
+});

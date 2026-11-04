@@ -12,8 +12,9 @@ function configuredPlatforms(env = process.env) {
 }
 function published(record, platform) { return Boolean(record?.[IDS[platform]]); }
 function pendingPlatforms(record, platforms) {
-  return platforms.filter(p => !published(record, p) && !["publishing", "unknown"].includes(record?.platformResults?.[p]?.status));
+  return platforms.filter(p => !published(record, p) && !["publishing", "unknown", "skipped"].includes(record?.platformResults?.[p]?.status));
 }
+class SkipPlatform extends Error { constructor(message) { super(message); this.skipped = true; } }
 class PublishError extends Error {
   constructor(message, uncertain = false) { super(message); this.uncertain = uncertain; }
 }
@@ -79,10 +80,10 @@ async function publishPending(record, platforms, adapters, persist = async () =>
       record.platformResults[platform] = { status: "posted", externalId: id };
     } catch (error) {
       // Adapter wrappers intentionally provide redacted errors; never persist tokens.
-      record.platformResults[platform] = { status: error.uncertain ? "unknown" : "failed", error: String(error.message).slice(0, 180) };
+      record.platformResults[platform] = { status: error.skipped ? "skipped" : error.uncertain ? "unknown" : "failed", error: String(error.message).slice(0, 180) };
     }
     await persist(record);
   }
   return record;
 }
-module.exports = { IDS, configuredPlatforms, pendingPlatforms, published, PublishError, postX, postYouTube, publishPending };
+module.exports = { IDS, configuredPlatforms, pendingPlatforms, published, PublishError, SkipPlatform, postX, postYouTube, publishPending };
