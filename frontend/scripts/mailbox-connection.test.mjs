@@ -48,7 +48,7 @@ async function mount({ succeeds = false, refreshFailure, waitForRefresh, rejecti
       calls.push({ url, options });
       if (url.endsWith('/agents/email_accounts')) {
         agentReads++;
-        if (agentReads > 1 && refreshFailure === 'agent') return json({ message: 'Agent refresh failed.' }, 500);
+        if (agentReads === 2 && refreshFailure === 'agent') return json({ message: 'Agent refresh failed.' }, 500);
         return json({ data: { enabled: true, autonomy: '1', capabilities: [] } });
       }
       if (url.endsWith('/accounts/7/test')) {
@@ -62,7 +62,7 @@ async function mount({ succeeds = false, refreshFailure, waitForRefresh, rejecti
       accountReads++;
       if (accountReads > 1) {
         if (waitForRefresh) await waitForRefresh;
-        if (refreshFailure === 'accounts') return json({ message: 'Account refresh failed.' }, 500);
+        if (accountReads === 2 && refreshFailure === 'accounts') return json({ message: 'Account refresh failed.' }, 500);
       }
       return json({ accounts: [{ id: 7, name: 'Support', address: 'support@example.com', status }] });
     },
@@ -95,6 +95,7 @@ async function mount({ succeeds = false, refreshFailure, waitForRefresh, rejecti
     const tree = nodes(Page());
     return {
       button: tree.find((node) => node.type === 'button' && /Test connection|Testing…/.test(text(node))),
+      refreshButton: tree.find((node) => node.type === 'button' && text(node) === 'Refresh status'),
       row: text(tree.find((node) => node.props?.className === 'mail-agent-mailbox')),
       error: text(tree.find((node) => node.props?.role === 'alert')),
     };
@@ -131,10 +132,14 @@ for (const refreshFailure of ['agent', 'accounts']) {
     const page = await mount({ refreshFailure });
     page.view().button.props.onClick();
     await flush();
-    assert.equal(page.view().error, 'Mailbox test failed: IMAP authentication failed.');
+    assert.equal(page.view().error, `Mailbox test failed: IMAP authentication failed. ${refreshFailure === 'agent' ? 'Agent' : 'Account'} refresh failed.`);
     assert.equal(page.view().button.props.disabled, false);
     assert.equal(page.alerts.length, 0);
-    assert.equal(page.accountReads(), refreshFailure === 'agent' ? 1 : 2);
+    assert.equal(page.accountReads(), 2, 'Agent failure must not prevent the accounts refresh');
+    assert.match(page.view().row, refreshFailure === 'agent'
+      ? /support@example.com · error/
+      : /support@example.com · Status unavailable — refresh required/);
+    assert.doesNotMatch(page.view().row, /· ready/);
   });
 }
 
@@ -157,4 +162,34 @@ test('a successful test still refreshes the row and shows the folder count', asy
   assert.equal(page.view().error, '');
   assert.equal(page.view().button.props.disabled, false);
   assert.deepEqual(page.alerts, ['IMAP connection verified. 3 folders available.']);
+});
+
+for (const refreshFailure of ['agent', 'accounts']) {
+  test(`a successful connection test retains a failed ${refreshFailure} refresh warning`, async () => {
+    const page = await mount({ succeeds: true, refreshFailure });
+    page.view().button.props.onClick();
+    await flush();
+    assert.equal(page.accountReads(), 2);
+    assert.equal(page.view().error, `${refreshFailure === 'agent' ? 'Agent' : 'Account'} refresh failed.`);
+    assert.equal(page.view().button.props.disabled, false);
+    assert.equal(page.alerts.length, 0, 'Do not show an unqualified success alert after refresh failure');
+    assert.match(page.view().row, refreshFailure === 'agent'
+      ? /support@example.com · ready/
+      : /support@example.com · Status unavailable — refresh required/);
+    assert.doesNotMatch(page.view().row, /· error/);
+  });
+}
+
+test('manual refresh replaces unavailable status with the persisted status after recovery', async () => {
+  const page = await mount({ refreshFailure: 'accounts' });
+  page.view().button.props.onClick();
+  await flush();
+  assert.match(page.view().row, /Status unavailable — refresh required/);
+  page.view().refreshButton.props.onClick();
+  await flush();
+  assert.equal(page.accountReads(), 3);
+  assert.match(page.view().row, /support@example.com · error/);
+  assert.doesNotMatch(page.view().row, /Status unavailable/);
+  assert.equal(page.view().error, '');
+  assert.equal(page.calls.filter(({ url }) => url.endsWith('/accounts/7/test')).length, 1);
 });
