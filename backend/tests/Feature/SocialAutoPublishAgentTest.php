@@ -24,8 +24,7 @@ class SocialAutoPublishAgentTest extends TestCase
         parent::setUp();
 
         Http::preventStrayRequests();
-        AgentRun::create([
-            'agent_key' => 'social_auto_publish',
+        AgentRun::updateOrCreate(['agent_key' => 'social_auto_publish'], [
             'name' => 'Social copy drafts',
             'enabled' => true,
             'schedule' => 'daily',
