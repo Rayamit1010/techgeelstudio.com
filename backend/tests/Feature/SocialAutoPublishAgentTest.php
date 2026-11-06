@@ -32,7 +32,7 @@ class SocialAutoPublishAgentTest extends TestCase
         ]);
     }
 
-    private function post(string $slug): Blog
+    private function createBlog(string $slug): Blog
     {
         return Blog::create([
             'slug' => $slug,
@@ -46,7 +46,7 @@ class SocialAutoPublishAgentTest extends TestCase
 
     public function test_provider_failure_is_actionable_without_copying_raw_errors_into_alerts(): void
     {
-        $post = $this->post('provider-outage');
+        $post = $this->createBlog('provider-outage');
         $this->mock(AiProviderService::class, function (MockInterface $mock): void {
             $mock->shouldReceive('chatJson')->once()->andThrow(new \RuntimeException(
                 'All AI providers failed or are paused - provider: invalid API key SECRET_RESPONSE_VALUE'
@@ -70,7 +70,7 @@ class SocialAutoPublishAgentTest extends TestCase
 
     public function test_missing_provider_configuration_has_the_same_safe_diagnostic(): void
     {
-        $this->post('missing-provider');
+        $this->createBlog('missing-provider');
         $this->mock(AiProviderService::class, function (MockInterface $mock): void {
             $mock->shouldReceive('chatJson')->once()->andThrow(new \RuntimeException(
                 'No AI provider has an API key configured.'
@@ -85,8 +85,8 @@ class SocialAutoPublishAgentTest extends TestCase
 
     public function test_mixed_results_keep_the_event_pending_and_retry_only_the_failed_blog(): void
     {
-        $ready = $this->post('draft-ready');
-        $retry = $this->post('draft-retry');
+        $ready = $this->createBlog('draft-ready');
+        $retry = $this->createBlog('draft-retry');
         AgentTask::create([
             'department' => 'marketing',
             'assigned_agent' => 'social_auto_publish',
@@ -115,6 +115,7 @@ class SocialAutoPublishAgentTest extends TestCase
         $this->assertStringContainsString('application_error=1', AgentTask::first()->error);
         $this->assertStringNotContainsString('SECRET_APPLICATION_DETAIL', AgentTask::first()->error);
         $this->assertSame(AgentTask::RETRYING, AgentTask::first()->status);
+        $this->assertSame(1, (int) AgentTask::first()->retry_count, 'one failed sweep consumes one retry, not all three');
         $savedDrafts = $ready->fresh()->schema_markup['_social_drafts'];
         $this->assertSame('draft', $ready->fresh()->schema_markup['_social_metadata']['approval_status']);
         $this->assertTrue($retry->fresh()->schema_markup['_needs_social']);
@@ -139,7 +140,7 @@ class SocialAutoPublishAgentTest extends TestCase
 
     public function test_database_failures_are_not_mislabelled_as_provider_outages(): void
     {
-        $post = $this->post('database-error');
+        $post = $this->createBlog('database-error');
         $this->mock(AiProviderService::class, function (MockInterface $mock): void {
             $mock->shouldReceive('chatJson')->once()->andThrow(new QueryException(
                 'sqlite', 'update blogs set schema_markup = ?', ['private binding'], new \RuntimeException('database unavailable')
@@ -153,5 +154,30 @@ class SocialAutoPublishAgentTest extends TestCase
         $this->assertSame([$post->id], $result->metrics['failed_blog_ids']);
         $this->assertStringNotContainsString('private binding', $result->summary);
         $this->assertTrue($post->fresh()->schema_markup['_needs_social']);
+    }
+
+    public function test_task_backoff_does_not_block_new_work_and_due_retries_can_be_claimed(): void
+    {
+        $waiting = AgentTask::create([
+            'department' => 'marketing',
+            'assigned_agent' => 'social_auto_publish',
+            'objective' => 'Wait for the existing backoff',
+            'status' => AgentTask::RETRYING,
+            'deadline' => now()->addMinutes(5),
+        ]);
+        $fresh = AgentTask::create([
+            'department' => 'marketing',
+            'assigned_agent' => 'social_auto_publish',
+            'objective' => 'New work can proceed',
+            'status' => AgentTask::PENDING,
+        ]);
+
+        $engine = new TaskEngine();
+        $this->assertSame($fresh->id, $engine->claim('social_auto_publish')->id);
+        $this->assertNull($engine->claim('social_auto_publish'));
+        $this->assertSame(AgentTask::RETRYING, $waiting->fresh()->status);
+
+        $this->travel(6)->minutes();
+        $this->assertSame($waiting->id, $engine->claim('social_auto_publish')->id);
     }
 }
