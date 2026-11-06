@@ -60,6 +60,8 @@ class SocialAutoPublishAgent extends BaseAgent
 
         $ai        = app(AiProviderService::class);
         $generated = $failed = 0;
+        $failureReasons = [];
+        $failedBlogIds = [];
 
         foreach ($posts as $post) {
             try {
@@ -91,15 +93,56 @@ class SocialAutoPublishAgent extends BaseAgent
                 $generated++;
 
             } catch (\Throwable $e) {
-                $this->warning("Social copy failed #{$post->id}: " . $e->getMessage());
+                // Summaries flow into task escalation and email alerts. Keep
+                // provider response bodies/credentials out of those summaries,
+                // while preserving enough information to triage the failure.
+                $reason = $this->failureReason($e);
+                $failureReasons[$reason] = ($failureReasons[$reason] ?? 0) + 1;
+                $failedBlogIds[] = $post->id;
+                $this->warning("Social copy failed #{$post->id}: " . $e->getMessage(), [
+                    'blog_id' => $post->id,
+                    'failure_reason' => $reason,
+                    'exception' => get_class($e),
+                ]);
                 $failed++;
             }
         }
 
         $summary = "Generated social copy for {$generated} post(s)" . ($failed ? ", {$failed} failed" : '');
-        return $generated > 0
-            ? AgentResult::success($summary, compact('generated', 'failed'))
-            : AgentResult::failure($summary, ['failed' => $failed]);
+        $metrics = compact('generated', 'failed');
+
+        if ($failed > 0) {
+            ksort($failureReasons);
+            $reasons = [];
+            foreach ($failureReasons as $reason => $count) {
+                $reasons[] = "{$reason}={$count}";
+            }
+            $summary .= '; failure reasons: ' . implode(', ', $reasons);
+
+            // A partially successful sweep still has pending work. Returning
+            // success here completed event tasks despite failed blogs; a retry
+            // safely skips the drafts that were already stored above.
+            return AgentResult::failure($summary, $metrics + [
+                'failure_reasons' => $failureReasons,
+                'failed_blog_ids' => $failedBlogIds,
+            ]);
+        }
+
+        return AgentResult::success($summary, $metrics);
+    }
+
+    private function failureReason(\Throwable $error): string
+    {
+        if ($error instanceof \Illuminate\Database\QueryException) {
+            return 'database_error';
+        }
+
+        if ($this->isAiProviderUnavailable($error)
+            || str_contains(strtolower($error->getMessage()), 'no ai provider has an api key configured')) {
+            return 'provider_unavailable';
+        }
+
+        return 'application_error';
     }
 
     private function generateSocialDrafts(AiProviderService $ai, Blog $post): array
@@ -174,3 +217,4 @@ PROMPT;
         }
     }
 }
+
