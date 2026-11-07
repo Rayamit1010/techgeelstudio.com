@@ -10,6 +10,9 @@ use Illuminate\Support\Str;
 /** Safe triage, drafting, and feedback memory for the Email Reply Agent. */
 class EmailReplyAgentService
 {
+    private const MEMORY_KEY = 'reply_preferences';
+    private const MEMORY_VERSION = 1;
+
     public function __construct(private MailAccountService $mail, private AiProviderService $ai) {}
 
     public function triage(array $message): array
@@ -81,14 +84,15 @@ class EmailReplyAgentService
         }
         $subject = trim((string) ($message['subject'] ?? ''));
         $subject = Str::startsWith(strtolower($subject), 're:') ? $subject : 'Re: ' . $subject;
-        $body = $this->fallbackBody($triage['category']);
+        $preferences = $this->preferences();
+        $body = $this->fallbackBody($triage['category'], $preferences);
 
         if (config('email_agent.ai_drafting')) {
             try {
                 $facts = $this->facts();
                 $body = $this->ai->chat(
                     "Draft a concise professional reply. Never invent facts. If the request needs an unknown fact, say it needs confirmation.\n\nIncoming message:\n" . mb_substr((string) ($message['body'] ?? ''), 0, (int) config('email_agent.max_source_chars', 12000)),
-                    "You are TechGeekStudio's Email Reply Agent. Use only these verified facts:\n{$facts}\nReply as plain text. Do not send the email.",
+                    "You are TechGeekStudio's Email Reply Agent. Use only these verified facts:\n{$facts}\n" . $this->styleInstructions($preferences) . "\nReply as plain text. Do not send the email.",
                     [], 700, 'small'
                 );
             } catch (\Throwable) {
@@ -124,6 +128,9 @@ class EmailReplyAgentService
 
     public function learn(AgentOutbox $draft, string $action, ?string $editedBody = null): array
     {
+        if ($draft->agent_key !== 'email_reply') {
+            throw new \InvalidArgumentException('Only Email Reply Agent drafts can update this learning profile.');
+        }
         if (! in_array($action, ['approved', 'rejected', 'edited'], true)) {
             throw new \InvalidArgumentException('Learning action must be approved, rejected, or edited.');
         }
@@ -131,21 +138,121 @@ class EmailReplyAgentService
             $draft->update(['text_body' => $editedBody]);
         }
         $draft->update(['learning_state' => $action, 'reviewed_at' => now()]);
-        $key = 'feedback:' . $action;
-        $current = AgentMemory::recall('agent', $key, null, 'email_reply', ['count' => 0]);
-        AgentMemory::remember('agent', $key, ['count' => (int) ($current['count'] ?? 0) + 1, 'last_at' => now()->toIso8601String()], null, 'email_reply', 'Human feedback count for Email Reply Agent.');
+        $profile = $this->preferences();
+        $profile['counts'][$action] = (int) ($profile['counts'][$action] ?? 0) + 1;
+        $category = (string) data_get($draft->triage, 'category', 'general');
+        $profile['categories'][$category][$action] = (int) ($profile['categories'][$category][$action] ?? 0) + 1;
+        $styleBody = $action === 'edited' && filled($editedBody) ? $editedBody : (string) $draft->text_body;
+        if (in_array($action, ['approved', 'edited'], true)) {
+            $signals = $this->styleSignals($styleBody);
+            foreach (['greeting', 'signature'] as $field) {
+                if ($signals[$field]) {
+                    $profile['style_votes'][$field][$signals[$field]] = (int) ($profile['style_votes'][$field][$signals[$field]] ?? 0) + 1;
+                    $profile['preferred_style'][$field] = $signals[$field];
+                }
+            }
+        }
+        $profile['history'][] = [
+            'action' => $action,
+            'category' => $category,
+            'draft_id' => (int) $draft->id,
+            'at' => now()->toIso8601String(),
+        ];
+        $profile['history'] = array_slice($profile['history'], -50);
+        AgentMemory::remember('agent', self::MEMORY_KEY, $profile, null, 'email_reply', 'Versioned Email Reply Agent preferences; contains style signals only, never message bodies or business facts.');
 
-        return ['learning_state' => $action, 'message' => 'Feedback recorded; future drafts can use this signal.'];
+        return ['learning_state' => $action, 'message' => 'Feedback recorded; future drafts can use this signal.', 'profile' => $this->publicProfile($profile)];
     }
 
-    private function fallbackBody(string $category): string
+    /** Return the safe, company-scoped learning profile without message content. */
+    public function profile(): array
     {
-        return match ($category) {
+        return $this->publicProfile($this->preferences());
+    }
+
+    /** Learning is reversible and never removes mailbox data. */
+    public function resetLearning(): void
+    {
+        AgentMemory::query()->where('scope', 'agent')->whereNull('client_id')->where('owner_key', 'email_reply')
+            ->whereIn('key', [self::MEMORY_KEY, 'feedback:approved', 'feedback:rejected', 'feedback:edited'])->delete();
+    }
+
+    private function preferences(): array
+    {
+        $profile = AgentMemory::recall('agent', self::MEMORY_KEY, null, 'email_reply', []);
+        return array_replace_recursive([
+            'version' => self::MEMORY_VERSION,
+            'counts' => [],
+            'categories' => [],
+            'style_votes' => ['greeting' => [], 'signature' => []],
+            'preferred_style' => ['greeting' => '', 'signature' => ''],
+            'history' => [],
+        ], is_array($profile) ? $profile : []);
+    }
+
+    private function publicProfile(array $profile): array
+    {
+        $style = [];
+        foreach (['greeting', 'signature'] as $field) {
+            $votes = $profile['style_votes'][$field] ?? [];
+            arsort($votes);
+            $style[$field] = (string) ($profile['preferred_style'][$field] ?? array_key_first($votes) ?? '');
+        }
+        return [
+            'version' => (int) ($profile['version'] ?? self::MEMORY_VERSION),
+            'counts' => $profile['counts'] ?? [],
+            'categories' => $profile['categories'] ?? [],
+            'style' => $style,
+            'events' => count($profile['history'] ?? []),
+        ];
+    }
+
+    private function styleSignals(string $body): array
+    {
+        $lines = array_values(array_filter(array_map('trim', preg_split('/\R/', $body) ?: [])));
+        $greeting = '';
+        if ($lines && preg_match('/^(hello|hi|dear|good morning|good afternoon|good evening)\b[^,]{0,80}/i', $lines[0])) {
+            $greeting = mb_substr($lines[0], 0, 100);
+        }
+        $signature = '';
+        if ($lines) {
+            $tail = array_slice($lines, -3);
+            foreach ($tail as $line) {
+                if (preg_match('/^(best|regards|thanks|thank you|sincerely|warm regards)\b/i', $line)) {
+                    $signature = mb_substr($line, 0, 100);
+                    break;
+                }
+            }
+        }
+        return ['greeting' => $greeting, 'signature' => $signature];
+    }
+
+    private function styleInstructions(array $profile): string
+    {
+        $style = $this->publicProfile($profile)['style'];
+        $parts = array_filter([
+            $style['greeting'] ? "Prefer this greeting style: {$style['greeting']}" : null,
+            $style['signature'] ? "Prefer this sign-off style: {$style['signature']}" : null,
+        ]);
+        return $parts ? implode('. ', $parts) . '.' : 'No learned style preference is available.';
+    }
+
+    private function fallbackBody(string $category, array $preferences = []): string
+    {
+        $body = match ($category) {
             'sales' => "Hello,\n\nThank you for contacting TechGeekStudio. I’ve received your enquiry and will review your requirements before confirming the right services, scope, and pricing.\n\nBest regards,\nTechGeekStudio",
             'support' => "Hello,\n\nThank you for reporting this. I’ve received the details and will review the issue before confirming the next steps.\n\nBest regards,\nTechGeekStudio",
             'billing' => "Hello,\n\nThank you for your message. I’ve received your billing enquiry and will verify the account details before confirming the answer.\n\nBest regards,\nTechGeekStudio",
             default => "Hello,\n\nThank you for contacting TechGeekStudio. I’ve received your message and will review it before confirming the next steps.\n\nBest regards,\nTechGeekStudio",
         };
+        $style = $this->publicProfile($preferences)['style'] ?? [];
+        if (! empty($style['greeting'])) {
+            $body = preg_replace('/^Hello,?/i', $style['greeting'], $body, 1) ?: $body;
+        }
+        if (! empty($style['signature'])) {
+            $body = preg_replace('/Best regards,\RTechGeekStudio\s*$/i', $style['signature'] . "\nTechGeekStudio", $body) ?: $body;
+        }
+        return $body;
     }
 
     private function extractAddress(string $value): ?string

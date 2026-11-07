@@ -45,6 +45,15 @@ class MailController extends Controller
         $outbox = \App\Models\AgentOutbox::where('agent_key', 'email_reply')->findOrFail($draft);
         return response()->json($reply->learn($outbox, $data['action'], $data['edited_body'] ?? null));
     }
+    public function learningProfile(\App\Services\EmailReplyAgentService $reply): JsonResponse
+    {
+        return response()->json(['profile' => $reply->profile()]);
+    }
+    public function resetLearning(\App\Services\EmailReplyAgentService $reply): JsonResponse
+    {
+        $reply->resetLearning();
+        return response()->json(['message' => 'Email Reply Agent learning profile reset.', 'profile' => $reply->profile()]);
+    }
     public function flags(Request $request, MailAccount $account, int $uid): JsonResponse { $d=$request->validate(['folder'=>['sometimes','string','max:200'],'seen'=>['sometimes','boolean'],'flagged'=>['sometimes','boolean'],'answered'=>['sometimes','boolean']]); $this->mail->updateFlags($account,$d['folder']??'INBOX',$uid,$d); return response()->json(['message'=>'Message flags updated.']); }
     public function move(Request $request, MailAccount $account, int $uid): JsonResponse { $d=$request->validate(['folder'=>['sometimes','string','max:200'],'destination'=>['required','string','max:200']]); $this->mail->move($account,$d['folder']??'INBOX',$uid,$d['destination']); return response()->json(['message'=>'Message moved.']); }
     public function destroy(Request $request, MailAccount $account, int $uid): JsonResponse { $this->mail->delete($account,(string)$request->input('folder','INBOX'),$uid); return response()->json(['message'=>'Message deleted.']); }

@@ -138,6 +138,9 @@ class AutomationController extends Controller
             'reviewed_by' => $this->reviewer($request),
             'reviewed_at' => now(), 'send_error' => null,
         ]);
+        if ($draft->agent_key === 'email_reply') {
+            app(\App\Services\EmailReplyAgentService::class)->learn($draft, 'approved');
+        }
         if (in_array($draft->channel, ['email', 'whatsapp'], true) && $draft->lead_id && $draft->lead_step) {
             if ($lead = \App\Models\Lead::find($draft->lead_id)) {
                 \App\Support\LeadContactDelivery::submitted($lead, $draft->lead_step);
@@ -180,6 +183,9 @@ class AutomationController extends Controller
         }
         $merged = array_merge($draft->only(['to', 'cc', 'from_address', 'from_name', 'subject', 'html_body', 'text_body']), $data);
         $draft->update(array_merge($data, ['fingerprint' => $this->draftFingerprint($merged)]));
+        if ($draft->agent_key === 'email_reply' && array_key_exists('text_body', $data)) {
+            app(\App\Services\EmailReplyAgentService::class)->learn($draft, 'edited', $data['text_body']);
+        }
 
         return response()->json([
             'message' => 'Draft updated.',
@@ -205,6 +211,9 @@ class AutomationController extends Controller
             'reviewed_by' => $this->reviewer($request),
             'reviewed_at' => now(),
         ]);
+        if ($draft->agent_key === 'email_reply') {
+            app(\App\Services\EmailReplyAgentService::class)->learn($draft, 'rejected');
+        }
 
         return response()->json(['message' => 'Draft discarded', 'draft' => $draft->only(['id', 'status'])]);
     }

@@ -184,8 +184,10 @@ Route::middleware(['auth:sanctum', \App\Http\Middleware\EnsureAdmin::class, \App
         Route::put('/{account}/rules/{rule}', [\App\Http\Controllers\Api\MailRuleController::class, 'update']);
         Route::delete('/{account}/rules/{rule}', [\App\Http\Controllers\Api\MailRuleController::class, 'destroy']);
         Route::post('/{account}/rules/{rule}/run', [\App\Http\Controllers\Api\MailRuleController::class, 'run']);
-        Route::post('/reply-drafts/{draft}/learn', [\App\Http\Controllers\Api\MailController::class, 'learnReply']);
     });
+    Route::post('/dashboard/mail/reply-drafts/{draft}/learn', [\App\Http\Controllers\Api\MailController::class, 'learnReply']);
+    Route::get('/dashboard/mail/reply-learning', [\App\Http\Controllers\Api\MailController::class, 'learningProfile']);
+    Route::post('/dashboard/mail/reply-learning/reset', [\App\Http\Controllers\Api\MailController::class, 'resetLearning']);
 
     // 2FA management (requires existing Sanctum token)
     Route::get('/auth/2fa/setup',                              [TwoFactorController::class, 'setup']);
