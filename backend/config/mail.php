@@ -16,6 +16,12 @@ return [
 
     'default' => env('MAIL_MAILER', 'log'),
 
+    // Hostinger adds aligned DKIM after relay processing. Application signing
+    // is opt-in for other, separately verified transports.
+    'dkim' => [
+        'enabled' => env('MAIL_DKIM_ENABLED', false),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Mailer Configurations

@@ -22,32 +22,36 @@ class MailAccountService
     {
         $stream = $this->open($account, 'INBOX');
         try {
-            $prefix = $this->mailboxPrefix($account);
-            $folders = @imap_list($stream, $prefix, '*') ?: [];
-            return array_values(array_map(function (string $folder) use ($account): array {
-                // Return the provider-relative path. Passing the full IMAP
-                // connection string back to imap_open() would double-prefix
-                // the mailbox and makes Sent/Drafts/Junk appear empty.
-                $path = $this->decodeFolder(str_replace($this->mailboxPrefix($account), '', $folder));
-                return [
-                    'name' => $this->folderLabel($path),
-                    'mailbox' => $path,
-                ];
-            }, $folders));
+            return $this->foldersOn($stream, $account);
         } finally { @imap_close($stream); }
+    }
+
+    private function foldersOn(mixed $stream, MailAccount $account): array
+    {
+        $prefix = $this->mailboxPrefix($account);
+        $rows = @imap_getmailboxes($stream, $prefix, '*');
+        if ($rows === false) throw new RuntimeException('Could not list mailbox folders. Refresh before moving mail.');
+        $folders = [];
+        foreach ($rows as $row) {
+            if ($row->attributes & LATT_NOSELECT) continue;
+            // Keep the provider's wire path for operations; decode only labels.
+            $path = substr($row->name, strlen($prefix));
+            $folders[] = ['name' => $this->folderLabel($this->decodeFolder($path)), 'mailbox' => $path];
+        }
+        return $folders;
     }
 
     public function messages(MailAccount $account, string $folder = 'INBOX', ?string $search = null, int $limit = 50): array
     {
         $stream = $this->open($account, $folder);
         try {
-            $criteria = $search ? 'TEXT "' . addcslashes($search, '\\"') . '"' : 'ALL';
+            $criteria = 'UNDELETED' . ($search ? ' TEXT "' . addcslashes($search, '\\"') . '"' : '');
             $uids = @imap_search($stream, $criteria, SE_UID) ?: [];
             rsort($uids, SORT_NUMERIC);
             $rows = [];
             foreach (array_slice($uids, 0, max(1, min($limit, 100))) as $uid) {
                 $overview = @imap_fetch_overview($stream, (string) $uid, FT_UID)[0] ?? null;
-                if ($overview) $rows[] = $this->overview((int) $uid, $overview);
+                if ($overview && empty($overview->deleted)) $rows[] = $this->overview((int) $uid, $overview);
             }
             return $rows;
         } finally { @imap_close($stream); }
@@ -58,11 +62,14 @@ class MailAccountService
         $stream = $this->open($account, $folder);
         try {
             $overview = @imap_fetch_overview($stream, (string) $uid, FT_UID)[0] ?? null;
-            if (! $overview) throw new RuntimeException('Message not found.');
-            $body = @imap_fetchbody($stream, $uid, '1', FT_UID);
-            if (! $body) $body = @imap_body($stream, $uid, FT_UID) ?: '';
+            if (! $overview || ! empty($overview->deleted)) throw new RuntimeException('Message not found. Refresh the folder.');
+            $structure = @imap_fetchstructure($stream, $uid, FT_UID);
+            if (! $structure) throw new RuntimeException('Could not read the message structure.');
+            $body = (new MailBodyReader())->read($structure, fn (?string $section) => $section === null
+                ? @imap_body($stream, $uid, FT_UID)
+                : @imap_fetchbody($stream, $uid, $section, FT_UID));
             return $this->overview($uid, $overview) + [
-                'body' => $this->decodeBody($body, (int) ($overview->encoding ?? 0)),
+                'body' => $body,
                 'headers' => $this->headers($stream, $uid),
             ];
         } finally { @imap_close($stream); }
@@ -85,16 +92,26 @@ class MailAccountService
         $stream = $this->open($account, $folder);
         try {
             $this->assertFolder($destination);
-            if (! @imap_mail_move($stream, (string) $uid, $destination, CP_UID) || ! @imap_expunge($stream)) throw new RuntimeException('Could not move the message.');
+            $this->moveOn($stream, $folder, $uid, $destination, $this->foldersOn($stream, $account));
         } finally { @imap_close($stream); }
     }
 
-    public function delete(MailAccount $account, string $folder, int $uid): void
+    public function delete(MailAccount $account, string $folder, int $uid): string
     {
         $stream = $this->open($account, $folder);
         try {
-            if (! @imap_delete($stream, (string) $uid, FT_UID) || ! @imap_expunge($stream)) throw new RuntimeException('Could not delete the message.');
+            $folders = $this->foldersOn($stream, $account);
+            $destination = (new MailMessageMover())->trashFolder($folders, $folder);
+            $this->moveOn($stream, $folder, $uid, $destination, $folders);
+            return $destination;
         } finally { @imap_close($stream); }
+    }
+
+    private function moveOn(mixed $stream, string $folder, int $uid, string $destination, array $folders): void
+    {
+        (new MailMessageMover())->move($uid, $folder, $destination, $folders,
+            fn (int $messageUid, int $flags) => @imap_fetch_overview($stream, (string) $messageUid, $flags)[0] ?? null,
+            fn (int $messageUid, string $target, int $flags) => @imap_mail_move($stream, (string) $messageUid, $target, $flags));
     }
 
     public function send(MailAccount $account, array $data): void
@@ -138,16 +155,19 @@ class MailAccountService
     }
     private function assertFolder(string $folder): void { if ($folder === '' || strlen($folder) > 200 || preg_match('/[\r\n{}]/', $folder)) throw new RuntimeException('Invalid mailbox folder.'); }
     private function overview(int $uid, object $o): array { return ['uid'=>$uid,'message_id'=>$o->message_id??null,'subject'=>$this->decodeHeader($o->subject??''),'from'=>$this->decodeHeader($o->from??''),'to'=>$this->decodeHeader($o->to??''),'date'=>$o->date??null,'seen'=>!empty($o->seen),'flagged'=>!empty($o->flagged),'answered'=>!empty($o->answered),'size'=>(int)($o->size??0)]; }
-    private function headers(mixed $stream, int $uid): array { $h=@imap_headerinfo($stream,$uid,FT_UID); return $h ? ['subject'=>$this->decodeHeader($h->subject??''),'from'=>$this->decodeHeader($h->fromaddress??''),'to'=>$this->decodeHeader($h->toaddress??''),'reply_to'=>$this->decodeHeader($h->reply_toaddress??''),'cc'=>$this->decodeHeader($h->ccaddress??'')] : []; }
+    private function headers(mixed $stream, int $uid): array
+    {
+        return (new MailHeaderReader())->read($uid, fn (int $messageUid, int $flags) => @imap_fetchheader($stream, $messageUid, $flags));
+    }
     private function decodeFolder(string $folder): string { return function_exists('imap_utf7_decode') ? imap_utf7_decode($folder) : $folder; }
     private function folderLabel(string $folder): string
     {
         $leaf = preg_replace('/^.*[.\\\\\/]/', '', $folder) ?: $folder;
         return match (strtolower($leaf)) {
             'inbox' => 'Inbox', 'sent', 'sent items' => 'Sent', 'drafts' => 'Drafts',
-            'junk', 'spam' => 'Spam', 'trash', 'deleted items' => 'Trash', default => $leaf,
+            'junk', 'spam' => 'Spam', 'trash', 'deleted', 'deleted items', 'deleted messages' => 'Trash', default => $leaf,
         };
     }
     private function decodeHeader(string $value): string { return function_exists('imap_mime_header_decode') ? implode('', array_map(fn($p)=>$p->text??'', imap_mime_header_decode($value))) : $value; }
-    private function decodeBody(string $body, int $encoding): string { return match($encoding){3=>base64_decode($body,true)?:'',4=>quoted_printable_decode($body),default=>$body}; }
 }
+

@@ -17,6 +17,17 @@ type Agent = {
   next_run_in: string;
 };
 
+async function fetchMailAccountStatus(backend: string, token: string) {
+  return Promise.allSettled([(async () => {
+    const response = await fetch(`${backend}/api/dashboard/agents/email_accounts`, {
+      headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
+    });
+    const payload = await response.json();
+    if (!response.ok) throw new Error(payload.message || "Email Accounts Agent could not load.");
+    return payload.data as Agent;
+  })(), dashboardMail.accounts(token).then((payload) => payload.accounts || [])]);
+}
+
 export default function EmailAccountsAgentPage() {
   const { token } = useAuth() as { token: string | null };
   const backend = process.env.NEXT_PUBLIC_BACKEND_URL || "";
@@ -24,31 +35,46 @@ export default function EmailAccountsAgentPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   const [mailboxes, setMailboxes] = useState<MailAccountSummary[]>([]);
+  const [mailboxesStale, setMailboxesStale] = useState(false);
   const [mailboxForm, setMailboxForm] = useState({ name: "", address: "", username: "", imap_host: "imap.hostinger.com", imap_port: "993", smtp_host: "smtp.hostinger.com", smtp_port: "465", password: "" });
   const [savingMailbox, setSavingMailbox] = useState(false);
   const [testingMailbox, setTestingMailbox] = useState<number | null>(null);
   const [testingAll, setTestingAll] = useState(false);
 
-  const load = useCallback(async () => {
-    if (!token) return;
-    setLoading(true);
-    try {
-      const response = await fetch(`${backend}/api/dashboard/agents/email_accounts`, {
-        headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
-      });
-      const payload = await response.json();
-      if (!response.ok) throw new Error(payload.message || "Email Accounts Agent could not load.");
-      setAgent(payload.data);
-      setMailboxes((await dashboardMail.accounts(token)).accounts || []);
-      setError("");
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Email Accounts Agent could not load.");
-    } finally {
-      setLoading(false);
+  const applyStatus = useCallback(([agentResult, accountsResult]: Awaited<ReturnType<typeof fetchMailAccountStatus>>) => {
+    const errors: string[] = [];
+    if (agentResult.status === "fulfilled") {
+      setAgent(agentResult.value);
+    } else {
+      errors.push(agentResult.reason instanceof Error ? agentResult.reason.message : "Email Accounts Agent could not load.");
     }
-  }, [backend, token]);
+    if (accountsResult.status === "fulfilled") {
+      setMailboxes(accountsResult.value);
+      setMailboxesStale(false);
+    } else {
+      setMailboxesStale(true);
+      errors.push(accountsResult.reason instanceof Error ? accountsResult.reason.message : "Mailbox status could not refresh.");
+    }
+    const refreshError = errors.join(" ");
+    setError(refreshError);
+    setLoading(false);
+    return refreshError;
+  }, []);
 
-  useEffect(() => { void load(); }, [load]);
+  const load = useCallback(async () => {
+    if (!token) return "";
+    setLoading(true);
+    return applyStatus(await fetchMailAccountStatus(backend, token));
+  }, [backend, token, applyStatus]);
+
+  useEffect(() => {
+    if (!token) return;
+    let active = true;
+    void fetchMailAccountStatus(backend, token).then((status) => {
+      if (active) applyStatus(status);
+    });
+    return () => { active = false; };
+  }, [backend, token, applyStatus]);
 
   const saveMailbox = async (event: FormEvent) => {
     event.preventDefault(); if (!token) return; setSavingMailbox(true); setError("");
@@ -59,8 +85,16 @@ export default function EmailAccountsAgentPage() {
   };
   const testMailbox = async (id: number) => {
     if (!token) return; setTestingMailbox(id); setError("");
-    try { const result = await dashboardMail.testAccount(token, id); await load(); setError(""); window.alert(`${result.result.message} ${result.result.folders} folders available.`); }
-    catch (e) { setError(e instanceof Error ? e.message : "Mailbox connection test failed."); } finally { setTestingMailbox(null); }
+    try {
+      const result = await dashboardMail.testAccount(token, id);
+      const refreshError = await load();
+      if (!refreshError) window.alert(`${result.result.message} ${result.result.folders} folders available.`);
+    }
+    catch (e) {
+      const refreshError = await load();
+      // Keep both the connection-test error and any refresh failure visible.
+      setError([e instanceof Error ? e.message : "Mailbox connection test failed.", refreshError].filter(Boolean).join(" "));
+    } finally { setTestingMailbox(null); }
   };
   const testAllMailboxes = async () => {
     if (!token) return; setTestingAll(true); setError("");
@@ -100,7 +134,7 @@ export default function EmailAccountsAgentPage() {
             <aside className="mail-agent-card"><h2>Latest run</h2><p className="mail-agent-summary">{agent.last_summary || "No run has been recorded yet."}</p><a href="/dashboard/agents" className="mail-agent-link">View all agents →</a></aside>
           </section>
           <section className="mail-agent-layout mail-agent-mailbox-layout">
-            <article className="mail-agent-card mail-agent-card--main"><div className="mail-agent-card-head"><div><h2>Connected mailboxes</h2><p>These are the accounts that power Inbox, Sent, Drafts, folders, send, and automation.</p></div><div className="mail-agent-count-wrap"><button type="button" className="mail-agent-test-all" onClick={() => void testAllMailboxes()} disabled={testingAll || !mailboxes.length}>{testingAll ? "Testing…" : "Test all"}</button><strong className="mail-agent-count">{mailboxes.length}</strong></div></div>{mailboxes.length ? <div className="mail-agent-mailboxes">{mailboxes.map((mailbox) => <div className="mail-agent-mailbox" key={mailbox.id}><strong>{mailbox.name}</strong><span>{mailbox.address} · {mailbox.status}</span><div className="mail-agent-mailbox-actions"><button type="button" onClick={() => void testMailbox(mailbox.id)} disabled={testingMailbox === mailbox.id}>{testingMailbox === mailbox.id ? "Testing…" : "Test connection"}</button><a href="/dashboard/mailbox">Open mailbox →</a></div></div>)}</div> : <div className="mail-agent-empty">No live mailbox is connected yet. Add the Hostinger mailbox below to activate the dashboard.</div>}</article>
+            <article className="mail-agent-card mail-agent-card--main"><div className="mail-agent-card-head"><div><h2>Connected mailboxes</h2><p>These are the accounts that power Inbox, Sent, Drafts, folders, send, and automation.</p></div><div className="mail-agent-count-wrap"><button type="button" className="mail-agent-test-all" onClick={() => void testAllMailboxes()} disabled={testingAll || !mailboxes.length}>{testingAll ? "Testing…" : "Test all"}</button><strong className="mail-agent-count">{mailboxes.length}</strong></div></div>{mailboxes.length ? <div className="mail-agent-mailboxes">{mailboxes.map((mailbox) => <div className="mail-agent-mailbox" key={mailbox.id}><strong>{mailbox.name}</strong><span>{mailbox.address} · {mailboxesStale ? "Status unavailable — refresh required" : mailbox.status}</span><div className="mail-agent-mailbox-actions"><button type="button" onClick={() => void testMailbox(mailbox.id)} disabled={testingMailbox === mailbox.id}>{testingMailbox === mailbox.id ? "Testing…" : "Test connection"}</button><a href="/dashboard/mailbox">Open mailbox →</a></div></div>)}</div> : <div className="mail-agent-empty">No live mailbox is connected yet. Add the Hostinger mailbox below to activate the dashboard.</div>}</article>
             <form className="mail-agent-card mail-agent-connect" onSubmit={saveMailbox}><h2>Connect Hostinger mailbox</h2><p>Credentials are encrypted server-side and never displayed after saving.</p><label>Display name<input value={mailboxForm.name} onChange={(e) => setMailboxForm({ ...mailboxForm, name: e.target.value })} required placeholder="TechGeekStudio" /></label><label>Email address<input type="email" value={mailboxForm.address} onChange={(e) => setMailboxForm({ ...mailboxForm, address: e.target.value })} required placeholder="hello@techgeekstudio.com" /></label><label>Mailbox password / app password<input type="password" value={mailboxForm.password} onChange={(e) => setMailboxForm({ ...mailboxForm, password: e.target.value })} required /></label><details><summary>Advanced server settings</summary><label>IMAP host<input value={mailboxForm.imap_host} onChange={(e) => setMailboxForm({ ...mailboxForm, imap_host: e.target.value })} /></label><label>SMTP host<input value={mailboxForm.smtp_host} onChange={(e) => setMailboxForm({ ...mailboxForm, smtp_host: e.target.value })} /></label></details><button className="mail-agent-primary" disabled={savingMailbox}>{savingMailbox ? "Connecting…" : "Connect mailbox"}</button></form>
           </section>
         </>

@@ -55,8 +55,23 @@ class MailController extends Controller
         return response()->json(['message' => 'Email Reply Agent learning profile reset.', 'profile' => $reply->profile()]);
     }
     public function flags(Request $request, MailAccount $account, int $uid): JsonResponse { $d=$request->validate(['folder'=>['sometimes','string','max:200'],'seen'=>['sometimes','boolean'],'flagged'=>['sometimes','boolean'],'answered'=>['sometimes','boolean']]); $this->mail->updateFlags($account,$d['folder']??'INBOX',$uid,$d); return response()->json(['message'=>'Message flags updated.']); }
-    public function move(Request $request, MailAccount $account, int $uid): JsonResponse { $d=$request->validate(['folder'=>['sometimes','string','max:200'],'destination'=>['required','string','max:200']]); $this->mail->move($account,$d['folder']??'INBOX',$uid,$d['destination']); return response()->json(['message'=>'Message moved.']); }
-    public function destroy(Request $request, MailAccount $account, int $uid): JsonResponse { $this->mail->delete($account,(string)$request->input('folder','INBOX'),$uid); return response()->json(['message'=>'Message deleted.']); }
+    public function move(Request $request, MailAccount $account, int $uid): JsonResponse
+    {
+        $data = $request->validate(['folder' => ['sometimes', 'string', 'max:200'], 'destination' => ['required', 'string', 'max:200']]);
+        return $this->run(function () use ($account, $uid, $data) {
+            $this->mail->move($account, $data['folder'] ?? 'INBOX', $uid, $data['destination']);
+            return ['message' => 'Message moved.'];
+        });
+    }
+    public function destroy(Request $request, MailAccount $account, int $uid): JsonResponse
+    {
+        $data = $request->validate(['folder' => ['sometimes', 'string', 'max:200']]);
+        return $this->run(function () use ($account, $uid, $data) {
+            $destination = $this->mail->delete($account, $data['folder'] ?? 'INBOX', $uid);
+            return ['message' => 'Message moved to Trash. You can restore it from Trash.', 'destination' => $destination];
+        });
+    }
     public function send(Request $request, MailAccount $account): JsonResponse { $d=$request->validate(['to'=>['required','email:rfc'],'cc'=>['sometimes','nullable','email:rfc'],'subject'=>['required','string','max:500'],'html_body'=>['sometimes','nullable','string'],'text_body'=>['required_without:html_body','nullable','string'],'from_name'=>['sometimes','nullable','string','max:120']]); return $this->run(function()use($account,$d){$this->mail->send($account,$d);return ['message'=>'Message sent.'];}); }
     private function run(\Closure $callback): JsonResponse { try{return response()->json($callback());}catch(RuntimeException $e){return response()->json(['message'=>$e->getMessage()],503);} }
 }
+

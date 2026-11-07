@@ -63,8 +63,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Content and lead routing regression tests
-        run: node --experimental-strip-types --test scripts/content-text.test.mjs scripts/lead-route.test.mjs
+      - name: Content, lead routing and mailbox regression tests
+        run: node --experimental-strip-types --test scripts/content-text.test.mjs scripts/lead-route.test.mjs scripts/mailbox-connection.test.mjs scripts/mailbox-recovery.test.mjs
 
       - name: TypeScript check
         run: npx tsc --noEmit
@@ -89,6 +89,7 @@ jobs:
           lib/business-terms.ts lib/content-text.ts lib/faq-data.ts
           app/dashboard/automation/page.tsx app/dashboard/leads/page.tsx
           app/dashboard/leads/[id]/LeadDetailClient.tsx lib/lead-route.ts
+          app/dashboard/email-accounts/page.tsx app/dashboard/mailbox/page.tsx scripts/mailbox-connection.test.mjs scripts/mailbox-recovery.test.mjs
 
       - name: Build (static export)
         run: npm run build
@@ -121,7 +122,7 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
-          extensions: pdo, pdo_sqlite, sqlite3, mbstring, xml, curl
+          extensions: pdo, pdo_sqlite, sqlite3, mbstring, xml, curl, imap
           coverage: none
 
       - name: Validate private release helper syntax
@@ -162,3 +163,4 @@ jobs:
           path: backend/junit.xml
           if-no-files-found: warn
           retention-days: 7
+

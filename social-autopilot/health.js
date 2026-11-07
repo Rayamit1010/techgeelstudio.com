@@ -18,7 +18,13 @@ check('linkedin_configuration', (() => {
   return Boolean(token && /^\d{3,30}$/.test(String(org)));
 })(), 'optional: LINKEDIN_TOKEN + numeric LINKEDIN_ORG_ID');
 
+check('editorial_calendar', (() => {
+  try { const entries = JSON.parse(fs.readFileSync(path.join(__dirname, 'editorial-calendar.json'), 'utf8')); return Array.isArray(entries) && entries.length > 0; } catch { return false; }
+})(), 'source-backed dates');
+check('x_configuration', process.env.X_ENABLED !== '1' || Boolean(process.env.X_USER_ACCESS_TOKEN), 'opt-in: X_ENABLED + X_USER_ACCESS_TOKEN');
+check('youtube_configuration', process.env.YOUTUBE_ENABLED !== '1' || Boolean(process.env.YOUTUBE_ACCESS_TOKEN || (process.env.YOUTUBE_CLIENT_ID && process.env.YOUTUBE_CLIENT_SECRET && process.env.YOUTUBE_REFRESH_TOKEN)), 'opt-in: YouTube OAuth');
 const result = { ok: checks.every((c) => c.ok), checks, checked_at: new Date().toISOString() };
 console.log(JSON.stringify(result, null, 2));
 if (!result.ok) process.exitCode = 1;
+
 

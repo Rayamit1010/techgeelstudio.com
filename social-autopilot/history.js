@@ -3,18 +3,53 @@
  *
  * Phase 11 (maintain history, never publish duplicate content) + Phase 12/13
  * (store per-post metrics so the strategy can learn from winners). State lives in
- * <social dir>/history.json on the server. Fails soft: if SFTP isn't configured
- * or the fetch fails, the run continues without dedup rather than crashing.
+ * <social dir>/history.json on the server. Publishing holds a shared lock and
+ * refuses unreadable history; read-only previews can still degrade gracefully.
  */
 const { execFileSync } = require("child_process");
-const os = require("os");
 const fs = require("fs");
 const path = require("path");
+const { randomUUID } = require("crypto");
 
 const PY = process.env.PYTHON_BIN || "python3";
 const STORE = path.join(__dirname, "store.py");
 const FILE = "history.json";
 const MAX = 120; // keep ~4 months of daily posts
+const LOCK = ".publisher-lock";
+
+function remote(action, name, options = {}) {
+  return execFileSync(PY, [STORE, action, name], {
+    encoding: "utf8", timeout: 60000, maxBuffer: 16 * 1024 * 1024, stdio: ["pipe", "pipe", "pipe"], ...options,
+  });
+}
+
+/** Same directory on disk and over SFTP, so cron and recovery share one lock.
+ * Never expire a lock automatically: a slow publisher may still be running.
+ */
+function acquireLock() {
+  const owner = randomUUID();
+  const lf = localFile();
+  if (lf) {
+    const dir = path.join(path.dirname(lf), LOCK);
+    fs.mkdirSync(path.dirname(lf), { recursive: true });
+    try { fs.mkdirSync(dir, { mode: 0o700 }); }
+    catch { throw new Error("Publishing lock unavailable; another run may be active. Reconcile before removing a stale lock."); }
+    try { fs.writeFileSync(path.join(dir, "owner"), owner, { flag: "wx", mode: 0o600 }); }
+    catch { throw new Error("Cannot record publishing lock ownership; reconcile the lock before retry."); }
+    return () => {
+      if (fs.readFileSync(path.join(dir, "owner"), "utf8") !== owner) throw new Error("Publishing lock ownership changed; refusing to release it.");
+      fs.unlinkSync(path.join(dir, "owner"));
+      fs.rmdirSync(dir);
+    };
+  }
+  if (!sftpReady()) throw new Error("Configure LOCAL_SOCIAL_DIR or SFTP history storage before publishing.");
+  try { remote("lock", LOCK, { input: owner }); }
+  catch { throw new Error("Shared publishing lock unavailable; another run may be active. Reconcile before retry."); }
+  return () => {
+    try { remote("unlock", LOCK, { input: owner }); }
+    catch { throw new Error("Cannot release shared publishing lock; reconcile before the next run."); }
+  };
+}
 
 function sftpReady() {
   return !!(process.env.SFTP_HOST && process.env.SFTP_USER && process.env.SFTP_PASS);
@@ -26,30 +61,35 @@ function localFile() {
   return dir ? path.join(dir, FILE) : null;
 }
 
-/** Load the history array from the server (empty on any problem). */
-function load() {
+/** Strict publishing reads reject every failure except an absent journal. */
+function load({ strict = false } = {}) {
   // SERVER MODE: read straight off disk. This host has no python3, so the
   // paramiko path below can't run there.
   const lf = localFile();
   if (lf) {
     try {
-      if (!fs.existsSync(lf)) return [];
-      const j = JSON.parse(fs.readFileSync(lf, "utf8") || "[]");
-      return Array.isArray(j) ? j : [];
+      let raw;
+      try { raw = fs.readFileSync(lf, "utf8"); }
+      catch (error) { if (error.code === "ENOENT") return []; throw error; }
+      const j = JSON.parse(raw);
+      if (!Array.isArray(j)) throw new Error("history is not an array");
+      return j;
     } catch (e) {
-      console.warn("[history] local load failed — continuing without dedup:", e.message);
+      if (strict) throw new Error("Posting history is unreadable; refusing to publish without duplicate protection.");
+      console.warn("[history] local load unavailable");
       return [];
     }
   }
 
-  if (!sftpReady()) return [];
+  if (!sftpReady()) { if (strict) throw new Error("Configure LOCAL_SOCIAL_DIR or SFTP history storage before publishing."); return []; }
   try {
-    const out = execFileSync(PY, [STORE, "get", FILE], { encoding: "utf8" });
-    if (!out.trim()) return [];
+    const out = remote("get", FILE);
     const j = JSON.parse(out);
-    return Array.isArray(j) ? j : [];
+    if (!Array.isArray(j)) throw new Error("history is not an array");
+    return j;
   } catch (e) {
-    console.warn("[history] load failed — continuing without dedup:", e.message);
+    if (strict) throw new Error("Posting history is unavailable; refusing to publish without duplicate protection.");
+    console.warn("[history] remote load unavailable");
     return [];
   }
 }
@@ -60,21 +100,24 @@ function save(list) {
   if (lf) {
     try {
       fs.mkdirSync(path.dirname(lf), { recursive: true });
-      fs.writeFileSync(lf, JSON.stringify(list.slice(-MAX), null, 1));
+      const tmp = lf + "." + process.pid + ".tmp";
+      fs.writeFileSync(tmp, JSON.stringify(list.slice(-MAX), null, 1));
+      fs.renameSync(tmp, lf);
+      return true;
     } catch (e) {
-      console.warn("[history] local save failed:", e.message);
+      console.warn("[history] local save failed");
+      return false;
     }
-    return;
   }
 
-  if (!sftpReady()) return;
+  if (!sftpReady()) return false;
   try {
     const json = JSON.stringify(list.slice(-MAX), null, 1);
-    const tmp = path.join(os.tmpdir(), "tgs-social-history.json");
-    fs.writeFileSync(tmp, json);
-    execFileSync(PY, [STORE, "put", FILE], { input: fs.readFileSync(tmp) });
+    remote("put", FILE, { input: json });
+    return true;
   } catch (e) {
-    console.warn("[history] save failed:", e.message);
+    console.warn("[history] save failed");
+    return false;
   }
 }
 
@@ -97,8 +140,8 @@ function seen(list, headline) {
  * fallback. Either may arrive first; this guard means only the first successful
  * trigger actually posts for the UTC day.
  *
- * Fails OPEN: if history can't be read (SFTP down) it returns false, so the
- * agent still posts rather than silently skipping the day.
+ * Legacy helper for read-only callers. The publisher uses per-platform IDs
+ * under acquireLock() and a strict load instead.
  */
 function postedToday(list, date = new Date()) {
   const today = date.toISOString().slice(0, 10);
@@ -125,20 +168,26 @@ const MIN_SCORED_POSTS = 12;   // scored posts across the corpus
 const MIN_PER_PILLAR   = 3;    // scored posts before a pillar is rankable
 const MIN_TOTAL_SCORE  = 25;   // total engagement before differences mean anything
 
+function usableMetrics(metrics) {
+  return metrics && Number.isFinite(metrics.score) && metrics.score >= 0 &&
+    metrics.complete !== false && !["partial", "unavailable"].includes(metrics.status) &&
+    !metrics.fb?.error && !metrics.ig?.error;
+}
+
 /**
  * Aggregate engagement by content pillar.
  * @returns {{confident: boolean, reason: string, pillars: object[]}}
  */
 function pillarPerformance(list) {
   const scored = (list || []).filter(
-    (e) => e && e.pillar && e.metrics && typeof e.metrics.score === "number"
+    (e) => e && e.pillar && usableMetrics(e.metrics)
       // Bank fallbacks are excluded: fromBank() ignores the assigned pillar,
       // yet index.js still records the rotation's label, so their `pillar` does
       // not describe the content. Counting them would attribute engagement to
       // whichever pillar happened to be scheduled that day. Entries with no
       // `source` predate this field and are kept — they cannot open the gate on
       // their own, since it also requires real total engagement.
-      && e.source !== "bank",
+      && !["bank", "calendar"].includes(e.source),
   );
   const totalScore = scored.reduce((s, e) => s + e.metrics.score, 0);
 
@@ -169,14 +218,15 @@ function pillarPerformance(list) {
 /** Headlines of the best-performing posts — context for the generator. */
 function topPerformers(list, n = 3) {
   return (list || [])
-    .filter((e) => e && e.metrics && typeof e.metrics.score === "number" && e.metrics.score > 0)
+    .filter((e) => e && usableMetrics(e.metrics) && e.metrics.score > 0)
     .sort((a, b) => b.metrics.score - a.metrics.score)
     .slice(0, n)
     .map((e) => ({ headline: e.headline, pillar: e.pillar, score: e.metrics.score }));
 }
 
 module.exports = {
-  load, save, recentHeadlines, seen, sftpReady, postedToday,
+  load, save, acquireLock, recentHeadlines, seen, sftpReady, postedToday,
   pillarPerformance, topPerformers,
   MIN_SCORED_POSTS, MIN_PER_PILLAR, MIN_TOTAL_SCORE,
 };
+
