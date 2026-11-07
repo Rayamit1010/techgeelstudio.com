@@ -14,12 +14,14 @@ export default function SettingsPage() {
   const [grokKey, setGrokKey] = useState("");
   const [groqKey, setGroqKey] = useState("");
   const [openrouterKey, setOpenrouterKey] = useState("");
+  const [litellmKey, setLitellmKey] = useState("");
   const [claudeModel, setClaudeModel] = useState("claude-sonnet-4-6");
   const [openaiModel, setOpenaiModel] = useState("gpt-4o");
   const [geminiModel, setGeminiModel] = useState("gemini-2.0-flash");
   const [grokModel, setGrokModel] = useState("grok-3");
   const [groqModel, setGroqModel] = useState("openai/gpt-oss-120b");
   const [openrouterModel, setOpenrouterModel] = useState("openai/gpt-4o");
+  const [litellmModel, setLitellmModel] = useState("techgeek-reasoning");
   const [savingAi, setSavingAi] = useState(false);
   const [aiSaveStatus, setAiSaveStatus] = useState<"" | "saved" | "error">("");
 
@@ -50,6 +52,7 @@ export default function SettingsPage() {
           if (data.grok_model) setGrokModel(data.grok_model);
           if (data.groq_model) setGroqModel(data.groq_model);
           if (data.openrouter_model) setOpenrouterModel(data.openrouter_model);
+          if (data.litellm_model) setLitellmModel(data.litellm_model);
           // Keys are masked — don't prefill for security
         }
       } catch { /* ignore */ }
@@ -59,6 +62,9 @@ export default function SettingsPage() {
 
   // Sync profile fields when user loads
   useEffect(() => {
+    // Auth state arrives asynchronously; these controlled fields must mirror
+    // it once, while remaining editable after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (user) { setName(user.name || ""); setEmail(user.email || ""); }
   }, [user]);
 
@@ -74,6 +80,7 @@ export default function SettingsPage() {
         grok_model: grokModel,
         groq_model: groqModel,
         openrouter_model: openrouterModel,
+        litellm_model: litellmModel,
       };
       if (claudeKey.trim()) body.claude_api_key = claudeKey;
       if (openaiKey.trim()) body.openai_api_key = openaiKey;
@@ -81,6 +88,7 @@ export default function SettingsPage() {
       if (grokKey.trim()) body.grok_api_key = grokKey;
       if (groqKey.trim()) body.groq_api_key = groqKey;
       if (openrouterKey.trim()) body.openrouter_api_key = openrouterKey;
+      if (litellmKey.trim()) body.litellm_api_key = litellmKey;
 
       const res = await fetch(`${BACKEND}/api/dashboard/settings/ai`, {
         method: "PUT",
@@ -154,7 +162,7 @@ export default function SettingsPage() {
           <div className="settings-card__header">
             <div>
               <h3>🤖 AI Provider Configuration</h3>
-              <p>Switch between Claude, OpenAI, Gemini, Grok, GroqCloud, or OpenRouter. Manage models and API keys. For full key management, visit the <a href="/dashboard/api-keys" style={{ color: "var(--color-mint)" }}>API Keys page</a>.</p>
+              <p>Switch between LiteLLM, Claude, OpenAI, Gemini, Grok, GroqCloud, or OpenRouter. Manage models and API keys. For full key management, visit the <a href="/dashboard/api-keys" style={{ color: "var(--color-mint)" }}>API Keys page</a>.</p>
             </div>
           </div>
 
@@ -208,6 +216,14 @@ export default function SettingsPage() {
                   <div className="provider-sub">GPT-4o, Claude, Gemini, Llama & more</div>
                 </div>
                 {aiProvider === "openrouter" && <span className="provider-active-badge openrouter">Active</span>}
+              </button>
+              <button className={`provider-btn ${aiProvider === "litellm" ? "active litellm" : ""}`} onClick={() => setAiProvider("litellm")}>
+                <div className="provider-logo">🧭</div>
+                <div>
+                  <div className="provider-name">LiteLLM Gateway</div>
+                  <div className="provider-sub">DeepSeek V4 Pro + controlled fallbacks</div>
+                </div>
+                {aiProvider === "litellm" && <span className="provider-active-badge litellm">Active</span>}
               </button>
             </div>
           </div>
@@ -322,6 +338,22 @@ export default function SettingsPage() {
                 </div>
               </div>
             </div>
+            <div className="settings-section">
+              <h4 className={aiProvider !== "litellm" ? "section-dim" : ""}>LiteLLM Gateway</h4>
+              <div className="form-row-2">
+                <div className="form-group">
+                  <label>Gateway key (leave blank to keep existing)</label>
+                  <input type="password" value={litellmKey} onChange={(e) => setLitellmKey(e.target.value)}
+                    placeholder="sk-tgs-•••• (blank = keep current)" disabled={aiProvider !== "litellm"} />
+                </div>
+                <div className="form-group">
+                  <label>Model alias</label>
+                  <input value={litellmModel} onChange={(e) => setLitellmModel(e.target.value)}
+                    placeholder="techgeek-reasoning" disabled={aiProvider !== "litellm"} />
+                </div>
+              </div>
+              <p className="form-help">Staging only until the gateway health check and contract tests pass.</p>
+            </div>
           </div>
 
           <div className="settings-footer">
@@ -331,7 +363,7 @@ export default function SettingsPage() {
           </div>
 
           <div className="info-box">
-            <strong>💡 Tip:</strong> You can also change the provider in your server <code>.env</code>: <code>AI_PROVIDER=claude</code> | <code>openai</code> | <code>gemini</code> | <code>grok</code> | <code>openrouter</code>. No redeploy needed. OpenRouter gives access to 200+ models with a single key — <strong>including free models</strong>.
+            <strong>💡 Tip:</strong> You can also change the provider in your server <code>.env</code>: <code>AI_PROVIDER=litellm</code> | <code>claude</code> | <code>openai</code> | <code>gemini</code> | <code>grok</code> | <code>openrouter</code>. Keep LiteLLM disabled until staging verification passes.
           </div>
         </div>
 
@@ -390,9 +422,10 @@ export default function SettingsPage() {
               { label: "Database", value: "MySQL 8.0" },
               { label: "Auth", value: "Laravel Sanctum (Bearer Token)" },
               { label: "Deployment", value: "Hostinger PHP + Vercel (Next.js)" },
-              { label: "AI Stack", value: `Claude / OpenAI / Gemini / Grok / GroqCloud / OpenRouter (${aiProvider} active)` },
-              { label: "Admin Login", value: "admin@techgeekstudio.com" },
-              { label: "Admin Password", value: "TechGeek@2025!" },
+              { label: "AI Stack", value: `LiteLLM / DeepSeek / Claude / OpenAI / Gemini / Grok / GroqCloud / OpenRouter (${aiProvider} active)` },
+              // Never render credentials into a public static bundle. The
+              // previous value was compiled into every deployed JS asset.
+              { label: "Admin Login", value: "Managed by secure authentication" },
             ].map(({ label, value }) => (
               <div key={label} className="sysinfo-item">
                 <span className="sysinfo-label">{label}</span>
@@ -430,6 +463,8 @@ export default function SettingsPage() {
         .provider-active-badge.grok{background:#FF6B35}
         .provider-btn.active.openrouter{border-color:#4338CA;background:rgba(67,56,202,0.05)}
         .provider-active-badge.openrouter{background:#4338CA}
+        .provider-btn.active.litellm{border-color:#0EA5E9;background:rgba(14,165,233,0.05)}
+        .provider-active-badge.litellm{background:#0EA5E9}
         .settings-fields{display:flex;flex-direction:column;gap:1.5rem}
         .settings-section h4{font-weight:700;font-size:0.9rem;margin-bottom:1rem;color:var(--color-text-primary)}
         .settings-section h4.section-dim{opacity:0.4}

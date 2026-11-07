@@ -30,6 +30,9 @@ class SettingsController extends Controller
         'GROQ_API_KEY',
         'GROQ_MODEL',
         'OPENROUTER_API_KEY',
+        'LITELLM_API_KEY',
+        'LITELLM_BASE_URL',
+        'LITELLM_MODEL',
         'AI_PROVIDER',
 
         // ── Social Media ──────────────────────────────────────────────────────
