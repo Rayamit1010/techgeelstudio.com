@@ -253,7 +253,10 @@ export default function GscPage() {
   useEffect(() => { if (section === "coverage")    loadCoverage(); }, [section, loadCoverage]);
 
   const notConfigured = ovSource === "not_configured";
-  const oauthResult = typeof window === "undefined" ? null : new URLSearchParams(window.location.search);
+  const [oauthResult, setOauthResult] = useState<URLSearchParams | null>(null);
+  useEffect(() => {
+    setOauthResult(new URLSearchParams(window.location.search));
+  }, []);
 
   // ── Render ────────────────────────────────────────────────────────────────
   return (
