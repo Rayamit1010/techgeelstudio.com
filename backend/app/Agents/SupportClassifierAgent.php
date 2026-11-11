@@ -114,7 +114,7 @@ class SupportClassifierAgent extends BaseAgent
                     ),
                 ]);
 
-                if ($urgency === 'critical') {
+                if ($alertCritical && $urgency === 'critical') {
                     $this->sendCriticalAlert($routeDefault, $lead->name, $lead->message, $intent);
                     $critical++;
                 }
@@ -146,7 +146,7 @@ class SupportClassifierAgent extends BaseAgent
         $lower = strtolower($text);
         foreach (self::URGENCY_KEYWORDS as $level => $keywords) {
             foreach ($keywords as $kw) {
-                if (str_contains($lower, $kw)) return $level;
+                if (preg_match('/\b' . preg_quote($kw, '/') . '\b/u', $lower) === 1) return $level;
             }
         }
         return 'normal';

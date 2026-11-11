@@ -5,7 +5,6 @@ namespace App\Agents;
 use App\Models\AgentTask;
 use App\Models\Blog;
 use App\Models\Page;
-use App\Services\AiProviderService;
 use Illuminate\Support\Facades\Mail;
 
 /**
@@ -140,9 +139,7 @@ class SeoContentGapAgent extends BaseAgent
             return AgentResult::success('No SEO gaps found — content is healthy ✅', ['total_gaps' => 0]);
         }
 
-        $ai      = app(AiProviderService::class);
-        $summary = $this->generatePrioritySummary($ai, $gaps, $total);
-        $html    = $this->buildReport($gaps, $summary, $total);
+        $html    = $this->buildReport($gaps, $total);
 
         try {
             Mail::html($html, function ($mail) use ($recipient, $total) {
@@ -233,37 +230,7 @@ class SeoContentGapAgent extends BaseAgent
         return array_filter($gaps, fn($list) => count($list) > 0);
     }
 
-    private function generatePrioritySummary(AiProviderService $ai, array $gaps, int $total): string
-    {
-        $breakdown = implode("\n", array_map(
-            fn($k, $v) => "- " . ucwords(str_replace('_', ' ', $k)) . ": " . count($v) . " items",
-            array_keys($gaps), $gaps
-        ));
-
-        $prompt = <<<PROMPT
-You are an SEO strategist. Write a 3-4 sentence priority summary for a content team based on this audit.
-
-Total gaps: {$total}
-Breakdown:
-{$breakdown}
-
-Focus on:
-1. The highest-impact issues to fix first (missing meta descriptions + thin content hurt rankings most)
-2. Quick wins (adding tags, keywords)
-3. One action to take this week
-
-Tone: direct, actionable, no fluff. Plain text, no markdown.
-PROMPT;
-
-        try {
-            return $ai->generate($prompt, 'You are a senior SEO strategist writing to a content team.', 250);
-        } catch (\Throwable $e) {
-            $this->warning('AI summary failed: ' . $e->getMessage());
-            return "Audit found {$total} SEO gaps across your content library. Prioritise fixing missing meta descriptions and thin content first, as these have the highest ranking impact. Then address missing target keywords and OG images.";
-        }
-    }
-
-    private function buildReport(array $gaps, string $summary, int $total): string
+    private function buildReport(array $gaps, int $total): string
     {
         $week = now()->format('d M Y');
 
@@ -277,6 +244,13 @@ PROMPT;
             'no_tags'                 => ['label' => 'Missing Tags',              'color' => '#0AFF9D', 'tip' => 'Add 3–5 tags to improve cross-linking'],
             'stale_no_keyword'        => ['label' => 'Stale (6m+) No Keyword',   'color' => '#0AFF9D', 'tip' => 'Update + add keyword to recover old rankings'],
         ];
+
+        $firstIssue = array_key_first(array_intersect_key($labelsMap, $gaps));
+        $summary = "The audit found {$total} SEO gaps. Review the findings below.";
+        if ($firstIssue !== null) {
+            $summary .= ' Start with ' . strtolower($labelsMap[$firstIssue]['label']) . '.';
+        }
+
 
         $tableRows = '';
         foreach ($gaps as $key => $items) {
