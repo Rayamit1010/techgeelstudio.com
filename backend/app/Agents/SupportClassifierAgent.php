@@ -135,7 +135,7 @@ class SupportClassifierAgent extends BaseAgent
         $lower = strtolower($text);
         foreach (self::INTENT_KEYWORDS as $intent => $keywords) {
             foreach ($keywords as $kw) {
-                if (preg_match('/\b' . preg_quote($kw, '/') . '\b/u', $lower) === 1) return $intent;
+                if (str_contains($lower, $kw)) return $intent;
             }
         }
         return 'general';
