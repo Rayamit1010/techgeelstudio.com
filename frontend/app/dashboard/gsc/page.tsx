@@ -143,6 +143,27 @@ export default function GscPage() {
 
   const [section, setSection] = useState<Section>("overview");
   const [days, setDays] = useState(28);
+  const [connecting, setConnecting] = useState(false);
+  const [connectionError, setConnectionError] = useState<string | null>(null);
+
+  const connectSearchConsole = async () => {
+    if (!token || connecting) return;
+    setConnecting(true);
+    setConnectionError(null);
+
+    try {
+      const response = await fetch(`${B}/api/dashboard/gsc/auth-url`, { headers });
+      const result = await response.json();
+      if (!response.ok || typeof result.auth_url !== "string") {
+        throw new Error(result.message || "Unable to start Google authorization.");
+      }
+
+      window.location.assign(result.auth_url);
+    } catch (error) {
+      setConnectionError(error instanceof Error ? error.message : "Unable to start Google authorization.");
+      setConnecting(false);
+    }
+  };
 
   // Overview
   const [overview, setOverview]   = useState<GscOverview | null>(null);
@@ -232,6 +253,7 @@ export default function GscPage() {
   useEffect(() => { if (section === "coverage")    loadCoverage(); }, [section, loadCoverage]);
 
   const notConfigured = ovSource === "not_configured";
+  const oauthResult = typeof window === "undefined" ? null : new URLSearchParams(window.location.search);
 
   // ── Render ────────────────────────────────────────────────────────────────
   return (
@@ -271,10 +293,24 @@ export default function GscPage() {
       <main className="gsc-main">
 
         {/* ── Not configured banner ── */}
+        <div className="gsc-banner">
+          <button type="button" onClick={connectSearchConsole} disabled={!token || connecting}>
+            {connecting ? "Opening Google…" : "Connect Google Search Console"}
+          </button>
+          {connectionError && <span role="alert">{connectionError}</span>}
+          {oauthResult?.get("gsc") === "error" && (
+            <span role="alert">
+              {oauthResult.get("reason") === "property_access"
+                ? "The selected Google account could not access the configured Search Console property."
+                : "Google authorization failed. Try connecting again."}
+            </span>
+          )}
+        </div>
+
         {notConfigured && (
           <div className="gsc-banner">
             <span>⚠️</span>
-            <span>Google Search Console not connected. Go to <a href="/dashboard/settings?tab=api-keys" style={{ color: "#2563EB" }}>Settings → API Keys</a> to connect.</span>
+            <span>Search Console data is unavailable. Check the property in <a href="/dashboard/api-keys" style={{ color: "#2563EB" }}>API Keys</a> and connect with the Google account that has access.</span>
           </div>
         )}
 
