@@ -5,7 +5,7 @@ const checks = [];
 function check(name, ok, detail) { checks.push({ name, ok, detail }); }
 
 check('node_version', Number(process.versions.node.split('.')[0]) >= 18, process.version);
-check('studio_layout', (() => { try { const studio = require('./studio-design'); return studio.VERSION === 'studio-v4.3' && typeof studio.compose === 'function'; } catch { return false; } })(), 'studio-v4.3');
+check('studio_layout', (() => { try { const studio = require('./studio-design'); return studio.VERSION === 'studio-v4.4' && typeof studio.compose === 'function'; } catch { return false; } })(), 'studio-v4.4');
 check('renderer', fs.existsSync(path.join(__dirname, 'render.js')), 'render.js');
 check('publisher', fs.existsSync(path.join(__dirname, 'publish.js')), 'publish.js');
 check('history', fs.existsSync(path.join(__dirname, 'history.js')), 'history.js');

@@ -2,7 +2,7 @@
  * Studio v4. Pure composition for square, 4:5 and 9:16 editorial creatives.
  * No accounts, provider requests, hosting or publication in this module.
  */
-const VERSION = "studio-v4.3";
+const VERSION = "studio-v4.4";
 const { brandLogo } = require("./brand-logo");
 const { storyFor } = require("./creative-story");
 const { icon, iconFor, illustration } = require("./creative-art");
@@ -51,9 +51,10 @@ function compose(raw, options = {}, tools) {
   function brand() {
     const y = f.header;
     const issue = format === "square" ? "GROWTH NOTES" : String(slide + 1).padStart(2, "0") + " / 05";
-    const logo = brandLogo(f.x + (closing ? 10 : 0), y - 12 + (closing ? 8 : 0), closing ? 200 : 220, dark);
+    const plate = dark || closing;
+    const logo = brandLogo(f.x + (plate ? 10 : 0), y - 12 + (plate ? 8 : 0), plate ? 200 : 220, false);
     brandBounds.push({ x: logo.x, y: logo.y, width: logo.width, height: logo.height });
-    return (closing ? rect(f.x, y - 12, 220, 104, COLORS.paper, 14) : "") + logo.svg + text(issue, { x: f.x + f.widthText - 170, y: y + 12, width: 170, height: 32, size: 16, min: 14, lines: 1, weight: "sb", color: muted, tracking: 1 });
+    return (plate ? rect(f.x, y - 12, 220, 104, COLORS.paper, 18) : "") + logo.svg + text(issue, { x: f.x + f.widthText - 170, y: y + 12, width: 170, height: 32, size: 16, min: 14, lines: 1, weight: "sb", color: muted, tracking: 1 });
   }
   function checklist(y) {
     return points.map((point, i) => {
@@ -70,10 +71,12 @@ function compose(raw, options = {}, tools) {
     for (let i = 0; i < n; i++) {
       const x = box.x + i * (w + gap), y = box.y, active = i === n - 1;
       const fg = active ? COLORS.white : COLORS.ink;
-      inner.push(rect(x, y, w, h, active ? accent : COLORS.white, 20));
-      inner.push(icon(data.icons[i] || "check", x + 22, y + 26, 64, fg, 2.1));
-      inner.push(text(data.labels[i], { x: x + 22, y: y + 112, width: w - 44,
-        height: h - 122, size: 36, min: 32, lines: 2, weight: "sb", color: fg }, labels));
+      inner.push(rect(x, y + 7, w, h, dark ? "#0F1D16" : "#E2E8DF", 26));
+      inner.push(rect(x, y, w, h, active ? accent : COLORS.white, 26));
+      inner.push(rect(x + 20, y + 24, 84, 84, active ? "#FFFFFF" : "#E7F3E9", 24));
+      inner.push(icon(data.icons[i] || "check", x + 36, y + 40, 52, accent, 2.1));
+      inner.push(text(data.labels[i], { x: x + 22, y: y + 132, width: w - 44,
+        height: h - 142, size: 40, min: 34, lines: 2, weight: "sb", color: fg }, labels));
       if (data.layout !== "comparison" && i < n - 1) {
         const cx = x + w + gap / 2, cy = y + h / 2;
         inner.push('<path d="M' + (cx - 7) + ' ' + cy + 'h14m-6-5 6 5-6 5" fill="none" stroke="' +
@@ -83,7 +86,7 @@ function compose(raw, options = {}, tools) {
     diagrams.push({ ...box, blocks: labels, key: data.key, labels: data.labels });
     return inner.join("");
   }
-  sections.push(rect(0, 0, f.width, f.height, bg), rect(0, 0, 12, f.height, accent), brand());
+  sections.push(rect(0, 0, f.width, f.height, bg), rect(0, 0, f.width, 8, accent), brand());
   const category = closing ? "YOUR NEXT CHECK" : step ?
     "STEP " + String(slide).padStart(2, "0") + " / " + clean(raw.category || "Digital Marketing") : clean(raw.category || "Digital Marketing");
   sections.push(rect(f.x, f.category + 6, 7, 22, dark || closing ? "#A9E9C0" : accent, 3));
@@ -92,20 +95,24 @@ function compose(raw, options = {}, tools) {
   if (step) {
     const st = story.steps[slide - 1];
     sections.push(text(st.title, { y: 245 + offset, height: 240, size: 88, min: 50, lines: 4, weight: "xb", tracking: -1.6 }));
-    sections.push(text(st.detail, { y: 520 + offset, height: 150, size: 40, min: 36, lines: 3, color: muted }));
+    const titleBottom = blocks[blocks.length - 1].bottom;
+    const detailY = Math.max(420 + offset, titleBottom + 30);
+    sections.push(text(st.detail, { y: detailY, height: 150, size: 40, min: 36, lines: 3, color: muted }));
     sections.push(text("ILLUSTRATIVE EXAMPLE", { y: 682 + offset, height: 34, size: 18, min: 16,
       lines: 1, weight: "sb", color: muted, tracking: 1 }));
     sections.push(diagram(st, { x: f.x, y: 730 + offset, width: f.widthText, height: 270 }));
-    sections.push(rect(f.x, 1068 + offset, f.widthText, 128, "#243C2F", 20));
+    sections.push(rect(f.x, 1068 + offset, f.widthText, 128, "#243C2F", 24));
     sections.push(icon("check", f.x + 20, 1106 + offset, 44, "#A9E9D0", 2));
     sections.push(text(st.question, { x: f.x + 88, y: 1080 + offset, width: f.widthText - 112,
       height: 108, size: 38, min: 34, lines: 2, color: COLORS.white }));
   } else if (closing) {
     story.ending.forEach((line, i) => sections.push(text(line, { y: 245 + offset + i * 116,
       height: 112, size: 88, min: 64, lines: 1, weight: "xb", tracking: -1.6 })));
-    sections.push(rect(f.x, 630 + offset, f.widthText, 122, COLORS.white, 22));
+    sections.push(rect(f.x, 638 + offset, f.widthText, 122, "#00672D", 24));
+    sections.push(rect(f.x, 630 + offset, f.widthText, 122, COLORS.white, 24));
+    sections.push(icon("check", f.x + f.widthText - 84, 668 + offset, 44, accent, 2.4));
     sections.push(text(raw.cta || "Save this checklist", { x: f.x + 30, y: 654 + offset,
-      width: f.widthText - 60, height: 80, size: 44, min: 36, lines: 1, weight: "sb", color: COLORS.ink }));
+      width: f.widthText - 140, height: 80, size: 44, min: 36, lines: 1, weight: "sb", color: COLORS.ink }));
     sections.push(text("THREE CHECKPOINTS TO KEEP", { y: 796 + offset, height: 42, size: 20,
       min: 18, lines: 1, weight: "sb", color: muted, tracking: 1 }));
     sections.push(checklist(850 + offset));
@@ -115,7 +122,9 @@ function compose(raw, options = {}, tools) {
     sections.push(text(title, { y: square ? 215 : 245 + offset, width: illustrationLed && square ? 550 : f.widthText,
       height: square ? 280 : 350, size: square ? 78 : 92, min: 48, lines: illustrationLed ? 5 : 4,
       weight: "xb", tracking: -1.7, accentLast: true }));
-    sections.push(text(raw.subtext || "", { y: square ? 510 : 625 + offset, height: square ? 90 : 130,
+    const coverTitleBottom = blocks[blocks.length - 1].bottom;
+    const subY = square && !illustrationLed ? Math.max(370, coverTitleBottom + 32) : square ? 510 : Math.max(540 + offset, coverTitleBottom + 34);
+    sections.push(text(raw.subtext || "", { y: subY, height: square ? 90 : 130,
       size: 38, min: 34, lines: square ? 2 : 3, color: muted }));
     if (illustrationLed) {
       if (square) {
@@ -137,7 +146,7 @@ function compose(raw, options = {}, tools) {
       sections.push(diagram(example, { x: f.x, y: square ? 658 : 854 + offset,
         width: f.widthText, height: square ? 275 : 270 }));
     }
-    if (!square) sections.push(text("Swipe through the three checkpoints.", { y: 1155 + offset,
+    if (!square) sections.push(text(format === "reel" ? "Three steps. One clearer process." : "Swipe for the three checkpoints.", { y: 1155 + offset,
       height: 60, size: 34, min: 32, lines: 1, weight: "sb", color: accent }));
   }
   sections.push(rect(f.x, f.footer, f.widthText, 1, dark || closing ? "#557460" : COLORS.rule));
@@ -146,7 +155,7 @@ function compose(raw, options = {}, tools) {
     sections.push(text(raw.cta || "Save this checklist", { x: f.x + 480, y: f.footer + 25,
       width: f.widthText - 480, height: 46, size: 26, min: 24, lines: 1, weight: "sb", color: accent }));
   } else {
-    for (let i = 0; i < 5; i++) sections.push(rect(f.x + f.widthText - 172 + i * 36, f.footer + 35, 24, 5,
+    for (let i = 0; i < 5; i++) sections.push(rect(f.x + f.widthText - 360 + i * 76, f.footer + 35, 56, 7,
       i === slide ? (dark || closing ? COLORS.white : accent) : (dark || closing ? "#6C8C76" : "#CEDBD0"), 2));
   }
   const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + f.width + '" height="' + f.height +

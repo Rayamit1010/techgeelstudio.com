@@ -1,4 +1,4 @@
-# Social design v4.3
+# Social design v4.4
 
 The default renderer now shares one editorial system across square feed posts,
 portrait carousels and native vertical Reel scenes. Charcoal, warm ivory and brand
@@ -19,7 +19,7 @@ of server-installed fonts.
 
 Set a topic's designVersion to "editorial-v3" for the previous editorial
 cover/square carousel/vertical scenes, or "legacy" for the earlier light layout.
-The default is "studio-v4.3". Creative version receipts use the selected version.
+The default is "studio-v4.4". Creative version receipts use the selected version.
 Saved posts and successful platform IDs are not republished.
 
 Long words are split to fit their text boxes; oversized copy is reduced and,
@@ -86,3 +86,14 @@ on green. The full lockup keeps its
 aspect ratio and header clear space. Use an original vector master when available.
 Primary text/CTA green is #007D35; charcoal is #17251F. All theme indices keep the
 same green identity. Illustrations use coordinated sage, mint and amber details.
+
+## Professional composition refinement
+
+Adaptive title-to-description spacing reduces dead space for short hooks while
+reserving room for long copy. Diagram nodes have consistent inset icon badges,
+40px labels and subtle grounded shadows. The closing CTA receives a discrete
+check icon and elevation. Full-width top trim replaces the heavy side rail;
+larger progress segments make the five-frame sequence easier to follow.
+Every dark/green slide now uses an ivory logo plate for consistent legibility
+and original green recognition. Reel guidance describes playback, while carousel
+guidance explicitly invites swiping. Existing publication behavior is unchanged.

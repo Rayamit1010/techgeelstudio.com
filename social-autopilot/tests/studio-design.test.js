@@ -160,3 +160,12 @@ test("approved logo and green brand treatments remain self-contained", async () 
     assert.equal((await sharp(png).metadata()).hasAlpha, true);
   }
 });
+
+test("Reel guidance matches playback while carousel guidance matches swiping", () => {
+  const topic = fallbackTopic();
+  const reel = composeCreative(topic, { format: "reel" });
+  const carousel = composeCreative(topic, { format: "carousel" });
+  assert.ok(reel.blocks.flatMap(b => b.lines).join(" ").includes("Three steps. One clearer process."));
+  assert.doesNotMatch(reel.blocks.flatMap(b => b.lines).join(" "), /Swipe/);
+  assert.ok(carousel.blocks.flatMap(b => b.lines).join(" ").includes("Swipe for the three checkpoints."));
+});
