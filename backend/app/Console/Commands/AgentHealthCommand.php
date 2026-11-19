@@ -116,7 +116,7 @@ class AgentHealthCommand extends Command
             $lines[] = '';
             $lines[] = 'FAILING:';
             foreach ($failing as $f) {
-                $lines[] = sprintf('  %-28s %s', $f['key'], mb_substr($f['summary'], 0, 90));
+                $lines[] = sprintf('  %-28s %s', $f['key'], $this->failureSummary($f['summary']));
             }
         }
 
@@ -142,6 +142,24 @@ class AgentHealthCommand extends Command
         $this->notify($problem, $fleetDown, $report, count($overdue), count($failing));
 
         return self::SUCCESS;
+    }
+
+
+    /**
+     * Keep safe category counts visible even when an event prefix fills the preview.
+     * Only the fixed categories emitted by SocialAutoPublishAgent may bypass
+     * the preview limit; never append arbitrary exception/provider text.
+     */
+    private function failureSummary(string $summary): string
+    {
+        $parts = explode('; failure reasons: ', $summary, 2);
+        $category = '(?:provider_unavailable|database_error|application_error)';
+        if (count($parts) === 2
+            && preg_match('/\A' . $category . '=[0-9]+(?:, ' . $category . '=[0-9]+)*\z/', $parts[1])) {
+            return mb_substr($parts[0], 0, 90) . '; failure reasons: ' . $parts[1];
+        }
+
+        return mb_substr($summary, 0, 90);
     }
 
     /** Throttle repeat alerts so an ongoing outage does not become hourly spam. */
