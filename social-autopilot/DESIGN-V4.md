@@ -1,4 +1,4 @@
-# Social design v4
+# Social design v4.1
 
 The default renderer now shares one editorial system across square feed posts,
 portrait carousels and native vertical Reel scenes. Navy, warm ivory and brand
@@ -19,7 +19,7 @@ of server-installed fonts.
 
 Set a topic's designVersion to "editorial-v3" for the previous editorial
 cover/square carousel/vertical scenes, or "legacy" for the earlier light layout.
-The default is "studio-v4". Creative version receipts use the selected version.
+The default is "studio-v4.1". Creative version receipts use the selected version.
 Saved posts and successful platform IDs are not republished.
 
 Long words are split to fit their text boxes; oversized copy is reduced and,
@@ -41,3 +41,17 @@ uses the repository's lockfile dependencies and Node 20.
 
 Design previews are illustrative lead-generation advice, not client results.
 No engagement, reach or lead improvement is claimed from changing the artwork.
+
+## Illustrated creative update
+
+Eight original vector scenes cover lead capture, search, ads, social content,
+automation, analytics, websites and strategy. Icons follow the advice in each
+step: enquiry inboxes, owners, replies, links, reporting and other actions.
+Mint and amber accents complement the approved navy/ivory/blue system.
+
+Cover headlines and illustrations have separate reserved regions. Carousel
+steps pair the advice with a visual metaphor, and Reel text/art stay in the
+central safe area. Layout regressions now reject text/illustration collisions.
+The artwork contains no text-rendered emoji, remote images, stock dependencies
+or model-generated numerical claims. It is symbolic editorial illustration,
+not a screenshot, actual customer record or measured performance chart.

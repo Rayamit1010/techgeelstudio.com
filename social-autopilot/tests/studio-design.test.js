@@ -24,6 +24,16 @@ test("all editorial fallbacks fit every studio surface without overlapping text"
         assert.ok(box.y >= (format === "reel" ? 220 : 0));
         assert.ok(box.bottom <= (format === "reel" ? 1600 : design.height));
       }
+      for (const art of design.visuals) {
+        assert.ok(art.x >= 80 && art.x + art.width <= 1000);
+        assert.ok(art.y >= (format === "reel" ? 220 : 0));
+        assert.ok(art.y + art.height <= (format === "reel" ? 1600 : design.height));
+        for (const box of design.blocks) {
+          const overlapX = Math.max(art.x, box.x) < Math.min(art.x + art.width, box.x + box.width);
+          const overlapY = Math.max(art.y, box.y) < Math.min(art.y + art.height, box.bottom);
+          assert.ok(!(overlapX && overlapY), format + " slide " + slide + " has text/art overlap");
+        }
+      }
       for (let i = 0; i < design.blocks.length; i++) for (let j = i + 1; j < design.blocks.length; j++) {
         const a = design.blocks[i], b = design.blocks[j];
         const overlapX = Math.max(a.x, b.x) < Math.min(a.x + a.width, b.x + b.width);
@@ -60,4 +70,23 @@ test("explicit legacy versions keep square carousel compatibility", async t => {
     assert.equal(slides.length, 5);
     assert.equal((await sharp(slides[0]).metadata()).height, 1080);
   }
+});
+
+
+test("illustrations and icons match the topic without external fonts or assets", () => {
+  const { sceneFor, iconFor, icon, illustration } = require("../creative-art");
+  const topics = { search: "Local SEO", leads: "Lead Generation", automation: "AI Automation", social: "Social Media", ads: "Paid Ads", analytics: "Analytics Reporting", web: "Website Design", strategy: "Brand Strategy" };
+  for (const [kind, category] of Object.entries(topics)) {
+    assert.equal(sceneFor({ category }), kind);
+    const art = illustration(kind, { x: 0, y: 0, width: 360, height: 300, accent: "#2455F4" });
+    assert.ok(art.includes('data-illustration="' + kind + '"'));
+    assert.doesNotMatch(art, /NaN|undefined|Infinity|<image|<text|https?:/);
+  }
+  assert.equal(iconFor("Capture an enquiry"), "inbox");
+  assert.equal(iconFor("Assign an owner"), "user");
+  assert.equal(iconFor("Track the reply"), "chat");
+  assert.equal(iconFor("Track calls and enquiries"), "chart");
+  assert.equal(iconFor("Update contact details"), "user");
+  assert.equal(sceneFor({ category: "Chair design" }), "strategy");
+  assert.doesNotMatch(icon("<bad>", 0, 0, 24, "#142033"), /<bad>/);
 });

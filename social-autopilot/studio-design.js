@@ -2,7 +2,8 @@
  * Studio v4. Pure composition for square, 4:5 and 9:16 editorial creatives.
  * No accounts, provider requests, hosting or publication in this module.
  */
-const VERSION = "studio-v4";
+const VERSION = "studio-v4.1";
+const { icon, iconFor, sceneFor, illustration } = require("./creative-art");
 const COLORS = { paper: "#F7F5EF", ink: "#142033", muted: "#526079", rule: "#D9DFE8", white: "#FFFFFF" };
 const ACCENTS = ["#2455F4", "#5041D9", "#005FC4"];
 const FORMATS = {
@@ -23,7 +24,7 @@ function compose(raw, options = {}, tools) {
   const bg = closing ? accent : dark ? COLORS.ink : COLORS.paper;
   const ink = dark || closing ? COLORS.white : COLORS.ink;
   const muted = dark || closing ? "#CBD6EB" : COLORS.muted;
-  const sections = [], blocks = [];
+  const sections = [], blocks = [], visuals = [];
   const rect = (x, y, w, h, color, r = 0) =>
     '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + r + '" fill="' + color + '"/>';
   const arrow = (x, y, color, size = 24) =>
@@ -56,8 +57,10 @@ function compose(raw, options = {}, tools) {
       const fill = selected ? accent : dark || closing ? (closing ? "#1B46CA" : "#1F2E46") : COLORS.white;
       const numberColor = selected || dark || closing ? COLORS.white : accent;
       return rect(f.x, y + i * row, f.widthText, row - 10, fill, 14) +
-        tp("sb", String(i + 1).padStart(2, "0"), f.x + 22, y + i * row + 43, 26, numberColor) +
-        text(point, { x: f.x + 92, y: y + i * row + 9, width: f.widthText - 155, height: row - 24,
+        tp("sb", String(i + 1).padStart(2, "0"), f.x + 18, y + i * row + 43, 18, numberColor) +
+        rect(f.x + 57, y + i * row + 17, 40, 40, selected ? "#416CF6" : dark || closing ? "#34466A" : "#E8EEFF", 11) +
+        icon(iconFor(point, iconFor(raw.category)), f.x + 65, y + i * row + 25, 24, numberColor) +
+        text(point, { x: f.x + 120, y: y + i * row + 9, width: f.widthText - 182, height: row - 24,
           size: format === "square" ? 29 : 30, min: 22, lines: 2, weight: "sb",
           color: dark || closing || selected ? COLORS.white : COLORS.ink }) +
         arrow(f.x + f.widthText - 45, y + i * row + (row - 10) / 2, selected || dark || closing ? COLORS.white : accent, 18);
@@ -65,15 +68,30 @@ function compose(raw, options = {}, tools) {
   }
   const headline = closing ? "Make your next move." : step ? points[slide - 1] :
     clean((format === "reel" ? raw.hook : raw.headline) || raw.headline || "A clearer plan for your next campaign.");
-  const titleY = step ? f.title + (format === "reel" ? 36 : 80) : f.title;
-  const titleH = step ? f.titleH - (format === "reel" ? 24 : 80) : f.titleH;
+  const titleY = step && format === "carousel" ? 275 : f.title;
+  const titleH = format === "reel" && !closing ? 330 : step ? 275 : f.titleH;
+  const titleW = format === "reel" || step ? f.widthText : format === "square" ? 550 : 530;
+  const artBox = format === "square" ? { x: 660, y: 220, width: 340, height: 284 }
+    : format === "reel" ? (closing ? { x: 575, y: 650, width: 313, height: 260 } : { x: 560, y: 790, width: 328, height: 260 })
+    : step ? { x: 620, y: 550, width: 380, height: 240 } : { x: 650, y: 270, width: 350, height: 300 };
   sections.push(rect(0, 0, f.width, f.height, bg), rect(0, 0, 12, f.height, accent), brand());
   const category = closing ? "SAVE IT. USE IT." : step ?
     "STEP " + String(slide).padStart(2, "0") + " / " + clean(raw.category || "Digital Marketing") : clean(raw.category || "Digital Marketing");
   sections.push(rect(f.x, f.category + 6, 7, 20, dark || closing ? "#A9C1FF" : accent, 3));
   sections.push(text(category.toUpperCase(), { x: f.x + 22, y: f.category, width: f.widthText - 22, height: 46, size: 19, min: 16, lines: 1, weight: "sb", color: dark || closing ? "#C6D6FF" : accent, tracking: 1.5 }));
-  sections.push(text(headline, { y: titleY, height: titleH, size: format === "square" ? 88 : 96, min: 44, lines: format === "square" ? 3 : 4, weight: "xb", tracking: -1.8, accentLast: !dark && !closing }));
-  if (!closing) sections.push(text(raw.subtext || "", { y: f.sub, height: f.subH, size: format === "reel" ? 34 : 28, min: 23, lines: format === "reel" ? 3 : 2, color: muted }));
+  sections.push(text(headline, { y: titleY, width: titleW, height: titleH, size: format === "square" ? 78 : 96, min: 44, lines: format === "square" ? 4 : 5, weight: "xb", tracking: -1.8, accentLast: !dark && !closing }));
+  const scene = sceneFor(raw);
+  visuals.push({ ...artBox, scene });
+  sections.push(illustration(scene, { ...artBox, accent, dark: dark || closing, step: step ? slide : 0 }));
+  if (!closing) {
+    const sideNote = format === "reel" || (step && format === "carousel");
+    sections.push(text(raw.subtext || "", {
+      y: format === "reel" ? 830 : step ? 600 : f.sub,
+      width: sideNote ? (format === "reel" ? 430 : 500) : f.widthText,
+      height: sideNote ? (format === "reel" ? 220 : 160) : f.subH,
+      size: format === "reel" ? 32 : 28, min: 23, lines: sideNote ? 5 : 2, color: muted,
+    }));
+  }
   if (closing) {
     const ctaY = format === "reel" ? 920 : 640;
     sections.push(rect(f.x, ctaY, f.widthText, 120, COLORS.white, 20));
@@ -98,6 +116,6 @@ function compose(raw, options = {}, tools) {
   const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + f.width + '" height="' + f.height +
     '" viewBox="0 0 ' + f.width + ' ' + f.height + '">' + sections.join("") + '</svg>';
   if (/NaN|Infinity|undefined/.test(svg)) throw new Error("Invalid studio layout");
-  return { svg, width: f.width, height: f.height, blocks, version: VERSION };
+  return { svg, width: f.width, height: f.height, blocks, visuals, version: VERSION };
 }
 module.exports = { compose, VERSION, FORMATS, COLORS };
