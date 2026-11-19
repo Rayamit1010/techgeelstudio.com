@@ -179,12 +179,21 @@ function tp(key, text, x, y, size, fill, { anchor = "start", tracking = 0 } = {}
 /** Greedy word-wrap using real glyph widths rather than a character count. */
 function wrapByWidth(text, key, fsize, tracking, maxW) {
   const words = String(text).trim().split(/\s+/).filter(Boolean);
-  const lines = [];
-  let line = "";
-  for (const w of words) {
-    const cand = line ? line + " " + w : w;
-    if (measure(key, cand, fsize, tracking) > maxW && line) { lines.push(line); line = w; }
-    else line = cand;
+  const pieces = words.flatMap(word => {
+    if (measure(key, word, fsize, tracking) <= maxW) return [word];
+    const chunks = []; let chunk = "";
+    for (const char of word) {
+      if (chunk && measure(key, chunk + char, fsize, tracking) > maxW) { chunks.push(chunk); chunk = ""; }
+      chunk += char;
+    }
+    if (chunk) chunks.push(chunk);
+    return chunks;
+  });
+  const lines = []; let line = "";
+  for (const word of pieces) {
+    const candidate = line ? line + " " + word : word;
+    if (line && measure(key, candidate, fsize, tracking) > maxW) { lines.push(line); line = word; }
+    else line = candidate;
   }
   if (line) lines.push(line);
   return lines;
@@ -205,14 +214,15 @@ function fitLines(text, key, { maxLines, tracking = 0, maxW = CW, budgetH = Infi
     const lh = Math.round(fsize * lhRatio);
     if (lines.length <= maxLines && lines.length * lh <= budgetH) return { lines, fsize, lh };
   }
-  const fsize = fsMin;
-  const lh = Math.round(fsize * lhRatio);
+  const fsize = fsMin, lh = Math.round(fsize * lhRatio);
+  const allowed = Math.min(maxLines, Math.floor(budgetH / lh));
+  if (allowed < 1) throw new Error("Text box has no room for a readable line");
   const all = wrapByWidth(text, key, fsize, tracking, maxW);
-  const lines = all.slice(0, maxLines);
-  if (all.length > maxLines && lines.length) {
-    let s = lines[lines.length - 1];
-    while (s.length > 1 && measure(key, s + "…", fsize, tracking) > maxW) s = s.slice(0, -1);
-    lines[lines.length - 1] = s.replace(/[\s,;:]+$/, "") + "…";
+  const lines = all.slice(0, allowed);
+  if (all.length > allowed && lines.length) {
+    let last = lines[lines.length - 1];
+    while (last && measure(key, last + "…", fsize, tracking) > maxW) last = last.slice(0, -1);
+    lines[lines.length - 1] = last.replace(/[\s,;:]+$/, "") + "…";
   }
   return { lines, fsize, lh };
 }
@@ -309,7 +319,8 @@ async function renderEditorialPost(raw, outPath, themeIndex) {
 }
 
 async function renderPost(raw, outPath, themeIndex) {
-  if (raw.designVersion !== "legacy") return renderEditorialPost(raw, outPath, themeIndex);
+  if (raw.designVersion !== "legacy" && raw.designVersion !== "editorial-v3") return writeStudio(raw, outPath, { format: "square", themeIndex });
+  if (raw.designVersion === "editorial-v3") return renderEditorialPost(raw, outPath, themeIndex);
   // Sanitise every incoming string once, up front, so no downstream layout
   // maths is done against characters that will not be drawn.
   const t = {
@@ -543,7 +554,7 @@ function reelFooter(accent, label = "SAVE THIS") {
  * Text is intentionally large and subtitle-safe so the same asset works with
  * voiceover or native audio layered later by video.js.
  */
-async function renderReelScenes(raw, outDir, themeIndex) {
+async function renderLegacyReelScenes(raw, outDir, themeIndex) {
   const t = {
     category: clean(raw.category || "Digital Marketing"),
     headline: clean(raw.headline),
@@ -616,7 +627,7 @@ async function renderReelScenes(raw, outDir, themeIndex) {
  *
  * @returns {Promise<string[]>} slide paths in order (Instagram needs 3-10).
  */
-async function renderCarousel(raw, outDir, themeIndex) {
+async function renderLegacyCarousel(raw, outDir, themeIndex) {
   fs.mkdirSync(outDir, { recursive: true });
   const t = {
     category: clean(raw.category || "Digital Marketing"),
@@ -699,7 +710,33 @@ async function renderCarousel(raw, outDir, themeIndex) {
   return paths;
 }
 
-module.exports = { renderPost, renderCarousel, renderReelScenes, REEL_W, REEL_H };
+const { compose, VERSION: CREATIVE_VERSION } = require("./studio-design");
+function composeCreative(raw, options = {}) {
+  return compose(raw, { ...options, themeIndex: options.themeIndex ?? Math.floor(Date.now() / 86400000) }, { clean, tp, fitLines, measure });
+}
+async function writeStudio(raw, output, options) {
+  const { svg } = composeCreative(raw, options);
+  await sharp(Buffer.from(svg)).jpeg({ quality: 94, chromaSubsampling: "4:4:4" }).toFile(output);
+  return output;
+}
+async function renderSeries(raw, dir, format, themeIndex) {
+  fs.mkdirSync(dir, { recursive: true });
+  const paths = [];
+  for (let slide = 0; slide < 5; slide++) {
+    const output = path.join(dir, (format === "reel" ? "reel-" : "slide-") + (slide + 1) + ".jpg");
+    paths.push(await writeStudio(raw, output, { format, slide, themeIndex }));
+  }
+  return paths;
+}
+async function renderCarousel(raw, dir, themeIndex) {
+  if (["legacy", "editorial-v3"].includes(raw.designVersion)) return renderLegacyCarousel(raw, dir, themeIndex);
+  return renderSeries(raw, dir, "carousel", themeIndex);
+}
+async function renderReelScenes(raw, dir, themeIndex) {
+  if (["legacy", "editorial-v3"].includes(raw.designVersion)) return renderLegacyReelScenes(raw, dir, themeIndex);
+  return renderSeries(raw, dir, "reel", themeIndex);
+}
+module.exports = { renderPost, renderCarousel, renderReelScenes, composeCreative, CREATIVE_VERSION, REEL_W, REEL_H };
 
 if (require.main === module) {
   const [category, headline, subtext, out, theme, pts] = process.argv.slice(2);
@@ -714,4 +751,5 @@ if (require.main === module) {
     theme !== undefined && theme !== "" ? Number(theme) : undefined
   ).then((p) => console.log("rendered:", p));
 }
+
 

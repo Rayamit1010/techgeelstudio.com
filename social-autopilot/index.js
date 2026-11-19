@@ -6,6 +6,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const { localDate, collectContext } = require("./editorial");
+const { VERSION: CREATIVE_VERSION } = require("./studio-design");
 const { platformCaptions, qualityIssues } = require("./content-quality");
 const { IDS, configuredPlatforms, pendingPlatforms, publishPending, postX, postYouTube, PublishError, SkipPlatform } = require("./platform-adapters");
 function runtime() {
@@ -89,7 +90,7 @@ async function runLocked({ env, now, deps }) {
       pillar: topic.pillar, source: topic._source, category: topic.category,
       headline: topic.headline, hook: topic.hook, blogSlug: topic._blogSlug || null,
       research: topic.research || null, event: topic._event || null,
-      creativeVersion: "editorial-v3", topicPayload: topic,
+      creativeVersion: topic.designVersion === "legacy" ? "legacy" : topic.designVersion === "editorial-v3" ? "editorial-v3" : CREATIVE_VERSION, topicPayload: topic,
       format: reel ? "reel" : slides ? "carousel" : "image",
       durationSeconds: reel && scenes ? deps.video.reelDuration(scenes.length) : null,
     });
@@ -156,3 +157,4 @@ async function runLocked({ env, now, deps }) {
 }
 if (require.main === module) run().catch(error => { console.error("FATAL:", error.message); process.exitCode = 1; });
 module.exports = { run, runtime };
+
