@@ -250,7 +250,7 @@ abstract class BaseAgent
 
         return $this->wakeResult->success
             ? AgentResult::success("{$event}: " . $this->wakeResult->summary, $this->wakeResult->metrics + ['woken_by' => $event])
-            : AgentResult::failure("{$event}: " . $this->wakeResult->summary, ['woken_by' => $event]);
+            : AgentResult::failure("{$event}: " . $this->wakeResult->summary, $this->wakeResult->metrics + ['woken_by' => $event]);
     }
 
     /** An event-triggered sweep was this tick's run: record it like one. */
@@ -308,6 +308,12 @@ abstract class BaseAgent
 
     // ── Public entry point ─────────────────────────────────────────────────
 
+    /** Agents with no safe unlocked mode can opt out of the legacy fallback. */
+    protected function requiresRunLock(): bool
+    {
+        return false;
+    }
+
     public function execute(bool $force = false): AgentResult
     {
         // V2 fleet guard: prevent overlapping cron ticks, manual runs, and
@@ -321,6 +327,9 @@ abstract class BaseAgent
                 return AgentResult::skipped('another run is already in progress');
             }
         } catch (\Throwable) {
+            if ($this->requiresRunLock()) {
+                return AgentResult::failure('Concurrency lock unavailable; no work attempted.');
+            }
             // Some local test stores do not implement atomic locks. Preserve
             // existing execution behavior there; production stores do.
             $lock = null;
