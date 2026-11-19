@@ -24,6 +24,11 @@ test("all editorial fallbacks fit every studio surface without overlapping text"
         assert.ok(box.y >= (format === "reel" ? 220 : 0));
         assert.ok(box.bottom <= (format === "reel" ? 1600 : design.height));
       }
+      for (const logo of design.brandBounds) {
+        assert.ok(logo.x >= 80 && logo.x + logo.width <= 1000);
+        assert.ok(logo.y >= (format === "reel" ? 200 : 0));
+        assert.ok(logo.y + logo.height <= FORMATS[format].category);
+      }
       for (const diagram of design.diagrams) {
         assert.ok(diagram.x >= 80 && diagram.x + diagram.width <= 1000);
         assert.ok(diagram.y >= (format === "reel" ? 220 : 0));
@@ -139,4 +144,19 @@ test("topic families select three coordinated cover treatments", () => {
   }
   assert.equal(storyFor({ category: "Local SEO", coverLayout: "process" }).layout, "process");
   assert.equal(storyFor({ category: "Local SEO", coverLayout: "unknown" }).layout, "illustration");
+});
+
+test("approved logo and green brand treatments remain self-contained", async () => {
+  const { brandLogo } = require("../brand-logo");
+  const sharp = require("sharp");
+  const light = brandLogo(0, 0, 600), dark = brandLogo(0, 0, 600, true);
+  assert.ok(light.svg.includes("data:image/png;base64,"));
+  assert.ok(dark.svg.includes('filter="url(#brand-white)"'));
+  const d = composeCreative(fallbackTopic(), { format: "carousel", slide: 4 });
+  assert.ok(d.svg.includes('data-brand="techgeekstudio"'));
+  assert.doesNotMatch(d.svg, /#2455F4|#5041D9|#005FC4/);
+  for (const logo of [light, dark]) {
+    const png = await sharp(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="264">' + logo.svg + '</svg>')).png().toBuffer();
+    assert.equal((await sharp(png).metadata()).hasAlpha, true);
+  }
 });

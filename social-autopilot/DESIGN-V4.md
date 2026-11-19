@@ -1,8 +1,8 @@
-# Social design v4.2
+# Social design v4.3
 
 The default renderer now shares one editorial system across square feed posts,
-portrait carousels and native vertical Reel scenes. Navy, warm ivory and brand
-blue replace mixed template styles. Outlined Poppins text remains independent
+portrait carousels and native vertical Reel scenes. Charcoal, warm ivory and brand
+green replace mixed template styles. Outlined Poppins text remains independent
 of server-installed fonts.
 
 - Feed cover: 1080 x 1080.
@@ -19,7 +19,7 @@ of server-installed fonts.
 
 Set a topic's designVersion to "editorial-v3" for the previous editorial
 cover/square carousel/vertical scenes, or "legacy" for the earlier light layout.
-The default is "studio-v4.2". Creative version receipts use the selected version.
+The default is "studio-v4.3". Creative version receipts use the selected version.
 Saved posts and successful platform IDs are not republished.
 
 Long words are split to fit their text boxes; oversized copy is reduced and,
@@ -74,3 +74,15 @@ Original points remain in topic snapshots/captions and the final recap; examples
 still require editorial review for relevance, especially ambiguous wording.
 Automated checks cover diagram-label containment, text/diagram separation,
 three cover treatments, distinct lead hand-offs and the closing CTA.
+
+## Approved green logo branding
+
+The supplied JPG logo was cleaned with background removal and a darker Tech
+word, then embedded as a transparent raster in brand-logo.js. It is a derived
+rendition, not an original SVG master. On dark backgrounds only Tech is treated
+white; the glasses and Geek/Studio use a brighter green for dark-surface contrast.
+The green closing frame places the light logo on an ivory plate to avoid green
+on green. The full lockup keeps its
+aspect ratio and header clear space. Use an original vector master when available.
+Primary text/CTA green is #007D35; charcoal is #17251F. All theme indices keep the
+same green identity. Illustrations use coordinated sage, mint and amber details.

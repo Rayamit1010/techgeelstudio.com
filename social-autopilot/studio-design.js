@@ -2,11 +2,12 @@
  * Studio v4. Pure composition for square, 4:5 and 9:16 editorial creatives.
  * No accounts, provider requests, hosting or publication in this module.
  */
-const VERSION = "studio-v4.2";
+const VERSION = "studio-v4.3";
+const { brandLogo } = require("./brand-logo");
 const { storyFor } = require("./creative-story");
 const { icon, iconFor, illustration } = require("./creative-art");
-const COLORS = { paper: "#F7F5EF", ink: "#142033", muted: "#526079", rule: "#D9DFE8", white: "#FFFFFF" };
-const ACCENTS = ["#2455F4", "#5041D9", "#005FC4"];
+const COLORS = { paper: "#F7F5EF", ink: "#17251F", muted: "#52645B", rule: "#DCE5DE", white: "#FFFFFF" };
+const ACCENTS = ["#007D35", "#007D35", "#007D35"];
 const FORMATS = {
   square: { width: 1080, height: 1080, x: 80, widthText: 920, header: 64, category: 163, title: 215, titleH: 290, sub: 515, subH: 78, list: 640, row: 84, footer: 986 },
   carousel: { width: 1080, height: 1350, x: 80, widthText: 920, header: 70, category: 176, title: 245, titleH: 360, sub: 630, subH: 100, list: 860, row: 100, footer: 1236 },
@@ -25,8 +26,9 @@ function compose(raw, options = {}, tools) {
   const step = slide > 0 && slide < 4, closing = slide === 4, dark = step;
   const bg = closing ? accent : dark ? COLORS.ink : COLORS.paper;
   const ink = dark || closing ? COLORS.white : COLORS.ink;
-  const muted = dark || closing ? "#CBD6EB" : COLORS.muted;
+  const muted = dark || closing ? "#D4E4D9" : COLORS.muted;
   const sections = [], blocks = [], visuals = [], diagrams = [];
+  const brandBounds = [];
   const offset = format === "reel" ? 150 : 0;
   const rect = (x, y, w, h, color, r = 0) =>
     '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + r + '" fill="' + color + '"/>';
@@ -49,15 +51,14 @@ function compose(raw, options = {}, tools) {
   function brand() {
     const y = f.header;
     const issue = format === "square" ? "GROWTH NOTES" : String(slide + 1).padStart(2, "0") + " / 05";
-    return rect(f.x, y, 48, 48, dark || closing ? COLORS.white : COLORS.ink, 12) +
-      tp("xb", "TG", f.x + 24, y + 32, 20, dark || closing ? COLORS.ink : COLORS.white, { anchor: "middle" }) +
-      tp("sb", "TechGeekStudio", f.x + 64, y + 33, 30, ink) +
-      text(issue, { x: f.x + f.widthText - 170, y: y + 12, width: 170, height: 32, size: 16, min: 14, lines: 1, weight: "sb", color: muted, tracking: 1 });
+    const logo = brandLogo(f.x + (closing ? 10 : 0), y - 12 + (closing ? 8 : 0), closing ? 200 : 220, dark);
+    brandBounds.push({ x: logo.x, y: logo.y, width: logo.width, height: logo.height });
+    return (closing ? rect(f.x, y - 12, 220, 104, COLORS.paper, 14) : "") + logo.svg + text(issue, { x: f.x + f.widthText - 170, y: y + 12, width: 170, height: 32, size: 16, min: 14, lines: 1, weight: "sb", color: muted, tracking: 1 });
   }
   function checklist(y) {
     return points.map((point, i) => {
       const yy = y + i * 112, fg = dark || closing ? COLORS.white : COLORS.ink;
-      return rect(f.x, yy, f.widthText, 100, dark || closing ? "#1B46CA" : COLORS.white, 16) +
+      return rect(f.x, yy, f.widthText, 100, dark || closing ? "#006B2E" : COLORS.white, 16) +
         icon(iconFor(point, iconFor(raw.category)), f.x + 18, yy + 26, 48, dark || closing ? COLORS.white : accent, 2) +
         text(point, { x: f.x + 90, y: yy + 8, width: f.widthText - 114, height: 88,
           size: 40, min: 36, lines: 2, weight: "sb", color: fg });
@@ -76,7 +77,7 @@ function compose(raw, options = {}, tools) {
       if (data.layout !== "comparison" && i < n - 1) {
         const cx = x + w + gap / 2, cy = y + h / 2;
         inner.push('<path d="M' + (cx - 7) + ' ' + cy + 'h14m-6-5 6 5-6 5" fill="none" stroke="' +
-          (dark || closing ? "#B8CEF4" : accent) + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>');
+          (dark || closing ? "#B7D8C4" : accent) + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>');
       }
     }
     diagrams.push({ ...box, blocks: labels, key: data.key, labels: data.labels });
@@ -85,9 +86,9 @@ function compose(raw, options = {}, tools) {
   sections.push(rect(0, 0, f.width, f.height, bg), rect(0, 0, 12, f.height, accent), brand());
   const category = closing ? "YOUR NEXT CHECK" : step ?
     "STEP " + String(slide).padStart(2, "0") + " / " + clean(raw.category || "Digital Marketing") : clean(raw.category || "Digital Marketing");
-  sections.push(rect(f.x, f.category + 6, 7, 22, dark || closing ? "#A9C1FF" : accent, 3));
+  sections.push(rect(f.x, f.category + 6, 7, 22, dark || closing ? "#A9E9C0" : accent, 3));
   sections.push(text(category.toUpperCase(), { x: f.x + 22, y: f.category, width: f.widthText - 22,
-    height: 48, size: 22, min: 18, lines: 1, weight: "sb", color: dark || closing ? "#D6E0FF" : accent, tracking: 1.2 }));
+    height: 48, size: 22, min: 18, lines: 1, weight: "sb", color: dark || closing ? "#D7EBDD" : accent, tracking: 1.2 }));
   if (step) {
     const st = story.steps[slide - 1];
     sections.push(text(st.title, { y: 245 + offset, height: 240, size: 88, min: 50, lines: 4, weight: "xb", tracking: -1.6 }));
@@ -95,7 +96,7 @@ function compose(raw, options = {}, tools) {
     sections.push(text("ILLUSTRATIVE EXAMPLE", { y: 682 + offset, height: 34, size: 18, min: 16,
       lines: 1, weight: "sb", color: muted, tracking: 1 }));
     sections.push(diagram(st, { x: f.x, y: 730 + offset, width: f.widthText, height: 270 }));
-    sections.push(rect(f.x, 1068 + offset, f.widthText, 128, "#20324D", 20));
+    sections.push(rect(f.x, 1068 + offset, f.widthText, 128, "#243C2F", 20));
     sections.push(icon("check", f.x + 20, 1106 + offset, 44, "#A9E9D0", 2));
     sections.push(text(st.question, { x: f.x + 88, y: 1080 + offset, width: f.widthText - 112,
       height: 108, size: 38, min: 34, lines: 2, color: COLORS.white }));
@@ -139,18 +140,18 @@ function compose(raw, options = {}, tools) {
     if (!square) sections.push(text("Swipe through the three checkpoints.", { y: 1155 + offset,
       height: 60, size: 34, min: 32, lines: 1, weight: "sb", color: accent }));
   }
-  sections.push(rect(f.x, f.footer, f.widthText, 1, dark || closing ? "#52698E" : COLORS.rule));
+  sections.push(rect(f.x, f.footer, f.widthText, 1, dark || closing ? "#557460" : COLORS.rule));
   sections.push(text("techgeekstudio.com", { y: f.footer + 25, width: 400, height: 46, size: 26, min: 26, lines: 1, weight: "sb", color: ink }));
   if (format === "square") {
     sections.push(text(raw.cta || "Save this checklist", { x: f.x + 480, y: f.footer + 25,
       width: f.widthText - 480, height: 46, size: 26, min: 24, lines: 1, weight: "sb", color: accent }));
   } else {
     for (let i = 0; i < 5; i++) sections.push(rect(f.x + f.widthText - 172 + i * 36, f.footer + 35, 24, 5,
-      i === slide ? (dark || closing ? COLORS.white : accent) : (dark || closing ? "#60779A" : "#CED5E0"), 2));
+      i === slide ? (dark || closing ? COLORS.white : accent) : (dark || closing ? "#6C8C76" : "#CEDBD0"), 2));
   }
   const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + f.width + '" height="' + f.height +
     '" viewBox="0 0 ' + f.width + ' ' + f.height + '">' + sections.join("") + '</svg>';
   if (/NaN|Infinity|undefined/.test(svg)) throw new Error("Invalid studio layout");
-  return { svg, width: f.width, height: f.height, blocks, visuals, diagrams, story, layout: story.layout, version: VERSION };
+  return { svg, width: f.width, height: f.height, blocks, visuals, diagrams, brandBounds, story, layout: story.layout, version: VERSION };
 }
 module.exports = { compose, VERSION, FORMATS, COLORS };
