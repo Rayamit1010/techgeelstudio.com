@@ -1,4 +1,4 @@
-# Social design v4.1
+# Social design v4.2
 
 The default renderer now shares one editorial system across square feed posts,
 portrait carousels and native vertical Reel scenes. Navy, warm ivory and brand
@@ -19,7 +19,7 @@ of server-installed fonts.
 
 Set a topic's designVersion to "editorial-v3" for the previous editorial
 cover/square carousel/vertical scenes, or "legacy" for the earlier light layout.
-The default is "studio-v4.1". Creative version receipts use the selected version.
+The default is "studio-v4.2". Creative version receipts use the selected version.
 Saved posts and successful platform IDs are not republished.
 
 Long words are split to fit their text boxes; oversized copy is reduced and,
@@ -55,3 +55,22 @@ central safe area. Layout regressions now reject text/illustration collisions.
 The artwork contains no text-rendered emoji, remote images, stock dependencies
 or model-generated numerical claims. It is symbolic editorial illustration,
 not a screenshot, actual customer record or measured performance chart.
+
+## Story and readability refinement
+
+Covers select an illustration-led, process-led or comparison-led layout by topic.
+An optional coverLayout of illustration, process or comparison overrides that
+selection. Unknown values fall back to the topic default.
+
+Teaching slides show one action, explanatory diagram and self-check each. They
+omit the repeated supporting sentence and full checklist. The closing slide
+uses a curated two-line topic heading, one CTA and a final recap. Checklist
+text is 36–40px with 48px icons; footer and supporting text are larger. Arrows
+appear only between process nodes, not checklist rows or comparisons.
+
+creative-story.js supplies symbolic editorial examples using keyword recipes.
+These are illustrative guidance, not evidence of actual product behavior.
+Original points remain in topic snapshots/captions and the final recap; examples
+still require editorial review for relevance, especially ambiguous wording.
+Automated checks cover diagram-label containment, text/diagram separation,
+three cover treatments, distinct lead hand-offs and the closing CTA.

@@ -24,6 +24,21 @@ test("all editorial fallbacks fit every studio surface without overlapping text"
         assert.ok(box.y >= (format === "reel" ? 220 : 0));
         assert.ok(box.bottom <= (format === "reel" ? 1600 : design.height));
       }
+      for (const diagram of design.diagrams) {
+        assert.ok(diagram.x >= 80 && diagram.x + diagram.width <= 1000);
+        assert.ok(diagram.y >= (format === "reel" ? 220 : 0));
+        assert.ok(diagram.y + diagram.height <= (format === "reel" ? 1600 : design.height));
+        for (const label of diagram.blocks) {
+          assert.ok(label.x >= diagram.x && label.x + label.width <= diagram.x + diagram.width);
+          assert.ok(label.y >= diagram.y && label.bottom <= diagram.y + diagram.height);
+          assert.ok(label.widths.every(width => width <= label.width + 1));
+        }
+        for (const box of design.blocks) {
+          const overlapX = Math.max(diagram.x, box.x) < Math.min(diagram.x + diagram.width, box.x + box.width);
+          const overlapY = Math.max(diagram.y, box.y) < Math.min(diagram.y + diagram.height, box.bottom);
+          assert.ok(!(overlapX && overlapY), format + " slide " + slide + " has text/diagram overlap");
+        }
+      }
       for (const art of design.visuals) {
         assert.ok(art.x >= 80 && art.x + art.width <= 1000);
         assert.ok(art.y >= (format === "reel" ? 220 : 0));
@@ -89,4 +104,39 @@ test("illustrations and icons match the topic without external fonts or assets",
   assert.equal(iconFor("Update contact details"), "user");
   assert.equal(sceneFor({ category: "Chair design" }), "strategy");
   assert.doesNotMatch(icon("<bad>", 0, 0, 24, "#142033"), /<bad>/);
+});
+
+test("lead carousel teaches distinct steps and ends with one balanced CTA", () => {
+  const topic = { category: "Lead Generation", headline: "Who owns your next enquiry?", subtext: "Follow the hand-off.",
+    points: ["Capture the enquiry in one place", "Assign a clear owner for every lead", "Track the reply, not just the form"], cta: "Save this checklist" };
+  const before = JSON.stringify(topic);
+  const steps = [1, 2, 3].map(slide => composeCreative(topic, { format: "carousel", slide }));
+  assert.deepEqual(steps.map(d => d.diagrams[0].labels), [
+    ["Form", "Inbox", "CRM"], ["New enquiry", "Owner", "Next action"], ["Received", "Assigned", "Replied"]]);
+  assert.equal(new Set(steps.map((d, i) => d.story.steps[i].question)).size, 3);
+  for (const d of steps) {
+    const copy = d.blocks.flatMap(b => b.lines).join(" ");
+    assert.ok(!copy.includes(topic.subtext));
+    assert.ok(!copy.includes(topic.cta));
+    assert.equal(d.visuals.length, 0);
+  }
+  const closing = composeCreative(topic, { format: "carousel", slide: 4 });
+  assert.deepEqual(closing.blocks.filter(b => b.y === 245 || b.y === 361).map(b => b.lines), [["Check your"], ["enquiry journey."]]);
+  assert.equal(closing.blocks.filter(b => b.lines.join(" ") === topic.cta).length, 1);
+  const rows = closing.blocks.filter(b => b.y >= 858 && b.y <= 1082);
+  assert.equal(rows.length, 3);
+  assert.ok(rows.every(b => b.size >= 36));
+  assert.equal(JSON.stringify(topic), before);
+});
+
+test("topic families select three coordinated cover treatments", () => {
+  const { storyFor } = require("../creative-story");
+  for (const [category, layout] of [["Local SEO", "illustration"], ["Lead Generation", "process"], ["Paid Ads", "comparison"]]) {
+    const d = composeCreative({ ...fallbackTopic(), category }, { format: "square" });
+    assert.equal(d.layout, layout);
+    assert.equal(d.visuals.length, layout === "illustration" ? 1 : 0);
+    assert.equal(d.diagrams.length, layout === "illustration" ? 0 : 1);
+  }
+  assert.equal(storyFor({ category: "Local SEO", coverLayout: "process" }).layout, "process");
+  assert.equal(storyFor({ category: "Local SEO", coverLayout: "unknown" }).layout, "illustration");
 });
