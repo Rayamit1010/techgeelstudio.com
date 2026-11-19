@@ -109,7 +109,7 @@ class AgentHealthCommandTest extends TestCase
             'last_status' => 'failed',
             'last_summary' => $summary,
         ]);
-        $before = $agent->getAttributes();
+        $before = $agent->fresh()->getAttributes();
 
         $this->assertSame(0, Artisan::call('agents:health', ['--dry-run' => true]));
         $this->assertStringContainsString('failure reasons: ' . $categories, Artisan::output());
