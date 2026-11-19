@@ -396,4 +396,20 @@ class SocialAutoPublishAgentTest extends TestCase
         $this->assertSame(20, $result->metrics['generated']);
         Http::assertNothingSent();
     }
+
+    public function test_selection_failure_does_not_leak_sql_or_provider_details(): void
+    {
+        $this->createBlog('selection-failure');
+        $this->mock(AiProviderService::class, fn (MockInterface $mock) => $mock->shouldNotReceive('chatJson'));
+        \Illuminate\Support\Facades\Event::listen('eloquent.retrieved: ' . Blog::class, function (): void {
+            throw new QueryException('sqlite', 'select private_column from blogs', ['SECRET_BINDING'],
+                new \RuntimeException('Database unavailable'));
+        });
+        $result = (new SocialAutoPublishAgent())->execute(true);
+        $this->assertFalse($result->success);
+        $this->assertSame(['database_error' => 1], $result->metrics['failure_reasons']);
+        $this->assertStringNotContainsString('SECRET_BINDING', $result->summary);
+        $this->assertStringNotContainsString('private_column', $result->summary);
+        Http::assertNothingSent();
+    }
 }

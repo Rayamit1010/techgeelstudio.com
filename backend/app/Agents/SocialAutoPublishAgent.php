@@ -41,6 +41,23 @@ class SocialAutoPublishAgent extends BaseAgent
 
     protected function run(): AgentResult
     {
+        try {
+            return $this->draftSweep();
+        } catch (\Throwable $error) {
+            // Selection/container failures happen before the per-blog handler.
+            // Keep their provider bodies and SQL bindings out of shared alerts.
+            $reason = $this->failureReason($error);
+            return AgentResult::failure("Social copy sweep could not complete; failure reasons: {$reason}=1", [
+                'generated' => 0, 'failed' => 1,
+                'failure_reasons' => [$reason => 1],
+                'failed_blog_ids' => [],
+                'exception' => get_class($error),
+            ]);
+        }
+    }
+
+    private function draftSweep(): AgentResult
+    {
         $maxRun = min(20, (int) $this->cfg('max_per_run', 10));
         if ($maxRun <= 0) {
             return AgentResult::skipped('social copy batch is disabled');
@@ -65,7 +82,7 @@ class SocialAutoPublishAgent extends BaseAgent
             return AgentResult::skipped('no new posts need social copy');
         }
 
-        $ai        = app(AiProviderService::class);
+        $ai = null;
         $generated = $failed = $superseded = 0;
         $providerUnavailable = false;
         $failureReasons = [];
@@ -93,6 +110,7 @@ class SocialAutoPublishAgent extends BaseAgent
                 if ($providerUnavailable) {
                     throw new \RuntimeException('All AI providers unavailable for this sweep.');
                 }
+                $ai ??= app(AiProviderService::class);
                 $drafts = $this->generateSocialDrafts($ai, $post);
 
                 // Do not hold a database lock during network I/O. Re-read
