@@ -100,8 +100,7 @@ class AgentHealthCommandTest extends TestCase
         $categories = 'application_error=1, database_error=2, provider_unavailable=3';
         $summary = 'woken by 3 event task(s): ' . str_repeat('BLOG_PUBLISHED: ', 8)
             . 'Generated social copy for 0 post(s), 6 failed; failure reasons: ' . $categories;
-        $agent = AgentRun::create([
-            'agent_key' => 'social_auto_publish',
+        $agent = AgentRun::updateOrCreate(['agent_key' => 'social_auto_publish'], [
             'name' => 'Social copy drafts',
             'schedule' => 'daily',
             'enabled' => true,
@@ -129,8 +128,7 @@ class AgentHealthCommandTest extends TestCase
     {
         Mail::fake();
         $prefix = str_repeat('x', 100);
-        AgentRun::create([
-            'agent_key' => 'social_auto_publish',
+        AgentRun::updateOrCreate(['agent_key' => 'social_auto_publish'], [
             'name' => 'Social copy drafts',
             'schedule' => 'daily',
             'enabled' => true,
