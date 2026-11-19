@@ -179,4 +179,221 @@ class SocialAutoPublishAgentTest extends TestCase
         $this->travel(6)->minutes();
         $this->assertSame($waiting->id, $engine->claim('social_auto_publish')->id);
     }
+
+    public function test_existing_drafts_do_not_starve_the_next_batch(): void
+    {
+        AgentRun::where('agent_key', 'social_auto_publish')->firstOrFail()->update(['config' => ['max_per_run' => 1]]);
+        $existing = $this->createBlog('already-drafted');
+        $existing->update(['schema_markup' => ['_social_drafts' => [['platform' => 'linkedin', 'copy' => 'Keep me']]]]);
+        $pending = $this->createBlog('next-in-line');
+        $this->mock(AiProviderService::class, fn (MockInterface $mock) =>
+            $mock->shouldReceive('chatJson')->once()->withArgs(fn (string $prompt, ...$args) =>
+                str_contains($prompt, 'Title: next-in-line'))->andReturn(['linkedin' => 'New draft'])
+        );
+
+        $result = (new SocialAutoPublishAgent())->execute(true);
+        $this->assertTrue($result->success);
+        $this->assertSame(1, $result->metrics['generated']);
+        $this->assertSame('Keep me', $existing->fresh()->schema_markup['_social_drafts'][0]['copy']);
+        $this->assertSame('New draft', $pending->fresh()->schema_markup['_social_drafts'][0]['copy']);
+        Http::assertNothingSent();
+    }
+
+    public function test_provider_outage_stops_repeated_calls_and_preserves_work_beyond_48_hours(): void
+    {
+        $first = $this->createBlog('manual-first');
+        $second = $this->createBlog('manual-second');
+        foreach ([$first, $second] as $post) {
+            $post->update(['schema_markup' => [], 'published_at' => now()->subHours(47)]);
+        }
+        $this->mock(AiProviderService::class, fn (MockInterface $mock) =>
+            $mock->shouldReceive('chatJson')->once()->andThrow(new \RuntimeException('All AI providers paused SECRET_PROVIDER_BODY'))
+        );
+
+        $failed = (new SocialAutoPublishAgent())->execute(true);
+        $this->assertFalse($failed->success);
+        $this->assertSame(['provider_unavailable' => 2], $failed->metrics['failure_reasons']);
+        foreach ([$first, $second] as $post) {
+            $this->assertTrue($post->fresh()->schema_markup['_needs_social']);
+            $this->assertArrayNotHasKey('_social_drafts', $post->fresh()->schema_markup);
+        }
+        foreach (AgentLog::where('agent_key', 'social_auto_publish')->get() as $log) {
+            $this->assertStringNotContainsString('SECRET_PROVIDER_BODY', $log->message);
+        }
+
+        $this->travel(3)->hours();
+        $this->mock(AiProviderService::class, fn (MockInterface $mock) =>
+            $mock->shouldReceive('chatJson')->twice()->andReturn(['linkedin' => 'Recovered'])
+        );
+        $recovered = (new SocialAutoPublishAgent())->execute(true);
+        $this->assertTrue($recovered->success);
+        $this->assertSame(2, $recovered->metrics['generated']);
+        Http::assertNothingSent();
+    }
+
+    public function test_invalid_provider_output_cannot_become_a_successful_draft(): void
+    {
+        $post = $this->createBlog('invalid-output');
+        $invalid = [[], ['raw' => 'unparsed'], ['linkedin' => '  '],
+            ['linkedin' => ['nested']], ['twitter' => ['valid', ['nested']]]];
+        foreach ($invalid as $response) {
+            $this->mock(AiProviderService::class, fn (MockInterface $mock) =>
+                $mock->shouldReceive('chatJson')->once()->andReturn($response)
+            );
+            $result = (new SocialAutoPublishAgent())->execute(true);
+            $this->assertFalse($result->success);
+            $this->assertSame(['application_error' => 1], $result->metrics['failure_reasons']);
+            $this->assertTrue($post->fresh()->schema_markup['_needs_social']);
+            $this->assertArrayNotHasKey('_social_drafts', $post->fresh()->schema_markup);
+        }
+        $this->mock(AiProviderService::class, fn (MockInterface $mock) =>
+            $mock->shouldReceive('chatJson')->once()->andThrow(new \UnexpectedValueException('Invalid JSON after repair'))
+        );
+        $this->assertFalse((new SocialAutoPublishAgent())->execute(true)->success);
+        $this->assertArrayNotHasKey('_social_drafts', $post->fresh()->schema_markup);
+        Http::assertNothingSent();
+    }
+
+    public function test_metadata_edited_during_generation_is_preserved(): void
+    {
+        $post = $this->createBlog('metadata-race');
+        $this->mock(AiProviderService::class, function (MockInterface $mock) use ($post): void {
+            $mock->shouldReceive('chatJson')->once()->andReturnUsing(function () use ($post): array {
+                $current = $post->fresh();
+                $meta = $current->schema_markup;
+                $meta['description'] = 'Concurrent SEO update';
+                $current->update(['schema_markup' => $meta]);
+                return ['linkedin' => 'A reviewable draft', 'twitter' => ['One', 'Two']];
+            });
+        });
+
+        $result = (new SocialAutoPublishAgent())->execute(true);
+        $this->assertTrue($result->success);
+        $meta = $post->fresh()->schema_markup;
+        $this->assertSame('Concurrent SEO update', $meta['description']);
+        $this->assertSame("One\n\nTwo", $meta['_social_drafts'][1]['copy']);
+        $this->assertSame('draft', $meta['_social_metadata']['approval_status']);
+        Http::assertNothingSent();
+    }
+
+    public function test_newer_drafts_and_unpublished_posts_are_not_overwritten(): void
+    {
+        $post = $this->createBlog('draft-race');
+        $saved = [['platform' => 'linkedin', 'copy' => 'Reviewed elsewhere', 'status' => 'approved']];
+        $this->mock(AiProviderService::class, function (MockInterface $mock) use ($post, $saved): void {
+            $mock->shouldReceive('chatJson')->once()->andReturnUsing(function () use ($post, $saved): array {
+                $post->fresh()->update(['schema_markup' => ['_social_drafts' => $saved]]);
+                return ['linkedin' => 'Must not overwrite'];
+            });
+        });
+        $result = (new SocialAutoPublishAgent())->execute(true);
+        $this->assertSame(0, $result->metrics['generated']);
+        $this->assertSame(1, $result->metrics['superseded']);
+        $this->assertSame($saved, $post->fresh()->schema_markup['_social_drafts']);
+
+        $unpublished = $this->createBlog('unpublish-race');
+        $this->mock(AiProviderService::class, function (MockInterface $mock) use ($unpublished): void {
+            $mock->shouldReceive('chatJson')->once()->andReturnUsing(function () use ($unpublished): array {
+                $unpublished->fresh()->update(['status' => 'draft']);
+                return ['linkedin' => 'Must not save'];
+            });
+        });
+        $result = (new SocialAutoPublishAgent())->execute(true);
+        $this->assertSame(0, $result->metrics['generated']);
+        $this->assertArrayNotHasKey('_social_drafts', $unpublished->fresh()->schema_markup);
+        Http::assertNothingSent();
+    }
+
+    public function test_source_changes_defer_stale_copy_without_losing_pending_work(): void
+    {
+        $post = $this->createBlog('source-race');
+        $this->mock(AiProviderService::class, function (MockInterface $mock) use ($post): void {
+            $mock->shouldReceive('chatJson')->once()->andReturnUsing(function () use ($post): array {
+                $post->fresh()->update(['title' => 'Updated source']);
+                return ['linkedin' => 'Stale title'];
+            });
+        });
+        $result = (new SocialAutoPublishAgent())->execute(true);
+        $this->assertFalse($result->success);
+        $this->assertTrue($post->fresh()->schema_markup['_needs_social']);
+        $this->assertArrayNotHasKey('_social_drafts', $post->fresh()->schema_markup);
+        Http::assertNothingSent();
+    }
+
+    public function test_database_save_failure_keeps_retry_marker_and_no_partial_drafts(): void
+    {
+        $post = $this->createBlog('save-failure');
+        $this->mock(AiProviderService::class, fn (MockInterface $mock) =>
+            $mock->shouldReceive('chatJson')->once()->andReturn(['linkedin' => 'Draft'])
+        );
+        \Illuminate\Support\Facades\Event::listen('eloquent.saving: ' . Blog::class, function (Blog $blog): void {
+            if (! empty($blog->schema_markup['_social_drafts'])) {
+                throw new QueryException('sqlite', 'update blogs', [], new \RuntimeException('Save unavailable'));
+            }
+        });
+        $result = (new SocialAutoPublishAgent())->execute(true);
+        $this->assertFalse($result->success);
+        $this->assertSame(['database_error' => 1], $result->metrics['failure_reasons']);
+        $this->assertTrue($post->fresh()->schema_markup['_needs_social']);
+        $this->assertArrayNotHasKey('_social_drafts', $post->fresh()->schema_markup);
+        Http::assertNothingSent();
+    }
+
+    public function test_event_failure_retains_diagnostic_metrics(): void
+    {
+        $post = $this->createBlog('event-failure');
+        $task = AgentTask::create([
+            'department' => 'marketing', 'assigned_agent' => 'social_auto_publish',
+            'objective' => 'Draft social copy', 'context' => ['event' => 'BLOG_PUBLISHED'],
+            'status' => AgentTask::PENDING, 'max_retries' => 3,
+        ]);
+        $this->mock(AiProviderService::class, fn (MockInterface $mock) =>
+            $mock->shouldReceive('chatJson')->once()->andThrow(new \RuntimeException('All AI providers paused'))
+        );
+        $agent = new class extends SocialAutoPublishAgent {
+            public function eventResult(AgentTask $task): \App\Agents\AgentResult
+            {
+                return $this->runTask($task);
+            }
+        };
+        $agent->execute(true);
+        $result = $agent->eventResult($task);
+        $this->assertFalse($result->success);
+        $this->assertSame(['provider_unavailable' => 1], $result->metrics['failure_reasons']);
+        $this->assertSame([$post->id], $result->metrics['failed_blog_ids']);
+        $this->assertSame('BLOG_PUBLISHED', $result->metrics['woken_by']);
+        $this->assertSame(1, (int) $task->fresh()->retry_count);
+        Http::assertNothingSent();
+    }
+
+    public function test_zero_batch_and_unavailable_lock_make_no_provider_calls(): void
+    {
+        $this->createBlog('disabled-batch');
+        $this->mock(AiProviderService::class, fn (MockInterface $mock) =>
+            $mock->shouldNotReceive('chatJson')
+        );
+        AgentRun::where('agent_key', 'social_auto_publish')->firstOrFail()->update(['config' => ['max_per_run' => 0]]);
+        $this->assertTrue((new SocialAutoPublishAgent())->execute(true)->success);
+        \Illuminate\Support\Facades\Cache::shouldReceive('lock')->once()
+            ->andThrow(new \RuntimeException('Private cache detail'));
+        $result = (new SocialAutoPublishAgent())->execute(true);
+        $this->assertFalse($result->success);
+        $this->assertSame('Concurrency lock unavailable; no work attempted.', $result->summary);
+        Http::assertNothingSent();
+    }
+
+    public function test_oversized_batch_configuration_is_capped(): void
+    {
+        AgentRun::where('agent_key', 'social_auto_publish')->firstOrFail()->update(['config' => ['max_per_run' => 1000]]);
+        for ($i = 0; $i < 21; $i++) {
+            $this->createBlog('bounded-' . $i);
+        }
+        $this->mock(AiProviderService::class, fn (MockInterface $mock) =>
+            $mock->shouldReceive('chatJson')->times(20)->andReturn(['linkedin' => 'Draft'])
+        );
+        $result = (new SocialAutoPublishAgent())->execute(true);
+        $this->assertTrue($result->success);
+        $this->assertSame(20, $result->metrics['generated']);
+        Http::assertNothingSent();
+    }
 }
