@@ -56,6 +56,20 @@ function fixture() {
   };
   return { deps, hist, calls };
 }
+test("final caption failure stops before rendering, hosting or a publishing request", async () => {
+  const f = fixture();
+  f.hist.push({ date: "2026-11-04", topicPayload: { ...fallbackTopic(), captions: { facebook: "[Insert client result]" } } });
+  await assert.rejects(run({ env: { FB_TOKEN: "fake", SKIP_INSTAGRAM: "1" }, now: new Date("2026-11-04T05:30:00Z"), deps: f.deps }), /unfinished placeholder/);
+  assert.deepEqual(f.calls, []);
+});
+test("blog promotion cannot bypass proof checks; an unsafe article selects another brief", async () => {
+  const f = fixture();
+  f.deps.pillarForToday = () => ({ key: "educational" }); f.deps.dayNumber = () => 2;
+  f.deps.fetchPromotableBlog = async () => ({ slug: "unapproved-proof" });
+  f.deps.topicFromBlog = () => ({ ...fallbackTopic(), _source: "blog", caption: "20+ projects delivered" });
+  const r = await run({ env: { LINKEDIN_TOKEN: "fake", LINKEDIN_ORG_ID: "123" }, now: new Date("2026-11-04T05:30:00Z"), deps: f.deps });
+  assert.equal(r.source, "bank"); assert.equal(r.contentChecks.policy, "content-v5");
+});
 test("LinkedIn and YouTube run independently of Meta and use existing local media", async () => {
   const f = fixture();
   const r = await run({ env: { LINKEDIN_TOKEN: "li", LINKEDIN_ORG_ID: "123", YOUTUBE_ENABLED: "1" }, now: new Date("2026-11-04T05:30:00Z"), deps: f.deps });
@@ -141,4 +155,5 @@ test("incomplete prior analytics are collected again instead of remaining a perm
   assert.equal(f.hist[0].metrics.complete, true);
   assert.equal(f.hist[0].metrics.score, 0);
 });
+
 

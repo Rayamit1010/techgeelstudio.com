@@ -56,7 +56,8 @@ test("captions adapt by platform and tracking preserves attribution", () => {
   assert.match(captions.facebookComment, /utm_source=facebook/);
   assert.match(captions.linkedin, /utm_source=linkedin/);
   assert.match(captions.youtube, /utm_content=2026-11-04/);
-  assert.match(captions.instagram, /link in bio/);
+  assert.match(captions.instagram, /Message us/);
+  assert.doesNotMatch(captions.instagram, /link in bio/);
   assert.doesNotMatch(captions.linkedin, /first comment/);
   assert.ok(captions.twitter.length < 280);
 });
@@ -71,3 +72,4 @@ test("every calendar fallback fits the quality gate and blog promotion keeps its
   assert.match(captions.facebookComment, /\/blog\/real-estate-guide\//);
   assert.match(captions.youtube, /utm_source=youtube/);
 });
+

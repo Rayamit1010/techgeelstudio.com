@@ -96,7 +96,8 @@ async function generateWithAI(trends, pillar, avoid = [], perf = null, context =
     "or ANY client result. Do not write things like 'one client saw X', 'we helped a brand grow " +
     "Y%', 'our clients average Z' — we have NOT published those numbers and stating them is a " +
     "legal and trust risk. Teach from principle and industry knowledge instead of claimed results. " +
-    "The ONLY facts about this business you may state are the proof listed above. " +
+    "Use only the business identity and services in the brief. Client proof has been set aside: " +
+    "do not name clients or publish statistics, testimonials, contract terms or response-time promises. " +
     "Ban these clichés and anything like them: 'in today's " +
     "fast-paced world', 'game-changer', 'unlock', 'unleash', 'elevate', 'dive in', 'leverage', " +
     "'supercharge', 'revolutionize', 'in the digital age'. No clickbait, no hype, no emoji spam. " +
@@ -377,4 +378,5 @@ if (require.main === module) {
     console.log("\n--- INSTAGRAM ---\n" + t.captions.instagram);
   });
 }
+
 

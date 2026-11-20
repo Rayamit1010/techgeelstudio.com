@@ -6,7 +6,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const { localDate, collectContext } = require("./editorial");
-const { platformCaptions, qualityIssues } = require("./content-quality");
+const { platformCaptions, qualityIssues, captionIssues } = require("./content-quality");
 const { IDS, configuredPlatforms, pendingPlatforms, publishPending, postX, postYouTube, PublishError, SkipPlatform } = require("./platform-adapters");
 function runtime() {
   return {
@@ -52,14 +52,19 @@ async function runLocked({ env, now, deps }) {
     // Seasonal preparation takes precedence; blogs remain useful on normal days.
     if (!context.events.some(e => e.daysAway <= 7) && pillar.key === "educational" && deps.dayNumber(now) % 2 === 0) {
       const blog = await deps.fetchPromotableBlog(hist.map(e => e.blogSlug).filter(Boolean));
-      if (blog) { topic = deps.topicFromBlog(blog); topic.research = context; }
+      if (blog) {
+        const candidate = deps.topicFromBlog(blog);
+        if (!qualityIssues(candidate).length) { topic = candidate; topic.research = context; }
+        else log("Blog promotion did not pass the content gate; selecting a different brief.");
+      }
     }
     topic ||= await deps.getTodayTopic(deps.history.recentHeadlines(hist, 40), perf, { context, date: now, env });
     topic.captions = platformCaptions(topic, now);
     topic.fullCaption = topic.captions.facebook;
   }
-  const issues = qualityIssues(topic);
-  if (issues.length && topic._source !== "blog") throw new Error("Content quality gate: " + issues.join("; "));
+  const issues = [...qualityIssues(topic), ...captionIssues(topic, platforms)];
+  if (issues.length) throw new Error("Content quality gate: " + [...new Set(issues)].join("; "));
+  const contentChecks = { policy: "content-v5", status: "passed", platforms, checkedAt: now.toISOString() };
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "tgs-social-" + date + "-"));
   const image = path.join(dir, "cover.jpg");
   let slides = null, reel = null, scenes = null;
@@ -80,14 +85,14 @@ async function runLocked({ env, now, deps }) {
       } catch { reel = null; scenes = null; log("Reel unavailable; other formats remain eligible."); }
     }
     if (dry) {
-      const output = { date, configuredPlatforms: platforms, topic, media: { image, slides, reel } };
+      const output = { date, configuredPlatforms: platforms, topic, contentChecks, media: { image, slides, reel } };
       fs.writeFileSync(path.join(dir, "preview.json"), JSON.stringify(output, null, 2));
       log("DRY RUN: no hosting, account lookup, upload, history write or publishing. Preview:", dir);
       return output;
     }
     record ||= { date };
     Object.assign(record, {
-      pillar: topic.pillar, source: topic._source, category: topic.category,
+      pillar: topic.pillar, source: topic._source, category: topic.category, contentChecks,
       headline: topic.headline, hook: topic.hook, blogSlug: topic._blogSlug || null,
       research: topic.research || null, event: topic._event || null,
       creativeVersion: "editorial-v3", topicPayload: topic,
@@ -121,7 +126,7 @@ async function runLocked({ env, now, deps }) {
     };
     const adapters = {
       facebook: () => metaCall(() => facebookReels && hosting.reel
-        ? deps.postFacebookReel(targets, hosting.reel, [topic.captions.facebook, topic.captions.facebookComment].filter(Boolean).join("\n\n"), async videoId => {
+        ? deps.postFacebookReel(targets, hosting.reel, topic.captions.facebookReel || [topic.captions.facebook, topic.captions.facebookComment].filter(Boolean).join("\n\n"), async videoId => {
           record.facebookReelId = videoId;
           await persist();
         })
@@ -162,4 +167,5 @@ async function runLocked({ env, now, deps }) {
 }
 if (require.main === module) run().catch(error => { console.error("FATAL:", error.message); process.exitCode = 1; });
 module.exports = { run, runtime };
+
 

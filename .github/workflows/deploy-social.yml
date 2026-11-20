@@ -1,5 +1,5 @@
 name: Deploy Social Runner
-# Approved rollout: Facebook Reels in the existing daily social agent.
+# Approved rollout: content-v5 final-copy checks and service-specific CTAs.
 
 on:
   push:
