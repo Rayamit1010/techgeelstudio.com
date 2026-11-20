@@ -72,6 +72,7 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
           FB_PAGE_NAME: ${{ vars.FB_PAGE_NAME }}
+          FACEBOOK_REELS_ENABLED: ${{ vars.SOCIAL_FACEBOOK_REELS_ENABLED || '0' }}
           SFTP_HOST: ${{ secrets.SFTP_HOST }}
           SFTP_PORT: ${{ secrets.SFTP_PORT }}
           SFTP_USER: ${{ secrets.SFTP_USER }}
@@ -80,4 +81,5 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
           SKIP_INSTAGRAM: ${{ inputs.skip_instagram && '1' || '' }}
         run: node index.js
+
 

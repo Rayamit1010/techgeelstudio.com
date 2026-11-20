@@ -3,6 +3,44 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const { run } = require("../index");
 const { fallbackTopic } = require("../content-quality");
+function metaFixture() {
+  const f = fixture();
+  f.deps.resolveTargets = async () => ({ pageId: "123", pageToken: "fake", igUserId: "789" });
+  f.deps.uploadImage = async (file, name) => "https://example.org/" + name;
+  f.deps.postFacebook = async () => { f.calls.push("facebook-image"); return "fb-image"; };
+  f.deps.postInstagramReel = async () => { f.calls.push("instagram-reel"); return "ig-reel"; };
+  f.deps.postFacebookReel = async (targets, url, caption, saveId) => {
+    await saveId("456"); assert.equal(f.hist[0].facebookReelId, "456");
+    f.calls.push("facebook-reel"); return "456";
+  };
+  return f;
+}
+test("enabled Facebook reels reuse the Instagram video and preserve duplicate guards", async () => {
+  const f = metaFixture(), env = { FB_TOKEN: "fake", FACEBOOK_REELS_ENABLED: "1" }, now = new Date("2026-11-04T05:30:00Z");
+  const result = await run({ env, now, deps: f.deps });
+  assert.equal(result.fbId, "456"); assert.equal(result.igId, "ig-reel");
+  assert.deepEqual(f.calls, ["cover", "facebook-reel", "instagram-reel"]);
+  await run({ env, now, deps: f.deps }); assert.equal(f.calls.length, 3);
+});
+test("Facebook-only runs can render and publish a reel without Instagram", async () => {
+  const f = metaFixture();
+  const result = await run({ env: { FB_TOKEN: "fake", FACEBOOK_REELS_ENABLED: "1", SKIP_INSTAGRAM: "1" }, now: new Date("2026-11-04T05:30:00Z"), deps: f.deps });
+  assert.equal(result.fbId, "456"); assert.deepEqual(f.calls, ["cover", "facebook-reel"]);
+});
+test("uncertain Facebook reel does not create a fallback photo or republish successful Instagram", async () => {
+  const f = metaFixture(), env = { FB_TOKEN: "fake", FACEBOOK_REELS_ENABLED: "1" }, now = new Date("2026-11-04T05:30:00Z");
+  f.deps.postFacebookReel = async (t, u, c, saveId) => { await saveId("456"); f.calls.push("facebook-attempt"); throw new Error("lost confirmation"); };
+  await assert.rejects(run({ env, now, deps: f.deps }), /Some platforms/);
+  assert.equal(f.hist[0].facebookReelId, "456"); assert.equal(f.hist[0].platformResults.facebook.status, "unknown");
+  assert.equal(f.hist[0].igId, "ig-reel");
+  await assert.rejects(run({ env, now, deps: f.deps }), /Unconfirmed publishing attempt/);
+  assert.deepEqual(f.calls, ["cover", "facebook-attempt", "instagram-reel"]);
+});
+test("disabled Facebook reels retain the existing Facebook photo path", async () => {
+  const f = metaFixture();
+  await run({ env: { FB_TOKEN: "fake" }, now: new Date("2026-11-04T05:30:00Z"), deps: f.deps });
+  assert.deepEqual(f.calls, ["cover", "facebook-image", "instagram-reel"]);
+});
 function fixture() {
   const hist = [], calls = [];
   const deps = {
@@ -103,3 +141,4 @@ test("incomplete prior analytics are collected again instead of remaining a perm
   assert.equal(f.hist[0].metrics.complete, true);
   assert.equal(f.hist[0].metrics.score, 0);
 });
+
