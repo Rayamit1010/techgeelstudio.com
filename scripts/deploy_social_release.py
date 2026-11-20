@@ -163,7 +163,7 @@ def main():
             report = release.deploy(archive, manifest)
         Path("social-release-report.json").write_text(json.dumps(report, indent=2))
         print("SOCIAL_RELEASE_OK " + revision)
-        print(json.dumps({"configuredPlatforms": report["runtime"]["platforms"], "node": report["runtime"]["node"]}))
+        print(json.dumps({"configuredPlatforms": report["runtime"]["platforms"], "facebookReelsEnabled": report["runtime"]["facebookReelsEnabled"], "runtimeHealthy": report["health"]["ok"], "node": report["runtime"]["node"]}))
         if args.demo_id:
             remote_output = release.directory + "/demo-result.json"
             command = " ".join(["SOCIAL_DEMO_APPROVED=1", "SOCIAL_DEMO_ID=" + shlex.quote(args.demo_id), "SOCIAL_DEMO_DATE=" + shlex.quote(args.demo_date), "SOCIAL_DEMO_OUTPUT=" + shlex.quote(remote_output), shlex.quote(NODE_DIR + "/node"), "demo.js"])
