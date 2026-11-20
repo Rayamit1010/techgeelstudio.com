@@ -2,12 +2,14 @@
 const DISALLOWED_CLIENT_NAMES = /opulent echoes|monk\s*(?:&|and)\s*mei|autonexus|montrose pet clinic|5\s*star property management/i;
 const LIMITS = { facebook: 4000, instagram: 2200, linkedin: 3000, threads: 500, twitter: 280, youtube: 5000 };
 function copyText(topic = {}) {
+  if (!topic || typeof topic !== "object") return "";
   return [topic.headline, topic.hook, topic.subtext, topic.caption, topic.facebook,
     topic.instagram, topic.linkedin, ...(Array.isArray(topic.points) ? topic.points : []),
     ...Object.values(topic.captions || {})].filter(x => typeof x === "string").join("\n");
 }
 function proofIssues(topic) {
-  const text = copyText(topic), issues = [];
+  const text = copyText(topic).replace(/https?:\/\/\S+/gi, ""), issues = [];
+  if (/\b\d[\d.]*\s*%|\b\d+(?:\.\d+)?x\s+(?:more|better|growth)|guaranteed\s+(?:results|leads|sales)/i.test(text)) issues.push("numerical or guaranteed result requires approved evidence");
   if (DISALLOWED_CLIENT_NAMES.test(text)) issues.push("client name is not approved for public social proof");
   if (/\b\d+[\d,.]*\+?\s+(?:clients?|projects?|specialists?|cities|industries)\b/i.test(text)) issues.push("business statistic requires approved evidence");
   if (/\bwe\s+(?:helped|scaled|doubled|tripled)\b|\bour\s+clients?\s+(?:saw|achieved|average|report)\b/i.test(text)) issues.push("client outcome requires approved evidence");
@@ -15,7 +17,7 @@ function proofIssues(topic) {
   return issues;
 }
 function captionIssues(topic, platforms) {
-  const issues = [], captions = topic.captions || {};
+  const issues = [], captions = topic?.captions || {};
   const outputs = [...platforms];
   if (platforms.includes("facebook")) for (const key of ["facebookReel", "facebookComment"]) if (captions[key] !== undefined) outputs.push(key);
   for (const platform of outputs) {

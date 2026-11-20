@@ -13,6 +13,8 @@ test("proof checks apply to creative rows and final captions, not only the main 
   assert.ok(qualityIssues({ ...t, points: ["20+ projects delivered", ...t.points.slice(1)] }).includes("business statistic requires approved evidence"));
   assert.ok(captionIssues({ ...t, captions: { facebook: "Our clients saw better leads from Opulent Echoes." } }, ["facebook"]).length);
   assert.ok(qualityIssues({ ...t, caption: "Our service includes no lock-in contracts." }).length);
+  assert.ok(captionIssues({ ...t, captions: { instagram: "Guaranteed leads with 99% growth" } }, ["instagram"]).length);
+  assert.deepEqual(captionIssues({ ...t, captions: { facebook: "Read the guide: https://example.org/2026%20guide" } }, ["facebook"]), []);
 });
 test("malformed content returns actionable issues instead of crashing the gate", () => {
   for (const topic of [null, [], "draft", { headline: 123, points: {} }, { points: "one two three" }]) assert.ok(qualityIssues(topic).length);
