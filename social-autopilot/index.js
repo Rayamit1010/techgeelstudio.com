@@ -70,7 +70,8 @@ async function runLocked({ env, now, deps }) {
     if (env.NO_CAROUSEL !== "1" && topic.points?.length === 3) {
       try { slides = await deps.renderCarousel(topic, path.join(dir, "carousel")); } catch { log("Carousel unavailable; using the cover."); }
     }
-    const needsVideo = platforms.includes("youtube") || platforms.includes("instagram") || dry;
+    const facebookReels = env.FACEBOOK_REELS_ENABLED === "1";
+    const needsVideo = platforms.includes("youtube") || platforms.includes("instagram") || (facebookReels && platforms.includes("facebook")) || dry;
     if (env.NO_REEL !== "1" && needsVideo && topic.points?.length === 3) {
       try {
         scenes = await deps.renderReelScenes(topic, path.join(dir, "reel-scenes"));
@@ -106,7 +107,7 @@ async function runLocked({ env, now, deps }) {
         if (slides) for (let i = 0; i < slides.length; i++) hostedSlides.push(await deps.uploadImage(slides[i], `daily-${date}-s${i + 1}.jpg`));
         const hostedImage = await deps.uploadImage(image, `daily-${date}.jpg`);
         let hostedReel = null, hostedCover = null;
-        if (reel && pending.includes("instagram")) {
+        if (reel && (pending.includes("instagram") || (facebookReels && pending.includes("facebook")))) {
           try { hostedReel = await deps.uploadImage(reel, `daily-${date}.mp4`); hostedCover = await deps.uploadImage(scenes[0], `daily-${date}-reel-cover.jpg`); }
           catch { log("Reel hosting unavailable; using the carousel."); hostedReel = null; }
         }
@@ -119,7 +120,12 @@ async function runLocked({ env, now, deps }) {
       try { return await fn(); } catch { throw new PublishError("Platform request failed; reconcile platform before retry", true); }
     };
     const adapters = {
-      facebook: () => metaCall(() => hosting.slides.length
+      facebook: () => metaCall(() => facebookReels && hosting.reel
+        ? deps.postFacebookReel(targets, hosting.reel, [topic.captions.facebook, topic.captions.facebookComment].filter(Boolean).join("\n\n"), async videoId => {
+          record.facebookReelId = videoId;
+          await persist();
+        })
+        : hosting.slides.length
         ? deps.postFacebookAlbum(targets, hosting.slides, topic.captions.facebook, topic.captions.facebookComment)
         : deps.postFacebook(targets, hosting.image, topic.captions.facebook, topic.captions.facebookComment)),
       instagram: () => {
@@ -156,3 +162,4 @@ async function runLocked({ env, now, deps }) {
 }
 if (require.main === module) run().catch(error => { console.error("FATAL:", error.message); process.exitCode = 1; });
 module.exports = { run, runtime };
+

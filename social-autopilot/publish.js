@@ -415,8 +415,10 @@ async function postInstagramReel({ igUserId, pageToken }, videoUrl, caption, cov
 }
 
 module.exports = {
+  postFacebookReel: (targets, videoUrl, caption, onVideoId) => require("./facebook-reels").postFacebookReel(targets, videoUrl, caption, { graph, onVideoId }),
   resolveTargets, uploadImage, postFacebook, postInstagram,
   postInstagramCarousel, postFacebookAlbum, postInstagramReel,
   postThreads, postLinkedIn,
 };
+
 

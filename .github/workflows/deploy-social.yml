@@ -1,4 +1,5 @@
 name: Deploy Social Runner
+# Approved rollout: Facebook Reels in the existing daily social agent.
 
 on:
   push:
@@ -71,3 +72,4 @@ jobs:
             social-demo-result.json
           if-no-files-found: warn
           retention-days: 7
+

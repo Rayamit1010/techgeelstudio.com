@@ -66,12 +66,13 @@ class SocialRelease:
         return ("set -eu; set -a; . " + q(ACCOUNT + "/.techgeekstudio-social.env") + "; set +a; "
                 + "export LOCAL_SOCIAL_DIR=\"${LOCAL_SOCIAL_DIR:-$HOME/domains/techgeekstudio.com/public_html/social}\"; "
                 + "export PUBLIC_SOCIAL_BASE=\"${PUBLIC_SOCIAL_BASE:-https://techgeekstudio.com/social}\"; "
+                + "export FACEBOOK_REELS_ENABLED=\"${FACEBOOK_REELS_ENABLED:-1}\"; "
                 + "cd " + q(app or self.live) + "; " + command)
 
     def inspect(self):
         q = shlex.quote
         metadata = self.run(self.runtime_command(q(NODE_DIR + "/node") + " -e " + q(
-            "console.log(JSON.stringify({storage:process.env.LOCAL_SOCIAL_DIR,platforms:require('./platform-adapters').configuredPlatforms(),node:process.version}))"), app=self.stage), "Runtime inspection")
+            "console.log(JSON.stringify({storage:process.env.LOCAL_SOCIAL_DIR,platforms:require('./platform-adapters').configuredPlatforms(),facebookReelsEnabled:process.env.FACEBOOK_REELS_ENABLED==='1',node:process.version}))"), app=self.stage), "Runtime inspection")
         info = json.loads(metadata)
         directory = info["storage"]
         if not directory.startswith(ACCOUNT + "/") or "/../" in directory or directory.endswith("/.."):
@@ -163,7 +164,7 @@ def main():
             report = release.deploy(archive, manifest)
         Path("social-release-report.json").write_text(json.dumps(report, indent=2))
         print("SOCIAL_RELEASE_OK " + revision)
-        print(json.dumps({"configuredPlatforms": report["runtime"]["platforms"], "node": report["runtime"]["node"]}))
+        print(json.dumps({"configuredPlatforms": report["runtime"]["platforms"], "facebookReelsEnabled": report["runtime"]["facebookReelsEnabled"], "runtimeHealthy": report["health"]["ok"], "node": report["runtime"]["node"]}))
         if args.demo_id:
             remote_output = release.directory + "/demo-result.json"
             command = " ".join(["SOCIAL_DEMO_APPROVED=1", "SOCIAL_DEMO_ID=" + shlex.quote(args.demo_id), "SOCIAL_DEMO_DATE=" + shlex.quote(args.demo_date), "SOCIAL_DEMO_OUTPUT=" + shlex.quote(remote_output), shlex.quote(NODE_DIR + "/node"), "demo.js"])
@@ -182,3 +183,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
