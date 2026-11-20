@@ -31,13 +31,15 @@ result requires reconciliation using the saved video ID.
 
 ## Release and verification
 
-This feature is OFF by default. After review, merge and deploy this source through
-the existing runner release process, with its demo option left OFF. Deployment
-does not change the private Hostinger environment. Enable
-`FACEBOOK_REELS_ENABLED=1` in the Hostinger runner environment and set GitHub
-repository variable `SOCIAL_FACEBOOK_REELS_ENABLED=1` for the fallback runner.
-Both must use the same setting. Keep Instagram native automatic Facebook sharing
-off for this agent's content to avoid a second publication path.
+The approved rollout enables this feature by default in both scheduled entry
+points: the Hostinger shell runner and GitHub daily workflow. The bare Node API
+still requires `FACEBOOK_REELS_ENABLED=1`. Explicit `FACEBOOK_REELS_ENABLED=0` in
+the private Hostinger environment or GitHub variable
+`SOCIAL_FACEBOOK_REELS_ENABLED=0` retains the photo path. Deployment does not edit
+private environment files. Merge triggers the existing staged runner deployment
+because this rollout also updates its workflow; the demo option stays OFF.
+Verify the effective host and fallback flags agree. Keep Instagram native
+automatic Facebook sharing off for this agent's content to avoid a second path.
 
 Before enabling, verify Page target identity and existing token permissions using
 the deployed runtime. No new browser login is needed for this token-based agent.

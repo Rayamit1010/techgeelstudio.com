@@ -71,7 +71,7 @@ class SocialRelease:
     def inspect(self):
         q = shlex.quote
         metadata = self.run(self.runtime_command(q(NODE_DIR + "/node") + " -e " + q(
-            "console.log(JSON.stringify({storage:process.env.LOCAL_SOCIAL_DIR,platforms:require('./platform-adapters').configuredPlatforms(),node:process.version}))"), app=self.stage), "Runtime inspection")
+            "console.log(JSON.stringify({storage:process.env.LOCAL_SOCIAL_DIR,platforms:require('./platform-adapters').configuredPlatforms(),facebookReelsEnabled:process.env.FACEBOOK_REELS_ENABLED!=='0',node:process.version}))"), app=self.stage), "Runtime inspection")
         info = json.loads(metadata)
         directory = info["storage"]
         if not directory.startswith(ACCOUNT + "/") or "/../" in directory or directory.endswith("/.."):
@@ -182,3 +182,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
