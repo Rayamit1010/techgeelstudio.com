@@ -1,16 +1,18 @@
 const { localDate } = require("./editorial");
+const { proofIssues, captionIssues, offerForTopic, cleanSocialCopy } = require("./content-policy");
 const CLICHES = /game.changer|unlock your|unleash|supercharge|revolutioni[sz]e|in today.s fast.paced|take it to the next level/i;
 const GENERIC = /^(find the first gap|fix one step today|measure the change|use a clear hook|keep brand consistency)$/i;
 function qualityIssues(topic) {
+  if (!topic || typeof topic !== "object" || Array.isArray(topic)) return ["a structured content brief is required"];
   const issues = [];
-  const text = [topic.headline, topic.hook, topic.subtext, topic.facebook, topic.instagram, topic.linkedin, topic.caption, ...(topic.points || [])].filter(Boolean).join(" ");
-  if (!topic.headline || topic.headline.length > 64) issues.push("headline must be specific and at most 64 characters");
+  const text = [topic.headline, topic.hook, topic.subtext, topic.facebook, topic.instagram, topic.linkedin, topic.caption, ...(Array.isArray(topic.points) ? topic.points : [])].filter(Boolean).join(" ");
+  if (typeof topic.headline !== "string" || !topic.headline.trim() || topic.headline.length > 64) issues.push("headline must be specific and at most 64 characters");
   if (!Array.isArray(topic.points) || topic.points.length !== 3) issues.push("three concrete takeaways required");
   else if (new Set(topic.points.map(x => String(x).toLowerCase().trim())).size !== 3 ||
     topic.points.some(x => typeof x !== "string" || x.length < 8 || x.length > 60 || GENERIC.test(x))) issues.push("takeaways must be distinct and practical");
   if (CLICHES.test(text)) issues.push("generic marketing cliche");
   if (/\b\d[\d.]*\s*%|\b\d+(?:\.\d+)?x\s+(?:more|better|growth)|guaranteed\s+(?:results|leads|sales)/i.test(text)) issues.push("unsupported numerical or guaranteed result");
-  return issues;
+  return [...issues, ...proofIssues(topic)];
 }
 function calendarIssues(topic, context) {
   const text = [topic.headline, topic.hook, topic.facebook, topic.instagram, topic.caption].filter(Boolean).join(" ").toLowerCase();
@@ -62,33 +64,40 @@ function fallbackTopic(avoid = [], { date = new Date(), event = null } = {}) {
   const [category, headline, subtext, points, caption] = item;
   return { category, headline, hook: headline, subtext, points: [...points], caption, cta: "Save this checklist", _source: "bank" };
 }
-function trackedLink(platform, date = new Date(), base = "https://techgeekstudio.com/free-audit") {
+function trackedLink(platform, date = new Date(), base = "https://techgeekstudio.com/contact/") {
   const url = new URL(base);
   url.searchParams.set("utm_source", platform); url.searchParams.set("utm_medium", "social");
   url.searchParams.set("utm_campaign", "daily_editorial"); url.searchParams.set("utm_content", localDate(date));
   return url.toString();
 }
 function platformCaptions(topic, date = new Date()) {
-  const clean = value => String(value || "").replace(/https?:\/\/\S+|\b(?:techgeekstudio\.com|wa\.me)\/\S+/g, "").trim();
+  const clean = cleanSocialCopy;
   const body = clean(topic.facebook || topic.caption || topic.fullCaption || topic.hook || topic.headline);
-  const tags = Array.isArray(topic.hashtags) ? topic.hashtags : [...(topic.hashtags?.primary || []), ...(topic.hashtags?.niche || [])];
+  const safeTags = value => Array.isArray(value) ? value : [];
+  const tags = Array.isArray(topic.hashtags) ? topic.hashtags : [...safeTags(topic.hashtags?.primary), ...safeTags(topic.hashtags?.niche)];
   const hashtags = [...new Set(tags.filter(x => /^#[\p{L}\p{N}_]+$/u.test(x)))];
-  const hook = topic.hook || topic.headline;
-  const destination = topic._blogSlug ? "https://techgeekstudio.com/blog/" + encodeURIComponent(topic._blogSlug) + "/" : "https://techgeekstudio.com/free-audit";
+  const hook = clean(topic.hook || topic.headline);
+  const offer = offerForTopic(topic);
+  const destination = topic._blogSlug ? "https://techgeekstudio.com/blog/" + encodeURIComponent(topic._blogSlug) + "/" : "https://techgeekstudio.com/contact/";
   const link = platform => trackedLink(platform, date, destination);
-  const resource = topic._blogSlug ? "Full guide" : "Website and SEO audit";
+  const resource = topic._blogSlug ? "Full guide" : offer.label;
   const takeaways = (topic.points || []).map(p => "• " + p).join("\n");
   const twitter = `${hook}\n\n${link("twitter")}`;
   // X's usual URL weight is 23 characters. Keep the plain text safely under 250.
-  const shortHook = [...hook].slice(0, 210).join("");
+  const budget = Math.max(0, 279 - [...link("twitter")].length - 1);
+  const draftHook = [...hook].slice(0, budget).join("");
+  const lastSpace = draftHook.lastIndexOf(" ");
+  const shortHook = [...hook].length <= budget ? hook : lastSpace > 0 ? draftHook.slice(0, lastSpace).trim() : "";
   return {
     facebook: `${body}\n\n${takeaways}\n\nSave this checklist. ${resource} link in the first comment.`,
+    facebookReel: `${body}\n\n${takeaways}\n\n${resource}: ${link("facebook")}`,
     facebookComment: `${resource}: ${link("facebook")}`,
-    instagram: `${clean(topic.instagram || topic.caption || body)}\n\n${takeaways}\n\nSave this for your next review. Audit link in bio.${hashtags.length ? "\n\n" + hashtags.slice(0, 8).join(" ") : ""}`,
+    instagram: `${clean(topic.instagram || topic.caption || body)}\n\n${takeaways}\n\n${offer.dm}${hashtags.length ? "\n\n" + hashtags.slice(0, 8).join(" ") : ""}`,
     linkedin: `${clean(topic.linkedin || body)}\n\n${takeaways}\n\nWhich step would you check first?\n${link("linkedin")}`,
     threads: `${[...hook].slice(0, 160).join("")}\n\n${link("threads")}`,
     twitter: twitter.length < 280 ? twitter : `${shortHook}\n${link("twitter")}`,
     youtube: `${hook}\n\n${takeaways}\n\n${link("youtube")}\n\n#Shorts #DigitalMarketing`,
   };
 }
-module.exports = { qualityIssues, calendarIssues, fallbackTopic, platformCaptions, trackedLink };
+module.exports = { qualityIssues, calendarIssues, fallbackTopic, platformCaptions, trackedLink, captionIssues };
+
