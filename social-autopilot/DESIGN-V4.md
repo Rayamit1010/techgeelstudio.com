@@ -1,4 +1,4 @@
-# Social design v4.4
+# Social design v4.5
 
 The default renderer now shares one editorial system across square feed posts,
 portrait carousels and native vertical Reel scenes. Charcoal, warm ivory and brand
@@ -19,7 +19,7 @@ of server-installed fonts.
 
 Set a topic's designVersion to "editorial-v3" for the previous editorial
 cover/square carousel/vertical scenes, or "legacy" for the earlier light layout.
-The default is "studio-v4.4". Creative version receipts use the selected version.
+The default is "studio-v4.5". Creative version receipts use the selected version.
 Saved posts and successful platform IDs are not republished.
 
 Long words are split to fit their text boxes; oversized copy is reduced and,
@@ -97,3 +97,30 @@ larger progress segments make the five-frame sequence easier to follow.
 Every dark/green slide now uses an ivory logo plate for consistent legibility
 and original green recognition. Reel guidance describes playback, while carousel
 guidance explicitly invites swiping. Existing publication behavior is unchanged.
+
+## Buyer clarity and demonstration update (v4.5)
+
+`service-campaigns.js` defines eight curated service groups with B2B and
+consumer-business examples. `serviceTopic(key, audience)` produces explicit
+service/industry labels, relevant problem hooks, service scope and a single
+project-discussion CTA. The footer and captions point to the existing contact
+route. Educational topics retain their save/checklist intent.
+
+Run `FFMPEG_BIN=/usr/bin/ffmpeg node campaign-preview.js --service automation
+--audience b2b --output campaign-preview --video` (on one line). The offline
+path renders all 16 service covers, a carousel and an 11-frame process Reel.
+Three nodes are progressively revealed for each teaching step; shorter Reel
+copy works silently. Custom timing produces 22 seconds with a steady camera
+and the existing ambient track. No TTS provider, paid account or external audio
+is required. Narration has not been added or claimed.
+
+`buildReel` accepts bounded per-scene durations and steady framing; existing
+callers retain 8 seconds per scene / 40 seconds for five scenes. Invalid timing
+or total duration above 90 seconds is rejected before encoding.
+
+Service previews and progressive Reels are explicit draft paths. Automated
+publishing configuration, live content generation and production are unchanged.
+No claim of improved engagement or enquiries has been measured. Contact-page
+existence is supported by repository/public-page evidence; no form was submitted
+and end-to-end lead delivery was not verified. See CLIENT-PROOF.md for the
+remaining requirement for genuine client case studies.

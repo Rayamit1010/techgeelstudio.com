@@ -6,7 +6,9 @@ const events = require("../editorial-calendar.json");
 const { FORMATS } = require("../studio-design");
 
 test("all editorial fallbacks fit every studio surface without overlapping text", () => {
+  const { serviceTopic, SERVICES } = require("../service-campaigns");
   const topics = [
+    ...Object.keys(SERVICES).flatMap(k => [serviceTopic(k, "b2b"), serviceTopic(k, "b2c")]),
     ...Array.from({ length: 24 }, (_, i) => fallbackTopic([], { date: new Date("2026-02-" + String(i + 1).padStart(2, "0") + "T12:00:00Z") })),
     ...events.map(e => fallbackTopic([], { event: { ...e, date: e.date || "2026-" + e.monthDay, daysAway: 1 } })),
     { category: "Category ".repeat(30), headline: "X".repeat(500), subtext: "Long supporting copy ".repeat(40),

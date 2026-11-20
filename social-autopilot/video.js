@@ -1,11 +1,6 @@
 /**
  * video.js — assemble native 9:16 scenes into a vertical Reel.
  *
- * Why bother when we already post carousels: Instagram distributes Reels to
- * NON-followers through the Reels feed, while a feed post mostly reaches people
- * who already follow you. On an account with no audience yet, that is the only
- * format that can actually find one.
- *
  * Scenes are rendered at 1080x1920 before they reach this module. Keeping the
  * composition native avoids the empty white bands the old square-to-vertical
  * conversion produced.
@@ -28,7 +23,7 @@ const BG = "white";               // matches the light creative; no black bars
 /**
  * @param {string[]} slidePaths  native 1080x1920 scene images, in order
  * @param {string}   outPath     .mp4 to write
- * @param {{audioPath?: string}} [options] optional licensed/original audio track
+ * @param {{audioPath?: string, sceneDurations?: number[], steady?: boolean}} [options] optional licensed/original audio track
  * @returns {Promise<string>} outPath
  */
 function buildReel(slidePaths, outPath, options = {}) {
@@ -40,6 +35,10 @@ function buildReel(slidePaths, outPath, options = {}) {
       if (!fs.existsSync(p)) return reject(new Error(`slide missing: ${p}`));
     }
 
+    const durations = options.sceneDurations || slidePaths.map(() => SECONDS_PER_SLIDE);
+    if (!Array.isArray(durations) || durations.length !== slidePaths.length || durations.some(d => !Number.isFinite(d) || d < .5 || d > 15) || durations.reduce((a,b) => a+b, 0) > 90) {
+      return reject(new Error("Invalid scene durations"));
+    }
     // Single-threading is REQUIRED on the Hostinger host, not a tuning choice.
     // Threaded filtering AND threaded x264 both die there with "-22 (Invalid
     // argument)", writing a zero-byte file, while the identical command
@@ -48,9 +47,9 @@ function buildReel(slidePaths, outPath, options = {}) {
     // the encoder is set below. Fixing only the encoder is not enough: the
     // multi-input filter graph still failed until filter threading was capped.
     const args = ["-filter_threads", "1", "-filter_complex_threads", "1"];
-    for (const p of slidePaths) {
+    for (const [i, p] of slidePaths.entries()) {
       // -loop 1 turns a still into a stream we can give a duration.
-      args.push("-framerate", String(FPS), "-loop", "1", "-t", String(SECONDS_PER_SLIDE), "-i", p);
+      args.push("-framerate", String(FPS), "-loop", "1", "-t", String(durations[i]), "-i", p);
     }
 
     if (options.audioPath && !fs.existsSync(options.audioPath)) {
@@ -58,7 +57,7 @@ function buildReel(slidePaths, outPath, options = {}) {
     }
 
     const audioIndex = slidePaths.length;
-    const duration = reelDuration(slidePaths.length);
+    const duration = durations.reduce((a, b) => a + b, 0);
     if (options.audioPath) {
       args.push("-stream_loop", "-1", "-i", options.audioPath);
     } else {
@@ -79,7 +78,7 @@ function buildReel(slidePaths, outPath, options = {}) {
     const filters = slidePaths.map((_, i) =>
       `[${i}:v]scale=${OUT_W}:${OUT_H}:force_original_aspect_ratio=decrease,` +
       `pad=${OUT_W}:${OUT_H}:(ow-iw)/2:(oh-ih)/2:${BG},` +
-      `zoompan=z='min(zoom+0.0008,1.06)':d=1:` +
+      `zoompan=z='${options.steady ? 1 : 'min(zoom+0.0008,1.06)'}':d=1:` +
       `x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=${OUT_W}x${OUT_H}:fps=${FPS},` +
       `setsar=1[v${i}]`
     );
@@ -104,7 +103,7 @@ function buildReel(slidePaths, outPath, options = {}) {
       "-r", String(FPS),
       // Hard cap. A filter-graph mistake must never be able to render an
       // unbounded file — the first version silently produced 9m34s of video.
-      "-t", String(slidePaths.length * SECONDS_PER_SLIDE),
+      "-t", String(duration),
       "-movflags", "+faststart",
     );
 
@@ -132,4 +131,5 @@ function reelDuration(slideCount) {
 }
 
 module.exports = { buildReel, reelDuration, OUT_W, OUT_H, SECONDS_PER_SLIDE };
+
 

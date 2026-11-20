@@ -736,7 +736,21 @@ async function renderReelScenes(raw, dir, themeIndex) {
   if (["legacy", "editorial-v3"].includes(raw.designVersion)) return renderLegacyReelScenes(raw, dir, themeIndex);
   return renderSeries(raw, dir, "reel", themeIndex);
 }
-module.exports = { renderPost, renderCarousel, renderReelScenes, composeCreative, CREATIVE_VERSION, REEL_W, REEL_H };
+// Explicit service-demo preview path. Existing automated publication uses renderReelScenes.
+async function renderServiceReel(raw, dir, themeIndex = 0) {
+  if (!require("./service-campaigns").campaignFor(raw)) throw new Error("Service campaign required");
+  fs.mkdirSync(dir, { recursive: true });
+  const frames = [{ slide: 0, reveal: 3, duration: 3 }];
+  for (let slide = 1; slide <= 3; slide++) for (let reveal = 1; reveal <= 3; reveal++) frames.push({ slide, reveal, duration: reveal === 3 ? 3 : .8 });
+  frames.push({ slide: 4, reveal: 3, duration: 5.2 });
+  const paths = [];
+  for (const [i, frame] of frames.entries()) {
+    const output = path.join(dir, "frame-" + String(i + 1).padStart(2, "0") + ".jpg");
+    paths.push(await writeStudio(raw, output, { format: "reel", slide: frame.slide, reveal: frame.reveal, themeIndex }));
+  }
+  return { paths, sceneDurations: frames.map(f => f.duration), frames };
+}
+module.exports = { renderPost, renderCarousel, renderReelScenes, renderServiceReel, composeCreative, CREATIVE_VERSION, REEL_W, REEL_H };
 
 if (require.main === module) {
   const [category, headline, subtext, out, theme, pts] = process.argv.slice(2);
