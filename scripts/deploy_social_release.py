@@ -66,12 +66,13 @@ class SocialRelease:
         return ("set -eu; set -a; . " + q(ACCOUNT + "/.techgeekstudio-social.env") + "; set +a; "
                 + "export LOCAL_SOCIAL_DIR=\"${LOCAL_SOCIAL_DIR:-$HOME/domains/techgeekstudio.com/public_html/social}\"; "
                 + "export PUBLIC_SOCIAL_BASE=\"${PUBLIC_SOCIAL_BASE:-https://techgeekstudio.com/social}\"; "
+                + "export FACEBOOK_REELS_ENABLED=\"${FACEBOOK_REELS_ENABLED:-1}\"; "
                 + "cd " + q(app or self.live) + "; " + command)
 
     def inspect(self):
         q = shlex.quote
         metadata = self.run(self.runtime_command(q(NODE_DIR + "/node") + " -e " + q(
-            "console.log(JSON.stringify({storage:process.env.LOCAL_SOCIAL_DIR,platforms:require('./platform-adapters').configuredPlatforms(),facebookReelsEnabled:process.env.FACEBOOK_REELS_ENABLED!=='0',node:process.version}))"), app=self.stage), "Runtime inspection")
+            "console.log(JSON.stringify({storage:process.env.LOCAL_SOCIAL_DIR,platforms:require('./platform-adapters').configuredPlatforms(),facebookReelsEnabled:process.env.FACEBOOK_REELS_ENABLED==='1',node:process.version}))"), app=self.stage), "Runtime inspection")
         info = json.loads(metadata)
         directory = info["storage"]
         if not directory.startswith(ACCOUNT + "/") or "/../" in directory or directory.endswith("/.."):
