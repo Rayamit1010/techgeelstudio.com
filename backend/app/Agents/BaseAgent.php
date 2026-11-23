@@ -213,6 +213,8 @@ abstract class BaseAgent
     /** Result of this tick's event-triggered sweep, so several events cost one sweep. */
     private ?AgentResult $wakeResult = null;
 
+    private int $taskFailures = 0;
+
     /**
      * Perform one delegated task. Only called when handlesTasks() is true.
      *
@@ -254,9 +256,9 @@ abstract class BaseAgent
     }
 
     /** An event-triggered sweep was this tick's run: record it like one. */
-    private function recordWake(AgentResult $result, int $tasks): AgentResult
+    private function recordWake(AgentResult $result, int $tasks, bool $eventTriggered = true): AgentResult
     {
-        $summary = "woken by {$tasks} event task(s): " . $result->summary;
+        $summary = ($eventTriggered ? "woken by {$tasks} event task(s): " : "processed {$tasks} queued task(s): ") . $result->summary;
 
         $this->record->increment('run_count');
         $this->record->increment($result->success ? 'success_count' : 'fail_count');
@@ -293,9 +295,12 @@ abstract class BaseAgent
                     );
                     $this->info("task completed: {$task->task_uid}", ['objective' => $task->objective]);
                 } else {
+                    $task->update(['output' => $result->metrics, 'evidence' => $result->metrics]);
                     $engine->fail($task, $result->summary);
+                    $this->taskFailures++;
                 }
             } catch (\Throwable $e) {
+                $this->taskFailures++;
                 $engine->fail($task, $e->getMessage());
                 $this->warning("task failed: {$task->task_uid} - " . $e->getMessage());
             }
@@ -349,6 +354,7 @@ abstract class BaseAgent
         $this->runId      = Str::uuid()->toString();
         $this->record     = AgentRun::firstOrCreate(['agent_key' => $this->key()]);
         $this->wakeResult = null;
+        $this->taskFailures = 0;
 
         // Emergency stop for the whole fleet. Set AGENTS_ENABLED=false rather
         // than editing 21 rows or ripping out the cron entry under pressure.
@@ -376,7 +382,20 @@ abstract class BaseAgent
         }
 
         if ($this->wakeResult !== null) {
+            if ($this->taskFailures > 0 && $this->wakeResult->success) {
+                $this->wakeResult = AgentResult::failure(
+                    "{$this->taskFailures} event task(s) could not be completed",
+                    $this->wakeResult->metrics + ['tasks_failed' => $this->taskFailures],
+                );
+            }
             return $this->recordWake($this->wakeResult, $tasksDone);
+        }
+
+        if ($this->taskFailures > 0) {
+            return $this->recordWake(AgentResult::failure(
+                "{$this->taskFailures} queued task(s) failed; successful task results are retained",
+                ['tasks_failed' => $this->taskFailures, 'tasks_completed' => $tasksDone - $this->taskFailures],
+            ), $tasksDone, false);
         }
 
         if (!$force && !$this->record->isDue()) {

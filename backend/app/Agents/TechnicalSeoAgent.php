@@ -42,6 +42,26 @@ class TechnicalSeoAgent extends BaseAgent
         'alerts_created' => 0,
     ];
 
+    private array $fetchFailures = [];
+
+    private function beginAudit(): void
+    {
+        $this->stats = ['urls_checked' => 0, 'issues_found' => 0, 'alerts_created' => 0];
+        $this->fetchFailures = [];
+    }
+
+    private function isPublicUrl(string $url): bool
+    {
+        $parts = parse_url($url);
+        $path = rawurldecode($parts['path'] ?? '/');
+
+        return ($parts['scheme'] ?? '') === 'https'
+            && ($parts['host'] ?? '') === 'techgeekstudio.com'
+            && ! isset($parts['user']) && ! isset($parts['pass']) && ! isset($parts['port'])
+            && ! preg_match('~(?:^|/)(?:\.{1,2}|api|dashboard|portal|login|forgot-password|reset-password)(?:/|$)~i', $path)
+            && ! str_contains($path, '\\');
+    }
+
     // Static service URLs to always check
     private const STATIC_PAGES = [
         '/', '/about', '/contact', '/pricing', '/portfolio', '/blog',
@@ -68,6 +88,7 @@ class TechnicalSeoAgent extends BaseAgent
      */
     protected function runTask(AgentTask $task): AgentResult
     {
+        $this->beginAudit();
         $this->requirePermission('http.read');
 
         $inputs = $task->inputs ?: [];
@@ -89,11 +110,18 @@ class TechnicalSeoAgent extends BaseAgent
         }
 
         $before = SeoAlert::max('id') ?? 0;
+        $checkedTargets = [];
 
         foreach ($targets as $url) {
             if (! str_starts_with($url, 'http')) {
                 $url = self::BASE_URL . '/' . ltrim($url, '/');
             }
+
+            if (! $this->isPublicUrl($url)) {
+                $this->fetchFailures[] = ['reason' => 'task target is outside the public site'];
+                continue;
+            }
+            $checkedTargets = array_merge($checkedTargets, $this->urlAliases($url));
 
             $this->checkUrl(
                 ['url' => $url, 'type' => 'task', 'id' => null],
@@ -102,22 +130,25 @@ class TechnicalSeoAgent extends BaseAgent
             );
         }
 
-        $new = SeoAlert::where('id', '>', $before)->get(['id', 'type', 'severity', 'page_url']);
+        $new = SeoAlert::where('id', '>', $before)->whereIn('page_url', $checkedTargets)->get(['id', 'type', 'severity', 'page_url']);
 
-        return AgentResult::success(
-            sprintf('Checked %d URL(s); %d new issue(s)', count($targets), $new->count()),
-            [
-                'urls_checked' => count($targets),
-                'targets'      => array_values($targets),
+        $summary = sprintf('Checked %d URL(s); %d new issue(s); %d unavailable target(s)', $this->stats['urls_checked'], $new->count(), count($this->fetchFailures));
+        $metrics = [
+                'urls_checked' => $this->stats['urls_checked'],
+                'targets'      => array_values(array_unique($checkedTargets)),
+                'verification_status' => $this->fetchFailures ? 'partial' : 'verified',
+                'unavailable' => $this->fetchFailures,
                 'new_alerts'   => $new->map(fn ($a) => [
                     'id' => $a->id, 'type' => $a->type, 'severity' => $a->severity, 'url' => $a->page_url,
                 ])->all(),
-            ],
-        );
+        ];
+
+        return $this->fetchFailures ? AgentResult::failure($summary, $metrics) : AgentResult::success($summary, $metrics);
     }
 
     protected function run(): AgentResult
     {
+        $this->beginAudit();
         $crawlBlogs    = $this->cfg('crawl_blogs', true);
         $crawlStatic   = $this->cfg('crawl_static', true);
         $checkCanonical = $this->cfg('check_canonical', true);
@@ -187,7 +218,11 @@ class TechnicalSeoAgent extends BaseAgent
         $summary = "Technical audit: {$this->stats['urls_checked']} URLs checked, {$this->stats['issues_found']} issues found, {$this->stats['alerts_created']} alerts created.";
         $this->info($summary, $this->stats);
 
-        return AgentResult::success($summary, $this->stats);
+        $metrics = $this->stats + ['verification_status' => $this->fetchFailures ? 'partial' : 'verified', 'unavailable' => $this->fetchFailures];
+
+        return $this->fetchFailures
+            ? AgentResult::failure($summary . ' Some targets could not be verified.', $metrics)
+            : AgentResult::success($summary, $metrics);
     }
 
     // ─────────────────────────────────────────────────────────────────────────
@@ -198,6 +233,7 @@ class TechnicalSeoAgent extends BaseAgent
     {
         $url  = $item['url'];
         $type = $item['type'];
+        $resourceType = in_array($type, ['blog', 'page'], true) ? $type : 'technical';
         $id   = $item['id'] ?? null;
 
         try {
@@ -212,6 +248,14 @@ class TechnicalSeoAgent extends BaseAgent
             // deploy trains its owner to ignore it, which is worse than having
             // no audit at all.
             $response = Http::timeout(self::TIMEOUT)
+                ->withOptions(['allow_redirects' => [
+                    'max' => 5,
+                    'on_redirect' => function ($request, $response, $uri) {
+                        if (! $this->isPublicUrl((string) $uri)) {
+                            throw new \RuntimeException('Redirect leaves the public site');
+                        }
+                    },
+                ]])
                 ->withHeaders([
                     'User-Agent'    => 'TechGeekStudio-SEO-Bot/1.0',
                     'Cache-Control' => 'no-cache',
@@ -222,6 +266,11 @@ class TechnicalSeoAgent extends BaseAgent
 
             $this->stats['urls_checked']++;
             $status = $response->status();
+
+            if (in_array($status, [401, 403, 429], true)) {
+                $this->fetchFailures[] = ['url' => $url, 'http_status' => $status];
+                return;
+            }
 
             // A successful re-check is authoritative. Clear historical
             // outages/timeouts for this URL so the dashboard reflects the
@@ -234,7 +283,7 @@ class TechnicalSeoAgent extends BaseAgent
             if ($status === 404) {
                 $this->createAlert('404_error', 'critical', $url,
                     "Page returned 404 Not Found. If this page existed before, add a 301 redirect.", ['status' => 404]);
-                SeoFix::record($type, $id, $url, 'redirect', null,
+                SeoFix::record($resourceType, $id, $url, 'redirect', null,
                     'Redirect needed: ' . $url . ' → (please set target)',
                     'pending', 'technical_seo');
                 $this->stats['issues_found']++;
@@ -280,6 +329,7 @@ class TechnicalSeoAgent extends BaseAgent
             }
 
         } catch (\Throwable $e) {
+            $this->fetchFailures[] = ['url' => $url, 'reason' => 'request failed'];
             if (str_contains($e->getMessage(), 'timed out') || str_contains($e->getMessage(), 'timeout')) {
                 $this->createAlert('timeout', 'high', $url,
                     "URL timed out after " . self::TIMEOUT . "s. May not be indexed by Google.", []);
@@ -292,13 +342,14 @@ class TechnicalSeoAgent extends BaseAgent
 
     private function checkHtmlIssues(string $html, string $url, string $type, ?int $id, bool $checkCanonical, bool $checkOg): void
     {
+        $resourceType = in_array($type, ['blog', 'page'], true) ? $type : 'technical';
         // ── Canonical tag ─────────────────────────────────────────────────────
         if ($checkCanonical) {
             $hasCanonical = (bool) preg_match('/<link[^>]+rel=["\']canonical["\'][^>]*>/i', $html);
             if (!$hasCanonical) {
                 $this->createAlert('missing_canonical', 'high', $url,
                     "No canonical tag found. Duplicate content risk. Add <link rel='canonical'> to this page.", []);
-                SeoFix::record($type, $id, $url, 'canonical',
+                SeoFix::record($resourceType, $id, $url, 'canonical',
                     null, "Add canonical: <link rel=\"canonical\" href=\"{$url}\"/>",
                     'pending', 'technical_seo');
                 $this->stats['issues_found']++;
@@ -469,6 +520,7 @@ class TechnicalSeoAgent extends BaseAgent
 
         } catch (\Throwable $e) {
             $this->warning("Sitemap check failed: " . $e->getMessage());
+            $this->fetchFailures[] = ['url' => self::BASE_URL . '/sitemap.xml', 'reason' => 'sitemap verification failed'];
         }
     }
 
