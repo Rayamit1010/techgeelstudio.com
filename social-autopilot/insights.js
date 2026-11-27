@@ -27,14 +27,21 @@ async function igInsights(token, id, fetchImpl) {
   }
   return { ...values, status: IG_FIELDS.every(key => values[key] !== null) ? "available" : IG_FIELDS.some(key => values[key] !== null) ? "partial" : "unavailable" };
 }
-async function collect(pageToken, fbPostId, igMediaId, { fetchImpl = fetch } = {}) {
+function hasUnconfirmedMetaDelivery(record) {
+  return [["facebook", record.fbId], ["instagram", record.igId]].some(([platform, id]) => {
+    const status = record.platformResults?.[platform]?.status;
+    return !id && ((status && status !== "skipped") || (platform === "facebook" && record.facebookReelId));
+  });
+}
+
+async function collect(pageToken, fbPostId, igMediaId, { fetchImpl = fetch, missingDelivery = false } = {}) {
   const [fb, ig] = await Promise.all([fbInsights(pageToken, fbPostId, fetchImpl), igInsights(pageToken, igMediaId, fetchImpl)]);
   const active = [fb, ig].filter(Boolean);
-  const complete = active.length > 0 && active.every(metrics => metrics.status === "available");
+  const complete = !missingDelivery && active.length > 0 && active.every(metrics => metrics.status === "available");
   const weights = { likes: 1, comments: 2, shares: 3, saved: 4 };
   const score = complete ? active.reduce((sum, metrics) => sum + Object.entries(weights).reduce((subtotal, [key, weight]) => subtotal + (metrics[key] ?? 0) * weight, 0), 0) : null;
   const any = active.some(metrics => metrics.status !== "unavailable");
   return { fb, ig, complete, status: complete ? "available" : any ? "partial" : "unavailable", score, collectedAt: new Date().toISOString() };
 }
-module.exports = { collect };
+module.exports = { collect, hasUnconfirmedMetaDelivery };
 
