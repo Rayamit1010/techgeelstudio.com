@@ -5,6 +5,7 @@ const checks = [];
 function check(name, ok, detail) { checks.push({ name, ok, detail }); }
 
 check('node_version', Number(process.versions.node.split('.')[0]) >= 18, process.version);
+check('studio_layout', (() => { try { const studio = require('./studio-design'); return studio.VERSION === 'studio-v4.5' && typeof studio.compose === 'function'; } catch { return false; } })(), 'studio-v4.5');
 check('renderer', fs.existsSync(path.join(__dirname, 'render.js')), 'render.js');
 check('publisher', fs.existsSync(path.join(__dirname, 'publish.js')), 'publish.js');
 check('history', fs.existsSync(path.join(__dirname, 'history.js')), 'history.js');
@@ -26,5 +27,6 @@ check('youtube_configuration', process.env.YOUTUBE_ENABLED !== '1' || Boolean(pr
 const result = { ok: checks.every((c) => c.ok), checks, checked_at: new Date().toISOString() };
 console.log(JSON.stringify(result, null, 2));
 if (!result.ok) process.exitCode = 1;
+
 
 
