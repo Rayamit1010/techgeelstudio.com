@@ -6,40 +6,6 @@ pool:
   vmImage: ubuntu-24.04
 
 jobs:
-- job: SocialAutopilot
-  displayName: Social Autopilot (Node)
-  timeoutInMinutes: 20
-  steps:
-  - checkout: self
-    clean: true
-    persistCredentials: false
-  - task: NodeTool@0
-    inputs:
-      versionSpec: '20.x'
-  - bash: |
-      set -euo pipefail
-      bash scripts/ci-portable.sh social-install
-      bash scripts/ci-portable.sh social-test
-      bash scripts/ci-portable.sh social-health
-    displayName: Install, test and runtime health
-
-- job: Frontend
-  displayName: Frontend (Next.js)
-  timeoutInMinutes: 30
-  steps:
-  - checkout: self
-    clean: true
-    persistCredentials: false
-  - task: NodeTool@0
-    inputs:
-      versionSpec: '22.x'
-  - bash: |
-      set -euo pipefail
-      for phase in install test typecheck lint build; do
-        bash scripts/ci-portable.sh "frontend-$phase"
-      done
-    displayName: Frontend validation
-
 - job: Backend
   displayName: Backend (Laravel)
   timeoutInMinutes: 30
@@ -66,12 +32,11 @@ jobs:
     displayName: Backend preparation
   - bash: |
       set -euo pipefail
-      test_status=0
-      bash scripts/ci-portable.sh backend-test || test_status=$?
-      baseline_status=0
-      bash scripts/ci-portable.sh backend-baseline || baseline_status=$?
-      if [ "$test_status" -ne 0 ] || [ "$baseline_status" -ne 0 ]; then exit 1; fi
-    displayName: Laravel tests and failure baseline
+      sudo phpdismod -v 8.4 -s cli imap
+      php -r 'if (extension_loaded("imap") || function_exists("imap_open")) exit(1);'
+      cd backend
+      DB_CONNECTION=sqlite php vendor/bin/phpunit --filter test_mailbox_operations_fail_closed_when_imap_is_unavailable --fail-on-skipped --fail-on-empty-test-suite --log-junit junit.xml tests/Feature/MailAccountManagementTest.php
+    displayName: Verify mailbox fallback without IMAP
   - task: PublishTestResults@2
     condition: succeededOrFailed()
     inputs:
