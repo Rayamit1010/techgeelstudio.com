@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Provider-neutral CI entrypoints. Only run in a disposable, credential-free checkout.
+set -euo pipefail
+root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$root"
+case "${1:-}" in
+  social-install) cd social-autopilot; npm ci ;;
+  social-test) cd social-autopilot; npm test ;;
+  social-health) cd social-autopilot; npm run health ;;
+  frontend-install) cd frontend; npm ci ;;
+  frontend-test) cd frontend; node --experimental-strip-types --test scripts/content-text.test.mjs scripts/lead-route.test.mjs scripts/mailbox-connection.test.mjs scripts/mailbox-recovery.test.mjs ;;
+  frontend-typecheck) cd frontend; npx tsc --noEmit ;;
+  frontend-lint) cd frontend; npx eslint app/about/AboutClient.tsx app/blog/BlogClient.tsx app/blog/[slug]/BlogPostClient.tsx app/contact/ContactClient.tsx app/page.tsx app/portfolio/PortfolioClient.tsx app/portfolio/[slug]/PortfolioDetailClient.tsx app/portfolio/page.tsx app/pricing/PricingClient.tsx app/pricing/page.tsx app/terms/page.tsx components/chatbot/ChatWidget.tsx components/common/ExitIntentPopup.tsx components/sections/BlogPreview.tsx components/sections/CtaBanner.tsx components/sections/HeroSection.tsx components/sections/MidPageCta.tsx components/sections/NewsletterSection.tsx components/sections/PricingTeaser.tsx components/sections/StatsSection.tsx components/sections/TermsAtGlance.tsx components/sections/TrustedBySection.tsx components/sections/WhyUsSection.tsx lib/business-terms.ts lib/content-text.ts lib/faq-data.ts app/dashboard/automation/page.tsx app/dashboard/leads/page.tsx app/dashboard/leads/[id]/LeadDetailClient.tsx lib/lead-route.ts app/dashboard/email-accounts/page.tsx app/dashboard/mailbox/page.tsx scripts/mailbox-connection.test.mjs scripts/mailbox-recovery.test.mjs ;;
+  frontend-build) cd frontend; NEXT_EXPORT=true NEXT_PUBLIC_BACKEND_URL=http://localhost:8000 NEXT_PUBLIC_SITE_URL=http://localhost:3001 npm run build ;;
+  backend-guard) python3 -m unittest discover -s tests_deploy -v ;;
+  backend-lint) cd backend; php -l ../scripts/release_guard.php ;;
+  backend-install) cd backend; composer install --prefer-dist --no-progress --no-interaction ;;
+  backend-env) cd backend; [[ ! -e .env && ! -L .env ]] || { echo "Refusing to overwrite .env" >&2; exit 1; }; cp .env.example .env ;;
+  backend-key) cd backend; php artisan key:generate ;;
+  backend-migrate) cd backend; DB_CONNECTION=sqlite php artisan migrate --force ;;
+  backend-test) cd backend; DB_CONNECTION=sqlite php artisan test --log-junit junit.xml ;;
+  backend-baseline) cd backend; php tests/baseline-check.php junit.xml tests/known-failures.txt ;;
+  *) echo "Unknown CI phase; refusing to run" >&2; exit 64 ;;
+esac

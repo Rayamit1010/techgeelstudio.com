@@ -1,0 +1,22 @@
+name: CI runner probe
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/ci-runner-probe.yml'
+
+permissions: {}
+
+jobs:
+  allocation:
+    name: Allocation probe (no checkout)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Prove runner reached a shell
+        run: |
+          set -eu
+          printf 'runner allocated\n'
+          uname -srm

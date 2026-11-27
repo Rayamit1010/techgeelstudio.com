@@ -16,7 +16,7 @@ concurrency:
 jobs:
   social-autopilot:
     name: Social Autopilot (Node)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     defaults:
       run:
@@ -31,18 +31,18 @@ jobs:
           cache: 'npm'
           cache-dependency-path: social-autopilot/package-lock.json
       - name: Install dependencies
-        run: npm ci
+        run: bash ../scripts/ci-portable.sh social-install
       - name: Run tests
-        run: npm test
+        run: bash ../scripts/ci-portable.sh social-test
       - name: Verify runtime dependencies
-        run: npm run health
+        run: bash ../scripts/ci-portable.sh social-health
 
   # ─────────────────────────────────────────
   # Frontend — TypeScript check + build
   # ─────────────────────────────────────────
   frontend:
     name: Frontend (Next.js)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
 
     defaults:
@@ -61,38 +61,22 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
 
       - name: Install dependencies
-        run: npm ci
+        run: bash ../scripts/ci-portable.sh frontend-install
 
       - name: Content, lead routing and mailbox regression tests
-        run: node --experimental-strip-types --test scripts/content-text.test.mjs scripts/lead-route.test.mjs scripts/mailbox-connection.test.mjs scripts/mailbox-recovery.test.mjs
+        run: bash ../scripts/ci-portable.sh frontend-test
 
       - name: TypeScript check
-        run: npx tsc --noEmit
+        run: bash ../scripts/ci-portable.sh frontend-typecheck
 
       - name: Lint
         # The repository's legacy full-tree lint currently contains unrelated
         # violations. Keep Phase 1's gate focused on the files changed here;
         # the TypeScript check and production build still cover the full app.
-        run: >-
-          npx eslint
-          app/about/AboutClient.tsx app/blog/BlogClient.tsx
-          app/blog/[slug]/BlogPostClient.tsx app/contact/ContactClient.tsx
-          app/page.tsx app/portfolio/PortfolioClient.tsx
-          app/portfolio/[slug]/PortfolioDetailClient.tsx app/portfolio/page.tsx
-          app/pricing/PricingClient.tsx app/pricing/page.tsx app/terms/page.tsx
-          components/chatbot/ChatWidget.tsx components/common/ExitIntentPopup.tsx
-          components/sections/BlogPreview.tsx components/sections/CtaBanner.tsx
-          components/sections/HeroSection.tsx components/sections/MidPageCta.tsx
-          components/sections/NewsletterSection.tsx components/sections/PricingTeaser.tsx
-          components/sections/StatsSection.tsx components/sections/TermsAtGlance.tsx
-          components/sections/TrustedBySection.tsx components/sections/WhyUsSection.tsx
-          lib/business-terms.ts lib/content-text.ts lib/faq-data.ts
-          app/dashboard/automation/page.tsx app/dashboard/leads/page.tsx
-          app/dashboard/leads/[id]/LeadDetailClient.tsx lib/lead-route.ts
-          app/dashboard/email-accounts/page.tsx app/dashboard/mailbox/page.tsx scripts/mailbox-connection.test.mjs scripts/mailbox-recovery.test.mjs
+        run: bash ../scripts/ci-portable.sh frontend-lint
 
       - name: Build (static export)
-        run: npm run build
+        run: bash ../scripts/ci-portable.sh frontend-build
         env:
           NEXT_EXPORT: "true"
           NEXT_PUBLIC_BACKEND_URL: http://localhost:8000
@@ -103,7 +87,7 @@ jobs:
   # ─────────────────────────────────────────
   backend:
     name: Backend (Laravel)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
 
     defaults:
@@ -116,7 +100,7 @@ jobs:
 
       - name: Deployment guard regression tests
         working-directory: .
-        run: python3 -m unittest discover -s tests_deploy -v
+        run: bash scripts/ci-portable.sh backend-guard
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -126,19 +110,19 @@ jobs:
           coverage: none
 
       - name: Validate private release helper syntax
-        run: php -l ../scripts/release_guard.php
+        run: bash ../scripts/ci-portable.sh backend-lint
 
       - name: Install Composer dependencies
-        run: composer install --prefer-dist --no-progress --no-interaction
+        run: bash ../scripts/ci-portable.sh backend-install
 
       - name: Copy environment file
-        run: cp .env.example .env
+        run: bash ../scripts/ci-portable.sh backend-env
 
       - name: Generate application key
-        run: php artisan key:generate
+        run: bash ../scripts/ci-portable.sh backend-key
 
       - name: Run database migrations
-        run: php artisan migrate --force
+        run: bash ../scripts/ci-portable.sh backend-migrate
         env:
           DB_CONNECTION: sqlite
 
@@ -146,14 +130,14 @@ jobs:
       # crashes that occur after PHPUnit writes a partial JUnit report.
       - name: Run tests
         id: backend-tests
-        run: php artisan test --log-junit junit.xml
+        run: bash ../scripts/ci-portable.sh backend-test
         env:
           DB_CONNECTION: sqlite
 
       # Keep report diagnostics even when the test process failed.
       - name: Fail on new test failures
         if: ${{ always() && steps.backend-tests.outcome != 'skipped' }}
-        run: php tests/baseline-check.php junit.xml tests/known-failures.txt
+        run: bash ../scripts/ci-portable.sh backend-baseline
 
       - name: Preserve backend test results
         if: always()
