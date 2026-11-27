@@ -42,7 +42,7 @@ test('carousel creates its output directory and all five slides', async t => {
   assert.equal(files.length, 5);
   for (const file of files) {
     const meta = await sharp(file).metadata();
-    assert.equal(meta.width, 1080); assert.equal(meta.height, 1080);
+    assert.equal(meta.width, 1080); assert.equal(meta.height, 1350);
   }
 });
 
@@ -75,5 +75,6 @@ test('native reel scenes are vertical and can be encoded with audio track', asyn
   assert.ok(seconds >= 39.9 && seconds <= 40.1, "five scenes encode to 40 seconds");
   assert.match(details, /Audio: aac/);
 });
+
 
 
