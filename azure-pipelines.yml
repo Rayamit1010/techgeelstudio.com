@@ -2,6 +2,12 @@
 trigger: none
 pr: none
 
+parameters:
+- name: expectedCommit
+  displayName: Full lowercase Git commit SHA to validate
+  type: string
+  default: REQUIRED
+
 pool:
   vmImage: ubuntu-24.04
 
@@ -13,6 +19,10 @@ jobs:
   - checkout: self
     clean: true
     persistCredentials: false
+  - bash: bash scripts/azure-commit-guard.sh
+    displayName: Verify requested checkout revision
+    env:
+      EXPECTED_COMMIT: ${{ parameters.expectedCommit }}
   - task: NodeTool@0
     inputs:
       versionSpec: '20.x'
@@ -35,6 +45,10 @@ jobs:
   - checkout: self
     clean: true
     persistCredentials: false
+  - bash: bash scripts/azure-commit-guard.sh
+    displayName: Verify requested checkout revision
+    env:
+      EXPECTED_COMMIT: ${{ parameters.expectedCommit }}
   - task: NodeTool@0
     inputs:
       versionSpec: '22.x'
@@ -52,6 +66,10 @@ jobs:
   - checkout: self
     clean: true
     persistCredentials: false
+  - bash: bash scripts/azure-commit-guard.sh
+    displayName: Verify requested checkout revision
+    env:
+      EXPECTED_COMMIT: ${{ parameters.expectedCommit }}
   - bash: bash scripts/ci-portable.sh backend-guard
     displayName: Deployment guard tests
   - bash: |
