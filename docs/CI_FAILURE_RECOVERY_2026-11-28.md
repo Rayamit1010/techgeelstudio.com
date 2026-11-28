@@ -18,13 +18,13 @@ Live read-only checks during this review passed all four website endpoints and b
 
 - production-smoke.mjs now enforces actual request/body deadlines, parses health JSON structurally and retries transient/network failures once. Nine focused tests pass locally, including a stalled-request abort. HTTP 404, redirects, malformed health JSON and persistent failures remain failures.
 - ci-portable.sh includes the new smoke regression tests.
-- Existing Azure CI replaces deprecated NodeTool@0 with UseNode@1. Full hosted validation on this revision remains pending.
-- azure-production-monitor.yml preserves the existing 15-minute read-only cadence. Create a separate Azure definition for this file; manual-run and verify failure notifications before cutover.
+- Existing Azure CI replaces deprecated NodeTool@0 with UseNode@1. Azure run 20 passed all three website CI jobs on initial candidate 1a668efd; the report showed 99.5% tests passed with the existing platform-dependent skip.
+- azure-production-monitor.yml preserves the existing 15-minute read-only cadence. Azure definition 4 was created, named TechGeekStudio Website Production Monitor, and run 21 passed against the live endpoints. The first hosted job took 17 seconds.
 - azure-blog-build.yml is a manual build-only recovery candidate. It verifies an exact reviewed commit, runs content tests, builds the static site and checks for at least twenty real blog pages before publishing an artifact. It contains no upload or deployment step and must not be called a successful blog publication.
 
 ## Activation and release blockers
 
-The Azure browser session currently requires Microsoft sign-in. No new monitor definition or schedule was activated. Keep the existing GitHub schedules until their replacement is tested; removing them before cutover would hide monitoring/publishing gaps. GitHub billing must be resolved by the account owner if its runners are to execute again; no payment/spending change was made.
+Microsoft sign-in was restored. Hosted website CI run 20 and monitor runs 21 (website) and 22 (LinkedIn) passed. This revision changes only the two proven read-only GitHub monitors to manual recovery; their Azure schedules keep the prior cadence after merge to main. The blog publisher remains on its existing GitHub schedule and is still billing-blocked; no publishing success is claimed. GitHub billing must be resolved by the account owner if its runners are to execute again; no payment/spending change was made.
 
 For blog publication, configure an approved secure Hostinger deployment connection on the replacement provider. Do not copy secrets through chat or commit them. Preserve the existing deploy_ci.py matching-backend/schema check, release lock, backups, upload validation and rollback. Confirm SSH host identity and frontend public-configuration parity before publishing. A built artifact is not a deployment.
 
@@ -38,5 +38,14 @@ Free Azure private capacity is shared across the organization: one concurrent ho
 4. Merge only reviewed, tested CI changes. This branch has no production content upload.
 5. Roll back by disabling the replacement definition and restoring the previous tested script/config. Preserve logs and existing deployments; do not delete failed runs or fabricate green statuses.
 
-Current outcome: CRM CI remains resolved. Website and LinkedIn public liveness passed. The smoke-checker code fix is locally tested. Azure activation and end-to-end blog publication remain blocked; no permanent all-green claim is made.
+Current outcome: CRM CI remains resolved. Website CI and both Azure public monitors passed. Monitor cutover is implemented here and needs a post-merge scheduled-run check. Daily Blog Publish remains blocked pending an approved secure Hostinger deployment route and matching backend/schema evidence. Existing GitHub billing is unchanged; no permanent all-green claim is made.
 
+
+
+## Hosted evidence
+
+- Website CI: https://dev.azure.com/Rayamit1010/TechGeekStudio/_build/results?buildId=20
+- Website monitor: https://dev.azure.com/Rayamit1010/TechGeekStudio/_build/results?buildId=21
+- LinkedIn monitor: https://dev.azure.com/Rayamit1010/TechGeekStudio/_build/results?buildId=22
+
+Observed website job duration (17 seconds) estimates about 816 agent minutes for 2,880 monthly runs before slow responses/retries. LinkedIn (11 seconds) estimates another 22 minutes at four runs per day. These are estimates, not billing guarantees; capacity remains shared with CI and any future publisher. Monitor consumption and hold new workloads if the free allowance is at risk.
