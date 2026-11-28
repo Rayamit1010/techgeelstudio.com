@@ -79,9 +79,20 @@ Reference guidance checked: https://web.dev/articles/inp ; https://support.googl
 - Sitemap returned HTTP 200 and contains all three new service URLs.
 - `/api/health` and the published blog API returned HTTP 200 JSON responses after deployment.
 - Eight sampled font/CSS/JS assets returned HTTP 200.
-- Live browser verified the new service titles/H1s, desktop layout, FAQ expansion and the tracking-page enquiry form's selected service. The contact route loads; no live test enquiry was submitted, so mail/CRM delivery is not claimed verified.
+- Live browser verified the new service titles/H1s, desktop layout, FAQ expansion and the tracking-page enquiry form's selected service. The contact route loads. A later controlled form and notification-delivery test is recorded below; independent CRM row verification is still pending.
 - Mobile visual QA remains unverified. Two GSAP missing-target warnings were observed on an empty optional proof block; no application runtime exception was established.
 - The first root-dot extraction target was rejected with 403. Corrected flat archive extracted successfully into explicitly named `public_html`; publication was then checked independently on the public domain.
 - GitHub Actions run `46175656338` is a billing-blocked run, not a passing run. Native Hostinger publication did not depend on a GitHub runner. hPanel Git branch settings were not changed.
 
-The earlier local-only table and pre-release gates above describe the pre-publication checks; this production record is the current deployment state. Original article database correction, Search Console query baselining and live mail/CRM delivery validation remain outstanding.
+The earlier local-only table and pre-release gates above describe the pre-publication checks; this production record is the current deployment state. Original article database correction, Search Console query baselining and independent CRM record inspection remain outstanding.
+
+## Controlled enquiry test — 29 November 2026
+
+- User authorized the remaining end-to-end delivery test with “Ok just doit”. Submitted exactly one clearly labeled test: `QA TEST TGS-20261129-001 — please ignore`, using Amit's managed mailbox as the contact email.
+- Live contact form advanced to “Your request is in.” and the optional details step after submission; no duplicate lead was submitted.
+- The notification was received in the connected Gmail inbox at 00:15 IST. Subject: `New Lead: QA TEST TGS-20261129-001 — please ignore [Conversion Tracking & GA4]`. Gmail message ID: `1a22379c8c477fa4`.
+- Read the delivered message: service interest, test website, goal Other, source contact URL and campaign `TGS-20261129-001` were preserved. Gmail authentication headers reported SPF, DKIM and DMARC pass. Notification addressed admin and copied Amit's connected Gmail; direct receipt in admin's separate mailbox was not inspected.
+- The test contact's Hostinger INBOX had no matching notification; this internal alert is addressed to admin/CC Gmail, not the enquirer's address. An enquiry acknowledgement email is not claimed verified.
+- Independent CRM inspection is blocked by the admin sign-in screen at `/dashboard/leads/`. Form acknowledgement and notification delivery passed; the CRM row, delivery status fields and analytics conversion ingestion remain unverified. No authentication bypass was attempted.
+- First landing page in the email was `/dashboard/agents/`, reflecting the existing browser's earlier visit; this was not a clean first-visit attribution test.
+- The labeled test record was retained for inspection, not deleted or counted as a qualified lead.
