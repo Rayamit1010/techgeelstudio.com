@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useGSAPWithRef, gsap, loadGsap } from "@/hooks/useGSAP";
 import CtaBanner from "@/components/sections/CtaBanner";
 import { SERVICE_CTAS, SERVICE_PRICING, serviceSlugFromPath } from "@/lib/cta";
+import { SERVICE_LINKS } from "@/lib/service-links";
 import { SERVICE_TOPIC_ALIASES } from "@/lib/topics";
 import topicReads from "@/lib/generated/topic-reads.json";
 import { BOOKING_URL, BookCallLink } from "@/lib/booking";
@@ -249,7 +250,7 @@ interface ServiceDetailProps {
 
 // ─── Schema Generator ─────────────────────────────────────────────────────────
 function ServiceSchemas({ title, titleHighlight, subtitle, slug }: Pick<ServiceDetailProps, "title" | "titleHighlight" | "subtitle" | "slug">) {
-  const fullTitle = `${title} ${titleHighlight}`;
+  const fullTitle = SERVICE_CTAS[slug || ""]?.h1 ?? `${title} ${titleHighlight}`;
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -498,7 +499,7 @@ export default function ServiceDetailTemplate({
                 <div className="sdt-service-num" style={{ color, background: `${color}15` }}>
                   {String(i + 1).padStart(2, "0")}
                 </div>
-                <h4 className="sdt-service-title">{svc.title}</h4>
+                <h3 className="sdt-service-title">{svc.title}</h3>
                 <p className="sdt-service-desc">{svc.desc}</p>
               </div>
             ))}
@@ -538,7 +539,7 @@ export default function ServiceDetailTemplate({
                   )}
                 </div>
                 <div className="sdt-process-body">
-                  <h4 className="sdt-process-title">{p.title}</h4>
+                  <h3 className="sdt-process-title">{p.title}</h3>
                   <p className="sdt-process-desc">{p.desc}</p>
                 </div>
               </div>
@@ -659,6 +660,8 @@ export default function ServiceDetailTemplate({
         </section>
       )}
 
+      {faq.length > 0 && (
+      <>
       {/* ── FAQ ───────────────────────────────────────────────────────────── */}
       <section
         ref={faqSectionRef}
@@ -671,13 +674,15 @@ export default function ServiceDetailTemplate({
             <h2>Common Questions</h2>
           </div>
 
-          {faq.map(({ q, a }) => (
+          {faq.map(({ q, a }, index) => (
             <div
               key={q}
               className={`sdt-faq-item${openFaq === q ? " sdt-faq-item--open" : ""}`}
             >
               <button
                 className="sdt-faq-q"
+                aria-expanded={openFaq === q}
+                aria-controls={`service-faq-${index}`}
                 onClick={() => setOpenFaq(openFaq === q ? null : q)}
               >
                 <span>{q}</span>
@@ -691,6 +696,7 @@ export default function ServiceDetailTemplate({
               {/* Always-mounted answer div — GSAP animates height/opacity */}
               <div
                 className="sdt-faq-a"
+                id={`service-faq-${index}`}
                 ref={(el) => {
                   if (el) faqRefs.current.set(q, el);
                   else faqRefs.current.delete(q);
@@ -703,6 +709,22 @@ export default function ServiceDetailTemplate({
           ))}
         </div>
       </section>
+
+      </>
+      )}
+
+      {SERVICE_LINKS[serviceKey]?.length > 0 && (
+        <section className="section-padding" aria-labelledby="related-service-title">
+          <div className="container">
+            <h2 id="related-service-title">Choose the right next step</h2>
+            <ul className="mt-6 grid gap-4 md:grid-cols-3">
+              {SERVICE_LINKS[serviceKey].map((item) => (
+                <li key={item.href}><Link href={item.href} className="card block p-6">{item.label} →</Link></li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       <CalculatorPromo service={serviceKey} />
 

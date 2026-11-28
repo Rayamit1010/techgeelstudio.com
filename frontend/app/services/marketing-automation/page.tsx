@@ -89,6 +89,7 @@ export default function MarketingAutomationPage() {
         ]}
         faq={[]}
         longForm={[
+          {"heading": "Lead scoring and routing you can inspect", "body": ["Start with agreed fit and intent signals, a score threshold and an owner for each route. Test a hot enquiry, a low-fit enquiry, missing data and a repeat submission. Record when a human needs to review the score.", "Measure time to first response and qualified-to-booked progression, not only messages sent. Suppress unsubscribed contacts, handle failed deliveries and prevent repeat triggers from sending the same sequence twice."]},
           {
             heading: "The Leak Most Businesses Don't See",
             body: [
