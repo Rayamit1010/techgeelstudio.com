@@ -28,11 +28,22 @@ def parse_key(value, passphrase=None):
     import paramiko
     # Secure UI paste can use CRLF; do not guess passwords or public keys.
     value = value.replace('\r\n', '\n').strip() + '\n'
+    if value.lstrip().startswith(('ssh-', 'ecdsa-')):
+        raise ValueError('public_key_supplied_instead_of_private_key')
+    if not re.match(r'^-----BEGIN (?:OPENSSH |RSA |EC |ENCRYPTED )?PRIVATE KEY-----', value):
+        raise ValueError('private_key_header_missing')
+    if '\\n' in value and '\n' not in value.rstrip('\n'):
+        value = value.replace('\\n', '\n')
+    needs_passphrase = False
     for cls in (paramiko.Ed25519Key, paramiko.RSAKey, paramiko.ECDSAKey):
         try:
             return cls.from_private_key(io.StringIO(value), password=passphrase or None)
+        except paramiko.PasswordRequiredException:
+            needs_passphrase = True
         except (ValueError, paramiko.SSHException):
             continue
+    if needs_passphrase:
+        raise ValueError('private_key_passphrase_required')
     raise ValueError('private_key_invalid_or_passphrase_required')
 
 
@@ -112,7 +123,8 @@ def main():
             reason = 'ssh_authentication_rejected'
         elif isinstance(error, ValueError):
             reason = str(error) if str(error) in {
-                'private_key_invalid_or_passphrase_required', 'unexpected_ssh_target',
+                'private_key_invalid_or_passphrase_required', 'private_key_passphrase_required',
+                'private_key_header_missing', 'public_key_supplied_instead_of_private_key', 'unexpected_ssh_target',
                 'invalid_reviewed_commit'} else 'invalid_configuration'
         else:
             reason = 'ssh_connection_or_host_identity_failed'

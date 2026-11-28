@@ -30,15 +30,30 @@ class PreflightTests(unittest.TestCase):
 
     def test_invalid_or_public_key_rejected(self):
         for value in ('not-a-key', self.key.get_name() + ' ' + self.key.get_base64(), '********'):
-            with self.assertRaisesRegex(ValueError, 'private_key_invalid'):
+            with self.assertRaises(ValueError):
                 probe.parse_key(value)
 
     def test_encrypted_key_requires_correct_passphrase(self):
         stream = io.StringIO()
         self.key.write_private_key(stream, password='test-only')
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ValueError, 'private_key_passphrase_required'):
             probe.parse_key(stream.getvalue())
         self.assertEqual(self.key.asbytes(), probe.parse_key(stream.getvalue(), 'test-only').asbytes())
+
+    def test_literal_newline_paste_is_normalized(self):
+        self.assertEqual(self.key.asbytes(), probe.parse_key(self.private.replace('\n', '\\n')).asbytes())
+
+    def test_public_key_has_actionable_non_secret_error(self):
+        with self.assertRaisesRegex(ValueError, 'public_key_supplied_instead_of_private_key'):
+            probe.parse_key('ssh-ed25519 AAAA test')
+
+    def test_real_openssh_ed25519_key_parses(self):
+        from cryptography.hazmat.primitives import serialization
+        from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+        key = Ed25519PrivateKey.generate()
+        value = key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.OpenSSH,
+                                  serialization.NoEncryption()).decode()
+        self.assertEqual('ssh-ed25519', probe.parse_key(value).get_name())
 
     def test_wrong_destination_refused_before_network(self):
         with patch('paramiko.SSHClient') as client:
