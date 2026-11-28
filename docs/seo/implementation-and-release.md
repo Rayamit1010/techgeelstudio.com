@@ -2,7 +2,7 @@
 
 Source base: `e69fe17f71b33565185274e6f85cc7ab474499a1` on `main`.
 Target website: https://techgeekstudio.com/
-Status: implemented and locally verified; NOT deployed. Hosted CI remains a separate gate.
+Status: deployed to techgeekstudio.com from reviewed commit `1f397220594d490d17aa3d74cadfc393c9fefb1e`; PR #62 merged as `8db42a03ee5bb1c8a171aa188472b7fe48c8360e`. GitHub hosted CI is blocked before execution by account billing/spending limits. The user explicitly requested publication; release used the tested static artifact through Hostinger File Manager.
 
 ## Delivered
 
@@ -68,3 +68,20 @@ Node's direct TypeScript test imports emit an informational module-type warning.
 | P2 | Existing comparison/industry/city content | Refresh from query evidence; avoid another duplicate Shopping comparison or thin city templates |
 
 Reference guidance checked: https://web.dev/articles/inp ; https://support.google.com/google-ads/answer/2454022 ; https://support.google.com/google-ads/answer/13262500 ; https://developers.facebook.com/docs/marketing-api/conversions-api/parameters/ . These support technical terminology, not an outcome guarantee.
+
+## Verified production release
+
+- User approved publication with “Please make it live.”
+- Fresh Hostinger manual backup completed before extraction; latest backup displayed `2026-11-29 00:01` in hPanel.
+- Scoped archive: 1,839 frontend files. Excluded API, backend, storage, uploads, credentials, hidden files and server routing. Existing backend and old assets were retained.
+- Archive SHA-256: `a18a9d460d7e03c9ed18ce9138890273dbe1f37a56071104ba3dca934ae6a023`.
+- Nine live HTML pages (home, services hub, all three new pages, PPC, Google Ads, email marketing and contact) returned HTTP 200 and matched the local tested artifact byte-for-byte.
+- Sitemap returned HTTP 200 and contains all three new service URLs.
+- `/api/health` and the published blog API returned HTTP 200 JSON responses after deployment.
+- Eight sampled font/CSS/JS assets returned HTTP 200.
+- Live browser verified the new service titles/H1s, desktop layout, FAQ expansion and the tracking-page enquiry form's selected service. The contact route loads; no live test enquiry was submitted, so mail/CRM delivery is not claimed verified.
+- Mobile visual QA remains unverified. Two GSAP missing-target warnings were observed on an empty optional proof block; no application runtime exception was established.
+- The first root-dot extraction target was rejected with 403. Corrected flat archive extracted successfully into explicitly named `public_html`; publication was then checked independently on the public domain.
+- GitHub Actions run `46175656338` is a billing-blocked run, not a passing run. Native Hostinger publication did not depend on a GitHub runner. hPanel Git branch settings were not changed.
+
+The earlier local-only table and pre-release gates above describe the pre-publication checks; this production record is the current deployment state. Original article database correction, Search Console query baselining and live mail/CRM delivery validation remain outstanding.
