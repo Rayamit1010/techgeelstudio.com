@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate";
 import FAQSection from "@/components/sections/FAQSection";
 
@@ -125,7 +126,7 @@ export default function WhiteLabelPage() {
             <li><strong>Next priority:</strong> Clarify the service scope and answer the most common pricing question.</li>
             <li><strong>Agency action:</strong> Approve the revised scope before implementation.</li>
           </ul>
-          <a href="/contact/?service=white-label" className="btn btn-primary">Request a partner quote</a>
+          <Link href="/contact/?service=white-label" className="btn btn-primary">Request a partner quote</Link>
         </div>
       </section>
       <FAQSection

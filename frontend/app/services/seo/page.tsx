@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate";
 import FAQSection from "@/components/sections/FAQSection";
 import { serviceProofContent } from "@/lib/proof-data";
@@ -173,7 +174,7 @@ export default function SeoServicePage() {
             <li><strong>High priority:</strong> Two pages surfaced for the same service query. Assign a primary page and update relevant internal links. Review which page earns clicks next month.</li>
             <li><strong>Medium priority:</strong> Prospects keep asking about fees. Add an approved answer and link to pricing. Check whether subsequent enquiries better match the scope.</li>
           </ul>
-          <p><a href="/services/ai-search-visibility/">Assess visibility in AI-assisted search</a> or <a href="/contact/?service=SEO">request an SEO audit</a>.</p>
+          <p><Link href="/services/ai-search-visibility/">Assess visibility in AI-assisted search</Link> or <Link href="/contact/?service=SEO">request an SEO audit</Link>.</p>
         </div>
       </section>
       <section style={{ background: "var(--color-bg-card)", padding: "clamp(40px,6vw,64px) 0", borderTop: "1px solid var(--color-border)" }}>
