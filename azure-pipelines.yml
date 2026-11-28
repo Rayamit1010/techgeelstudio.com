@@ -13,9 +13,9 @@ jobs:
   - checkout: self
     clean: true
     persistCredentials: false
-  - task: NodeTool@0
+  - task: UseNode@1
     inputs:
-      versionSpec: '20.x'
+      version: '20.x'
   - bash: |
       set -euo pipefail
       bash scripts/ci-portable.sh social-install
@@ -30,9 +30,9 @@ jobs:
   - checkout: self
     clean: true
     persistCredentials: false
-  - task: NodeTool@0
+  - task: UseNode@1
     inputs:
-      versionSpec: '22.x'
+      version: '22.x'
   - bash: |
       set -euo pipefail
       for phase in install test typecheck lint build; do
@@ -79,3 +79,4 @@ jobs:
       testResultsFiles: backend/junit.xml
       failTaskOnFailedTests: true
       failTaskOnMissingResultsFile: true
+
