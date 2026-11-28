@@ -382,6 +382,10 @@ export default function ServicesPage() {
               Full-Funnel <span className="gradient-text-mint">Marketing Services</span>
             </h2>
           </div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem", marginBottom: "2rem" }}>
+            <Link href="/services/ai-search-visibility/" className="btn btn-outline">AI Search Visibility Audit</Link>
+            <Link href="/services/white-label/" className="btn btn-outline">White Label SEO &amp; PPC</Link>
+          </div>
           <div className="services-full-list">
             {services.map((svc, i) => (
               <div key={svc.slug} className={`service-row ${i % 2 !== 0 ? "reverse" : ""}`}>
