@@ -162,6 +162,20 @@ export default function SeoServicePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       {/* FAQPage schema is emitted by <FAQSection> below — do not duplicate it here */}
       <ServiceDetailTemplate {...seoData} />
+      <section className="section-padding" aria-labelledby="autopilot-roadmap">
+        <div className="container" style={{ maxWidth: 850 }}>
+          <h2 id="autopilot-roadmap">How AI SEO Autopilot turns ranking changes into a monthly roadmap</h2>
+          <p>AI SEO Autopilot monitors search rankings and drafts prioritized monthly recommendations. A TechGeekStudio strategist reviews each finding against your business goals and helps decide what to tackle first.</p>
+          <h3>Sample monthly roadmap</h3>
+          <p>These fictional observations illustrate what the roadmap contains.</p>
+          <ul>
+            <li><strong>High priority:</strong> A service page gained impressions but clicks stayed flat. Review the pages appearing for the same buyer queries and clarify the offer. Track clicks and qualified enquiries from that page.</li>
+            <li><strong>High priority:</strong> Two pages surfaced for the same service query. Assign a primary page and update relevant internal links. Review which page earns clicks next month.</li>
+            <li><strong>Medium priority:</strong> Prospects keep asking about fees. Add an approved answer and link to pricing. Check whether subsequent enquiries better match the scope.</li>
+          </ul>
+          <p><a href="/services/ai-search-visibility/">Assess visibility in AI-assisted search</a> or <a href="/contact/?service=SEO">request an SEO audit</a>.</p>
+        </div>
+      </section>
       <section style={{ background: "var(--color-bg-card)", padding: "clamp(40px,6vw,64px) 0", borderTop: "1px solid var(--color-border)" }}>
         <div className="container" style={{ textAlign: "center", maxWidth: 640 }}>
           <span className="section-label">Free Tool</span>
