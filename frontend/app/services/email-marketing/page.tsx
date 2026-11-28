@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate";
 import FAQSection from "@/components/sections/FAQSection";
-import { serviceProofContent } from "@/lib/proof-data";
+
 
 export const metadata: Metadata = {
   title: "Email Marketing Services India | Campaigns That Convert",
@@ -79,10 +79,17 @@ export default function EmailMarketingPage() {
         ]}
         faq={[]}
         slug="email-marketing"
-        {...serviceProofContent.seo}
+        featuredReads={[
+          { title: "Email Marketing: A Practical Guide", href: "/guides/email-marketing-guide/", category: "Email", summary: "Plan opt-in lists, useful campaigns and automated journeys." },
+          { title: "Marketing Automation vs CRM", href: "/blog/marketing-automation-vs-crm-what-each-does-and-when-you-need-both-WLGa/", category: "Automation", summary: "Understand the system around customer follow-up." },
+        ]}
+        longForm={[
+          { heading: "Abandoned cart email automation", body: ["Agree a short reminder sequence for opted-in contacts, stop messages after purchase and suppress unsubscribed recipients. Recovery reporting should distinguish attributed orders from incremental sales; a discount is not always the right first message."] },
+          { heading: "Customer win-back sequences", body: ["Define inactivity for your buying cycle, segment previous customers and test a useful reason to return. Set frequency limits and a stop condition; repeatedly emailing inactive contacts can damage deliverability."] },
+        ]}
       />
       <FAQSection
-        pageSlug="services/content-marketing"
+        pageSlug="services/email-marketing"
         title="Email Marketing FAQs"
         subtitle="Everything you want to know about email marketing services, costs, and expected results for Indian businesses."
       />

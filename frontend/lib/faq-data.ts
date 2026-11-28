@@ -5,6 +5,51 @@ export interface FAQ {
 }
 
 export const faqData: Record<string, FAQ[]> = {
+  "services/email-marketing": [
+    {
+        "question": "What do your email marketing services include?",
+        "answer": "We scope list review, segmentation, newsletter campaigns and lifecycle sequences such as welcome, cart recovery and win-back. Deliverables, sending platforms and reporting are agreed before work starts."
+    },
+    {
+        "question": "How much does email marketing cost?",
+        "answer": "Published email marketing starts at ₹18,000 per month. Sending-platform charges and any work outside the agreed scope are separate; the proposal confirms inclusions."
+    },
+    {
+        "question": "Can you set up abandoned cart emails?",
+        "answer": "We can review the store integration and scope a reminder sequence with purchase, consent and unsubscribe suppression. Recovery revenue should be reported with its attribution limits."
+    },
+    {
+        "question": "How do you measure a win-back campaign?",
+        "answer": "We agree the eligible audience and track deliveries, clicks, unsubscribes and resulting orders or enquiries. Where audience size permits, a holdout helps distinguish campaign impact from customers who would return anyway."
+    },
+    {
+        "question": "Do you guarantee inbox placement or revenue?",
+        "answer": "No. Delivery depends on sender reputation, consent, list quality and recipient systems, while sales also depend on the offer. We document tests and observed outcomes rather than guarantee either."
+    }
+],
+  "services/google-ads": [
+    {
+        "question": "Which Google Ads campaigns do you manage?",
+        "answer": "Search, Standard Shopping, Performance Max, Display and YouTube can be scoped after a review of your account and goals. The channel mix depends on budget, customer intent and measurement readiness."
+    },
+    {
+        "question": "Can you manage an existing account?",
+        "answer": "Yes. The first step is an account and tracking review. Your business keeps account ownership and grants access through an invitation where supported."
+    },
+    {
+        "question": "Is conversion tracking included?",
+        "answer": "Tracking is reviewed during scoping. Any repairs, enhanced conversions, server events or CRM integrations are identified explicitly so the required work and costs are clear before launch."
+    },
+    {
+        "question": "How much does Google Ads management cost?",
+        "answer": "Published plans start at ₹25,000 per month; the Starter plan covers Google Ads up to its stated spend limit alongside the listed services. Ad spend is paid separately. Standalone or larger scopes are quoted after review."
+    },
+    {
+        "question": "Do you guarantee a specific ROAS?",
+        "answer": "No. Margins, pricing, demand, fulfilment and attribution all affect reported returns. We agree targets, definitions and a review cadence without promising a fixed multiple."
+    }
+],
+
   home: [
     {
       question: "What is TechGeekStudio and what services do you offer?",
@@ -178,7 +223,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "What are Core Web Vitals and why do they matter for SEO?",
-      answer: "Core Web Vitals are Google's set of performance metrics that measure real-world user experience: LCP (Largest Contentful Paint) for loading speed, FID/INP for interactivity, and CLS (Cumulative Layout Shift) for visual stability. Google uses these as ranking signals. Poor scores can significantly hurt your rankings. We audit and optimize all three metrics as part of our technical SEO service."
+      answer: "Core Web Vitals are Google's set of performance metrics that measure real-world user experience: LCP (Largest Contentful Paint) for loading speed, INP (Interaction to Next Paint) for interactivity, and CLS (Cumulative Layout Shift) for visual stability. Google uses these as ranking signals. Poor scores can significantly hurt your rankings. We audit and optimize all three metrics as part of our technical SEO service."
     },
     {
       question: "Do you create SEO-optimized content as part of the service?",
@@ -245,7 +290,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "Do you offer Google Shopping campaigns for e-commerce?",
-      answer: "Yes. We specialize in Google Shopping campaigns (now Performance Max) for e-commerce brands. This includes product feed optimization, Google Merchant Center setup, Smart Shopping and Performance Max campaigns, and dynamic remarketing for abandoned carts. We've helped e-commerce clients achieve 10x+ ROAS on Shopping campaigns."
+      answer: "Yes. We support Standard Shopping and Performance Max campaigns for ecommerce stores, including Merchant Center setup, product feed reviews and purchase tracking. The campaign mix depends on your catalogue, margins, budget and measurement readiness. Returns vary by business; we agree reporting definitions before launch rather than promise a ROAS multiple."
     },
     {
       question: "What reporting do you provide for PPC campaigns?",
@@ -253,7 +298,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "How is TechGeekStudio's PPC pricing structured?",
-      answer: "Our PPC management is priced as a percentage of your ad spend (typically 15–20%) or a flat monthly fee, whichever is higher. This aligns our incentive with yours — we earn more when your campaigns perform better. There are no hidden fees. Ad spend goes directly to Google or Meta — we never take a cut of it."
+      answer: "Published plans start at ₹25,000 per month, with inclusions and ad-spend limits listed on our Pricing page. Standalone, larger or multichannel scopes are quoted after review. Ad spend is paid to the platforms separately; creative, development and specialist tracking work are identified in the agreed scope."
     },
   ],
 
