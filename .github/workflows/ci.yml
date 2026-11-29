@@ -125,7 +125,7 @@ jobs:
     if: ${{ !cancelled() && (github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.app == 'true') }}
     name: Backend (Laravel)
     env:
-      COMPOSER_CACHE_DIR: ${{ runner.temp }}/composer-cache
+      COMPOSER_CACHE_DIR: ${{ github.workspace }}/.composer-cache
     runs-on: ubuntu-24.04
     timeout-minutes: 15
 
