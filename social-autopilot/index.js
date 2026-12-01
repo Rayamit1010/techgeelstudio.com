@@ -6,6 +6,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const { localDate, collectContext } = require("./editorial");
+const { VERSION: CREATIVE_VERSION } = require("./studio-design");
 const { platformCaptions, qualityIssues, captionIssues } = require("./content-quality");
 const { IDS, configuredPlatforms, pendingPlatforms, publishPending, postX, postYouTube, PublishError, SkipPlatform } = require("./platform-adapters");
 function runtime() {
@@ -62,6 +63,9 @@ async function runLocked({ env, now, deps }) {
     topic.captions = platformCaptions(topic, now);
     topic.fullCaption = topic.captions.facebook;
   }
+  // Preserve the recorded design on retries instead of changing hosted media for an existing post.
+  if (record?.topicPayload && !topic.designVersion) topic = { ...topic, designVersion: record.creativeVersion || "editorial-v3" };
+  const creativeVersion = ["legacy", "editorial-v3"].includes(topic.designVersion) ? topic.designVersion : CREATIVE_VERSION;
   const issues = [...qualityIssues(topic), ...captionIssues(topic, platforms)];
   if (issues.length) throw new Error("Content quality gate: " + [...new Set(issues)].join("; "));
   const contentChecks = { policy: "content-v5", status: "passed", platforms, checkedAt: now.toISOString() };
@@ -95,7 +99,7 @@ async function runLocked({ env, now, deps }) {
       pillar: topic.pillar, source: topic._source, category: topic.category, contentChecks,
       headline: topic.headline, hook: topic.hook, blogSlug: topic._blogSlug || null,
       research: topic.research || null, event: topic._event || null,
-      creativeVersion: "editorial-v3", topicPayload: topic,
+      creativeVersion, topicPayload: topic,
       format: reel ? "reel" : slides ? "carousel" : "image",
       durationSeconds: reel && scenes ? deps.video.reelDuration(scenes.length) : null,
     });
