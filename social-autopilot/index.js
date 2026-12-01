@@ -7,6 +7,7 @@ const os = require("os");
 const path = require("path");
 const { localDate, collectContext } = require("./editorial");
 const { VERSION: CREATIVE_VERSION } = require("./studio-design");
+const { hasUnconfirmedMetaDelivery } = require("./insights");
 const { platformCaptions, qualityIssues, captionIssues } = require("./content-quality");
 const { IDS, configuredPlatforms, pendingPlatforms, publishPending, postX, postYouTube, PublishError, SkipPlatform } = require("./platform-adapters");
 function runtime() {
@@ -154,7 +155,7 @@ async function runLocked({ env, now, deps }) {
     const previous = [...hist].reverse().find(e => e.date !== date && (e.fbId || e.igId) &&
       (!e.metrics || e.metrics.complete === false || e.metrics.fb?.error || e.metrics.ig?.error));
     if (targets && previous) {
-      try { previous.metrics = await deps.insights.collect(targets.pageToken, previous.fbId, previous.igId); await persist(); } catch { log("Metrics unavailable; retained as missing."); }
+      try { previous.metrics = await deps.insights.collect(targets.pageToken, previous.fbId, previous.igId, { missingDelivery: hasUnconfirmedMetaDelivery(previous) }); await persist(); } catch { log("Metrics unavailable; retained as missing."); }
     }
     record.ts ||= now.toISOString();
     await persist();
