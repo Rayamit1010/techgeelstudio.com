@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { correctedArticleContent } from "../lib/editorial-corrections.ts";
 import { SERVICE_CTAS, LEAD_SERVICES, leadServiceFromParam } from "../lib/cta.ts";
@@ -44,4 +44,28 @@ test("commercial cross-links point to source pages that exist", () => {
   for (const links of Object.values(SERVICE_LINKS)) {
     for (const item of links) assert.ok(existsSync(`${root}${item.href}page.tsx`), item.href);
   }
+});
+
+test("homepage hero keeps the accessible title and real lead paths", () => {
+  const source = readFileSync(new URL("../components/sections/HeroSection.tsx", import.meta.url), "utf8");
+  assert.equal((source.match(/<h1\b/g) || []).length, 1);
+  assert.match(source, /aria-labelledby="home-hero-title"/);
+  assert.match(source, /id="home-hero-title"/);
+  assert.match(source, /href="\/free-website-audit\/"/);
+  assert.match(source, /href="\/contact\/"/);
+  assert.match(source, /trackBookCall\("home_hero"\)/);
+  for (const match of source.matchAll(/href[=:]\s*"(\/[^"]+)"/g)) {
+    assert.ok(existsSync(new URL("../app" + match[1] + "page.tsx", import.meta.url)), match[1]);
+  }
+});
+
+test("hero uses scoped unlayered styling with explicit responsive and focus rules", () => {
+  const source = readFileSync(new URL("../components/sections/HeroSection.tsx", import.meta.url), "utf8");
+  const css = readFileSync(new URL("../components/sections/HeroSection.module.css", import.meta.url), "utf8");
+  assert.match(source, /import styles from "\.\/HeroSection\.module\.css"/);
+  assert.match(css, /\.hero \.title\s*\{/);
+  assert.match(css, /\.hero \.primary\s*\{[^}]*color: #fff/);
+  assert.match(css, /@media \(max-width: 560px\)/);
+  assert.match(css, /\.hero a:focus-visible/);
+  assert.doesNotMatch(source, /opacity-0|dangerouslySetInnerHTML|gsap|Math\.random/);
 });
