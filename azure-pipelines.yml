@@ -22,6 +22,7 @@ jobs:
   - bash: |
       set -euo pipefail
       [[ "$BUILD_REPOSITORY_NAME" == "Rayamit1010/techgeelstudio.com" ]]
+      [[ "${BUILD_SOURCEVERSION:-}" == "$REVIEWED_COMMIT" ]] || { echo "Azure source version differs from reviewed commit" >&2; exit 65; }
       bash scripts/ci-verify-source.sh "$REVIEWED_COMMIT"
     displayName: Require exact reviewed website source
     env:
@@ -46,6 +47,7 @@ jobs:
   - bash: |
       set -euo pipefail
       [[ "$BUILD_REPOSITORY_NAME" == "Rayamit1010/techgeelstudio.com" ]]
+      [[ "${BUILD_SOURCEVERSION:-}" == "$REVIEWED_COMMIT" ]] || { echo "Azure source version differs from reviewed commit" >&2; exit 65; }
       bash scripts/ci-verify-source.sh "$REVIEWED_COMMIT"
     displayName: Require exact reviewed website source
     env:
@@ -70,6 +72,7 @@ jobs:
   - bash: |
       set -euo pipefail
       [[ "$BUILD_REPOSITORY_NAME" == "Rayamit1010/techgeelstudio.com" ]]
+      [[ "${BUILD_SOURCEVERSION:-}" == "$REVIEWED_COMMIT" ]] || { echo "Azure source version differs from reviewed commit" >&2; exit 65; }
       bash scripts/ci-verify-source.sh "$REVIEWED_COMMIT"
     displayName: Require exact reviewed website source
     env:

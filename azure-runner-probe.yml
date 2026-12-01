@@ -1,0 +1,18 @@
+# Manual allocation check only. No checkout, service credentials or deploy.
+trigger: none
+pr: none
+
+pool:
+  vmImage: ubuntu-24.04
+
+jobs:
+- job: AllocationProbe
+  displayName: Azure allocation probe only
+  timeoutInMinutes: 3
+  steps:
+  - checkout: none
+  - bash: |
+      set -euo pipefail
+      printf 'Azure runner allocated; this is not full CI.\n'
+      uname -srm
+    displayName: Prove hosted runner reached shell
