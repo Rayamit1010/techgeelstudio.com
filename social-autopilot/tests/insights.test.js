@@ -66,3 +66,31 @@ test("partial legacy scores cannot train the content strategy or become top perf
     assert.deepEqual(topPerformers(legacy), []);
   }
 });
+
+test("an unconfirmed Facebook reel cannot make Instagram-only measurements a complete campaign score", async () => {
+  const { hasUnconfirmedMetaDelivery } = require("../insights");
+  const record = { igId: "ig1", facebookReelId: "123", platformResults: { facebook: { status: "unknown" } } };
+  const result = await collect("token", null, record.igId, {
+    missingDelivery: hasUnconfirmedMetaDelivery(record),
+    fetchImpl: async () => Response.json({ data: ["reach","likes","comments","saved","shares"].map(name => ({ name, total_value: { value: 1 } })) }),
+  });
+  assert.equal(result.ig.status, "available");
+  assert.equal(result.status, "partial");
+  assert.equal(result.score, null);
+  const legacy = { ...record, metrics: { complete: true, score: 10 } };
+  assert.deepEqual(topPerformers([legacy]), []);
+  assert.equal(hasUnconfirmedMetaDelivery({ igId: "ig1", platformResults: { facebook: { status: "skipped" } } }), false);
+});
+
+test("unconfirmed delivery excludes partial legacy campaign measurements from ranking", () => {
+  const { hasUnconfirmedMetaDelivery } = require("../insights");
+  const records = Array.from({ length: 20 }, () => ({
+    pillar: "authority", headline: "Incomplete delivery", igId: "ig1",
+    platformResults: { facebook: { status: "unknown" } },
+    metrics: { complete: true, score: 100 }
+  }));
+  assert.equal(hasUnconfirmedMetaDelivery(records[0]), true);
+  assert.equal(pillarPerformance(records).confident, false);
+  assert.deepEqual(topPerformers(records), []);
+  assert.equal(hasUnconfirmedMetaDelivery({ fbId: "fb1", igId: "ig1" }), false);
+});

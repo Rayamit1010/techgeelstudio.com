@@ -6,6 +6,7 @@
  * <social dir>/history.json on the server. Publishing holds a shared lock and
  * refuses unreadable history; read-only previews can still degrade gracefully.
  */
+const { hasUnconfirmedMetaDelivery } = require("./insights");
 const { execFileSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
@@ -168,7 +169,9 @@ const MIN_SCORED_POSTS = 12;   // scored posts across the corpus
 const MIN_PER_PILLAR   = 3;    // scored posts before a pillar is rankable
 const MIN_TOTAL_SCORE  = 25;   // total engagement before differences mean anything
 
-function usableMetrics(metrics) {
+function usableMetrics(record) {
+  const metrics = record.metrics;
+  if (hasUnconfirmedMetaDelivery(record)) return false;
   return metrics && Number.isFinite(metrics.score) && metrics.score >= 0 &&
     metrics.complete !== false && !["partial", "unavailable"].includes(metrics.status) &&
     !metrics.fb?.error && !metrics.ig?.error;
@@ -180,7 +183,7 @@ function usableMetrics(metrics) {
  */
 function pillarPerformance(list) {
   const scored = (list || []).filter(
-    (e) => e && e.pillar && usableMetrics(e.metrics)
+    (e) => e && e.pillar && usableMetrics(e)
       // Bank fallbacks are excluded: fromBank() ignores the assigned pillar,
       // yet index.js still records the rotation's label, so their `pillar` does
       // not describe the content. Counting them would attribute engagement to
@@ -218,7 +221,7 @@ function pillarPerformance(list) {
 /** Headlines of the best-performing posts — context for the generator. */
 function topPerformers(list, n = 3) {
   return (list || [])
-    .filter((e) => e && usableMetrics(e.metrics) && e.metrics.score > 0)
+    .filter((e) => e && usableMetrics(e) && e.metrics.score > 0)
     .sort((a, b) => b.metrics.score - a.metrics.score)
     .slice(0, n)
     .map((e) => ({ headline: e.headline, pillar: e.pillar, score: e.metrics.score }));
