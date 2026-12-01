@@ -1,0 +1,109 @@
+# Manual validation fallback only. No deploy stages or production variables.
+trigger: none
+pr: none
+
+parameters:
+- name: reviewedCommit
+  type: string
+  displayName: Full reviewed source SHA (required)
+  default: REQUIRED
+
+pool:
+  vmImage: ubuntu-24.04
+
+jobs:
+- job: SocialAutopilot
+  displayName: Social Autopilot (Node)
+  timeoutInMinutes: 20
+  steps:
+  - checkout: self
+    clean: true
+    persistCredentials: false
+  - bash: |
+      set -euo pipefail
+      [[ "$BUILD_REPOSITORY_NAME" == "Rayamit1010/techgeelstudio.com" ]]
+      bash scripts/ci-verify-source.sh "$REVIEWED_COMMIT"
+    displayName: Require exact reviewed website source
+    env:
+      REVIEWED_COMMIT: ${{ parameters.reviewedCommit }}
+  - task: UseNode@1
+    inputs:
+      version: '20.x'
+  - bash: |
+      set -euo pipefail
+      bash scripts/ci-portable.sh social-install
+      bash scripts/ci-portable.sh social-test
+      bash scripts/ci-portable.sh social-health
+    displayName: Install, test and runtime health
+
+- job: Frontend
+  displayName: Frontend (Next.js)
+  timeoutInMinutes: 30
+  steps:
+  - checkout: self
+    clean: true
+    persistCredentials: false
+  - bash: |
+      set -euo pipefail
+      [[ "$BUILD_REPOSITORY_NAME" == "Rayamit1010/techgeelstudio.com" ]]
+      bash scripts/ci-verify-source.sh "$REVIEWED_COMMIT"
+    displayName: Require exact reviewed website source
+    env:
+      REVIEWED_COMMIT: ${{ parameters.reviewedCommit }}
+  - task: UseNode@1
+    inputs:
+      version: '22.x'
+  - bash: |
+      set -euo pipefail
+      for phase in install test typecheck lint build; do
+        bash scripts/ci-portable.sh "frontend-$phase"
+      done
+    displayName: Frontend validation
+
+- job: Backend
+  displayName: Backend (Laravel)
+  timeoutInMinutes: 30
+  steps:
+  - checkout: self
+    clean: true
+    persistCredentials: false
+  - bash: |
+      set -euo pipefail
+      [[ "$BUILD_REPOSITORY_NAME" == "Rayamit1010/techgeelstudio.com" ]]
+      bash scripts/ci-verify-source.sh "$REVIEWED_COMMIT"
+    displayName: Require exact reviewed website source
+    env:
+      REVIEWED_COMMIT: ${{ parameters.reviewedCommit }}
+  - bash: bash scripts/ci-portable.sh backend-guard
+    displayName: Deployment guard tests
+  - bash: |
+      set -euo pipefail
+      sudo add-apt-repository -y ppa:ondrej/php
+      sudo apt-get update
+      sudo apt-get install -y php8.4-cli php8.4-sqlite3 php8.4-mbstring php8.4-xml php8.4-curl php8.4-imap php8.4-zip
+      sudo update-alternatives --set php /usr/bin/php8.4
+      php -r 'if (PHP_MAJOR_VERSION !== 8 || PHP_MINOR_VERSION !== 4) exit(1); foreach (["pdo","pdo_sqlite","sqlite3","mbstring","xml","curl","imap"] as $e) if (!extension_loaded($e)) exit(1);'
+      composer --version
+    displayName: Provision and verify PHP 8.4 and extensions
+  - bash: |
+      set -euo pipefail
+      for phase in lint install env key migrate; do
+        bash scripts/ci-portable.sh "backend-$phase"
+      done
+    displayName: Backend preparation
+  - bash: |
+      set -euo pipefail
+      test_status=0
+      bash scripts/ci-portable.sh backend-test || test_status=$?
+      baseline_status=0
+      bash scripts/ci-portable.sh backend-baseline || baseline_status=$?
+      if [ "$test_status" -ne 0 ] || [ "$baseline_status" -ne 0 ]; then exit 1; fi
+    displayName: Laravel tests and failure baseline
+  - task: PublishTestResults@2
+    condition: succeededOrFailed()
+    inputs:
+      testResultsFormat: JUnit
+      testResultsFiles: backend/junit.xml
+      failTaskOnFailedTests: true
+      failTaskOnMissingResultsFile: true
+

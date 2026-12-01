@@ -4,19 +4,19 @@ import FAQSection from "@/components/sections/FAQSection";
 import { serviceProofContent } from "@/lib/proof-data";
 
 export const metadata: Metadata = {
-  title: "Shopify Development & SEO Services India", // template adds brand
+  title: "Shopify Development & Migration Services India", // template adds brand
   description: "Shopify store design, custom theme development, app integrations, and Shopify SEO. We build D2C stores built to rank and convert from day one.",
   keywords: ["Shopify development India", "Shopify agency India", "custom Shopify store", "Shopify Plus development", "Shopify SEO"],
   alternates: { canonical: "https://techgeekstudio.com/services/shopify" },
   openGraph: {
-    title: "Shopify Development & SEO Services India | TechGeekStudio",
+    title: "Shopify Development & Migration Services India | TechGeekStudio",
     description: "Shopify store design, custom theme development, app integrations, and Shopify SEO. D2C stores built to rank and convert.",
     url: "https://techgeekstudio.com/services/shopify",
     images: [{ url: "https://techgeekstudio.com/og/shopify.png", width: 1200, height: 630, alt: "TechGeekStudio Shopify" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Shopify Development & SEO Services India | TechGeekStudio",
+    title: "Shopify Development & Migration Services India | TechGeekStudio",
     description: "Shopify store design, custom theme development, app integrations, and Shopify SEO. D2C stores built to rank and convert.",
     images: ["https://techgeekstudio.com/og/shopify.png"],
   },

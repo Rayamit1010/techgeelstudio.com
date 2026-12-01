@@ -1,4 +1,5 @@
 "use client";
+import { correctedArticleContent } from "@/lib/editorial-corrections";
 import { contentText, summaryPoints, hasArticleFaq, tocLabel } from "@/lib/content-text";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -539,7 +540,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
         if (p && (p.id || p.title)) {
           // Content comes from API as markdown (or HTML) — convert to HTML for rendering.
           // This matches server-side mdToHtml() in page.tsx for pre-built blogs.
-          setPost({ ...p, content: clientMdToHtml(p.content || "") });
+          setPost({ ...p, content: clientMdToHtml(correctedArticleContent(p.slug, p.content || "")) });
         } else {
           setPost(null);
         }

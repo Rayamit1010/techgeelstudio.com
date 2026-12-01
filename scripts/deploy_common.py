@@ -50,45 +50,56 @@ class Release:
         return output
 
     def prepare(self):
+        print('Release stage: preparing private backup directory', flush=True)
         self.run(f'umask 077 && mkdir -p {quote(self.backup)} && chmod 700 {quote(self.releases)} {quote(self.backup)}')
 
     def acquire(self):
+        """Acquire exactly once; never remove a lock owned by another release.
+
+        Some SFTP servers return a generic "Failure" rather than EEXIST.
+        The previous owner can remove the lock between mkdir and stat.
+        Reattempt that narrowly identified race, with a finite bound.
+        """
         deadline = time.monotonic() + 600
+        missing_retries = 0
+        print('Release stage: acquiring shared production lock', flush=True)
         while True:
+            if time.monotonic() >= deadline:
+                raise RuntimeError('Another production release is active; refusing overlapping uploads')
             try:
                 self.sftp.mkdir(self.release_lock)
+            except OSError as error:
+                if error.errno not in (None, errno.EEXIST):
+                    raise RuntimeError('Shared release lock mkdir failed') from error
+                try:
+                    self.sftp.stat(self.release_lock)
+                except FileNotFoundError:
+                    # Either an owner just released the directory, or the
+                    # server refused mkdir without an informative errno.
+                    # A bounded retry distinguishes a transient race from a
+                    # persistent permission/storage failure.
+                    missing_retries += 1
+                    if missing_retries > 3:
+                        raise RuntimeError('Shared release lock could not be created after bounded retry') from error
+                    time.sleep(missing_retries)
+                    continue
+                except OSError as stat_error:
+                    raise RuntimeError('Shared release lock state could not be verified') from stat_error
+                missing_retries = 0
+                # A rollback failure deliberately retains this lock. Never
+                # assume an old timestamp authorizes clearing it.
+                time.sleep(5)
+                continue
+
+            # mkdir succeeded: we own the directory. Failure to establish
+            # the owner record is ambiguous; retain the lock and stop.
+            try:
                 with self.sftp.open(self.release_lock + '/owner', 'w') as stream:
                     stream.write(self.backup)
-                return
             except OSError as error:
-                if error.errno != errno.EEXIST:
-                    # SFTP servers can return a generic failure for mkdir on an
-                    # existing directory. Verify existence before waiting.
-                    try:
-                        self.sftp.stat(self.release_lock)
-                    except OSError:
-                        raise error
-                # A cancelled GitHub runner cannot execute the normal cleanup
-                # path, leaving the lock behind indefinitely. Deployments have
-                # a 30-minute job timeout, so a lock older than one hour is
-                # necessarily orphaned and can be recovered safely.
-                try:
-                    age = time.time() - self.sftp.stat(self.release_lock).st_mtime
-                    if age > 3600:
-                        try:
-                            self.sftp.remove(self.release_lock + '/owner')
-                        except OSError:
-                            pass
-                        try:
-                            self.sftp.rmdir(self.release_lock)
-                        except OSError:
-                            pass
-                        continue
-                except OSError:
-                    pass
-                if time.monotonic() >= deadline:
-                    raise RuntimeError('Another production release is active; refusing overlapping uploads')
-                time.sleep(5)
+                raise RuntimeError('Shared release lock owner write failed; inspect retained lock') from error
+            print('Release stage: shared production lock acquired', flush=True)
+            return
 
     def unlock_release(self):
         with self.sftp.open(self.release_lock + '/owner', 'r') as stream:
