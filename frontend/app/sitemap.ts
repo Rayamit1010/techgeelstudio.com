@@ -50,6 +50,9 @@ const SERVICE_SLUGS = [
   "ai-agents",
   "ai-automation",
   "ai-marketing",
+  "conversion-tracking",
+  "google-shopping",
+  "website-maintenance",
 ] as const;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -63,7 +66,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${SITE_URL}/services`,
-      lastModified: STATIC_DATES.services,
+      lastModified: new Date("2026-11-28"),
       changeFrequency: "monthly",
       priority: 0.95,
     },
@@ -121,6 +124,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/australia`, lastModified: new Date("2026-09-18"), changeFrequency: "monthly", priority: 0.85 },
     { url: `${SITE_URL}/research`, lastModified: new Date("2026-09-18"), changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE_URL}/research/website-seo-basics-india-2026`, lastModified: new Date("2026-09-18"), changeFrequency: "yearly", priority: 0.8 },
+    { url: `${SITE_URL}/services/ai-search-visibility`, lastModified: new Date("2026-10-26"), changeFrequency: "monthly", priority: 0.85 },
+    { url: `${SITE_URL}/guides/ai-search-visibility/how-ai-search-chooses-sources`, lastModified: new Date("2026-10-26"), changeFrequency: "yearly", priority: 0.7 },
+    { url: `${SITE_URL}/guides/ai-search-visibility/ai-crawler-access`, lastModified: new Date("2026-10-26"), changeFrequency: "yearly", priority: 0.7 },
+    { url: `${SITE_URL}/guides/ai-search-visibility/measuring-ai-visibility`, lastModified: new Date("2026-10-26"), changeFrequency: "yearly", priority: 0.7 },
     { url: `${SITE_URL}/tools/marketing-roi-calculator`, lastModified: new Date("2026-09-17"), changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/tools/website-cost-calculator`, lastModified: new Date("2026-09-17"), changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/guides`, lastModified: STATIC_DATES.newPages, changeFrequency: "weekly", priority: 0.85 },
@@ -134,7 +141,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // ── Service pages ────────────────────────────────────────────────────────
   const servicePages: MetadataRoute.Sitemap = SERVICE_SLUGS.map((slug) => ({
     url: `${SITE_URL}/services/${slug}`,
-    lastModified: STATIC_DATES.services,
+    lastModified: new Date("2026-11-28"),
     changeFrequency: "monthly" as const,
     priority: 0.85,
   }));

@@ -18,6 +18,16 @@ class AgentSeeder extends Seeder
     public function run(): void
     {
         $agents = [
+            // ── Email Accounts Agent ────────────────────────────────────────
+            [
+                'agent_key'   => 'email_accounts',
+                'name'        => 'Email Accounts Agent',
+                'description' => 'Inventories configured email identities and manages admin-reviewed drafts, edits, sends, and discards without exposing mailbox credentials or inbox contents.',
+                'category'    => 'devops',
+                'schedule'    => 'every_6h',
+                'enabled'     => true,
+                'config'      => [],
+            ],
             // ── Original Agents ───────────────────────────────────────────────
             [
                 'agent_key'   => 'content_scheduler',

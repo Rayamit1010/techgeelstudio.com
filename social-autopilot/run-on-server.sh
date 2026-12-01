@@ -45,6 +45,8 @@ fi
 # Server mode: write the creative into the web root and record history there.
 export LOCAL_SOCIAL_DIR="${LOCAL_SOCIAL_DIR:-$HOME/domains/techgeekstudio.com/public_html/social}"
 export PUBLIC_SOCIAL_BASE="${PUBLIC_SOCIAL_BASE:-https://techgeekstudio.com/social}"
+# Approved Facebook Reel rollout. Keep an explicit private-env opt-out intact.
+export FACEBOOK_REELS_ENABLED="${FACEBOOK_REELS_ENABLED:-1}"
 
 echo "[$(date -u +%FT%TZ)] starting daily social post"
 cd "$APP_DIR" || exit 1
@@ -74,3 +76,4 @@ if [ -f "$LOG" ] && [ "$(wc -c < "$LOG")" -gt 1000000 ]; then
 fi
 
 exit $STATUS
+

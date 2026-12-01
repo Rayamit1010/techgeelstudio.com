@@ -1,6 +1,5 @@
 "use client";
 import { useRef } from "react";
-import Link from "next/link";
 import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
 import CtaBanner from "@/components/sections/CtaBanner";
 
@@ -15,7 +14,7 @@ const values = [
   { icon: "🎯", title: "Results First", desc: "Every decision is driven by data and measured by ROI." },
   { icon: "🤖", title: "AI-Augmented", desc: "We use AI as a force multiplier for human creativity." },
   { icon: "🔍", title: "Radical Transparency", desc: "You'll always know what we're doing and how it's performing." },
-  { icon: "🚀", title: "Speed Without Compromise", desc: "48-hour onboarding. Weekly deliverables. We move fast." },
+  { icon: "🚀", title: "Speed Without Compromise", desc: "Clear milestones and an onboarding schedule agreed around your scope and access." },
   { icon: "🤝", title: "Partnership Mindset", desc: "We win when you win." },
   { icon: "📈", title: "Compound Growth", desc: "We build systems that get stronger over time." },
 ];
@@ -72,7 +71,7 @@ export default function AboutClient() {
       <section className="section-padding" style={{ background: "var(--color-bg-dark)" }} ref={valuesRef}>
         <div className="container">
           <h2 style={{ fontSize: "2rem", fontWeight: 800, margin: "0 0 2rem", textAlign: "center" }}>Our <span className="gradient-text-pink">Values</span></h2>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1.5rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "1.5rem" }}>
             {values.map((v) => (
               <div key={v.title} className="value-card" style={{ background: "var(--color-bg-card)", border: "1px solid var(--color-border)", borderRadius: "var(--radius-lg)", padding: "2rem", display: "flex", flexDirection: "column", gap: "0.75rem" }}>
                 <div style={{ fontSize: "2rem" }}>{v.icon}</div>
@@ -87,7 +86,7 @@ export default function AboutClient() {
       <section className="section-padding" style={{ background: "var(--color-bg)" }} ref={teamRef}>
         <div className="container">
           <h2 style={{ fontSize: "2rem", fontWeight: 800, margin: "0 0 2rem", textAlign: "center" }}>What we <span className="gradient-text-mint">cover</span></h2>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1.5rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "1.5rem" }}>
             {team.map((member) => (
               <div key={member.name} className="team-card" style={{ background: "var(--color-bg-card)", border: "1px solid var(--color-border)", borderRadius: "var(--radius-lg)", padding: "2rem", display: "flex", gap: "1.25rem", alignItems: "flex-start" }}>
                 <div style={{ width: "64px", height: "64px", minWidth: "64px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: "1rem", background: `${member.color}20`, color: member.color }}>{member.avatar}</div>

@@ -1,3 +1,4 @@
+import { contentText } from "@/lib/content-text";
 import type { Metadata } from "next";
 import PortfolioClient from "./PortfolioClient";
 import FAQSection from "@/components/sections/FAQSection";
@@ -37,12 +38,13 @@ function normalizeItem(raw: any) {
   const serviceType = raw.service_type || raw.category || "";
   return {
     id: raw.id,
+    is_illustrative: raw.is_illustrative === true,
     slug: raw.slug,
-    title: raw.title,
-    short_description: raw.short_description || raw.challenge?.slice(0, 130) || "",
+    title: contentText(raw.title),
+    short_description: contentText(raw.short_description || raw.challenge).slice(0, 130),
     category: SERVICE_TYPE_MAP[serviceType] || raw.category || "SEO",
     featured_image: raw.featured_image || raw.thumbnail || raw.hero_image || null,
-    results_summary: raw.results_summary || null,
+    results_summary: contentText(raw.results_summary) || null,
     tags: raw.tags || [],
   };
 }

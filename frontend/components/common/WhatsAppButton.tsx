@@ -1,7 +1,7 @@
 "use client";
 import { usePathname } from "next/navigation";
 
-const HIDDEN_ON = ["/dashboard", "/login", "/forgot-password", "/reset-password"];
+const HIDDEN_ON = ["/dashboard", "/portal", "/embed", "/login", "/forgot-password", "/reset-password"];
 
 export default function WhatsAppButton() {
   const pathname = usePathname();

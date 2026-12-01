@@ -5,21 +5,21 @@ import { trackLeadFormSubmit } from "@/lib/analytics";
 import TurnstileWidget from "@/components/common/TurnstileWidget";
 import LeadDetailsStep from "@/components/common/LeadDetailsStep";
 import { getAttribution } from "@/lib/attribution";
-import { LEAD_SERVICES, leadServiceFromParam } from "@/lib/cta";
+import { LEAD_GOALS, leadServiceFromParam } from "@/lib/cta";
 import { BookCallLink } from "@/lib/booking";
-
-const services = LEAD_SERVICES;
 
 interface FormData {
   name: string;
   email: string;
-  phone: string;
+  website: string;
+  goal: string;
   service_interest: string;
 }
 
 export default function ContactClient() {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const [form, setForm] = useState<FormData>({ name: "", email: "", phone: "", service_interest: "" });
+  const [form, setForm] = useState<FormData>({ name: "", email: "", website: "", goal: "", service_interest: "" });
+  const [selectedPlan, setSelectedPlan] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [error, setError] = useState("");
   const [turnstileToken, setTurnstileToken] = useState("");
@@ -55,8 +55,14 @@ export default function ContactClient() {
   // Service CTAs link here as /contact/?service=SEO; pre-select it. Read in an
   // effect, not during render, so the static HTML and first paint match.
   useEffect(() => {
-    const preset = leadServiceFromParam(new URLSearchParams(window.location.search).get("service"));
-    if (preset) setForm((f) => ({ ...f, service_interest: f.service_interest || preset }));
+    const params = new URLSearchParams(window.location.search);
+    const preset = leadServiceFromParam(params.get("service"));
+    const plan = params.get("plan");
+    if (preset) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setForm((f) => ({ ...f, service_interest: f.service_interest || preset }));
+    }
+    if (plan) setSelectedPlan(plan);
   }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -72,7 +78,7 @@ export default function ContactClient() {
       const res = await fetch(`${BACKEND}/api/leads`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ source_type: "contact_form", turnstile_token: turnstileToken, ...form, ...getAttribution() }),
+        body: JSON.stringify({ source_type: "contact_form", turnstile_token: turnstileToken, name: form.name, email: form.email, service_interest: form.service_interest || "Not sure yet", message: [`Website: ${form.website}`, `Primary goal: ${form.goal}`, selectedPlan ? `Plan of interest: ${selectedPlan}` : ""].filter(Boolean).join("\n"), ...getAttribution() }),
       });
       if (!res.ok) {
         const body = await res.json().catch(() => null);
@@ -97,7 +103,7 @@ export default function ContactClient() {
     { icon: "📧", label: "Email", value: "hello@techgeekstudio.com", href: "mailto:hello@techgeekstudio.com", onClick: undefined },
     { icon: "📱", label: "Phone / WhatsApp", value: "+91 93542 23369", href: "tel:+919354223369", onClick: undefined },
     { icon: "📍", label: "Location", value: "Delhi, India (Remote-first)", href: "#", onClick: undefined },
-    { icon: "🕐", label: "Response Time", value: "Within 2 hours", href: "#", onClick: undefined },
+    { icon: "🕐", label: "Response Time", value: "Within 1 business day", href: "#", onClick: undefined },
   ];
 
   return (
@@ -108,7 +114,7 @@ export default function ContactClient() {
             <span className="section-label">Get in Touch</span>
             <h1>Let&apos;s Grow Your <span className="gradient-text-mint">Business</span></h1>
             <p className="contact-lead">
-              Fill the form for a free 30-minute strategy session — or WhatsApp us directly for an instant response.
+              Fill the form for a free 30-minute strategy session — or WhatsApp us directly if you prefer a chat.
             </p>
             {/* Instant booking strip */}
             <div style={{ display:"flex", gap:"12px", flexWrap:"wrap", marginTop:"24px" }}>
@@ -143,15 +149,13 @@ export default function ContactClient() {
               ) : status === "success" ? (
                 <div className="contact-success">
                   <div className="success-icon">✅</div>
-                  <h3>Got it! Amit will call within 2 hours.</h3>
+                  <h3>Got it! We&apos;ll reply within 1 business day.</h3>
                   <p>Check your WhatsApp and email — we&apos;ll confirm your free 30-min strategy session shortly.</p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="contact-form">
                   <h2>Get Your Free Strategy Call</h2>
-                  {/* Step 1 keeps 4 fields so the lead is saved with minimum friction.
-                      Business, website, goal and budget come in an optional step 2
-                      after the lead exists (LeadDetailsStep). */}
+                  {selectedPlan && <p className="form-note" style={{ textAlign: "left", color: "#2563EB" }}>Planning for the <strong>{selectedPlan}</strong> plan. We&apos;ll confirm fit on the call.</p>}
                   <div className="form-row">
                     <div className="form-group">
                       <label htmlFor="contact-name">Your Name *</label>
@@ -162,18 +166,16 @@ export default function ContactClient() {
                       <input id="contact-email" autoComplete="email" name="email" type="email" value={form.email} onChange={handleChange} required placeholder="rahul@mybusiness.com" />
                     </div>
                   </div>
-                  <div className="form-row">
-                    <div className="form-group">
-                      <label htmlFor="contact-phone">WhatsApp Number</label>
-                      <input id="contact-phone" type="tel" autoComplete="tel" name="phone" value={form.phone} onChange={handleChange} placeholder="+91 98765 43210" />
-                    </div>
-                    <div className="form-group">
-                      <label htmlFor="contact-service">I need help with</label>
-                      <select id="contact-service" name="service_interest" value={form.service_interest} onChange={handleChange}>
-                        <option value="">Select a service</option>
-                        {services.map((s) => <option key={s}>{s}</option>)}
-                      </select>
-                    </div>
+                  <div className="form-group">
+                    <label htmlFor="contact-website">Website URL</label>
+                    <input id="contact-website" type="url" autoComplete="url" name="website" value={form.website} onChange={handleChange} placeholder="https://yourwebsite.com" />
+                  </div>
+                  <div className="form-group">
+                    <label htmlFor="contact-goal">What should improve first?</label>
+                    <select id="contact-goal" name="goal" value={form.goal} onChange={handleChange} required>
+                      <option value="">Choose one goal</option>
+                      {LEAD_GOALS.map((goal) => <option key={goal}>{goal}</option>)}
+                    </select>
                   </div>
                   <TurnstileWidget onToken={setTurnstileToken} />
                   {error && <div className="form-error">{error}</div>}
@@ -225,7 +227,7 @@ export default function ContactClient() {
                     <span>💬</span>
                     <div>
                       <strong>WhatsApp Us</strong>
-                      <span>Fastest response — typically in minutes</span>
+                      <span>Response target — within 1 business day</span>
                     </div>
                   </a>
                   <a href="https://calendly.com/techgeekstudio/strategy-call" target="_blank" rel="noopener noreferrer" className="quick-link quick-link--calendly">

@@ -1,7 +1,6 @@
 "use client";
-import { useRef } from "react";
 import Link from "next/link";
-import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
+import Image from "next/image";
 
 
 // Screenshots of client sites that are serving right now, captured from the
@@ -29,107 +28,46 @@ const clients = [
 ];
 
 // Row 1 = all clients, Row 2 = clients in reverse order
-const row1 = [...clients, ...clients];
-
 export default function TrustedBySection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const row1Ref   = useRef<HTMLDivElement>(null);
-
-  useGSAPWithRef(
-    () => {
-      if (!row1Ref.current) return;
-
-      /* ── Row 1 — scrolls left continuously ─────────────────── */
-      const totalWidth1 = row1Ref.current.scrollWidth / 2;
-      gsap.to(row1Ref.current, {
-        x: -totalWidth1,
-        duration: 38,
-        ease: "none",
-        repeat: -1,
-        modifiers: {
-          x: gsap.utils.unitize((x) => parseFloat(x) % totalWidth1),
-        },
-      });
-
-      /* Header stats (20+/16+/12+) render statically in the markup and fade in
-         with the header below — no JS counter that can flash "0". Numbers are
-         honest and conservative: the portfolio now lists 23 live client sites
-         plus 8 case studies; 16 cities;
-         12+ industries. Never re-inflate to "500+/98%". */
-
-      /* ── Section fade-in ────────────────────────────────────── */
-      const headerEl = sectionRef.current?.querySelector(".trusted-header");
-      if (headerEl) gsap.fromTo(
-        headerEl,
-        { opacity: 0, y: 24 },
-        {
-          opacity: 1, y: 0, duration: 0.7, ease: "power2.out",
-          scrollTrigger: { trigger: sectionRef.current, start: "top 85%" },
-        }
-      );
-    },
-    sectionRef,
-    []
-  );
-
-  /* Pause both rows on hover */
-  const pauseRows = () => {
-    gsap.globalTimeline.getChildren(true, false, true).forEach((tl) => {
-      if (tl.targets && tl.targets().includes(row1Ref.current)) {
-        tl.pause();
-      }
-    });
-  };
-  const resumeRows = () => {
-    gsap.globalTimeline.getChildren(true, false, true).forEach((tl) => {
-      if (tl.targets && tl.targets().includes(row1Ref.current)) {
-        tl.resume();
-      }
-    });
-  };
-
   return (
-    <section className="trusted-by-v2" ref={sectionRef}>
+    <section className="trusted-by-v2">
       {/* Header */}
       <div className="container trusted-header">
         <div className="tb-left">
           <p className="tb-eyebrow">Trusted by growth-focused brands</p>
-          <p className="tb-sub">12+ industries · India, US, UAE & beyond</p>
+          <p className="tb-sub">Selected websites · India and international markets</p>
           <Link href="/portfolio" style={{ display: "inline-block", marginTop: "0.6rem", color: "#2563EB", fontSize: "0.85rem", fontWeight: 600, textDecoration: "none" }}>
             See the real client sites we&apos;ve built →
           </Link>
         </div>
         <div className="tb-stats">
           {[
-            { label: "Projects", value: 20 },
-            { label: "Cities", value: 16 },
-            { label: "Industries", value: 12 },
+            { label: "Websites", value: "Selected" },
+            { label: "Markets", value: "India + global" },
+            { label: "Proof", value: "Open links" },
           ].map(({ label, value }) => (
             <div key={label} className="tb-stat">
-              <span className="tb-stat-num">{value}+</span>
+              <span className="tb-stat-num">{value}</span>
               <span className="tb-stat-label">{label}</span>
             </div>
           ))}
         </div>
       </div>
 
-      {/* One marquee of real client sites. The duplicate half is hidden from
-           assistive tech so links aren't announced twice. */}
-      <div className="tb-marquee-wrap" onMouseEnter={pauseRows} onMouseLeave={resumeRows}>
-        <div className="tb-track">
-          <div ref={row1Ref} className="tb-row">
-            {row1.map((c, i) => (
+      {/* User-controlled carousel: keyboard, touch and trackpad scrolling. */}
+      <div className="tb-marquee-wrap">
+        <div className="tb-track" tabIndex={0} role="region" aria-label="Client website examples — scroll horizontally">
+          <div className="tb-row">
+            {clients.map((c) => (
               <a
-                key={`${c.slug}-${i}`}
+                key={c.slug}
                 href={c.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="tb-shot"
-                aria-hidden={i >= clients.length ? true : undefined}
-                tabIndex={i >= clients.length ? -1 : undefined}
               >
                 <span className="tb-shot-frame">
-                  <img src={`/clients/${c.slug}.webp`} alt={`${c.name} website built by TechGeekStudio`} width={640} height={400} loading="lazy" decoding="async" />
+                  <Image src={`/clients/${c.slug}.webp`} alt={`${c.name} website built by TechGeekStudio`} width={640} height={400} loading="lazy" />
                   <span className="tb-shot-open">Open site ↗</span>
                 </span>
                 <span className="tb-shot-meta">
@@ -180,7 +118,7 @@ export default function TrustedBySection() {
         .tb-stat-label { font-size: 0.65rem; color: var(--color-text-muted); font-weight: 600; }
 
         /* ── Screenshot cards ────────────────────────────────────── */
-        .tb-shot { display: flex; flex-direction: column; gap: 8px; width: 260px; flex-shrink: 0; text-decoration: none; }
+        .tb-shot { display: flex; flex-direction: column; gap: 8px; width: 260px; flex-shrink: 0; scroll-snap-align: start; text-decoration: none; }
         .tb-shot-frame {
           position: relative; display: block; overflow: hidden;
           border-radius: 14px; border: 1px solid var(--color-border);
@@ -200,7 +138,7 @@ export default function TrustedBySection() {
           box-shadow: 0 14px 34px rgba(37,99,235,0.18);
         }
         .tb-shot:hover .tb-shot-open, .tb-shot:focus-visible .tb-shot-open { opacity: 1; }
-        .tb-shot-meta { display: flex; align-items: baseline; gap: 8px; padding-left: 2px; }
+        .tb-shot-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; padding-left: 2px; }
         .tb-shot-name { font-size: 0.85rem; font-weight: 700; color: var(--color-text-primary); }
         .tb-shot-cat { font-size: 0.7rem; color: var(--color-text-secondary); }
         @media (max-width: 600px) { .tb-shot { width: 210px; } }
@@ -212,14 +150,13 @@ export default function TrustedBySection() {
           cursor: default;
         }
         .tb-track {
-          position: relative; overflow: hidden;
-          mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
-          -webkit-mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+          position: relative; overflow-x: auto; overflow-y: hidden;
+          max-width: 100%; scroll-snap-type: x proximity; overscroll-behavior-inline: contain;
+          padding: .5rem clamp(1rem, 4vw, 2.5rem) 1rem;
         }
         .tb-row {
           display: flex; gap: 0.75rem;
-          will-change: transform;
-          white-space: nowrap;
+          white-space: normal;
           width: max-content;
         }
 

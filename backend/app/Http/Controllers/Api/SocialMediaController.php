@@ -24,6 +24,7 @@ class SocialMediaController extends Controller
     public function generate(Request $request): JsonResponse
     {
         $data = $request->validate([
+            'client_id'   => 'nullable|exists:clients,id',
             'topic'      => 'required|string|max:500',
             'niche'      => 'nullable|string|max:100',
             'audience'   => 'nullable|string|max:200',
@@ -52,6 +53,7 @@ class SocialMediaController extends Controller
                 foreach ($campaign['platforms'] as $platform => $variations) {
                     foreach ($variations as $v) {
                         $post = SocialPost::create([
+                            'client_id'             => $data['client_id'] ?? null,
                             'campaign_id'           => $campaign['campaign_id'],
                             'topic'                 => $campaign['topic'],
                             'niche'                 => $campaign['niche'],

@@ -118,6 +118,8 @@ function topicFromBlog(blog) {
 
   return {
     _source: "blog",
+    caption: body,
+    cta: "Read the full guide",
     _blogSlug: blog.slug,
     pillar: "Educational",
     category: clean(blog.category?.name || blog.category || "Guide").slice(0, 18),
@@ -132,3 +134,4 @@ function topicFromBlog(blog) {
 }
 
 module.exports = { fetchPromotableBlog, topicFromBlog, headings, shorten };
+

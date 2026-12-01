@@ -25,7 +25,7 @@ const NO_AUTO_OPEN = ["/contact", "/free-audit", "/free-website-audit", "/free-s
 
 const SERVICES = LEAD_SERVICES;
 
-const HIDDEN_ON = ["/dashboard", "/login", "/forgot-password", "/reset-password"];
+const HIDDEN_ON = ["/dashboard", "/portal", "/embed", "/login", "/forgot-password", "/reset-password"];
 
 export default function ExitIntentPopup() {
   const pathname = usePathname();
@@ -199,13 +199,13 @@ export default function ExitIntentPopup() {
           style={{
             pointerEvents: "auto",
             width: "min(500px, 100%)",
-            maxHeight: "90vh",
+            maxHeight: "calc(100dvh - 32px)",
             overflow: "hidden",
             overflowY: "auto",
             background: "#FFFFFF",
             border: "1px solid rgba(37, 99, 235, 0.22)",
             borderRadius: "20px",
-            padding: "2.25rem 2rem",
+            padding: "clamp(1.25rem, 5vw, 2.25rem) clamp(1rem, 5vw, 2rem)",
             boxShadow: "0 32px 64px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(37, 99, 235, 0.06)",
             scrollbarWidth: "thin",
             scrollbarColor: "rgba(37,99,235,0.2) transparent",
@@ -219,8 +219,8 @@ export default function ExitIntentPopup() {
               position: "absolute",
               top: "1rem",
               right: "1rem",
-              width: "30px",
-              height: "30px",
+              width: "44px",
+              height: "44px",
               borderRadius: "8px",
               background: "rgba(15, 23, 42, 0.06)",
               border: "none",
@@ -307,7 +307,7 @@ export default function ExitIntentPopup() {
               </h2>
 
               <p style={{ fontSize: "0.875rem", lineHeight: 1.6, color: "rgba(15, 23, 42, 0.6)", margin: "0 0 1.1rem" }}>
-                Tell us what you need — our experts will reach out within <strong>2 hours</strong> with
+                Tell us what you need — our experts will reach out within <strong>one business day</strong> with
                 a personalised strategy, completely free.
               </p>
 
@@ -315,7 +315,7 @@ export default function ExitIntentPopup() {
                 {[
                   "Dedicated expert matched to your service",
                   "Custom strategy tailored to your business goals",
-                  "Response within 2 hours — no spam, ever",
+                  "Response within one business day — no spam, ever",
                 ].map((item) => (
                   <li key={item} style={{ display: "flex", alignItems: "flex-start", gap: "0.5rem", fontSize: "0.815rem", color: "rgba(15, 23, 42, 0.72)", lineHeight: 1.45 }}>
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0, marginTop: "1px" }}>
@@ -533,7 +533,7 @@ export default function ExitIntentPopup() {
               </form>
 
               <p style={{ textAlign: "center", fontSize: "0.7rem", color: "rgba(15, 23, 42, 0.3)", margin: "0.6rem 0 0" }}>
-                🔒 No spam. We respond within 2 business hours.
+                🔒 No spam. We respond within one business day.
               </p>
             </>
           ) : (
@@ -546,7 +546,7 @@ export default function ExitIntentPopup() {
               </div>
               <h3 style={{ fontSize: "1.5rem", fontWeight: 800, color: "#0F172A", margin: 0 }}>Request Received! 🎉</h3>
               <p style={{ fontSize: "0.875rem", color: "rgba(15, 23, 42, 0.62)", lineHeight: 1.6, margin: 0 }}>
-                Our expert will reach out to you within <strong>2 hours</strong> with
+                Our expert will reach out to you within <strong>one business day</strong> with
                 a personalised strategy for your business. Check your inbox!
               </p>
               <button

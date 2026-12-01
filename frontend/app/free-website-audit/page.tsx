@@ -69,6 +69,22 @@ export default function FreeWebsiteAuditPage() {
         { name: "Free AI Website Audit", url: `${SITE}/free-website-audit` },
       ]} />
       <AuditClient />
+      <section className="container" style={{ padding: "0 1.25rem 4rem" }} aria-labelledby="audit-method-title">
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "1rem" }}>
+          <div className="card" style={{ padding: "1.5rem" }}>
+            <h2 id="audit-method-title" style={{ fontSize: "1.2rem" }}>How this audit works</h2>
+            <p style={{ color: "var(--color-text-secondary)", lineHeight: 1.65 }}>We fetch the public URL you provide, check observable on-page and technical signals, then explain each pass, warning, and failure. It is a directional health check—not a substitute for a full analytics, backlink, or server review.</p>
+          </div>
+          <div className="card" style={{ padding: "1.5rem" }}>
+            <h2 style={{ fontSize: "1.2rem" }}>Sample result</h2>
+            <p style={{ color: "var(--color-text-secondary)", lineHeight: 1.65 }}>You will see a score, grade, counts by status, and a prioritised check list before we ask for contact details. The visible result is based on your URL, not a generic benchmark.</p>
+          </div>
+          <div className="card" style={{ padding: "1.5rem" }}>
+            <h2 style={{ fontSize: "1.2rem" }}>Privacy note</h2>
+            <p style={{ color: "var(--color-text-secondary)", lineHeight: 1.65 }}>We only use the URL to run the audit. Name and email are optional until you choose to request a copy or follow-up; details are used for that request and are not sold.</p>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

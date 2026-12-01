@@ -1,9 +1,55 @@
+import { businessTerms } from "./business-terms";
 export interface FAQ {
   question: string;
   answer: string;
 }
 
 export const faqData: Record<string, FAQ[]> = {
+  "services/email-marketing": [
+    {
+        "question": "What do your email marketing services include?",
+        "answer": "We scope list review, segmentation, newsletter campaigns and lifecycle sequences such as welcome, cart recovery and win-back. Deliverables, sending platforms and reporting are agreed before work starts."
+    },
+    {
+        "question": "How much does email marketing cost?",
+        "answer": "Published email marketing starts at ₹18,000 per month. Sending-platform charges and any work outside the agreed scope are separate; the proposal confirms inclusions."
+    },
+    {
+        "question": "Can you set up abandoned cart emails?",
+        "answer": "We can review the store integration and scope a reminder sequence with purchase, consent and unsubscribe suppression. Recovery revenue should be reported with its attribution limits."
+    },
+    {
+        "question": "How do you measure a win-back campaign?",
+        "answer": "We agree the eligible audience and track deliveries, clicks, unsubscribes and resulting orders or enquiries. Where audience size permits, a holdout helps distinguish campaign impact from customers who would return anyway."
+    },
+    {
+        "question": "Do you guarantee inbox placement or revenue?",
+        "answer": "No. Delivery depends on sender reputation, consent, list quality and recipient systems, while sales also depend on the offer. We document tests and observed outcomes rather than guarantee either."
+    }
+],
+  "services/google-ads": [
+    {
+        "question": "Which Google Ads campaigns do you manage?",
+        "answer": "Search, Standard Shopping, Performance Max, Display and YouTube can be scoped after a review of your account and goals. The channel mix depends on budget, customer intent and measurement readiness."
+    },
+    {
+        "question": "Can you manage an existing account?",
+        "answer": "Yes. The first step is an account and tracking review. Your business keeps account ownership and grants access through an invitation where supported."
+    },
+    {
+        "question": "Is conversion tracking included?",
+        "answer": "Tracking is reviewed during scoping. Any repairs, enhanced conversions, server events or CRM integrations are identified explicitly so the required work and costs are clear before launch."
+    },
+    {
+        "question": "How much does Google Ads management cost?",
+        "answer": "Published plans start at ₹25,000 per month; the Starter plan covers Google Ads up to its stated spend limit alongside the listed services. Ad spend is paid separately. Standalone or larger scopes are quoted after review."
+    },
+    {
+        "question": "Do you guarantee a specific ROAS?",
+        "answer": "No. Margins, pricing, demand, fulfilment and attribution all affect reported returns. We agree targets, definitions and a review cadence without promising a fixed multiple."
+    }
+],
+
   home: [
     {
       question: "What is TechGeekStudio and what services do you offer?",
@@ -23,7 +69,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "How long does it take to see digital marketing results?",
-      answer: "Timelines vary by service: SEO typically shows measurable improvements within 3–6 months. PPC campaigns can generate leads within 48–72 hours of launch. Social media growth is usually visible within 30–60 days. We share weekly progress updates so you're never left wondering."
+      answer: "Timelines vary by service: SEO typically shows measurable improvements within 3–6 months. PPC campaigns can generate leads within 48–72 hours of launch. Social media growth is usually visible within 30–60 days. Reporting frequency follows your selected plan."
     },
     {
       question: "Do you work with small businesses and startups?",
@@ -63,7 +109,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "How do I get started with TechGeekStudio?",
-      answer: "Getting started is simple: (1) Click 'Get Free Audit' to receive your complimentary website analysis. (2) Schedule a free 30-minute strategy call with our team. (3) We'll propose a custom plan based on your goals and budget. (4) Upon approval, we onboard you within 48 hours. No long contracts, no hidden fees."
+      answer: "Getting started is simple: (1) Click 'Get Free Audit' to receive your complimentary website analysis. (2) Schedule a free 30-minute strategy call with our team. (3) We'll propose a custom plan based on your goals and budget. (4) After approval, we agree the onboarding schedule around the scope and access needed. Monthly plans require 15 days' written cancellation notice; annual terms are confirmed in your proposal."
     },
   ],
 
@@ -90,7 +136,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "What is TechGeekStudio's team size and expertise?",
-      answer: "Our team of 20+ specialists includes SEO strategists, PPC managers, AI engineers, content writers, web developers, graphic designers, and data analysts. Every team member is certified in their domain and trained in our AI-first methodology."
+      answer: "Our work spans strategy, SEO, paid media, content, web development and automation. Ask us who will be responsible for your project and which experience is relevant to your brief."
     },
     {
       question: "Has TechGeekStudio received any awards or recognition?",
@@ -110,7 +156,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "What core values guide TechGeekStudio?",
-      answer: "Our three core values are: (1) AI-First Thinking — we use AI at every step to make smarter, faster decisions. (2) Radical Transparency — real-time dashboards, honest reporting, no vanity metrics. (3) Results Over Everything — we optimize for revenue, leads, and growth — not impressions or follower counts."
+      answer: "Our values include: (1) AI-First Thinking — we use AI at every step to make smarter, faster decisions. (2) Radical Transparency — real-time dashboards, honest reporting, no vanity metrics. (3) Results Over Everything — we optimize for revenue, leads, and growth — not impressions or follower counts."
     },
     {
       question: "Does TechGeekStudio have case studies or success stories?",
@@ -177,7 +223,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "What are Core Web Vitals and why do they matter for SEO?",
-      answer: "Core Web Vitals are Google's set of performance metrics that measure real-world user experience: LCP (Largest Contentful Paint) for loading speed, FID/INP for interactivity, and CLS (Cumulative Layout Shift) for visual stability. Google uses these as ranking signals. Poor scores can significantly hurt your rankings. We audit and optimize all three metrics as part of our technical SEO service."
+      answer: "Core Web Vitals are Google's set of performance metrics that measure real-world user experience: LCP (Largest Contentful Paint) for loading speed, INP (Interaction to Next Paint) for interactivity, and CLS (Cumulative Layout Shift) for visual stability. Google uses these as ranking signals. Poor scores can significantly hurt your rankings. We audit and optimize all three metrics as part of our technical SEO service."
     },
     {
       question: "Do you create SEO-optimized content as part of the service?",
@@ -189,7 +235,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "What is the minimum contract period for your SEO services?",
-      answer: "We recommend a minimum of 6 months to see meaningful SEO results — SEO is a long-term strategy. However, we offer month-to-month contracts with 30-day notice for cancellation. We don't believe in locking clients into contracts; we earn your business every month with results. Most clients stay with us for 2+ years."
+      answer: "We recommend a minimum of 6 months to see meaningful SEO results — SEO is a long-term strategy. However, we offer month-to-month contracts with 15 days' written notice for cancellation. We don't believe in locking clients into contracts; we earn your business every month with results. Most clients stay with us for 2+ years."
     },
   ],
 
@@ -244,7 +290,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "Do you offer Google Shopping campaigns for e-commerce?",
-      answer: "Yes. We specialize in Google Shopping campaigns (now Performance Max) for e-commerce brands. This includes product feed optimization, Google Merchant Center setup, Smart Shopping and Performance Max campaigns, and dynamic remarketing for abandoned carts. We've helped e-commerce clients achieve 10x+ ROAS on Shopping campaigns."
+      answer: "Yes. We support Standard Shopping and Performance Max campaigns for ecommerce stores, including Merchant Center setup, product feed reviews and purchase tracking. The campaign mix depends on your catalogue, margins, budget and measurement readiness. Returns vary by business; we agree reporting definitions before launch rather than promise a ROAS multiple."
     },
     {
       question: "What reporting do you provide for PPC campaigns?",
@@ -252,7 +298,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "How is TechGeekStudio's PPC pricing structured?",
-      answer: "Our PPC management is priced as a percentage of your ad spend (typically 15–20%) or a flat monthly fee, whichever is higher. This aligns our incentive with yours — we earn more when your campaigns perform better. There are no hidden fees. Ad spend goes directly to Google or Meta — we never take a cut of it."
+      answer: "Published plans start at ₹25,000 per month, with inclusions and ad-spend limits listed on our Pricing page. Standalone, larger or multichannel scopes are quoted after review. Ad spend is paid to the platforms separately; creative, development and specialist tracking work are identified in the agreed scope."
     },
   ],
 
@@ -287,7 +333,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "Do you respond to comments and messages (community management)?",
-      answer: "Yes. Community management — responding to comments, DMs, reviews, and mentions — is included in our service. Quick, genuine responses improve your brand reputation and algorithm visibility. We respond within 2 business hours during working days. Enterprise clients get extended coverage including weekends."
+      answer: "Yes. Community management — responding to comments, DMs, reviews, and mentions — is included in our service. Quick, genuine responses improve your brand reputation and algorithm visibility. Response coverage is agreed in your service scope. Enterprise clients get extended coverage including weekends."
     },
     {
       question: "Can you help with influencer marketing?",
@@ -322,7 +368,7 @@ export const faqData: Record<string, FAQ[]> = {
   "services/conversion-rate-optimization": [
     {
       question: "How much does conversion rate optimisation cost?",
-      answer: "Conversion rate optimisation is part of our Growth plan at ₹55,000/month (₹45,000/month billed annually), which also covers SEO, Google and Meta Ads and content. Landing pages are ₹15,000 one-time. There are no setup fees and plans are month-to-month."
+      answer: "Conversion rate optimisation is part of our Growth plan at ₹55,000/month (₹45,000/month billed annually), which also covers SEO, Google and Meta Ads and content. Landing pages are ₹15,000 one-time. There are no setup fees and monthly plans have no minimum term; annual terms are confirmed in your proposal."
     },
     {
       question: "Do you guarantee a conversion rate increase?",
@@ -880,11 +926,11 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "Do you offer monthly billing or annual contracts?",
-      answer: "We offer both. Monthly billing gives you flexibility — you can scale up, scale down, or cancel with 30 days' notice. Annual billing offers a 15–20% discount. For larger clients, we also offer quarterly billing options. There are no hidden fees and no penalty for early cancellation with annual plans (subject to terms)."
+      answer: "Monthly and annual billing are available. Annual rates are shown as a monthly equivalent and billed annually. " + businessTerms.cancellation
     },
     {
       question: "Are there any setup fees or onboarding charges?",
-      answer: "For SEO and content plans, there is a one-time onboarding fee (typically ₹5,000–10,000) to cover the initial audit, strategy development, and account setup. For web design projects, there are no ongoing fees — just the project cost. PPC management starts at our monthly fee with no setup charge."
+      answer: businessTerms.setup
     },
     {
       question: "Is the ad spend included in the pricing?",
@@ -900,7 +946,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "What is your cancellation policy?",
-      answer: "For monthly plans, you can cancel anytime with 30 days' written notice. For annual plans, you can cancel after 6 months with 30 days' notice (subject to pro-rated refund on remaining term). We believe in earning your business every month, not locking you in. If you're unhappy with results, we'll work to fix it before accepting a cancellation."
+      answer: businessTerms.cancellation
     },
     {
       question: "Are there discounts for NGOs or startups?",
@@ -908,7 +954,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "Do prices include GST?",
-      answer: "All prices listed on our website are exclusive of GST (Goods and Services Tax). GST at 18% will be applicable as per Indian tax regulations. We provide proper GST invoices for all payments. Our GSTIN is available on request for businesses claiming input tax credit."
+      answer: businessTerms.tax
     },
     {
       question: "Can I pay in installments for large projects?",
@@ -916,7 +962,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "What happens if I want to upgrade or downgrade my plan?",
-      answer: "Plan changes are flexible and straightforward. To upgrade, you can switch at any time — the additional fee is prorated. To downgrade, you give 30 days' notice and the new plan starts from the next billing cycle. We work with you to ensure the plan always fits your current stage of growth."
+      answer: "Contact us to change your plan. We confirm the scope, price adjustment and effective date in writing before the change takes effect."
     },
     {
       question: "Do you offer refunds if I'm not satisfied?",
@@ -927,7 +973,7 @@ export const faqData: Record<string, FAQ[]> = {
   contact: [
     {
       question: "How can I contact TechGeekStudio?",
-      answer: "You can reach us through multiple channels: our contact form on this page, email at hello@techgeekstudio.com, WhatsApp at +91 93542 23369, or phone at +91 93542 23369. Our AI chatbot Alex is available 24/7 on our website to answer initial questions and schedule consultations. We respond to all enquiries within 2 business hours."
+      answer: "You can reach us through multiple channels: our contact form on this page, email at hello@techgeekstudio.com, WhatsApp at +91 93542 23369, or phone at +91 93542 23369. Our AI chatbot Alex is available 24/7 on our website to answer initial questions and schedule consultations. Our enquiry response target is one business day."
     },
     {
       question: "What are TechGeekStudio's working hours?",
@@ -935,7 +981,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "How quickly do you respond to enquiries?",
-      answer: "We respond to all contact form submissions and emails within 2 business hours during working days. WhatsApp messages get a response within 30 minutes during business hours. Our AI chatbot responds instantly 24/7 for common queries and lead qualification. For scheduled consultation calls, we confirm within 1 business day."
+      answer: businessTerms.response
     },
     {
       question: "Do you offer a free consultation before I commit?",

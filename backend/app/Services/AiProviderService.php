@@ -14,6 +14,7 @@ class AiProviderService
 
     /** Which agent is running, so spend can be attributed. Set by BaseAgent. */
     private static ?string $agentKey = null;
+    private static ?int $clientId = null;
 
     /** Token counts from the most recent HTTP response, or null if it gave none. */
     private ?array $lastUsage = null;
@@ -33,6 +34,7 @@ class AiProviderService
      * reintroduce it.
      */
     private const MAX_OUTPUT_TOKENS = [
+        'litellm'    => 8192,
         'groq'       => 3000,   // 8k TPM shared with the prompt; leave room for it
         'openrouter' => 4096,
         'gemini'     => 8192,
@@ -46,6 +48,7 @@ class AiProviderService
 
     /** Provider => config key holding its API key. Order is the failover order. */
     private const KEYS = [
+        'litellm'    => 'services.ai.litellm_key',
         'openrouter' => 'services.ai.openrouter_key',
         'gemini'     => 'services.ai.gemini_key',
         'groq'       => 'services.ai.groq_key',
@@ -76,6 +79,20 @@ class AiProviderService
         int $maxTokens = 1024,
         ?string $tier = null
     ): string {
+        // Scraped content can contain broken byte sequences. Normalize all
+        // provider-bound text once so JSON encoding never fails downstream.
+        $userMessage = self::normalizeUtf8($userMessage);
+        $systemPrompt = self::normalizeUtf8($systemPrompt);
+        $history = array_map(static function (array $message): array {
+            foreach (['role', 'content'] as $field) {
+                if (array_key_exists($field, $message)) {
+                    $message[$field] = self::normalizeUtf8((string) $message[$field]);
+                }
+            }
+
+            return $message;
+        }, $history);
+
         // Every call gets an owner. Only agents set one explicitly, so the blog
         // autopilot, the chatbot and the dashboard tools - 48% of all tokens -
         // were recorded against nobody and could not be budgeted or tuned.
@@ -89,7 +106,14 @@ class AiProviderService
         // costs nothing, so it must not be refused for being over one.
         $ttl      = $caller ? (int) (config("ai.cache_ttl.{$caller}") ?? 0) : 0;
         $cacheKey = $ttl > 0
-            ? 'ai:reply:' . hash('sha256', json_encode([$systemPrompt, $history, $userMessage, $maxTokens, $tier]))
+            // Prompts can contain scraped pages with a broken byte sequence.
+            // A cache key must never turn that into a fatal json_encode error;
+            // replacing invalid bytes is safe because this key is only a
+            // cache identity, not content sent to a provider.
+            ? 'ai:reply:' . hash('sha256', json_encode(
+                [$systemPrompt, $history, $userMessage, $maxTokens, $tier],
+                JSON_INVALID_UTF8_SUBSTITUTE | JSON_UNESCAPED_UNICODE
+            ))
             : null;
 
         if ($cacheKey && is_string($hit = Cache::get($cacheKey)) && trim($hit) !== '') {
@@ -148,6 +172,17 @@ class AiProviderService
         throw new \RuntimeException(
             ($errors || $paused) ? "All AI providers failed or are paused - {$detail}" : 'No AI provider has an API key configured.'
         );
+    }
+
+    private static function normalizeUtf8(string $value): string
+    {
+        if (preg_match('//u', $value) === 1) {
+            return $value;
+        }
+
+        $clean = @iconv('UTF-8', 'UTF-8//IGNORE', $value);
+
+        return $clean === false ? '' : $clean;
     }
 
     /**
@@ -355,6 +390,7 @@ class AiProviderService
         }
 
         return match ($provider) {
+            'litellm'    => $this->chatLiteLlm($userMessage, $systemPrompt, $history, $maxTokens),
             'openai'      => $this->chatOpenAi($userMessage, $systemPrompt, $history, $maxTokens),
             'gemini'      => $this->chatGemini($userMessage, $systemPrompt, $history, $maxTokens),
             'grok'        => $this->chatGrok($userMessage, $systemPrompt, $history, $maxTokens),
@@ -372,6 +408,61 @@ class AiProviderService
     public function getProvider(): string
     {
         return $this->provider;
+    }
+
+    /**
+     * Optional OpenAI-compatible LiteLLM gateway.
+     *
+     * This path is deliberately opt-in: when LITELLM_API_KEY is absent the
+     * existing direct-provider chain is unchanged, making rollback a config
+     * change rather than a code rollback.
+     */
+    private function chatLiteLlm(
+        string $userMessage,
+        string $systemPrompt,
+        array $history,
+        int $maxTokens
+    ): string {
+        $apiKey = config('services.ai.litellm_key');
+        $base   = rtrim((string) config('services.ai.litellm_base_url', 'http://127.0.0.1:4000/v1'), '/');
+        $model  = (string) config('services.ai.litellm_model', 'techgeek-reasoning');
+
+        if (! $apiKey) {
+            throw new \RuntimeException('LiteLLM API key missing.');
+        }
+
+        $messages = [];
+        if ($systemPrompt !== '') {
+            $messages[] = ['role' => 'system', 'content' => $systemPrompt];
+        }
+        foreach ($history as $h) {
+            $messages[] = ['role' => $h['role'], 'content' => $h['content']];
+        }
+        $messages[] = ['role' => 'user', 'content' => $userMessage];
+
+        $response = Http::withOptions([
+            'verify' => base_path('cacert.pem'),
+        ])->withToken($apiKey)
+          ->acceptJson()
+          ->timeout(90)
+          ->post($base . '/chat/completions', [
+              'model' => $model,
+              'max_tokens' => $maxTokens,
+              'messages' => $messages,
+          ]);
+
+        if ($response->failed()) {
+            $errorBody = $response->json('error.message', $response->body());
+            Log::error('LiteLLM gateway error', [
+                'status' => $response->status(),
+                'body'   => $response->body(),
+            ]);
+            throw new \RuntimeException('LiteLLM gateway error: ' . $errorBody);
+        }
+
+        $this->captureUsage($model, $response);
+
+        return (string) $response->json('choices.0.message.content', '');
     }
 
     /**
@@ -900,6 +991,17 @@ class AiProviderService
         self::$agentKey = $agentKey;
     }
 
+    public static function withClientAttribution(?int $clientId, callable $operation): mixed
+    {
+        $previous = self::$clientId;
+        self::$clientId = $clientId;
+        try {
+            return $operation();
+        } finally {
+            self::$clientId = $previous;
+        }
+    }
+
     /**
      * Pull token counts out of a provider response.
      *
@@ -937,6 +1039,7 @@ class AiProviderService
         try {
             AiUsage::create([
                 'agent_key'          => $caller ?? self::$agentKey,
+                'client_id'          => self::$clientId,
                 'provider'           => $provider,
                 'model'              => mb_substr((string) $usage['model'], 0, 80),
                 'prompt_tokens'      => $usage['input'],
@@ -962,6 +1065,7 @@ class AiProviderService
         try {
             AiUsage::create([
                 'agent_key'  => $caller,
+                'client_id'  => self::$clientId,
                 'provider'   => 'cache',
                 'model'      => 'cache',
                 'cost_known' => true,

@@ -54,8 +54,11 @@ class BacklinkProspectorAgent extends BaseAgent
     private const MAX_QUALIFY = 10;
     private const MAX_VERIFY  = 15;
 
+    private array $runtimeUnavailable = [];
+
     protected function run(): AgentResult
     {
+        $this->runtimeUnavailable = [];
         $blind     = $this->reportBlindSpots();
         $targets   = $this->chooseLinkTargets();
         $imported   = $this->importOwnBacklinks();
@@ -64,6 +67,7 @@ class BacklinkProspectorAgent extends BaseAgent
         $outreach   = $this->findOutreachPaths();
         $verified  = $this->verifyClaimed();
         $lost      = $this->remonitorLive();
+        $blind = array_merge($blind, $this->runtimeUnavailable);
 
         $pipeline = $this->pipelineSummary();
         foreach ($pipeline as $label => $count) {
@@ -72,7 +76,7 @@ class BacklinkProspectorAgent extends BaseAgent
 
         return AgentResult::success(
             sprintf(
-                '%d target(s), %d imported, %d discovered, %d qualified, %d outreach-ready, %d verified, %d lost; %d gap(s)',
+                '%d target(s), %d imported, %d discovered, %d qualified, %d outreach-ready, %d verified, %d lost; %d unavailable capability(s)',
                 count($targets), $imported, $discovered, $qualified, $outreach, $verified, $lost, count($blind),
             ),
             [
@@ -85,6 +89,7 @@ class BacklinkProspectorAgent extends BaseAgent
                 'lost'         => $lost,
                 'pipeline'     => $pipeline,
                 'unavailable'  => $blind,
+                'verification_status' => $blind ? 'partial' : 'verified',
             ],
         );
     }
@@ -154,19 +159,25 @@ class BacklinkProspectorAgent extends BaseAgent
                 ['apikey' => $key, 'siteUrl' => $site, 'link' => $site, 'page' => 0],
             );
         } catch (\Throwable $e) {
-            $this->warning('Bing Webmaster unreachable: ' . mb_substr($e->getMessage(), 0, 110));
+            $this->runtimeUnavailable['own_backlink_profile'] = 'Bing Webmaster request failed';
+            $this->warning($this->runtimeUnavailable['own_backlink_profile']);
 
             return 0;
         }
 
         if (! $res->successful()) {
-            $this->error('Bing Webmaster API error ' . $res->status() . ': ' . mb_substr($res->body(), 0, 140));
+            $this->runtimeUnavailable['own_backlink_profile'] = 'Bing Webmaster HTTP ' . $res->status();
+            $this->error($this->runtimeUnavailable['own_backlink_profile']);
 
             return 0;
         }
 
         // Bing wraps results in {"d": {"Links": [...]}} or {"d": [...]}
         $d = $res->json('d');
+        if (! is_array($d)) {
+            $this->runtimeUnavailable['own_backlink_profile'] = 'Bing Webmaster returned an unrecognised response';
+            return 0;
+        }
         $links = $d['Links'] ?? (is_array($d) ? $d : []);
 
         if (! $links) {
@@ -250,18 +261,24 @@ class BacklinkProspectorAgent extends BaseAgent
                         'num' => 10,
                     ]);
             } catch (\Throwable $e) {
-                $this->warning("search failed for \"{$q}\": " . mb_substr($e->getMessage(), 0, 90));
+                $this->runtimeUnavailable['prospect_discovery'] = 'search request failed';
+                $this->warning($this->runtimeUnavailable['prospect_discovery']);
                 continue;
             }
 
             $spent++;
 
             if (! $res->successful()) {
+                $this->runtimeUnavailable['prospect_discovery'] = 'search HTTP ' . $res->status();
                 $this->warning("search HTTP {$res->status()} for \"{$q}\"");
                 continue;
             }
 
             $body = $res->json();
+            if (! is_array($body)) {
+                $this->runtimeUnavailable['prospect_discovery'] = 'search returned an unrecognised response';
+                continue;
+            }
 
             // Already ranking here? Then this is not a missing-brand gap.
             if (stripos(json_encode($body), self::SITE) !== false) {
@@ -389,6 +406,7 @@ class BacklinkProspectorAgent extends BaseAgent
         $gsc = app(SearchConsoleService::class);
 
         if ($gsc->status() !== SearchConsoleService::OK) {
+            $this->runtimeUnavailable['link_target_prioritisation'] = 'Search Console is unavailable';
             $this->error('Search Console unavailable (' . $gsc->status() . '): cannot prioritise link targets — '
                 . ($gsc->lastError() ?? 'no detail'));
 
@@ -398,7 +416,14 @@ class BacklinkProspectorAgent extends BaseAgent
         $from = now()->subDays(90)->toDateString();
         $to   = now()->subDays(3)->toDateString();
 
-        $rows = $gsc->searchAnalytics($from, $to, ['page'], 500) ?? [];
+        $rows = $gsc->searchAnalytics($from, $to, ['page'], 500);
+
+        if ($rows === null) {
+            $this->runtimeUnavailable['link_target_prioritisation'] = 'Search Console page query failed';
+            $this->warning($this->runtimeUnavailable['link_target_prioritisation']);
+
+            return [];
+        }
 
         if (! $rows) {
             $this->warning('Search Console returned no page rows for the window');
@@ -881,27 +906,18 @@ class BacklinkProspectorAgent extends BaseAgent
     /** Fetch a public page. Returns null on anything that is not usable HTML. */
     private function fetch(string $url): ?string
     {
-        $host = parse_url($url, PHP_URL_HOST);
-        $scheme = parse_url($url, PHP_URL_SCHEME);
-
-        // Only ever fetch public http(s). Nothing here should be able to reach
-        // the host's own network.
-        if (! $host || ! in_array($scheme, ['http', 'https'], true)) {
-            return null;
-        }
-        if (preg_match('/^(localhost|127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.)/i', $host)) {
-            return null;
-        }
-
         try {
-            $res = Http::timeout(20)
-                ->withHeaders(['User-Agent' => 'TechGeekStudio-LinkCheck/1.0 (+https://techgeekstudio.com)'])
-                ->get($url);
-        } catch (\Throwable $e) {
-            return null;
+            // Reuse the public audit's DNS checks, body cap and per-hop redirect validation.
+            $res = app(\App\Services\WebsiteAuditService::class)->fetch($url);
+            if ($res['status'] >= 200 && $res['status'] < 300) {
+                return $res['body'];
+            }
+        } catch (\Throwable) {
+            // A failed or blocked fetch cannot establish whether a backlink was lost.
         }
 
-        return $res->successful() ? $res->body() : null;
+        $this->runtimeUnavailable['link_checks'] = 'one or more candidate pages could not be verified';
+        return null;
     }
 
     private function pipelineSummary(): array

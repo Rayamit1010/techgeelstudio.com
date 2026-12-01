@@ -49,6 +49,10 @@ class EnvironmentManager
         'MAIL_ENCRYPTION',
         'MAIL_FROM_ADDRESS',
         'WHATSAPP_PHONE_ID',
+        'MAIL_IMAP_HOST',
+        'MAIL_IMAP_PORT',
+        'MAIL_IMAP_ENCRYPTION',
+        'GOOGLE_PLACE_ID',
         'RECAPTCHA_SITE_KEY',
     ];
 

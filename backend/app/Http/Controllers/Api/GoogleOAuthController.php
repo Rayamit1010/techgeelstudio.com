@@ -69,7 +69,7 @@ class GoogleOAuthController extends Controller
             'response_type' => 'code',
             'scope'         => self::OAUTH_SCOPE,
             'access_type'   => 'offline',   // required to get a refresh token
-            'prompt'        => 'consent',   // force consent screen so refresh token is always issued
+            'prompt'        => 'select_account consent',   // force consent screen so refresh token is always issued
             'state'         => $state,
         ]);
 
@@ -90,7 +90,7 @@ class GoogleOAuthController extends Controller
     public function callback(Request $request): RedirectResponse
     {
         $frontendBase = rtrim(config('app.frontend_url', env('FRONTEND_URL', 'http://localhost:3001')), '/');
-        $dashboardUrl = $frontendBase . '/dashboard/settings?tab=api-keys';
+        $dashboardUrl = $frontendBase . '/dashboard/gsc?oauth=1';
 
         // ── Handle user-declined authorization ────────────────────────────────
         if ($request->has('error')) {
@@ -139,6 +139,22 @@ class GoogleOAuthController extends Controller
                 // No refresh token returned — usually means consent was already granted and prompt=consent wasn't used
                 Log::warning('[GSC OAuth] No refresh token in response — re-auth required');
                 return redirect($dashboardUrl . '&gsc=error&reason=no_refresh_token');
+            }
+
+            $site = (string) config('services.google.gsc_site');
+            $sites = Http::withToken($accessToken)
+                ->acceptJson()
+                ->timeout(15)
+                ->get('https://www.googleapis.com/webmasters/v3/sites');
+
+            $canReadProperty = $sites->successful()
+                && collect($sites->json('siteEntry', []))->contains(
+                    fn ($entry) => ($entry['siteUrl'] ?? null) === $site
+                        && in_array($entry['permissionLevel'] ?? null, ['siteOwner', 'siteFullUser', 'siteRestrictedUser'], true),
+                );
+
+            if (! $canReadProperty) {
+                return redirect($dashboardUrl . '&gsc=error&reason=property_access');
             }
 
             // ── Persist the refresh token via EnvironmentManager ──────────────

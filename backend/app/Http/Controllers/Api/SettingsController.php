@@ -30,6 +30,9 @@ class SettingsController extends Controller
         'GROQ_API_KEY',
         'GROQ_MODEL',
         'OPENROUTER_API_KEY',
+        'LITELLM_API_KEY',
+        'LITELLM_BASE_URL',
+        'LITELLM_MODEL',
         'AI_PROVIDER',
 
         // ── Social Media ──────────────────────────────────────────────────────
@@ -48,11 +51,14 @@ class SettingsController extends Controller
         'REDDIT_USERNAME',
         'REDDIT_PASSWORD',
         'GMB_LOCATION_ID',
+        'GOOGLE_PLACES_API_KEY',
+        'GOOGLE_PLACE_ID',
 
         // ── WhatsApp ──────────────────────────────────────────────────────────
         'WHATSAPP_TOKEN',
         'WHATSAPP_PHONE_ID',
         'WHATSAPP_VERIFY_TOKEN',
+        'WHATSAPP_APP_SECRET',
 
         // ── Analytics & SEO ───────────────────────────────────────────────────
         'GOOGLE_SEARCH_CONSOLE_SITE',
@@ -76,6 +82,20 @@ class SettingsController extends Controller
         'MAIL_ENCRYPTION',
         'MAIL_FROM_ADDRESS',
         'ADMIN_EMAIL',
+        'MAIL_IMAP_HOST',
+        'MAIL_IMAP_PORT',
+        'MAIL_IMAP_USERNAME',
+        'MAIL_IMAP_PASSWORD',
+        'MAIL_IMAP_ENCRYPTION',
+
+        // Creative Studio runtime (safe to manage from the admin dashboard)
+        'CREATIVE_STUDIO_ENABLED',
+        'CREATIVE_DEFAULT_COMPANY',
+        'CREATIVE_NODE_BINARY',
+        'CREATIVE_RENDER_SCRIPT',
+        'CREATIVE_MONTHLY_BUDGET_USD',
+        'CREATIVE_RENDER_TIMEOUT_SECONDS',
+        'QUEUE_CONNECTION',
 
         // ── Payments ──────────────────────────────────────────────────────────
         'RAZORPAY_KEY_ID',
@@ -87,6 +107,9 @@ class SettingsController extends Controller
         // ── Marketing / Conversions API ───────────────────────────────────────
         'META_PIXEL_ID',
         'META_CAPI_TOKEN',
+        'META_GRAPH_URL',
+        'META_APP_ID',
+        'META_APP_SECRET',
 
         // ── Security / CAPTCHA ────────────────────────────────────────────────
         'CLOUDFLARE_TURNSTILE_SITE_KEY',
@@ -137,6 +160,31 @@ class SettingsController extends Controller
         // config:cache happened to rebuild.
         'GSC_REFRESH_TOKEN'       => 'services.google.gsc_refresh',
         'FILESYSTEM_DISK'         => 'filesystems.default',
+        'CREATIVE_STUDIO_ENABLED' => 'creative.enabled',
+        'CREATIVE_DEFAULT_COMPANY' => 'creative.default_company',
+        'CREATIVE_NODE_BINARY'    => 'creative.node_binary',
+        'CREATIVE_RENDER_SCRIPT'  => 'creative.render_script',
+        'CREATIVE_MONTHLY_BUDGET_USD' => 'creative.monthly_budget_usd',
+        'META_GRAPH_URL' => 'services.meta.graph_url',
+        'META_APP_ID' => 'services.meta.app_id',
+        'META_APP_SECRET' => 'services.meta.app_secret',
+        'CREATIVE_RENDER_TIMEOUT_SECONDS' => 'creative.render_timeout_seconds',
+        'QUEUE_CONNECTION'        => 'queue.default',
+        'FACEBOOK_PAGE_ACCESS_TOKEN' => 'services.facebook.page_token',
+        'FACEBOOK_PAGE_ID' => 'services.facebook.page_id',
+        'INSTAGRAM_ACCESS_TOKEN' => 'services.instagram.token',
+        'INSTAGRAM_BUSINESS_ID' => 'services.instagram.business_id',
+        'GOOGLE_PLACES_API_KEY' => 'services.google_places.key',
+        'GOOGLE_PLACE_ID' => 'services.google_places.place_id',
+        'WHATSAPP_TOKEN' => 'services.whatsapp.token',
+        'WHATSAPP_PHONE_ID' => 'services.whatsapp.phone_id',
+        'WHATSAPP_VERIFY_TOKEN' => 'services.whatsapp.verify_token',
+        'WHATSAPP_APP_SECRET' => 'services.whatsapp.app_secret',
+        'MAIL_IMAP_HOST' => 'mail.imap.host',
+        'MAIL_IMAP_PORT' => 'mail.imap.port',
+        'MAIL_IMAP_USERNAME' => 'mail.imap.username',
+        'MAIL_IMAP_PASSWORD' => 'mail.imap.password',
+        'MAIL_IMAP_ENCRYPTION' => 'mail.imap.encryption',
     ];
 
     /** GET /api/dashboard/settings/api-keys */

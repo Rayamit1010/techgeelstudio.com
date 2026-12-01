@@ -22,19 +22,18 @@ const PILLARS = {
       "Make an argument and back it with reasoning — not hype. Earn credibility, don't claim it.",
   },
   case_study: {
-    label: "Case Study",
+    label: "Worked Example",
     directive:
-      "Show HOW we approach a common problem, framework-style. You may name the real portfolio " +
-      "brands from the brief, but you must NEVER invent a client name, a quote, or a result number. " +
-      "If you have no real metric, describe the approach and the qualitative outcome and point to " +
-      "the portfolio (techgeekstudio.com/portfolio).",
+      "Teach a clearly labelled hypothetical example or sample workflow for one service. " +
+      "Show the steps and explain what to measure. Never name a client, imply this was paid " +
+      "client work, or claim an observed result. Label examples as illustrative.",
   },
   testimonial: {
-    label: "Client Proof",
+    label: "Buyer Decision Guide",
     directive:
-      "Social proof WITHOUT fabrication. Do NOT write a fake testimonial or invented quote. " +
-      "Instead honestly frame our proof: the real client brands we've built (from the brief), " +
-      "'references available on request', and let the work speak. Point to the portfolio.",
+      "Help an owner evaluate a service provider: scope, access, reporting and useful " +
+      "questions before buying. Do not cite client names, testimonials, portfolio claims " +
+      "or references available on request; that proof is not approved for reuse.",
   },
   bts: {
     label: "Behind the Scenes",
@@ -61,6 +60,17 @@ const ROTATION = [
   "authority", "case_study", "bts", "promo",
 ];
 
+// Visual formats rotate independently from the pillar so the feed does not
+// become a predictable sequence of identical cards.
+const CREATIVE_STYLES = [
+  "founder POV",
+  "myth vs reality",
+  "three-step teardown",
+  "illustrative workflow comparison",
+  "quick audit checklist",
+  "question-led explainer",
+];
+
 /** Day number since epoch (UTC) — stable per calendar day. */
 function dayNumber(d = new Date()) {
   return Math.floor(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) / 86400000);
@@ -72,4 +82,9 @@ function pillarForToday(date = new Date()) {
   return { key, ...PILLARS[key] };
 }
 
-module.exports = { PILLARS, ROTATION, pillarForToday, dayNumber };
+function creativeStyleForToday(date = new Date()) {
+  return CREATIVE_STYLES[dayNumber(date) % CREATIVE_STYLES.length];
+}
+
+module.exports = { PILLARS, ROTATION, CREATIVE_STYLES, pillarForToday, creativeStyleForToday, dayNumber };
+

@@ -117,7 +117,7 @@ function smartFallback(input: string): { reply: string; quickReplies: string[] }
     return { reply: "You can inspect selected live work and delivery examples in our portfolio. We are moving toward proof visitors can verify instead of inflated claims. Check it here: https://techgeekstudio.com/portfolio", quickReplies: ["View Portfolio", "SEO Process", "Case Studies", "Book a Call"] };
 
   if (/(free|audit|trial|demo|check|review|analyse)/i.test(t))
-    return { reply: "Absolutely! We offer a **free SEO audit**, **Google Ads audit**, or **website performance review** — just share your URL and we send a detailed report within 24 hours. No strings attached. What's your website?", quickReplies: ["Free SEO Audit", "Free Ads Audit", "Website Review", "Get Started"] };
+    return { reply: "Absolutely! We offer a **free SEO audit**, **Google Ads audit**, or **website performance review** — just share your URL and we send a detailed report within one business day. No strings attached. What's your website?", quickReplies: ["Free SEO Audit", "Free Ads Audit", "Website Review", "Get Started"] };
 
   if (/(whatsapp|wa\.me|message)/i.test(t))
     return { reply: "WhatsApp us directly at **+91 93542 23369** 💬 Our team responds within 1 business day during business hours (10am–7pm IST).", quickReplies: ["Open WhatsApp", "Leave My Number", "Email Instead"] };
@@ -242,7 +242,7 @@ function fmtContent(s: string): string {
 }
 
 // ─── Component ────────────────────────────────────────────────────────────────
-const HIDDEN_ON = ["/dashboard", "/login", "/forgot-password", "/reset-password"];
+const HIDDEN_ON = ["/dashboard", "/portal", "/embed", "/login", "/forgot-password", "/reset-password"];
 
 export default function ChatWidget() {
   const pathname = usePathname();
@@ -393,7 +393,7 @@ export default function ChatWidget() {
         setFormShown(true);
         setTimeout(() => {
           dispatch({ type: "ADD", msg: mkMsg("bot",
-            "Happy to put real numbers to that. Where should I send it? I'll come back within 24 hours — no cost, no obligation.",
+            "Happy to put real numbers to that. Where should I send it? I'll come back within one business day — no cost, no obligation.",
             { form: true },
           )});
         }, 700);
@@ -456,7 +456,7 @@ export default function ChatWidget() {
       setFormDone(true);
       trackChatbotLead(qualified);
       dispatch({ type: "ADD", msg: mkMsg("bot",
-        `Got it, ${name.split(" ")[0]} — I'll come back to you within 24 hours. Anything else you want to know meanwhile?`,
+        `Got it, ${name.split(" ")[0]} — I'll come back to you within one business day. Anything else you want to know meanwhile?`,
         { quickReplies: ["What do you charge?", "How long does SEO take?", "See your work"] },
       )});
     } catch {
@@ -502,7 +502,7 @@ export default function ChatWidget() {
       trackChatbotLead();
 
       dispatch({ type: "ADD", msg: mkMsg("bot",
-        `🎉 Thanks, **${final.name}**! We've got your details and someone from our team will reach out within 2 hours. You can also WhatsApp us at +91 93542 23369 for a faster response!`,
+        `🎉 Thanks, **${final.name}**! We've got your details and someone from our team will reach out within one business day. You can also WhatsApp us at +91 93542 23369 for a faster response!`,
         { quickReplies: ["WhatsApp Now", "View Our Services", "See Case Studies"] }
       )});
     } catch (err) {
@@ -818,7 +818,7 @@ export default function ChatWidget() {
         @keyframes badge-pop{from{transform:scale(0)}to{transform:scale(1)}}
 
         /* ─── Panel ──────────────────────────────────────────────────────── */
-        .chat-panel{position:fixed;bottom:96px;right:24px;z-index:9997;width:420px;max-height:610px;background:rgba(7,7,18,.97);border:1px solid rgba(37,99,235,.12);border-radius:24px;display:flex;flex-direction:column;box-shadow:0 24px 80px rgba(0,0,0,.7),0 0 0 1px rgba(15, 23, 42, .04),inset 0 1px 0 rgba(15, 23, 42, .06);backdrop-filter:blur(24px);animation:chat-slide-up .35s cubic-bezier(.34,1.56,.64,1);overflow:hidden;}
+        .chat-panel{position:fixed;bottom:96px;right:24px;z-index:9997;width:420px;max-height:min(610px, calc(100dvh - 112px));background:rgba(7,7,18,.97);border:1px solid rgba(37,99,235,.12);border-radius:24px;display:flex;flex-direction:column;box-shadow:0 24px 80px rgba(0,0,0,.7),0 0 0 1px rgba(15, 23, 42, .04),inset 0 1px 0 rgba(15, 23, 42, .06);backdrop-filter:blur(24px);animation:chat-slide-up .35s cubic-bezier(.34,1.56,.64,1);overflow:hidden;}
         @keyframes chat-slide-up{from{opacity:0;transform:translateY(20px) scale(.95)}to{opacity:1;transform:none}}
 
         /* ─── Header ─────────────────────────────────────────────────────── */
@@ -856,7 +856,7 @@ export default function ChatWidget() {
         .banner-x{background:transparent;border:none;cursor:pointer;color:inherit;font-size:.8rem;margin-left:auto;flex-shrink:0;}
 
         /* ─── Messages ───────────────────────────────────────────────────── */
-        .chat-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;}
+        .chat-msgs{flex:1;min-height:0;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;}
         .chat-msgs::-webkit-scrollbar{width:3px;}
         .chat-msgs::-webkit-scrollbar-thumb{background:rgba(67,56,202,.25);border-radius:3px;}
         .msg{display:flex;gap:8px;align-items:flex-end;animation:msg-in .25s cubic-bezier(.4,0,.2,1) both;}
@@ -886,7 +886,7 @@ export default function ChatWidget() {
 
         /* ─── Quick replies ───────────────────────────────────────────────── */
         .qrs{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 4px;}
-        .qr{padding:6px 13px;border-radius:100px;font-size:.73rem;cursor:pointer;background:rgba(37,99,235,.05);color:rgba(37,99,235,.9);border:1px solid rgba(37,99,235,.2);transition:all .2s;white-space:nowrap;}
+        .qr{max-width:100%;padding:6px 13px;border-radius:100px;font-size:.73rem;cursor:pointer;background:rgba(37,99,235,.05);color:rgba(37,99,235,.9);border:1px solid rgba(37,99,235,.2);transition:all .2s;white-space:normal;overflow-wrap:anywhere;}
         .qr:hover:not(:disabled){background:rgba(37,99,235,.12);border-color:rgba(37,99,235,.5);transform:translateY(-1px);}
         .qr:disabled{opacity:.45;cursor:not-allowed;}
 
@@ -914,15 +914,15 @@ export default function ChatWidget() {
         /* ─── Mobile — must sit ABOVE the 64px MobileBottomNav ─────────── */
         @media(max-width:960px){
           /* chat-toggle: 64px nav + 12px gap = 76px from bottom */
-          .chat-toggle{right:14px;bottom:80px;width:52px;height:52px;}
+          .chat-toggle{right:14px;bottom:calc(80px + env(safe-area-inset-bottom, 0px));width:52px;height:52px;}
           /* wa-float: above toggle (52px) + 8px gap = 140px */
-          .wa-float{bottom:144px;right:14px;max-width:44px;}
+          .wa-float{bottom:calc(144px + env(safe-area-inset-bottom, 0px));right:14px;max-width:44px;}
           .wa-label{display:none;}
           /* chat panel: above toggle + gap */
-          .chat-panel{width:calc(100vw - 16px);right:8px;bottom:144px;border-radius:18px;max-height:calc(100dvh - 180px);}
+          .chat-panel{width:calc(100vw - 16px);right:8px;bottom:calc(144px + env(safe-area-inset-bottom, 0px));border-radius:18px;max-height:calc(100dvh - 160px - env(safe-area-inset-bottom, 0px));}
         }
         @media(max-width:480px){
-          .chat-panel{width:calc(100vw - 16px);right:8px;bottom:144px;border-radius:16px;max-height:calc(100dvh - 180px);}
+          .chat-panel{width:calc(100vw - 16px);right:8px;bottom:calc(144px + env(safe-area-inset-bottom, 0px));border-radius:16px;max-height:calc(100dvh - 160px - env(safe-area-inset-bottom, 0px));}
         }
       `}</style>
     </>

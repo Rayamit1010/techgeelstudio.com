@@ -96,6 +96,18 @@ class AiProviderServiceTest extends TestCase
         $this->assertSame(1, AiUsage::where('provider', 'cache')->count());
     }
 
+    public function test_invalid_utf8_in_prompt_does_not_break_cache_key_generation(): void
+    {
+        config(['services.ai.provider' => 'groq', 'ai.cache_ttl.invalid_utf8_agent' => 60]);
+        Http::fake(['api.groq.com/*' => Http::response(self::GROQ_OK)]);
+        AiProviderService::attributeTo('invalid_utf8_agent');
+
+        $reply = (new AiProviderService())->chat("broken byte \xB5", '', [], 100);
+
+        $this->assertSame('hello', $reply);
+        Http::assertSentCount(1);
+    }
+
     public function test_an_agent_over_its_daily_call_cap_is_refused(): void
     {
         config(['services.ai.provider' => 'groq', 'ai.budget.per_agent_daily_calls' => 1, 'ai.budget.per_agent_daily_usd' => 0]);

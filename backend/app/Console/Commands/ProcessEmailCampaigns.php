@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Models\EmailCampaign;
 use App\Models\Lead;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 
@@ -34,6 +35,14 @@ class ProcessEmailCampaigns extends Command
             $batchSize = 20;
         }
 
+        // Promote due scheduled campaigns before selecting work. Without this
+        // transition, a campaign created with a schedule would remain
+        // "scheduled" forever because the processor only handles queued work.
+        EmailCampaign::where('status', 'scheduled')
+            ->whereNotNull('scheduled_at')
+            ->where('scheduled_at', '<=', now())
+            ->update(['status' => 'queued']);
+
         // Pick up all queued campaigns (could be multiple)
         $campaigns = EmailCampaign::where('status', 'queued')->get();
 
@@ -50,9 +59,28 @@ class ProcessEmailCampaigns extends Command
 
     private function processBatch(EmailCampaign $campaign, int $batchSize): void
     {
+        // Cron overlap is possible on shared hosting. A campaign-level lock
+        // prevents two ticks from selecting the same offset and sending the
+        // same recipient twice.
+        $lock = Cache::lock("email-campaign:{$campaign->id}", 300);
+
+        if (! $lock->get()) {
+            $this->warn("[EmailCampaigns] Campaign #{$campaign->id} is already being processed.");
+            return;
+        }
+
+        try {
+            $this->processBatchLocked($campaign, $batchSize);
+        } finally {
+            optional($lock)->release();
+        }
+    }
+
+    private function processBatchLocked(EmailCampaign $campaign, int $batchSize): void
+    {
         // Build the same segment query used when dispatching.
         // Unsubscribed leads are never contacted (compliance).
-        $q = Lead::whereNotNull('email')->whereNull('unsubscribed_at')->orderBy('id');
+        $q = Lead::prospects()->whereNotNull('email')->whereNull('unsubscribed_at')->orderBy('id');
 
         switch ($campaign->segment) {
             case 'chatbot':
@@ -145,3 +173,4 @@ class ProcessEmailCampaigns extends Command
         }
     }
 }
+

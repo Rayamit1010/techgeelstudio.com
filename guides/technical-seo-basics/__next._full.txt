@@ -1,0 +1,398 @@
+1:"$Sreact.fragment"
+f:"/_next/static/chunks/27e2u1-8g6zqk.js"
+10:"/_next/static/chunks/2b_pyui685_v_.js"
+11:"/_next/static/chunks/1cd5iye1yir9o.js"
+12:I[68027,["$f","$10","$11"],"default",1]
+:HL["/_next/static/chunks/30sz5mu6j0eq_.css","style"]
+:HL["/_next/static/media/Inter-s.p.0gsaq8ukbf34m.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/JetBrainsMono-s.p.2rmhnsrc80fag.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSans-s.p.1nsast9qgxif8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSansItalic-s.p.3ay2isny9j-bi.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/Syne-s.p.0q5yk5_7q8isg.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2:Ta03,{"@context":"https://schema.org","@graph":[{"@type":["Organization","LocalBusiness","ProfessionalService"],"@id":"https://techgeekstudio.com/#organization","name":"TechGeekStudio","url":"https://techgeekstudio.com","logo":{"@type":"ImageObject","url":"https://techgeekstudio.com/favicon-192x192.png","width":192,"height":192},"image":"https://techgeekstudio.com/og/home.png","description":"Delhi-based digital marketing agency specialising in SEO, Google Ads, social media, conversion-focused websites and AI automation for businesses in India, the US, the UK, the Middle East and Australia.","telephone":"+919354223369","email":"hello@techgeekstudio.com","address":{"@type":"PostalAddress","streetAddress":"E-23, Harijan Basti","addressLocality":"Delhi","addressRegion":"Delhi","postalCode":"110096","addressCountry":"IN"},"geo":{"@type":"GeoCoordinates","latitude":28.6063,"longitude":77.3152},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"19:00"}],"priceRange":"₹₹","currenciesAccepted":"INR","paymentAccepted":"Cash, Credit Card, UPI, Bank Transfer","areaServed":["India","United States","United Kingdom","United Arab Emirates","Saudi Arabia","Australia"],"knowsAbout":["Search engine optimization","Local SEO","Google Ads","Pay-per-click advertising","Social media marketing","Content marketing","Email marketing","WhatsApp marketing","Conversion rate optimization","Lead generation","Web design","Shopify development","AI automation","AI agents","CRM development","Mobile app development"],"serviceType":["SEO Services","PPC Advertising","Social Media Marketing","Web Design","AI Automation","Content Marketing","Graphic Design","Mobile App Development","CRM Development"],"founder":{"@type":"Person","name":"Amit Ray","jobTitle":"Founder & CEO"},"sameAs":["https://www.linkedin.com/company/techgeekstudio","https://www.instagram.com/techgeekstudio","https://twitter.com/techgeekstudio","https://www.facebook.com/profile.php?id=61591901880669","https://in.pinterest.com/techgeekstudio/"]},{"@type":"WebSite","@id":"https://techgeekstudio.com/#website","url":"https://techgeekstudio.com","name":"TechGeekStudio","description":"India's AI-Powered Digital Marketing Agency","publisher":{"@id":"https://techgeekstudio.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://techgeekstudio.com/blog?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}9:X
+c:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$Ld","p":false,"v":null}}]]
+a:[["children",{"s":{"n":"slug","t":"d","k":"technical-seo-basics","s":["ai-search-visibility"]},"h":66048,"d":{"r":"$Lb","p":false,"v":"$9"},"c":"$Qc"}]]
+7:[["children",{"s":"guides","h":131584,"d":{"r":"$L8","p":false,"v":"$9"},"c":"$Qa"}]]
+0:{"P":null,"c":["","guides","technical-seo-basics",""],"q":"","i":false,"t":{"t":{"s":"","h":131600,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/27e2u1-8g6zqk.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/2b_pyui685_v_.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/1cd5iye1yir9o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"kIn5da_variable p5xfBG_variable _6jmlyq_variable SUfubq_variable","children":[["$","head",null,{"children":[["$","meta",null,{"name":"theme-color","content":"#F8F9FA"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"children":[["$","a",null,{"href":"#main-content","className":"skip-nav","children":"Skip to main content"}],"$L3","$L4","$L5","$L6"]}]]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":"$Le","p":false,"v":null}},"m":"$undefined","G":["$12",["$L13"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"mifCgTJLuS64tUfUnybv5"}
+14:I[83642,["$f","$10","$11"],"AuthProvider"]
+15:I[65898,["$f","$10","$11"],"default"]
+16:I[57201,["$f","$10","$11"],"default"]
+17:I[14434,["$f","$10","$11"],"default"]
+18:I[7988,["$f","$10","$11"],"default"]
+19:I[39756,["$f","$10","$11"],"default"]
+1a:"/_next/static/chunks/06wsb2315vvly.js"
+1b:I[98168,["$f","$10","$11","$1a"],"default"]
+1c:I[37457,["$f","$10","$11"],"default"]
+28:I[79520,["$f","$10","$11"],""]
+2a:I[97367,["$f","$10","$11"],"OutletBoundary"]
+2b:"$Sreact.suspense"
+2d:"ViewportBoundary"
+2e:I[97367,["$f","$10","$11"],"$2d"]
+30:"MetadataBoundary"
+31:I[97367,["$f","$10","$11"],"$30"]
+1d:T2126,
+        @keyframes floatUp {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-18px); }
+        }
+        @keyframes glowPulse {
+          0%, 100% { text-shadow: 0 0 20px #2563EB, 0 0 40px #2563EB, 0 0 80px #2563EB33; }
+          50% { text-shadow: 0 0 40px #4338CA, 0 0 80px #4338CA, 0 0 120px #4338CA55; }
+        }
+        @keyframes scanLine {
+          0% { top: -2px; }
+          100% { top: 100%; }
+        }
+        @keyframes fadeInUp {
+          from { opacity: 0; transform: translateY(30px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes borderGlow {
+          0%, 100% { border-color: #2563EB44; box-shadow: 0 0 12px #2563EB22; }
+          50% { border-color: #4338CA66; box-shadow: 0 0 20px #4338CA33; }
+        }
+        @keyframes spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+        @keyframes counterSpin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(-360deg); }
+        }
+        @keyframes particleFloat {
+          0% { opacity: 0; transform: translateY(0) scale(0); }
+          20% { opacity: 1; transform: translateY(-20px) scale(1); }
+          80% { opacity: 1; }
+          100% { opacity: 0; transform: translateY(-80px) scale(0.5); }
+        }
+
+        .not-found-wrap {
+          min-height: 100vh;
+          background: #F8F9FA;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding: 2rem 1.5rem;
+          position: relative;
+          overflow: hidden;
+          font-family: system-ui, -apple-system, sans-serif;
+        }
+        .not-found-wrap::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background:
+            radial-gradient(ellipse 60% 40% at 30% 20%, #4338CA18 0%, transparent 60%),
+            radial-gradient(ellipse 50% 35% at 75% 75%, #7C3AED14 0%, transparent 55%),
+            radial-gradient(ellipse 40% 30% at 60% 10%, #2563EB10 0%, transparent 50%);
+          pointer-events: none;
+        }
+        .grid-bg {
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(#2563EB08 1px, transparent 1px),
+            linear-gradient(90deg, #2563EB08 1px, transparent 1px);
+          background-size: 60px 60px;
+          pointer-events: none;
+        }
+        .four-o-four {
+          font-size: clamp(7rem, 22vw, 16rem);
+          font-weight: 700;
+          line-height: 1;
+          letter-spacing: -0.04em;
+          color: transparent;
+          -webkit-text-stroke: 2px #2563EB;
+          animation: floatUp 4s ease-in-out infinite, glowPulse 3s ease-in-out infinite;
+          position: relative;
+          user-select: none;
+        }
+        .four-o-four::after {
+          content: '404';
+          position: absolute;
+          inset: 0;
+          color: #2563EB;
+          opacity: 0.05;
+          filter: blur(12px);
+          transform: scale(1.02);
+        }
+        .scanner-box {
+          position: relative;
+          display: inline-block;
+          overflow: hidden;
+        }
+        .scan-line {
+          position: absolute;
+          left: 0;
+          right: 0;
+          height: 2px;
+          background: linear-gradient(90deg, transparent, #2563EB, transparent);
+          animation: scanLine 2.5s linear infinite;
+          pointer-events: none;
+        }
+        .orbit-ring {
+          position: absolute;
+          border-radius: 50%;
+          border: 1px solid #4338CA33;
+          pointer-events: none;
+        }
+        .orbit-ring-1 {
+          width: 400px; height: 400px;
+          top: 50%; left: 50%;
+          margin-top: -200px; margin-left: -200px;
+          animation: spin 20s linear infinite;
+        }
+        .orbit-ring-2 {
+          width: 600px; height: 600px;
+          top: 50%; left: 50%;
+          margin-top: -300px; margin-left: -300px;
+          border-color: #7C3AED18;
+          animation: counterSpin 30s linear infinite;
+        }
+        .orbit-dot {
+          position: absolute;
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          top: -3px;
+          left: 50%;
+          margin-left: -3px;
+          box-shadow: 0 0 8px #2563EB;
+        }
+        .content-block {
+          text-align: center;
+          z-index: 10;
+          animation: fadeInUp 0.7s ease-out both;
+        }
+        .badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: #2563EB15;
+          border: 1px solid #2563EB40;
+          border-radius: 50px;
+          padding: 6px 16px;
+          font-size: 0.78rem;
+          color: #2563EB;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          margin-bottom: 1.5rem;
+        }
+        .badge-dot {
+          width: 6px; height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          display: inline-block;
+          box-shadow: 0 0 6px #2563EB;
+        }
+        .headline {
+          font-size: clamp(1.5rem, 4vw, 2.25rem);
+          font-weight: 700;
+          color: #fff;
+          margin: 1rem 0 0.75rem;
+          line-height: 1.2;
+          animation: fadeInUp 0.7s ease-out 0.1s both;
+        }
+        .sub {
+          color: #6b7280;
+          font-size: 1rem;
+          max-width: 480px;
+          margin: 0 auto 2.5rem;
+          line-height: 1.6;
+          animation: fadeInUp 0.7s ease-out 0.2s both;
+        }
+        .cta-row {
+          display: flex;
+          gap: 1rem;
+          justify-content: center;
+          flex-wrap: wrap;
+          margin-bottom: 3rem;
+          animation: fadeInUp 0.7s ease-out 0.3s both;
+        }
+        .btn-primary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: linear-gradient(135deg, #2563EB, #00cc7a);
+          color: #F8F9FA;
+          font-weight: 700;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          text-decoration: none;
+          transition: transform 0.2s, box-shadow 0.2s;
+          box-shadow: 0 4px 20px #2563EB44;
+        }
+        .btn-primary:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 30px #2563EB66;
+        }
+        .btn-secondary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: transparent;
+          color: #e5e7eb;
+          font-weight: 600;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          border: 1px solid #374151;
+          text-decoration: none;
+          transition: border-color 0.2s, color 0.2s, transform 0.2s;
+        }
+        .btn-secondary:hover {
+          border-color: #4338CA88;
+          color: #c084fc;
+          transform: translateY(-2px);
+        }
+        .quick-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 0.75rem;
+          max-width: 560px;
+          width: 100%;
+          margin: 0 auto;
+          animation: fadeInUp 0.7s ease-out 0.4s both;
+        }
+        @media (max-width: 480px) {
+          .quick-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        .quick-card {
+          background: #F1F5F9;
+          border: 1px solid #1f2937;
+          border-radius: 12px;
+          padding: 14px 12px;
+          text-decoration: none;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 4px;
+          transition: border-color 0.25s, transform 0.2s, background 0.25s;
+          text-align: center;
+        }
+        .quick-card:hover {
+          border-color: #2563EB55;
+          background: #2563EB08;
+          transform: translateY(-3px);
+          animation: borderGlow 2s ease-in-out infinite;
+        }
+        .quick-icon {
+          font-size: 1.4rem;
+          line-height: 1;
+          margin-bottom: 2px;
+        }
+        .quick-label {
+          font-size: 0.85rem;
+          font-weight: 600;
+          color: #e5e7eb;
+        }
+        .quick-desc {
+          font-size: 0.7rem;
+          color: #4b5563;
+        }
+        .error-code {
+          margin-top: 3rem;
+          font-family: monospace;
+          font-size: 0.72rem;
+          color: #1f2937;
+          animation: fadeInUp 0.7s ease-out 0.5s both;
+        }
+      3:["$","$L14",null,{"children":["$","$L15",null,{"children":[["$","$L16",null,{}],["$","$L17",null,{}],["$","$L18",null,{}],["$","main",null,{"id":"main-content","children":["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1b",null,{"children":["$","$L1c",null,{}]}],"templateStyles":[],"templateScripts":[["$","script","script-0",{"src":"/_next/static/chunks/06wsb2315vvly.js","async":true,"nonce":"$undefined"}]],"notFound":[[["$","style",null,{"children":"$1d"}],"$L1e"],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],"$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27"]}]}]
+4:["$","$L28",null,{"id":"ga4-gtm","strategy":"lazyOnload","src":"https://www.googletagmanager.com/gtag/js?id=G-2EWTKRB03K"}]
+5:["$","$L28",null,{"id":"ga4-config","strategy":"afterInteractive","children":"\n          window.dataLayer = window.dataLayer || [];\n          function gtag(){dataLayer.push(arguments);}\n          gtag('js', new Date());\n          gtag('config', 'G-2EWTKRB03K', { page_path: window.location.pathname });\n        "}]
+6:["","","","",["$","$L28",null,{"id":"ms-clarity","strategy":"lazyOnload","children":"\n          (function(c,l,a,r,i,t,y){\n            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};\n            t=l.createElement(r);t.async=1;t.src=\"https://www.clarity.ms/tag/\"+i;\n            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);\n          })(window, document, \"clarity\", \"script\", \"xm6bumnalq\");\n        "}]]
+8:["$","$1","c",{"children":[null,["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1c",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+b:["$","$1","c",{"children":[null,["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1c",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+d:["$","$1","c",{"children":["$L29",[["$","script","script-0",{"src":"/_next/static/chunks/1rl3_qp-kn8lx.js","async":true,"nonce":"$undefined"}]],["$","$L2a",null,{"children":["$","$2b",null,{"name":"Next.MetadataOutlet","children":"$@2c"}]}]]}]
+e:["$","$1","h",{"children":[null,["$","$L2e",null,{"children":"$L2f"}],["$","$L31",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$2b",null,{"name":"Next.Metadata","children":"$L32"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+13:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+33:"/_next/static/chunks/1rl3_qp-kn8lx.js"
+34:I[22016,["$f","$10","$11","$33"],""]
+35:I[95051,["$f","$10","$11"],"default"]
+36:I[87392,["$f","$10","$11"],"default"]
+37:I[2247,["$f","$10","$11"],"default"]
+38:I[32754,["$f","$10","$11"],"default"]
+39:I[64925,["$f","$10","$11"],"default"]
+3a:I[53202,["$f","$10","$11"],"default"]
+3b:I[89283,["$f","$10","$11"],"default"]
+3c:I[4345,["$f","$10","$11"],"default"]
+3d:I[46420,["$f","$10","$11"],"default"]
+9:C
+1e:["$","div",null,{"className":"not-found-wrap","children":[["$","div",null,{"className":"grid-bg"}],["$","div",null,{"className":"orbit-ring orbit-ring-1","children":["$","div",null,{"className":"orbit-dot"}]}],["$","div",null,{"className":"orbit-ring orbit-ring-2"}],["$","div",null,{"className":"content-block","children":[["$","div",null,{"className":"badge","children":[["$","span",null,{"className":"badge-dot"}],"Error 404"]}],["$","div",null,{"className":"scanner-box","children":[["$","div",null,{"className":"scan-line"}],["$","div",null,{"className":"four-o-four","aria-hidden":"true","children":"404"}]]}],["$","h1",null,{"className":"headline","children":["Lost in the"," ",["$","span",null,{"style":{"color":"#2563EB"},"children":"Digital Space?"}]]}],["$","p",null,{"className":"sub","children":"The page you're looking for doesn't exist or may have been moved. Let us guide you back to something useful."}],["$","div",null,{"className":"cta-row","children":[["$","$L34",null,{"href":"/","className":"btn-primary","children":"⌂ Go Home"}],["$","$L34",null,{"href":"/contact/","className":"btn-secondary","children":"✉ Contact Us"}]]}],["$","nav",null,{"aria-label":"Quick navigation","children":["$","div",null,{"className":"quick-grid","children":[["$","$L34","/",{"href":"/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⌂"}],["$","span",null,{"className":"quick-label","children":"Home"}],["$","span",null,{"className":"quick-desc","children":"Back to start"}]]}],["$","$L34","/services/",{"href":"/services/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⚡"}],["$","span",null,{"className":"quick-label","children":"Services"}],["$","span",null,{"className":"quick-desc","children":"What we do"}]]}],["$","$L34","/blog/",{"href":"/blog/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✍"}],["$","span",null,{"className":"quick-label","children":"Blog"}],["$","span",null,{"className":"quick-desc","children":"Expert insights"}]]}],["$","$L34","/portfolio/",{"href":"/portfolio/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◈"}],["$","span",null,{"className":"quick-label","children":"Portfolio"}],["$","span",null,{"className":"quick-desc","children":"Our work"}]]}],["$","$L34","/about/",{"href":"/about/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◎"}],["$","span",null,{"className":"quick-label","children":"About"}],["$","span",null,{"className":"quick-desc","children":"Our story"}]]}],["$","$L34","/contact/",{"href":"/contact/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✉"}],["$","span",null,{"className":"quick-label","children":"Contact"}],["$","span",null,{"className":"quick-desc","children":"Get in touch"}]]}]]}]}],["$","p",null,{"className":"error-code","children":"TechGeekStudio · HTTP 404 · Page not found"}]]}]]}]
+1f:["$","$L35",null,{}]
+20:["$","$L36",null,{}]
+21:["$","$L37",null,{}]
+22:["$","$L38",null,{}]
+23:["$","$L39",null,{}]
+24:["$","$L3a",null,{}]
+25:["$","$L3b",null,{}]
+26:["$","$L3c",null,{}]
+27:["$","$L3d",null,{}]
+3e:T42d,{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need to be technical to do technical SEO?","acceptedAnswer":{"@type":"Answer","text":"The basics — checking indexing, compressing images, adding schema — are approachable for most site owners, especially on modern platforms. Deeper issues (render-blocking resources, crawl budget, JavaScript SEO) are where a specialist earns their keep."}},{"@type":"Question","name":"What's the single most impactful technical fix?","acceptedAnswer":{"@type":"Answer","text":"It depends on the site, but for most businesses it's page speed (Core Web Vitals) and making sure important pages are actually indexable. A fast, crawlable site is the baseline everything else builds on."}},{"@type":"Question","name":"How do I check my site's technical health?","acceptedAnswer":{"@type":"Answer","text":"Google Search Console (indexing + Core Web Vitals) and a quick on-page audit are the fastest starting points. Our free website audit tool flags many of these issues automatically."}}]}29:[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"@id\":\"https://techgeekstudio.com/guides/technical-seo-basics#article\",\"headline\":\"Technical SEO Basics: A Beginner's Checklist\",\"description\":\"The behind-the-scenes fundamentals that let search engines crawl, understand and reward your site — explained without the jargon.\",\"datePublished\":\"2026-06-20\",\"dateModified\":\"2026-06-20\",\"author\":{\"@type\":\"Organization\",\"name\":\"TechGeekStudio\",\"url\":\"https://techgeekstudio.com\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"TechGeekStudio\",\"url\":\"https://techgeekstudio.com\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://techgeekstudio.com/og/home.png\"}},\"mainEntityOfPage\":\"https://techgeekstudio.com/guides/technical-seo-basics\",\"articleSection\":\"SEO\"}"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://techgeekstudio.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Guides\",\"item\":\"https://techgeekstudio.com/guides\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Technical SEO Basics: A Beginner's Checklist\",\"item\":\"https://techgeekstudio.com/guides/technical-seo-basics\"}]}"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$3e"}}],["$","main",null,{"className":"gd-wrap","children":[["$","nav",null,{"className":"gd-crumbs","aria-label":"Breadcrumb","children":[["$","$L34",null,{"href":"/","children":"Home"}],["$","span",null,{"children":"/"}],["$","$L34",null,{"href":"/guides","children":"Guides"}],["$","span",null,{"children":"/"}],["$","span",null,{"className":"gd-crumb-current","children":"SEO"}]]}],["$","header",null,{"className":"gd-head","children":[["$","span",null,{"className":"gd-badge","children":["SEO"," Guide"]}],["$","h1",null,{"children":"Technical SEO Basics: A Beginner's Checklist"}],["$","p",null,{"className":"gd-excerpt","children":"The behind-the-scenes fundamentals that let search engines crawl, understand and reward your site — explained without the jargon."}],["$","p",null,{"className":"gd-meta","children":[7," min read · Updated ","June 20, 2026"]}]]}],["$","div",null,{"className":"gd-layout","children":[["$","aside",null,{"className":"gd-toc","children":[["$","p",null,{"className":"gd-toc-title","children":"On this page"}],["$","ul",null,{"children":[[["$","li","crawlability",{"children":["$","a",null,{"href":"#crawlability","children":"Make sure search engines can crawl and index you"}]}],"$L3f","$L40","$L41","$L42"],"$L43"]}]]}],"$L44"]}],"$L45","$L46"]}],"$L47"]
+4c:I[93977,["$f","$10","$11","$33"],"default"]
+3f:["$","li","speed",{"children":["$","a",null,{"href":"#speed","children":"Get your Core Web Vitals in order"}]}]
+40:["$","li","mobile",{"children":["$","a",null,{"href":"#mobile","children":"Be genuinely mobile-friendly"}]}]
+41:["$","li","https-structure",{"children":["$","a",null,{"href":"#https-structure","children":"Secure, clean URLs and structure"}]}]
+42:["$","li","schema",{"children":["$","a",null,{"href":"#schema","children":"Help Google understand with structured data"}]}]
+43:["$","li",null,{"children":["$","a",null,{"href":"#faq","children":"FAQs"}]}]
+44:["$","article",null,{"className":"gd-article","children":[["$","p",null,{"className":"gd-intro","children":"You can have the best content in your market and still not rank if search engines can't crawl, render and trust your site. Technical SEO is the foundation everything else sits on. This checklist covers the essentials every site should get right."}],[["$","section","crawlability",{"id":"crawlability","className":"gd-section","children":[["$","h2",null,{"children":"Make sure search engines can crawl and index you"}],[["$","p","0",{"children":"Before you can rank, Google has to find and store your pages. Two files control this: robots.txt (what crawlers are allowed to access) and your XML sitemap (the list of pages you want indexed). Misconfigure robots.txt and you can accidentally block your whole site."}],["$","p","1",{"children":"Check that important pages aren't set to noindex, aren't blocked in robots.txt, and appear in your sitemap — which should be submitted in Google Search Console."}]],"$undefined"]}],["$","section","speed",{"id":"speed","className":"gd-section","children":[["$","h2",null,{"children":"Get your Core Web Vitals in order"}],[["$","p","0",{"children":"Page experience is a ranking factor, and slow pages lose both rankings and conversions. Google measures three Core Web Vitals — loading (LCP), interactivity (INP) and visual stability (CLS)."}],["$","p","1",{"children":"Common wins:"}]],["$","ul",null,{"className":"gd-list","children":[["$","li","0",{"children":"Compress and correctly size images (they're usually the biggest culprit)."}],["$","li","1",{"children":"Reduce and defer non-critical JavaScript."}],["$","li","2",{"children":"Reserve space for images/embeds so the layout doesn't jump."}],["$","li","3",{"children":"Use caching and a good host."}]]}]]}],["$","section","mobile",{"id":"mobile","className":"gd-section","children":[["$","h2",null,{"children":"Be genuinely mobile-friendly"}],[["$","p","0",{"children":"Google indexes the mobile version of your site first. If your mobile experience is cramped, slow, or missing content that's on desktop, your rankings suffer. Test key pages on a real phone, not just a resized browser."}]],"$undefined"]}],["$","section","https-structure",{"id":"https-structure","className":"gd-section","children":[["$","h2",null,{"children":"Secure, clean URLs and structure"}],[["$","p","0",{"children":"Serve everything over HTTPS, use readable URLs, and give your site a logical hierarchy so both users and crawlers understand how pages relate. A flat, sensible structure with strong internal linking spreads authority to the pages that matter."}]],"$undefined"]}],["$","section","schema",{"id":"schema","className":"gd-section","children":[["$","h2",null,{"children":"Help Google understand with structured data"}],[["$","p","0",{"children":"Schema.org markup (JSON-LD) tells search engines exactly what a page is — an article, a product, an FAQ, a local business. It doesn't directly boost rankings, but it unlocks rich results (stars, FAQs, prices) that lift click-through rates. Add the schema types that fit your content."}]],"$undefined"]}]],["$","section",null,{"id":"faq","className":"gd-section","children":[["$","h2",null,{"children":"Frequently asked questions"}],["$","div",null,{"className":"gd-faq","children":[["$","details","Do I need to be technical to do technical SEO?",{"className":"gd-faq-item","children":[["$","summary",null,{"children":"Do I need to be technical to do technical SEO?"}],["$","p",null,{"children":"The basics — checking indexing, compressing images, adding schema — are approachable for most site owners, especially on modern platforms. Deeper issues (render-blocking resources, crawl budget, JavaScript SEO) are where a specialist earns their keep."}]]}],["$","details","What's the single most impactful technical fix?",{"className":"gd-faq-item","children":["$L48","$L49"]}],"$L4a"]}]]}],"$L4b"]}]
+45:["$","section",null,{"className":"gd-more","children":[["$","h2",null,{"children":"Keep reading"}],["$","div",null,{"className":"gd-more-grid","children":[["$","$L34","how-to-do-keyword-research",{"href":"/guides/how-to-do-keyword-research","className":"gd-more-card","children":[["$","span",null,{"className":"gd-more-cat","children":"SEO"}],["$","span",null,{"className":"gd-more-title","children":"How to Do Keyword Research: A Step-by-Step Guide"}],["$","span",null,{"className":"gd-more-read","children":[8," min read →"]}]]}],["$","$L34","improve-website-conversion-rate",{"href":"/guides/improve-website-conversion-rate","className":"gd-more-card","children":[["$","span",null,{"className":"gd-more-cat","children":"Conversion"}],["$","span",null,{"className":"gd-more-title","children":"How to Improve Your Website's Conversion Rate"}],["$","span",null,{"className":"gd-more-read","children":[7," min read →"]}]]}]]}]]}]
+46:["$","$L4c",null,{}]
+4d:T13e1,
+        .gd-wrap { color: var(--color-text-primary); }
+        .gd-crumbs { max-width: 1080px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; font-size: 0.8rem; color: var(--color-text-muted); padding: 1.25rem 1.25rem 0; }
+        .gd-crumbs a { color: var(--color-text-secondary); text-decoration: none; }
+        .gd-crumbs a:hover { color: #2563EB; }
+        .gd-crumb-current { color: var(--color-text-primary); }
+        .gd-head { max-width: 1080px; margin: 0 auto; padding: 1.5rem 1.25rem 1rem; }
+        .gd-badge { display: inline-block; background: rgba(67,56,202,0.12); color: #4338CA; border: 1px solid rgba(67,56,202,0.3); border-radius: 100px; padding: 0.3rem 0.9rem; font-size: 0.75rem; font-weight: 700; margin-bottom: 1rem; }
+        .gd-head h1 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); line-height: 1.15; margin: 0 0 1rem; }
+        .gd-excerpt { font-size: clamp(1rem, 2vw, 1.2rem); color: var(--color-text-secondary); line-height: 1.6; max-width: 720px; margin: 0 0 0.75rem; }
+        .gd-meta { font-size: 0.82rem; color: var(--color-text-muted); margin: 0; }
+        .gd-layout { max-width: 1080px; margin: 0 auto; padding: 1.5rem 1.25rem; display: grid; grid-template-columns: 240px 1fr; gap: 2.5rem; align-items: start; }
+        @media (max-width: 860px) { .gd-layout { grid-template-columns: 1fr; gap: 1rem; } .gd-toc { position: static !important; } }
+        .gd-toc { position: sticky; top: 90px; }
+        .gd-toc-title { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-muted); font-weight: 700; margin: 0 0 0.75rem; }
+        .gd-toc ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; border-left: 2px solid var(--color-border, rgba(15, 23, 42, 0.1)); }
+        .gd-toc a { display: block; padding-left: 0.9rem; color: var(--color-text-secondary); text-decoration: none; font-size: 0.85rem; line-height: 1.4; }
+        .gd-toc a:hover { color: #2563EB; }
+        .gd-article { max-width: 720px; }
+        .gd-intro { font-size: 1.1rem; line-height: 1.8; color: var(--color-text-secondary); margin: 0 0 2rem; }
+        .gd-section { margin-bottom: 2rem; scroll-margin-top: 90px; }
+        .gd-section h2 { font-size: clamp(1.3rem, 3vw, 1.7rem); margin: 0 0 1rem; }
+        .gd-section p { font-size: 0.98rem; line-height: 1.8; color: var(--color-text-secondary); margin: 0 0 1rem; }
+        .gd-list { margin: 0 0 1rem; padding-left: 1.25rem; display: grid; gap: 0.5rem; }
+        .gd-list li { font-size: 0.95rem; line-height: 1.6; color: var(--color-text-secondary); }
+        .gd-faq { display: grid; gap: 0.75rem; }
+        .gd-faq-item { background: var(--color-bg-card, rgba(15, 23, 42, 0.03)); border: 1px solid var(--color-border, rgba(15, 23, 42, 0.08)); border-radius: 12px; padding: 0.4rem 1.1rem; }
+        .gd-faq-item summary { cursor: pointer; font-weight: 600; padding: 0.7rem 0; font-size: 0.95rem; list-style: none; }
+        .gd-faq-item summary::-webkit-details-marker { display: none; }
+        .gd-faq-item summary::after { content: "+"; float: right; color: #2563EB; font-weight: 800; }
+        .gd-faq-item[open] summary::after { content: "−"; }
+        .gd-faq-item p { font-size: 0.9rem; line-height: 1.7; color: var(--color-text-secondary); margin: 0 0 0.8rem; }
+        .gd-related { margin-top: 2.5rem; background: linear-gradient(135deg, rgba(67,56,202,0.1), rgba(37,99,235,0.06)); border: 1px solid rgba(67,56,202,0.25); border-radius: 16px; padding: 1.5rem; }
+        .gd-related h2 { font-size: 1.2rem; margin: 0 0 0.5rem; }
+        .gd-related p { font-size: 0.9rem; color: var(--color-text-secondary); margin: 0 0 1rem; }
+        .gd-related-links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+        .gd-related-link { background: rgba(15, 23, 42, 0.05); border: 1px solid var(--color-border, rgba(15, 23, 42, 0.12)); border-radius: 8px; padding: 0.6rem 1rem; font-size: 0.85rem; font-weight: 600; color: var(--color-text-primary); text-decoration: none; }
+        .gd-related-link:hover { border-color: #2563EB; color: #2563EB; }
+        .gd-more { max-width: 1080px; margin: 3rem auto 0; padding: 0 1.25rem; }
+        .gd-more h2 { font-size: 1.4rem; margin: 0 0 1.25rem; }
+        .gd-more-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+        .gd-more-card { display: flex; flex-direction: column; gap: 0.5rem; background: var(--color-bg-card, rgba(15, 23, 42, 0.03)); border: 1px solid var(--color-border, rgba(15, 23, 42, 0.08)); border-radius: 14px; padding: 1.25rem; text-decoration: none; transition: border-color 0.2s, transform 0.2s; }
+        .gd-more-card:hover { border-color: #2563EB; transform: translateY(-3px); }
+        .gd-more-cat { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: #4338CA; font-weight: 700; }
+        .gd-more-title { font-size: 1rem; font-weight: 700; color: var(--color-text-primary); line-height: 1.4; }
+        .gd-more-read { font-size: 0.8rem; color: #2563EB; font-weight: 600; }
+      4e:I[27201,["$f","$10","$11"],"IconMark"]
+47:["$","style",null,{"children":"$4d"}]
+48:["$","summary",null,{"children":"What's the single most impactful technical fix?"}]
+49:["$","p",null,{"children":"It depends on the site, but for most businesses it's page speed (Core Web Vitals) and making sure important pages are actually indexable. A fast, crawlable site is the baseline everything else builds on."}]
+4a:["$","details","How do I check my site's technical health?",{"className":"gd-faq-item","children":[["$","summary",null,{"children":"How do I check my site's technical health?"}],["$","p",null,{"children":"Google Search Console (indexing + Core Web Vitals) and a quick on-page audit are the fastest starting points. Our free website audit tool flags many of these issues automatically."}]]}]
+4b:["$","section",null,{"className":"gd-related","children":[["$","h2",null,{"children":"Put this into action"}],["$","p",null,{"children":"Ready to act on this? These can help:"}],["$","div",null,{"className":"gd-related-links","children":[["$","$L34","/services/seo",{"href":"/services/seo","className":"gd-related-link","children":["SEO Services"," →"]}],["$","$L34","/free-website-audit",{"href":"/free-website-audit","className":"gd-related-link","children":["Free Website Audit Tool"," →"]}],["$","$L34","/free-seo-checklist",{"href":"/free-seo-checklist","className":"gd-related-link","children":["Free SEO Checklist"," →"]}]]}]]}]
+2f:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+2c:null
+32:[["$","title","0",{"children":"Technical SEO Basics: A Beginner's Checklist | TechGeekStudio"}],["$","meta","1",{"name":"description","content":"The behind-the-scenes fundamentals that let search engines crawl, understand and reward your site — explained without the jargon."}],["$","meta","2",{"name":"author","content":"TechGeekStudio"}],["$","meta","3",{"name":"creator","content":"TechGeekStudio"}],["$","meta","4",{"name":"robots","content":"index, follow"}],["$","meta","5",{"name":"googlebot","content":"index, follow"}],["$","link","6",{"rel":"canonical","href":"https://techgeekstudio.com/guides/technical-seo-basics/"}],["$","meta","7",{"property":"og:title","content":"Technical SEO Basics: A Beginner's Checklist | TechGeekStudio"}],["$","meta","8",{"property":"og:description","content":"The behind-the-scenes fundamentals that let search engines crawl, understand and reward your site — explained without the jargon."}],["$","meta","9",{"property":"og:url","content":"https://techgeekstudio.com/guides/technical-seo-basics/"}],["$","meta","10",{"property":"og:image","content":"https://techgeekstudio.com/og/blog.png"}],["$","meta","11",{"property":"og:image:width","content":"1200"}],["$","meta","12",{"property":"og:image:height","content":"630"}],["$","meta","13",{"property":"og:image:alt","content":"Technical SEO Basics: A Beginner's Checklist"}],["$","meta","14",{"property":"og:type","content":"article"}],["$","meta","15",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","16",{"name":"twitter:title","content":"Technical SEO Basics: A Beginner's Checklist | TechGeekStudio"}],["$","meta","17",{"name":"twitter:description","content":"The behind-the-scenes fundamentals that let search engines crawl, understand and reward your site — explained without the jargon."}],["$","meta","18",{"name":"twitter:image","content":"https://techgeekstudio.com/og/blog.png"}],["$","link","19",{"rel":"icon","href":"/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","link","20",{"rel":"icon","href":"/favicon.svg","type":"image/svg+xml"}],["$","link","21",{"rel":"icon","href":"/favicon-32x32.png","type":"image/png","sizes":"32x32"}],["$","link","22",{"rel":"icon","href":"/favicon-16x16.png","type":"image/png","sizes":"16x16"}],["$","link","23",{"rel":"icon","href":"/favicon.ico","type":"image/x-icon"}],["$","link","24",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png","sizes":"180x180"}],["$","link","25",{"rel":"icon","href":"/favicon-192x192.png","sizes":"192x192"}],["$","$L4e","26",{}]]

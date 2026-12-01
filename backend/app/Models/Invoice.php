@@ -36,7 +36,7 @@ class Invoice extends Model
     }
 
     protected $fillable = [
-        'invoice_number', 'lead_id', 'client_name', 'client_email',
+        'invoice_number', 'lead_id', 'client_id', 'client_name', 'client_email',
         'client_phone', 'client_company', 'items', 'subtotal',
         'tax_percent', 'tax_amount', 'discount', 'total', 'currency',
         'status', 'payment_link', 'payment_method', 'notes',
@@ -58,6 +58,11 @@ class Invoice extends Model
     public function lead()
     {
         return $this->belongsTo(Lead::class);
+    }
+
+    public function client()
+    {
+        return $this->belongsTo(Client::class);
     }
 
     /**

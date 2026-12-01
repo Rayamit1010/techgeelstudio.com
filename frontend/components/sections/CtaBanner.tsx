@@ -18,8 +18,9 @@ export default function CtaBanner({ serviceSlug }: { serviceSlug?: string | null
 
   useGSAPWithRef(
     () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       gsap.from(".cta-copy", {
-        opacity: 0, x: -40, duration: 0.7,
+        opacity: 0, y: 16, duration: 0.7,
         ease: "power3.out",
         scrollTrigger: {
           trigger: sectionRef.current!,
@@ -28,7 +29,7 @@ export default function CtaBanner({ serviceSlug }: { serviceSlug?: string | null
         },
       });
       gsap.from(".cta-form-wrap", {
-        opacity: 0, x: 40, duration: 0.7,
+        opacity: 0, y: 16, duration: 0.7,
         delay: 0.15, ease: "power3.out",
         scrollTrigger: {
           trigger: sectionRef.current!,
@@ -177,7 +178,7 @@ export default function CtaBanner({ serviceSlug }: { serviceSlug?: string | null
           <ul className="cta-trust-list">
             {[
               "No long-term contracts",
-              "48-hour onboarding",
+              "Onboarding schedule agreed with you",
               "Clear roadmap before any proposal",
               "Dedicated account manager",
             ].map((item) => (
@@ -218,7 +219,7 @@ export default function CtaBanner({ serviceSlug }: { serviceSlug?: string | null
             <div className="cta-success">
               <div className="cta-success__icon">🎉</div>
               <h3>You&apos;re on the list!</h3>
-              <p>Our team will reach out within 24 hours with your custom growth roadmap.</p>
+              <p>Our team will reach out within one business day to discuss your goals and next steps.</p>
             </div>
           ) : (
             <form className="cta-form" onSubmit={handleSubmit} noValidate>
@@ -353,7 +354,7 @@ export default function CtaBanner({ serviceSlug }: { serviceSlug?: string | null
         .cta-inner {
           position: relative; z-index: 1;
           display: grid;
-          grid-template-columns: 1fr 1fr;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
           gap: 5rem;
           align-items: center;
         }
@@ -365,7 +366,7 @@ export default function CtaBanner({ serviceSlug }: { serviceSlug?: string | null
           padding: 0.4rem 1.25rem;
           background: rgba(37,99,235,0.08); border: 1px solid rgba(37,99,235,0.25);
           border-radius: 100px; font-size: 0.8rem; color: #2563EB; font-weight: 500;
-          width: fit-content;
+          width: fit-content; max-width: 100%; overflow-wrap: anywhere;
         }
         .cta-headline {
           font-size: clamp(2rem, 3.5vw, 3.2rem);
@@ -477,7 +478,7 @@ export default function CtaBanner({ serviceSlug }: { serviceSlug?: string | null
         .cta-success p { font-size: 0.9rem; color: var(--color-text-secondary); max-width: 280px; line-height: 1.65; }
 
         @media(max-width: 900px) {
-          .cta-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+          .cta-inner { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
           .cta-headline { font-size: clamp(1.8rem, 5vw, 2.6rem); }
         }
         @media(max-width: 600px) {

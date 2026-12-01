@@ -1,10 +1,17 @@
-# Social Autopilot — daily FB + Instagram posts
+# Social Autopilot
 
-Every day at **11:00 AM IST** a GitHub Action:
+The proposed multi-platform editorial upgrade, activation settings and offline
+preview workflow are documented in [ENHANCEMENTS.md](ENHANCEMENTS.md).
+
+
+Every day at **11:00 AM IST** the social autopilot runs from Hostinger cron,
+with the GitHub Action as a guarded recovery fallback:
 
 1. Picks a **trending digital-marketing topic** (AI-generated, grounded in real
    Google-Trends-India signals; falls back to a curated bank if the AI key is absent).
-2. Renders an on-brand **1080×1080 creative** (`sharp` + SVG — no browser).
+2. Renders an on-brand **1080×1080 carousel** plus a native **1080×1920 Reel**
+   (`sharp` + SVG — no browser). Reels use a hook scene, three value beats,
+   and a CTA scene instead of padding square cards into a vertical canvas.
 3. Uploads it to `techgeekstudio.com/social/` via SFTP (so it's a public URL).
 4. Publishes to the **Facebook Page** and the **linked Instagram Business account**
    via the Graph API.
@@ -50,6 +57,11 @@ Optional **Variables** (not secrets): `FB_PAGE_NAME` (default `techgeekstudio`),
 `REMOTE_SOCIAL_DIR` (default `/home/u604181275/domains/techgeekstudio.com/public_html/social`),
 `OPENROUTER_MODEL` (default `openai/gpt-4o-mini`).
 
+For an original or licensed Reel soundtrack, set `REEL_AUDIO_PATH` to a local
+audio file available to the Hostinger cron. If it is unset, the encoder adds a
+quiet, original synthesized ambient pulse as the sound bed, avoiding copyright
+risk while keeping the Reel audio-enabled.
+
 ---
 
 ## Test it before trusting it
@@ -68,8 +80,10 @@ DRY_RUN=1 FB_TOKEN=… node index.js                  # full dry run
 ```
 
 ## Change the time
-Edit the cron in [`.github/workflows/daily-social.yml`](../.github/workflows/daily-social.yml).
-`30 5 * * *` = 05:30 UTC = 11:00 IST. GitHub cron is always UTC.
+Change the Hostinger hPanel cron and the fallback schedule in
+[`.github/workflows/daily-social.yml`](../.github/workflows/daily-social.yml)
+together. The fallback uses `30 5 * * *` (05:30 UTC = 11:00 IST); GitHub cron
+is always UTC. `postedToday()` prevents the two triggers from double-posting.
 
 ## Add Threads (optional — reuses the whole pipeline)
 Threads has its own API host + token (`graph.threads.net`; scopes `threads_basic`,
@@ -100,7 +114,9 @@ token exists, so do one manual `workflow_dispatch` run to confirm on activation.
 ## Files
 - `topics.js` — trending-topic selection (Trends RSS + AI + fallback bank)
 - `render.js` — pro creative generator (embedded Poppins in `fonts/`, JPEG out)
+- `video.js` — native 9:16 Reel encoder with optional audio and mobile-safe H.264/AAC output
 - `publish.js` — Facebook + Instagram Graph API + image hosting
 - `upload_image.py` — SFTP upload via paramiko (Node's ssh2 client hangs on
   Hostinger's SSH; the CI workflow `pip install`s paramiko automatically)
 - `index.js` — daily orchestrator
+

@@ -164,7 +164,9 @@ class SearchConsoleService
             );
 
             if (! $resp->successful()) {
-                $this->lastError = 'http ' . $resp->status() . ': ' . mb_substr($resp->body(), 0, 200);
+                $this->lastError = $resp->status() === 403
+                    ? 'HTTP 403. Check that the connected Google account can read the configured Search Console property.'
+                    : 'Search Console request failed with HTTP ' . $resp->status() . '.';
 
                 return null;
             }

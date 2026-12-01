@@ -3,6 +3,7 @@ namespace App\Services;
 
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use App\Models\Lead;
 
 class WhatsappService
 {
@@ -25,11 +26,30 @@ class WhatsappService
         return !empty($this->token) && !empty($this->phoneId);
     }
 
-    public function sendText(string $to, string $message): bool
+    public function sendText(string $to, string $message, ?Lead $lead = null, ?string $step = null): bool
     {
+        $phone = $this->normalizePhone($to);
+        if ($lead && (! $lead->canReceiveFollowUp() || $this->normalizePhone((string) $lead->phone) !== $phone)) {
+            return false;
+        }
+
+        // Respect WhatsApp opt-outs across every agent, not just the inbound
+        // webhook. This is the final safety gate before an outbound request.
+        $optedOut = $phone !== '' && Lead::where('source_type', 'whatsapp')
+            ->where('phone', $phone)
+            ->get(['notes'])
+            ->contains(fn (Lead $lead): bool => str_contains((string) $lead->notes, '[wa-opted-out'));
+
+        if ($optedOut) {
+            Log::info('[WhatsApp] Outbound suppressed for opted-out contact', [
+                'phone' => substr($phone, -4),
+            ]);
+            return false;
+        }
+
         // Returns false because nothing was sent; callers that only mark a lead
         // as messaged on success will draft it again, and identical drafts fold.
-        if ($this->holdForApproval($to, $message)) {
+        if ($this->holdForApproval($to, $message, $lead, $step)) {
             return false;
         }
 
@@ -39,6 +59,8 @@ class WhatsappService
         }
 
         try {
+            // A POST timeout may follow provider acceptance. Without a provider
+            // idempotency key, retrying here can deliver the same text twice.
             $res = Http::timeout(10)
                 ->withToken($this->token)
                 ->post(self::API . "/{$this->phoneId}/messages", [
@@ -98,6 +120,16 @@ class WhatsappService
         }
     }
 
+    public function isOptOut(string $message): bool
+    {
+        return preg_match('/\b(stop|unsubscribe|opt.?out|remove me|do not message|不要|रोकें)\b/i', $message) === 1;
+    }
+
+    public function normalizePhoneNumber(string $phone): string
+    {
+        return $this->normalizePhone($phone);
+    }
+
     /**
      * Hold a level-B agent's message to someone outside the business.
      *
@@ -107,7 +139,7 @@ class WhatsappService
      * directly, unreviewed. Only unconfigured credentials stopped them.
      * Our own alert number is not an outside party.
      */
-    private function holdForApproval(string $to, string $message): bool
+    private function holdForApproval(string $to, string $message, ?Lead $lead = null, ?string $step = null): bool
     {
         $agent = \App\Agents\BaseAgent::currentRecord();
 
@@ -123,7 +155,7 @@ class WhatsappService
         }
 
         try {
-            $draft = \App\Models\AgentOutbox::holdWhatsApp($agent->agent_key, $phone, $message);
+            $draft = \App\Models\AgentOutbox::holdWhatsApp($agent->agent_key, $phone, $message, $lead?->id, $step);
         } catch (\Throwable $e) {
             $draft = null;
             Log::error('[WhatsApp] could not hold message for approval', ['agent' => $agent->agent_key, 'error' => $e->getMessage()]);

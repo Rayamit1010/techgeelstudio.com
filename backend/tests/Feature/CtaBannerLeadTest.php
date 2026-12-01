@@ -20,7 +20,7 @@ class CtaBannerLeadTest extends TestCase
         Mail::fake();
         config(['services.turnstile.secret' => null]);
 
-        $this->postJson('/api/leads', [
+        $response = $this->postJson('/api/leads', [
             'name'             => 'Priya Sharma',
             'email'            => 'priya@example.com',
             'phone'            => '+91 98765 43210',
@@ -28,11 +28,23 @@ class CtaBannerLeadTest extends TestCase
             'message'          => 'Free strategy session request (site-wide CTA form)',
             'source_type'      => 'landing_page',
             'turnstile_token'  => '',
-        ])->assertSuccessful();
+        ])->assertCreated()->assertJsonStructure(['lead_id', 'details_token', 'message']);
 
         $lead = Lead::sole();
         $this->assertSame('landing_page', $lead->source_type);
         $this->assertSame('SEO Optimization', $lead->service_interest);
+        $this->assertSame($lead->id, $response->json('lead_id'));
+        $this->assertNotEmpty($response->json('details_token'));
+        $this->assertSame('new', $lead->status);
+    }
+
+    public function test_invalid_contact_details_do_not_create_a_lead(): void
+    {
+        Mail::fake();
+        $this->postJson('/api/leads', ['name' => '', 'email' => 'invalid'])
+            ->assertUnprocessable()->assertJsonValidationErrors(['name', 'email']);
+        $this->assertDatabaseCount('leads', 0);
+        Mail::assertNothingSent();
     }
 
     public function test_the_old_endpoint_does_not_exist(): void
