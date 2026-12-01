@@ -48,6 +48,13 @@ class FailoverPolicyTests(unittest.TestCase):
         reserve(records, "b"*40, "2027-01", 1, 13, 4)
         self.assertEqual(len(records), 2)
 
+
+    def test_skipped_pr_selector_is_compatible_with_full_main_checks(self):
+        selector = {"name": "Select PR checks", "status": "completed", "conclusion": "skipped"}
+        self.assertEqual(classify(RUN, JOBS_FIXTURE + [selector], SHA), "allocation_failure")
+        self.assertEqual(classify(RUN, JOBS_FIXTURE + [dict(selector, conclusion="failure")], SHA), "hold_incomplete_jobs")
+        self.assertEqual(classify(RUN, JOBS_FIXTURE + [dict(selector, name="Unknown")], SHA), "hold_incomplete_jobs")
+
     def test_definition_guard(self):
         valid = {"id": 4, "repository": {"name": REPO}, "process": {"yamlFilename": "/azure-pipelines.yml"},
                  "queueStatus": "enabled"}
