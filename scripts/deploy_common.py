@@ -168,8 +168,31 @@ class Release:
         self.client.close()
 
 
+DEFAULT_HOST_KEY_FINGERPRINTS = 'SHA256:tkfbr+nemSQUrfdrMyKUmmXacFX4S8bdQhBZaCrc/wI,SHA256:agVN9cCpFPs774lJJhXxbLOSsZ/zSOrwjRntx7nIJ/E,SHA256:hGLPp+9STUdzLVZbck/dQCxxSmgVNZqycUVt0OfrNno'
+
+
+def verify_host_key(server_key, configured=None):
+    """Fail closed on unknown keys, including when an override is empty."""
+    import base64
+    expected = {value.strip() for value in (
+        configured if configured is not None else
+        os.environ.get('SFTP_HOST_KEY_SHA256', DEFAULT_HOST_KEY_FINGERPRINTS)
+    ).split(',') if value.strip()}
+    fingerprint = 'SHA256:' + base64.b64encode(
+        hashlib.sha256(server_key.asbytes()).digest()
+    ).decode('ascii').rstrip('=')
+    if fingerprint not in expected:
+        raise ValueError('Hostinger SSH host key did not match a pinned fingerprint')
+
+
 def connect():
     import paramiko
+
+    class PinnedHostKeyPolicy(paramiko.MissingHostKeyPolicy):
+        def missing_host_key(self, client, hostname, server_key):
+            verify_host_key(server_key)
+            client.get_host_keys().add(hostname, server_key.get_name(), server_key)
+
     user = os.environ.get('SFTP_USER', '')
     if not user:
         raise RuntimeError('SFTP_USER is required')
@@ -191,8 +214,8 @@ def connect():
     last_error = None
     for attempt in range(3):
         client = paramiko.SSHClient()
-        client.load_system_host_keys()
-        client.set_missing_host_key_policy(paramiko.AutoAddPolicy())
+        # Only explicitly pinned keys are trusted; system known_hosts cannot bypass pins.
+        client.set_missing_host_key_policy(PinnedHostKeyPolicy())
         try:
             client.connect(os.environ.get('SFTP_HOST', '92.112.189.51'),
                            port=int(os.environ.get('SFTP_PORT') or '65002'), username=user,
@@ -205,6 +228,9 @@ def connect():
             run_id += '-' + os.environ.get('GITHUB_RUN_ATTEMPT', '1')
             print('SSH authentication: ' + ('key' if key else 'password'))
             return Release(client, sftp, user, revision(), run_id)
+        except ValueError:
+            client.close()
+            raise
         except paramiko.AuthenticationException:
             client.close()
             raise RuntimeError('SSH authentication rejected; refusing repeated login attempts') from None
