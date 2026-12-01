@@ -88,9 +88,10 @@ class AgentTask extends Model
             return true;
         }
 
-        return static::whereIn('task_uid', $uids)
-            ->where('status', '!=', self::COMPLETED)
-            ->doesntExist();
+        return static::whereIn('task_uid', array_unique($uids))
+            ->where('client_id', $this->client_id)
+            ->where('status', self::COMPLETED)
+            ->count() === count(array_unique($uids));
     }
 
     public function isTerminal(): bool
