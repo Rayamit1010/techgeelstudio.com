@@ -180,11 +180,15 @@ class ReleaseTests(unittest.TestCase):
         sftp = Mock()
         sftp.mkdir.side_effect = [OSError('Failure'), None]
         sftp.stat.side_effect = FileNotFoundError(errno.ENOENT, 'gone')
+        owner = Mock()
+        sftp.open.return_value.__enter__ = Mock(return_value=owner)
+        sftp.open.return_value.__exit__ = Mock(return_value=False)
         release = Release(Mock(), sftp, 'testuser', SHA, 'test-1')
         with patch('scripts.deploy_common.time.sleep') as sleep:
             release.acquire()
         self.assertEqual(sftp.mkdir.call_count, 2)
         sleep.assert_called_once_with(1)
+        owner.write.assert_called_once_with(release.backup)
         sftp.remove.assert_not_called()
         sftp.rmdir.assert_not_called()
 
