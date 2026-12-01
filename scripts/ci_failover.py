@@ -64,6 +64,13 @@ def classify(run, jobs, sha):
         return "primary_passed"
     if run.get("conclusion") != "failure":
         return "hold_non_failure"
+    # PR #63 adds a selector that is skipped on main pushes. Only that
+    # explicitly skipped selector may be ignored; unknown jobs still hold.
+    selectors = [job for job in jobs if job.get("name") == "Select PR checks"]
+    if selectors and (len(selectors) != 1 or selectors[0].get("status") != "completed"
+                      or selectors[0].get("conclusion") != "skipped"):
+        return "hold_incomplete_jobs"
+    jobs = [job for job in jobs if job.get("name") != "Select PR checks"]
     if len(jobs) != len(JOBS) or {job.get("name") for job in jobs} != JOBS:
         return "hold_incomplete_jobs"
     if all(job.get("status") == "completed"
