@@ -213,7 +213,8 @@ export default function CheckoutClient() {
         .co-field input, .co-field select { background: rgba(15,23,42,0.03); border: 1px solid rgba(15, 23, 42, 0.1); border-radius: 10px; padding: 11px 14px; color: var(--color-text-primary); font-size: 0.92rem; outline: none; transition: border-color 0.2s; }
         .co-field input:focus, .co-field select:focus { border-color: #4338CA; }
         .co-field select option { background: #FFFFFF; }
-        .co-row { display: grid; grid-template-columns: 1fr 130px; gap: 1rem; }
+        .co-row { display: grid; grid-template-columns: minmax(0, 1fr) 130px; gap: 1rem; }
+        @media (max-width: 480px) { .co-row { grid-template-columns: minmax(0, 1fr); } }
         .co-error { color: #7C3AED; font-size: 0.85rem; margin: 0.25rem 0; }
         .co-submit { width: 100%; padding: 14px; font-size: 1rem; margin-top: 0.75rem; }
         .co-note { font-size: 0.75rem; color: var(--color-text-muted); text-align: center; margin: 0.6rem 0 0; }

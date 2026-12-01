@@ -47,7 +47,7 @@ const navLinks = [
 ];
 
 // Routes where the public Navbar should be hidden
-const HIDDEN_ON = ["/dashboard", "/login", "/forgot-password", "/reset-password"];
+const HIDDEN_ON = ["/dashboard", "/portal", "/embed", "/login", "/forgot-password", "/reset-password"];
 
 export default function Navbar() {
   const scrolled = useNavbarScroll(80);
@@ -74,6 +74,14 @@ export default function Navbar() {
       setMobileServicesOpen(false);
     });
   }, [pathname]);
+
+  // Close a mobile overlay when rotating/resizing to desktop.
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1101px)");
+    const onResize = () => { if (desktop.matches) setMenuOpen(false); };
+    desktop.addEventListener("change", onResize);
+    return () => desktop.removeEventListener("change", onResize);
+  }, []);
 
   // Prevent body scroll when mobile menu open
   useEffect(() => {
@@ -287,6 +295,7 @@ export default function Navbar() {
         className={`mobile-menu ${menuOpen ? "mobile-menu--open" : ""}`}
         aria-hidden={!menuOpen}
         inert={!menuOpen}
+        inert={!menuOpen}
         role="dialog"
         aria-modal="true"
         aria-label="Navigation menu"
@@ -380,7 +389,7 @@ export default function Navbar() {
         .navbar__mobile-cta { display:none; font-size:0.75rem; font-weight:700; color:#2563EB; background:rgba(37,99,235,0.1); border:1px solid rgba(37,99,235,0.3); border-radius:100px; padding:7px 14px; cursor:pointer; white-space:nowrap; flex-shrink:0; font-family:inherit; letter-spacing:0.01em; transition:all 0.2s; }
         .navbar__mobile-cta:hover { background:rgba(37,99,235,0.18); border-color:rgba(37,99,235,0.5); }
         /* Mega dropdown */
-        .navbar__mega { position:absolute; top:calc(100% + 10px); left:50%; transform:translateX(-50%); background:#FFFFFF; border:1px solid rgba(67,56,202,0.25); border-radius:16px; padding:1.25rem; min-width:700px; box-shadow:0 8px 16px rgba(15,23,42,0.06), 0 24px 56px rgba(15,23,42,0.14); display:flex; gap:0; z-index:200; }
+        .navbar__mega { position:absolute; top:calc(100% + 10px); left:50%; transform:translateX(-50%); background:#FFFFFF; border:1px solid rgba(67,56,202,0.25); border-radius:16px; padding:1.25rem; width:min(700px, calc(100vw - 32px)); max-height:calc(100dvh - 140px); overflow-y:auto; box-shadow:0 8px 16px rgba(15,23,42,0.06), 0 24px 56px rgba(15,23,42,0.14); display:flex; gap:0; z-index:200; }
         .navbar__mega-col { flex:1; min-width:0; }
         .navbar__mega-col--ai { flex:0 0 195px; }
         .navbar__mega-div { width:1px; background:rgba(67,56,202,0.2); margin:0 1rem; flex-shrink:0; }
@@ -408,7 +417,7 @@ export default function Navbar() {
         /* Mobile menu */
         .mobile-menu { position:fixed; inset:0; background:rgba(248,249,250,0.99); z-index:999; opacity:0; pointer-events:none; transition:opacity 0.35s ease; overflow-y:auto; -webkit-overflow-scrolling:touch; }
         .mobile-menu--open { opacity:1; pointer-events:all; }
-        .mobile-menu__inner { display:flex; flex-direction:column; min-height:100%; padding:80px 1.5rem 2rem; }
+        .mobile-menu__inner { display:flex; flex-direction:column; min-height:100%; padding:80px clamp(16px,4vw,24px) calc(2rem + env(safe-area-inset-bottom, 0px)); }
         .mobile-menu__links { list-style:none; }
         .mm-item { border-bottom:1px solid rgba(67,56,202,0.1); opacity:0; transform:translateY(14px); transition:opacity 0.4s,transform 0.4s; }
         .mobile-menu--open .mm-item { opacity:1; transform:none; }
@@ -429,12 +438,12 @@ export default function Navbar() {
         .mm-email { color:#4A4A6A; font-size:0.78rem; text-decoration:none; transition:color 0.2s; }
         .mm-email:hover { color:#2563EB; }
         /* Responsive breakpoints */
-        @media (max-width: 960px) {
+        @media (max-width: 1100px) {
           .navbar__links, .navbar__cta { display:none; }
           .navbar__hamburger { display:flex; }
           .navbar__mobile-cta { display:block; margin-left:auto; }
         }
-        @media (min-width: 961px) {
+        @media (min-width: 1101px) {
           .mobile-menu { display:none !important; }
         }
         @media (max-width: 480px) {
@@ -444,6 +453,7 @@ export default function Navbar() {
         @media (max-width: 380px) {
           .navbar__mobile-cta { display:none; }
           .navbar__hamburger { margin-left:auto; }
+          .navbar__inner { gap:0.5rem; }
         }
       `}</style>
     </>
