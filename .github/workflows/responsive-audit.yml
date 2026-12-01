@@ -1,7 +1,7 @@
 name: Sitewide responsive browser audit (no deploy)
 on:
   push:
-    branches: [fix/sitewide-responsive-20261201, fix/responsive-build-and-audit-20261201]
+    branches: [fix/sitewide-responsive-20261201, fix/responsive-build-and-audit-20261201, fix/responsive-browser-findings-20261201]
   workflow_dispatch:
 permissions:
   contents: read
