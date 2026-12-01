@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 const STORAGE_KEY = "sticky_cta_dismissed";
 const COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24 hours
 
-const HIDDEN_ON = ["/dashboard", "/login", "/forgot-password", "/reset-password"];
+const HIDDEN_ON = ["/dashboard", "/portal", "/embed", "/login", "/forgot-password", "/reset-password"];
 
 const MESSAGES = [
   "🚀 Get a practical SEO, ads, and conversion audit for your website",
@@ -53,6 +53,7 @@ export default function StickyCtaBar() {
 
   return (
     <div
+      className="sticky-cta-bar"
       style={{
         position: "fixed",
         top: 0,

@@ -25,7 +25,7 @@ const NO_AUTO_OPEN = ["/contact", "/free-audit", "/free-website-audit", "/free-s
 
 const SERVICES = LEAD_SERVICES;
 
-const HIDDEN_ON = ["/dashboard", "/login", "/forgot-password", "/reset-password"];
+const HIDDEN_ON = ["/dashboard", "/portal", "/embed", "/login", "/forgot-password", "/reset-password"];
 
 export default function ExitIntentPopup() {
   const pathname = usePathname();
@@ -199,13 +199,13 @@ export default function ExitIntentPopup() {
           style={{
             pointerEvents: "auto",
             width: "min(500px, 100%)",
-            maxHeight: "90vh",
+            maxHeight: "calc(100dvh - 32px)",
             overflow: "hidden",
             overflowY: "auto",
             background: "#FFFFFF",
             border: "1px solid rgba(37, 99, 235, 0.22)",
             borderRadius: "20px",
-            padding: "2.25rem 2rem",
+            padding: "clamp(1.25rem, 5vw, 2.25rem) clamp(1rem, 5vw, 2rem)",
             boxShadow: "0 32px 64px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(37, 99, 235, 0.06)",
             scrollbarWidth: "thin",
             scrollbarColor: "rgba(37,99,235,0.2) transparent",
@@ -219,8 +219,8 @@ export default function ExitIntentPopup() {
               position: "absolute",
               top: "1rem",
               right: "1rem",
-              width: "30px",
-              height: "30px",
+              width: "44px",
+              height: "44px",
               borderRadius: "8px",
               background: "rgba(15, 23, 42, 0.06)",
               border: "none",
