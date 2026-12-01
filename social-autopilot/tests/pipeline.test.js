@@ -73,6 +73,7 @@ test("blog promotion cannot bypass proof checks; an unsafe article selects anoth
 test("LinkedIn and YouTube run independently of Meta and use existing local media", async () => {
   const f = fixture();
   const r = await run({ env: { LINKEDIN_TOKEN: "li", LINKEDIN_ORG_ID: "123", YOUTUBE_ENABLED: "1" }, now: new Date("2026-11-04T05:30:00Z"), deps: f.deps });
+  assert.equal(r.creativeVersion, "studio-v4.5");
   assert.equal(r.linkedinId, "li1"); assert.equal(r.youtubeId, "yt1"); assert.equal(f.hist.length, 1);
   assert.deepEqual(f.calls, ["cover", "linkedin", "youtube"]);
   await run({ env: { LINKEDIN_TOKEN: "li", LINKEDIN_ORG_ID: "123", YOUTUBE_ENABLED: "1" }, now: new Date("2026-11-04T05:30:00Z"), deps: f.deps });
@@ -157,3 +158,14 @@ test("incomplete prior analytics are collected again instead of remaining a perm
 });
 
 
+
+
+test("existing editorial-v3 snapshot retains design on newly enabled platform", async () => {
+  const f = fixture(); const now = new Date("2026-11-04T05:30:00Z");
+  await run({ env: { LINKEDIN_TOKEN: "li", LINKEDIN_ORG_ID: "123" }, now, deps: f.deps });
+  f.hist[0].creativeVersion = "editorial-v3";
+  delete f.hist[0].topicPayload.designVersion;
+  const r = await run({ env: { LINKEDIN_TOKEN: "li", LINKEDIN_ORG_ID: "123", YOUTUBE_ENABLED: "1" }, now, deps: f.deps });
+  assert.equal(r.creativeVersion, "editorial-v3"); assert.equal(r.topicPayload.designVersion, "editorial-v3");
+  assert.equal(r.contentChecks.policy, "content-v5"); assert.equal(r.youtubeId, "yt1");
+});

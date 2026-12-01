@@ -1,9 +1,10 @@
 import io
+import errno
 import json
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from deploy_backend import backend_files, deploy as deploy_backend
 from deploy_ci import frontend_files, deploy as deploy_frontend
@@ -174,6 +175,74 @@ class ReleaseTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, 'Incomplete upload'):
                 release.upload(source, release.root + '/index.html')
             sftp.posix_rename.assert_not_called()
+
+    def test_lock_disappearing_between_mkdir_and_stat_retries_safely(self):
+        sftp = Mock()
+        sftp.mkdir.side_effect = [OSError('Failure'), None]
+        sftp.stat.side_effect = FileNotFoundError(errno.ENOENT, 'gone')
+        owner = Mock()
+        sftp.open.return_value.__enter__ = Mock(return_value=owner)
+        sftp.open.return_value.__exit__ = Mock(return_value=False)
+        release = Release(Mock(), sftp, 'testuser', SHA, 'test-1')
+        with patch('scripts.deploy_common.time.sleep') as sleep:
+            release.acquire()
+        self.assertEqual(sftp.mkdir.call_count, 2)
+        sleep.assert_called_once_with(1)
+        owner.write.assert_called_once_with(release.backup)
+        sftp.remove.assert_not_called()
+        sftp.rmdir.assert_not_called()
+
+    def test_lock_generic_failure_without_directory_is_bounded(self):
+        sftp = Mock()
+        sftp.mkdir.side_effect = OSError('Failure')
+        sftp.stat.side_effect = FileNotFoundError(errno.ENOENT, 'gone')
+        release = Release(Mock(), sftp, 'testuser', SHA, 'test-1')
+        with patch('scripts.deploy_common.time.sleep'):
+            with self.assertRaisesRegex(RuntimeError, 'bounded retry'):
+                release.acquire()
+        self.assertEqual(sftp.mkdir.call_count, 4)
+        sftp.open.assert_not_called()
+
+    def test_explicit_permission_error_is_not_retried(self):
+        sftp = Mock()
+        sftp.mkdir.side_effect = PermissionError(errno.EACCES, 'denied')
+        release = Release(Mock(), sftp, 'testuser', SHA, 'test-1')
+        with self.assertRaisesRegex(RuntimeError, 'mkdir failed'):
+            release.acquire()
+        sftp.mkdir.assert_called_once()
+        sftp.open.assert_not_called()
+
+    def test_old_or_recovery_lock_is_never_removed_automatically(self):
+        sftp = Mock()
+        sftp.mkdir.side_effect = FileExistsError(errno.EEXIST, 'exists')
+        sftp.stat.return_value.st_mtime = 1
+        release = Release(Mock(), sftp, 'testuser', SHA, 'test-1')
+        with patch('scripts.deploy_common.time.monotonic', side_effect=[0, 1, 601]), patch('scripts.deploy_common.time.sleep'):
+            with self.assertRaisesRegex(RuntimeError, 'active'):
+                release.acquire()
+        sftp.remove.assert_not_called()
+        sftp.rmdir.assert_not_called()
+        sftp.open.assert_not_called()
+
+    def test_owner_write_failure_retains_lock_and_never_retries_mkdir(self):
+        sftp = Mock()
+        sftp.open.side_effect = OSError('Failure')
+        release = Release(Mock(), sftp, 'testuser', SHA, 'test-1')
+        with self.assertRaisesRegex(RuntimeError, 'owner write failed'):
+            release.acquire()
+        sftp.mkdir.assert_called_once()
+        sftp.remove.assert_not_called()
+        sftp.rmdir.assert_not_called()
+
+    def test_lock_stat_permission_failure_stops(self):
+        sftp = Mock()
+        sftp.mkdir.side_effect = OSError('Failure')
+        sftp.stat.side_effect = PermissionError(errno.EACCES, 'denied')
+        release = Release(Mock(), sftp, 'testuser', SHA, 'test-1')
+        with self.assertRaisesRegex(RuntimeError, 'state could not be verified'):
+            release.acquire()
+        sftp.mkdir.assert_called_once()
+        sftp.open.assert_not_called()
 
     def test_release_lock_cannot_be_cleared_by_a_different_run(self):
         sftp = Mock()

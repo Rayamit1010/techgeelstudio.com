@@ -5,6 +5,7 @@ namespace App\Agents;
 use App\Models\AgentTask;
 use App\Models\Blog;
 use App\Models\Page;
+use App\Services\RenderedPageMetadataService;
 use Illuminate\Support\Facades\Mail;
 
 /**
@@ -136,7 +137,7 @@ class SeoContentGapAgent extends BaseAgent
 
         if ($total === 0) {
             $this->info('SEO audit: no gaps found');
-            return AgentResult::success('No SEO gaps found — content is healthy ✅', ['total_gaps' => 0]);
+            return AgentResult::success('No stored-content gaps found in this scan', ['total_gaps' => 0]);
         }
 
         $html    = $this->buildReport($gaps, $total);
@@ -149,7 +150,7 @@ class SeoContentGapAgent extends BaseAgent
             });
 
             $this->info('SEO gap report sent', ['recipient' => $recipient, 'total_gaps' => $total]);
-            return AgentResult::success("SEO report sent — {$total} gap(s) found", ['total_gaps' => $total, 'breakdown' => array_map('count', $gaps)]);
+            return AgentResult::success("SEO report sent — {$total} finding(s) and verification gap(s)", ['total_gaps' => $total, 'breakdown' => array_map('count', $gaps), 'findings' => $gaps]);
 
         } catch (\Throwable $e) {
             return AgentResult::failure('Report email failed: ' . $e->getMessage());
@@ -164,6 +165,7 @@ class SeoContentGapAgent extends BaseAgent
             'no_target_keyword'       => [],
             'thin_content'            => [],
             'no_og_image'             => [],
+            'og_verification_unavailable' => [],
             'low_tone_score'          => [],
             'no_tags'                 => [],
             'stale_no_keyword'        => [],
@@ -208,7 +210,8 @@ class SeoContentGapAgent extends BaseAgent
         });
 
         // ── Page audits ────────────────────────────────────────────────────
-        Page::where('is_published', true)->chunk(50, function ($pages) use (&$gaps) {
+        $rendered = new RenderedPageMetadataService;
+        Page::where('is_published', true)->chunk(50, function ($pages) use (&$gaps, $rendered) {
             foreach ($pages as $page) {
                 $ref = ['id' => $page->id, 'slug' => $page->slug, 'title' => $page->page_name];
 
@@ -221,7 +224,13 @@ class SeoContentGapAgent extends BaseAgent
                 }
 
                 if (empty($page->og_image)) {
-                    $gaps['no_og_image'][] = $ref + ['type' => 'page'];
+                    $evidence = $this->can('http.read')
+                        ? $rendered->inspect((string) $page->slug)
+                        : ['status' => 'unavailable', 'reason' => 'http.read permission is required'];
+                    if ($evidence['status'] !== 'verified') {
+                        $category = $evidence['status'] === 'missing' ? 'no_og_image' : 'og_verification_unavailable';
+                        $gaps[$category][] = $ref + ['type' => 'page', 'evidence' => $evidence];
+                    }
                 }
             }
         });
@@ -240,6 +249,7 @@ class SeoContentGapAgent extends BaseAgent
             'no_target_keyword'       => ['label' => 'No Target Keyword',         'color' => '#FF9D00', 'tip' => 'Set primary keyword to guide internal linking'],
             'thin_content'            => ['label' => 'Thin Content (<300 words)', 'color' => '#FF9D00', 'tip' => 'Expand to 600+ words with examples & FAQs'],
             'no_og_image'             => ['label' => 'No OG / Social Image',      'color' => '#7B2FFF', 'tip' => 'Add 1200×630 image for social sharing'],
+            'og_verification_unavailable' => ['label' => 'OG Verification Unavailable', 'color' => '#8888AA', 'tip' => 'Stored image is empty; verify the public page before changing it'],
             'low_tone_score'          => ['label' => 'Low Human Tone Score',      'color' => '#7B2FFF', 'tip' => 'Re-run through HumanTone tool to humanise'],
             'no_tags'                 => ['label' => 'Missing Tags',              'color' => '#0AFF9D', 'tip' => 'Add 3–5 tags to improve cross-linking'],
             'stale_no_keyword'        => ['label' => 'Stale (6m+) No Keyword',   'color' => '#0AFF9D', 'tip' => 'Update + add keyword to recover old rankings'],
@@ -256,7 +266,7 @@ class SeoContentGapAgent extends BaseAgent
         foreach ($gaps as $key => $items) {
             $meta   = $labelsMap[$key] ?? ['label' => $key, 'color' => '#888', 'tip' => ''];
             $count  = count($items);
-            $sample = implode(', ', array_slice(array_column($items, 'slug'), 0, 3));
+            $sample = e(implode(', ', array_slice(array_column($items, 'slug'), 0, 3)));
             if (count($items) > 3) $sample .= ' …';
 
             $tableRows .= <<<ROW
@@ -285,7 +295,7 @@ ROW;
 
   <!-- Summary -->
   <div style="background:linear-gradient(135deg,rgba(123,47,255,.15),rgba(10,255,157,.08));border:1px solid rgba(123,47,255,.4);border-radius:12px;padding:20px 24px;margin-bottom:24px;">
-    <p style="color:#7B2FFF;font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px">AI Priority Summary</p>
+    <p style="color:#7B2FFF;font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px">Audit Summary</p>
     <p style="color:#D0D0E8;line-height:1.7;margin:0">{$summary}</p>
   </div>
 
@@ -293,8 +303,8 @@ ROW;
   <div style="background:#13132a;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:18px 24px;margin-bottom:24px;display:flex;align-items:center;">
     <span style="color:#FF3CAC;font-size:2.4rem;font-weight:900;margin-right:16px">{$total}</span>
     <div>
-      <p style="color:#F0F0FF;font-weight:700;margin:0">Total SEO Gaps Found</p>
-      <p style="color:#8888AA;font-size:.85rem;margin:4px 0 0">Fix these to improve organic rankings and CTR</p>
+      <p style="color:#F0F0FF;font-weight:700;margin:0">Findings and Verification Gaps</p>
+      <p style="color:#8888AA;font-size:.85rem;margin:4px 0 0">Review the evidence and verify unavailable checks before making changes</p>
     </div>
   </div>
 

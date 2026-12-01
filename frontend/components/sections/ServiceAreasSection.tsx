@@ -38,7 +38,7 @@ export default function ServiceAreasSection() {
       </div>
       <style>{`
         .areas-section { padding: var(--section-padding) 0; background: linear-gradient(180deg, var(--color-bg-dark) 0%, rgba(67,56,202,0.04) 50%, var(--color-bg-dark) 100%); }
-        .areas-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--color-border); border:1px solid var(--color-border); border-radius:var(--radius-xl); overflow:hidden; margin:2.5rem 0 3rem; }
+        .areas-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1px; background:var(--color-border); border:1px solid var(--color-border); border-radius:var(--radius-xl); overflow:hidden; margin:2.5rem 0 3rem; }
         .areas-stat { padding:1.5rem; background:var(--color-bg-card); text-align:center; }
         .areas-stat__value { font-size:clamp(1.5rem,3vw,2rem); font-weight:800; font-family:var(--font-display); color:#2563EB; margin-bottom:.25rem; }
         .areas-stat__label { font-size:.8rem; color:var(--color-text-muted); font-weight:500; }
@@ -54,8 +54,8 @@ export default function ServiceAreasSection() {
         .areas-seo-text strong { color:var(--color-text-secondary); }
         .areas-cta { display:flex; align-items:center; gap:1.5rem; flex-wrap:wrap; }
         .areas-cta__text { font-size:1rem; color:var(--color-text-secondary); margin:0; }
-        @media (max-width:900px) { .areas-regions { grid-template-columns:repeat(2,1fr); } }
-        @media (max-width:600px) { .areas-stats,.areas-regions { grid-template-columns:repeat(2,1fr); } .areas-cta { flex-direction:column; align-items:flex-start; gap:1rem; } }
+        @media (max-width:900px) { .areas-regions { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+        @media (max-width:600px) { .areas-stats,.areas-regions { grid-template-columns:repeat(2,minmax(0,1fr)); } .areas-cta { flex-direction:column; align-items:flex-start; gap:1rem; } }
       `}</style>
     </section>
   );

@@ -1,0 +1,42 @@
+{
+  "captured_at": "2026-11-28",
+  "scope": "190 sitemap-listed production URLs; HTML only",
+  "http_200": 190,
+  "unique_titles": 190,
+  "unique_descriptions": 190,
+  "gsc_query_data": "unavailable",
+  "ranking_gap": "unverified: connected data provider returned Insufficient plan",
+  "release_status": "not deployed",
+  "priority_pages": [
+    {
+      "url": "https://techgeekstudio.com/services/ppc/",
+      "title": "PPC & Google Ads Management India | ROI-First | TechGeekStudio",
+      "description": "Google Search, Shopping, Meta & YouTube Ads managed for maximum ROAS. Every rupee tracked. Bi-weekly reports included. Start with an account audit.",
+      "canonical": "https://techgeekstudio.com/services/ppc/"
+    },
+    {
+      "url": "https://techgeekstudio.com/services/google-ads/",
+      "title": "Google Ads Management Agency in India | TechGeekStudio",
+      "description": "Google Ads management by certified experts. Search, Shopping, Display & YouTube campaigns. Reduce wasted spend, improve Quality Score, and get more leads for less.",
+      "canonical": "https://techgeekstudio.com/services/google-ads/"
+    },
+    {
+      "url": "https://techgeekstudio.com/services/email-marketing/",
+      "title": "Email Marketing Services India | Campaigns That Convert | TechGeekStudio",
+      "description": "Email marketing services for Indian businesses \u2014 list building, automation sequences, newsletter campaigns, and cart recovery, with reporting from opens to revenue.",
+      "canonical": "https://techgeekstudio.com/services/email-marketing/"
+    },
+    {
+      "url": "https://techgeekstudio.com/services/shopify/",
+      "title": "Shopify Development & SEO Services India | TechGeekStudio",
+      "description": "Shopify store design, custom theme development, app integrations, and Shopify SEO. We build D2C stores built to rank and convert from day one.",
+      "canonical": "https://techgeekstudio.com/services/shopify/"
+    },
+    {
+      "url": "https://techgeekstudio.com/services/ai-marketing/",
+      "title": "AI Marketing Services India | GEO, AEO & AI SEO | TechGeekStudio",
+      "description": "Rank in ChatGPT, Perplexity, and Google AI Overviews. Our AI marketing stack covers GEO, AEO, predictive analytics, and automated campaign optimization.",
+      "canonical": "https://techgeekstudio.com/services/ai-marketing/"
+    }
+  ]
+}

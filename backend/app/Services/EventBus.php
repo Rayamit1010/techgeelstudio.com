@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\AgentEvent;
 use App\Models\AgentTask;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 /**
@@ -51,10 +52,16 @@ class EventBus
      */
     public function dispatchPending(int $limit = 50): array
     {
+        // Lock the selected events until their task records and routing receipts commit.
+        return DB::transaction(fn () => $this->dispatchLocked($limit), 3);
+    }
+
+    private function dispatchLocked(int $limit): array
+    {
         $routes    = config('agents.event_routes', []);
         $processed = $tasks = $skipped = 0;
 
-        foreach (AgentEvent::pending(self::MAX_ATTEMPTS)->limit($limit)->get() as $event) {
+        foreach (AgentEvent::pending(self::MAX_ATTEMPTS)->orderBy('id')->limit($limit)->lockForUpdate()->get() as $event) {
             $event->increment('attempts');
 
             $handlers = $routes[$event->name] ?? null;
@@ -102,6 +109,9 @@ class EventBus
                     $open = AgentTask::whereNotIn('status', AgentTask::TERMINAL)
                         ->where('objective', $objective)
                         ->where('department', $department)
+                        ->where('client_id', $event->client_id)
+                        ->where('assigned_agent', $handler['agent'] ?? null)
+                        ->where('context->event', $event->name)
                         ->orderBy('id')
                         ->get()
                         ->first(fn (AgentTask $t) => $approval

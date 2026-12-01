@@ -3,9 +3,9 @@ trigger: none
 pr: none
 
 parameters:
-- name: expectedCommit
-  displayName: Full lowercase Git commit SHA to validate
+- name: reviewedCommit
   type: string
+  displayName: Full reviewed source SHA (required)
   default: REQUIRED
 
 pool:
@@ -19,13 +19,17 @@ jobs:
   - checkout: self
     clean: true
     persistCredentials: false
-  - bash: bash scripts/azure-commit-guard.sh
-    displayName: Verify requested checkout revision
+  - bash: |
+      set -euo pipefail
+      [[ "$BUILD_REPOSITORY_NAME" == "Rayamit1010/techgeelstudio.com" ]]
+      [[ "${BUILD_SOURCEVERSION:-}" == "$REVIEWED_COMMIT" ]] || { echo "Azure source version differs from reviewed commit" >&2; exit 65; }
+      bash scripts/ci-verify-source.sh "$REVIEWED_COMMIT"
+    displayName: Require exact reviewed website source
     env:
-      EXPECTED_COMMIT: ${{ parameters.expectedCommit }}
-  - task: NodeTool@0
+      REVIEWED_COMMIT: ${{ parameters.reviewedCommit }}
+  - task: UseNode@1
     inputs:
-      versionSpec: '20.x'
+      version: '20.x'
   - bash: |
       set -euo pipefail
       bash scripts/ci-portable.sh social-install
@@ -40,13 +44,17 @@ jobs:
   - checkout: self
     clean: true
     persistCredentials: false
-  - bash: bash scripts/azure-commit-guard.sh
-    displayName: Verify requested checkout revision
+  - bash: |
+      set -euo pipefail
+      [[ "$BUILD_REPOSITORY_NAME" == "Rayamit1010/techgeelstudio.com" ]]
+      [[ "${BUILD_SOURCEVERSION:-}" == "$REVIEWED_COMMIT" ]] || { echo "Azure source version differs from reviewed commit" >&2; exit 65; }
+      bash scripts/ci-verify-source.sh "$REVIEWED_COMMIT"
+    displayName: Require exact reviewed website source
     env:
-      EXPECTED_COMMIT: ${{ parameters.expectedCommit }}
-  - task: NodeTool@0
+      REVIEWED_COMMIT: ${{ parameters.reviewedCommit }}
+  - task: UseNode@1
     inputs:
-      versionSpec: '22.x'
+      version: '22.x'
   - bash: |
       set -euo pipefail
       for phase in install test typecheck lint build; do
@@ -61,10 +69,14 @@ jobs:
   - checkout: self
     clean: true
     persistCredentials: false
-  - bash: bash scripts/azure-commit-guard.sh
-    displayName: Verify requested checkout revision
+  - bash: |
+      set -euo pipefail
+      [[ "$BUILD_REPOSITORY_NAME" == "Rayamit1010/techgeelstudio.com" ]]
+      [[ "${BUILD_SOURCEVERSION:-}" == "$REVIEWED_COMMIT" ]] || { echo "Azure source version differs from reviewed commit" >&2; exit 65; }
+      bash scripts/ci-verify-source.sh "$REVIEWED_COMMIT"
+    displayName: Require exact reviewed website source
     env:
-      EXPECTED_COMMIT: ${{ parameters.expectedCommit }}
+      REVIEWED_COMMIT: ${{ parameters.reviewedCommit }}
   - bash: bash scripts/ci-portable.sh backend-guard
     displayName: Deployment guard tests
   - bash: |
@@ -97,3 +109,4 @@ jobs:
       testResultsFiles: backend/junit.xml
       failTaskOnFailedTests: true
       failTaskOnMissingResultsFile: true
+

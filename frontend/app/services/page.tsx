@@ -382,6 +382,10 @@ export default function ServicesPage() {
               Full-Funnel <span className="gradient-text-mint">Marketing Services</span>
             </h2>
           </div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem", marginBottom: "2rem" }}>
+            <Link href="/services/ai-search-visibility/" className="btn btn-outline">AI Search Visibility Audit</Link>
+            <Link href="/services/white-label/" className="btn btn-outline">White Label SEO &amp; PPC</Link>
+          </div>
           <div className="services-full-list">
             {services.map((svc, i) => (
               <div key={svc.slug} className={`service-row ${i % 2 !== 0 ? "reverse" : ""}`}>
@@ -407,6 +411,18 @@ export default function ServicesPage() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section-padding" aria-labelledby="specialist-services-title">
+        <div className="container">
+          <h2 id="specialist-services-title">Specialist setup and ongoing support</h2>
+          <div className="mt-6 grid gap-6 md:grid-cols-2">
+            <Link href="/services/conversion-tracking/" className="card block p-6"><h3>Conversion Tracking & GA4</h3><p>Measurement plans, event setup and validation.</p><span>Explore service →</span></Link>
+            <Link href="/services/google-shopping/" className="card block p-6"><h3>Google Shopping & Performance Max</h3><p>Merchant Center, product feeds and paid store growth.</p><span>Explore service →</span></Link>
+            <Link href="/services/website-maintenance/" className="card block p-6"><h3>Website Maintenance Plans</h3><p>Takeover reviews, updates and recovery procedures.</p><span>Explore service →</span></Link>
+            <Link href="/services/ai-search-visibility/" className="card block p-6"><h3>AI Search Visibility</h3><p>AEO and GEO audits with dated evidence.</p><span>Explore service →</span></Link>
           </div>
         </div>
       </section>

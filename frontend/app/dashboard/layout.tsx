@@ -657,7 +657,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         /* ─── Responsive ─── */
         @media (max-width: 960px) {
           .dash-sidebar {
-            position: fixed; left: -280px; top: 0; height: 100%;
+            position: fixed; left: -280px; top: 0; height: 100dvh;
             transition: left 0.3s cubic-bezier(.4,0,.2,1); width: 260px !important; min-width: 260px !important;
           }
           .dash-sidebar.open { left: 0; }
@@ -693,7 +693,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         .dash-bottom-nav {
           position: fixed; bottom: 0; left: 0; right: 0;
           background: var(--color-bg-card); border-top: 1px solid var(--color-border);
-          padding: 0.5rem 0; z-index: 50;
+          padding: 0.5rem 0 calc(0.5rem + env(safe-area-inset-bottom, 0px)); z-index: 50;
           align-items: center; justify-content: space-around;
           backdrop-filter: blur(12px);
         }
@@ -702,12 +702,13 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           padding: 0.35rem 0.75rem; border-radius: var(--radius-md);
           color: var(--color-text-muted); text-decoration: none;
           font-size: 0.6rem; font-weight: 500; transition: all 0.15s;
-          min-width: 52px;
+          min-width: 0;
+          flex: 1;
         }
         .bnav-item.active { color: var(--color-mint); }
         .bnav-item.bnav-fab {
           background: var(--color-mint); color: #000 !important;
-          border-radius: 50%; width: 48px; height: 48px; margin-top: -12px;
+          border-radius: 50%; width: 48px; height: 48px; flex: 0 0 48px; margin-top: -12px;
           padding: 0; justify-content: center; box-shadow: 0 4px 16px rgba(37,99,235,0.4);
         }
         .bnav-item.bnav-fab span { display: none; }
