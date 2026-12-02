@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import BrandLogo from "@/components/layout/BrandLogo";
 import { trackBookCall, trackExperimentClick } from "@/lib/analytics";
 import styles from "./HeroSection.module.css";
 
@@ -49,7 +50,7 @@ export default function HeroSection() {
           <div className={styles.visual}>
             <div className={styles.panel}>
               <div className={styles.panelHeader}>
-                <span className={styles.panelBrand}><span aria-hidden="true">&lt;/&gt;</span> TechGeekStudio</span>
+                <BrandLogo className={styles.panelBrand} surface="dark" alt="TechGeekStudio" />
                 <span className={styles.panelTag}>OUR APPROACH</span>
               </div>
               <p className={styles.panelTitle}>One connected<br />growth engine.</p>
