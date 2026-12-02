@@ -54,3 +54,18 @@ class BackendDeploymentRecoveryTest(unittest.TestCase):
         release.restore.assert_called_once()
         release.write_json.assert_not_called()
         release.unlock_release.assert_called_once()
+
+    def test_failed_restore_keeps_maintenance_and_release_locks(self):
+        release = self.release()
+        def artisan(command):
+            if command == 'migrate --force':
+                raise RuntimeError('migration failed')
+        release.artisan.side_effect = artisan
+        release.restore.side_effect = RuntimeError('restore failed')
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaisesRegex(RuntimeError, 'restore failed'):
+                deploy(release, self.source(directory))
+        self.assertNotIn(call('up'), release.artisan.call_args_list)
+        self.assertNotIn(call('unlock'), release.helper.call_args_list)
+        release.unlock_release.assert_not_called()
+        release.write_json.assert_not_called()
