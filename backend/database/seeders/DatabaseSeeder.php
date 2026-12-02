@@ -17,8 +17,8 @@ class DatabaseSeeder extends Seeder
         // =============================================
         // ADMIN USER — supply a one-time password outside source control.
         $adminPassword = env('ADMIN_SEED_PASSWORD');
-        if (blank($adminPassword)) {
-            throw new \RuntimeException('ADMIN_SEED_PASSWORD must be set before running DatabaseSeeder.');
+        if (! is_string($adminPassword) || strlen($adminPassword) < 32) {
+            throw new \RuntimeException('ADMIN_SEED_PASSWORD must contain at least 32 characters before seeding.');
         }
 
         // =============================================

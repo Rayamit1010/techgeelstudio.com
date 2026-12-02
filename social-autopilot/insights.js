@@ -30,7 +30,7 @@ async function igInsights(token, id, fetchImpl) {
 function hasUnconfirmedMetaDelivery(record) {
   return [["facebook", record.fbId], ["instagram", record.igId]].some(([platform, id]) => {
     const status = record.platformResults?.[platform]?.status;
-    return !id && ((status && status !== "skipped") || (platform === "facebook" && record.facebookReelId));
+    return !id && Boolean((status && status !== "skipped") || (platform === "facebook" && record.facebookReelId));
   });
 }
 

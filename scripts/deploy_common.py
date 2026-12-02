@@ -50,45 +50,56 @@ class Release:
         return output
 
     def prepare(self):
+        print('Release stage: preparing private backup directory', flush=True)
         self.run(f'umask 077 && mkdir -p {quote(self.backup)} && chmod 700 {quote(self.releases)} {quote(self.backup)}')
 
     def acquire(self):
+        """Acquire exactly once; never remove a lock owned by another release.
+
+        Some SFTP servers return a generic "Failure" rather than EEXIST.
+        The previous owner can remove the lock between mkdir and stat.
+        Reattempt that narrowly identified race, with a finite bound.
+        """
         deadline = time.monotonic() + 600
+        missing_retries = 0
+        print('Release stage: acquiring shared production lock', flush=True)
         while True:
+            if time.monotonic() >= deadline:
+                raise RuntimeError('Another production release is active; refusing overlapping uploads')
             try:
                 self.sftp.mkdir(self.release_lock)
+            except OSError as error:
+                if error.errno not in (None, errno.EEXIST):
+                    raise RuntimeError('Shared release lock mkdir failed') from error
+                try:
+                    self.sftp.stat(self.release_lock)
+                except FileNotFoundError:
+                    # Either an owner just released the directory, or the
+                    # server refused mkdir without an informative errno.
+                    # A bounded retry distinguishes a transient race from a
+                    # persistent permission/storage failure.
+                    missing_retries += 1
+                    if missing_retries > 3:
+                        raise RuntimeError('Shared release lock could not be created after bounded retry') from error
+                    time.sleep(missing_retries)
+                    continue
+                except OSError as stat_error:
+                    raise RuntimeError('Shared release lock state could not be verified') from stat_error
+                missing_retries = 0
+                # A rollback failure deliberately retains this lock. Never
+                # assume an old timestamp authorizes clearing it.
+                time.sleep(5)
+                continue
+
+            # mkdir succeeded: we own the directory. Failure to establish
+            # the owner record is ambiguous; retain the lock and stop.
+            try:
                 with self.sftp.open(self.release_lock + '/owner', 'w') as stream:
                     stream.write(self.backup)
-                return
             except OSError as error:
-                if error.errno != errno.EEXIST:
-                    # SFTP servers can return a generic failure for mkdir on an
-                    # existing directory. Verify existence before waiting.
-                    try:
-                        self.sftp.stat(self.release_lock)
-                    except OSError:
-                        raise error
-                # A cancelled GitHub runner cannot execute the normal cleanup
-                # path, leaving the lock behind indefinitely. Deployments have
-                # a 30-minute job timeout, so a lock older than one hour is
-                # necessarily orphaned and can be recovered safely.
-                try:
-                    age = time.time() - self.sftp.stat(self.release_lock).st_mtime
-                    if age > 3600:
-                        try:
-                            self.sftp.remove(self.release_lock + '/owner')
-                        except OSError:
-                            pass
-                        try:
-                            self.sftp.rmdir(self.release_lock)
-                        except OSError:
-                            pass
-                        continue
-                except OSError:
-                    pass
-                if time.monotonic() >= deadline:
-                    raise RuntimeError('Another production release is active; refusing overlapping uploads')
-                time.sleep(5)
+                raise RuntimeError('Shared release lock owner write failed; inspect retained lock') from error
+            print('Release stage: shared production lock acquired', flush=True)
+            return
 
     def unlock_release(self):
         with self.sftp.open(self.release_lock + '/owner', 'r') as stream:
@@ -157,8 +168,31 @@ class Release:
         self.client.close()
 
 
+DEFAULT_HOST_KEY_FINGERPRINTS = 'SHA256:tkfbr+nemSQUrfdrMyKUmmXacFX4S8bdQhBZaCrc/wI,SHA256:agVN9cCpFPs774lJJhXxbLOSsZ/zSOrwjRntx7nIJ/E,SHA256:hGLPp+9STUdzLVZbck/dQCxxSmgVNZqycUVt0OfrNno'
+
+
+def verify_host_key(server_key, configured=None):
+    """Fail closed on unknown keys, including when an override is empty."""
+    import base64
+    expected = {value.strip() for value in (
+        configured if configured is not None else
+        os.environ.get('SFTP_HOST_KEY_SHA256', DEFAULT_HOST_KEY_FINGERPRINTS)
+    ).split(',') if value.strip()}
+    fingerprint = 'SHA256:' + base64.b64encode(
+        hashlib.sha256(server_key.asbytes()).digest()
+    ).decode('ascii').rstrip('=')
+    if fingerprint not in expected:
+        raise ValueError('Hostinger SSH host key did not match a pinned fingerprint')
+
+
 def connect():
     import paramiko
+
+    class PinnedHostKeyPolicy(paramiko.MissingHostKeyPolicy):
+        def missing_host_key(self, client, hostname, server_key):
+            verify_host_key(server_key)
+            client.get_host_keys().add(hostname, server_key.get_name(), server_key)
+
     user = os.environ.get('SFTP_USER', '')
     if not user:
         raise RuntimeError('SFTP_USER is required')
@@ -180,8 +214,8 @@ def connect():
     last_error = None
     for attempt in range(3):
         client = paramiko.SSHClient()
-        client.load_system_host_keys()
-        client.set_missing_host_key_policy(paramiko.AutoAddPolicy())
+        # Only explicitly pinned keys are trusted; system known_hosts cannot bypass pins.
+        client.set_missing_host_key_policy(PinnedHostKeyPolicy())
         try:
             client.connect(os.environ.get('SFTP_HOST', '92.112.189.51'),
                            port=int(os.environ.get('SFTP_PORT') or '65002'), username=user,
@@ -194,6 +228,9 @@ def connect():
             run_id += '-' + os.environ.get('GITHUB_RUN_ATTEMPT', '1')
             print('SSH authentication: ' + ('key' if key else 'password'))
             return Release(client, sftp, user, revision(), run_id)
+        except ValueError:
+            client.close()
+            raise
         except paramiko.AuthenticationException:
             client.close()
             raise RuntimeError('SSH authentication rejected; refusing repeated login attempts') from None

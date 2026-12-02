@@ -5,7 +5,6 @@ namespace App\Agents;
 use App\Models\Blog;
 use App\Models\Invoice;
 use App\Models\Lead;
-use App\Services\AiProviderService;
 use Illuminate\Support\Facades\Mail;
 
 /**
@@ -29,8 +28,7 @@ class WeeklyAnalyticsAgent extends BaseAgent
             return AgentResult::failure('failed to gather stats');
         }
 
-        $ai      = app(AiProviderService::class);
-        $insight = $this->generateInsight($ai, $stats);
+        $insight = $this->generateInsight($stats);
         $html    = $this->buildReport($stats, $insight);
 
         try {
@@ -79,11 +77,11 @@ class WeeklyAnalyticsAgent extends BaseAgent
         // Revenue change
         $revChange = $revenueLastWeek > 0
             ? round((($revenueThisWeek - $revenueLastWeek) / $revenueLastWeek) * 100, 1)
-            : ($revenueThisWeek > 0 ? 100 : 0);
+            : ($revenueThisWeek > 0 ? null : 0);
 
         $leadChange = $leadsLastWeek > 0
             ? round((($leadsThisWeek - $leadsLastWeek) / $leadsLastWeek) * 100, 1)
-            : ($leadsThisWeek > 0 ? 100 : 0);
+            : ($leadsThisWeek > 0 ? null : 0);
 
         return compact(
             'leadsThisWeek', 'leadsLastWeek', 'leadChange',
@@ -94,32 +92,26 @@ class WeeklyAnalyticsAgent extends BaseAgent
         );
     }
 
-    private function generateInsight(AiProviderService $ai, array $s): string
+    private function generateInsight(array $s): string
     {
-        $rev   = number_format($s['revenueThisWeek'], 0);
-        $revCh = ($s['revChange'] >= 0 ? '+' : '') . $s['revChange'] . '%';
-        $ldCh  = ($s['leadChange'] >= 0 ? '+' : '') . $s['leadChange'] . '%';
+        $leads = $this->comparisonLabel($s['leadChange'], (string) $s['leadsLastWeek']);
+        $revenue = $this->comparisonLabel($s['revChange'], '₹' . number_format($s['revenueLastWeek'], 2));
 
-        $prompt = <<<PROMPT
-Write a short (4–5 sentences) executive insight paragraph for a digital marketing agency weekly report.
+        return sprintf(
+            '%d leads received (%s). Revenue collected: ₹%s (%s). %d urgent leads are recorded. '
+            . '%d overdue invoices total ₹%s. %d blog posts were published. Review urgent leads and verify their source and delivery before attributing results to SEO.',
+            $s['leadsThisWeek'], $leads, number_format($s['revenueThisWeek'], 2), $revenue,
+            $s['urgentLeads'], $s['overdueCount'], number_format($s['overdueTotal'], 2), $s['publishedPosts'],
+        );
+    }
 
-This week's KPIs:
-- Leads: {$s['leadsThisWeek']} total ({$ldCh} vs last week) — {$s['urgentLeads']} currently urgent
-- Revenue collected: ₹{$rev} ({$revCh} vs last week)
-- Overdue invoices: {$s['overdueCount']} totalling ₹{$s['overdueTotal']}
-- New blog posts published: {$s['publishedPosts']}
-
-Tone: data-driven, confident, forward-looking. Start with the most important trend.
-Flag any risks (e.g. overdue revenue, lead drop). End with one recommended focus for next week.
-Output plain text only — no bullet points, no markdown, no HTML.
-PROMPT;
-
-        try {
-            return $ai->generate($prompt, 'You are a senior business analyst writing to a CEO.', 300);
-        } catch (\Throwable $e) {
-            $this->warning('AI insight generation failed: ' . $e->getMessage());
-            return 'Automated insight unavailable this week. Review KPIs below.';
+    private function comparisonLabel(?float $change, string $previous): string
+    {
+        if ($change === null) {
+            return 'new activity; previous period ' . $previous;
         }
+
+        return ($change > 0 ? '+' : '') . $change . '% vs previous period ' . $previous;
     }
 
     private function buildReport(array $s, string $insight): string
@@ -128,8 +120,11 @@ PROMPT;
         $rev      = number_format($s['revenueThisWeek'], 2);
         $revLast  = number_format($s['revenueLastWeek'], 2);
         $overdue  = number_format($s['overdueTotal'], 2);
-        $revArrow = $s['revChange'] >= 0 ? '▲' : '▼';
-        $ldArrow  = $s['leadChange'] >= 0 ? '▲' : '▼';
+        $revArrow = $s['revChange'] === null || $s['revChange'] == 0 ? '' : ($s['revChange'] > 0 ? '▲' : '▼');
+        $ldArrow  = $s['leadChange'] === null || $s['leadChange'] == 0 ? '' : ($s['leadChange'] > 0 ? '▲' : '▼');
+        $revComparison = $this->comparisonLabel($s['revChange'], '₹' . $revLast);
+        $leadComparison = $this->comparisonLabel($s['leadChange'], (string) $s['leadsLastWeek']);
+        $insight = e($insight);
         $revColor = $s['revChange'] >= 0 ? '#0AFF9D' : '#FF3CAC';
         $ldColor  = $s['leadChange'] >= 0 ? '#0AFF9D' : '#FF3CAC';
 
@@ -150,7 +145,7 @@ PROMPT;
 
   <!-- AI Insight -->
   <div style="background:linear-gradient(135deg,rgba(123,47,255,.15),rgba(10,255,157,.08));border:1px solid rgba(123,47,255,.4);border-radius:12px;padding:20px 24px;margin-bottom:24px;">
-    <p style="color:#7B2FFF;font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px">AI Executive Summary</p>
+    <p style="color:#7B2FFF;font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px">Weekly Summary</p>
     <p style="color:#D0D0E8;line-height:1.7;margin:0;font-size:.95rem">{$insight}</p>
   </div>
 
@@ -160,13 +155,13 @@ PROMPT;
     <div style="background:#13132a;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:18px;">
       <p style="color:#8888AA;font-size:.75rem;text-transform:uppercase;margin:0 0 6px">Leads This Week</p>
       <p style="color:#F0F0FF;font-size:2rem;font-weight:800;margin:0">{$s['leadsThisWeek']}</p>
-      <p style="color:{$ldColor};font-size:.82rem;margin:4px 0 0">{$ldArrow} {$s['leadChange']}% vs last week</p>
+      <p style="color:{$ldColor};font-size:.82rem;margin:4px 0 0">{$ldArrow} {$leadComparison}</p>
     </div>
 
     <div style="background:#13132a;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:18px;">
       <p style="color:#8888AA;font-size:.75rem;text-transform:uppercase;margin:0 0 6px">Revenue Collected</p>
       <p style="color:#0AFF9D;font-size:2rem;font-weight:800;margin:0">₹{$rev}</p>
-      <p style="color:{$revColor};font-size:.82rem;margin:4px 0 0">{$revArrow} {$s['revChange']}% vs ₹{$revLast}</p>
+      <p style="color:{$revColor};font-size:.82rem;margin:4px 0 0">{$revArrow} {$revComparison}</p>
     </div>
 
     <div style="background:#13132a;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:18px;">

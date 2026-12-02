@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import PricingClient from "./PricingClient";
 import FAQSection from "@/components/sections/FAQSection";
 
@@ -94,6 +95,13 @@ export default function PricingPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <PricingClient />
+      <section className="section-padding" aria-labelledby="seo-and-ads-pricing">
+        <div className="container" style={{ maxWidth: 850 }}>
+          <h2 id="seo-and-ads-pricing">SEO and Google Ads in one plan</h2>
+          <p>Compare the SEO deliverables and Google Ads management included in each plan. Your media budget is funded separately from your management fees.</p>
+          <p><Link href="/guides/how-much-does-seo-cost-in-india/">Compare SEO scopes and costs</Link> or <Link href="/services/white-label/">request a per-account fulfillment quote for your agency</Link>.</p>
+        </div>
+      </section>
       <FAQSection pageSlug="pricing" title="Pricing FAQs" subtitle="Transparent answers about our packages, billing, and what's included — no surprises." />
     </>
   );

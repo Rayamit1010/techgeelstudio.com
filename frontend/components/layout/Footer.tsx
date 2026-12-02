@@ -92,7 +92,7 @@ const social = [
   },
 ];
 
-const HIDDEN_ON = ["/dashboard", "/login", "/forgot-password", "/reset-password"];
+const HIDDEN_ON = ["/dashboard", "/portal", "/embed", "/login", "/forgot-password", "/reset-password"];
 
 export default function Footer() {
   const pathname = usePathname();
@@ -201,15 +201,15 @@ export default function Footer() {
         }
         .footer__grid {
           display: grid;
-          grid-template-columns: 1.6fr 1fr 1fr 1fr;
+          grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
           gap: 2.5rem;
           padding-bottom: 3rem;
         }
         @media (max-width: 900px) {
-          .footer__grid { grid-template-columns: 1fr 1fr; }
+          .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
         @media (max-width: 560px) {
-          .footer__grid { grid-template-columns: 1fr; }
+          .footer__grid { grid-template-columns: minmax(0, 1fr); }
         }
         .footer__logo {
           display: flex;
@@ -269,14 +269,17 @@ export default function Footer() {
           flex-wrap: wrap;
         }
         .footer__copy { font-size: 0.8rem; color: #475569; }
-        .footer__legal { display: flex; gap: 1.5rem; }
+        .footer__legal { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
+        .footer__col { min-width: 0; }
+        .footer__logo, .footer__social { flex-wrap: wrap; }
+        .footer__contact-list li > :last-child { min-width:0; overflow-wrap:anywhere; }
         @media (max-width: 900px) {
-          .footer__grid { grid-template-columns: 1fr 1fr; }
+          .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
           .footer__col--brand { grid-column: 1 / -1; }
         }
         @media (max-width: 600px) {
           .footer { padding: 3rem 0 0; }
-          .footer__grid { grid-template-columns: 1fr; gap: 2rem; }
+          .footer__grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
           .footer__bottom { flex-direction: column; text-align: center; }
           .footer__legal { justify-content: center; }
         }

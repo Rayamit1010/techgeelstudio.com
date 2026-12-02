@@ -5,9 +5,9 @@
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
-const { hasUnconfirmedMetaDelivery } = require("./insights");
 const { localDate, collectContext } = require("./editorial");
 const { VERSION: CREATIVE_VERSION } = require("./studio-design");
+const { hasUnconfirmedMetaDelivery } = require("./insights");
 const { platformCaptions, qualityIssues, captionIssues } = require("./content-quality");
 const { IDS, configuredPlatforms, pendingPlatforms, publishPending, postX, postYouTube, PublishError, SkipPlatform } = require("./platform-adapters");
 function runtime() {

@@ -81,3 +81,16 @@ test("an unconfirmed Facebook reel cannot make Instagram-only measurements a com
   assert.deepEqual(topPerformers([legacy]), []);
   assert.equal(hasUnconfirmedMetaDelivery({ igId: "ig1", platformResults: { facebook: { status: "skipped" } } }), false);
 });
+
+test("unconfirmed delivery excludes partial legacy campaign measurements from ranking", () => {
+  const { hasUnconfirmedMetaDelivery } = require("../insights");
+  const records = Array.from({ length: 20 }, () => ({
+    pillar: "authority", headline: "Incomplete delivery", igId: "ig1",
+    platformResults: { facebook: { status: "unknown" } },
+    metrics: { complete: true, score: 100 }
+  }));
+  assert.equal(hasUnconfirmedMetaDelivery(records[0]), true);
+  assert.equal(pillarPerformance(records).confident, false);
+  assert.deepEqual(topPerformers(records), []);
+  assert.equal(hasUnconfirmedMetaDelivery({ fbId: "fb1", igId: "ig1" }), false);
+});
