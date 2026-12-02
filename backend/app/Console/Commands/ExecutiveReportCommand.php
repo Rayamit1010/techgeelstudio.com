@@ -137,9 +137,9 @@ class ExecutiveReportCommand extends Command
         $windowLen = max(1, (int) round(now()->diffInDays($since)));
         $prevFrom  = (clone $since)->modify("-{$windowLen} days");
 
-        $newLeads = Lead::where('created_at', '>=', $since)->count();
-        $prevLeads = Lead::whereBetween('created_at', [$prevFrom, $since])->count();
-        $urgent   = Lead::where('priority', 'urgent')->where('status', 'new')->count();
+        $newLeads = Lead::prospects()->where('created_at', '>=', $since)->count();
+        $prevLeads = Lead::prospects()->whereBetween('created_at', [$prevFrom, $since])->count();
+        $urgent   = Lead::prospects()->where('priority', 'urgent')->where('status', 'new')->count();
         $views    = (int) DB::table('page_views')->where('day', '>=', $since->format('Y-m-d'))->sum('views');
         $prevViews = (int) DB::table('page_views')
             ->whereBetween('day', [$prevFrom->format('Y-m-d'), $since->format('Y-m-d')])->sum('views');
@@ -219,34 +219,51 @@ class ExecutiveReportCommand extends Command
             return $l;
         }
 
-        $week    = $gsc->searchAnalytics(now()->subDays(9)->toDateString(), now()->subDays(3)->toDateString(), ['query'], 500) ?? [];
-        $quarter = $gsc->searchAnalytics(now()->subDays(93)->toDateString(), now()->subDays(3)->toDateString(), ['query'], 500) ?? [];
+        $today = now()->toImmutable();
+        $weekStart = $today->subDays(9)->toDateString();
+        $quarterStart = $today->subDays(93)->toDateString();
+        $periodEnd = $today->subDays(3)->toDateString();
 
-        // Totals rather than the sum of dimensioned rows: Google withholds
-        // rare queries, and summing them reported 0 clicks when there were 7.
-        $wT = $gsc->totals(now()->subDays(9)->toDateString(), now()->subDays(3)->toDateString())
-            ?? ['clicks' => 0, 'impressions' => 0, 'position' => 0];
-        $qT = $gsc->totals(now()->subDays(93)->toDateString(), now()->subDays(3)->toDateString())
-            ?? ['clicks' => 0, 'impressions' => 0, 'position' => 0];
+        $wT = $gsc->totals($weekStart, $periodEnd);
+        if ($wT === null) {
+            $l[] = '  Search Console data unavailable: ' . ($gsc->lastError() ?? 'weekly totals request failed');
+
+            return $l;
+        }
+
+        $qT = $gsc->totals($quarterStart, $periodEnd);
+        if ($qT === null) {
+            $l[] = '  Search Console data unavailable: ' . ($gsc->lastError() ?? '90-day totals request failed');
+
+            return $l;
+        }
+
+        $quarter = $gsc->searchAnalytics($quarterStart, $periodEnd, ['query'], 500);
+        $prevWeek = $gsc->totals($today->subDays(16)->toDateString(), $today->subDays(10)->toDateString());
 
         $wClicks = $wT['clicks']; $wImpr = $wT['impressions'];
         $qClicks = $qT['clicks']; $qImpr = $qT['impressions'];
 
-        $prevWeek = $gsc->totals(now()->subDays(16)->toDateString(), now()->subDays(10)->toDateString())
-            ?? ['clicks' => 0, 'impressions' => 0];
+        if ($prevWeek === null) {
+            $l[] = sprintf('  last 7 days : clicks %d, impressions %d (comparison unavailable)', $wClicks, $wImpr);
+        } else {
+            $l[] = '  last 7 days : clicks ' . $this->withTrend($wClicks, $prevWeek['clicks'])
+                 . ', impressions ' . $this->withTrend($wImpr, $prevWeek['impressions']);
+        }
 
-        $l[] = '  last 7 days : clicks ' . $this->withTrend($wClicks, $prevWeek['clicks'])
-             . ', impressions ' . $this->withTrend($wImpr, $prevWeek['impressions']);
-        $l[] = sprintf('  last 90 days: %d click(s), %s impression(s), %d quer(y|ies)', $qClicks, number_format($qImpr), count($quarter));
+        $l[] = sprintf('  last 90 days: %d click(s), %s impression(s)', $qClicks, number_format($qImpr));
+        if ($quarter === null) {
+            $l[] = '  Query breakdown unavailable.';
+        } else {
+            $nearPageOne = count(array_filter($quarter, fn ($r) => ($r['position'] ?? 999) > 10 && ($r['position'] ?? 999) <= 20));
+            $onPageOne = count(array_filter($quarter, fn ($r) => ($r['position'] ?? 999) <= 10));
 
-        // How many queries are within reach of page one — the only bucket
-        // where an improvement turns into a visit any time soon.
-        $nearPageOne = count(array_filter($quarter, fn ($r) => ($r['position'] ?? 999) > 10 && ($r['position'] ?? 999) <= 20));
-        $onPageOne   = count(array_filter($quarter, fn ($r) => ($r['position'] ?? 999) <= 10));
+            $l[] = sprintf('  tracked queries: %d; on page 1: %d; within reach (11-20): %d', count($quarter), $onPageOne, $nearPageOne);
+        }
 
-        $l[] = sprintf('  on page 1   : %d quer(y|ies)   within reach (11-20): %d', $onPageOne, $nearPageOne);
-
-        $l[] = sprintf('  avg position: %.0f over 90 days', $qT['position'] ?? 0);
+        $l[] = $qImpr > 0
+            ? sprintf('  avg position: %.0f over 90 days', $qT['position'])
+            : '  avg position: unavailable (no impressions)';
 
         if ($qImpr > 0 && ($qClicks / $qImpr) < 0.01) {
             $l[] = '';
@@ -258,3 +275,4 @@ class ExecutiveReportCommand extends Command
         return $l;
     }
 }
+

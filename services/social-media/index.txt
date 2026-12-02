@@ -1,0 +1,346 @@
+1:"$Sreact.fragment"
+f:"/_next/static/chunks/27e2u1-8g6zqk.js"
+10:"/_next/static/chunks/2b_pyui685_v_.js"
+11:"/_next/static/chunks/1cd5iye1yir9o.js"
+12:I[68027,["$f","$10","$11"],"default",1]
+:HL["/_next/static/chunks/30sz5mu6j0eq_.css","style"]
+:HL["/_next/static/media/Inter-s.p.0gsaq8ukbf34m.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/JetBrainsMono-s.p.2rmhnsrc80fag.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSans-s.p.1nsast9qgxif8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSansItalic-s.p.3ay2isny9j-bi.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/Syne-s.p.0q5yk5_7q8isg.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2:Ta03,{"@context":"https://schema.org","@graph":[{"@type":["Organization","LocalBusiness","ProfessionalService"],"@id":"https://techgeekstudio.com/#organization","name":"TechGeekStudio","url":"https://techgeekstudio.com","logo":{"@type":"ImageObject","url":"https://techgeekstudio.com/favicon-192x192.png","width":192,"height":192},"image":"https://techgeekstudio.com/og/home.png","description":"Delhi-based digital marketing agency specialising in SEO, Google Ads, social media, conversion-focused websites and AI automation for businesses in India, the US, the UK, the Middle East and Australia.","telephone":"+919354223369","email":"hello@techgeekstudio.com","address":{"@type":"PostalAddress","streetAddress":"E-23, Harijan Basti","addressLocality":"Delhi","addressRegion":"Delhi","postalCode":"110096","addressCountry":"IN"},"geo":{"@type":"GeoCoordinates","latitude":28.6063,"longitude":77.3152},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"19:00"}],"priceRange":"₹₹","currenciesAccepted":"INR","paymentAccepted":"Cash, Credit Card, UPI, Bank Transfer","areaServed":["India","United States","United Kingdom","United Arab Emirates","Saudi Arabia","Australia"],"knowsAbout":["Search engine optimization","Local SEO","Google Ads","Pay-per-click advertising","Social media marketing","Content marketing","Email marketing","WhatsApp marketing","Conversion rate optimization","Lead generation","Web design","Shopify development","AI automation","AI agents","CRM development","Mobile app development"],"serviceType":["SEO Services","PPC Advertising","Social Media Marketing","Web Design","AI Automation","Content Marketing","Graphic Design","Mobile App Development","CRM Development"],"founder":{"@type":"Person","name":"Amit Ray","jobTitle":"Founder & CEO"},"sameAs":["https://www.linkedin.com/company/techgeekstudio","https://www.instagram.com/techgeekstudio","https://twitter.com/techgeekstudio","https://www.facebook.com/profile.php?id=61591901880669","https://in.pinterest.com/techgeekstudio/"]},{"@type":"WebSite","@id":"https://techgeekstudio.com/#website","url":"https://techgeekstudio.com","name":"TechGeekStudio","description":"India's AI-Powered Digital Marketing Agency","publisher":{"@id":"https://techgeekstudio.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://techgeekstudio.com/blog?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}9:X
+c:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$Ld","p":false,"v":null}}]]
+a:[["children",{"s":"social-media","h":512,"d":{"r":"$Lb","p":false,"v":"$9"},"c":"$Qc"}]]
+7:[["children",{"s":"services","h":512,"d":{"r":"$L8","p":false,"v":"$9"},"c":"$Qa"}]]
+0:{"P":null,"c":["","services","social-media",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/27e2u1-8g6zqk.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/2b_pyui685_v_.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/1cd5iye1yir9o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"kIn5da_variable p5xfBG_variable _6jmlyq_variable SUfubq_variable","children":[["$","head",null,{"children":[["$","meta",null,{"name":"theme-color","content":"#F8F9FA"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"children":[["$","a",null,{"href":"#main-content","className":"skip-nav","children":"Skip to main content"}],"$L3","$L4","$L5","$L6"]}]]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":"$Le","p":false,"v":null}},"m":"$undefined","G":["$12",["$L13"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"mifCgTJLuS64tUfUnybv5"}
+14:I[83642,["$f","$10","$11"],"AuthProvider"]
+15:I[65898,["$f","$10","$11"],"default"]
+16:I[57201,["$f","$10","$11"],"default"]
+17:I[14434,["$f","$10","$11"],"default"]
+18:I[7988,["$f","$10","$11"],"default"]
+19:I[39756,["$f","$10","$11"],"default"]
+1a:"/_next/static/chunks/06wsb2315vvly.js"
+1b:I[98168,["$f","$10","$11","$1a"],"default"]
+1c:I[37457,["$f","$10","$11"],"default"]
+28:I[79520,["$f","$10","$11"],""]
+29:"/_next/static/chunks/1mjz6_o_2xzg2.js"
+2a:"/_next/static/chunks/1wlse_8fzxjph.js"
+2b:"/_next/static/chunks/09rnzkug_ldo2.js"
+2c:I[28046,["$f","$10","$11","$29","$2a","$2b"],"default"]
+32:"ViewportBoundary"
+33:I[97367,["$f","$10","$11"],"$32"]
+35:"MetadataBoundary"
+36:I[97367,["$f","$10","$11"],"$35"]
+37:"$Sreact.suspense"
+1d:T2126,
+        @keyframes floatUp {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-18px); }
+        }
+        @keyframes glowPulse {
+          0%, 100% { text-shadow: 0 0 20px #2563EB, 0 0 40px #2563EB, 0 0 80px #2563EB33; }
+          50% { text-shadow: 0 0 40px #4338CA, 0 0 80px #4338CA, 0 0 120px #4338CA55; }
+        }
+        @keyframes scanLine {
+          0% { top: -2px; }
+          100% { top: 100%; }
+        }
+        @keyframes fadeInUp {
+          from { opacity: 0; transform: translateY(30px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes borderGlow {
+          0%, 100% { border-color: #2563EB44; box-shadow: 0 0 12px #2563EB22; }
+          50% { border-color: #4338CA66; box-shadow: 0 0 20px #4338CA33; }
+        }
+        @keyframes spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+        @keyframes counterSpin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(-360deg); }
+        }
+        @keyframes particleFloat {
+          0% { opacity: 0; transform: translateY(0) scale(0); }
+          20% { opacity: 1; transform: translateY(-20px) scale(1); }
+          80% { opacity: 1; }
+          100% { opacity: 0; transform: translateY(-80px) scale(0.5); }
+        }
+
+        .not-found-wrap {
+          min-height: 100vh;
+          background: #F8F9FA;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding: 2rem 1.5rem;
+          position: relative;
+          overflow: hidden;
+          font-family: system-ui, -apple-system, sans-serif;
+        }
+        .not-found-wrap::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background:
+            radial-gradient(ellipse 60% 40% at 30% 20%, #4338CA18 0%, transparent 60%),
+            radial-gradient(ellipse 50% 35% at 75% 75%, #7C3AED14 0%, transparent 55%),
+            radial-gradient(ellipse 40% 30% at 60% 10%, #2563EB10 0%, transparent 50%);
+          pointer-events: none;
+        }
+        .grid-bg {
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(#2563EB08 1px, transparent 1px),
+            linear-gradient(90deg, #2563EB08 1px, transparent 1px);
+          background-size: 60px 60px;
+          pointer-events: none;
+        }
+        .four-o-four {
+          font-size: clamp(7rem, 22vw, 16rem);
+          font-weight: 700;
+          line-height: 1;
+          letter-spacing: -0.04em;
+          color: transparent;
+          -webkit-text-stroke: 2px #2563EB;
+          animation: floatUp 4s ease-in-out infinite, glowPulse 3s ease-in-out infinite;
+          position: relative;
+          user-select: none;
+        }
+        .four-o-four::after {
+          content: '404';
+          position: absolute;
+          inset: 0;
+          color: #2563EB;
+          opacity: 0.05;
+          filter: blur(12px);
+          transform: scale(1.02);
+        }
+        .scanner-box {
+          position: relative;
+          display: inline-block;
+          overflow: hidden;
+        }
+        .scan-line {
+          position: absolute;
+          left: 0;
+          right: 0;
+          height: 2px;
+          background: linear-gradient(90deg, transparent, #2563EB, transparent);
+          animation: scanLine 2.5s linear infinite;
+          pointer-events: none;
+        }
+        .orbit-ring {
+          position: absolute;
+          border-radius: 50%;
+          border: 1px solid #4338CA33;
+          pointer-events: none;
+        }
+        .orbit-ring-1 {
+          width: 400px; height: 400px;
+          top: 50%; left: 50%;
+          margin-top: -200px; margin-left: -200px;
+          animation: spin 20s linear infinite;
+        }
+        .orbit-ring-2 {
+          width: 600px; height: 600px;
+          top: 50%; left: 50%;
+          margin-top: -300px; margin-left: -300px;
+          border-color: #7C3AED18;
+          animation: counterSpin 30s linear infinite;
+        }
+        .orbit-dot {
+          position: absolute;
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          top: -3px;
+          left: 50%;
+          margin-left: -3px;
+          box-shadow: 0 0 8px #2563EB;
+        }
+        .content-block {
+          text-align: center;
+          z-index: 10;
+          animation: fadeInUp 0.7s ease-out both;
+        }
+        .badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: #2563EB15;
+          border: 1px solid #2563EB40;
+          border-radius: 50px;
+          padding: 6px 16px;
+          font-size: 0.78rem;
+          color: #2563EB;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          margin-bottom: 1.5rem;
+        }
+        .badge-dot {
+          width: 6px; height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          display: inline-block;
+          box-shadow: 0 0 6px #2563EB;
+        }
+        .headline {
+          font-size: clamp(1.5rem, 4vw, 2.25rem);
+          font-weight: 700;
+          color: #fff;
+          margin: 1rem 0 0.75rem;
+          line-height: 1.2;
+          animation: fadeInUp 0.7s ease-out 0.1s both;
+        }
+        .sub {
+          color: #6b7280;
+          font-size: 1rem;
+          max-width: 480px;
+          margin: 0 auto 2.5rem;
+          line-height: 1.6;
+          animation: fadeInUp 0.7s ease-out 0.2s both;
+        }
+        .cta-row {
+          display: flex;
+          gap: 1rem;
+          justify-content: center;
+          flex-wrap: wrap;
+          margin-bottom: 3rem;
+          animation: fadeInUp 0.7s ease-out 0.3s both;
+        }
+        .btn-primary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: linear-gradient(135deg, #2563EB, #00cc7a);
+          color: #F8F9FA;
+          font-weight: 700;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          text-decoration: none;
+          transition: transform 0.2s, box-shadow 0.2s;
+          box-shadow: 0 4px 20px #2563EB44;
+        }
+        .btn-primary:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 30px #2563EB66;
+        }
+        .btn-secondary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: transparent;
+          color: #e5e7eb;
+          font-weight: 600;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          border: 1px solid #374151;
+          text-decoration: none;
+          transition: border-color 0.2s, color 0.2s, transform 0.2s;
+        }
+        .btn-secondary:hover {
+          border-color: #4338CA88;
+          color: #c084fc;
+          transform: translateY(-2px);
+        }
+        .quick-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 0.75rem;
+          max-width: 560px;
+          width: 100%;
+          margin: 0 auto;
+          animation: fadeInUp 0.7s ease-out 0.4s both;
+        }
+        @media (max-width: 480px) {
+          .quick-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        .quick-card {
+          background: #F1F5F9;
+          border: 1px solid #1f2937;
+          border-radius: 12px;
+          padding: 14px 12px;
+          text-decoration: none;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 4px;
+          transition: border-color 0.25s, transform 0.2s, background 0.25s;
+          text-align: center;
+        }
+        .quick-card:hover {
+          border-color: #2563EB55;
+          background: #2563EB08;
+          transform: translateY(-3px);
+          animation: borderGlow 2s ease-in-out infinite;
+        }
+        .quick-icon {
+          font-size: 1.4rem;
+          line-height: 1;
+          margin-bottom: 2px;
+        }
+        .quick-label {
+          font-size: 0.85rem;
+          font-weight: 600;
+          color: #e5e7eb;
+        }
+        .quick-desc {
+          font-size: 0.7rem;
+          color: #4b5563;
+        }
+        .error-code {
+          margin-top: 3rem;
+          font-family: monospace;
+          font-size: 0.72rem;
+          color: #1f2937;
+          animation: fadeInUp 0.7s ease-out 0.5s both;
+        }
+      3:["$","$L14",null,{"children":["$","$L15",null,{"children":[["$","$L16",null,{}],["$","$L17",null,{}],["$","$L18",null,{}],["$","main",null,{"id":"main-content","children":["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1b",null,{"children":["$","$L1c",null,{}]}],"templateStyles":[],"templateScripts":[["$","script","script-0",{"src":"/_next/static/chunks/06wsb2315vvly.js","async":true,"nonce":"$undefined"}]],"notFound":[[["$","style",null,{"children":"$1d"}],"$L1e"],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],"$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27"]}]}]
+4:["$","$L28",null,{"id":"ga4-gtm","strategy":"lazyOnload","src":"https://www.googletagmanager.com/gtag/js?id=G-2EWTKRB03K"}]
+5:["$","$L28",null,{"id":"ga4-config","strategy":"afterInteractive","children":"\n          window.dataLayer = window.dataLayer || [];\n          function gtag(){dataLayer.push(arguments);}\n          gtag('js', new Date());\n          gtag('config', 'G-2EWTKRB03K', { page_path: window.location.pathname });\n        "}]
+6:["","","","",["$","$L28",null,{"id":"ms-clarity","strategy":"lazyOnload","children":"\n          (function(c,l,a,r,i,t,y){\n            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};\n            t=l.createElement(r);t.async=1;t.src=\"https://www.clarity.ms/tag/\"+i;\n            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);\n          })(window, document, \"clarity\", \"script\", \"xm6bumnalq\");\n        "}]]
+8:["$","$1","c",{"children":[null,["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1c",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+b:["$","$1","c",{"children":[null,["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1c",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+d:["$","$1","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"name\":\"Social Media Marketing Services\",\"description\":\"Social media strategy, content creation, community management, and paid social advertising for growing brands across India.\",\"url\":\"https://techgeekstudio.com/services/social-media\",\"provider\":{\"@type\":\"Organization\",\"@id\":\"https://techgeekstudio.com/#organization\",\"name\":\"TechGeekStudio\"},\"areaServed\":{\"@type\":\"Country\",\"name\":\"India\"},\"offers\":{\"@type\":\"Offer\",\"price\":\"25000\",\"priceCurrency\":\"INR\",\"availability\":\"https://schema.org/InStock\"}}"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://techgeekstudio.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Services\",\"item\":\"https://techgeekstudio.com/services\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Social Media Marketing\",\"item\":\"https://techgeekstudio.com/services/social-media\"}]}"}}],["$","$L2c",null,{"hideSchemas":true,"color":"#7C3AED","badge":"Social Media Marketing","title":"Followers Don't Pay Bills.","titleHighlight":"Revenue Does.","subtitle":"Social media built around useful content systems, community engagement, lead generation, and measurable campaign learning.","heroStats":[{"value":"Content","label":"Pillar Strategy"},{"value":"Creative","label":"Testing Rhythm"},{"value":"Leads","label":"Conversion Path"}],"services":[{"title":"Social Media Strategy","desc":"Platform selection, content pillars, tone of voice, and competitive positioning tailored to your brand and audience."},{"title":"Content Creation","desc":"Scroll-stopping graphics, carousels, Reels scripts, and copy created by our in-house creative team."},{"title":"Community Management","desc":"Daily monitoring, responding to comments and DMs, and community building to drive engagement and loyalty."},{"title":"Instagram Growth","desc":"Hashtag strategy, Reels optimization, story tactics, and engagement pods to grow your Instagram organically."},{"title":"LinkedIn Marketing","desc":"B2B-focused LinkedIn strategy for thought leadership, lead generation, and professional brand building."},{"title":"Paid Social Advertising","desc":"Meta, Instagram, LinkedIn, and Twitter/X paid campaigns that amplify organic content and drive conversions."},{"title":"Influencer Marketing","desc":"Micro and macro influencer identification, outreach, campaign management, and ROI tracking."},{"title":"Social Analytics","desc":"Monthly reports tracking reach, engagement, follower growth, website traffic from social, and revenue attribution."}],"process":[{"step":"01","title":"Brand Audit","desc":"Review current social presence, competitor analysis, and audience persona research."},{"step":"02","title":"Content Strategy","desc":"Build content pillars, posting calendar, and creative templates aligned with brand identity."},{"step":"03","title":"Content Production","desc":"Weekly content creation, scheduling, and publishing across chosen platforms."},{"step":"04","title":"Engage & Grow","desc":"Daily community management, hashtag optimization, and engagement tactics."},{"step":"05","title":"Analyse & Scale","desc":"Monthly performance review with content refresh and new growth tactics each cycle."}],"faq":[],"longForm":[{"heading":"Social Media That Builds Pipeline, Not Just Followers","body":["Follower counts and likes feel good but rarely pay the bills. The brands that win on social media treat it as a system for building audience, trust, and demand — not a popularity contest. Our social media marketing is built around that distinction: useful content that earns attention, community engagement that builds relationships, and a clear path from a scroll to a lead or sale.","That means every post has a job. Some build awareness, some demonstrate expertise, some drive traffic, and some convert. We plan content as a portfolio that moves people through that journey, and we measure success by reach to the right audience, engagement that signals genuine interest, and the leads and revenue that follow — not vanity metrics that look impressive but mean little. Because we tie content back to business goals from the outset, your social media stops being a cost you justify with screenshots of likes and becomes a channel you can defend with pipeline, enquiries, and revenue — the numbers that actually matter to the people funding your marketing."]},{"heading":"Strategy and Content Pillars Come First","body":["Random posting produces random results. We start with a strategy: who your audience is, which platforms they actually use, what they care about, and how your brand can be genuinely useful or entertaining to them. From there we define content pillars — the recurring themes that give your feed coherence and make your brand recognizable.","We also choose platforms deliberately rather than trying to be everywhere. For B2B brands that usually means a LinkedIn-led strategy; for lifestyle and D2C brands, Instagram and short-form video; for others, a focused mix. Concentrating effort where your audience and buyers actually are beats spreading thin across every network."]},{"heading":"Content and Creative That Stops the Scroll","body":["Attention is the currency of social media, and you have a fraction of a second to earn it. Our in-house creative team produces scroll-stopping graphics, carousels, and video — designed for each platform's format and algorithm rather than recycled across all of them. Strong hooks, clear visual hierarchy, and on-brand design turn a passive scroll into a pause, a read, and an action.","We pair creative quality with consistency. A steady cadence of well-crafted posts keeps your brand present in the feed and signals to both the audience and the algorithm that you are active and worth following."]},{"heading":"Short-Form Video and Reels","body":["Short-form video is the fastest-growing and highest-reach content format across Instagram, YouTube, and beyond. We script, produce, and edit Reels and short videos optimized for each platform — with the hooks, captions, pacing, and sound that the algorithm rewards. For brands that can provide raw footage, we handle full editing; for others, we plan and produce from scratch.","Done consistently, short-form video is often the single most effective way to grow reach and attract new followers organically, because it is the format platforms push hardest to non-followers."]},{"heading":"Community Management and Engagement","body":["Social media is a two-way channel, and the brands that engage outperform the ones that only broadcast. We manage your community — responding to comments and direct messages promptly, joining relevant conversations, and nurturing the relationships that turn followers into advocates and customers. Quick, genuine responses also improve your visibility, because engagement signals matter to the algorithm.","This ongoing engagement protects and grows your brand reputation, surfaces customer questions and objections we can address in content, and turns your social presence into a genuine community rather than a billboard."]},{"heading":"Paid Social That Amplifies What Works","body":["Organic builds the foundation; paid social pours fuel on it. We run Meta, Instagram, and LinkedIn campaigns that amplify your best-performing organic content, reach precise audiences, and retarget people who have already engaged with your brand. Because we can see which organic posts resonate, we put budget behind proven winners rather than guessing.","Paid and organic work best together: organic tells us what the audience loves, paid extends that reach to new prospects, and retargeting converts the warm audiences both create."]},{"heading":"Influencer Marketing Done Right","body":["Influencer marketing works when it is built on fit and authenticity, not just follower count. We identify creators whose audience genuinely overlaps with your target market, vet engagement quality, and manage the entire collaboration — outreach, briefing, content review, and performance tracking. We often favour micro-influencers, who tend to deliver higher engagement and trust at a fraction of the cost of celebrity endorsements.","Handled this way, influencer campaigns put your brand in front of warm, relevant audiences with the credibility of a trusted recommendation — far more persuasive than an ad alone."]},{"heading":"Measuring What Actually Matters","body":["We report on the metrics that connect social media to business outcomes: reach and impressions to the right audience, engagement rate, click-through to your site, lead generation, and revenue influenced. Vanity numbers like raw follower count are context, not the goal.","Every month you get a clear picture of what worked, what did not, and what we are changing next — so your social media investment keeps improving rather than coasting on autopilot."]},{"heading":"Building for B2B and B2C Audiences","body":["B2B and B2C social media are different disciplines, and treating them the same is a common, costly mistake. For B2C and D2C brands, the work centres on visual storytelling, short-form video, community, and creating desire — meeting people in their downtime with content that entertains and inspires. For B2B brands, social is a credibility and lead-generation channel, led by LinkedIn thought leadership, case studies, employee advocacy, and content that helps a buying committee build confidence in your expertise.","We tailor platform mix, content style, tone, and cadence to your model. A SaaS company and a fashion label both belong on social media, but almost nothing about their strategies should look the same — and we build each from its own first principles rather than a one-size-fits-all template."]},{"heading":"Turning Social Proof Into Sales","body":["Social media is where modern buyers check whether a brand is real and trustworthy before they buy. We make that work in your favour by surfacing the proof that builds confidence — customer results, reviews, user-generated content, behind-the-scenes credibility, and testimonials — woven naturally into your content rather than bolted on as obvious advertising.","This steady drumbeat of social proof shortens the distance between discovery and purchase. By the time a prospect reaches your website or sales team, they have already seen evidence that other people like them chose you and were glad they did."]},{"heading":"Consistency and the Content Calendar","body":["Sporadic posting kills momentum on every platform, because algorithms and audiences both reward brands that show up reliably. We plan content ahead with a monthly calendar covering every post — date, platform, format, copy, and visual — and share it for your approval before anything goes live, so you always have full visibility and control over what your brand publishes.","This calendar discipline keeps your presence consistent through busy periods, prevents last-minute scrambles, and ensures your content ladders up to a coherent strategy rather than reacting day to day. Consistency, sustained over months, is what compounds a social presence into a genuine audience and a dependable source of demand."]}]}],"$L2d"],["$L2e","$L2f","$L30"],"$L31"]}]
+e:["$","$1","h",{"children":[null,["$","$L33",null,{"children":"$L34"}],["$","$L36",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$37",null,{"name":"Next.Metadata","children":"$L38"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+13:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+39:I[22016,["$f","$10","$11"],""]
+3a:I[95051,["$f","$10","$11"],"default"]
+3b:I[87392,["$f","$10","$11"],"default"]
+3c:I[2247,["$f","$10","$11"],"default"]
+3d:I[32754,["$f","$10","$11"],"default"]
+3e:I[64925,["$f","$10","$11"],"default"]
+3f:I[53202,["$f","$10","$11"],"default"]
+40:I[89283,["$f","$10","$11"],"default"]
+41:I[4345,["$f","$10","$11"],"default"]
+42:I[46420,["$f","$10","$11"],"default"]
+43:I[29748,["$f","$10","$11","$29","$2a","$2b"],"default"]
+44:I[97367,["$f","$10","$11"],"OutletBoundary"]
+9:C
+1e:["$","div",null,{"className":"not-found-wrap","children":[["$","div",null,{"className":"grid-bg"}],["$","div",null,{"className":"orbit-ring orbit-ring-1","children":["$","div",null,{"className":"orbit-dot"}]}],["$","div",null,{"className":"orbit-ring orbit-ring-2"}],["$","div",null,{"className":"content-block","children":[["$","div",null,{"className":"badge","children":[["$","span",null,{"className":"badge-dot"}],"Error 404"]}],["$","div",null,{"className":"scanner-box","children":[["$","div",null,{"className":"scan-line"}],["$","div",null,{"className":"four-o-four","aria-hidden":"true","children":"404"}]]}],["$","h1",null,{"className":"headline","children":["Lost in the"," ",["$","span",null,{"style":{"color":"#2563EB"},"children":"Digital Space?"}]]}],["$","p",null,{"className":"sub","children":"The page you're looking for doesn't exist or may have been moved. Let us guide you back to something useful."}],["$","div",null,{"className":"cta-row","children":[["$","$L39",null,{"href":"/","className":"btn-primary","children":"⌂ Go Home"}],["$","$L39",null,{"href":"/contact/","className":"btn-secondary","children":"✉ Contact Us"}]]}],["$","nav",null,{"aria-label":"Quick navigation","children":["$","div",null,{"className":"quick-grid","children":[["$","$L39","/",{"href":"/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⌂"}],["$","span",null,{"className":"quick-label","children":"Home"}],["$","span",null,{"className":"quick-desc","children":"Back to start"}]]}],["$","$L39","/services/",{"href":"/services/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⚡"}],["$","span",null,{"className":"quick-label","children":"Services"}],["$","span",null,{"className":"quick-desc","children":"What we do"}]]}],["$","$L39","/blog/",{"href":"/blog/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✍"}],["$","span",null,{"className":"quick-label","children":"Blog"}],["$","span",null,{"className":"quick-desc","children":"Expert insights"}]]}],["$","$L39","/portfolio/",{"href":"/portfolio/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◈"}],["$","span",null,{"className":"quick-label","children":"Portfolio"}],["$","span",null,{"className":"quick-desc","children":"Our work"}]]}],["$","$L39","/about/",{"href":"/about/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◎"}],["$","span",null,{"className":"quick-label","children":"About"}],["$","span",null,{"className":"quick-desc","children":"Our story"}]]}],["$","$L39","/contact/",{"href":"/contact/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✉"}],["$","span",null,{"className":"quick-label","children":"Contact"}],["$","span",null,{"className":"quick-desc","children":"Get in touch"}]]}]]}]}],["$","p",null,{"className":"error-code","children":"TechGeekStudio · HTTP 404 · Page not found"}]]}]]}]
+46:I[27201,["$f","$10","$11"],"IconMark"]
+1f:["$","$L3a",null,{}]
+20:["$","$L3b",null,{}]
+21:["$","$L3c",null,{}]
+22:["$","$L3d",null,{}]
+23:["$","$L3e",null,{}]
+24:["$","$L3f",null,{}]
+25:["$","$L40",null,{}]
+26:["$","$L41",null,{}]
+27:["$","$L42",null,{}]
+2d:["$","$L43",null,{"pageSlug":"services/social-media","title":"Social Media Marketing FAQs","subtitle":"Common questions about our social media management, content creation, and growth strategy."}]
+2e:["$","script","script-0",{"src":"/_next/static/chunks/1mjz6_o_2xzg2.js","async":true,"nonce":"$undefined"}]
+2f:["$","script","script-1",{"src":"/_next/static/chunks/1wlse_8fzxjph.js","async":true,"nonce":"$undefined"}]
+30:["$","script","script-2",{"src":"/_next/static/chunks/09rnzkug_ldo2.js","async":true,"nonce":"$undefined"}]
+31:["$","$L44",null,{"children":["$","$37",null,{"name":"Next.MetadataOutlet","children":"$@45"}]}]
+34:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+38:[["$","title","0",{"children":"Social Media Marketing Services India | TechGeekStudio"}],["$","meta","1",{"name":"description","content":"Strategy, content creation, community management & paid social for Instagram, LinkedIn & YouTube. We grow audiences that convert — not just vanity followers."}],["$","meta","2",{"name":"author","content":"TechGeekStudio"}],["$","meta","3",{"name":"creator","content":"TechGeekStudio"}],["$","meta","4",{"name":"robots","content":"index, follow"}],["$","meta","5",{"name":"googlebot","content":"index, follow"}],["$","link","6",{"rel":"canonical","href":"https://techgeekstudio.com/services/social-media/"}],["$","meta","7",{"property":"og:title","content":"Social Media Marketing Services India | TechGeekStudio"}],["$","meta","8",{"property":"og:description","content":"Strategy, content creation, community management & paid social for Instagram, LinkedIn & YouTube. We grow audiences that convert — not just vanity followers."}],["$","meta","9",{"property":"og:url","content":"https://techgeekstudio.com/services/social-media/"}],["$","meta","10",{"property":"og:image","content":"https://techgeekstudio.com/og/social-media.png"}],["$","meta","11",{"property":"og:image:width","content":"1200"}],["$","meta","12",{"property":"og:image:height","content":"630"}],["$","meta","13",{"property":"og:image:alt","content":"TechGeekStudio Social Media"}],["$","meta","14",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","15",{"name":"twitter:title","content":"Social Media Marketing Services India | TechGeekStudio"}],["$","meta","16",{"name":"twitter:description","content":"Strategy, content creation, community management & paid social for Instagram, LinkedIn & YouTube. Audiences that convert."}],["$","meta","17",{"name":"twitter:image","content":"https://techgeekstudio.com/og/social-media.png"}],["$","link","18",{"rel":"icon","href":"/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","link","19",{"rel":"icon","href":"/favicon.svg","type":"image/svg+xml"}],["$","link","20",{"rel":"icon","href":"/favicon-32x32.png","type":"image/png","sizes":"32x32"}],["$","link","21",{"rel":"icon","href":"/favicon-16x16.png","type":"image/png","sizes":"16x16"}],["$","link","22",{"rel":"icon","href":"/favicon.ico","type":"image/x-icon"}],["$","link","23",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png","sizes":"180x180"}],["$","link","24",{"rel":"icon","href":"/favicon-192x192.png","sizes":"192x192"}],["$","$L46","25",{}]]
+45:null

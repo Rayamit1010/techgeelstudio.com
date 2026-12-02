@@ -1,7 +1,6 @@
 name: CI
 
 on:
-  workflow_dispatch:
   push:
     branches: [main, develop]
   pull_request:
@@ -10,25 +9,57 @@ on:
 permissions:
   contents: read
 
-# Cancel superseded validation only, never a production deployment.
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  changes:
+    name: Select PR checks
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    outputs:
+      app: ${{ steps.scope.outputs.app }}
+      social: ${{ steps.scope.outputs.social }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+      - name: Verify conservative CI selection
+        run: python3 -m unittest discover -s tests_ci -v
+      - name: Hostinger monitor wrapper regression tests
+        run: |
+          bash -n scripts/hostinger/preflight.sh
+          bash -n scripts/hostinger/run-smoke.sh
+          python3 -m unittest discover -s tests -p 'test_hostinger_smoke_wrapper.py' -v
+      - name: Read PR base
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          # A missing base falls back to the complete suite in ci_scope.py.
+          if [[ "$BASE_SHA" =~ ^[0-9a-fA-F]{40}$ ]]; then
+            git fetch --no-tags --depth=1 origin "$BASE_SHA" || true
+          fi
+      - name: Select affected jobs
+        id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: python3 scripts/ci_scope.py
+
   social-autopilot:
+    needs: changes
+    # Pushes always run every suite; selection failures also run everything.
+    if: ${{ !cancelled() && (github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.social == 'true') }}
     name: Social Autopilot (Node)
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     defaults:
       run:
         working-directory: social-autopilot
     steps:
       - name: Checkout code
         uses: actions/checkout@v5
-      - name: Deployment regression tests (offline)
-        working-directory: .
-        run: python3 -m unittest discover -s tests -p 'test_deploy_backend.py' -v
       - name: Setup Node.js
         uses: actions/setup-node@v5
         with:
@@ -36,19 +67,22 @@ jobs:
           cache: 'npm'
           cache-dependency-path: social-autopilot/package-lock.json
       - name: Install dependencies
-        run: npm ci
+        run: bash ../scripts/ci-portable.sh social-install
       - name: Run tests
-        run: npm test
+        run: bash ../scripts/ci-portable.sh social-test
       - name: Verify runtime dependencies
-        run: npm run health
+        run: bash ../scripts/ci-portable.sh social-health
 
   # ─────────────────────────────────────────
   # Frontend — TypeScript check + build
   # ─────────────────────────────────────────
   frontend:
+    needs: changes
+    # Pushes always run every suite; selection failures also run everything.
+    if: ${{ !cancelled() && (github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.app == 'true') }}
     name: Frontend (Next.js)
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
 
     defaults:
       run:
@@ -66,35 +100,22 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
 
       - name: Install dependencies
-        run: npm ci
+        run: bash ../scripts/ci-portable.sh frontend-install
 
-      - name: Content rendering regression tests
-        run: node --experimental-strip-types --test scripts/content-text.test.mjs
+      - name: Content, lead routing and mailbox regression tests
+        run: bash ../scripts/ci-portable.sh frontend-test
 
       - name: TypeScript check
-        run: npx tsc --noEmit
+        run: bash ../scripts/ci-portable.sh frontend-typecheck
 
       - name: Lint
         # The repository's legacy full-tree lint currently contains unrelated
         # violations. Keep Phase 1's gate focused on the files changed here;
         # the TypeScript check and production build still cover the full app.
-        run: >-
-          npx eslint
-          app/about/AboutClient.tsx app/blog/BlogClient.tsx
-          app/blog/[slug]/BlogPostClient.tsx app/contact/ContactClient.tsx
-          app/page.tsx app/portfolio/PortfolioClient.tsx
-          app/portfolio/[slug]/PortfolioDetailClient.tsx app/portfolio/page.tsx
-          app/pricing/PricingClient.tsx app/pricing/page.tsx app/terms/page.tsx
-          components/chatbot/ChatWidget.tsx components/common/ExitIntentPopup.tsx
-          components/sections/BlogPreview.tsx components/sections/CtaBanner.tsx
-          components/sections/HeroSection.tsx components/sections/MidPageCta.tsx
-          components/sections/NewsletterSection.tsx components/sections/PricingTeaser.tsx
-          components/sections/StatsSection.tsx components/sections/TermsAtGlance.tsx
-          components/sections/TrustedBySection.tsx components/sections/WhyUsSection.tsx
-          lib/business-terms.ts lib/content-text.ts lib/faq-data.ts
+        run: bash ../scripts/ci-portable.sh frontend-lint
 
       - name: Build (static export)
-        run: npm run build
+        run: bash ../scripts/ci-portable.sh frontend-build
         env:
           NEXT_EXPORT: "true"
           NEXT_PUBLIC_BACKEND_URL: http://localhost:8000
@@ -104,9 +125,14 @@ jobs:
   # Backend — Laravel tests
   # ─────────────────────────────────────────
   backend:
+    needs: changes
+    # Pushes always run every suite; selection failures also run everything.
+    if: ${{ !cancelled() && (github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.app == 'true') }}
     name: Backend (Laravel)
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+    env:
+      COMPOSER_CACHE_DIR: ${{ github.workspace }}/.composer-cache
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
 
     defaults:
       run:
@@ -116,41 +142,61 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v5
 
+      - name: Deployment guard regression tests
+        working-directory: .
+        run: bash scripts/ci-portable.sh backend-guard
+
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
-          extensions: pdo, pdo_sqlite, sqlite3, mbstring, xml, curl
+          extensions: pdo, pdo_sqlite, sqlite3, mbstring, xml, curl, imap
           coverage: none
 
+      - name: Validate private release helper syntax
+        run: bash ../scripts/ci-portable.sh backend-lint
+
+      - name: Cache Composer downloads
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.COMPOSER_CACHE_DIR }}/files
+          # Keep PR caches separate from trusted push caches. Never cache .env or vendor.
+          key: composer-files-${{ runner.os }}-${{ github.event_name }}-${{ hashFiles('backend/composer.lock') }}
+          restore-keys: |
+            composer-files-${{ runner.os }}-${{ github.event_name }}-
+
       - name: Install Composer dependencies
-        run: composer install --prefer-dist --no-progress --no-interaction
+        run: bash ../scripts/ci-portable.sh backend-install
 
       - name: Copy environment file
-        run: cp .env.example .env
+        run: bash ../scripts/ci-portable.sh backend-env
 
       - name: Generate application key
-        run: php artisan key:generate
+        run: bash ../scripts/ci-portable.sh backend-key
 
       - name: Run database migrations
-        run: php artisan migrate --force
+        run: bash ../scripts/ci-portable.sh backend-migrate
         env:
           DB_CONNECTION: sqlite
 
-      # The verdict comes from the baseline check below, not from this step.
-      #
-      # This step used to carry `continue-on-error: true` on its own, which made
-      # the whole job report SUCCESS with five tests failing — and a real bug in
-      # the blog-refresh pipeline sat behind that green tick unnoticed. The flag
-      # stays here only so the run always reaches the check; the check is what
-      # passes or fails the job.
+      # The baseline is empty. Any test-process failure must fail CI, including
+      # crashes that occur after PHPUnit writes a partial JUnit report.
       - name: Run tests
-        run: php artisan test --log-junit junit.xml
-        continue-on-error: true
+        id: backend-tests
+        run: bash ../scripts/ci-portable.sh backend-test
         env:
           DB_CONNECTION: sqlite
 
-      # Fails on any failure NOT recorded in tests/known-failures.txt.
-      # No continue-on-error here — this step decides the job.
+      # Keep report diagnostics even when the test process failed.
       - name: Fail on new test failures
-        run: php tests/baseline-check.php junit.xml tests/known-failures.txt
+        if: ${{ always() && steps.backend-tests.outcome != 'skipped' }}
+        run: bash ../scripts/ci-portable.sh backend-baseline
+
+      - name: Preserve backend test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-junit-${{ github.run_attempt }}
+          path: backend/junit.xml
+          if-no-files-found: warn
+          retention-days: 7

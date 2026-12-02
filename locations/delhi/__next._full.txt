@@ -1,0 +1,395 @@
+1:"$Sreact.fragment"
+f:"/_next/static/chunks/27e2u1-8g6zqk.js"
+10:"/_next/static/chunks/2b_pyui685_v_.js"
+11:"/_next/static/chunks/1cd5iye1yir9o.js"
+12:I[68027,["$f","$10","$11"],"default",1]
+:HL["/_next/static/chunks/30sz5mu6j0eq_.css","style"]
+:HL["/_next/static/media/Inter-s.p.0gsaq8ukbf34m.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/JetBrainsMono-s.p.2rmhnsrc80fag.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSans-s.p.1nsast9qgxif8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSansItalic-s.p.3ay2isny9j-bi.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/Syne-s.p.0q5yk5_7q8isg.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2:Ta03,{"@context":"https://schema.org","@graph":[{"@type":["Organization","LocalBusiness","ProfessionalService"],"@id":"https://techgeekstudio.com/#organization","name":"TechGeekStudio","url":"https://techgeekstudio.com","logo":{"@type":"ImageObject","url":"https://techgeekstudio.com/favicon-192x192.png","width":192,"height":192},"image":"https://techgeekstudio.com/og/home.png","description":"Delhi-based digital marketing agency specialising in SEO, Google Ads, social media, conversion-focused websites and AI automation for businesses in India, the US, the UK, the Middle East and Australia.","telephone":"+919354223369","email":"hello@techgeekstudio.com","address":{"@type":"PostalAddress","streetAddress":"E-23, Harijan Basti","addressLocality":"Delhi","addressRegion":"Delhi","postalCode":"110096","addressCountry":"IN"},"geo":{"@type":"GeoCoordinates","latitude":28.6063,"longitude":77.3152},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"19:00"}],"priceRange":"₹₹","currenciesAccepted":"INR","paymentAccepted":"Cash, Credit Card, UPI, Bank Transfer","areaServed":["India","United States","United Kingdom","United Arab Emirates","Saudi Arabia","Australia"],"knowsAbout":["Search engine optimization","Local SEO","Google Ads","Pay-per-click advertising","Social media marketing","Content marketing","Email marketing","WhatsApp marketing","Conversion rate optimization","Lead generation","Web design","Shopify development","AI automation","AI agents","CRM development","Mobile app development"],"serviceType":["SEO Services","PPC Advertising","Social Media Marketing","Web Design","AI Automation","Content Marketing","Graphic Design","Mobile App Development","CRM Development"],"founder":{"@type":"Person","name":"Amit Ray","jobTitle":"Founder & CEO"},"sameAs":["https://www.linkedin.com/company/techgeekstudio","https://www.instagram.com/techgeekstudio","https://twitter.com/techgeekstudio","https://www.facebook.com/profile.php?id=61591901880669","https://in.pinterest.com/techgeekstudio/"]},{"@type":"WebSite","@id":"https://techgeekstudio.com/#website","url":"https://techgeekstudio.com","name":"TechGeekStudio","description":"India's AI-Powered Digital Marketing Agency","publisher":{"@id":"https://techgeekstudio.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://techgeekstudio.com/blog?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}9:X
+c:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$Ld","p":false,"v":null}}]]
+a:[["children",{"s":{"n":"city","t":"d","k":"delhi","s":[]},"h":66048,"d":{"r":"$Lb","p":false,"v":"$9"},"c":"$Qc"}]]
+7:[["children",{"s":"locations","h":131584,"d":{"r":"$L8","p":false,"v":"$9"},"c":"$Qa"}]]
+0:{"P":null,"c":["","locations","delhi",""],"q":"","i":false,"t":{"t":{"s":"","h":131600,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/27e2u1-8g6zqk.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/2b_pyui685_v_.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/1cd5iye1yir9o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"kIn5da_variable p5xfBG_variable _6jmlyq_variable SUfubq_variable","children":[["$","head",null,{"children":[["$","meta",null,{"name":"theme-color","content":"#F8F9FA"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"children":[["$","a",null,{"href":"#main-content","className":"skip-nav","children":"Skip to main content"}],"$L3","$L4","$L5","$L6"]}]]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":"$Le","p":false,"v":null}},"m":"$undefined","G":["$12",["$L13"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"mifCgTJLuS64tUfUnybv5"}
+14:I[83642,["$f","$10","$11"],"AuthProvider"]
+15:I[65898,["$f","$10","$11"],"default"]
+16:I[57201,["$f","$10","$11"],"default"]
+17:I[14434,["$f","$10","$11"],"default"]
+18:I[7988,["$f","$10","$11"],"default"]
+19:I[39756,["$f","$10","$11"],"default"]
+1a:"/_next/static/chunks/06wsb2315vvly.js"
+1b:I[98168,["$f","$10","$11","$1a"],"default"]
+1c:I[37457,["$f","$10","$11"],"default"]
+28:I[79520,["$f","$10","$11"],""]
+2a:I[97367,["$f","$10","$11"],"OutletBoundary"]
+2b:"$Sreact.suspense"
+2d:"ViewportBoundary"
+2e:I[97367,["$f","$10","$11"],"$2d"]
+30:"MetadataBoundary"
+31:I[97367,["$f","$10","$11"],"$30"]
+1d:T2126,
+        @keyframes floatUp {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-18px); }
+        }
+        @keyframes glowPulse {
+          0%, 100% { text-shadow: 0 0 20px #2563EB, 0 0 40px #2563EB, 0 0 80px #2563EB33; }
+          50% { text-shadow: 0 0 40px #4338CA, 0 0 80px #4338CA, 0 0 120px #4338CA55; }
+        }
+        @keyframes scanLine {
+          0% { top: -2px; }
+          100% { top: 100%; }
+        }
+        @keyframes fadeInUp {
+          from { opacity: 0; transform: translateY(30px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes borderGlow {
+          0%, 100% { border-color: #2563EB44; box-shadow: 0 0 12px #2563EB22; }
+          50% { border-color: #4338CA66; box-shadow: 0 0 20px #4338CA33; }
+        }
+        @keyframes spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+        @keyframes counterSpin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(-360deg); }
+        }
+        @keyframes particleFloat {
+          0% { opacity: 0; transform: translateY(0) scale(0); }
+          20% { opacity: 1; transform: translateY(-20px) scale(1); }
+          80% { opacity: 1; }
+          100% { opacity: 0; transform: translateY(-80px) scale(0.5); }
+        }
+
+        .not-found-wrap {
+          min-height: 100vh;
+          background: #F8F9FA;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding: 2rem 1.5rem;
+          position: relative;
+          overflow: hidden;
+          font-family: system-ui, -apple-system, sans-serif;
+        }
+        .not-found-wrap::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background:
+            radial-gradient(ellipse 60% 40% at 30% 20%, #4338CA18 0%, transparent 60%),
+            radial-gradient(ellipse 50% 35% at 75% 75%, #7C3AED14 0%, transparent 55%),
+            radial-gradient(ellipse 40% 30% at 60% 10%, #2563EB10 0%, transparent 50%);
+          pointer-events: none;
+        }
+        .grid-bg {
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(#2563EB08 1px, transparent 1px),
+            linear-gradient(90deg, #2563EB08 1px, transparent 1px);
+          background-size: 60px 60px;
+          pointer-events: none;
+        }
+        .four-o-four {
+          font-size: clamp(7rem, 22vw, 16rem);
+          font-weight: 700;
+          line-height: 1;
+          letter-spacing: -0.04em;
+          color: transparent;
+          -webkit-text-stroke: 2px #2563EB;
+          animation: floatUp 4s ease-in-out infinite, glowPulse 3s ease-in-out infinite;
+          position: relative;
+          user-select: none;
+        }
+        .four-o-four::after {
+          content: '404';
+          position: absolute;
+          inset: 0;
+          color: #2563EB;
+          opacity: 0.05;
+          filter: blur(12px);
+          transform: scale(1.02);
+        }
+        .scanner-box {
+          position: relative;
+          display: inline-block;
+          overflow: hidden;
+        }
+        .scan-line {
+          position: absolute;
+          left: 0;
+          right: 0;
+          height: 2px;
+          background: linear-gradient(90deg, transparent, #2563EB, transparent);
+          animation: scanLine 2.5s linear infinite;
+          pointer-events: none;
+        }
+        .orbit-ring {
+          position: absolute;
+          border-radius: 50%;
+          border: 1px solid #4338CA33;
+          pointer-events: none;
+        }
+        .orbit-ring-1 {
+          width: 400px; height: 400px;
+          top: 50%; left: 50%;
+          margin-top: -200px; margin-left: -200px;
+          animation: spin 20s linear infinite;
+        }
+        .orbit-ring-2 {
+          width: 600px; height: 600px;
+          top: 50%; left: 50%;
+          margin-top: -300px; margin-left: -300px;
+          border-color: #7C3AED18;
+          animation: counterSpin 30s linear infinite;
+        }
+        .orbit-dot {
+          position: absolute;
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          top: -3px;
+          left: 50%;
+          margin-left: -3px;
+          box-shadow: 0 0 8px #2563EB;
+        }
+        .content-block {
+          text-align: center;
+          z-index: 10;
+          animation: fadeInUp 0.7s ease-out both;
+        }
+        .badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: #2563EB15;
+          border: 1px solid #2563EB40;
+          border-radius: 50px;
+          padding: 6px 16px;
+          font-size: 0.78rem;
+          color: #2563EB;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          margin-bottom: 1.5rem;
+        }
+        .badge-dot {
+          width: 6px; height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          display: inline-block;
+          box-shadow: 0 0 6px #2563EB;
+        }
+        .headline {
+          font-size: clamp(1.5rem, 4vw, 2.25rem);
+          font-weight: 700;
+          color: #fff;
+          margin: 1rem 0 0.75rem;
+          line-height: 1.2;
+          animation: fadeInUp 0.7s ease-out 0.1s both;
+        }
+        .sub {
+          color: #6b7280;
+          font-size: 1rem;
+          max-width: 480px;
+          margin: 0 auto 2.5rem;
+          line-height: 1.6;
+          animation: fadeInUp 0.7s ease-out 0.2s both;
+        }
+        .cta-row {
+          display: flex;
+          gap: 1rem;
+          justify-content: center;
+          flex-wrap: wrap;
+          margin-bottom: 3rem;
+          animation: fadeInUp 0.7s ease-out 0.3s both;
+        }
+        .btn-primary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: linear-gradient(135deg, #2563EB, #00cc7a);
+          color: #F8F9FA;
+          font-weight: 700;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          text-decoration: none;
+          transition: transform 0.2s, box-shadow 0.2s;
+          box-shadow: 0 4px 20px #2563EB44;
+        }
+        .btn-primary:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 30px #2563EB66;
+        }
+        .btn-secondary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: transparent;
+          color: #e5e7eb;
+          font-weight: 600;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          border: 1px solid #374151;
+          text-decoration: none;
+          transition: border-color 0.2s, color 0.2s, transform 0.2s;
+        }
+        .btn-secondary:hover {
+          border-color: #4338CA88;
+          color: #c084fc;
+          transform: translateY(-2px);
+        }
+        .quick-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 0.75rem;
+          max-width: 560px;
+          width: 100%;
+          margin: 0 auto;
+          animation: fadeInUp 0.7s ease-out 0.4s both;
+        }
+        @media (max-width: 480px) {
+          .quick-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        .quick-card {
+          background: #F1F5F9;
+          border: 1px solid #1f2937;
+          border-radius: 12px;
+          padding: 14px 12px;
+          text-decoration: none;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 4px;
+          transition: border-color 0.25s, transform 0.2s, background 0.25s;
+          text-align: center;
+        }
+        .quick-card:hover {
+          border-color: #2563EB55;
+          background: #2563EB08;
+          transform: translateY(-3px);
+          animation: borderGlow 2s ease-in-out infinite;
+        }
+        .quick-icon {
+          font-size: 1.4rem;
+          line-height: 1;
+          margin-bottom: 2px;
+        }
+        .quick-label {
+          font-size: 0.85rem;
+          font-weight: 600;
+          color: #e5e7eb;
+        }
+        .quick-desc {
+          font-size: 0.7rem;
+          color: #4b5563;
+        }
+        .error-code {
+          margin-top: 3rem;
+          font-family: monospace;
+          font-size: 0.72rem;
+          color: #1f2937;
+          animation: fadeInUp 0.7s ease-out 0.5s both;
+        }
+      3:["$","$L14",null,{"children":["$","$L15",null,{"children":[["$","$L16",null,{}],["$","$L17",null,{}],["$","$L18",null,{}],["$","main",null,{"id":"main-content","children":["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1b",null,{"children":["$","$L1c",null,{}]}],"templateStyles":[],"templateScripts":[["$","script","script-0",{"src":"/_next/static/chunks/06wsb2315vvly.js","async":true,"nonce":"$undefined"}]],"notFound":[[["$","style",null,{"children":"$1d"}],"$L1e"],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],"$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27"]}]}]
+4:["$","$L28",null,{"id":"ga4-gtm","strategy":"lazyOnload","src":"https://www.googletagmanager.com/gtag/js?id=G-2EWTKRB03K"}]
+5:["$","$L28",null,{"id":"ga4-config","strategy":"afterInteractive","children":"\n          window.dataLayer = window.dataLayer || [];\n          function gtag(){dataLayer.push(arguments);}\n          gtag('js', new Date());\n          gtag('config', 'G-2EWTKRB03K', { page_path: window.location.pathname });\n        "}]
+6:["","","","",["$","$L28",null,{"id":"ms-clarity","strategy":"lazyOnload","children":"\n          (function(c,l,a,r,i,t,y){\n            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};\n            t=l.createElement(r);t.async=1;t.src=\"https://www.clarity.ms/tag/\"+i;\n            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);\n          })(window, document, \"clarity\", \"script\", \"xm6bumnalq\");\n        "}]]
+8:["$","$1","c",{"children":[null,["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1c",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+b:["$","$1","c",{"children":[null,["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1c",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+d:["$","$1","c",{"children":["$L29",[["$","script","script-0",{"src":"/_next/static/chunks/1rl3_qp-kn8lx.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/1wlse_8fzxjph.js","async":true,"nonce":"$undefined"}]],["$","$L2a",null,{"children":["$","$2b",null,{"name":"Next.MetadataOutlet","children":"$@2c"}]}]]}]
+e:["$","$1","h",{"children":[null,["$","$L2e",null,{"children":"$L2f"}],["$","$L31",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$2b",null,{"name":"Next.Metadata","children":"$L32"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+13:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+33:"/_next/static/chunks/1rl3_qp-kn8lx.js"
+34:"/_next/static/chunks/1wlse_8fzxjph.js"
+35:I[22016,["$f","$10","$11","$33","$34"],""]
+36:I[95051,["$f","$10","$11"],"default"]
+37:I[87392,["$f","$10","$11"],"default"]
+38:I[2247,["$f","$10","$11"],"default"]
+39:I[32754,["$f","$10","$11"],"default"]
+3a:I[64925,["$f","$10","$11"],"default"]
+3b:I[53202,["$f","$10","$11"],"default"]
+3c:I[89283,["$f","$10","$11"],"default"]
+3d:I[4345,["$f","$10","$11"],"default"]
+3e:I[46420,["$f","$10","$11"],"default"]
+9:C
+1e:["$","div",null,{"className":"not-found-wrap","children":[["$","div",null,{"className":"grid-bg"}],["$","div",null,{"className":"orbit-ring orbit-ring-1","children":["$","div",null,{"className":"orbit-dot"}]}],["$","div",null,{"className":"orbit-ring orbit-ring-2"}],["$","div",null,{"className":"content-block","children":[["$","div",null,{"className":"badge","children":[["$","span",null,{"className":"badge-dot"}],"Error 404"]}],["$","div",null,{"className":"scanner-box","children":[["$","div",null,{"className":"scan-line"}],["$","div",null,{"className":"four-o-four","aria-hidden":"true","children":"404"}]]}],["$","h1",null,{"className":"headline","children":["Lost in the"," ",["$","span",null,{"style":{"color":"#2563EB"},"children":"Digital Space?"}]]}],["$","p",null,{"className":"sub","children":"The page you're looking for doesn't exist or may have been moved. Let us guide you back to something useful."}],["$","div",null,{"className":"cta-row","children":[["$","$L35",null,{"href":"/","className":"btn-primary","children":"⌂ Go Home"}],["$","$L35",null,{"href":"/contact/","className":"btn-secondary","children":"✉ Contact Us"}]]}],["$","nav",null,{"aria-label":"Quick navigation","children":["$","div",null,{"className":"quick-grid","children":[["$","$L35","/",{"href":"/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⌂"}],["$","span",null,{"className":"quick-label","children":"Home"}],["$","span",null,{"className":"quick-desc","children":"Back to start"}]]}],["$","$L35","/services/",{"href":"/services/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⚡"}],["$","span",null,{"className":"quick-label","children":"Services"}],["$","span",null,{"className":"quick-desc","children":"What we do"}]]}],["$","$L35","/blog/",{"href":"/blog/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✍"}],["$","span",null,{"className":"quick-label","children":"Blog"}],["$","span",null,{"className":"quick-desc","children":"Expert insights"}]]}],["$","$L35","/portfolio/",{"href":"/portfolio/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◈"}],["$","span",null,{"className":"quick-label","children":"Portfolio"}],["$","span",null,{"className":"quick-desc","children":"Our work"}]]}],["$","$L35","/about/",{"href":"/about/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◎"}],["$","span",null,{"className":"quick-label","children":"About"}],["$","span",null,{"className":"quick-desc","children":"Our story"}]]}],["$","$L35","/contact/",{"href":"/contact/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✉"}],["$","span",null,{"className":"quick-label","children":"Contact"}],["$","span",null,{"className":"quick-desc","children":"Get in touch"}]]}]]}]}],["$","p",null,{"className":"error-code","children":"TechGeekStudio · HTTP 404 · Page not found"}]]}]]}]
+1f:["$","$L36",null,{}]
+20:["$","$L37",null,{}]
+21:["$","$L38",null,{}]
+22:["$","$L39",null,{}]
+23:["$","$L3a",null,{}]
+24:["$","$L3b",null,{}]
+25:["$","$L3c",null,{}]
+26:["$","$L3d",null,{}]
+27:["$","$L3e",null,{}]
+3f:T499,{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://techgeekstudio.com/locations/delhi#professionalservice","name":"TechGeekStudio","url":"https://techgeekstudio.com/locations/delhi","telephone":"+91-93542-23369","email":"hello@techgeekstudio.com","description":"A Delhi-based, AI-powered digital marketing studio for businesses across Delhi NCR — SEO, Google Ads, websites and lead tracking from a team in your own city.","serviceType":"Digital Marketing Services in Delhi","areaServed":[{"@type":"City","name":"Delhi"},{"@type":"Country","name":"India"}],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Digital Marketing Services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Delhi SEO Services"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"PPC Advertising Delhi"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Social Media Delhi"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Web Design Delhi NCR"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Content Marketing Delhi"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Performance Marketing"}}]}}40:T991,{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do you work across Delhi, Noida, and Gurugram?","acceptedAnswer":{"@type":"Answer","text":"Yes. We treat Delhi NCR as a connected market but still build separate targeting, landing pages, and content for Delhi, Noida, Gurugram, and other high-intent pockets where buyer behavior differs."}},{"@type":"Question","name":"Is Delhi SEO different from national SEO?","acceptedAnswer":{"@type":"Answer","text":"Usually yes. Delhi SEO needs a stronger local angle, better internal linking between service and location pages, and a content strategy that reflects the industries and neighborhoods you actually sell into."}},{"@type":"Question","name":"What channels work best for Delhi NCR B2B brands?","acceptedAnswer":{"@type":"Answer","text":"SEO, LinkedIn content, Google Search, and remarketing usually work best for B2B in NCR. The right mix depends on deal size, sales cycle length, and whether the brand needs awareness or qualified pipeline first."}},{"@type":"Question","name":"Can you help with both lead generation and brand positioning?","acceptedAnswer":{"@type":"Answer","text":"Yes. For Delhi brands, we often run performance campaigns and authority-building content in parallel so the business can generate leads now while improving long-term brand trust."}},{"@type":"Question","name":"Where is your office, and can we meet in person?","acceptedAnswer":{"@type":"Answer","text":"We're at E-23, Harijan Basti, Delhi 110096, in East Delhi near the Noida border. Clients anywhere in Delhi NCR can meet us in person by appointment. Call or WhatsApp +91 93542 23369 to arrange a time."}},{"@type":"Question","name":"How much does digital marketing cost for a Delhi business?","acceptedAnswer":{"@type":"Answer","text":"Our monthly plans start at ₹25,000 for Starter, ₹55,000 for Growth and ₹1,20,000 for Scale, with lower monthly rates when billed annually. Ad spend is paid directly to Google or Meta and is separate from our fee. The pricing page has the details of each plan."}},{"@type":"Question","name":"Can you help my Delhi shop, clinic or service business show up on Google Maps?","acceptedAnswer":{"@type":"Answer","text":"Yes. Local SEO covers your Google Business Profile, reviews, listings and website. Start with our free local SEO audit scorecard to see where the gaps are, and ask us for a free review of your local presence."}}]}29:[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$3f"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"name\":\"Digital Marketing Services in Delhi\",\"description\":\"A Delhi-based, AI-powered digital marketing studio for businesses across Delhi NCR — SEO, Google Ads, websites and lead tracking from a team in your own city.\",\"serviceType\":\"Digital Marketing\",\"areaServed\":{\"@type\":\"City\",\"name\":\"Delhi\"},\"provider\":{\"@type\":\"Organization\",\"@id\":\"https://techgeekstudio.com/#organization\",\"name\":\"TechGeekStudio\",\"url\":\"https://techgeekstudio.com\"},\"url\":\"https://techgeekstudio.com/locations/delhi\"}"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://techgeekstudio.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Locations\",\"item\":\"https://techgeekstudio.com/locations\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Delhi\",\"item\":\"https://techgeekstudio.com/locations/delhi\"}]}"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$40"}}],"$L41","$L42","$L43","$L44","$L45","$L46","$L47","$L48","$L49","$L4a","$L4b","$L4c","$L4d"]
+57:I[29748,["$f","$10","$11","$33","$34"],"default"]
+58:I[93977,["$f","$10","$11","$33","$34"],"default"]
+41:["$","section",null,{"style":{"background":"var(--color-bg-dark)","padding":"clamp(80px,12vw,140px) 0 clamp(60px,8vw,100px)","position":"relative","overflow":"hidden"},"children":[["$","div",null,{"style":{"position":"absolute","top":"20%","left":"50%","transform":"translateX(-50%)","width":"60vw","height":"40vw","background":"radial-gradient(ellipse, #2563EB08 0%, transparent 70%)","pointerEvents":"none"}}],["$","div",null,{"className":"container","style":{"position":"relative","zIndex":1},"children":[["$","nav",null,{"style":{"marginBottom":"2rem"},"aria-label":"Breadcrumb","children":["$","ol",null,{"style":{"display":"flex","gap":"0.5rem","alignItems":"center","listStyle":"none","fontSize":"0.8rem","color":"var(--color-text-secondary)"},"children":[["$","li",null,{"children":["$","$L35",null,{"href":"/","style":{"color":"var(--color-text-secondary)","textDecoration":"none"},"children":"Home"}]}],["$","li",null,{"style":{"opacity":0.4},"children":"›"}],["$","li",null,{"children":["$","$L35",null,{"href":"/locations","style":{"color":"var(--color-text-secondary)","textDecoration":"none"},"children":"Locations"}]}],["$","li",null,{"style":{"opacity":0.4},"children":"›"}],["$","li",null,{"style":{"color":"#2563EB"},"children":"Delhi"}]]}]}],["$","span",null,{"style":{"display":"inline-block","padding":"4px 14px","borderRadius":"100px","border":"1px solid #2563EB40","background":"#2563EB10","color":"#2563EB","fontSize":"0.75rem","fontWeight":600,"letterSpacing":"0.08em","textTransform":"uppercase","marginBottom":"1.5rem"},"children":["📍 ","India"," · ","India"]}],["$","h1",null,{"style":{"fontSize":"clamp(2rem, 5vw, 3.5rem)","fontWeight":800,"lineHeight":1.1,"marginBottom":"1.25rem","maxWidth":700},"children":[["$","span","0",{"children":["Digital Marketing Agency in ",["$","span",null,{"style":{"color":"#2563EB"},"children":"Delhi"}]]}],["$","span","1",{"children":""}]]}],["$","p",null,{"style":{"fontSize":"1.15rem","color":"var(--color-text-secondary)","lineHeight":1.7,"maxWidth":640,"marginBottom":"2.5rem"},"children":"A Delhi-based, AI-powered digital marketing studio for businesses across Delhi NCR — SEO, Google Ads, websites and lead tracking from a team in your own city."}],["$","div",null,{"style":{"display":"flex","gap":"2rem","flexWrap":"wrap","marginBottom":"2.5rem"},"children":[["$","div","Home Base",{"children":[["$","div",null,{"style":{"fontSize":"1.75rem","fontWeight":800,"color":"#2563EB","lineHeight":1},"children":"Local"}],["$","div",null,{"style":{"fontSize":"0.8rem","color":"var(--color-text-secondary)","marginTop":"0.25rem"},"children":"Home Base"}]]}],["$","div","Search Demand",{"children":[["$","div",null,{"style":{"fontSize":"1.75rem","fontWeight":800,"color":"#2563EB","lineHeight":1},"children":"SEO"}],["$","div",null,{"style":{"fontSize":"0.8rem","color":"var(--color-text-secondary)","marginTop":"0.25rem"},"children":"Search Demand"}]]}],["$","div","Paid Media",{"children":[["$","div",null,{"style":{"fontSize":"1.75rem","fontWeight":800,"color":"#2563EB","lineHeight":1},"children":"PPC"}],["$","div",null,{"style":{"fontSize":"0.8rem","color":"var(--color-text-secondary)","marginTop":"0.25rem"},"children":"Paid Media"}]]}],["$","div","Lead Flow",{"children":[["$","div",null,{"style":{"fontSize":"1.75rem","fontWeight":800,"color":"#2563EB","lineHeight":1},"children":"CRO"}],["$","div",null,{"style":{"fontSize":"0.8rem","color":"var(--color-text-secondary)","marginTop":"0.25rem"},"children":"Lead Flow"}]]}]]}],["$","div",null,{"style":{"display":"flex","gap":"1rem","flexWrap":"wrap"},"children":[["$","$L35",null,{"href":"/contact","className":"btn btn-primary","children":["Get Free ","Delhi"," Consultation →"]}],["$","$L35",null,{"href":"/pricing","className":"btn btn-ghost","children":"View Pricing"}]]}]]}]]}]
+42:["$","section",null,{"style":{"background":"var(--color-bg-dark)","padding":"clamp(60px,8vw,100px) 0","borderTop":"1px solid var(--color-border)"},"children":["$","div",null,{"className":"container","children":[["$","span",null,{"className":"section-label","children":"Local Growth Strategy"}],["$","h2",null,{"style":{"fontSize":"clamp(1.75rem,3.5vw,2.5rem)","fontWeight":800,"margin":"1rem 0 2.5rem","maxWidth":760},"children":["What it really takes to grow in ",["$","span",null,{"style":{"color":"#2563EB"},"children":"Delhi"}]]}],["$","div",null,{"className":"loc-ops-grid","style":{"marginBottom":"2rem"},"children":[["$","div","NCR keyword segmentation",{"className":"loc-ops-card","children":[["$","div",null,{"style":{"fontSize":"0.75rem","fontWeight":700,"letterSpacing":"0.08em","textTransform":"uppercase","color":"#2563EB","marginBottom":"0.75rem"},"children":"Growth Move"}],["$","h3",null,{"style":{"fontSize":"1rem","fontWeight":700,"marginBottom":"0.75rem"},"children":"NCR keyword segmentation"}],["$","p",null,{"style":{"color":"var(--color-text-secondary)","lineHeight":1.7,"margin":0},"children":"We separate Delhi, Noida, Gurugram, and pan-NCR search intent so landing pages and ads sound locally relevant instead of broad and interchangeable."}]]}],["$","div","Thought-leadership content for B2B buyers",{"className":"loc-ops-card","children":[["$","div",null,{"style":{"fontSize":"0.75rem","fontWeight":700,"letterSpacing":"0.08em","textTransform":"uppercase","color":"#2563EB","marginBottom":"0.75rem"},"children":"Growth Move"}],["$","h3",null,{"style":{"fontSize":"1rem","fontWeight":700,"marginBottom":"0.75rem"},"children":"Thought-leadership content for B2B buyers"}],["$","p",null,{"style":{"color":"var(--color-text-secondary)","lineHeight":1.7,"margin":0},"children":"For consulting, SaaS, and enterprise services, we publish content that answers procurement-stage questions and supports sales conversations."}]]}],["$","div","Speed-to-lead automation",{"className":"loc-ops-card","children":[["$","div",null,{"style":{"fontSize":"0.75rem","fontWeight":700,"letterSpacing":"0.08em","textTransform":"uppercase","color":"#2563EB","marginBottom":"0.75rem"},"children":"Growth Move"}],["$","h3",null,{"style":{"fontSize":"1rem","fontWeight":700,"marginBottom":"0.75rem"},"children":"Speed-to-lead automation"}],["$","p",null,{"style":{"color":"var(--color-text-secondary)","lineHeight":1.7,"margin":0},"children":"When inbound volume rises, we connect forms, WhatsApp, and follow-up workflows so hot NCR leads do not go cold waiting for manual response."}]]}]]}],["$","div",null,{"className":"loc-ops-grid","children":[["$","div","One market, multiple buyer behaviors",{"className":"loc-ops-card","style":{"borderColor":"#2563EB18"},"children":[["$","div",null,{"style":{"fontSize":"0.75rem","fontWeight":700,"letterSpacing":"0.08em","textTransform":"uppercase","color":"var(--color-text-muted)","marginBottom":"0.75rem"},"children":"Common Challenge"}],["$","h3",null,{"style":{"fontSize":"1rem","fontWeight":700,"marginBottom":"0.75rem"},"children":"One market, multiple buyer behaviors"}],["$","p",null,{"style":{"color":"var(--color-text-secondary)","lineHeight":1.7,"margin":0},"children":"Delhi, Noida, and Gurugram do not convert the same way. We split campaigns by audience maturity, geography, and service line so enterprise and local buyers are not forced into one funnel."}]]}],["$","div","Heavy competition on commercial keywords",{"className":"loc-ops-card","style":{"borderColor":"#2563EB18"},"children":[["$","div",null,{"style":{"fontSize":"0.75rem","fontWeight":700,"letterSpacing":"0.08em","textTransform":"uppercase","color":"var(--color-text-muted)","marginBottom":"0.75rem"},"children":"Common Challenge"}],["$","h3",null,{"style":{"fontSize":"1rem","fontWeight":700,"marginBottom":"0.75rem"},"children":"Heavy competition on commercial keywords"}],["$","p",null,{"style":{"color":"var(--color-text-secondary)","lineHeight":1.7,"margin":0},"children":"Delhi NCR agencies often chase the same vanity terms. We build coverage around bottom-funnel searches, neighborhood modifiers, and niche service combinations that convert faster."}]]}],["$","div","Slow enterprise sales cycles",{"className":"loc-ops-card","style":{"borderColor":"#2563EB18"},"children":["$L4e","$L4f","$L50"]}]]}],"$L51"]}]}]
+5a:I[27201,["$f","$10","$11"],"IconMark"]
+43:["$","section",null,{"style":{"padding":"clamp(48px,7vw,72px) 0","borderTop":"1px solid var(--color-border)"},"children":["$","div",null,{"className":"container","children":[["$","span",null,{"className":"section-label","children":"Local Presence"}],["$","h2",null,{"style":{"fontSize":"clamp(1.5rem,3vw,2.1rem)","fontWeight":800,"margin":"1rem 0 1rem","maxWidth":680},"children":["Working with ","Delhi"," businesses"]}],["$","p",null,{"style":{"color":"var(--color-text-secondary)","lineHeight":1.7,"margin":"0 0 1.75rem","maxWidth":720},"children":"Our office is at E-23, Harijan Basti, Delhi 110096, in East Delhi near the Noida border. Clients across Delhi NCR can meet us in person by appointment; clients elsewhere work with us remotely on the same process."}],[["$","div",null,{"style":{"fontSize":"0.85rem","fontWeight":700,"color":"var(--color-text-primary)","marginBottom":"1rem"},"children":"Client sites we've built in the region"}],["$","div",null,{"style":{"display":"grid","gridTemplateColumns":"repeat(auto-fit, minmax(230px, 1fr))","gap":"1rem"},"children":[["$","a","https://rofgurugram.in",{"href":"https://rofgurugram.in","target":"_blank","rel":"noopener noreferrer","style":{"display":"flex","flexDirection":"column","gap":"0.35rem","padding":"1.1rem 1.25rem","borderRadius":"var(--radius-lg)","border":"1px solid #2563EB22","background":"#2563EB08","textDecoration":"none","color":"var(--color-text-primary)"},"children":[["$","span",null,{"style":{"fontWeight":700,"fontSize":"0.95rem"},"children":"ROF Gurugram"}],["$","span",null,{"style":{"fontSize":"0.85rem","color":"var(--color-text-secondary)","lineHeight":1.5},"children":"Search-ready project site for a Gurugram real estate group"}],["$","span",null,{"style":{"fontSize":"0.8rem","color":"#2563EB","fontWeight":600,"marginTop":"0.1rem"},"children":"Visit the live site ↗"}]]}],["$","a","https://m3m-theline.in",{"href":"https://m3m-theline.in","target":"_blank","rel":"noopener noreferrer","style":{"display":"flex","flexDirection":"column","gap":"0.35rem","padding":"1.1rem 1.25rem","borderRadius":"var(--radius-lg)","border":"1px solid #2563EB22","background":"#2563EB08","textDecoration":"none","color":"var(--color-text-primary)"},"children":[["$","span",null,{"style":{"fontWeight":700,"fontSize":"0.95rem"},"children":"M3M The Line"}],["$","span",null,{"style":{"fontSize":"0.85rem","color":"var(--color-text-secondary)","lineHeight":1.5},"children":"Website for a commercial project in Sector 72, Gurugram"}],["$","span",null,{"style":{"fontSize":"0.8rem","color":"#2563EB","fontWeight":600,"marginTop":"0.1rem"},"children":"Visit the live site ↗"}]]}],["$","a","https://gangadevelopers.in",{"href":"https://gangadevelopers.in","target":"_blank","rel":"noopener noreferrer","style":{"display":"flex","flexDirection":"column","gap":"0.35rem","padding":"1.1rem 1.25rem","borderRadius":"var(--radius-lg)","border":"1px solid #2563EB22","background":"#2563EB08","textDecoration":"none","color":"var(--color-text-primary)"},"children":[["$","span",null,{"style":{"fontWeight":700,"fontSize":"0.95rem"},"children":"Ganga Developers"}],["$","span",null,{"style":{"fontSize":"0.85rem","color":"var(--color-text-secondary)","lineHeight":1.5},"children":"Website for a Gurugram residential developer"}],["$","span",null,{"style":{"fontSize":"0.8rem","color":"#2563EB","fontWeight":600,"marginTop":"0.1rem"},"children":"Visit the live site ↗"}]]}],["$","a","https://autonexus.in",{"href":"https://autonexus.in","target":"_blank","rel":"noopener noreferrer","style":{"display":"flex","flexDirection":"column","gap":"0.35rem","padding":"1.1rem 1.25rem","borderRadius":"var(--radius-lg)","border":"1px solid #2563EB22","background":"#2563EB08","textDecoration":"none","color":"var(--color-text-primary)"},"children":[["$","span",null,{"style":{"fontWeight":700,"fontSize":"0.95rem"},"children":"AutoNexus"}],["$","span",null,{"style":{"fontSize":"0.85rem","color":"var(--color-text-secondary)","lineHeight":1.5},"children":"Website for a car detailing and PPF studio in Gurugram"}],["$","span",null,{"style":{"fontSize":"0.8rem","color":"#2563EB","fontWeight":600,"marginTop":"0.1rem"},"children":"Visit the live site ↗"}]]}]]}],["$","p",null,{"style":{"fontSize":"0.85rem","color":"var(--color-text-muted)","margin":"1rem 0 0"},"children":["More client sites are in our ",["$","$L35",null,{"href":"/portfolio/","style":{"color":"#2563EB"},"children":"portfolio"}],"."]}]]]}]}]
+44:["$","section",null,{"style":{"background":"var(--color-bg-card)","padding":"clamp(40px,6vw,60px) 0","borderTop":"1px solid var(--color-border)","borderBottom":"1px solid var(--color-border)"},"children":["$","div",null,{"className":"container","children":["$","div",null,{"style":{"display":"grid","gridTemplateColumns":"auto 1fr","gap":"2rem","alignItems":"center","maxWidth":900},"children":[["$","div",null,{"style":{"width":48,"height":48,"borderRadius":12,"background":"#2563EB15","border":"1px solid #2563EB30","display":"flex","alignItems":"center","justifyContent":"center","fontSize":"1.5rem","flexShrink":0},"children":"📊"}],["$","div",null,{"children":[["$","div",null,{"style":{"fontSize":"0.75rem","fontWeight":600,"letterSpacing":"0.1em","textTransform":"uppercase","color":"#2563EB","marginBottom":"0.5rem"},"children":["Delhi"," Market Insight"]}],["$","p",null,{"style":{"color":"var(--color-text-secondary)","lineHeight":1.7,"margin":0},"children":"Delhi NCR is one of India's largest and most varied business markets, from government suppliers and education to healthcare, retail and professional services. Buyers in Delhi, Noida and Gurugram search and convert differently, so one page or one campaign rarely serves the whole region well."}]]}]]}]}]}]
+45:["$","section",null,{"style":{"background":"var(--color-bg-card)","padding":"clamp(48px,7vw,72px) 0","borderTop":"1px solid var(--color-border)","borderBottom":"1px solid var(--color-border)"},"children":["$","div",null,{"className":"container","children":[["$","span",null,{"className":"section-label","children":"Next Best Step"}],["$","h2",null,{"style":{"fontSize":"clamp(1.5rem,3vw,2.1rem)","fontWeight":800,"margin":"1rem 0 1.5rem","maxWidth":620},"children":["Continue your ","Delhi"," growth research"]}],["$","div",null,{"style":{"display":"grid","gap":"1rem"},"children":[["$","$L35","/free-local-seo-audit/",{"href":"/free-local-seo-audit/","style":{"display":"flex","alignItems":"center","justifyContent":"space-between","gap":"1rem","padding":"1rem 1.25rem","borderRadius":"var(--radius-lg)","border":"1px solid #2563EB22","background":"#2563EB08","textDecoration":"none","color":"var(--color-text-primary)"},"children":[["$","span",null,{"style":{"fontWeight":600},"children":"Take the free local SEO audit"}],["$","span",null,{"style":{"color":"#2563EB"},"children":"Open →"}]]}],["$","$L35","/services/local-seo/",{"href":"/services/local-seo/","style":{"display":"flex","alignItems":"center","justifyContent":"space-between","gap":"1rem","padding":"1rem 1.25rem","borderRadius":"var(--radius-lg)","border":"1px solid #2563EB22","background":"#2563EB08","textDecoration":"none","color":"var(--color-text-primary)"},"children":[["$","span",null,{"style":{"fontWeight":600},"children":"Local SEO services"}],["$","span",null,{"style":{"color":"#2563EB"},"children":"Open →"}]]}],["$","$L35","/locations/noida/",{"href":"/locations/noida/","style":{"display":"flex","alignItems":"center","justifyContent":"space-between","gap":"1rem","padding":"1rem 1.25rem","borderRadius":"var(--radius-lg)","border":"1px solid #2563EB22","background":"#2563EB08","textDecoration":"none","color":"var(--color-text-primary)"},"children":[["$","span",null,{"style":{"fontWeight":600},"children":"Digital marketing in Noida"}],["$","span",null,{"style":{"color":"#2563EB"},"children":"Open →"}]]}],["$","$L35","/locations/gurugram/",{"href":"/locations/gurugram/","style":{"display":"flex","alignItems":"center","justifyContent":"space-between","gap":"1rem","padding":"1rem 1.25rem","borderRadius":"var(--radius-lg)","border":"1px solid #2563EB22","background":"#2563EB08","textDecoration":"none","color":"var(--color-text-primary)"},"children":[["$","span",null,{"style":{"fontWeight":600},"children":"Digital marketing in Gurugram"}],["$","span",null,{"style":{"color":"#2563EB"},"children":"Open →"}]]}],["$","$L35","/pricing/",{"href":"/pricing/","style":{"display":"flex","alignItems":"center","justifyContent":"space-between","gap":"1rem","padding":"1rem 1.25rem","borderRadius":"var(--radius-lg)","border":"1px solid #2563EB22","background":"#2563EB08","textDecoration":"none","color":"var(--color-text-primary)"},"children":[["$","span",null,{"style":{"fontWeight":600},"children":"View pricing options"}],["$","span",null,{"style":{"color":"#2563EB"},"children":"Open →"}]]}]]}]]}]}]
+46:["$","section",null,{"style":{"padding":"clamp(48px,7vw,72px) 0","borderBottom":"1px solid var(--color-border)"},"children":["$","div",null,{"className":"container","children":[["$","span",null,{"className":"section-label","children":["Services in ","Delhi"]}],["$","h2",null,{"style":{"fontSize":"clamp(1.5rem,3vw,2.1rem)","fontWeight":800,"margin":"1rem 0 1.5rem","maxWidth":620},"children":["Explore our services for ","Delhi"," businesses"]}],["$","div",null,{"style":{"display":"grid","gridTemplateColumns":"repeat(auto-fit, minmax(240px, 1fr))","gap":"1rem"},"children":[["$","$L35","seo",{"href":"/services/seo/delhi","style":{"display":"flex","alignItems":"center","gap":"0.75rem","padding":"1rem 1.25rem","borderRadius":"var(--radius-lg)","border":"1px solid #2563EB22","background":"#2563EB08","textDecoration":"none","color":"var(--color-text-primary)"},"children":[["$","span",null,{"style":{"fontSize":"1.4rem"},"children":"🔍"}],["$","span",null,{"style":{"fontWeight":600,"fontSize":"0.92rem"},"children":"SEO Services in Delhi"}]]}],["$","$L35","ppc",{"href":"/services/ppc/delhi","style":{"display":"flex","alignItems":"center","gap":"0.75rem","padding":"1rem 1.25rem","borderRadius":"var(--radius-lg)","border":"1px solid #2563EB22","background":"#2563EB08","textDecoration":"none","color":"var(--color-text-primary)"},"children":[["$","span",null,{"style":{"fontSize":"1.4rem"},"children":"📣"}],["$","span",null,{"style":{"fontWeight":600,"fontSize":"0.92rem"},"children":"PPC & Google Ads Management in Delhi"}]]}],["$","$L35","social-media",{"href":"/services/social-media/delhi","style":{"display":"flex","alignItems":"center","gap":"0.75rem","padding":"1rem 1.25rem","borderRadius":"var(--radius-lg)","border":"1px solid #2563EB22","background":"#2563EB08","textDecoration":"none","color":"var(--color-text-primary)"},"children":[["$","span",null,{"style":{"fontSize":"1.4rem"},"children":"📱"}],["$","span",null,{"style":{"fontWeight":600,"fontSize":"0.92rem"},"children":"Social Media Marketing in Delhi"}]]}],["$","$L35","web-design",{"href":"/services/web-design/delhi","style":{"display":"flex","alignItems":"center","gap":"0.75rem","padding":"1rem 1.25rem","borderRadius":"var(--radius-lg)","border":"1px solid #2563EB22","background":"#2563EB08","textDecoration":"none","color":"var(--color-text-primary)"},"children":[["$","span",null,{"style":{"fontSize":"1.4rem"},"children":"🌐"}],["$","span",null,{"style":{"fontWeight":600,"fontSize":"0.92rem"},"children":"Web Design & Development in Delhi"}]]}],["$","$L35","content-marketing",{"href":"/services/content-marketing/delhi","style":{"display":"flex","alignItems":"center","gap":"0.75rem","padding":"1rem 1.25rem","borderRadius":"var(--radius-lg)","border":"1px solid #2563EB22","background":"#2563EB08","textDecoration":"none","color":"var(--color-text-primary)"},"children":[["$","span",null,{"style":{"fontSize":"1.4rem"},"children":"✍️"}],["$","span",null,{"style":{"fontWeight":600,"fontSize":"0.92rem"},"children":"Content Marketing Services in Delhi"}]]}],["$","$L35","shopify",{"href":"/services/shopify/delhi","style":{"display":"flex","alignItems":"center","gap":"0.75rem","padding":"1rem 1.25rem","borderRadius":"var(--radius-lg)","border":"1px solid #2563EB22","background":"#2563EB08","textDecoration":"none","color":"var(--color-text-primary)"},"children":[["$","span",null,{"style":{"fontSize":"1.4rem"},"children":"🛍️"}],["$","span",null,{"style":{"fontWeight":600,"fontSize":"0.92rem"},"children":"Shopify & E-commerce Development in Delhi"}]]}],["$","$L35","app-development",{"href":"/services/app-development/delhi","style":{"display":"flex","alignItems":"center","gap":"0.75rem","padding":"1rem 1.25rem","borderRadius":"var(--radius-lg)","border":"1px solid #2563EB22","background":"#2563EB08","textDecoration":"none","color":"var(--color-text-primary)"},"children":[["$","span",null,{"style":{"fontSize":"1.4rem"},"children":"📲"}],["$","span",null,{"style":{"fontWeight":600,"fontSize":"0.92rem"},"children":"Mobile App Development in Delhi"}]]}],["$","$L35","graphic-design",{"href":"/services/graphic-design/delhi","style":{"display":"flex","alignItems":"center","gap":"0.75rem","padding":"1rem 1.25rem","borderRadius":"var(--radius-lg)","border":"1px solid #2563EB22","background":"#2563EB08","textDecoration":"none","color":"var(--color-text-primary)"},"children":[["$","span",null,{"style":{"fontSize":"1.4rem"},"children":"🎨"}],["$","span",null,{"style":{"fontWeight":600,"fontSize":"0.92rem"},"children":"Graphic Design Services in Delhi"}]]}]]}]]}]}]
+47:["$","section",null,{"style":{"background":"var(--color-bg-dark)","padding":"clamp(60px,8vw,100px) 0"},"children":["$","div",null,{"className":"container","children":[["$","span",null,{"className":"section-label","children":["Services in ","Delhi"]}],["$","h2",null,{"style":{"fontSize":"clamp(1.75rem,3.5vw,2.5rem)","fontWeight":800,"margin":"1rem 0 3rem","maxWidth":600},"children":["Digital Marketing Services We Offer in"," ",["$","span",null,{"style":{"color":"#2563EB"},"children":"Delhi"}]]}],["$","div",null,{"className":"loc-services-grid","style":{"--loc-accent":"#2563EB"},"children":[["$","div","Delhi SEO Services",{"className":"loc-svc-card","style":{"border":"1px solid #2563EB15"},"children":[["$","div",null,{"style":{"fontSize":"1.75rem","marginBottom":"1rem"},"children":"🔍"}],["$","h3",null,{"style":{"fontSize":"1rem","fontWeight":700,"marginBottom":"0.75rem","color":"var(--color-text-primary)"},"children":"Delhi SEO Services"}],["$","p",null,{"style":{"fontSize":"0.875rem","color":"var(--color-text-secondary)","lineHeight":1.6,"margin":0},"children":"Dominate Google for 'best SEO company Delhi' and NCR's most competitive search terms."}]]}],["$","div","PPC Advertising Delhi",{"className":"loc-svc-card","style":{"border":"1px solid #2563EB15"},"children":[["$","div",null,{"style":{"fontSize":"1.75rem","marginBottom":"1rem"},"children":"📣"}],["$","h3",null,{"style":{"fontSize":"1rem","fontWeight":700,"marginBottom":"0.75rem","color":"var(--color-text-primary)"},"children":"PPC Advertising Delhi"}],["$","p",null,{"style":{"fontSize":"0.875rem","color":"var(--color-text-secondary)","lineHeight":1.6,"margin":0},"children":"Meta, Google & LinkedIn ads targeting Delhi's B2B decision-makers and B2C shoppers."}]]}],["$","div","Social Media Delhi",{"className":"loc-svc-card","style":{"border":"1px solid #2563EB15"},"children":[["$","div",null,{"style":{"fontSize":"1.75rem","marginBottom":"1rem"},"children":"📱"}],["$","h3",null,{"style":{"fontSize":"1rem","fontWeight":700,"marginBottom":"0.75rem","color":"var(--color-text-primary)"},"children":"Social Media Delhi"}],["$","p",null,{"style":{"fontSize":"0.875rem","color":"var(--color-text-secondary)","lineHeight":1.6,"margin":0},"children":"Campaigns built for Delhi's politically-aware, brand-conscious audience on Instagram & X."}]]}],["$","div","Web Design Delhi NCR",{"className":"loc-svc-card","style":{"border":"1px solid #2563EB15"},"children":[["$","div",null,{"style":{"fontSize":"1.75rem","marginBottom":"1rem"},"children":"🌐"}],["$","h3",null,{"style":{"fontSize":"1rem","fontWeight":700,"marginBottom":"0.75rem","color":"var(--color-text-primary)"},"children":"Web Design Delhi NCR"}],["$","p",null,{"style":{"fontSize":"0.875rem","color":"var(--color-text-secondary)","lineHeight":1.6,"margin":0},"children":"Enterprise-grade websites for Delhi's corporate sector and government contractors."}]]}],["$","div","Content Marketing Delhi",{"className":"loc-svc-card","style":{"border":"1px solid #2563EB15"},"children":[["$","div",null,{"style":{"fontSize":"1.75rem","marginBottom":"1rem"},"children":"✍️"}],["$","h3",null,{"style":{"fontSize":"1rem","fontWeight":700,"marginBottom":"0.75rem","color":"var(--color-text-primary)"},"children":"Content Marketing Delhi"}],["$","p",null,{"style":{"fontSize":"0.875rem","color":"var(--color-text-secondary)","lineHeight":1.6,"margin":0},"children":"Thought leadership content for Delhi's education, healthcare, and consulting industries."}]]}],["$","div","Performance Marketing",{"className":"loc-svc-card","style":{"border":"1px solid #2563EB15"},"children":[["$","div",null,{"style":{"fontSize":"1.75rem","marginBottom":"1rem"},"children":"📊"}],["$","h3",null,{"style":{"fontSize":"1rem","fontWeight":700,"marginBottom":"0.75rem","color":"var(--color-text-primary)"},"children":"Performance Marketing"}],["$","p",null,{"style":{"fontSize":"0.875rem","color":"var(--color-text-secondary)","lineHeight":1.6,"margin":0},"children":"Full-funnel attribution reporting for every rupee spent across Delhi campaigns."}]]}]]}]]}]}]
+48:["$","section",null,{"style":{"background":"var(--color-bg-card)","padding":"clamp(60px,8vw,100px) 0","borderTop":"1px solid var(--color-border)"},"children":[["$","div",null,{"className":"container","children":["$","div",null,{"style":{"display":"grid","gridTemplateColumns":"1fr 1fr","gap":"4rem","alignItems":"center"},"children":[["$","div",null,{"children":[["$","span",null,{"className":"section-label","children":["Why TechGeekStudio for ","Delhi"]}],["$","h2",null,{"style":{"fontSize":"clamp(1.5rem,3vw,2.25rem)","fontWeight":800,"margin":"1rem 0 1.5rem"},"children":["The ","Delhi"," Market Experts"]}],["$","p",null,{"style":{"color":"var(--color-text-secondary)","lineHeight":1.8,"marginBottom":"2rem","fontSize":"1.05rem"},"children":"Delhi NCR is our home market. We work from East Delhi, build search, paid media and lead-tracking systems for NCR businesses, and meet clients in person when a project needs it."}],["$","div",null,{"style":{"display":"flex","flexDirection":"column","gap":"1rem"},"children":[["$","div","Local market expertise in Delhi",{"style":{"display":"flex","alignItems":"center","gap":"0.75rem"},"children":[["$","svg",null,{"width":"16","height":"16","viewBox":"0 0 24 24","fill":"none","stroke":"#2563EB","strokeWidth":"2.5","children":["$","polyline",null,{"points":"20 6 9 17 4 12"}]}],["$","span",null,{"style":{"fontSize":"0.9rem","color":"var(--color-text-secondary)"},"children":"Local market expertise in Delhi"}]]}],["$","div","English, Hindi audience targeting",{"style":{"display":"flex","alignItems":"center","gap":"0.75rem"},"children":[["$","svg",null,{"width":"16","height":"16","viewBox":"0 0 24 24","fill":"none","stroke":"#2563EB","strokeWidth":"2.5","children":["$","polyline",null,{"points":"20 6 9 17 4 12"}]}],["$","span",null,{"style":{"fontSize":"0.9rem","color":"var(--color-text-secondary)"},"children":"English, Hindi audience targeting"}]]}],["$","div","IST (UTC+5:30) timezone alignment",{"style":{"display":"flex","alignItems":"center","gap":"0.75rem"},"children":[["$","svg",null,{"width":"16","height":"16","viewBox":"0 0 24 24","fill":"none","stroke":"#2563EB","strokeWidth":"2.5","children":["$","polyline",null,{"points":"20 6 9 17 4 12"}]}],["$","span",null,{"style":{"fontSize":"0.9rem","color":"var(--color-text-secondary)"},"children":"IST (UTC+5:30) timezone alignment"}]]}],["$","div","INR-denominated reporting",{"style":{"display":"flex","alignItems":"center","gap":"0.75rem"},"children":[["$","svg",null,{"width":"16","height":"16","viewBox":"0 0 24 24","fill":"none","stroke":"#2563EB","strokeWidth":"2.5","children":["$","polyline",null,{"points":"20 6 9 17 4 12"}]}],["$","span",null,{"style":{"fontSize":"0.9rem","color":"var(--color-text-secondary)"},"children":"INR-denominated reporting"}]]}],["$","div","AI-powered strategy & automation",{"style":{"display":"flex","alignItems":"center","gap":"0.75rem"},"children":[["$","svg",null,{"width":"16","height":"16","viewBox":"0 0 24 24","fill":"none","stroke":"#2563EB","strokeWidth":"2.5","children":["$","polyline",null,{"points":"20 6 9 17 4 12"}]}],["$","span",null,{"style":{"fontSize":"0.9rem","color":"var(--color-text-secondary)"},"children":"AI-powered strategy & automation"}]]}],["$","div","Dedicated account manager",{"style":{"display":"flex","alignItems":"center","gap":"0.75rem"},"children":[["$","svg",null,{"width":"16","height":"16","viewBox":"0 0 24 24","fill":"none","stroke":"#2563EB","strokeWidth":"2.5","children":["$","polyline",null,{"points":"20 6 9 17 4 12"}]}],["$","span",null,{"style":{"fontSize":"0.9rem","color":"var(--color-text-secondary)"},"children":"Dedicated account manager"}]]}]]}]]}],["$","div",null,{"style":{"background":"linear-gradient(135deg, #2563EB08, rgba(67,56,202,0.05))","border":"1px solid #2563EB20","borderRadius":"var(--radius-xl)","padding":"2.5rem"},"children":[["$","span",null,{"className":"section-label","children":"Proof, Not Promises"}],["$","p",null,{"style":{"fontSize":"1.05rem","lineHeight":1.7,"color":"var(--color-text-primary)","margin":"1rem 0 1.5rem"},"children":"We'd rather show you live client sites than quote numbers you can't check. Open the sites we've designed and built, then ask us for a reference in your industry."}],["$","div",null,{"style":{"display":"flex","gap":"1rem","flexWrap":"wrap"},"children":[["$","$L35",null,{"href":"/portfolio/","className":"btn btn-primary","children":"See the live client sites"}],["$","$L35",null,{"href":"/contact/","className":"btn btn-outline","children":"Request a reference"}]]}]]}]]}]}],"$L52"]}]
+49:["$","section",null,{"style":{"background":"var(--color-bg-dark)","padding":"clamp(60px,8vw,100px) 0"},"children":["$","div",null,{"className":"container","children":[["$","span",null,{"className":"section-label","children":["Industries We Serve in ","Delhi"]}],["$","h2",null,{"style":{"fontSize":"clamp(1.5rem,3vw,2.25rem)","fontWeight":800,"margin":"1rem 0 2.5rem"},"children":["Every Major Industry in ",["$","span",null,{"style":{"color":"#2563EB"},"children":"Delhi"}]]}],["$","div",null,{"style":{"display":"flex","flexWrap":"wrap","gap":"0.75rem"},"children":[["$","span","Government & PSU",{"style":{"padding":"8px 20px","borderRadius":"100px","border":"1px solid #2563EB25","background":"#2563EB08","color":"var(--color-text-secondary)","fontSize":"0.875rem","fontWeight":500},"children":"Government & PSU"}],["$","span","Education & EdTech",{"style":{"padding":"8px 20px","borderRadius":"100px","border":"1px solid #2563EB25","background":"#2563EB08","color":"var(--color-text-secondary)","fontSize":"0.875rem","fontWeight":500},"children":"Education & EdTech"}],["$","span","Healthcare",{"style":{"padding":"8px 20px","borderRadius":"100px","border":"1px solid #2563EB25","background":"#2563EB08","color":"var(--color-text-secondary)","fontSize":"0.875rem","fontWeight":500},"children":"Healthcare"}],["$","span","Automobile",{"style":{"padding":"8px 20px","borderRadius":"100px","border":"1px solid #2563EB25","background":"#2563EB08","color":"var(--color-text-secondary)","fontSize":"0.875rem","fontWeight":500},"children":"Automobile"}],["$","span","Real Estate",{"style":{"padding":"8px 20px","borderRadius":"100px","border":"1px solid #2563EB25","background":"#2563EB08","color":"var(--color-text-secondary)","fontSize":"0.875rem","fontWeight":500},"children":"Real Estate"}],["$","span","IT & SaaS",{"style":{"padding":"8px 20px","borderRadius":"100px","border":"1px solid #2563EB25","background":"#2563EB08","color":"var(--color-text-secondary)","fontSize":"0.875rem","fontWeight":500},"children":"IT & SaaS"}],["$","span","Retail & D2C",{"style":{"padding":"8px 20px","borderRadius":"100px","border":"1px solid #2563EB25","background":"#2563EB08","color":"var(--color-text-secondary)","fontSize":"0.875rem","fontWeight":500},"children":"Retail & D2C"}]]}]]}]}]
+4a:["$","section",null,{"style":{"padding":"clamp(48px,7vw,72px) 0","borderBottom":"1px solid var(--color-border)"},"children":["$","div",null,{"className":"container","children":[["$","span",null,{"className":"section-label","children":"Free Resources"}],["$","h2",null,{"style":{"fontSize":"clamp(1.5rem,3vw,2.1rem)","fontWeight":800,"margin":"1rem 0 0.5rem","maxWidth":640},"children":["Plan your ","Delhi"," growth with free tools"]}],["$","p",null,{"style":{"color":"var(--color-text-secondary)","lineHeight":1.7,"margin":"0 0 1.75rem","maxWidth":620},"children":"Practical calculators and guides to size the opportunity before you spend a rupee — no signup required."}],["$","div",null,{"style":{"display":"grid","gridTemplateColumns":"repeat(auto-fit, minmax(230px, 1fr))","gap":"1rem"},"children":[["$","$L35","/tools/seo-roi-calculator",{"href":"/tools/seo-roi-calculator","style":{"display":"flex","flexDirection":"column","gap":"0.35rem","padding":"1.1rem 1.25rem","borderRadius":"var(--radius-lg)","border":"1px solid #2563EB22","background":"#2563EB08","textDecoration":"none","color":"var(--color-text-primary)"},"children":[["$","span",null,{"style":{"fontWeight":700,"fontSize":"0.95rem"},"children":"SEO ROI Calculator"}],["$","span",null,{"style":{"fontSize":"0.8rem","color":"var(--color-text-secondary)"},"children":"Estimate returns on organic search"}],["$","span",null,{"style":{"fontSize":"0.8rem","color":"#2563EB","fontWeight":600,"marginTop":"0.1rem"},"children":"Open →"}]]}],["$","$L35","/tools/cost-per-lead-calculator",{"href":"/tools/cost-per-lead-calculator","style":{"display":"flex","flexDirection":"column","gap":"0.35rem","padding":"1.1rem 1.25rem","borderRadius":"var(--radius-lg)","border":"1px solid #2563EB22","background":"#2563EB08","textDecoration":"none","color":"var(--color-text-primary)"},"children":[["$","span",null,{"style":{"fontWeight":700,"fontSize":"0.95rem"},"children":"Cost Per Lead Calculator"}],["$","span",null,{"style":{"fontSize":"0.8rem","color":"var(--color-text-secondary)"},"children":"Your CPL, CAC and ROAS"}],["$","span",null,{"style":{"fontSize":"0.8rem","color":"#2563EB","fontWeight":600,"marginTop":"0.1rem"},"children":"Open →"}]]}],["$","$L35","/tools/ad-budget-calculator",{"href":"/tools/ad-budget-calculator","style":{"display":"flex","flexDirection":"column","gap":"0.35rem","padding":"1.1rem 1.25rem","borderRadius":"var(--radius-lg)","border":"1px solid #2563EB22","background":"#2563EB08","textDecoration":"none","color":"var(--color-text-primary)"},"children":[["$","span",null,{"style":{"fontWeight":700,"fontSize":"0.95rem"},"children":"Ad Budget Calculator"}],["$","span",null,{"style":{"fontSize":"0.8rem","color":"var(--color-text-secondary)"},"children":"Split Google vs Meta spend"}],["$","span",null,{"style":{"fontSize":"0.8rem","color":"#2563EB","fontWeight":600,"marginTop":"0.1rem"},"children":"Open →"}]]}],["$","$L35","/free-local-seo-audit",{"href":"/free-local-seo-audit","style":{"display":"flex","flexDirection":"column","gap":"0.35rem","padding":"1.1rem 1.25rem","borderRadius":"var(--radius-lg)","border":"1px solid #2563EB22","background":"#2563EB08","textDecoration":"none","color":"var(--color-text-primary)"},"children":[["$","span",null,{"style":{"fontWeight":700,"fontSize":"0.95rem"},"children":"Local SEO Audit Scorecard"}],["$","span",null,{"style":{"fontSize":"0.8rem","color":"var(--color-text-secondary)"},"children":"Check your Google profile, reviews and listings"}],["$","span",null,{"style":{"fontSize":"0.8rem","color":"#2563EB","fontWeight":600,"marginTop":"0.1rem"},"children":"Open →"}]]}],["$","$L35","/guides/how-much-does-seo-cost-in-india",{"href":"/guides/how-much-does-seo-cost-in-india","style":{"display":"flex","flexDirection":"column","gap":"0.35rem","padding":"1.1rem 1.25rem","borderRadius":"var(--radius-lg)","border":"1px solid #2563EB22","background":"#2563EB08","textDecoration":"none","color":"var(--color-text-primary)"},"children":[["$","span",null,{"style":{"fontWeight":700,"fontSize":"0.95rem"},"children":"How Much Does SEO Cost?"}],["$","span",null,{"style":{"fontSize":"0.8rem","color":"var(--color-text-secondary)"},"children":"Honest 2026 India pricing guide"}],["$","span",null,{"style":{"fontSize":"0.8rem","color":"#2563EB","fontWeight":600,"marginTop":"0.1rem"},"children":"Open →"}]]}],["$","$L35","/guides/seo-vs-ppc",{"href":"/guides/seo-vs-ppc","style":{"display":"flex","flexDirection":"column","gap":"0.35rem","padding":"1.1rem 1.25rem","borderRadius":"var(--radius-lg)","border":"1px solid #2563EB22","background":"#2563EB08","textDecoration":"none","color":"var(--color-text-primary)"},"children":["$L53","$L54","$L55"]}]]}],"$L56"]}]}]
+4b:["$","$L57",null,{"faqs":[{"question":"Do you work across Delhi, Noida, and Gurugram?","answer":"Yes. We treat Delhi NCR as a connected market but still build separate targeting, landing pages, and content for Delhi, Noida, Gurugram, and other high-intent pockets where buyer behavior differs."},{"question":"Is Delhi SEO different from national SEO?","answer":"Usually yes. Delhi SEO needs a stronger local angle, better internal linking between service and location pages, and a content strategy that reflects the industries and neighborhoods you actually sell into."},{"question":"What channels work best for Delhi NCR B2B brands?","answer":"SEO, LinkedIn content, Google Search, and remarketing usually work best for B2B in NCR. The right mix depends on deal size, sales cycle length, and whether the brand needs awareness or qualified pipeline first."},{"question":"Can you help with both lead generation and brand positioning?","answer":"Yes. For Delhi brands, we often run performance campaigns and authority-building content in parallel so the business can generate leads now while improving long-term brand trust."},{"question":"Where is your office, and can we meet in person?","answer":"We're at E-23, Harijan Basti, Delhi 110096, in East Delhi near the Noida border. Clients anywhere in Delhi NCR can meet us in person by appointment. Call or WhatsApp +91 93542 23369 to arrange a time."},{"question":"How much does digital marketing cost for a Delhi business?","answer":"Our monthly plans start at ₹25,000 for Starter, ₹55,000 for Growth and ₹1,20,000 for Scale, with lower monthly rates when billed annually. Ad spend is paid directly to Google or Meta and is separate from our fee. The pricing page has the details of each plan."},{"question":"Can you help my Delhi shop, clinic or service business show up on Google Maps?","answer":"Yes. Local SEO covers your Google Business Profile, reviews, listings and website. Start with our free local SEO audit scorecard to see where the gaps are, and ask us for a free review of your local presence."}],"title":"Digital Marketing Delhi — FAQs","subtitle":"Common questions about our digital marketing services in Delhi, India.","pageSlug":"locations/delhi"}]
+4c:["$","$L58",null,{}]
+59:T43f,
+        .loc-services-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+          gap: 1.5rem;
+        }
+        .loc-svc-card {
+          padding: 1.75rem;
+          border-radius: var(--radius-lg);
+          background: var(--color-bg-card);
+          transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+        }
+        .loc-svc-card:hover {
+          border-color: var(--loc-accent) !important;
+          transform: translateY(-3px);
+          box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+        }
+        .loc-ops-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+          gap: 1rem;
+        }
+        .loc-ops-card {
+          padding: 1.5rem;
+          border-radius: var(--radius-lg);
+          border: 1px solid var(--color-border);
+          background: var(--color-bg-card);
+        }
+        @media (max-width: 768px) {
+          .loc-services-grid { grid-template-columns: 1fr; }
+          .loc-ops-grid { grid-template-columns: 1fr; }
+        }
+      4d:["$","style",null,{"children":"$59"}]
+4e:["$","div",null,{"style":{"fontSize":"0.75rem","fontWeight":700,"letterSpacing":"0.08em","textTransform":"uppercase","color":"var(--color-text-muted)","marginBottom":"0.75rem"},"children":"Common Challenge"}]
+4f:["$","h3",null,{"style":{"fontSize":"1rem","fontWeight":700,"marginBottom":"0.75rem"},"children":"Slow enterprise sales cycles"}]
+50:["$","p",null,{"style":{"color":"var(--color-text-secondary)","lineHeight":1.7,"margin":0},"children":"B2B and institutional deals in NCR need trust, not just traffic. We use case-study content, remarketing, and CRM-ready lead handling to support longer decision windows."}]
+51:["$","div",null,{"style":{"marginTop":"2rem"},"children":[["$","div",null,{"style":{"fontSize":"0.85rem","fontWeight":700,"color":"var(--color-text-primary)","marginBottom":"1rem"},"children":"Commercial hubs and buyer pockets we map messaging around"}],["$","div",null,{"style":{"display":"flex","flexWrap":"wrap","gap":"0.75rem"},"children":[["$","span","Connaught Place",{"style":{"padding":"8px 16px","borderRadius":"999px","border":"1px solid #2563EB25","background":"#2563EB08","color":"var(--color-text-secondary)","fontSize":"0.85rem"},"children":"Connaught Place"}],["$","span","Nehru Place",{"style":{"padding":"8px 16px","borderRadius":"999px","border":"1px solid #2563EB25","background":"#2563EB08","color":"var(--color-text-secondary)","fontSize":"0.85rem"},"children":"Nehru Place"}],["$","span","Gurugram Cyber City",{"style":{"padding":"8px 16px","borderRadius":"999px","border":"1px solid #2563EB25","background":"#2563EB08","color":"var(--color-text-secondary)","fontSize":"0.85rem"},"children":"Gurugram Cyber City"}],["$","span","Noida Sector 62",{"style":{"padding":"8px 16px","borderRadius":"999px","border":"1px solid #2563EB25","background":"#2563EB08","color":"var(--color-text-secondary)","fontSize":"0.85rem"},"children":"Noida Sector 62"}],["$","span","Aerocity",{"style":{"padding":"8px 16px","borderRadius":"999px","border":"1px solid #2563EB25","background":"#2563EB08","color":"var(--color-text-secondary)","fontSize":"0.85rem"},"children":"Aerocity"}],["$","span","South Delhi",{"style":{"padding":"8px 16px","borderRadius":"999px","border":"1px solid #2563EB25","background":"#2563EB08","color":"var(--color-text-secondary)","fontSize":"0.85rem"},"children":"South Delhi"}]]}]]}]
+52:["$","style",null,{"children":"\n          @media (max-width: 768px) {\n            section > .container > div[style*=\"grid-template-columns: 1fr 1fr\"] {\n              grid-template-columns: 1fr !important;\n              gap: 2rem !important;\n            }\n          }\n        "}]
+53:["$","span",null,{"style":{"fontWeight":700,"fontSize":"0.95rem"},"children":"SEO vs PPC"}]
+54:["$","span",null,{"style":{"fontSize":"0.8rem","color":"var(--color-text-secondary)"},"children":"Which is right for your business"}]
+55:["$","span",null,{"style":{"fontSize":"0.8rem","color":"#2563EB","fontWeight":600,"marginTop":"0.1rem"},"children":"Open →"}]
+56:["$","div",null,{"style":{"display":"flex","gap":"1.25rem","flexWrap":"wrap","marginTop":"1.5rem"},"children":[["$","$L35",null,{"href":"/tools","style":{"color":"#2563EB","fontWeight":600,"fontSize":"0.9rem","textDecoration":"none"},"children":"All free tools →"}],["$","$L35",null,{"href":"/guides","style":{"color":"#2563EB","fontWeight":600,"fontSize":"0.9rem","textDecoration":"none"},"children":"All guides →"}]]}]
+2f:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+2c:null
+32:[["$","title","0",{"children":"Digital Marketing Agency in Delhi | TechGeekStudio"}],["$","meta","1",{"name":"description","content":"A Delhi-based, AI-powered digital marketing studio for businesses across Delhi NCR — SEO, Google Ads, websites and lead tracking from a team in your own city. Get a free digital marketing consultation today."}],["$","meta","2",{"name":"author","content":"TechGeekStudio"}],["$","meta","3",{"name":"keywords","content":"digital marketing agency Delhi,SEO company Delhi,PPC agency Delhi,social media marketing Delhi,web design Delhi,best digital marketing Delhi India"}],["$","meta","4",{"name":"creator","content":"TechGeekStudio"}],["$","meta","5",{"name":"robots","content":"index, follow"}],["$","meta","6",{"name":"googlebot","content":"index, follow"}],["$","link","7",{"rel":"canonical","href":"https://techgeekstudio.com/locations/delhi/"}],["$","meta","8",{"property":"og:title","content":"Digital Marketing Agency in Delhi | TechGeekStudio"}],["$","meta","9",{"property":"og:description","content":"A Delhi-based, AI-powered digital marketing studio for businesses across Delhi NCR — SEO, Google Ads, websites and lead tracking from a team in your own city."}],["$","meta","10",{"property":"og:url","content":"https://techgeekstudio.com/locations/delhi/"}],["$","meta","11",{"property":"og:image","content":"https://techgeekstudio.com/og/home.png"}],["$","meta","12",{"property":"og:image:width","content":"1200"}],["$","meta","13",{"property":"og:image:height","content":"630"}],["$","meta","14",{"property":"og:image:alt","content":"Digital Marketing Agency in Delhi"}],["$","meta","15",{"property":"og:type","content":"website"}],["$","meta","16",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","17",{"name":"twitter:title","content":"Digital Marketing Agency in Delhi | TechGeekStudio"}],["$","meta","18",{"name":"twitter:description","content":"A Delhi-based, AI-powered digital marketing studio for businesses across Delhi NCR — SEO, Google Ads, websites and lead tracking from a team in your own city."}],["$","meta","19",{"name":"twitter:image","content":"https://techgeekstudio.com/og/home.png"}],["$","link","20",{"rel":"icon","href":"/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","link","21",{"rel":"icon","href":"/favicon.svg","type":"image/svg+xml"}],["$","link","22",{"rel":"icon","href":"/favicon-32x32.png","type":"image/png","sizes":"32x32"}],["$","link","23",{"rel":"icon","href":"/favicon-16x16.png","type":"image/png","sizes":"16x16"}],["$","link","24",{"rel":"icon","href":"/favicon.ico","type":"image/x-icon"}],["$","link","25",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png","sizes":"180x180"}],["$","link","26",{"rel":"icon","href":"/favicon-192x192.png","sizes":"192x192"}],["$","$L5a","27",{}]]

@@ -1,8 +1,14 @@
 "use client";
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useSyncExternalStore } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/contexts/AuthContext";
+import { leadIdFromPath } from "@/lib/lead-route";
+
+function subscribeLocation(change: () => void) {
+  window.addEventListener("popstate", change);
+  return () => window.removeEventListener("popstate", change);
+}
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -14,6 +20,7 @@ interface TimelineEvent {
 
 interface LeadDetail {
   id: number;
+  is_test?: boolean;
   name: string;
   email: string;
   phone: string | null;
@@ -184,14 +191,18 @@ function PipelineSteps({
 // ─── Main Page ────────────────────────────────────────────────────────────────
 
 export default function LeadDetailClient() {
-  const { id } = useParams<{ id: string }>();
+  const { id: templateId } = useParams<{ id: string }>();
+  const pathname = useSyncExternalStore(subscribeLocation, () => window.location.pathname, () => "");
+  const id = leadIdFromPath(pathname) ?? (/^[1-9]\d*$/.test(templateId) ? templateId : null);
   const router = useRouter();
   const { token } = useAuth();
   const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "";
 
   const [lead, setLead] = useState<LeadDetail | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loadedId, setLoadedId] = useState<string | null>(null);
+  const loading = !pathname || (id !== null && loadedId !== id);
   const [notFound, setNotFound] = useState(false);
+  const [loadError, setLoadError] = useState(false);
 
   // Edit state
   const [notes, setNotes] = useState("");
@@ -206,26 +217,36 @@ export default function LeadDetailClient() {
     setTimeout(() => setToast(null), 3000);
   };
 
-  const fetchLead = useCallback(async () => {
+  const fetchLead = useCallback((signal?: AbortSignal) => {
     if (!token || !id) return;
-    setLoading(true);
-    try {
-      const res = await fetch(`${BACKEND}/api/dashboard/leads/${id}`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      if (res.status === 404) { setNotFound(true); return; }
+    return fetch(`${BACKEND}/api/dashboard/leads/${id}`, {
+      signal,
+      headers: { Authorization: `Bearer ${token}` },
+    }).then(async res => {
+      if (signal?.aborted) return;
+      setNotFound(res.status === 404);
+      setLoadError(false);
+      if (res.status === 404) { setLead(null); return; }
+      if (!res.ok) throw new Error("Unable to load lead");
       const json = await res.json();
+      if (signal?.aborted) return;
       const l: LeadDetail = json.data ?? json;
       setLead(l);
       setNotes(l.notes ?? "");
       setPriority(l.priority ?? "normal");
       setFollowUp(l.follow_up_at ? l.follow_up_at.split("T")[0] : "");
-    } finally {
-      setLoading(false);
-    }
+    }).catch(() => {
+      if (!signal?.aborted) setLoadError(true);
+    }).finally(() => {
+      if (!signal?.aborted) setLoadedId(id);
+    });
   }, [token, id, BACKEND]);
 
-  useEffect(() => { fetchLead(); }, [fetchLead]);
+  useEffect(() => {
+    const controller = new AbortController();
+    void fetchLead(controller.signal);
+    return () => controller.abort();
+  }, [fetchLead]);
 
   const saveField = async (field: string, value: unknown) => {
     if (!lead) return;
@@ -295,7 +316,7 @@ export default function LeadDetailClient() {
 
   // ── Render ─────────────────────────────────────────────────────────────────
 
-  if (loading) return (
+  if (loading && !(pathname && !id)) return (
     <div className="dash-page ld-loading">
       <div className="ld-skel-header" />
       <div className="ld-skel-body">
@@ -303,6 +324,12 @@ export default function LeadDetailClient() {
       </div>
     </div>
   );
+
+  if (loadError && loadedId === id) return <div className="dash-page"><p>Unable to load this lead. Check your connection or sign in again.</p><button onClick={() => {
+    setLoadedId(null);
+    setLoadError(false);
+    void fetchLead();
+  }}>Retry</button></div>;
 
   if (notFound || !lead) return (
     <div className="dash-page ld-not-found">

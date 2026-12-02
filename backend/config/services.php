@@ -51,6 +51,9 @@ return [
     // =============================================
     'ai' => [
         'provider'           => env('AI_PROVIDER', 'groq'),     // "groq", "claude", "openai", "gemini", "grok", "openrouter"
+        'litellm_key'        => env('LITELLM_API_KEY'),
+        'litellm_base_url'   => env('LITELLM_BASE_URL', 'http://127.0.0.1:4000/v1'),
+        'litellm_model'      => env('LITELLM_MODEL', 'techgeek-reasoning'),
         'groq_key'           => env('GROQ_API_KEY'),             // Groq (fast Llama inference) — groq.com
         // llama-3.3-70b-versatile was decommissioned by Groq — the API answers
         // "model does not exist or you do not have access to it", which reads

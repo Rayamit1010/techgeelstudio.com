@@ -13,6 +13,7 @@ Artisan::command('inspire', function () {
 
 // Email campaigns — process queued campaigns in batches every minute (shared-hosting safe)
 Schedule::command('email:process-campaigns')->everyMinute()->withoutOverlapping(5);
+Schedule::command('mail:process-rules')->everyFiveMinutes()->withoutOverlapping(4);
 
 // Creative renders use the database queue. Shared Hostinger has no persistent
 // worker, so drain a bounded batch from the existing scheduler tick instead.
@@ -35,6 +36,11 @@ Schedule::command('seo:autopilot --phase=weekly')->weeklyOn(1, '07:00')->without
 // Run every 5 minutes so ContentSchedulerAgent (every_5min) gets a timely slot.
 // All other agents (30min/hourly/daily/weekly) will simply be skipped when not due.
 Schedule::command('agents:run')->everyFiveMinutes()->withoutOverlapping(4);
+
+// Independent health monitor: it must not share the runner it watches. It is
+// read-only and stays quiet when healthy; failures and overdue/skip streaks
+// are emailed with a 12-hour suppression window.
+Schedule::command('agents:health')->hourly()->withoutOverlapping(5);
 
 // ── Housekeeping ──────────────────────────────────────────────────────────────
 // agent_logs grew to 34,310 rows / 11.5 MB by 2026-09-11 at ~1,600 rows a day

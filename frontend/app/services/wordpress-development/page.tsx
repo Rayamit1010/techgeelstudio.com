@@ -89,6 +89,7 @@ export default function WordPressDevelopmentPage() {
         ]}
         faq={[]}
         longForm={[
+          {"heading": "WooCommerce development with checkout evidence", "body": ["A WooCommerce scope should state the payment, tax, shipping, product variation and stock flows it covers. Before launch, test successful and failed checkout paths with the payment provider’s test tools and record the result.", "Separate a new store build from ongoing care. Maintenance includes only the agreed updates and checks; payment gateway subscriptions, licences and major feature changes need their own scope."]},
           {
             heading: "Why WordPress, and Why It Often Goes Wrong",
             body: [

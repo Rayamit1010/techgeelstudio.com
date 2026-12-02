@@ -186,7 +186,7 @@ export default function BlogClient({ initialPosts = [] }: BlogClientProps) {
           </div>
 
           {loading ? (
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1.5rem", marginTop: "3rem" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "1.5rem", marginTop: "3rem" }}>
               {Array.from({ length: 6 }).map((_, i) => (
                 <div key={i} style={{ background: "var(--color-bg-card)", border: "1px solid var(--color-border)", borderRadius: "var(--radius-lg)", overflow: "hidden" }}>
                   <div style={{ height: "200px", background: "var(--color-bg)", animation: "shimmer 1.5s infinite" }} />
@@ -206,7 +206,7 @@ export default function BlogClient({ initialPosts = [] }: BlogClientProps) {
                     href={`/blog/${featured.slug}`}
                     style={{
                       display: "grid",
-                      gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+                      gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))",
                       borderRadius: "var(--radius-xl)",
                       overflow: "hidden",
                       border: "1px solid var(--color-border)",
@@ -284,7 +284,7 @@ export default function BlogClient({ initialPosts = [] }: BlogClientProps) {
               )}
 
               {rest.length > 0 && (
-                <div ref={gridRef} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1.5rem", marginTop: "3rem" }}>
+                <div ref={gridRef} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "1.5rem", marginTop: "3rem" }}>
                   {rest.map((post) => {
                     const color = categoryColors[post.category?.name || ""] || "#2563EB";
                     return (

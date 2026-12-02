@@ -1,0 +1,45 @@
+# Manual read-only check. No upload, remote command, migration or cron mutation.
+trigger: none
+pr: none
+parameters:
+- name: reviewedCommit
+  displayName: Full reviewed source SHA
+  type: string
+  default: REQUIRED
+variables:
+- group: TGS-Hostinger-Production
+pool:
+  vmImage: ubuntu-24.04
+jobs:
+- job: HostingerPreflight
+  timeoutInMinutes: 5
+  steps:
+  - checkout: self
+    clean: true
+    persistCredentials: false
+  - bash: |
+      set -euo pipefail
+      [[ "$REVIEWED_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+      [[ "$(git rev-parse HEAD)" == "$REVIEWED_COMMIT" ]]
+      [[ "$BUILD_REPOSITORY_NAME" == 'Rayamit1010/techgeelstudio.com' ]]
+    displayName: Require exact reviewed website revision
+    env:
+      REVIEWED_COMMIT: ${{ parameters.reviewedCommit }}
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: '3.12'
+  - bash: |
+      set -euo pipefail
+      python -m pip install --disable-pip-version-check 'paramiko==3.5.1'
+      python -m unittest discover -s scripts/tests -p test_hostinger_connection_check.py -v
+    displayName: Verify read-only connection guards
+  - bash: |
+      set -euo pipefail
+      python scripts/hostinger_connection_check.py
+    displayName: Verify SSH identity and deployed backend marker
+    env:
+      REVIEWED_COMMIT: ${{ parameters.reviewedCommit }}
+      SFTP_HOST: $(SFTP_HOST)
+      SFTP_PORT: $(SFTP_PORT)
+      SFTP_USER: $(SFTP_USER)
+      SFTP_KEY: $(SFTP_KEY)

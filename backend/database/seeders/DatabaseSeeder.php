@@ -15,12 +15,17 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // =============================================
-        // ADMIN USER — Change password after first login!
+        // ADMIN USER — supply a one-time password outside source control.
+        $adminPassword = env('ADMIN_SEED_PASSWORD');
+        if (! is_string($adminPassword) || strlen($adminPassword) < 32) {
+            throw new \RuntimeException('ADMIN_SEED_PASSWORD must contain at least 32 characters before seeding.');
+        }
+
         // =============================================
-        User::create([
+        User::updateOrCreate(['email' => 'admin@techgeekstudio.com'], [
             'name'     => 'Admin',
             'email'    => 'admin@techgeekstudio.com',
-            'password' => Hash::make('TechGeek@2025!'),
+            'password' => Hash::make($adminPassword),
             'role'     => 'admin',
         ]);
 

@@ -1,0 +1,391 @@
+1:"$Sreact.fragment"
+f:"/_next/static/chunks/27e2u1-8g6zqk.js"
+10:"/_next/static/chunks/2b_pyui685_v_.js"
+11:"/_next/static/chunks/1cd5iye1yir9o.js"
+12:I[68027,["$f","$10","$11"],"default",1]
+:HL["/_next/static/chunks/30sz5mu6j0eq_.css","style"]
+:HL["/_next/static/media/Inter-s.p.0gsaq8ukbf34m.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/JetBrainsMono-s.p.2rmhnsrc80fag.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSans-s.p.1nsast9qgxif8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSansItalic-s.p.3ay2isny9j-bi.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/Syne-s.p.0q5yk5_7q8isg.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2:Ta03,{"@context":"https://schema.org","@graph":[{"@type":["Organization","LocalBusiness","ProfessionalService"],"@id":"https://techgeekstudio.com/#organization","name":"TechGeekStudio","url":"https://techgeekstudio.com","logo":{"@type":"ImageObject","url":"https://techgeekstudio.com/favicon-192x192.png","width":192,"height":192},"image":"https://techgeekstudio.com/og/home.png","description":"Delhi-based digital marketing agency specialising in SEO, Google Ads, social media, conversion-focused websites and AI automation for businesses in India, the US, the UK, the Middle East and Australia.","telephone":"+919354223369","email":"hello@techgeekstudio.com","address":{"@type":"PostalAddress","streetAddress":"E-23, Harijan Basti","addressLocality":"Delhi","addressRegion":"Delhi","postalCode":"110096","addressCountry":"IN"},"geo":{"@type":"GeoCoordinates","latitude":28.6063,"longitude":77.3152},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"19:00"}],"priceRange":"₹₹","currenciesAccepted":"INR","paymentAccepted":"Cash, Credit Card, UPI, Bank Transfer","areaServed":["India","United States","United Kingdom","United Arab Emirates","Saudi Arabia","Australia"],"knowsAbout":["Search engine optimization","Local SEO","Google Ads","Pay-per-click advertising","Social media marketing","Content marketing","Email marketing","WhatsApp marketing","Conversion rate optimization","Lead generation","Web design","Shopify development","AI automation","AI agents","CRM development","Mobile app development"],"serviceType":["SEO Services","PPC Advertising","Social Media Marketing","Web Design","AI Automation","Content Marketing","Graphic Design","Mobile App Development","CRM Development"],"founder":{"@type":"Person","name":"Amit Ray","jobTitle":"Founder & CEO"},"sameAs":["https://www.linkedin.com/company/techgeekstudio","https://www.instagram.com/techgeekstudio","https://twitter.com/techgeekstudio","https://www.facebook.com/profile.php?id=61591901880669","https://in.pinterest.com/techgeekstudio/"]},{"@type":"WebSite","@id":"https://techgeekstudio.com/#website","url":"https://techgeekstudio.com","name":"TechGeekStudio","description":"India's AI-Powered Digital Marketing Agency","publisher":{"@id":"https://techgeekstudio.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://techgeekstudio.com/blog?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}9:X
+c:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$Ld","p":false,"v":null}}]]
+a:[["children",{"s":{"n":"slug","t":"d","k":"saas","s":[]},"h":66048,"d":{"r":"$Lb","p":false,"v":"$9"},"c":"$Qc"}]]
+7:[["children",{"s":"industries","h":131584,"d":{"r":"$L8","p":false,"v":"$9"},"c":"$Qa"}]]
+0:{"P":null,"c":["","industries","saas",""],"q":"","i":false,"t":{"t":{"s":"","h":131600,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/27e2u1-8g6zqk.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/2b_pyui685_v_.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/1cd5iye1yir9o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"kIn5da_variable p5xfBG_variable _6jmlyq_variable SUfubq_variable","children":[["$","head",null,{"children":[["$","meta",null,{"name":"theme-color","content":"#F8F9FA"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"children":[["$","a",null,{"href":"#main-content","className":"skip-nav","children":"Skip to main content"}],"$L3","$L4","$L5","$L6"]}]]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":"$Le","p":false,"v":null}},"m":"$undefined","G":["$12",["$L13"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"mifCgTJLuS64tUfUnybv5"}
+14:I[83642,["$f","$10","$11"],"AuthProvider"]
+15:I[65898,["$f","$10","$11"],"default"]
+16:I[57201,["$f","$10","$11"],"default"]
+17:I[14434,["$f","$10","$11"],"default"]
+18:I[7988,["$f","$10","$11"],"default"]
+19:I[39756,["$f","$10","$11"],"default"]
+1a:"/_next/static/chunks/06wsb2315vvly.js"
+1b:I[98168,["$f","$10","$11","$1a"],"default"]
+1c:I[37457,["$f","$10","$11"],"default"]
+28:I[79520,["$f","$10","$11"],""]
+2a:I[97367,["$f","$10","$11"],"OutletBoundary"]
+2b:"$Sreact.suspense"
+2d:"ViewportBoundary"
+2e:I[97367,["$f","$10","$11"],"$2d"]
+30:"MetadataBoundary"
+31:I[97367,["$f","$10","$11"],"$30"]
+1d:T2126,
+        @keyframes floatUp {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-18px); }
+        }
+        @keyframes glowPulse {
+          0%, 100% { text-shadow: 0 0 20px #2563EB, 0 0 40px #2563EB, 0 0 80px #2563EB33; }
+          50% { text-shadow: 0 0 40px #4338CA, 0 0 80px #4338CA, 0 0 120px #4338CA55; }
+        }
+        @keyframes scanLine {
+          0% { top: -2px; }
+          100% { top: 100%; }
+        }
+        @keyframes fadeInUp {
+          from { opacity: 0; transform: translateY(30px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes borderGlow {
+          0%, 100% { border-color: #2563EB44; box-shadow: 0 0 12px #2563EB22; }
+          50% { border-color: #4338CA66; box-shadow: 0 0 20px #4338CA33; }
+        }
+        @keyframes spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+        @keyframes counterSpin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(-360deg); }
+        }
+        @keyframes particleFloat {
+          0% { opacity: 0; transform: translateY(0) scale(0); }
+          20% { opacity: 1; transform: translateY(-20px) scale(1); }
+          80% { opacity: 1; }
+          100% { opacity: 0; transform: translateY(-80px) scale(0.5); }
+        }
+
+        .not-found-wrap {
+          min-height: 100vh;
+          background: #F8F9FA;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding: 2rem 1.5rem;
+          position: relative;
+          overflow: hidden;
+          font-family: system-ui, -apple-system, sans-serif;
+        }
+        .not-found-wrap::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background:
+            radial-gradient(ellipse 60% 40% at 30% 20%, #4338CA18 0%, transparent 60%),
+            radial-gradient(ellipse 50% 35% at 75% 75%, #7C3AED14 0%, transparent 55%),
+            radial-gradient(ellipse 40% 30% at 60% 10%, #2563EB10 0%, transparent 50%);
+          pointer-events: none;
+        }
+        .grid-bg {
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(#2563EB08 1px, transparent 1px),
+            linear-gradient(90deg, #2563EB08 1px, transparent 1px);
+          background-size: 60px 60px;
+          pointer-events: none;
+        }
+        .four-o-four {
+          font-size: clamp(7rem, 22vw, 16rem);
+          font-weight: 700;
+          line-height: 1;
+          letter-spacing: -0.04em;
+          color: transparent;
+          -webkit-text-stroke: 2px #2563EB;
+          animation: floatUp 4s ease-in-out infinite, glowPulse 3s ease-in-out infinite;
+          position: relative;
+          user-select: none;
+        }
+        .four-o-four::after {
+          content: '404';
+          position: absolute;
+          inset: 0;
+          color: #2563EB;
+          opacity: 0.05;
+          filter: blur(12px);
+          transform: scale(1.02);
+        }
+        .scanner-box {
+          position: relative;
+          display: inline-block;
+          overflow: hidden;
+        }
+        .scan-line {
+          position: absolute;
+          left: 0;
+          right: 0;
+          height: 2px;
+          background: linear-gradient(90deg, transparent, #2563EB, transparent);
+          animation: scanLine 2.5s linear infinite;
+          pointer-events: none;
+        }
+        .orbit-ring {
+          position: absolute;
+          border-radius: 50%;
+          border: 1px solid #4338CA33;
+          pointer-events: none;
+        }
+        .orbit-ring-1 {
+          width: 400px; height: 400px;
+          top: 50%; left: 50%;
+          margin-top: -200px; margin-left: -200px;
+          animation: spin 20s linear infinite;
+        }
+        .orbit-ring-2 {
+          width: 600px; height: 600px;
+          top: 50%; left: 50%;
+          margin-top: -300px; margin-left: -300px;
+          border-color: #7C3AED18;
+          animation: counterSpin 30s linear infinite;
+        }
+        .orbit-dot {
+          position: absolute;
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          top: -3px;
+          left: 50%;
+          margin-left: -3px;
+          box-shadow: 0 0 8px #2563EB;
+        }
+        .content-block {
+          text-align: center;
+          z-index: 10;
+          animation: fadeInUp 0.7s ease-out both;
+        }
+        .badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: #2563EB15;
+          border: 1px solid #2563EB40;
+          border-radius: 50px;
+          padding: 6px 16px;
+          font-size: 0.78rem;
+          color: #2563EB;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          margin-bottom: 1.5rem;
+        }
+        .badge-dot {
+          width: 6px; height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          display: inline-block;
+          box-shadow: 0 0 6px #2563EB;
+        }
+        .headline {
+          font-size: clamp(1.5rem, 4vw, 2.25rem);
+          font-weight: 700;
+          color: #fff;
+          margin: 1rem 0 0.75rem;
+          line-height: 1.2;
+          animation: fadeInUp 0.7s ease-out 0.1s both;
+        }
+        .sub {
+          color: #6b7280;
+          font-size: 1rem;
+          max-width: 480px;
+          margin: 0 auto 2.5rem;
+          line-height: 1.6;
+          animation: fadeInUp 0.7s ease-out 0.2s both;
+        }
+        .cta-row {
+          display: flex;
+          gap: 1rem;
+          justify-content: center;
+          flex-wrap: wrap;
+          margin-bottom: 3rem;
+          animation: fadeInUp 0.7s ease-out 0.3s both;
+        }
+        .btn-primary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: linear-gradient(135deg, #2563EB, #00cc7a);
+          color: #F8F9FA;
+          font-weight: 700;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          text-decoration: none;
+          transition: transform 0.2s, box-shadow 0.2s;
+          box-shadow: 0 4px 20px #2563EB44;
+        }
+        .btn-primary:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 30px #2563EB66;
+        }
+        .btn-secondary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: transparent;
+          color: #e5e7eb;
+          font-weight: 600;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          border: 1px solid #374151;
+          text-decoration: none;
+          transition: border-color 0.2s, color 0.2s, transform 0.2s;
+        }
+        .btn-secondary:hover {
+          border-color: #4338CA88;
+          color: #c084fc;
+          transform: translateY(-2px);
+        }
+        .quick-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 0.75rem;
+          max-width: 560px;
+          width: 100%;
+          margin: 0 auto;
+          animation: fadeInUp 0.7s ease-out 0.4s both;
+        }
+        @media (max-width: 480px) {
+          .quick-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        .quick-card {
+          background: #F1F5F9;
+          border: 1px solid #1f2937;
+          border-radius: 12px;
+          padding: 14px 12px;
+          text-decoration: none;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 4px;
+          transition: border-color 0.25s, transform 0.2s, background 0.25s;
+          text-align: center;
+        }
+        .quick-card:hover {
+          border-color: #2563EB55;
+          background: #2563EB08;
+          transform: translateY(-3px);
+          animation: borderGlow 2s ease-in-out infinite;
+        }
+        .quick-icon {
+          font-size: 1.4rem;
+          line-height: 1;
+          margin-bottom: 2px;
+        }
+        .quick-label {
+          font-size: 0.85rem;
+          font-weight: 600;
+          color: #e5e7eb;
+        }
+        .quick-desc {
+          font-size: 0.7rem;
+          color: #4b5563;
+        }
+        .error-code {
+          margin-top: 3rem;
+          font-family: monospace;
+          font-size: 0.72rem;
+          color: #1f2937;
+          animation: fadeInUp 0.7s ease-out 0.5s both;
+        }
+      3:["$","$L14",null,{"children":["$","$L15",null,{"children":[["$","$L16",null,{}],["$","$L17",null,{}],["$","$L18",null,{}],["$","main",null,{"id":"main-content","children":["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1b",null,{"children":["$","$L1c",null,{}]}],"templateStyles":[],"templateScripts":[["$","script","script-0",{"src":"/_next/static/chunks/06wsb2315vvly.js","async":true,"nonce":"$undefined"}]],"notFound":[[["$","style",null,{"children":"$1d"}],"$L1e"],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],"$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27"]}]}]
+4:["$","$L28",null,{"id":"ga4-gtm","strategy":"lazyOnload","src":"https://www.googletagmanager.com/gtag/js?id=G-2EWTKRB03K"}]
+5:["$","$L28",null,{"id":"ga4-config","strategy":"afterInteractive","children":"\n          window.dataLayer = window.dataLayer || [];\n          function gtag(){dataLayer.push(arguments);}\n          gtag('js', new Date());\n          gtag('config', 'G-2EWTKRB03K', { page_path: window.location.pathname });\n        "}]
+6:["","","","",["$","$L28",null,{"id":"ms-clarity","strategy":"lazyOnload","children":"\n          (function(c,l,a,r,i,t,y){\n            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};\n            t=l.createElement(r);t.async=1;t.src=\"https://www.clarity.ms/tag/\"+i;\n            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);\n          })(window, document, \"clarity\", \"script\", \"xm6bumnalq\");\n        "}]]
+8:["$","$1","c",{"children":[null,["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1c",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+b:["$","$1","c",{"children":[null,["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1c",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+d:["$","$1","c",{"children":["$L29",[["$","script","script-0",{"src":"/_next/static/chunks/1rl3_qp-kn8lx.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/1wlse_8fzxjph.js","async":true,"nonce":"$undefined"}]],["$","$L2a",null,{"children":["$","$2b",null,{"name":"Next.MetadataOutlet","children":"$@2c"}]}]]}]
+e:["$","$1","h",{"children":[null,["$","$L2e",null,{"children":"$L2f"}],["$","$L31",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$2b",null,{"name":"Next.Metadata","children":"$L32"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+13:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+33:"/_next/static/chunks/1rl3_qp-kn8lx.js"
+34:"/_next/static/chunks/1wlse_8fzxjph.js"
+35:I[22016,["$f","$10","$11","$33","$34"],""]
+36:I[95051,["$f","$10","$11"],"default"]
+37:I[87392,["$f","$10","$11"],"default"]
+38:I[2247,["$f","$10","$11"],"default"]
+39:I[32754,["$f","$10","$11"],"default"]
+3a:I[64925,["$f","$10","$11"],"default"]
+3b:I[53202,["$f","$10","$11"],"default"]
+3c:I[89283,["$f","$10","$11"],"default"]
+3d:I[4345,["$f","$10","$11"],"default"]
+3e:I[46420,["$f","$10","$11"],"default"]
+9:C
+1e:["$","div",null,{"className":"not-found-wrap","children":[["$","div",null,{"className":"grid-bg"}],["$","div",null,{"className":"orbit-ring orbit-ring-1","children":["$","div",null,{"className":"orbit-dot"}]}],["$","div",null,{"className":"orbit-ring orbit-ring-2"}],["$","div",null,{"className":"content-block","children":[["$","div",null,{"className":"badge","children":[["$","span",null,{"className":"badge-dot"}],"Error 404"]}],["$","div",null,{"className":"scanner-box","children":[["$","div",null,{"className":"scan-line"}],["$","div",null,{"className":"four-o-four","aria-hidden":"true","children":"404"}]]}],["$","h1",null,{"className":"headline","children":["Lost in the"," ",["$","span",null,{"style":{"color":"#2563EB"},"children":"Digital Space?"}]]}],["$","p",null,{"className":"sub","children":"The page you're looking for doesn't exist or may have been moved. Let us guide you back to something useful."}],["$","div",null,{"className":"cta-row","children":[["$","$L35",null,{"href":"/","className":"btn-primary","children":"⌂ Go Home"}],["$","$L35",null,{"href":"/contact/","className":"btn-secondary","children":"✉ Contact Us"}]]}],["$","nav",null,{"aria-label":"Quick navigation","children":["$","div",null,{"className":"quick-grid","children":[["$","$L35","/",{"href":"/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⌂"}],["$","span",null,{"className":"quick-label","children":"Home"}],["$","span",null,{"className":"quick-desc","children":"Back to start"}]]}],["$","$L35","/services/",{"href":"/services/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⚡"}],["$","span",null,{"className":"quick-label","children":"Services"}],["$","span",null,{"className":"quick-desc","children":"What we do"}]]}],["$","$L35","/blog/",{"href":"/blog/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✍"}],["$","span",null,{"className":"quick-label","children":"Blog"}],["$","span",null,{"className":"quick-desc","children":"Expert insights"}]]}],["$","$L35","/portfolio/",{"href":"/portfolio/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◈"}],["$","span",null,{"className":"quick-label","children":"Portfolio"}],["$","span",null,{"className":"quick-desc","children":"Our work"}]]}],["$","$L35","/about/",{"href":"/about/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◎"}],["$","span",null,{"className":"quick-label","children":"About"}],["$","span",null,{"className":"quick-desc","children":"Our story"}]]}],["$","$L35","/contact/",{"href":"/contact/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✉"}],["$","span",null,{"className":"quick-label","children":"Contact"}],["$","span",null,{"className":"quick-desc","children":"Get in touch"}]]}]]}]}],["$","p",null,{"className":"error-code","children":"TechGeekStudio · HTTP 404 · Page not found"}]]}]]}]
+1f:["$","$L36",null,{}]
+20:["$","$L37",null,{}]
+21:["$","$L38",null,{}]
+22:["$","$L39",null,{}]
+23:["$","$L3a",null,{}]
+24:["$","$L3b",null,{}]
+25:["$","$L3c",null,{}]
+26:["$","$L3d",null,{}]
+27:["$","$L3e",null,{}]
+29:[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"name\":\"Digital Marketing for SaaS & Tech\",\"description\":\"SaaS digital marketing that lowers CAC and grows LTV — product-led SEO, full-funnel demand generation, marketing automation, and AI-powered retention for software companies.\",\"serviceType\":\"SaaS & Tech Digital Marketing\",\"areaServed\":[{\"@type\":\"Country\",\"name\":\"India\"},{\"@type\":\"Country\",\"name\":\"United States\"},{\"@type\":\"Country\",\"name\":\"United Kingdom\"},{\"@type\":\"Country\",\"name\":\"United Arab Emirates\"},{\"@type\":\"Country\",\"name\":\"Australia\"}],\"provider\":{\"@type\":\"Organization\",\"@id\":\"https://techgeekstudio.com/#organization\",\"name\":\"TechGeekStudio\",\"url\":\"https://techgeekstudio.com\"},\"url\":\"https://techgeekstudio.com/industries/saas\"}"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://techgeekstudio.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Industries\",\"item\":\"https://techgeekstudio.com/industries\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"SaaS & Tech\",\"item\":\"https://techgeekstudio.com/industries/saas\"}]}"}}],["$","section",null,{"style":{"background":"var(--color-bg-dark)","padding":"clamp(80px,12vw,140px) 0 clamp(60px,8vw,100px)","position":"relative","overflow":"hidden"},"children":[["$","div",null,{"style":{"position":"absolute","top":"20%","left":"50%","transform":"translateX(-50%)","width":"60vw","height":"40vw","background":"radial-gradient(ellipse, #2563EB0F 0%, transparent 70%)","pointerEvents":"none"}}],["$","div",null,{"className":"container","style":{"position":"relative","zIndex":1},"children":[["$","nav",null,{"style":{"marginBottom":"2rem"},"aria-label":"Breadcrumb","children":["$","ol",null,{"style":{"display":"flex","gap":"0.5rem","alignItems":"center","listStyle":"none","fontSize":"0.8rem","color":"var(--color-text-secondary)"},"children":[["$","li",null,{"children":["$","$L35",null,{"href":"/","style":{"color":"var(--color-text-secondary)","textDecoration":"none"},"children":"Home"}]}],["$","li",null,{"style":{"opacity":0.4},"children":"›"}],["$","li",null,{"children":["$","$L35",null,{"href":"/industries","style":{"color":"var(--color-text-secondary)","textDecoration":"none"},"children":"Industries"}]}],["$","li",null,{"style":{"opacity":0.4},"children":"›"}],["$","li",null,{"style":{"color":"#2563EB"},"children":"SaaS & Tech"}]]}]}],["$","span",null,{"style":{"display":"inline-flex","alignItems":"center","gap":"8px","padding":"4px 14px","borderRadius":"100px","border":"1px solid #2563EB40","background":"#2563EB10","color":"#2563EB","fontSize":"0.75rem","fontWeight":600,"letterSpacing":"0.08em","textTransform":"uppercase","marginBottom":"1.5rem"},"children":[["$","span",null,{"style":{"fontSize":"1rem"},"children":"⚙️"}]," ","SaaS & Tech Marketing"]}],["$","h1",null,{"style":{"fontSize":"clamp(2rem, 5vw, 3.5rem)","fontWeight":800,"lineHeight":1.12,"marginBottom":"1.25rem","maxWidth":820},"children":[["$","span","0",{"children":"Digital Marketing for SaaS That Lowers CAC and Compounds Growth"}]]}],["$","p",null,{"style":{"fontSize":"1.15rem","color":"var(--color-text-secondary)","lineHeight":1.7,"maxWidth":680,"marginBottom":"2.5rem"},"children":"SaaS growth is a system of funnels, content, and retention working together. We build product-led SEO, full-funnel demand generation, and automation that reduce acquisition cost while lifting activation and lifetime value."}],["$","div",null,{"style":{"display":"flex","gap":"1rem","flexWrap":"wrap"},"children":[["$","$L35",null,{"href":"/contact/?service=Conversion%20Rate%20Optimisation","className":"btn btn-primary","children":["Get Your Free SaaS Growth Review"," →"]}],["$","a",null,{"href":"#industry-pricing","className":"btn btn-ghost","children":"See Pricing"}]]}]]}]]}],["$","section",null,{"style":{"background":"var(--color-bg-card)","padding":"clamp(40px,6vw,64px) 0","borderTop":"1px solid var(--color-border)","borderBottom":"1px solid var(--color-border)"},"children":"$L3f"}],"$L40","$L41","$L42","$L43","$L44","$L45","$L46","$L47","$L48","$L49","$L4a"]
+4d:I[29748,["$f","$10","$11","$33","$34"],"default"]
+4e:I[93977,["$f","$10","$11","$33","$34"],"default"]
+3f:["$","div",null,{"className":"container","children":["$","p",null,{"style":{"fontSize":"1.1rem","color":"var(--color-text-secondary)","lineHeight":1.8,"maxWidth":860,"margin":0},"children":"For SaaS, marketing is unit economics. A blog post that ranks pays back for years; a leaky onboarding flow taxes every campaign you run. We focus on the levers that move CAC and LTV together — compounding organic acquisition, full-funnel demand gen, and retention systems that make growth durable."}]}]
+40:["$","section",null,{"style":{"background":"var(--color-bg-dark)","padding":"clamp(60px,8vw,100px) 0"},"children":["$","div",null,{"className":"container","children":[["$","span",null,{"className":"section-label","children":["The ","SaaS & Tech"," Growth Problem"]}],["$","h2",null,{"style":{"fontSize":"clamp(1.75rem,3.5vw,2.5rem)","fontWeight":800,"margin":"1rem 0 2.5rem","maxWidth":760},"children":["What holds ",["$","span",null,{"style":{"color":"#2563EB"},"children":"SaaS & Tech"}]," brands back — and how we fix it"]}],["$","div",null,{"className":"ind-detail-grid","style":{"marginBottom":"2.5rem"},"children":[["$","div","Rising CAC, shrinking payback",{"className":"ind-detail-card","style":{"borderColor":"var(--color-border)"},"children":[["$","div",null,{"style":{"fontSize":"0.7rem","fontWeight":700,"letterSpacing":"0.08em","textTransform":"uppercase","color":"var(--color-text-muted)","marginBottom":"0.75rem"},"children":"Common Challenge"}],["$","h3",null,{"style":{"fontSize":"1rem","fontWeight":700,"marginBottom":"0.6rem"},"children":"Rising CAC, shrinking payback"}],["$","p",null,{"style":{"color":"var(--color-text-secondary)","lineHeight":1.7,"margin":0,"fontSize":"0.9rem"},"children":"Paid-only growth gets expensive fast. When CAC payback stretches past a year, growth becomes a cash-flow problem rather than an advantage."}]]}],["$","div","Thin organic moat",{"className":"ind-detail-card","style":{"borderColor":"var(--color-border)"},"children":[["$","div",null,{"style":{"fontSize":"0.7rem","fontWeight":700,"letterSpacing":"0.08em","textTransform":"uppercase","color":"var(--color-text-muted)","marginBottom":"0.75rem"},"children":"Common Challenge"}],["$","h3",null,{"style":{"fontSize":"1rem","fontWeight":700,"marginBottom":"0.6rem"},"children":"Thin organic moat"}],["$","p",null,{"style":{"color":"var(--color-text-secondary)","lineHeight":1.7,"margin":0,"fontSize":"0.9rem"},"children":"Without product-led SEO and a content engine, you're renting every visitor from ad platforms instead of building a compounding acquisition asset."}]]}],["$","div","Churn quietly killing growth",{"className":"ind-detail-card","style":{"borderColor":"var(--color-border)"},"children":[["$","div",null,{"style":{"fontSize":"0.7rem","fontWeight":700,"letterSpacing":"0.08em","textTransform":"uppercase","color":"var(--color-text-muted)","marginBottom":"0.75rem"},"children":"Common Challenge"}],["$","h3",null,{"style":{"fontSize":"1rem","fontWeight":700,"marginBottom":"0.6rem"},"children":"Churn quietly killing growth"}],["$","p",null,{"style":{"color":"var(--color-text-secondary)","lineHeight":1.7,"margin":0,"fontSize":"0.9rem"},"children":"Weak activation and retention mean you're filling a leaky bucket — every new customer barely replaces one that left, no matter how good acquisition looks."}]]}]]}],["$","div",null,{"className":"ind-detail-grid","children":[["$","div","Product-led SEO",{"className":"ind-detail-card","style":{"borderColor":"#2563EB20","background":"#2563EB06"},"children":[["$","div",null,{"style":{"fontSize":"0.7rem","fontWeight":700,"letterSpacing":"0.08em","textTransform":"uppercase","color":"#2563EB","marginBottom":"0.75rem"},"children":"How We Help"}],["$","h3",null,{"style":{"fontSize":"1rem","fontWeight":700,"marginBottom":"0.6rem"},"children":"Product-led SEO"}],["$","p",null,{"style":{"color":"var(--color-text-secondary)","lineHeight":1.7,"margin":0,"fontSize":"0.9rem"},"children":"We build topic clusters around use-cases, comparisons, and integrations that capture high-intent buyers and compound into a lasting organic moat."}]]}],["$","div","Full-funnel demand generation",{"className":"ind-detail-card","style":{"borderColor":"#2563EB20","background":"#2563EB06"},"children":[["$","div",null,{"style":{"fontSize":"0.7rem","fontWeight":700,"letterSpacing":"0.08em","textTransform":"uppercase","color":"#2563EB","marginBottom":"0.75rem"},"children":"How We Help"}],["$","h3",null,{"style":{"fontSize":"1rem","fontWeight":700,"marginBottom":"0.6rem"},"children":"Full-funnel demand generation"}],["$","p",null,{"style":{"color":"var(--color-text-secondary)","lineHeight":1.7,"margin":0,"fontSize":"0.9rem"},"children":"Coordinated search, social, and retargeting mapped to awareness, consideration, and decision — measured on pipeline and CAC payback, not clicks."}]]}],"$L4b","$L4c"]}]]}]}]
+41:["$","section",null,{"style":{"background":"var(--color-bg-card)","padding":"clamp(60px,8vw,100px) 0","borderTop":"1px solid var(--color-border)"},"children":["$","div",null,{"className":"container","children":[["$","span",null,{"className":"section-label","children":["Services for ","SaaS & Tech"]}],["$","h2",null,{"style":{"fontSize":"clamp(1.75rem,3.5vw,2.5rem)","fontWeight":800,"margin":"1rem 0 3rem","maxWidth":640},"children":["What we do for ",["$","span",null,{"style":{"color":"#2563EB"},"children":"SaaS & Tech"}]," businesses"]}],["$","div",null,{"className":"ind-svc-grid","style":{"--ind-accent":"#2563EB"},"children":[["$","div","SaaS & Product-Led SEO",{"className":"ind-svc-card","style":{"border":"1px solid #2563EB15"},"children":[["$","div",null,{"style":{"fontSize":"1.75rem","marginBottom":"1rem"},"children":"🔍"}],["$","h3",null,{"style":{"fontSize":"1rem","fontWeight":700,"marginBottom":"0.6rem","color":"var(--color-text-primary)"},"children":"SaaS & Product-Led SEO"}],["$","p",null,{"style":{"fontSize":"0.875rem","color":"var(--color-text-secondary)","lineHeight":1.6,"margin":0},"children":"Use-case, comparison, and integration content that captures high-intent demand."}]]}],["$","div","Full-Funnel Demand Gen",{"className":"ind-svc-card","style":{"border":"1px solid #2563EB15"},"children":[["$","div",null,{"style":{"fontSize":"1.75rem","marginBottom":"1rem"},"children":"🎯"}],["$","h3",null,{"style":{"fontSize":"1rem","fontWeight":700,"marginBottom":"0.6rem","color":"var(--color-text-primary)"},"children":"Full-Funnel Demand Gen"}],["$","p",null,{"style":{"fontSize":"0.875rem","color":"var(--color-text-secondary)","lineHeight":1.6,"margin":0},"children":"Search, social, and retargeting measured on pipeline and CAC payback."}]]}],["$","div","Marketing Automation",{"className":"ind-svc-card","style":{"border":"1px solid #2563EB15"},"children":[["$","div",null,{"style":{"fontSize":"1.75rem","marginBottom":"1rem"},"children":"⚡"}],["$","h3",null,{"style":{"fontSize":"1rem","fontWeight":700,"marginBottom":"0.6rem","color":"var(--color-text-primary)"},"children":"Marketing Automation"}],["$","p",null,{"style":{"fontSize":"0.875rem","color":"var(--color-text-secondary)","lineHeight":1.6,"margin":0},"children":"Onboarding, trial nurture, and expansion flows that lift activation and conversion."}]]}],["$","div","AI Retention Engine",{"className":"ind-svc-card","style":{"border":"1px solid #2563EB15"},"children":[["$","div",null,{"style":{"fontSize":"1.75rem","marginBottom":"1rem"},"children":"🧠"}],["$","h3",null,{"style":{"fontSize":"1rem","fontWeight":700,"marginBottom":"0.6rem","color":"var(--color-text-primary)"},"children":"AI Retention Engine"}],["$","p",null,{"style":{"fontSize":"0.875rem","color":"var(--color-text-secondary)","lineHeight":1.6,"margin":0},"children":"Churn-risk scoring and automated win-back to protect net revenue retention."}]]}],["$","div","Analytics & Attribution",{"className":"ind-svc-card","style":{"border":"1px solid #2563EB15"},"children":[["$","div",null,{"style":{"fontSize":"1.75rem","marginBottom":"1rem"},"children":"📊"}],["$","h3",null,{"style":{"fontSize":"1rem","fontWeight":700,"marginBottom":"0.6rem","color":"var(--color-text-primary)"},"children":"Analytics & Attribution"}],["$","p",null,{"style":{"fontSize":"0.875rem","color":"var(--color-text-secondary)","lineHeight":1.6,"margin":0},"children":"Full-funnel tracking so every spend decision ties back to pipeline and LTV."}]]}]]}]]}]}]
+50:I[27201,["$f","$10","$11"],"IconMark"]
+42:["$","section",null,{"className":"ind-plan","aria-labelledby":"ind-plan-title","children":["$","div",null,{"className":"container","children":[["$","span",null,{"className":"section-label","children":"How We Start"}],["$","h2",null,{"id":"ind-plan-title","className":"ind-h2","children":"Your first 90 days with us"}],["$","p",null,{"className":"ind-lead","children":"A realistic sequence: measurement first, then the pages and campaigns most likely to bring enquiries, then the follow-up that turns them into customers."}],["$","ol",null,{"className":"ind-plan-grid","children":[["$","li","Days 1–15",{"className":"ind-plan-card","style":{"borderTopColor":"#2563EB"},"children":[["$","span",null,{"className":"ind-plan-phase","style":{"color":"#2563EB"},"children":"Days 1–15"}],["$","h3",null,{"children":"Measure the funnel"}],["$","ul",null,{"children":[["$","li","Sign-up, demo request and activation events tracked in GA4",{"children":"Sign-up, demo request and activation events tracked in GA4"}],["$","li","Source recorded on every trial and demo",{"children":"Source recorded on every trial and demo"}],["$","li","Baseline conversion rate by channel and landing page",{"children":"Baseline conversion rate by channel and landing page"}]]}]]}],["$","li","Days 15–45",{"className":"ind-plan-card","style":{"borderTopColor":"#2563EB"},"children":[["$","span",null,{"className":"ind-plan-phase","style":{"color":"#2563EB"},"children":"Days 15–45"}],["$","h3",null,{"children":"Fix the leaks"}],["$","ul",null,{"children":[["$","li","Pricing, demo and sign-up page improvements",{"children":"Pricing, demo and sign-up page improvements"}],["$","li","Technical SEO audit of docs, blog and marketing site",{"children":"Technical SEO audit of docs, blog and marketing site"}],["$","li","Comparison and alternative page plan for high-intent searches",{"children":"Comparison and alternative page plan for high-intent searches"}]]}]]}],["$","li","Days 45–90",{"className":"ind-plan-card","style":{"borderTopColor":"#2563EB"},"children":[["$","span",null,{"className":"ind-plan-phase","style":{"color":"#2563EB"},"children":"Days 45–90"}],["$","h3",null,{"children":"Compounding acquisition"}],["$","ul",null,{"children":[["$","li","Use-case, integration and comparison content",{"children":"Use-case, integration and comparison content"}],["$","li","Search campaigns on high-intent product searches",{"children":"Search campaigns on high-intent product searches"}],["$","li","Onboarding and trial nurture emails",{"children":"Onboarding and trial nurture emails"}]]}]]}]]}]]}]}]
+43:["$","section",null,{"style":{"background":"var(--color-bg-dark)","padding":"clamp(40px,6vw,60px) 0"},"children":["$","div",null,{"className":"container","children":["$","div",null,{"style":{"display":"grid","gridTemplateColumns":"auto 1fr","gap":"1.5rem","alignItems":"center","maxWidth":920,"padding":"1.75rem","borderRadius":"var(--radius-xl)","border":"1px solid #2563EB20","background":"linear-gradient(135deg, #2563EB08, rgba(67,56,202,0.04))"},"children":[["$","div",null,{"style":{"width":48,"height":48,"borderRadius":12,"background":"#2563EB15","border":"1px solid #2563EB30","display":"flex","alignItems":"center","justifyContent":"center","fontSize":"1.5rem","flexShrink":0},"children":"📊"}],["$","div",null,{"children":[["$","div",null,{"style":{"fontSize":"0.72rem","fontWeight":600,"letterSpacing":"0.1em","textTransform":"uppercase","color":"#2563EB","marginBottom":"0.5rem"},"children":["SaaS & Tech"," Market Insight"]}],["$","p",null,{"style":{"color":"var(--color-text-secondary)","lineHeight":1.7,"margin":0},"children":"In SaaS, sustainable growth comes from CAC payback and net revenue retention, not raw signups. Companies that invest in compounding organic acquisition and strong retention outgrow those that rely on paid alone — because every cohort makes the next one cheaper to acquire and more valuable to keep."}]]}]]}]}]}]
+44:["$","section",null,{"id":"industry-pricing","className":"ind-pricing","children":["$","div",null,{"className":"container ind-pricing-grid","children":[["$","div",null,{"className":"ind-price-card","children":[["$","span",null,{"className":"section-label","children":"Pricing"}],["$","h2",null,{"className":"ind-h2","children":["From ",["$","span",null,{"style":{"color":"#2563EB"},"children":"₹55,000/month"}]]}],["$","p",null,{"className":"ind-lead","children":"Most SaaS growth work combines SEO and content with paid search and conversion optimisation, which the Growth plan covers (₹45,000/month billed annually). A one-time technical SEO audit is ₹12,000."}],["$","div",null,{"className":"ind-actions","children":[["$","$L35",null,{"href":"/contact/?service=Conversion%20Rate%20Optimisation","className":"btn btn-primary","children":["Get Your Free SaaS Growth Review"," →"]}],["$","$L35",null,{"href":"/pricing/","className":"btn btn-outline","children":"See all plans"}]]}]]}],["$","div",null,{"className":"ind-tools","children":[["$","h3",null,{"children":"Free tools to start with"}],["$","ul",null,{"children":[["$","li","/tools/marketing-roi-calculator/",{"children":[["$","$L35",null,{"href":"/tools/marketing-roi-calculator/","children":["Marketing ROI Calculator"," →"]}],["$","span",null,{"children":"See whether a marketing budget pays for itself, fees included."}]]}],["$","li","/tools/seo-roi-calculator/",{"children":[["$","$L35",null,{"href":"/tools/seo-roi-calculator/","children":["SEO ROI Calculator"," →"]}],["$","span",null,{"children":"Estimate what organic search could return for your business."}]]}],["$","li","/tools/cost-per-lead-calculator/",{"children":[["$","$L35",null,{"href":"/tools/cost-per-lead-calculator/","children":["Cost Per Lead Calculator"," →"]}],["$","span",null,{"children":"Work out what each lead and customer really costs."}]]}]]}]]}]]}]}]
+45:["$","section",null,{"style":{"background":"var(--color-bg-card)","padding":"clamp(60px,8vw,100px) 0","borderTop":"1px solid var(--color-border)"},"children":["$","div",null,{"className":"container","children":["$","div",null,{"style":{"maxWidth":720},"children":[["$","span",null,{"className":"section-label","children":"Proof, Not Promises"}],["$","h2",null,{"style":{"fontSize":"clamp(1.5rem,3vw,2.25rem)","fontWeight":800,"margin":"1rem 0 1.25rem"},"children":["See the real work behind our ","SaaS & Tech"," results"]}],["$","p",null,{"style":{"color":"var(--color-text-secondary)","lineHeight":1.8,"marginBottom":"2rem","fontSize":"1.05rem"},"children":"We'd rather show you live client sites than quote invented numbers. Explore the real brands we've designed, built and grown in our portfolio — and when you're ready, we'll connect you with a reference in your space so you can hear it first-hand."}],["$","div",null,{"style":{"display":"flex","gap":"1rem","flexWrap":"wrap"},"children":[["$","$L35",null,{"href":"/portfolio","className":"btn btn-primary","children":"See the live client sites"}],["$","$L35",null,{"href":"/contact","className":"btn btn-outline","children":"Request a reference"}]]}]]}]}]}]
+46:["$","section",null,{"className":"ind-reads","children":["$","div",null,{"className":"container","children":[["$","span",null,{"className":"section-label","children":"Guides"}],["$","h2",null,{"className":"ind-h2","children":["Reading for ","SaaS & Tech"," businesses"]}],["$","div",null,{"className":"ind-reads-grid","children":[["$","$L35","/blog/ppc-agency-for-saas-startups-bangalore-guide/",{"href":"/blog/ppc-agency-for-saas-startups-bangalore-guide/","className":"ind-read-card","children":[["$","h3",null,{"children":"PPC Agency for SaaS Startups in Bangalore: Budget, Funnel and Lead Quality Guide"}],["$","p",null,{"children":"A practical PPC guide for Bangalore SaaS startups covering channel mix, CAC control, demo quality, and how to evaluate the right agency."}]]}]]}]]}]}]
+47:["$","section",null,{"style":{"background":"var(--color-bg-dark)","padding":"clamp(48px,7vw,72px) 0"},"children":["$","div",null,{"className":"container","children":[["$","span",null,{"className":"section-label","children":"Explore the Services"}],["$","h2",null,{"style":{"fontSize":"clamp(1.5rem,3vw,2.1rem)","fontWeight":800,"margin":"1rem 0 1.5rem","maxWidth":620},"children":["The capabilities behind our ","SaaS & Tech"," work"]}],["$","div",null,{"style":{"display":"grid","gridTemplateColumns":"repeat(auto-fit, minmax(240px, 1fr))","gap":"1rem"},"children":[["$","$L35","/services/conversion-rate-optimization",{"href":"/services/conversion-rate-optimization","style":{"display":"flex","alignItems":"center","justifyContent":"space-between","gap":"1rem","padding":"1rem 1.25rem","borderRadius":"var(--radius-lg)","border":"1px solid #2563EB22","background":"#2563EB08","textDecoration":"none","color":"var(--color-text-primary)"},"children":[["$","span",null,{"style":{"fontWeight":600,"fontSize":"0.9rem"},"children":"Conversion Rate Optimisation"}],["$","span",null,{"style":{"color":"#2563EB"},"children":"→"}]]}],["$","$L35","/services/technical-seo",{"href":"/services/technical-seo","style":{"display":"flex","alignItems":"center","justifyContent":"space-between","gap":"1rem","padding":"1rem 1.25rem","borderRadius":"var(--radius-lg)","border":"1px solid #2563EB22","background":"#2563EB08","textDecoration":"none","color":"var(--color-text-primary)"},"children":[["$","span",null,{"style":{"fontWeight":600,"fontSize":"0.9rem"},"children":"Technical SEO"}],["$","span",null,{"style":{"color":"#2563EB"},"children":"→"}]]}],["$","$L35","/services/content-marketing",{"href":"/services/content-marketing","style":{"display":"flex","alignItems":"center","justifyContent":"space-between","gap":"1rem","padding":"1rem 1.25rem","borderRadius":"var(--radius-lg)","border":"1px solid #2563EB22","background":"#2563EB08","textDecoration":"none","color":"var(--color-text-primary)"},"children":[["$","span",null,{"style":{"fontWeight":600,"fontSize":"0.9rem"},"children":"Content Marketing"}],["$","span",null,{"style":{"color":"#2563EB"},"children":"→"}]]}],["$","$L35","/services/marketing-automation",{"href":"/services/marketing-automation","style":{"display":"flex","alignItems":"center","justifyContent":"space-between","gap":"1rem","padding":"1rem 1.25rem","borderRadius":"var(--radius-lg)","border":"1px solid #2563EB22","background":"#2563EB08","textDecoration":"none","color":"var(--color-text-primary)"},"children":[["$","span",null,{"style":{"fontWeight":600,"fontSize":"0.9rem"},"children":"Marketing Automation"}],["$","span",null,{"style":{"color":"#2563EB"},"children":"→"}]]}],["$","$L35","/services/google-ads",{"href":"/services/google-ads","style":{"display":"flex","alignItems":"center","justifyContent":"space-between","gap":"1rem","padding":"1rem 1.25rem","borderRadius":"var(--radius-lg)","border":"1px solid #2563EB22","background":"#2563EB08","textDecoration":"none","color":"var(--color-text-primary)"},"children":[["$","span",null,{"style":{"fontWeight":600,"fontSize":"0.9rem"},"children":"Google Ads Management"}],["$","span",null,{"style":{"color":"#2563EB"},"children":"→"}]]}]]}]]}]}]
+48:["$","$L4d",null,{"faqs":[{"question":"How is SaaS marketing different from regular digital marketing?","answer":"SaaS growth is driven by unit economics — CAC payback and net revenue retention — not one-off purchases. We focus on compounding organic acquisition, full-funnel demand generation measured on pipeline, and lifecycle automation that improves activation and reduces churn."},{"question":"Can you help reduce our customer acquisition cost?","answer":"Yes. We lower CAC by building product-led SEO that compounds over time, tightening paid funnels around high-intent keywords, and improving conversion across the funnel so you get more pipeline from the same spend."},{"question":"Do you work with early-stage startups or only scale-ups?","answer":"Both. For early-stage SaaS we focus on a few high-leverage channels and foundational SEO. For scale-ups we build the full system — demand gen, automation, and retention — and the analytics to manage it against CAC and LTV."},{"question":"Can you improve retention and reduce churn?","answer":"Yes. We implement onboarding and activation flows, behavioural churn-risk scoring, and automated win-back sequences. Because retention compounds, improving it is often the single highest-ROI growth lever for a SaaS business."},{"question":"How do you report on results?","answer":"We tie everything to pipeline, CAC payback, and LTV through full-funnel attribution. You get a live dashboard plus a monthly review focused on the metrics that actually determine SaaS growth — not vanity traffic numbers."}],"title":"Digital Marketing for SaaS & Tech — FAQs","subtitle":"Common questions about how we help SaaS & Tech businesses grow.","pageSlug":"industries/saas"}]
+49:["$","$L4e",null,{"serviceSlug":"conversion-rate-optimization"}]
+4f:Tf63,
+        .ind-detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+        .ind-detail-card { padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--color-border); background: var(--color-bg-card); }
+        .ind-svc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+        .ind-svc-card { padding: 1.75rem; border-radius: var(--radius-lg); background: var(--color-bg-dark); transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s; }
+        .ind-svc-card:hover { border-color: var(--ind-accent) !important; transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.2); }
+        .ind-proof-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .ind-h2 { font-size: clamp(1.6rem, 3.2vw, 2.3rem); font-weight: 800; margin: 1rem 0 0.75rem; text-wrap: balance; }
+        .ind-lead { color: var(--color-text-secondary); line-height: 1.75; max-width: 64ch; margin: 0; }
+        .ind-plan { background: var(--color-bg-dark); padding: clamp(56px, 8vw, 96px) 0; border-top: 1px solid var(--color-border); }
+        .ind-plan-grid { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+        .ind-plan-card { background: var(--color-bg-card); border: 1px solid var(--color-border); border-top: 3px solid; border-radius: var(--radius-lg); padding: 1.5rem; }
+        .ind-plan-phase { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+        .ind-plan-card h3 { font-size: 1.05rem; margin: 0.4rem 0 0.75rem; }
+        .ind-plan-card ul { margin: 0; padding-left: 1.1rem; color: var(--color-text-secondary); line-height: 1.65; font-size: 0.92rem; display: grid; gap: 0.35rem; }
+        .ind-pricing { background: var(--color-bg-card); padding: clamp(56px, 8vw, 96px) 0; border-top: 1px solid var(--color-border); }
+        .ind-pricing-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 2rem 3rem; align-items: start; }
+        .ind-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+        .ind-tools { border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 1.5rem; background: var(--color-bg-dark); }
+        .ind-tools h3 { margin: 0 0 1rem; font-size: 1.05rem; }
+        .ind-tools ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+        .ind-tools a { font-weight: 700; color: var(--color-text-primary); text-decoration: none; }
+        .ind-tools a:hover { text-decoration: underline; }
+        .ind-tools span { display: block; color: var(--color-text-secondary); font-size: 0.9rem; line-height: 1.55; margin-top: 0.2rem; }
+        .ind-reads { background: var(--color-bg-card); padding: clamp(48px, 7vw, 80px) 0; border-top: 1px solid var(--color-border); }
+        .ind-reads-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+        .ind-read-card { display: block; padding: 1.25rem; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg-dark); text-decoration: none; color: var(--color-text-primary); }
+        .ind-read-card:hover { border-color: var(--color-text-secondary); }
+        .ind-read-card h3 { font-size: 0.98rem; margin: 0 0 0.5rem; line-height: 1.45; }
+        .ind-read-card p { margin: 0; color: var(--color-text-secondary); font-size: 0.88rem; line-height: 1.55; }
+        @media (max-width: 900px) { .ind-plan-grid, .ind-pricing-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 768px) {
+          .ind-detail-grid { grid-template-columns: 1fr; }
+          .ind-svc-grid { grid-template-columns: 1fr; }
+          .ind-proof-grid { grid-template-columns: 1fr; gap: 2rem; }
+        }
+      4a:["$","style",null,{"children":"$4f"}]
+4b:["$","div","Lifecycle & activation automation",{"className":"ind-detail-card","style":{"borderColor":"#2563EB20","background":"#2563EB06"},"children":[["$","div",null,{"style":{"fontSize":"0.7rem","fontWeight":700,"letterSpacing":"0.08em","textTransform":"uppercase","color":"#2563EB","marginBottom":"0.75rem"},"children":"How We Help"}],["$","h3",null,{"style":{"fontSize":"1rem","fontWeight":700,"marginBottom":"0.6rem"},"children":"Lifecycle & activation automation"}],["$","p",null,{"style":{"color":"var(--color-text-secondary)","lineHeight":1.7,"margin":0,"fontSize":"0.9rem"},"children":"Onboarding, trial-nurture, and expansion sequences that lift activation, conversion to paid, and net revenue retention."}]]}]
+4c:["$","div","AI retention engine",{"className":"ind-detail-card","style":{"borderColor":"#2563EB20","background":"#2563EB06"},"children":[["$","div",null,{"style":{"fontSize":"0.7rem","fontWeight":700,"letterSpacing":"0.08em","textTransform":"uppercase","color":"#2563EB","marginBottom":"0.75rem"},"children":"How We Help"}],["$","h3",null,{"style":{"fontSize":"1rem","fontWeight":700,"marginBottom":"0.6rem"},"children":"AI retention engine"}],["$","p",null,{"style":{"color":"var(--color-text-secondary)","lineHeight":1.7,"margin":0,"fontSize":"0.9rem"},"children":"Behavioural scoring flags at-risk accounts and triggers win-back plays before they churn — protecting the LTV your acquisition spend paid for."}]]}]
+2f:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+2c:null
+32:[["$","title","0",{"children":"Digital Marketing for SaaS & Tech | TechGeekStudio"}],["$","meta","1",{"name":"description","content":"SaaS digital marketing that lowers CAC and grows LTV — product-led SEO, full-funnel demand generation, marketing automation, and AI-powered retention for software companies."}],["$","meta","2",{"name":"author","content":"TechGeekStudio"}],["$","meta","3",{"name":"creator","content":"TechGeekStudio"}],["$","meta","4",{"name":"robots","content":"index, follow"}],["$","meta","5",{"name":"googlebot","content":"index, follow"}],["$","link","6",{"rel":"canonical","href":"https://techgeekstudio.com/industries/saas/"}],["$","meta","7",{"property":"og:title","content":"Digital Marketing for SaaS & Tech | Lower CAC, Higher LTV"}],["$","meta","8",{"property":"og:description","content":"SaaS digital marketing that lowers CAC and grows LTV — product-led SEO, full-funnel demand generation, marketing automation, and AI-powered retention for software companies."}],["$","meta","9",{"property":"og:url","content":"https://techgeekstudio.com/industries/saas/"}],["$","meta","10",{"property":"og:image","content":"https://techgeekstudio.com/og/industry-saas.png"}],["$","meta","11",{"property":"og:image:width","content":"1200"}],["$","meta","12",{"property":"og:image:height","content":"630"}],["$","meta","13",{"property":"og:image:alt","content":"Digital Marketing for SaaS & Tech"}],["$","meta","14",{"property":"og:type","content":"website"}],["$","meta","15",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","16",{"name":"twitter:title","content":"Digital Marketing for SaaS & Tech | Lower CAC, Higher LTV"}],["$","meta","17",{"name":"twitter:description","content":"SaaS digital marketing that lowers CAC and grows LTV — product-led SEO, full-funnel demand generation, marketing automation, and AI-powered retention for software companies."}],["$","meta","18",{"name":"twitter:image","content":"https://techgeekstudio.com/og/industry-saas.png"}],["$","link","19",{"rel":"icon","href":"/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","link","20",{"rel":"icon","href":"/favicon.svg","type":"image/svg+xml"}],["$","link","21",{"rel":"icon","href":"/favicon-32x32.png","type":"image/png","sizes":"32x32"}],["$","link","22",{"rel":"icon","href":"/favicon-16x16.png","type":"image/png","sizes":"16x16"}],["$","link","23",{"rel":"icon","href":"/favicon.ico","type":"image/x-icon"}],["$","link","24",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png","sizes":"180x180"}],["$","link","25",{"rel":"icon","href":"/favicon-192x192.png","sizes":"192x192"}],["$","$L50","26",{}]]
