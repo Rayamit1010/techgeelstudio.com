@@ -53,6 +53,7 @@ const data = {
   faq: [],
   slug: "ai-automation",
   longForm: [
+    {"heading": "n8n workflow automation services", "body": ["Connect approved lead forms, CRM, email and reporting tools through a documented n8n workflow. Agree where it runs, who owns the credentials and what happens when an upstream provider fails before implementation.", "A working demonstration should include a successful run, a repeat event, a provider error and recovery. Scope retries, idempotency, monitoring, human approval and running costs separately from the initial build. Do not send live customer data through a demo without an agreed data-handling plan."]},
     {
       heading: "Automation That Pays for Itself",
       body: [

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate";
 import FAQSection from "@/components/sections/FAQSection";
 
@@ -7,7 +8,7 @@ const SITE = "https://techgeekstudio.com";
 export const metadata: Metadata = {
   title: "White Label SEO & PPC Services for Agencies", // template adds brand
   description:
-    "White label SEO, Google Ads, content and web development delivered under your brand. For agencies and web studios that need delivery capacity: NDA first, your reports, your client relationship, no contact with your clients.",
+    "Outsource SEO and PPC under your agency’s brand. See how pilot onboarding, branded reporting, and per-account quotes work with TechGeekStudio.",
   alternates: { canonical: `${SITE}/services/white-label` },
   keywords:
     "white label seo, white label ppc, white label digital marketing india, seo reseller india, outsourced seo for agencies, white label google ads",
@@ -90,10 +91,10 @@ export default function WhiteLabelPage() {
             ],
           },
           {
-            heading: "How the money works",
+            heading: "How we quote white-label SEO and PPC",
             body: [
               "You set the retail price to your client; we quote you a wholesale price per account or per deliverable, based on what the work actually takes. There's no published rate card for this, because a five-page brochure site and a 2,000-product store are not the same job.",
-              "Our published retail prices are the ceiling, not the wholesale price: they're what a direct client pays. Agencies buying several accounts pay less per account than that. Ask for a quote with the account list and we'll price it.",
+              "We scope quotes around site size, technical complexity, target markets, content, reporting, and paid media. For a pilot or a multi-account quote, tell us your account count, services needed, and intended start date. US and other international partners can include working-hour overlap and reporting deadlines.",
             ],
           },
           {
@@ -115,6 +116,19 @@ export default function WhiteLabelPage() {
         faq={[]}
         slug="white-label"
       />
+      <section className="section-padding" aria-labelledby="partner-report">
+        <div className="container" style={{ maxWidth: 850 }}>
+          <h2 id="partner-report">What a branded monthly SEO report can show</h2>
+          <p>Illustrative report excerpt for an agency partner.</p>
+          <ul>
+            <li><strong>Work completed:</strong> Reviewed service-page indexing and improved links to the priority landing page.</li>
+            <li><strong>What we observed:</strong> The page gained visibility for relevant non-branded searches. We’ll review lead quality as more data comes in.</li>
+            <li><strong>Next priority:</strong> Clarify the service scope and answer the most common pricing question.</li>
+            <li><strong>Agency action:</strong> Approve the revised scope before implementation.</li>
+          </ul>
+          <Link href="/contact/?service=white-label" className="btn btn-primary">Request a partner quote</Link>
+        </div>
+      </section>
       <FAQSection
         pageSlug="services/white-label"
         title="White Label FAQs"

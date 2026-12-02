@@ -2,15 +2,15 @@
 
 namespace App\Agents;
 
-use App\Models\MailboxAccount;
-use Illuminate\Support\Facades\Schema;
+use App\Models\MailAccount;
 
 /**
  * Email identity and controlled mailbox-operation inventory.
  *
  * The agent never exposes credentials or reads mailbox contents. Message
- * Automated checks remain metadata-only. Mail reading, replies and reversible
- * moves are performed by the signed-in owner in the mailbox workspace.
+ * compose/edit/send/discard actions are kept in the admin-authenticated
+ * outbox and always remain reviewable. IMAP access remains explicitly
+ * "not configured" until a provider-specific, encrypted connection exists.
  */
 class EmailAccountsAgent extends BaseAgent
 {
@@ -22,31 +22,31 @@ class EmailAccountsAgent extends BaseAgent
     protected function run(): AgentResult
     {
         $accounts = $this->configuredAccounts();
+        $mailboxes = MailAccount::where('active', true)->get();
         $smtpReady = filled(config('mail.mailers.smtp.host'))
             && filled(config('mail.mailers.smtp.username'));
-        $connected = Schema::hasTable('mailbox_accounts') ? MailboxAccount::count() : 0;
-        $imapAvailable = extension_loaded('imap');
+        $imapReady = $mailboxes->contains(fn (MailAccount $account) => filled(($account->connection ?? [])['imap_host'] ?? null)
+            && filled($account->username)
+            && filled(($account->connection ?? [])['password'] ?? null));
 
         foreach ($accounts as $account) {
             $this->info(sprintf('%s (%s): configured identity', $account['address'], $account['purpose']));
         }
 
         $summary = sprintf(
-            '%d configured identity(ies); campaign SMTP %s (not tested); %d connected workspace mailbox(es); IMAP extension %s',
+            '%d configured email identity(ies); SMTP %s; IMAP %s',
             count($accounts),
-            $smtpReady ? 'configured' : 'not configured',
-            $connected,
-            $imapAvailable ? 'available' : 'missing',
+            $smtpReady ? 'ready' : 'not configured',
+            $imapReady ? 'ready' : 'not configured',
         );
 
         return AgentResult::success($summary, [
             'accounts' => $accounts,
-            'smtp' => $smtpReady ? 'configured_not_tested' : 'not_configured',
-            'imap' => !$imapAvailable ? 'extension_missing' : ($connected ? 'configured_not_tested' : 'not_configured'),
-            'connected_mailboxes' => $connected,
-            'read_only' => true,
-            'workspace' => '/dashboard/email-accounts',
-            'human_operated_features' => ['folders', 'search', 'read', 'attachments', 'reply', 'draft', 'send_after_review', 'mark_read', 'move', 'trash', 'restore'],
+            'mailboxes' => $mailboxes->map->safeSummary()->values()->all(),
+            'smtp' => $smtpReady ? 'ready' : 'not_configured',
+            'imap' => $imapReady ? 'ready' : 'not_configured',
+            'read_only' => false,
+            'operations' => ['draft', 'edit', 'send_after_review', 'discard'],
         ]);
     }
 
@@ -71,7 +71,7 @@ class EmailAccountsAgent extends BaseAgent
             }
 
             $seen[$address] = true;
-            $accounts[] = array_replace($candidate, ['address' => $address]);
+            $accounts[] = $candidate + ['address' => $address];
         }
 
         return $accounts;

@@ -24,7 +24,7 @@ class AnalyticsManagerAgent extends DepartmentManagerAgent
         $since = now()->subDays(30)->format('Y-m-d');
 
         $views = (int) DB::table('page_views')->where('day', '>=', $since)->sum('views');
-        $leads = Lead::where('created_at', '>=', now()->subDays(30))->count();
+        $leads = Lead::prospects()->where('created_at', '>=', now()->subDays(30))->count();
 
         return [
             'page views (30d)'   => $views,
@@ -38,3 +38,4 @@ class AnalyticsManagerAgent extends DepartmentManagerAgent
         ];
     }
 }
+

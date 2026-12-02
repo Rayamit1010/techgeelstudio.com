@@ -112,7 +112,7 @@ return [
     'permissions' => [
         'technical_seo'           => ['http.read', 'db.read', 'alerts.write'],
         'on_page_seo_fix'         => ['db.read', 'db.write.content', 'ai.generate'],
-        'seo_content_gap'         => ['db.read', 'ai.generate', 'mail.admin', 'db.write.content'],
+        'seo_content_gap'         => ['db.read', 'http.read', 'ai.generate', 'mail.admin', 'db.write.content'],
         'image_seo'               => ['db.read', 'db.write.content', 'ai.generate'],
         'blog_quality'            => ['db.read', 'ai.generate'],
         'content_scheduler'       => ['db.read', 'db.write.content'],

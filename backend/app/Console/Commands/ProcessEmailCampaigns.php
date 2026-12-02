@@ -80,7 +80,7 @@ class ProcessEmailCampaigns extends Command
     {
         // Build the same segment query used when dispatching.
         // Unsubscribed leads are never contacted (compliance).
-        $q = Lead::whereNotNull('email')->whereNull('unsubscribed_at')->orderBy('id');
+        $q = Lead::prospects()->whereNotNull('email')->whereNull('unsubscribed_at')->orderBy('id');
 
         switch ($campaign->segment) {
             case 'chatbot':
@@ -173,3 +173,4 @@ class ProcessEmailCampaigns extends Command
         }
     }
 }
+

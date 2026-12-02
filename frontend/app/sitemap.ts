@@ -50,6 +50,9 @@ const SERVICE_SLUGS = [
   "ai-agents",
   "ai-automation",
   "ai-marketing",
+  "conversion-tracking",
+  "google-shopping",
+  "website-maintenance",
 ] as const;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -63,7 +66,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${SITE_URL}/services`,
-      lastModified: STATIC_DATES.services,
+      lastModified: new Date("2026-11-28"),
       changeFrequency: "monthly",
       priority: 0.95,
     },
@@ -138,7 +141,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // ── Service pages ────────────────────────────────────────────────────────
   const servicePages: MetadataRoute.Sitemap = SERVICE_SLUGS.map((slug) => ({
     url: `${SITE_URL}/services/${slug}`,
-    lastModified: STATIC_DATES.services,
+    lastModified: new Date("2026-11-28"),
     changeFrequency: "monthly" as const,
     priority: 0.85,
   }));

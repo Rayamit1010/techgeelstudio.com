@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Mail\AgentHealthAlertMail;
 use App\Models\AgentRun;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
@@ -99,7 +100,10 @@ class AgentHealthCommand extends Command
             $lines[] = 'disabled the whole fleet for 96 days in 2026.)';
         }
 
-        if ($overdue && ! $fleetDown) {
+        // Dry-run is a diagnostic mode: keep the individual keys visible even
+        // when the whole fleet is overdue. Production alerts intentionally
+        // collapse a fleet-wide outage into one infrastructure signal.
+        if ($overdue && (! $fleetDown || $this->option('dry-run'))) {
             $lines[] = '';
             $lines[] = 'OVERDUE:';
             foreach ($overdue as $o) {
@@ -112,7 +116,7 @@ class AgentHealthCommand extends Command
             $lines[] = '';
             $lines[] = 'FAILING:';
             foreach ($failing as $f) {
-                $lines[] = sprintf('  %-28s %s', $f['key'], mb_substr($f['summary'], 0, 90));
+                $lines[] = sprintf('  %-28s %s', $f['key'], $this->failureSummary($f['summary']));
             }
         }
 
@@ -140,6 +144,24 @@ class AgentHealthCommand extends Command
         return self::SUCCESS;
     }
 
+
+    /**
+     * Keep safe category counts visible even when an event prefix fills the preview.
+     * Only the fixed categories emitted by SocialAutoPublishAgent may bypass
+     * the preview limit; never append arbitrary exception/provider text.
+     */
+    private function failureSummary(string $summary): string
+    {
+        $parts = explode('; failure reasons: ', $summary, 2);
+        $category = '(?:provider_unavailable|database_error|application_error)';
+        if (count($parts) === 2
+            && preg_match('/\A' . $category . '=[0-9]+(?:, ' . $category . '=[0-9]+)*\z/', $parts[1])) {
+            return mb_substr($parts[0], 0, 90) . '; failure reasons: ' . $parts[1];
+        }
+
+        return mb_substr($summary, 0, 90);
+    }
+
     /** Throttle repeat alerts so an ongoing outage does not become hourly spam. */
     private function recentlyAlerted(): bool
     {
@@ -162,17 +184,15 @@ class AgentHealthCommand extends Command
         $to = config('services.admin.email') ?: config('mail.from.address');
         $cc = config('services.admin.cc_email');
 
-        $body = $report . PHP_EOL . PHP_EOL
-              . 'Dashboard: ' . rtrim((string) config('services.frontend.url'), '/') . '/dashboard/agents' . PHP_EOL
-              . 'This monitor is read-only — it never starts, stops or restarts an agent.';
+        $dashboardUrl = rtrim((string) config('services.frontend.url'), '/') . '/dashboard/agents';
+        $report .= PHP_EOL . PHP_EOL . 'This monitor is read-only — it never starts, stops or restarts an agent.';
 
         try {
-            Mail::raw($body, function ($m) use ($to, $cc, $subject) {
-                $m->to($to)->subject($subject);
-                if ($cc && strcasecmp($cc, (string) $to) !== 0) {
-                    $m->cc($cc);
-                }
-            });
+            $mail = Mail::to($to);
+            if ($cc && strcasecmp($cc, (string) $to) !== 0) {
+                $mail->cc($cc);
+            }
+            $mail->send(new AgentHealthAlertMail($subject, $report, $dashboardUrl));
             $this->info("Alert sent to {$to}");
         } catch (\Throwable $e) {
             // If mail is down the alert must still survive somewhere findable —

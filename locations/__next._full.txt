@@ -1,0 +1,349 @@
+1:"$Sreact.fragment"
+3:"/_next/static/chunks/27e2u1-8g6zqk.js"
+4:"/_next/static/chunks/2b_pyui685_v_.js"
+5:"/_next/static/chunks/1cd5iye1yir9o.js"
+6:I[83642,["$3","$4","$5"],"AuthProvider"]
+11:I[68027,["$3","$4","$5"],"default",1]
+:HL["/_next/static/chunks/30sz5mu6j0eq_.css","style"]
+:HL["/_next/static/media/Inter-s.p.0gsaq8ukbf34m.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/JetBrainsMono-s.p.2rmhnsrc80fag.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSans-s.p.1nsast9qgxif8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSansItalic-s.p.3ay2isny9j-bi.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/Syne-s.p.0q5yk5_7q8isg.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2:Ta03,{"@context":"https://schema.org","@graph":[{"@type":["Organization","LocalBusiness","ProfessionalService"],"@id":"https://techgeekstudio.com/#organization","name":"TechGeekStudio","url":"https://techgeekstudio.com","logo":{"@type":"ImageObject","url":"https://techgeekstudio.com/favicon-192x192.png","width":192,"height":192},"image":"https://techgeekstudio.com/og/home.png","description":"Delhi-based digital marketing agency specialising in SEO, Google Ads, social media, conversion-focused websites and AI automation for businesses in India, the US, the UK, the Middle East and Australia.","telephone":"+919354223369","email":"hello@techgeekstudio.com","address":{"@type":"PostalAddress","streetAddress":"E-23, Harijan Basti","addressLocality":"Delhi","addressRegion":"Delhi","postalCode":"110096","addressCountry":"IN"},"geo":{"@type":"GeoCoordinates","latitude":28.6063,"longitude":77.3152},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"19:00"}],"priceRange":"₹₹","currenciesAccepted":"INR","paymentAccepted":"Cash, Credit Card, UPI, Bank Transfer","areaServed":["India","United States","United Kingdom","United Arab Emirates","Saudi Arabia","Australia"],"knowsAbout":["Search engine optimization","Local SEO","Google Ads","Pay-per-click advertising","Social media marketing","Content marketing","Email marketing","WhatsApp marketing","Conversion rate optimization","Lead generation","Web design","Shopify development","AI automation","AI agents","CRM development","Mobile app development"],"serviceType":["SEO Services","PPC Advertising","Social Media Marketing","Web Design","AI Automation","Content Marketing","Graphic Design","Mobile App Development","CRM Development"],"founder":{"@type":"Person","name":"Amit Ray","jobTitle":"Founder & CEO"},"sameAs":["https://www.linkedin.com/company/techgeekstudio","https://www.instagram.com/techgeekstudio","https://twitter.com/techgeekstudio","https://www.facebook.com/profile.php?id=61591901880669","https://in.pinterest.com/techgeekstudio/"]},{"@type":"WebSite","@id":"https://techgeekstudio.com/#website","url":"https://techgeekstudio.com","name":"TechGeekStudio","description":"India's AI-Powered Digital Marketing Agency","publisher":{"@id":"https://techgeekstudio.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://techgeekstudio.com/blog?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}d:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$Lf","p":false,"v":null}}]]
+b:[["children",{"s":"locations","h":512,"d":{"r":"$Lc","p":false,"v":"$d"},"c":"$Qe"}]]
+0:{"P":null,"c":["","locations",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/27e2u1-8g6zqk.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/2b_pyui685_v_.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/1cd5iye1yir9o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"kIn5da_variable p5xfBG_variable _6jmlyq_variable SUfubq_variable","children":[["$","head",null,{"children":[["$","meta",null,{"name":"theme-color","content":"#F8F9FA"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"children":[["$","a",null,{"href":"#main-content","className":"skip-nav","children":"Skip to main content"}],["$","$L6",null,{"children":"$L7"}],"$L8","$L9","$La"]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":"$L10","p":false,"v":null}},"m":"$undefined","G":["$11",["$L12"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"mifCgTJLuS64tUfUnybv5"}
+13:I[65898,["$3","$4","$5"],"default"]
+14:I[57201,["$3","$4","$5"],"default"]
+15:I[14434,["$3","$4","$5"],"default"]
+16:I[7988,["$3","$4","$5"],"default"]
+17:I[39756,["$3","$4","$5"],"default"]
+18:"/_next/static/chunks/06wsb2315vvly.js"
+19:I[98168,["$3","$4","$5","$18"],"default"]
+1a:I[37457,["$3","$4","$5"],"default"]
+26:I[79520,["$3","$4","$5"],""]
+27:"/_next/static/chunks/1rl3_qp-kn8lx.js"
+28:I[22016,["$3","$4","$5","$27"],""]
+36:"ViewportBoundary"
+37:I[97367,["$3","$4","$5"],"$36"]
+39:"MetadataBoundary"
+3a:I[97367,["$3","$4","$5"],"$39"]
+3b:"$Sreact.suspense"
+1b:T2126,
+        @keyframes floatUp {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-18px); }
+        }
+        @keyframes glowPulse {
+          0%, 100% { text-shadow: 0 0 20px #2563EB, 0 0 40px #2563EB, 0 0 80px #2563EB33; }
+          50% { text-shadow: 0 0 40px #4338CA, 0 0 80px #4338CA, 0 0 120px #4338CA55; }
+        }
+        @keyframes scanLine {
+          0% { top: -2px; }
+          100% { top: 100%; }
+        }
+        @keyframes fadeInUp {
+          from { opacity: 0; transform: translateY(30px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes borderGlow {
+          0%, 100% { border-color: #2563EB44; box-shadow: 0 0 12px #2563EB22; }
+          50% { border-color: #4338CA66; box-shadow: 0 0 20px #4338CA33; }
+        }
+        @keyframes spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+        @keyframes counterSpin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(-360deg); }
+        }
+        @keyframes particleFloat {
+          0% { opacity: 0; transform: translateY(0) scale(0); }
+          20% { opacity: 1; transform: translateY(-20px) scale(1); }
+          80% { opacity: 1; }
+          100% { opacity: 0; transform: translateY(-80px) scale(0.5); }
+        }
+
+        .not-found-wrap {
+          min-height: 100vh;
+          background: #F8F9FA;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding: 2rem 1.5rem;
+          position: relative;
+          overflow: hidden;
+          font-family: system-ui, -apple-system, sans-serif;
+        }
+        .not-found-wrap::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background:
+            radial-gradient(ellipse 60% 40% at 30% 20%, #4338CA18 0%, transparent 60%),
+            radial-gradient(ellipse 50% 35% at 75% 75%, #7C3AED14 0%, transparent 55%),
+            radial-gradient(ellipse 40% 30% at 60% 10%, #2563EB10 0%, transparent 50%);
+          pointer-events: none;
+        }
+        .grid-bg {
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(#2563EB08 1px, transparent 1px),
+            linear-gradient(90deg, #2563EB08 1px, transparent 1px);
+          background-size: 60px 60px;
+          pointer-events: none;
+        }
+        .four-o-four {
+          font-size: clamp(7rem, 22vw, 16rem);
+          font-weight: 700;
+          line-height: 1;
+          letter-spacing: -0.04em;
+          color: transparent;
+          -webkit-text-stroke: 2px #2563EB;
+          animation: floatUp 4s ease-in-out infinite, glowPulse 3s ease-in-out infinite;
+          position: relative;
+          user-select: none;
+        }
+        .four-o-four::after {
+          content: '404';
+          position: absolute;
+          inset: 0;
+          color: #2563EB;
+          opacity: 0.05;
+          filter: blur(12px);
+          transform: scale(1.02);
+        }
+        .scanner-box {
+          position: relative;
+          display: inline-block;
+          overflow: hidden;
+        }
+        .scan-line {
+          position: absolute;
+          left: 0;
+          right: 0;
+          height: 2px;
+          background: linear-gradient(90deg, transparent, #2563EB, transparent);
+          animation: scanLine 2.5s linear infinite;
+          pointer-events: none;
+        }
+        .orbit-ring {
+          position: absolute;
+          border-radius: 50%;
+          border: 1px solid #4338CA33;
+          pointer-events: none;
+        }
+        .orbit-ring-1 {
+          width: 400px; height: 400px;
+          top: 50%; left: 50%;
+          margin-top: -200px; margin-left: -200px;
+          animation: spin 20s linear infinite;
+        }
+        .orbit-ring-2 {
+          width: 600px; height: 600px;
+          top: 50%; left: 50%;
+          margin-top: -300px; margin-left: -300px;
+          border-color: #7C3AED18;
+          animation: counterSpin 30s linear infinite;
+        }
+        .orbit-dot {
+          position: absolute;
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          top: -3px;
+          left: 50%;
+          margin-left: -3px;
+          box-shadow: 0 0 8px #2563EB;
+        }
+        .content-block {
+          text-align: center;
+          z-index: 10;
+          animation: fadeInUp 0.7s ease-out both;
+        }
+        .badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: #2563EB15;
+          border: 1px solid #2563EB40;
+          border-radius: 50px;
+          padding: 6px 16px;
+          font-size: 0.78rem;
+          color: #2563EB;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          margin-bottom: 1.5rem;
+        }
+        .badge-dot {
+          width: 6px; height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          display: inline-block;
+          box-shadow: 0 0 6px #2563EB;
+        }
+        .headline {
+          font-size: clamp(1.5rem, 4vw, 2.25rem);
+          font-weight: 700;
+          color: #fff;
+          margin: 1rem 0 0.75rem;
+          line-height: 1.2;
+          animation: fadeInUp 0.7s ease-out 0.1s both;
+        }
+        .sub {
+          color: #6b7280;
+          font-size: 1rem;
+          max-width: 480px;
+          margin: 0 auto 2.5rem;
+          line-height: 1.6;
+          animation: fadeInUp 0.7s ease-out 0.2s both;
+        }
+        .cta-row {
+          display: flex;
+          gap: 1rem;
+          justify-content: center;
+          flex-wrap: wrap;
+          margin-bottom: 3rem;
+          animation: fadeInUp 0.7s ease-out 0.3s both;
+        }
+        .btn-primary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: linear-gradient(135deg, #2563EB, #00cc7a);
+          color: #F8F9FA;
+          font-weight: 700;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          text-decoration: none;
+          transition: transform 0.2s, box-shadow 0.2s;
+          box-shadow: 0 4px 20px #2563EB44;
+        }
+        .btn-primary:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 30px #2563EB66;
+        }
+        .btn-secondary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: transparent;
+          color: #e5e7eb;
+          font-weight: 600;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          border: 1px solid #374151;
+          text-decoration: none;
+          transition: border-color 0.2s, color 0.2s, transform 0.2s;
+        }
+        .btn-secondary:hover {
+          border-color: #4338CA88;
+          color: #c084fc;
+          transform: translateY(-2px);
+        }
+        .quick-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 0.75rem;
+          max-width: 560px;
+          width: 100%;
+          margin: 0 auto;
+          animation: fadeInUp 0.7s ease-out 0.4s both;
+        }
+        @media (max-width: 480px) {
+          .quick-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        .quick-card {
+          background: #F1F5F9;
+          border: 1px solid #1f2937;
+          border-radius: 12px;
+          padding: 14px 12px;
+          text-decoration: none;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 4px;
+          transition: border-color 0.25s, transform 0.2s, background 0.25s;
+          text-align: center;
+        }
+        .quick-card:hover {
+          border-color: #2563EB55;
+          background: #2563EB08;
+          transform: translateY(-3px);
+          animation: borderGlow 2s ease-in-out infinite;
+        }
+        .quick-icon {
+          font-size: 1.4rem;
+          line-height: 1;
+          margin-bottom: 2px;
+        }
+        .quick-label {
+          font-size: 0.85rem;
+          font-weight: 600;
+          color: #e5e7eb;
+        }
+        .quick-desc {
+          font-size: 0.7rem;
+          color: #4b5563;
+        }
+        .error-code {
+          margin-top: 3rem;
+          font-family: monospace;
+          font-size: 0.72rem;
+          color: #1f2937;
+          animation: fadeInUp 0.7s ease-out 0.5s both;
+        }
+      7:["$","$L13",null,{"children":[["$","$L14",null,{}],["$","$L15",null,{}],["$","$L16",null,{}],["$","main",null,{"id":"main-content","children":["$","$L17",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L19",null,{"children":["$","$L1a",null,{}]}],"templateStyles":[],"templateScripts":[["$","script","script-0",{"src":"/_next/static/chunks/06wsb2315vvly.js","async":true,"nonce":"$undefined"}]],"notFound":[[["$","style",null,{"children":"$1b"}],"$L1c"],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],"$L1d","$L1e","$L1f","$L20","$L21","$L22","$L23","$L24","$L25"]}]
+8:["$","$L26",null,{"id":"ga4-gtm","strategy":"lazyOnload","src":"https://www.googletagmanager.com/gtag/js?id=G-2EWTKRB03K"}]
+9:["$","$L26",null,{"id":"ga4-config","strategy":"afterInteractive","children":"\n          window.dataLayer = window.dataLayer || [];\n          function gtag(){dataLayer.push(arguments);}\n          gtag('js', new Date());\n          gtag('config', 'G-2EWTKRB03K', { page_path: window.location.pathname });\n        "}]
+a:["","","","",["$","$L26",null,{"id":"ms-clarity","strategy":"lazyOnload","children":"\n          (function(c,l,a,r,i,t,y){\n            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};\n            t=l.createElement(r);t.async=1;t.src=\"https://www.clarity.ms/tag/\"+i;\n            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);\n          })(window, document, \"clarity\", \"script\", \"xm6bumnalq\");\n        "}]]
+c:["$","$1","c",{"children":[null,["$","$L17",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1a",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+f:["$","$1","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://techgeekstudio.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Locations\",\"item\":\"https://techgeekstudio.com/locations\"}]}"}}],["$","section",null,{"className":"section-padding","style":{"background":"var(--color-bg-dark)"},"children":["$","div",null,{"className":"container","children":[["$","span",null,{"className":"section-label","children":"Service Locations"}],["$","h1",null,{"style":{"fontSize":"clamp(2rem,4.5vw,3.25rem)","fontWeight":800,"margin":"1rem 0 1.25rem","maxWidth":700},"children":["AI-Powered Digital Marketing."," ",["$","span",null,{"className":"gradient-text-mint","children":"Everywhere You Need It."}]]}],["$","p",null,{"style":{"fontSize":"1.1rem","color":"var(--color-text-secondary)","lineHeight":1.7,"maxWidth":600,"marginBottom":"2rem"},"children":"From Indian startups to international teams, we support SEO, PPC, content, and website growth remotely across key markets."}],["$","div",null,{"style":{"display":"flex","gap":"2rem","flexWrap":"wrap"},"children":[["$","div","Primary Market",{"children":[["$","div",null,{"style":{"fontSize":"1.75rem","fontWeight":800,"color":"#2563EB"},"children":"India"}],["$","div",null,{"style":{"fontSize":"0.8rem","color":"var(--color-text-secondary)"},"children":"Primary Market"}]]}],["$","div","Delivery Model",{"children":[["$","div",null,{"style":{"fontSize":"1.75rem","fontWeight":800,"color":"#2563EB"},"children":"Remote"}],["$","div",null,{"style":{"fontSize":"0.8rem","color":"var(--color-text-secondary)"},"children":"Delivery Model"}]]}],["$","div","Core Channels",{"children":[["$","div",null,{"style":{"fontSize":"1.75rem","fontWeight":800,"color":"#2563EB"},"children":"SEO + PPC"}],["$","div",null,{"style":{"fontSize":"0.8rem","color":"var(--color-text-secondary)"},"children":"Core Channels"}]]}],["$","div","Workflow Support",{"children":[["$","div",null,{"style":{"fontSize":"1.75rem","fontWeight":800,"color":"#2563EB"},"children":"AI"}],["$","div",null,{"style":{"fontSize":"0.8rem","color":"var(--color-text-secondary)"},"children":"Workflow Support"}]]}]]}]]}]}],["$","section",null,{"className":"section-padding","style":{"background":"var(--color-bg)"},"children":["$","div",null,{"className":"container","children":[["$","div","🇮🇳 India",{"style":{"marginBottom":"3.5rem"},"children":[["$","h2",null,{"style":{"fontSize":"1.25rem","fontWeight":700,"color":"#2563EB","marginBottom":"1.5rem","paddingBottom":"0.75rem","borderBottom":"1px solid #2563EB20"},"children":"🇮🇳 India"}],["$","div",null,{"style":{"display":"grid","gridTemplateColumns":"repeat(auto-fill, minmax(200px, 1fr))","gap":"1rem"},"children":[["$","$L28","mumbai",{"href":"/locations/mumbai","className":"loc-city-link","style":{"--loc-color":"#2563EB"},"children":["$","div",null,{"className":"loc-city-card","style":{"border":"1px solid #2563EB18"},"children":[["$","h3",null,{"style":{"fontSize":"1rem","fontWeight":700,"color":"var(--color-text-primary)","marginBottom":"0.5rem"},"children":"Mumbai"}],["$","p",null,{"style":{"fontSize":"0.8rem","color":"var(--color-text-secondary)","margin":"0 0 1rem"},"children":"India's financial capital"}],["$","span",null,{"className":"loc-city-cta","style":{"color":"#2563EB"},"children":"View Services →"}]]}]}],["$","$L28","delhi",{"href":"/locations/delhi","className":"loc-city-link","style":{"--loc-color":"#2563EB"},"children":["$","div",null,{"className":"loc-city-card","style":{"border":"1px solid #2563EB18"},"children":[["$","h3",null,{"style":{"fontSize":"1rem","fontWeight":700,"color":"var(--color-text-primary)","marginBottom":"0.5rem"},"children":"Delhi"}],["$","p",null,{"style":{"fontSize":"0.8rem","color":"var(--color-text-secondary)","margin":"0 0 1rem"},"children":"Our home base in East Delhi"}],["$","span",null,{"className":"loc-city-cta","style":{"color":"#2563EB"},"children":"View Services →"}]]}]}],["$","$L28","bangalore",{"href":"/locations/bangalore","className":"loc-city-link","style":{"--loc-color":"#2563EB"},"children":["$","div",null,{"className":"loc-city-card","style":{"border":"1px solid #2563EB18"},"children":[["$","h3",null,{"style":{"fontSize":"1rem","fontWeight":700,"color":"var(--color-text-primary)","marginBottom":"0.5rem"},"children":"Bangalore"}],["$","p",null,{"style":{"fontSize":"0.8rem","color":"var(--color-text-secondary)","margin":"0 0 1rem"},"children":"India's Silicon Valley"}],"$L29"]}]}],"$L2a","$L2b","$L2c","$L2d","$L2e","$L2f","$L30"]}]]}]]}]}],"$L31","$L32","$L33"],["$L34"],"$L35"]}]
+10:["$","$1","h",{"children":[null,["$","$L37",null,{"children":"$L38"}],["$","$L3a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$3b",null,{"name":"Next.Metadata","children":"$L3c"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+12:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+3d:I[95051,["$3","$4","$5"],"default"]
+3e:I[87392,["$3","$4","$5"],"default"]
+3f:I[2247,["$3","$4","$5"],"default"]
+40:I[32754,["$3","$4","$5"],"default"]
+41:I[64925,["$3","$4","$5"],"default"]
+42:I[53202,["$3","$4","$5"],"default"]
+43:I[89283,["$3","$4","$5"],"default"]
+44:I[4345,["$3","$4","$5"],"default"]
+45:I[46420,["$3","$4","$5"],"default"]
+46:I[93977,["$3","$4","$5","$27"],"default"]
+47:I[97367,["$3","$4","$5"],"OutletBoundary"]
+d:C
+1c:["$","div",null,{"className":"not-found-wrap","children":[["$","div",null,{"className":"grid-bg"}],["$","div",null,{"className":"orbit-ring orbit-ring-1","children":["$","div",null,{"className":"orbit-dot"}]}],["$","div",null,{"className":"orbit-ring orbit-ring-2"}],["$","div",null,{"className":"content-block","children":[["$","div",null,{"className":"badge","children":[["$","span",null,{"className":"badge-dot"}],"Error 404"]}],["$","div",null,{"className":"scanner-box","children":[["$","div",null,{"className":"scan-line"}],["$","div",null,{"className":"four-o-four","aria-hidden":"true","children":"404"}]]}],["$","h1",null,{"className":"headline","children":["Lost in the"," ",["$","span",null,{"style":{"color":"#2563EB"},"children":"Digital Space?"}]]}],["$","p",null,{"className":"sub","children":"The page you're looking for doesn't exist or may have been moved. Let us guide you back to something useful."}],["$","div",null,{"className":"cta-row","children":[["$","$L28",null,{"href":"/","className":"btn-primary","children":"⌂ Go Home"}],["$","$L28",null,{"href":"/contact/","className":"btn-secondary","children":"✉ Contact Us"}]]}],["$","nav",null,{"aria-label":"Quick navigation","children":["$","div",null,{"className":"quick-grid","children":[["$","$L28","/",{"href":"/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⌂"}],["$","span",null,{"className":"quick-label","children":"Home"}],["$","span",null,{"className":"quick-desc","children":"Back to start"}]]}],["$","$L28","/services/",{"href":"/services/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⚡"}],["$","span",null,{"className":"quick-label","children":"Services"}],["$","span",null,{"className":"quick-desc","children":"What we do"}]]}],["$","$L28","/blog/",{"href":"/blog/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✍"}],["$","span",null,{"className":"quick-label","children":"Blog"}],["$","span",null,{"className":"quick-desc","children":"Expert insights"}]]}],["$","$L28","/portfolio/",{"href":"/portfolio/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◈"}],["$","span",null,{"className":"quick-label","children":"Portfolio"}],["$","span",null,{"className":"quick-desc","children":"Our work"}]]}],["$","$L28","/about/",{"href":"/about/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◎"}],["$","span",null,{"className":"quick-label","children":"About"}],["$","span",null,{"className":"quick-desc","children":"Our story"}]]}],["$","$L28","/contact/",{"href":"/contact/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✉"}],["$","span",null,{"className":"quick-label","children":"Contact"}],["$","span",null,{"className":"quick-desc","children":"Get in touch"}]]}]]}]}],["$","p",null,{"className":"error-code","children":"TechGeekStudio · HTTP 404 · Page not found"}]]}]]}]
+1d:["$","$L3d",null,{}]
+1e:["$","$L3e",null,{}]
+1f:["$","$L3f",null,{}]
+20:["$","$L40",null,{}]
+21:["$","$L41",null,{}]
+22:["$","$L42",null,{}]
+23:["$","$L43",null,{}]
+24:["$","$L44",null,{}]
+25:["$","$L45",null,{}]
+29:["$","span",null,{"className":"loc-city-cta","style":{"color":"#2563EB"},"children":"View Services →"}]
+2a:["$","$L28","hyderabad",{"href":"/locations/hyderabad","className":"loc-city-link","style":{"--loc-color":"#2563EB"},"children":["$","div",null,{"className":"loc-city-card","style":{"border":"1px solid #2563EB18"},"children":[["$","h3",null,{"style":{"fontSize":"1rem","fontWeight":700,"color":"var(--color-text-primary)","marginBottom":"0.5rem"},"children":"Hyderabad"}],["$","p",null,{"style":{"fontSize":"0.8rem","color":"var(--color-text-secondary)","margin":"0 0 1rem"},"children":"IT & pharma powerhouse"}],["$","span",null,{"className":"loc-city-cta","style":{"color":"#2563EB"},"children":"View Services →"}]]}]}]
+2b:["$","$L28","chennai",{"href":"/locations/chennai","className":"loc-city-link","style":{"--loc-color":"#2563EB"},"children":["$","div",null,{"className":"loc-city-card","style":{"border":"1px solid #2563EB18"},"children":[["$","h3",null,{"style":{"fontSize":"1rem","fontWeight":700,"color":"var(--color-text-primary)","marginBottom":"0.5rem"},"children":"Chennai"}],["$","p",null,{"style":{"fontSize":"0.8rem","color":"var(--color-text-secondary)","margin":"0 0 1rem"},"children":"Automotive & IT capital"}],["$","span",null,{"className":"loc-city-cta","style":{"color":"#2563EB"},"children":"View Services →"}]]}]}]
+2c:["$","$L28","pune",{"href":"/locations/pune","className":"loc-city-link","style":{"--loc-color":"#2563EB"},"children":["$","div",null,{"className":"loc-city-card","style":{"border":"1px solid #2563EB18"},"children":[["$","h3",null,{"style":{"fontSize":"1rem","fontWeight":700,"color":"var(--color-text-primary)","marginBottom":"0.5rem"},"children":"Pune"}],["$","p",null,{"style":{"fontSize":"0.8rem","color":"var(--color-text-secondary)","margin":"0 0 1rem"},"children":"Growing startup ecosystem"}],["$","span",null,{"className":"loc-city-cta","style":{"color":"#2563EB"},"children":"View Services →"}]]}]}]
+2d:["$","$L28","ahmedabad",{"href":"/locations/ahmedabad","className":"loc-city-link","style":{"--loc-color":"#2563EB"},"children":["$","div",null,{"className":"loc-city-card","style":{"border":"1px solid #2563EB18"},"children":[["$","h3",null,{"style":{"fontSize":"1rem","fontWeight":700,"color":"var(--color-text-primary)","marginBottom":"0.5rem"},"children":"Ahmedabad"}],["$","p",null,{"style":{"fontSize":"0.8rem","color":"var(--color-text-secondary)","margin":"0 0 1rem"},"children":"Gujarat's business capital"}],["$","span",null,{"className":"loc-city-cta","style":{"color":"#2563EB"},"children":"View Services →"}]]}]}]
+2e:["$","$L28","kolkata",{"href":"/locations/kolkata","className":"loc-city-link","style":{"--loc-color":"#2563EB"},"children":["$","div",null,{"className":"loc-city-card","style":{"border":"1px solid #2563EB18"},"children":[["$","h3",null,{"style":{"fontSize":"1rem","fontWeight":700,"color":"var(--color-text-primary)","marginBottom":"0.5rem"},"children":"Kolkata"}],["$","p",null,{"style":{"fontSize":"0.8rem","color":"var(--color-text-secondary)","margin":"0 0 1rem"},"children":"Eastern India's gateway"}],["$","span",null,{"className":"loc-city-cta","style":{"color":"#2563EB"},"children":"View Services →"}]]}]}]
+2f:["$","$L28","noida",{"href":"/locations/noida","className":"loc-city-link","style":{"--loc-color":"#2563EB"},"children":["$","div",null,{"className":"loc-city-card","style":{"border":"1px solid #2563EB18"},"children":[["$","h3",null,{"style":{"fontSize":"1rem","fontWeight":700,"color":"var(--color-text-primary)","marginBottom":"0.5rem"},"children":"Noida"}],["$","p",null,{"style":{"fontSize":"0.8rem","color":"var(--color-text-secondary)","margin":"0 0 1rem"},"children":"NCR's IT & startup hub"}],["$","span",null,{"className":"loc-city-cta","style":{"color":"#2563EB"},"children":"View Services →"}]]}]}]
+30:["$","$L28","gurugram",{"href":"/locations/gurugram","className":"loc-city-link","style":{"--loc-color":"#2563EB"},"children":["$","div",null,{"className":"loc-city-card","style":{"border":"1px solid #2563EB18"},"children":[["$","h3",null,{"style":{"fontSize":"1rem","fontWeight":700,"color":"var(--color-text-primary)","marginBottom":"0.5rem"},"children":"Gurugram"}],["$","p",null,{"style":{"fontSize":"0.8rem","color":"var(--color-text-secondary)","margin":"0 0 1rem"},"children":"NCR's corporate & real estate hub"}],["$","span",null,{"className":"loc-city-cta","style":{"color":"#2563EB"},"children":"View Services →"}]]}]}]
+31:["$","section",null,{"className":"section-padding","style":{"borderTop":"1px solid var(--color-border)"},"children":["$","div",null,{"className":"container","style":{"maxWidth":820},"children":[["$","span",null,{"className":"section-label","children":"Outside India"}],["$","h2",null,{"style":{"fontSize":"clamp(1.4rem,3vw,2rem)","fontWeight":800,"margin":"0.75rem 0 0.75rem"},"children":"Working with us from abroad"}],["$","p",null,{"style":{"color":"var(--color-text-secondary)","lineHeight":1.7,"margin":"0 0 1.5rem","maxWidth":"62ch"},"children":"We work with businesses outside India remotely, from our office in Delhi. These pages cover how the hours overlap, data protection and who owns your accounts."}],["$","div",null,{"style":{"display":"grid","gap":"1rem","gridTemplateColumns":"repeat(auto-fit, minmax(260px, 1fr))"},"children":[["$","$L28","/uk",{"href":"/uk","style":{"display":"flex","flexDirection":"column","gap":"0.3rem","padding":"1.2rem 1.3rem","borderRadius":"var(--radius-lg)","border":"1px solid var(--color-border)","background":"var(--color-bg-card)","textDecoration":"none","color":"var(--color-text-primary)"},"children":[["$","span",null,{"style":{"fontWeight":700},"children":"United Kingdom"}],["$","span",null,{"style":{"fontSize":"0.9rem","color":"var(--color-text-secondary)","lineHeight":1.6},"children":"SEO, ads and websites for UK businesses"}],["$","span",null,{"style":{"fontSize":"0.85rem","color":"#2563EB","fontWeight":600},"children":"Open →"}]]}],["$","$L28","/australia",{"href":"/australia","style":{"display":"flex","flexDirection":"column","gap":"0.3rem","padding":"1.2rem 1.3rem","borderRadius":"var(--radius-lg)","border":"1px solid var(--color-border)","background":"var(--color-bg-card)","textDecoration":"none","color":"var(--color-text-primary)"},"children":[["$","span",null,{"style":{"fontWeight":700},"children":"Australia"}],["$","span",null,{"style":{"fontSize":"0.9rem","color":"var(--color-text-secondary)","lineHeight":1.6},"children":"SEO, ads and Shopify for Australian businesses"}],["$","span",null,{"style":{"fontSize":"0.85rem","color":"#2563EB","fontWeight":600},"children":"Open →"}]]}],["$","$L28","/uae",{"href":"/uae","style":{"display":"flex","flexDirection":"column","gap":"0.3rem","padding":"1.2rem 1.3rem","borderRadius":"var(--radius-lg)","border":"1px solid var(--color-border)","background":"var(--color-bg-card)","textDecoration":"none","color":"var(--color-text-primary)"},"children":[["$","span",null,{"style":{"fontWeight":700},"children":"United Arab Emirates"}],["$","span",null,{"style":{"fontSize":"0.9rem","color":"var(--color-text-secondary)","lineHeight":1.6},"children":"Dubai and Abu Dhabi, 1½ hours apart from us"}],["$","span",null,{"style":{"fontSize":"0.85rem","color":"#2563EB","fontWeight":600},"children":"Open →"}]]}]]}]]}]}]
+32:["$","$L46",null,{}]
+33:["$","style",null,{"children":"\n        .loc-city-link { text-decoration: none; display: block; }\n        .loc-city-card {\n          padding: 1.5rem;\n          border-radius: var(--radius-md);\n          background: var(--color-bg-card);\n          transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;\n          cursor: pointer;\n        }\n        .loc-city-link:hover .loc-city-card {\n          border-color: var(--loc-color) !important;\n          transform: translateY(-3px);\n          box-shadow: 0 8px 24px rgba(0,0,0,0.2);\n        }\n        .loc-city-cta { font-size: 0.75rem; font-weight: 600; }\n      "}]
+34:["$","script","script-0",{"src":"/_next/static/chunks/1rl3_qp-kn8lx.js","async":true,"nonce":"$undefined"}]
+35:["$","$L47",null,{"children":["$","$3b",null,{"name":"Next.MetadataOutlet","children":"$@48"}]}]
+38:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+49:I[27201,["$3","$4","$5"],"IconMark"]
+3c:[["$","title","0",{"children":"Digital Marketing Agency Locations | TechGeekStudio"}],["$","meta","1",{"name":"description","content":"TechGeekStudio is a Delhi-based digital marketing agency serving Delhi, Noida, Gurugram, Mumbai, Bangalore and other Indian cities, plus remote clients abroad. Find the page for your city."}],["$","meta","2",{"name":"author","content":"TechGeekStudio"}],["$","meta","3",{"name":"keywords","content":"digital marketing agency locations,digital marketing India,digital marketing Delhi,digital marketing Mumbai,digital marketing Bangalore"}],["$","meta","4",{"name":"creator","content":"TechGeekStudio"}],["$","meta","5",{"name":"robots","content":"index, follow"}],["$","meta","6",{"name":"googlebot","content":"index, follow"}],["$","link","7",{"rel":"canonical","href":"https://techgeekstudio.com/locations/"}],["$","meta","8",{"property":"og:title","content":"Digital Marketing Agency Locations | TechGeekStudio"}],["$","meta","9",{"property":"og:description","content":"Delhi-based, serving Delhi NCR in person and businesses across India and abroad remotely."}],["$","meta","10",{"property":"og:url","content":"https://techgeekstudio.com/locations/"}],["$","meta","11",{"property":"og:image","content":"https://techgeekstudio.com/og/home.png"}],["$","meta","12",{"property":"og:image:width","content":"1200"}],["$","meta","13",{"property":"og:image:height","content":"630"}],["$","meta","14",{"property":"og:image:alt","content":"TechGeekStudio Locations"}],["$","meta","15",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","16",{"name":"twitter:title","content":"Digital Marketing Agency Locations | TechGeekStudio"}],["$","meta","17",{"name":"twitter:description","content":"Delhi-based, serving Delhi NCR in person and businesses across India and abroad remotely."}],["$","meta","18",{"name":"twitter:image","content":"https://techgeekstudio.com/og/home.png"}],["$","link","19",{"rel":"icon","href":"/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","link","20",{"rel":"icon","href":"/favicon.svg","type":"image/svg+xml"}],["$","link","21",{"rel":"icon","href":"/favicon-32x32.png","type":"image/png","sizes":"32x32"}],["$","link","22",{"rel":"icon","href":"/favicon-16x16.png","type":"image/png","sizes":"16x16"}],["$","link","23",{"rel":"icon","href":"/favicon.ico","type":"image/x-icon"}],["$","link","24",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png","sizes":"180x180"}],["$","link","25",{"rel":"icon","href":"/favicon-192x192.png","sizes":"192x192"}],["$","$L49","26",{}]]
+48:null

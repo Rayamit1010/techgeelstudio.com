@@ -1,4 +1,5 @@
 "use client";
+import { correctedArticleContent } from "@/lib/editorial-corrections";
 import { contentText, summaryPoints, hasArticleFaq, tocLabel } from "@/lib/content-text";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -539,7 +540,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
         if (p && (p.id || p.title)) {
           // Content comes from API as markdown (or HTML) — convert to HTML for rendering.
           // This matches server-side mdToHtml() in page.tsx for pre-built blogs.
-          setPost({ ...p, content: clientMdToHtml(p.content || "") });
+          setPost({ ...p, content: clientMdToHtml(correctedArticleContent(p.slug, p.content || "")) });
         } else {
           setPost(null);
         }
@@ -834,7 +835,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
 
         /* ── Body layout ── */
         .blog-body-section { background: var(--color-bg); padding: 4rem 0; }
-        .blog-body-layout { display: grid; grid-template-columns: 1fr 300px; gap: 4rem; align-items: start; max-width: 1200px; }
+        .blog-body-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 4rem; align-items: start; max-width: 1200px; }
         .blog-article { min-width: 0; }
 
         /* ── Content typography ── */
@@ -883,7 +884,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
 
         /* ── Tools section ── */
         .tools-section { margin: 2.5rem 0; }
-        .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+        .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 1rem; }
         .tool-card { display: flex; align-items: flex-start; gap: .875rem; padding: 1rem 1.25rem; text-decoration: none; transition: border-color .2s, transform .2s; }
         .tool-card:hover { border-color: var(--color-mint); transform: translateY(-2px); }
         .tool-icon { font-size: 1.25rem; flex-shrink: 0; }

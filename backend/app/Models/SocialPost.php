@@ -12,7 +12,7 @@ class SocialPost extends Model
     /** Supported platforms */
     public const PLATFORMS = [
         'whatsapp', 'instagram', 'facebook', 'linkedin',
-        'gmb', 'reddit', 'twitter',
+        'gmb', 'reddit', 'twitter', 'youtube', 'threads',
     ];
 
     /** Lifecycle states */
@@ -58,3 +58,4 @@ class SocialPost extends Model
         return $rate;
     }
 }
+

@@ -12,6 +12,8 @@ const PLATFORMS: { key: string; label: string; color: string; icon: string }[] =
   { key: "linkedin",  label: "LinkedIn",   color: "#0A66C2", icon: "💼" },
   { key: "gmb",       label: "GMB",        color: "#34A853", icon: "📍" },
   { key: "reddit",    label: "Reddit",     color: "#FF4500", icon: "🤖" },
+  { key: "youtube", label: "YouTube Shorts", color: "#FF0000", icon: "▶" },
+  { key: "threads", label: "Threads", color: "#111827", icon: "@" },
   { key: "twitter",   label: "Twitter / X", color: "#000000", icon: "𝕏" },
 ];
 
@@ -303,7 +305,7 @@ export default function SocialMediaAiPage() {
           </span>
         </h1>
         <p style={{ color: "var(--color-text-muted, #888)", fontSize: ".9rem" }}>
-          Generate platform-optimized content for 7 platforms. Schedule, A/B test, and track engagement.
+          Draft platform-specific content for 9 platforms. Compare variations, plan posts and review recorded engagement.
         </p>
       </div>
 
@@ -314,7 +316,7 @@ export default function SocialMediaAiPage() {
           { key: "library",      label: "📚 Library" },
           { key: "schedule",     label: "📅 Schedule" },
           { key: "engage",       label: "💬 Engage" },
-          { key: "trends",       label: "🔥 Trends" },
+          { key: "trends",       label: "Topic Ideas" },
           { key: "agent_drafts", label: `🤖 Agent Drafts${agentDrafts.length > 0 && tab !== "agent_drafts" ? ` (${agentDrafts.length})` : ""}` },
         ].map(t => (
           <button
@@ -589,16 +591,16 @@ export default function SocialMediaAiPage() {
       {/* ─── TRENDS TAB ─────────────────────────────────────────────────── */}
       {tab === "trends" && (
         <div className="card" style={{ padding: "1.5rem", maxWidth: 720 }}>
-          <h3 style={{ fontSize: "1.1rem", fontWeight: 700, marginBottom: "1rem" }}>🔥 Trending Topics</h3>
+          <h3 style={{ fontSize: "1.1rem", fontWeight: 700, marginBottom: "1rem" }}>Topic Ideas</h3>
           <p style={{ fontSize: ".85rem", color: "var(--color-text-muted, #888)", marginBottom: "1.25rem" }}>
-            Get AI-curated trending topics for your niche, then click any topic to start generating content.
+            Explore AI-generated ideas for your niche. These are suggestions, not verified live trends.
           </p>
 
           <label style={labelStyle}>Niche / Industry</label>
           <div style={{ display: "flex", gap: ".5rem" }}>
             <input value={trendsNiche} onChange={e => setTrendsNiche(e.target.value)} placeholder="e.g. SaaS, D2C, real estate, fintech" style={{ ...inputStyle, flex: 1, marginBottom: 0 }} />
             <button onClick={loadTrends} disabled={trendsLoading} style={{ ...buttonStyle, width: "auto", padding: ".75rem 1.5rem" }}>
-              {trendsLoading ? "..." : "Get Trends"}
+              {trendsLoading ? "..." : "Get Ideas"}
             </button>
           </div>
 
@@ -909,3 +911,4 @@ const labelStyle: React.CSSProperties = { display: "block", fontSize: ".75rem", 
 const inputStyle: React.CSSProperties = { width: "100%", padding: ".6rem .75rem", background: "var(--color-bg-card, #F1F5F9)", border: "1px solid var(--color-border, #2a2a3e)", borderRadius: 8, color: "var(--color-text-primary, #fff)", fontSize: ".85rem", marginBottom: ".5rem" };
 const buttonStyle: React.CSSProperties = { width: "100%", padding: ".75rem", background: "linear-gradient(135deg, #2563EB, #4338CA)", border: "none", borderRadius: 8, color: "#000", fontSize: ".88rem", fontWeight: 700, cursor: "pointer" };
 const iconBtnStyle: React.CSSProperties = { background: "transparent", border: "1px solid var(--color-border, #2a2a3e)", padding: ".3rem .55rem", borderRadius: 6, fontSize: ".85rem", cursor: "pointer" };
+

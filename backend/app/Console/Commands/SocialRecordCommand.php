@@ -46,7 +46,7 @@ class SocialRecordCommand extends Command
 
         // One row per platform — the dashboard filters by platform, and FB and
         // IG carry different captions and different post ids.
-        foreach (['facebook' => 'fbId', 'instagram' => 'igId'] as $platform => $idKey) {
+        foreach (['facebook' => 'fbId', 'instagram' => 'igId', 'linkedin' => 'linkedinId', 'threads' => 'threadsId', 'twitter' => 'xId', 'youtube' => 'youtubeId'] as $platform => $idKey) {
             $externalId = $data[$idKey] ?? null;
             if (! $externalId) {
                 continue;   // that network didn't publish; don't record a phantom
@@ -71,10 +71,17 @@ class SocialRecordCommand extends Command
                     // pillar drives the learning loop, so it must survive here too.
                     'extra'       => [
                         'pillar'      => $data['pillar'] ?? null,
+                        'research' => $data['research'] ?? null,
+                        'event' => $data['event'] ?? null,
                         'source'      => $data['source'] ?? null,
                         'external_id' => $externalId,
                         'blog_slug'   => $data['blogSlug'] ?? null,
                         'slides'      => $data['slides'] ?? null,
+                        'creative_version' => $data['creativeVersion'] ?? null,
+                        'format'      => $data['format'] ?? ($data['mediaType'] ?? null),
+                        'duration_seconds' => $data['durationSeconds'] ?? null,
+                        'cta'         => $data['cta'] ?? null,
+                        'creative_style' => $data['creativeStyle'] ?? null,
                     ],
                 ]
             );
@@ -82,7 +89,7 @@ class SocialRecordCommand extends Command
         }
 
         if (! $written) {
-            $this->warn('Nothing recorded — no fbId or igId in the payload.');
+            $this->warn('Nothing recorded — no platform post id in the payload.');
             return self::SUCCESS;   // not an error: a fully failed publish is valid input
         }
 
@@ -90,3 +97,4 @@ class SocialRecordCommand extends Command
         return self::SUCCESS;
     }
 }
+

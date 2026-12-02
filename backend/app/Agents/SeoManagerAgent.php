@@ -38,13 +38,18 @@ class SeoManagerAgent extends DepartmentManagerAgent
             return $kpis;
         }
 
-        $t = $gsc->totals(now()->subDays(30)->toDateString(), now()->subDays(3)->toDateString())
-            ?? ['clicks' => 0, 'impressions' => 0, 'position' => 0];
+        $t = $gsc->totals(now()->subDays(30)->toDateString(), now()->subDays(3)->toDateString());
+
+        if ($t === null) {
+            $kpis['search visibility'] = 'UNAVAILABLE — ' . ($gsc->lastError() ?? 'totals request failed');
+
+            return $kpis;
+        }
 
         return array_merge([
             'clicks (30d)'      => $t['clicks'],
             'impressions (30d)' => $t['impressions'],
-            'avg position'      => round($t['position'], 1),
+            'avg position'      => $t['impressions'] > 0 ? round($t['position'], 1) : 'unavailable (no impressions)',
         ], $kpis);
     }
 }

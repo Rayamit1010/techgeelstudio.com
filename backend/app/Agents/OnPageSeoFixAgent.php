@@ -38,6 +38,11 @@ class OnPageSeoFixAgent extends BaseAgent
         return true;
     }
 
+    protected function requiresRunLock(): bool
+    {
+        return true;
+    }
+
     /**
      * Fix the specific pages a task names.
      *
@@ -47,6 +52,7 @@ class OnPageSeoFixAgent extends BaseAgent
      */
     protected function runTask(AgentTask $task): AgentResult
     {
+        $this->stats = ['scanned' => 0, 'fixed' => 0, 'skipped' => 0, 'errors' => 0];
         $this->requirePermission('db.write.content');
 
         $this->ai = app(AiProviderService::class);
@@ -93,7 +99,7 @@ class OnPageSeoFixAgent extends BaseAgent
             $this->processBlog($blog, $flags);
         }
 
-        return AgentResult::success(
+        return $this->outcome(
             sprintf('Processed %d page(s); %d fixed', $blogs->count(), $this->stats['fixed']),
             [
                 'pages'   => $blogs->map(fn ($b) => ['id' => $b->id, 'slug' => $b->slug])->all(),
@@ -107,6 +113,7 @@ class OnPageSeoFixAgent extends BaseAgent
 
     protected function run(): AgentResult
     {
+        $this->stats = ['scanned' => 0, 'fixed' => 0, 'skipped' => 0, 'errors' => 0];
         $this->ai = app(AiProviderService::class);
 
         $maxBlogsPerRun = $this->cfg('max_blogs_per_run', 20);
@@ -145,15 +152,21 @@ class OnPageSeoFixAgent extends BaseAgent
         // ── Also fix pages table ─────────────────────────────────────────────
         $pages = Page::where('is_published', true)->take(20)->get();
         foreach ($pages as $page) {
+            $this->stats['scanned']++;
             $this->processPage($page, compact('fixTitle', 'fixDescription'));
         }
 
         $summary = "Scanned {$this->stats['scanned']} resources. Fixed {$this->stats['fixed']} issues. {$this->stats['errors']} errors.";
         $this->info($summary, $this->stats);
 
-        return $this->stats['fixed'] > 0
-            ? AgentResult::success($summary, $this->stats)
-            : AgentResult::success("All scanned content is SEO-healthy 🟢", $this->stats);
+        return $this->outcome($summary, $this->stats);
+    }
+
+    private function outcome(string $summary, array $metrics): AgentResult
+    {
+        return $this->stats['errors'] > 0
+            ? AgentResult::failure($summary, $metrics)
+            : AgentResult::success($summary, $metrics);
     }
 
     // ─────────────────────────────────────────────────────────────────────────
@@ -254,7 +267,9 @@ PROMPT;
             $newTitle = trim($this->ai->generate($prompt, 'You are an expert SEO copywriter.', 80));
             $newTitle = $this->sanitizeSingleLine($newTitle, 60);
 
-            if (strlen($newTitle) < 20) return false; // AI returned garbage
+            if (strlen($newTitle) < 20) {
+                throw new \UnexpectedValueException('Generated title is too short.');
+            }
 
             $old = $blog->seo_title;
             $blog->update(['seo_title' => $newTitle]);
@@ -303,7 +318,9 @@ PROMPT;
             $newDesc = trim($this->ai->generate($prompt, 'You are an expert SEO copywriter.', 160));
             $newDesc = $this->sanitizeSingleLine($newDesc, 160);
 
-            if (strlen($newDesc) < 80) return false;
+            if (strlen($newDesc) < 80) {
+                throw new \UnexpectedValueException('Generated description is too short.');
+            }
 
             $old = $blog->seo_description;
             $blog->update(['seo_description' => $newDesc]);
@@ -345,7 +362,9 @@ PROMPT;
             $keyword = trim($this->ai->generate($prompt, 'You are an expert SEO strategist.', 20));
             $keyword = $this->sanitizeSingleLine($keyword, 100);
 
-            if (empty($keyword) || strlen($keyword) < 3) return false;
+            if (empty($keyword) || strlen($keyword) < 3) {
+                throw new \UnexpectedValueException('Generated keyword is empty or too short.');
+            }
 
             $blog->update(['target_keyword' => $keyword]);
             SeoFix::record('blog', $blog->id, $url, 'target_keyword', null, $keyword);
@@ -397,7 +416,9 @@ PROMPT;
             }
 
             $tags = array_values(array_unique(array_slice($tags, 0, 6)));
-            if (count($tags) === 0) return false;
+            if (count($tags) === 0) {
+                throw new \UnexpectedValueException('No valid tags were generated.');
+            }
 
             $old = json_encode($blog->tags ?? []);
             $blog->update(['tags' => $tags]);
@@ -590,6 +611,9 @@ PROMPT;
         if ($flags['fixTitle'] && (empty($page->seo_title) || strlen($page->seo_title) < 20)) {
             try {
                 $newTitle = $this->generatePageTitle($page);
+                if (strlen($newTitle ?? '') < 20) {
+                    throw new \UnexpectedValueException('Generated page title is too short.');
+                }
                 if ($newTitle) {
                     $old = $page->seo_title;
                     $page->update(['seo_title' => $newTitle]);
@@ -599,12 +623,16 @@ PROMPT;
                 }
             } catch (\Throwable $e) {
                 $this->warning("Page title fix failed #{$page->id}: " . $e->getMessage());
+                $this->stats['errors']++;
             }
         }
 
         if ($flags['fixDescription'] && (empty($page->seo_description) || strlen($page->seo_description) < 80)) {
             try {
                 $newDesc = $this->generatePageDescription($page);
+                if (strlen($newDesc ?? '') < 80) {
+                    throw new \UnexpectedValueException('Generated page description is too short.');
+                }
                 if ($newDesc) {
                     $old = $page->seo_description;
                     $page->update(['seo_description' => $newDesc]);
@@ -614,6 +642,7 @@ PROMPT;
                 }
             } catch (\Throwable $e) {
                 $this->warning("Page description fix failed #{$page->id}: " . $e->getMessage());
+                $this->stats['errors']++;
             }
         }
     }

@@ -210,14 +210,14 @@ class AnomalyDetectorAgent extends BaseAgent
         $yesterday = now()->subDay()->startOfDay();
 
         return [
-            'leads_today'       => Lead::where('created_at', '>=', $today)->count(),
-            'leads_yesterday'   => Lead::whereBetween('created_at', [$yesterday, $today])->count(),
+            'leads_today'       => Lead::prospects()->where('created_at', '>=', $today)->count(),
+            'leads_yesterday'   => Lead::prospects()->whereBetween('created_at', [$yesterday, $today])->count(),
             'revenue_today'     => Invoice::where('status', 'paid')->where('paid_at', '>=', $today)->sum('total'),
             'revenue_yesterday' => Invoice::where('status', 'paid')->whereBetween('paid_at', [$yesterday, $today])->sum('total'),
             'overdue_total'     => Invoice::where('status', 'sent')->where('due_date', '<', now())->sum('total'),
             'overdue_count'     => Invoice::where('status', 'sent')->where('due_date', '<', now())->count(),
             'blogs_this_week'   => Blog::where('status', 'published')->where('published_at', '>=', now()->subWeek())->count(),
-            'urgent_leads'      => Lead::where('priority', 'urgent')->where('status', 'new')->count(),
+            'urgent_leads'      => Lead::prospects()->where('priority', 'urgent')->where('status', 'new')->count(),
 
             // First-party page views. This agent watched leads, revenue and
             // invoices but was blind to traffic — the upstream signal that
@@ -233,7 +233,7 @@ class AnomalyDetectorAgent extends BaseAgent
         $days    = 30;
         $from    = now()->subDays($days);
 
-        $avgDailyLeads = Lead::where('created_at', '>=', $from)
+        $avgDailyLeads = Lead::prospects()->where('created_at', '>=', $from)
             ->selectRaw('COUNT(*) / ? as avg_per_day', [$days])
             ->value('avg_per_day') ?? 0;
 
@@ -528,3 +528,4 @@ HTML;
         return $lines;
     }
 }
+

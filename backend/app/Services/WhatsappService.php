@@ -26,9 +26,12 @@ class WhatsappService
         return !empty($this->token) && !empty($this->phoneId);
     }
 
-    public function sendText(string $to, string $message): bool
+    public function sendText(string $to, string $message, ?Lead $lead = null, ?string $step = null): bool
     {
         $phone = $this->normalizePhone($to);
+        if ($lead && (! $lead->canReceiveFollowUp() || $this->normalizePhone((string) $lead->phone) !== $phone)) {
+            return false;
+        }
 
         // Respect WhatsApp opt-outs across every agent, not just the inbound
         // webhook. This is the final safety gate before an outbound request.
@@ -46,7 +49,7 @@ class WhatsappService
 
         // Returns false because nothing was sent; callers that only mark a lead
         // as messaged on success will draft it again, and identical drafts fold.
-        if ($this->holdForApproval($to, $message)) {
+        if ($this->holdForApproval($to, $message, $lead, $step)) {
             return false;
         }
 
@@ -56,8 +59,9 @@ class WhatsappService
         }
 
         try {
-            $res = Http::retry(2, 250)
-                ->timeout(10)
+            // A POST timeout may follow provider acceptance. Without a provider
+            // idempotency key, retrying here can deliver the same text twice.
+            $res = Http::timeout(10)
                 ->withToken($this->token)
                 ->post(self::API . "/{$this->phoneId}/messages", [
                     'messaging_product' => 'whatsapp',
@@ -135,7 +139,7 @@ class WhatsappService
      * directly, unreviewed. Only unconfigured credentials stopped them.
      * Our own alert number is not an outside party.
      */
-    private function holdForApproval(string $to, string $message): bool
+    private function holdForApproval(string $to, string $message, ?Lead $lead = null, ?string $step = null): bool
     {
         $agent = \App\Agents\BaseAgent::currentRecord();
 
@@ -151,7 +155,7 @@ class WhatsappService
         }
 
         try {
-            $draft = \App\Models\AgentOutbox::holdWhatsApp($agent->agent_key, $phone, $message);
+            $draft = \App\Models\AgentOutbox::holdWhatsApp($agent->agent_key, $phone, $message, $lead?->id, $step);
         } catch (\Throwable $e) {
             $draft = null;
             Log::error('[WhatsApp] could not hold message for approval', ['agent' => $agent->agent_key, 'error' => $e->getMessage()]);

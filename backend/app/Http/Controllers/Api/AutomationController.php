@@ -81,66 +81,72 @@ class AutomationController extends Controller
         if ($draft->status !== AgentOutbox::PENDING) {
             return response()->json(['message' => "This draft was already {$draft->status}."], 409);
         }
-
+        if ($reason = $draft->suppressionReason()) {
+            return response()->json(['message' => $reason], 422);
+        }
         if ($draft->has_attachments) {
-            return response()->json([
-                'message' => 'This draft had attachments, which are not kept here. Send it from the record it was written for.',
-            ], 422);
+            return response()->json(['message' => 'This draft had attachments. Send it from its original record.'], 422);
         }
 
-        if ($draft->channel === 'whatsapp') {
-            $wa = app(\App\Services\WhatsappService::class);
-
-            if (! $wa->isConfigured()) {
-                return response()->json([
-                    'message' => 'WhatsApp is not connected (WHATSAPP_TOKEN and WHATSAPP_PHONE_ID are empty), so this cannot be sent yet.',
-                ], 422);
-            }
-
-            if (! $wa->sendText($draft->to[0] ?? '', (string) $draft->text_body)) {
-                $draft->update(['send_error' => 'WhatsApp rejected the message; see the server log for its reply.']);
-
-                return response()->json(['message' => 'WhatsApp rejected the message. Nothing was sent.'], 502);
-            }
-
-            $draft->update([
-                'status'      => AgentOutbox::SENT,
-                'reviewed_by' => $this->reviewer($request),
-                'reviewed_at' => now(),
-                'send_error'  => null,
-            ]);
-
-            return response()->json(['message' => 'WhatsApp message sent to ' . ($draft->to[0] ?? ''), 'draft' => $draft->only(['id', 'status'])]);
+        // Only one reviewer/request may submit this draft. A second click is
+        // rejected before it can reach SMTP or WhatsApp.
+        $claimed = AgentOutbox::whereKey($draft->id)->where('status', AgentOutbox::PENDING)
+            ->update(['status' => 'sending']);
+        if (! $claimed) {
+            return response()->json(['message' => 'This draft is already being submitted or reviewed.'], 409);
         }
+        $draft->refresh();
 
+        $submissionStarted = false;
         try {
-            $configure = function ($m) use ($draft) {
-                $m->to($draft->to)->subject($draft->subject);
-                if ($draft->cc) {
-                    $m->cc($draft->cc);
+            if ($draft->channel === 'whatsapp') {
+                $wa = app(\App\Services\WhatsappService::class);
+                if (! $wa->isConfigured()) {
+                    throw new \RuntimeException('WhatsApp is not connected.');
                 }
-                if ($draft->from_address) {
-                    $m->from($draft->from_address, $draft->from_name);
+                $submissionStarted = true;
+                if (! $wa->sendText($draft->to[0] ?? '', (string) $draft->text_body)) {
+                    throw new \RuntimeException('WhatsApp submission could not be confirmed. Verify provider history before retrying.');
                 }
-            };
-
-            $draft->html_body
-                ? Mail::html($draft->html_body, $configure)
-                : Mail::raw((string) $draft->text_body, $configure);
+            } else {
+                $configure = function ($mail) use ($draft) {
+                    $mail->to($draft->to)->subject($draft->subject);
+                    if ($draft->cc) $mail->cc($draft->cc);
+                    if ($draft->bcc) $mail->bcc($draft->bcc);
+                    if ($draft->from_address) $mail->from($draft->from_address, $draft->from_name);
+                };
+                $submissionStarted = true;
+                $receipt = $draft->html_body
+                    ? Mail::html($draft->html_body, $configure)
+                    : Mail::raw((string) $draft->text_body, $configure);
+                if ($receipt === null) {
+                    $submissionStarted = false;
+                    throw new \RuntimeException('Mail submission was cancelled. The draft has not been sent.');
+                }
+            }
         } catch (\Throwable $e) {
-            $draft->update(['send_error' => mb_substr($e->getMessage(), 0, 500)]);
-
+            // A timeout can happen after the provider accepted a message.
+            // Keep the atomic claim until a person verifies uncertain delivery;
+            // reopening it automatically could submit the same message twice.
+            $draft->update(['status' => $submissionStarted ? 'sending' : AgentOutbox::PENDING,
+                'send_error' => mb_substr($e->getMessage(), 0, 500)]);
             return response()->json(['message' => 'Sending failed: ' . mb_substr($e->getMessage(), 0, 200)], 502);
         }
 
         $draft->update([
-            'status'      => AgentOutbox::SENT,
+            'status' => AgentOutbox::SENT,
             'reviewed_by' => $this->reviewer($request),
-            'reviewed_at' => now(),
-            'send_error'  => null,
+            'reviewed_at' => now(), 'send_error' => null,
         ]);
-
-        return response()->json(['message' => 'Sent to ' . implode(', ', $draft->to), 'draft' => $draft->only(['id', 'status'])]);
+        if ($draft->agent_key === 'email_reply') {
+            app(\App\Services\EmailReplyAgentService::class)->learn($draft, 'approved');
+        }
+        if (in_array($draft->channel, ['email', 'whatsapp'], true) && $draft->lead_id && $draft->lead_step) {
+            if ($lead = \App\Models\Lead::find($draft->lead_id)) {
+                \App\Support\LeadContactDelivery::submitted($lead, $draft->lead_step);
+            }
+        }
+        return response()->json(['message' => 'Submitted to ' . implode(', ', $draft->to), 'draft' => $draft->only(['id', 'status'])]);
     }
 
     /** POST /api/dashboard/automation/drafts — create a human-authored email draft. */
@@ -177,6 +183,9 @@ class AutomationController extends Controller
         }
         $merged = array_merge($draft->only(['to', 'cc', 'from_address', 'from_name', 'subject', 'html_body', 'text_body']), $data);
         $draft->update(array_merge($data, ['fingerprint' => $this->draftFingerprint($merged)]));
+        if ($draft->agent_key === 'email_reply' && array_key_exists('text_body', $data)) {
+            app(\App\Services\EmailReplyAgentService::class)->learn($draft, 'edited', $data['text_body']);
+        }
 
         return response()->json([
             'message' => 'Draft updated.',
@@ -202,6 +211,9 @@ class AutomationController extends Controller
             'reviewed_by' => $this->reviewer($request),
             'reviewed_at' => now(),
         ]);
+        if ($draft->agent_key === 'email_reply') {
+            app(\App\Services\EmailReplyAgentService::class)->learn($draft, 'rejected');
+        }
 
         return response()->json(['message' => 'Draft discarded', 'draft' => $draft->only(['id', 'status'])]);
     }
@@ -257,14 +269,16 @@ class AutomationController extends Controller
 
     private function pendingDrafts($names): array
     {
-        return AgentOutbox::where('status', AgentOutbox::PENDING)->latest('id')->limit(50)->get()
+        return AgentOutbox::whereIn('status', [AgentOutbox::PENDING, 'sending'])->latest('id')->limit(50)->get()
             ->map(fn (AgentOutbox $d) => [
                 'id'              => $d->id,
+                'status'          => $d->status,
                 'agent_key'       => $d->agent_key,
                 'agent_name'      => $names[$d->agent_key] ?? Str::headline($d->agent_key),
                 'channel'         => $d->channel ?? 'email',
                 'to'              => $d->to,
                 'cc'              => $d->cc,
+                'bcc'             => $d->bcc,
                 'subject'         => $d->subject,
                 'preview'         => Str::limit(trim((string) preg_replace('/\s+/', ' ', strip_tags((string) ($d->text_body ?: $d->html_body)))), 280),
                 'html_body'       => $d->html_body,

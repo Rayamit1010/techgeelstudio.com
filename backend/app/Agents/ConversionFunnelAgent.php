@@ -38,7 +38,7 @@ class ConversionFunnelAgent extends BaseAgent
 
         $totalViews = (int) $views->sum();
 
-        $leads = Lead::where('created_at', '>=', $since)
+        $leads = Lead::prospects()->where('created_at', '>=', $since)
             ->whereNotNull('source_page')
             ->select('source_page', DB::raw('COUNT(*) c'))
             ->groupBy('source_page')
@@ -112,3 +112,4 @@ class ConversionFunnelAgent extends BaseAgent
         return $this->run();
     }
 }
+
