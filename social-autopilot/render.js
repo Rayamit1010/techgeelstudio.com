@@ -750,7 +750,7 @@ async function renderServiceReel(raw, dir, themeIndex = 0) {
   }
   return { paths, sceneDurations: frames.map(f => f.duration), frames };
 }
-module.exports = { renderPost, renderCarousel, renderReelScenes, renderServiceReel, composeCreative, CREATIVE_VERSION, REEL_W, REEL_H };
+module.exports = { renderPost, renderCarousel, renderReelScenes, renderServiceReel, composeCreative, CREATIVE_VERSION, REEL_W, REEL_H, typography: { tp, measure, wrapByWidth } };
 
 if (require.main === module) {
   const [category, headline, subtext, out, theme, pts] = process.argv.slice(2);
