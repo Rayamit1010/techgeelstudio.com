@@ -27,7 +27,7 @@ function nodes(node) {
 const text = (node) => Array.isArray(node) ? node.map(text).join('')
   : node && typeof node === 'object' ? text(node.props?.children) : String(node ?? '');
 
-async function mount({ failure, waitForRead, waitForMove, waitForInbox } = {}) {
+async function mount({ failure, waitForRead, waitForMove, waitForInbox, waitForDraft } = {}) {
   const slots = []; const effects = []; const calls = [];
   let cursor = 0; let dirty = true;
   const message = { uid: 23, subject: 'Recovery fixture', from: 'sender@example.com', to: 'owner@example.com', seen: true, body: 'Fixture body' };
@@ -49,6 +49,11 @@ async function mount({ failure, waitForRead, waitForMove, waitForInbox } = {}) {
         const snapshot = mail[folder].map((row) => ({ ...row, body: undefined }));
         if (folder === 'INBOX' && waitForInbox) await waitForInbox;
         return json({ messages: snapshot });
+      }
+      if (u.pathname.endsWith('/reply-draft')) {
+        if (waitForDraft) await waitForDraft;
+        return json({ draft: { id: 11, to: ['sender@example.com'], subject: 'Re: Recovery fixture', text_body: 'A reply for human review.' },
+          triage: { category: 'general', priority: 'normal', confidence: 80 }, message: 'Ready for review.' });
       }
       if (options.method === 'DELETE') {
         if (waitForMove) await waitForMove;
@@ -194,4 +199,31 @@ test('repeated clicks share one mutation and navigation is locked until it compl
   assert.equal(page.button(/⌫ Trash/).props.disabled, true);
   pending.resolve(); await page.settle();
   assert.equal(page.button(/⌫ Trash/).props.disabled, false); assert.match(page.status(), /moved to Trash/);
+});
+
+test('a reply draft shows plain-text content for review without sending', async () => {
+  const page = await mount(); await page.click(/Recovery fixture/);
+  const button = page.button('Create review draft');
+  button.props.onClick(); button.props.onClick();
+  await page.settle();
+  const preview = page.tree().find(node => node.props?.['aria-label'] === 'Unsent reply preview');
+  assert.ok(preview);
+  assert.match(text(preview), /sender@example.com/);
+  assert.match(text(preview), /A reply for human review/);
+  assert.match(page.status(), /No email was sent/);
+  assert.equal(page.calls.filter(({ url }) => url.includes('/reply-draft')).length, 1);
+  assert.equal(page.calls.filter(({ url }) => url.endsWith('/send')).length, 0);
+});
+
+test('a late reply draft never appears on another account with the same message UID', async () => {
+  const response = deferred();
+  const page = await mount({ waitForDraft: response.promise });
+  await page.click(/Recovery fixture/);
+  page.button('Create review draft').props.onClick();
+  const account = page.tree().find(node => node.props?.id === 'mail-account');
+  account.props.onChange({ target: { value: '8' } });
+  await page.settle(); await page.click(/Recovery fixture/);
+  response.resolve(); await page.settle();
+  assert.equal(page.tree().some(node => node.props?.['aria-label'] === 'Unsent reply preview'), false);
+  assert.doesNotMatch(page.status(), /Reply draft/);
 });

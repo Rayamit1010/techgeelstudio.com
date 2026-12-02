@@ -3,7 +3,7 @@
 
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/contexts/AuthContext";
-import { dashboardMail, EmailReplyTriage, MailAccountSummary, MailFolder, MailMessage } from "@/lib/api";
+import { dashboardMail, EmailReplyTriage, MailAccountSummary, MailFolder, MailMessage, MailReplyDraft } from "@/lib/api";
 
 const defaultFolders: MailFolder[] = ["INBOX", "INBOX.Sent", "INBOX.Drafts", "INBOX.Junk", "INBOX.Trash"].map((mailbox) => ({ mailbox, name: mailboxLabel(mailbox) }));
 function mailboxLabel(mailbox: string): string {
@@ -32,12 +32,14 @@ export default function MailboxPage() {
   const [error, setError] = useState("");
   const [triage, setTriage] = useState<EmailReplyTriage | null>(null);
   const [drafting, setDrafting] = useState(false);
+  const [replyPreview, setReplyPreview] = useState<MailReplyDraft | null>(null);
   const [messageLoading, setMessageLoading] = useState(false);
   const [mutating, setMutating] = useState(false);
   const listRequest = useRef(0);
   const readerRequest = useRef(0);
   const folderRequest = useRef(0);
   const mutationLock = useRef(false);
+  const draftLock = useRef<number | null>(null);
 
   const fail = (e: unknown) => setError(e instanceof Error ? e.message : "Mailbox operation failed.");
   const loadAccounts = useCallback(async () => {
@@ -54,7 +56,7 @@ export default function MailboxPage() {
     if (!token || !accountId) { setMessages([]); return; }
     const request = ++listRequest.current;
     ++readerRequest.current;
-    setWorking(true); setError(""); setMessages([]); setSelected(null); setTriage(null); setMessageLoading(false);
+    setWorking(true); setError(""); setMessages([]); setSelected(null); setTriage(null); setReplyPreview(null); setDrafting(false); setMessageLoading(false);
     try { const result = await dashboardMail.messages(token, accountId, { folder, search: search || undefined, limit: 50 }); if (request === listRequest.current) setMessages(result.messages || []); }
     catch (e) { if (request === listRequest.current) fail(e); } finally { if (request === listRequest.current) setWorking(false); }
   }, [accountId, folder, search, token]);
@@ -67,12 +69,12 @@ export default function MailboxPage() {
   const inTrash = mailboxLabel(folder) === "Trash";
   const resetReader = () => {
     ++readerRequest.current; ++listRequest.current;
-    setSelected(null); setMessages([]); setTriage(null); setMessageLoading(false); setNotice(""); setError("");
+    setSelected(null); setMessages([]); setTriage(null); setReplyPreview(null); setDrafting(false); setMessageLoading(false); setNotice(""); setError("");
   };
   const openMessage = async (message: MailMessage) => {
     if (!token || !accountId || mutationLock.current) return;
     const request = ++readerRequest.current;
-    setSelected(message); setTriage(null); setMessageLoading(true); setError("");
+    setSelected(message); setTriage(null); setReplyPreview(null); setDrafting(false); setMessageLoading(true); setError("");
     try {
       const result = await dashboardMail.message(token, accountId, message.uid, folder);
       if (request !== readerRequest.current) return;
@@ -85,7 +87,25 @@ export default function MailboxPage() {
     finally { if (request === readerRequest.current) setMessageLoading(false); }
   };
   const analyze = async () => { if (!token || !accountId || !selected) return; setWorking(true); try { const result = await dashboardMail.triage(token, accountId, selected.uid, folder); setTriage(result.triage); } catch (e) { fail(e); } finally { setWorking(false); } };
-  const draftReply = async () => { if (!token || !accountId || !selected) return; setDrafting(true); try { const result = await dashboardMail.replyDraft(token, accountId, selected.uid, folder); setTriage(result.triage); setNotice(result.draft ? `Reply draft #${result.draft.id} created for review.` : result.message); } catch (e) { fail(e); } finally { setDrafting(false); } };
+  const draftReply = async () => {
+    if (!token || !accountId || !selected || messageLoading || mutationLock.current) return;
+    const request = readerRequest.current;
+    if (draftLock.current === request) return;
+    draftLock.current = request;
+    setDrafting(true); setReplyPreview(null); setError(""); setNotice("");
+    try {
+      const result = await dashboardMail.replyDraft(token, accountId, selected.uid, folder);
+      if (request !== readerRequest.current) return;
+      setTriage(result.triage);
+      setReplyPreview(result.draft);
+      setNotice(result.draft ? `Reply draft #${result.draft.id} is ready to review. No email was sent.` : result.message);
+    } catch (e) {
+      if (request === readerRequest.current) fail(e);
+    } finally {
+      if (request === draftLock.current) draftLock.current = null;
+      if (request === readerRequest.current) setDrafting(false);
+    }
+  };
   const remove = async () => {
     if (!token || !accountId || !selected || messageLoading || inTrash || mutationLock.current) return;
     mutationLock.current = true; setMutating(true); setError(""); setNotice("");
@@ -109,8 +129,21 @@ export default function MailboxPage() {
       <section className="mailbox-content"><div className="mailbox-toolbar"><div><h2>{folder}</h2><span>{working ? "Syncing…" : `${messages.length} messages`}</span></div><form className="mailbox-search" onSubmit={(event) => { event.preventDefault(); if (!mutating) void loadMessages(); }}><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search this folder" aria-label="Search messages" disabled={mutating}/><button disabled={mutating}>Search</button></form></div><div className="mailbox-columns"><div className="mailbox-list">{!messages.length && !working ? <div className="mailbox-list-empty">No messages found in this folder.</div> : messages.map((message) => <button key={message.uid} className={`mailbox-row ${!message.seen ? "unread" : ""} ${selected?.uid === message.uid ? "selected" : ""}`} disabled={mutating} onClick={() => void openMessage(message)}><span className="mailbox-dot"/><span className="mailbox-row-main"><strong>{message.from || "Unknown sender"}</strong><span>{message.subject || "(no subject)"}</span></span><time>{message.date ? new Date(message.date).toLocaleDateString() : ""}</time></button>)}</div><article className="mailbox-reader">{selected ? <><div className="mailbox-reader-head"><div><p>{selected.from}</p><h3>{selected.subject || "(no subject)"}</h3><small>{selected.date || ""} · To {selected.to || account?.address}</small></div><div className="mailbox-reader-actions"><select aria-label="Move message" value="" disabled={working || mutating || messageLoading} onChange={(event) => { if (event.target.value) void move(event.target.value); }}><option value="">Move to…</option>{folders.filter((item) => item.mailbox !== folder).map((item) => <option key={item.mailbox} value={item.mailbox}>{item.name}</option>)}</select>{inTrash ? <button onClick={() => void move("INBOX")} disabled={working || mutating || messageLoading}>Restore to Inbox</button> : <button onClick={() => void remove()} disabled={working || mutating || messageLoading}>Move to Trash</button>}</div></div><pre className="mailbox-body">{messageLoading ? "Loading message…" : selected.body || "No readable body was returned by the provider."}</pre></> : <div className="mailbox-reader-empty"><span>✉</span><strong>Select a message</strong><p>Open a message to read it, mark it seen, move it to Trash or restore it.</p></div>}</article></div></section>
     </section>}
     {selected && account && <div className="mailbox-agent-tools"><strong>Email Reply Agent</strong><span>{triage ? `${triage.category} · ${triage.priority} priority · ${triage.confidence}% confidence` : "Analyze this message before drafting"}</span><button className="mailbox-button mailbox-button--ghost" onClick={() => void analyze()} disabled={working || mutating || messageLoading}>Analyze</button><button className="mailbox-button" onClick={() => void draftReply()} disabled={drafting || mutating || messageLoading}>{drafting ? "Drafting…" : "Create review draft"}</button></div>}
+    {selected && account && replyPreview && (
+      <section className="mailbox-reader mailbox-reply-preview" aria-label="Unsent reply preview">
+        <div className="mailbox-compose-head">
+          <h2>Unsent reply draft #{replyPreview.id}</h2>
+          <button type="button" onClick={() => setReplyPreview(null)} aria-label="Close reply preview">×</button>
+        </div>
+        <p><strong>From:</strong> {account.address}</p>
+        <p><strong>To:</strong> {Array.isArray(replyPreview.to) && replyPreview.to.length ? replyPreview.to.join(", ") : "Not supplied"}</p>
+        <p><strong>Subject:</strong> {replyPreview.subject}</p>
+        <p className="mailbox-reply-body">{replyPreview.text_body || "No draft text was returned."}</p>
+        <small>Preview only. Closing this panel does not discard the saved draft.</small>
+      </section>
+    )}
     {composeOpen && account && <ComposeDialog token={token} account={account} onClose={() => setComposeOpen(false)} onSent={() => { setComposeOpen(false); setNotice("Message sent."); }} onError={fail} />}
-    <style>{styles}</style><style>{`.mailbox-agent-tools{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;padding:.8rem 1rem;margin:0 0 1rem;border:1px solid rgba(99,102,241,.25);border-radius:12px;background:rgba(99,102,241,.06)}.mailbox-agent-tools strong{font-size:.8rem;color:#3730a3}.mailbox-agent-tools span{font-size:.75rem;color:var(--color-text-muted);flex:1}`}</style>
+    <style>{styles}</style><style>{`.mailbox-agent-tools{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;padding:.8rem 1rem;margin:0 0 1rem;border:1px solid rgba(99,102,241,.25);border-radius:12px;background:rgba(99,102,241,.06)}.mailbox-agent-tools strong{font-size:.8rem;color:#3730a3}.mailbox-reply-preview{padding:1rem;margin-bottom:1rem}.mailbox-reply-body{white-space:pre-wrap;overflow-wrap:anywhere}.mailbox-agent-tools span{font-size:.75rem;color:var(--color-text-muted);flex:1}`}</style>
   </main>;
 }
 

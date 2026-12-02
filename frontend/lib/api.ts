@@ -618,6 +618,14 @@ export interface MailRule {
 }
 export interface EmailReplyTriage { category: string; priority: string; skip_reply: boolean; confidence: number; reasons: string[]; suggested_action: string; }
 
+export type MailReplyDraft = {
+  id: number;
+  subject: string;
+  text_body?: string | null;
+  to?: string[] | null;
+  confidence?: number;
+};
+
 export const dashboardMail = {
   accounts: (token: string) => request<{ accounts: MailAccountSummary[] }>("/dashboard/mail/accounts", { token }),
   createAccount: (token: string, data: { name: string; address: string; provider: string; username: string; connection: Record<string, unknown>; active?: boolean }) =>
@@ -641,7 +649,7 @@ export const dashboardMail = {
   triage: (token: string, accountId: number, uid: number, folder = "INBOX") =>
     request<{ triage: EmailReplyTriage }>(`/dashboard/mail/accounts/${accountId}/messages/${uid}/triage?folder=${encodeURIComponent(folder)}`, { method: "POST", token }),
   replyDraft: (token: string, accountId: number, uid: number, folder = "INBOX") =>
-    request<{ draft: { id: number; subject: string; text_body?: string; confidence?: number } | null; message: string; triage: EmailReplyTriage }>(`/dashboard/mail/accounts/${accountId}/messages/${uid}/reply-draft?folder=${encodeURIComponent(folder)}`, { method: "POST", token }),
+    request<{ draft: MailReplyDraft | null; message: string; triage: EmailReplyTriage }>(`/dashboard/mail/accounts/${accountId}/messages/${uid}/reply-draft?folder=${encodeURIComponent(folder)}`, { method: "POST", token }),
   flags: (token: string, accountId: number, uid: number, data: { folder?: string; seen?: boolean; flagged?: boolean; answered?: boolean }) =>
     request<{ message: string }>(`/dashboard/mail/accounts/${accountId}/messages/${uid}/flags`, { method: "PATCH", body: data, token }),
   move: (token: string, accountId: number, uid: number, folder: string, destination: string) =>
