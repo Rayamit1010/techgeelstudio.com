@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import BrandLogo from "./BrandLogo";
 import { usePathname } from "next/navigation";
 import { startTransition, useCallback, useEffect, useRef, useState } from "react";
 import { useNavbarScroll } from "@/hooks/useScrollAnimation";
@@ -143,10 +144,7 @@ export default function Navbar() {
         <div className="navbar__inner">
           {/* Logo */}
           <Link href="/" className="navbar__logo" aria-label="TechGeekStudio Home">
-            <span className="navbar__logo-bracket">&lt;</span>
-            <span className="navbar__logo-name">TechGeek</span>
-            <span className="navbar__logo-bracket">/&gt;</span>
-            <span className="navbar__logo-studio">Studio</span>
+            <BrandLogo className="navbar__logo-image" />
           </Link>
 
           {/* Desktop Nav */}
@@ -364,10 +362,8 @@ export default function Navbar() {
         .navbar--scrolled { background:rgba(248,249,250,0.95); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); border-bottom:1px solid rgba(67,56,202,0.18); padding:10px 0; box-shadow:0 1px 3px rgba(15,23,42,0.04), 0 4px 16px rgba(15,23,42,0.06); }
         .navbar__inner { display:flex; align-items:center; gap:1.25rem; max-width:1280px; margin:0 auto; padding:0 clamp(1rem,4vw,2.5rem); width:100%; }
         /* Logo */
-        .navbar__logo { display:flex; align-items:center; gap:2px; text-decoration:none; flex-shrink:0; }
-        .navbar__logo-bracket { color:#4338CA; font-size:1.15rem; font-family:'JetBrains Mono',monospace; }
-        .navbar__logo-name { font-family:var(--font-syne,'Syne',sans-serif); font-weight:800; color:#0F172A; font-size:1.05rem; }
-        .navbar__logo-studio { font-family:'JetBrains Mono',monospace; color:#2563EB; font-size:0.8rem; margin-left:4px; }
+        .navbar__logo { display:flex; align-items:center; min-height:36px; text-decoration:none; flex-shrink:0; }
+        .navbar__logo-image { display:block; width:clamp(158px,14vw,190px); height:auto; }
         /* Desktop links */
         .navbar__links { display:flex; align-items:center; gap:0.1rem; list-style:none; margin:0 auto; flex:1; justify-content:center; }
         .navbar__item { position:relative; }
@@ -446,8 +442,7 @@ export default function Navbar() {
           .mobile-menu { display:none !important; }
         }
         @media (max-width: 480px) {
-          .navbar__logo-studio { display:none; }
-          .navbar__logo-name { font-size:1rem; }
+          .navbar__logo-image { width:158px; }
         }
         @media (max-width: 380px) {
           .navbar__mobile-cta { display:none; }

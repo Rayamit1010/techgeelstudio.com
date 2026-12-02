@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import BrandLogo from "./BrandLogo";
 import { usePathname } from "next/navigation";
 import { HostingerPartnerBadge } from "@/components/common/HostingerPartner";
 
@@ -104,11 +105,8 @@ export default function Footer() {
         <div className="footer__grid">
           {/* Column 1: Brand */}
           <div className="footer__col footer__col--brand">
-            <Link href="/" className="footer__logo">
-              <span className="mono" style={{ color: "#4338CA" }}>&lt;</span>
-              <span style={{ fontFamily: "var(--font-syne,'Syne',sans-serif)", fontWeight: 800 }}>TechGeek</span>
-              <span className="mono" style={{ color: "#4338CA" }}>/&gt;</span>
-              <span style={{ fontFamily: "var(--font-mono,'JetBrains Mono',monospace)", color: "#2563EB", fontSize: "0.85rem", marginLeft: 4 }}>Studio</span>
+            <Link href="/" className="footer__logo" aria-label="TechGeekStudio Home">
+              <BrandLogo className="footer__logo-image" />
             </Link>
             <p className="footer__desc">
               AI-assisted SEO, PPC, content, and conversion support for Indian brands that need cleaner pipeline and sharper reporting.
@@ -214,11 +212,11 @@ export default function Footer() {
         .footer__logo {
           display: flex;
           align-items: center;
-          gap: 2px;
+          max-width: 216px;
           text-decoration: none;
-          font-size: 1.15rem;
           margin-bottom: 1rem;
         }
+        .footer__logo-image { display: block; width: 100%; height: auto; }
         .footer__desc {
           font-size: 0.875rem;
           line-height: 1.7;
@@ -271,7 +269,7 @@ export default function Footer() {
         .footer__copy { font-size: 0.8rem; color: #475569; }
         .footer__legal { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
         .footer__col { min-width: 0; }
-        .footer__logo, .footer__social { flex-wrap: wrap; }
+        .footer__social { flex-wrap: wrap; }
         .footer__contact-list li > :last-child { min-width:0; overflow-wrap:anywhere; }
         @media (max-width: 900px) {
           .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

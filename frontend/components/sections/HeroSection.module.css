@@ -29,8 +29,7 @@
 .reassurance > svg { flex-shrink: 0; color: #1d4ed8; }
 .hero .panel { position: relative; overflow: hidden; padding: clamp(22px, 2.7vw, 35px); border: 1px solid #30486d; border-radius: 23px; background: radial-gradient(ellipse at 96% 0%, #253d75 0%, transparent 54%), #101d35; color: #f8fafc; box-shadow: 0 24px 45px -20px #122b5f70; }
 .hero .panelHeader { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-bottom: 17px; border-bottom: 1px solid #ffffff24; }
-.hero .panelBrand { display: flex; align-items: center; gap: 8px; font: 700 13px/1.4 var(--font-body); color: #fff; }
-.panelBrand > span { color: #93c5fd; font-family: var(--font-mono); font-size: 15px; }
+.hero .panelBrand { display: block; width: 154px; max-width: 100%; height: auto; }
 .hero .panelTag { color: #cbd5e1; font: 600 9px/1.5 var(--font-mono); letter-spacing: .08em; }
 .hero .panelTitle { margin: 20px 0 8px; color: #fff; font: 700 clamp(27px, 2.8vw, 37px)/1.17 var(--font-display); letter-spacing: -.035em; }
 .hero .panelIntro { color: #cbd5e1; margin: 0; font: 400 13px/1.65 var(--font-body); }

@@ -1,6 +1,7 @@
 "use client";
 import { type ReactNode } from "react";
 import Link from "next/link";
+import BrandLogo from "@/components/layout/BrandLogo";
 import { usePathname, useRouter } from "next/navigation";
 import { ClientAuthProvider, useClientAuth } from "@/contexts/ClientAuthContext";
 
@@ -17,11 +18,9 @@ function PortalChrome({ children }: { children: ReactNode }) {
   return (
     <div className="cp-shell">
       <header className="cp-header">
-        <Link href="/portal" className="cp-brand">
-          <span style={{ color: "#4338CA", fontFamily: "monospace" }}>&lt;</span>
-          <span style={{ color: "#0F172A", fontWeight: 800 }}>TechGeek</span>
-          <span style={{ color: "#4338CA", fontFamily: "monospace" }}>/&gt;</span>
-          <span style={{ color: "#2563EB", fontSize: "0.8rem", marginLeft: 4 }}>Client Portal</span>
+        <Link href="/portal" className="cp-brand" aria-label="TechGeekStudio Client Portal">
+          <BrandLogo className="cp-brand-image" />
+          <span className="cp-brand-label">Client Portal</span>
         </Link>
         {isAuthenticated && (
           <div className="cp-header-right">
@@ -41,7 +40,9 @@ function PortalChrome({ children }: { children: ReactNode }) {
       <style>{`
         .cp-shell { min-height: 100vh; background: var(--color-bg, #F8F9FA); color: var(--color-text-primary, #0F172A); }
         .cp-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem clamp(1rem, 4vw, 2rem); border-bottom: 1px solid var(--color-border, rgba(15, 23, 42, 0.08)); flex-wrap: wrap; }
-        .cp-brand { text-decoration: none; font-size: 1.05rem; }
+        .cp-brand { text-decoration: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.75rem; }
+        .cp-brand-image { width: 164px; height: auto; }
+        .cp-brand-label { color: #475569; font-size: 0.8rem; }
         .cp-header-right { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
         .cp-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; }
         .cp-nav a { color: var(--color-text-secondary, #8888AA); text-decoration: none; font-size: 0.88rem; font-weight: 600; padding: 0.4rem 0.75rem; border-radius: 8px; }
