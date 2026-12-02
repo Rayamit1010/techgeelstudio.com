@@ -19,6 +19,9 @@ def backend_files(root):
 
 
 def deploy(release, source_root=ROOT):
+    files = list(backend_files(source_root / 'backend'))
+    if not files:
+        raise RuntimeError('No backend source files were found')
     maintenance = locked = backed_up = uploaded = False
     safe_to_resume = True
     success = False
@@ -34,9 +37,6 @@ def deploy(release, source_root=ROOT):
         release.archive('backend-code.tar.gz', release.api, ('./vendor', './storage', './database/database.sqlite'))
         backed_up = True
         print('Private database/code backup complete; customer agents are paused.')
-        files = list(backend_files(source_root / 'backend'))
-        if not files:
-            raise RuntimeError('No backend source files were found')
         for index, (source, relative) in enumerate(files, 1):
             safe_to_resume = False
             uploaded = True
