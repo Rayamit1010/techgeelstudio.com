@@ -38,11 +38,11 @@ export async function probe(path, { baseUrl, maxMs, fetchImpl = fetch, pause = m
 export async function runSmoke({ baseUrl = 'https://techgeekstudio.com', maxMs = 5000, ...options } = {}) {
   if (!Number.isInteger(maxMs) || maxMs < 1 || maxMs > 45000) throw new Error('SMOKE_MAX_MS must be 1..45000');
   const origin = new URL(baseUrl);
-  if (!['https:', 'http:'].includes(origin.protocol) || origin.username || origin.password || origin.search || origin.hash) {
+  if (!['https:', 'http:'].includes(origin.protocol) || origin.username || origin.password || origin.search || origin.hash || origin.pathname !== '/') {
     throw new Error('Invalid smoke origin');
   }
   const results = [];
-  for (const path of paths) results.push(await probe(path, { baseUrl: baseUrl.replace(/\/$/, ''), maxMs, ...options }));
+  for (const path of paths) results.push(await probe(path, { baseUrl: origin.origin, maxMs, ...options }));
   return { healthy: results.every(r => r.ok), scope: 'public_http_liveness_only', results };
 }
 

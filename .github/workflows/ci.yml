@@ -28,6 +28,11 @@ jobs:
           fetch-depth: 1
       - name: Verify conservative CI selection
         run: python3 -m unittest discover -s tests_ci -v
+      - name: Hostinger monitor wrapper regression tests
+        run: |
+          bash -n scripts/hostinger/preflight.sh
+          bash -n scripts/hostinger/run-smoke.sh
+          python3 -m unittest discover -s tests -p 'test_hostinger_smoke_wrapper.py' -v
       - name: Read PR base
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}

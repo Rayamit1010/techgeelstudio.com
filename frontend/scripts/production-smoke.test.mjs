@@ -54,3 +54,9 @@ test('unsafe or unbounded configuration fails before requests', async () => {
     await assert.rejects(runSmoke({ ...base, ...options, fetchImpl: async () => { throw new Error('must not request'); } }));
   }
 });
+
+test('smoke URL must be an origin, not a path prefix', async () => {
+  let calls = 0;
+  await assert.rejects(runSmoke({ ...base, baseUrl: 'https://example.invalid/prefix', fetchImpl: async () => { calls++; return response(200); } }), /Invalid smoke origin/);
+  assert.equal(calls, 0);
+});
