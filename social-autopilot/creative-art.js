@@ -34,8 +34,8 @@ function iconFor(text, fallback = "spark") {
   if (/\b(test|check|confirm|verify|complete)\b/.test(s)) return "check";
   return ICONS[fallback] ? fallback : "spark";
 }
-function sceneFor(raw) {
-  const s = String(raw.category || "").toLowerCase() + " " + String(raw.headline || "").toLowerCase();
+function matchingScene(value) {
+  const s = String(value || "").toLowerCase();
   if (/\b(seo|google|search|listing|keyword)\b/.test(s)) return "search";
   if (/\b(lead|leads|crm|enquiry|enquiries|reply)\b/.test(s)) return "leads";
   if (/\b(automation|automate|ai|workflow|agent)\b/.test(s)) return "automation";
@@ -43,7 +43,10 @@ function sceneFor(raw) {
   if (/\b(ads|advertising|ppc|campaign|creative)\b/.test(s)) return "ads";
   if (/\b(analytics|reporting|measure|outcomes|data)\b/.test(s)) return "analytics";
   if (/\b(web|website|site|page|shop|store)\b/.test(s)) return "web";
-  return "strategy";
+  return null;
+}
+function sceneFor(raw) {
+  return matchingScene(raw.category) || matchingScene(raw.headline) || "strategy";
 }
 function icon(name, x, y, size, color, stroke = 1.8) {
   return '<g transform="translate(' + x + ' ' + y + ') scale(' + size / 24 + ')" fill="none" stroke="' + color +

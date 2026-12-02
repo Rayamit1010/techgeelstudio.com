@@ -37,6 +37,11 @@ jobs:
       bash scripts/ci-portable.sh social-health
     displayName: Install, test and runtime health
 
+  - bash: node social-autopilot/campaign-preview.js --output "$(Build.ArtifactStagingDirectory)/campaign-preview" --video
+    displayName: Render offline social campaign preview
+  - publish: $(Build.ArtifactStagingDirectory)/campaign-preview
+    artifact: campaign-preview
+
 - job: Frontend
   displayName: Frontend (Next.js)
   timeoutInMinutes: 30
