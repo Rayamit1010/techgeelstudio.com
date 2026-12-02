@@ -41,3 +41,24 @@ Append `?exp_<name>=<variant>` to any URL, e.g.
 - `hero_primary_cta` — homepage hero primary button: `control` = "Get Free Audit", `v1` = "Claim My Free Audit".
 - `pricing_cta` — pricing plan CTAs: `control` = "Get Started →", `v1` = "Start Free Consultation →".
 - `cta_banner_cta` — global CTA-banner submit button (on most pages): `control` = "Get My Growth Audit →", `v1` = "Book My Free Strategy Call →". Conversion event: `lead_submit`.
+- `hero_headline` — homepage H1: `control` = "More Customers from Google & Ads for Your Business", `v1` = "Know Which Marketing Actually Pays for Itself". Conversion: the hero CTA click (fires alongside `hero_primary_cta`, so one click reports into both tests).
+- `audit_report_gate` — /free-website-audit/: `control` hides all but the first 3 checks behind the email form; `v1` shows every check and asks for the email to send the report. Conversion event: `lead_submit`. This is the one worth running first — it trades lead volume against usefulness, and either answer changes how we build the other tools.
+
+## Before you trust a result
+
+These tests split traffic evenly and report to GA4, but a split test can only
+answer a question when enough people take part. At the traffic this site
+currently gets (tens of sessions a week, single-digit leads a month), none of
+these will reach a statistically meaningful result in a reasonable time.
+
+Rough guide: to detect a change from a 5% conversion rate to 7.5% with any
+confidence you need on the order of a thousand visitors *per variant*. Below
+that, a "winner" is usually noise.
+
+So treat them as follows:
+- Keep them running. They cost nothing and the data accumulates.
+- Don't declare winners on a handful of conversions, and don't rebuild pages
+  around one.
+- Where a change is clearly better for the visitor (clearer copy, fewer
+  obstacles, faster page), just ship it instead of testing it.
+- Revisit the readouts when monthly sessions are in the thousands.

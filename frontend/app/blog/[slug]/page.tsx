@@ -1,8 +1,8 @@
+import { correctedArticleContent } from "@/lib/editorial-corrections";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { marked } from "marked";
 import BlogPostClient, { type BlogPost } from "./BlogPostClient";
-import { jsonLd } from "@/lib/seo";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://techgeekstudio.com";
 const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || SITE_URL;
@@ -294,12 +294,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   // Convert markdown content to HTML server-side to avoid hydration issues.
   // For the SPA shell, pass null so BlogPostClient enters loading state and fetches by URL pathname.
-  const initialPost = post ? { ...post, content: mdToHtml(post.content || "") } : null;
+  const initialPost = post ? { ...post, content: mdToHtml(correctedArticleContent(post.slug, post.content || "")) } : null;
 
   return (
     <>
-      {articleSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(articleSchema) }} />}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema) }} />
+      {articleSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <BlogPostClient slug={slug} initialPost={initialPost} />
     </>
   );

@@ -3,7 +3,7 @@ export const dynamic = "force-static";
 import type { MetadataRoute } from "next";
 import { getAllCitySlugs } from "@/lib/location-data";
 import { getAllIndustrySlugs } from "@/lib/industry-data";
-import { getAllProgParams } from "@/lib/programmatic-data";
+import { getIndexedProgParams } from "@/lib/programmatic-data";
 import { getAllGuideSlugs } from "@/lib/guides-data";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://techgeekstudio.com";
@@ -18,7 +18,7 @@ const STATIC_DATES = {
   portfolio:    new Date("2026-05-20"),
   pricing:      new Date("2026-02-01"),
   contact:      new Date("2026-01-15"),
-  locations:    new Date("2026-05-19"),
+  locations:    new Date("2026-09-17"),
   newPages:     new Date("2026-05-20"),
 };
 
@@ -32,16 +32,27 @@ const SERVICE_SLUGS = [
   "whatsapp-marketing",
   "social-media",
   "web-design",
+  "web-development",
+  "lead-generation",
+  "technical-seo",
+  "ecommerce-seo",
+  "wordpress-development",
+  "conversion-rate-optimization",
+  "marketing-automation",
   "content-marketing",
   "graphic-design",
   "shopify",
   "app-development",
+  "white-label",
   "crm",
   "cms-development",
   "ui-ux",
   "ai-agents",
   "ai-automation",
   "ai-marketing",
+  "conversion-tracking",
+  "google-shopping",
+  "website-maintenance",
 ] as const;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -55,7 +66,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${SITE_URL}/services`,
-      lastModified: STATIC_DATES.services,
+      lastModified: new Date("2026-11-28"),
       changeFrequency: "monthly",
       priority: 0.95,
     },
@@ -99,6 +110,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/free-audit`,    lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/free-seo-checklist`, lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.85 },
     { url: `${SITE_URL}/free-ppc-budget-template`, lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.85 },
+    { url: `${SITE_URL}/free-google-ads-audit`, lastModified: new Date("2026-09-15"), changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/free-local-seo-audit`, lastModified: new Date("2026-09-17"), changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/free-website-audit`, lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.9 },
     // Free tools hub + calculators (Jul 2026)
     { url: `${SITE_URL}/tools`, lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.85 },
@@ -106,6 +119,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/tools/cost-per-lead-calculator`, lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/tools/ai-agent-savings-calculator`, lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/tools/ad-budget-calculator`, lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/uae`, lastModified: new Date("2026-09-18"), changeFrequency: "monthly", priority: 0.85 },
+    { url: `${SITE_URL}/uk`, lastModified: new Date("2026-09-18"), changeFrequency: "monthly", priority: 0.85 },
+    { url: `${SITE_URL}/australia`, lastModified: new Date("2026-09-18"), changeFrequency: "monthly", priority: 0.85 },
+    { url: `${SITE_URL}/research`, lastModified: new Date("2026-09-18"), changeFrequency: "monthly", priority: 0.6 },
+    { url: `${SITE_URL}/research/website-seo-basics-india-2026`, lastModified: new Date("2026-09-18"), changeFrequency: "yearly", priority: 0.8 },
+    { url: `${SITE_URL}/services/ai-search-visibility`, lastModified: new Date("2026-10-26"), changeFrequency: "monthly", priority: 0.85 },
+    { url: `${SITE_URL}/guides/ai-search-visibility/how-ai-search-chooses-sources`, lastModified: new Date("2026-10-26"), changeFrequency: "yearly", priority: 0.7 },
+    { url: `${SITE_URL}/guides/ai-search-visibility/ai-crawler-access`, lastModified: new Date("2026-10-26"), changeFrequency: "yearly", priority: 0.7 },
+    { url: `${SITE_URL}/guides/ai-search-visibility/measuring-ai-visibility`, lastModified: new Date("2026-10-26"), changeFrequency: "yearly", priority: 0.7 },
+    { url: `${SITE_URL}/tools/marketing-roi-calculator`, lastModified: new Date("2026-09-17"), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/tools/website-cost-calculator`, lastModified: new Date("2026-09-17"), changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/guides`, lastModified: STATIC_DATES.newPages, changeFrequency: "weekly", priority: 0.85 },
     { url: `${SITE_URL}/industries`,    lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/testimonials`,  lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.75 },
@@ -117,7 +141,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // ── Service pages ────────────────────────────────────────────────────────
   const servicePages: MetadataRoute.Sitemap = SERVICE_SLUGS.map((slug) => ({
     url: `${SITE_URL}/services/${slug}`,
-    lastModified: STATIC_DATES.services,
+    lastModified: new Date("2026-11-28"),
     changeFrequency: "monthly" as const,
     priority: 0.85,
   }));
@@ -147,7 +171,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   // ── Programmatic service × city pages ────────────────────────────────────
-  const serviceCityPages: MetadataRoute.Sitemap = getAllProgParams().map(({ service, city }) => ({
+  const serviceCityPages: MetadataRoute.Sitemap = getIndexedProgParams().map(({ service, city }) => ({
     url: `${SITE_URL}/services/${service}/${city}`,
     lastModified: STATIC_DATES.services,
     changeFrequency: "monthly" as const,
@@ -157,16 +181,38 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // ── Blog posts (dynamic, from API) ───────────────────────────────────────
   let blogPages: MetadataRoute.Sitemap = [];
   try {
-    const res = await fetch(`${API_BASE_URL}/api/blogs?limit=200&status=published`, {
-      next: { revalidate: 3600 },
-    });
-    if (res.ok) {
+    type SitemapPost = { slug?: string; canonical_url?: string | null; updated_at?: string; published_at?: string };
+
+    // Every page, not just the first 200: the API caps a page at 200 and this
+    // used to read one page, so post 201 onward would never have been listed.
+    const posts: SitemapPost[] = [];
+    for (let page = 1, last = 1; page <= last && page <= 20; page++) {
+      const res = await fetch(`${API_BASE_URL}/api/blogs?limit=200&status=published&fields=sitemap&page=${page}`, {
+        next: { revalidate: 3600 },
+      });
+      if (!res.ok) break;
       const data = await res.json();
-      const posts = Array.isArray(data) ? data : (data?.data ?? []);
+      posts.push(...(Array.isArray(data) ? data : (data?.data ?? [])));
+      last = Number(data?.last_page ?? 1);
+    }
+
+    {
+      // A post consolidated onto another post carries canonical_url pointing
+      // there. Listing it anyway told Google "index this" while the page said
+      // "index that one instead": 48 of 142 posts sent that contradiction,
+      // which Search Console reports as "Alternate page with proper canonical".
+      const isOwnCanonical = (p: SitemapPost) => {
+        if (!p.canonical_url) return true;
+        const own = `/blog/${p.slug}`;
+        const target = p.canonical_url.replace(/^https?:\/\/(www\.)?techgeekstudio\.com/, "");
+        return target.replace(/\/+$/, "") === own;
+      };
+
       blogPages = posts
         // Exclude category pages, placeholders, and slugs without the 4-char suffix
         .filter((p: { slug?: string }) => !!p.slug && !p.slug.startsWith('category/') && !p.slug.startsWith('_'))
-        .map((post: { slug: string; updated_at?: string; published_at?: string }) => ({
+        .filter(isOwnCanonical)
+        .map((post: SitemapPost) => ({
           url: `${SITE_URL}/blog/${post.slug}`,
           lastModified: post.updated_at
             ? new Date(post.updated_at)

@@ -1,11 +1,15 @@
 "use client";
+import { correctedArticleContent } from "@/lib/editorial-corrections";
+import { contentText, summaryPoints, hasArticleFaq, tocLabel } from "@/lib/content-text";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { marked } from "marked";
 import DOMPurify from "isomorphic-dompurify";
-import { jsonLd } from "@/lib/seo";
 import CtaBanner from "@/components/sections/CtaBanner";
+import CalculatorPromo from "@/components/tools/CalculatorPromo";
+import { SERVICE_CTAS } from "@/lib/cta";
+import { serviceSlugForPost } from "@/lib/topics";
 import { useReadingProgress } from "@/hooks/useScrollAnimation";
 
 // Convert markdown to HTML on the client (mirrors server-side mdToHtml in page.tsx).
@@ -129,9 +133,8 @@ function splitAtMidpoint(html: string): [string, string] {
 }
 
 // Extract TLDR bullet points
-function extractTldr(excerpt: string, tldr?: string[] | null): string[] {
-  if (tldr && tldr.length > 0) return tldr.slice(0, 6);
-  return excerpt.split(/(?<=[.!?])\s+/).filter(s => s.trim().length > 25).slice(0, 5);
+function extractTldr(excerpt: string, tldr: string[] | null | undefined, title: string): string[] {
+  return summaryPoints(excerpt, tldr, title);
 }
 
 function extractFaqsFromSchema(schemaMarkup?: BlogPost["schema_markup"]): { question: string; answer: string }[] {
@@ -218,7 +221,7 @@ function TableOfContents({ toc }: { toc: TocItem[] }) {
                   onClick={e => { e.preventDefault(); document.getElementById(item.id)?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
                 >
                   <span className="toc-num">{i + 1}.</span>
-                  {item.text}
+                  {tocLabel(item.text)}
                 </a>
               </li>
             ))}
@@ -296,10 +299,7 @@ function ToolsSection({ tools }: { tools: { name: string; description: string; u
 function FaqSection({ faqs }: { faqs: { question: string; answer: string }[] }) {
   const [openIdx, setOpenIdx] = useState<number | null>(null);
 
-  // jsonLd, not JSON.stringify: these questions and answers come from the API
-  // (and from the AI content pipeline), so an answer containing "</script>"
-  // would otherwise close the tag and turn the rest into live HTML.
-  const schema = jsonLd({
+  const schema = JSON.stringify({
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: faqs.map(f => ({
@@ -323,17 +323,14 @@ function FaqSection({ faqs }: { faqs: { question: string; answer: string }[] }) 
               className="faq-q"
               onClick={() => setOpenIdx(openIdx === i ? null : i)}
               aria-expanded={openIdx === i}
+              aria-controls={`article-faq-answer-${i}`}
             >
               <span>{faq.question}</span>
               <svg className="faq-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
-            <>
-              {openIdx === i && (
-                <div style={{ overflow: "hidden" }}>
-                  <div className="faq-a">{faq.answer}</div>
-                </div>
-              )}
-            </>
+            <div id={`article-faq-answer-${i}`} hidden={openIdx !== i}>
+              <div className="faq-a">{contentText(faq.answer)}</div>
+            </div>
           </div>
         ))}
       </div>
@@ -384,10 +381,10 @@ function RelatedPosts({ posts, color }: { posts: RelatedPost[]; color: string })
               <div className="related-card-body">
                 {post.category && <span className="related-cat" style={{ color }}>{post.category.name}</span>}
                 <h3 className="related-card-title">{post.title}</h3>
-                <p className="related-card-excerpt">{post.excerpt?.slice(0, 90)}…</p>
+                <p className="related-card-excerpt">{contentText(post.excerpt).slice(0, 90)}…</p>
                 <div className="related-card-meta">
                   <span>📖 {post.reading_time} min read</span>
-                  <span>{new Date(post.published_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</span>
+                  <span>{new Date(post.published_at).toLocaleDateString("en-US", { timeZone: "Asia/Kolkata", month: "short", day: "numeric", year: "numeric" })}</span>
                 </div>
               </div>
             </Link>
@@ -516,6 +513,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
   // Re-derive slug + page URL on the client (covers SPA fallback case)
   useEffect(() => {
     const rs = getRealSlug();
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setRealSlug(rs);
     if (typeof window !== "undefined") setPageUrl(window.location.href);
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -524,6 +522,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
   useEffect(() => {
     // If we already have a valid initial post AND the slug matches the URL, skip fetch
     if (initialPost && (initialPost.id || initialPost.title) && (slug === realSlug)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setLoading(false);
       return;
     }
@@ -532,6 +531,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
       return;
     }
     const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "";
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLoading(true);
     fetch(`${BACKEND}/api/blogs/${realSlug}`)
       .then(r => (r.ok ? r.json() : null))
@@ -540,7 +540,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
         if (p && (p.id || p.title)) {
           // Content comes from API as markdown (or HTML) — convert to HTML for rendering.
           // This matches server-side mdToHtml() in page.tsx for pre-built blogs.
-          setPost({ ...p, content: clientMdToHtml(p.content || "") });
+          setPost({ ...p, content: clientMdToHtml(correctedArticleContent(p.slug, p.content || "")) });
         } else {
           setPost(null);
         }
@@ -590,7 +590,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
   useEffect(() => {
     if (!post) return;
     const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "";
-    fetch(`${BACKEND}/api/blogs?per_page=6&status=published`)
+    fetch(`${BACKEND}/api/blogs?per_page=6&status=published&fields=card`)
       .then(r => r.json())
       .then(data => {
         const all: RelatedPost[] = data?.data || data?.posts || [];
@@ -623,9 +623,13 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
   }
 
   const color = categoryColors[post.category?.name || ""] || "#2563EB";
-  const { processed, toc } = processContent(post.content || `<p>${post.excerpt}</p>`);
+  // Every post links to the service it is about and asks for that service's
+  // next step; before, all posts showed the same generic "Book Free Call".
+  const postServiceSlug = serviceSlugForPost(post.title, post.target_keyword);
+  const postService = postServiceSlug ? SERVICE_CTAS[postServiceSlug] : null;
+  const { processed, toc } = processContent(post.content || `<p>${contentText(post.excerpt)}</p>`);
   const [part1, part2] = splitAtMidpoint(processed);
-  const tldrPoints = extractTldr(post.excerpt, post.tldr);
+  const tldrPoints = extractTldr(post.excerpt, post.tldr, post.title);
   const schemaFaqs = extractFaqsFromSchema(post.schema_markup);
   const faqs =
     (post.faq && post.faq.length > 0)
@@ -659,13 +663,13 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
                 {post.category?.name || "General"}
               </span>
               <span className="blog-meta-item">📖 {post.reading_time} min read</span>
-              {post.word_count && <span className="blog-meta-item">📝 {post.word_count.toLocaleString()} words</span>}
+              {post.word_count && <span className="blog-meta-item">📝 {post.word_count.toLocaleString("en-IN")} words</span>}
               <span className="blog-meta-item">
-                {new Date(post.published_at).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+                {new Date(post.published_at).toLocaleDateString("en-US", { timeZone: "Asia/Kolkata", year: "numeric", month: "long", day: "numeric" })}
               </span>
             </div>
             <h1 className="blog-hero-title">{post.title}</h1>
-            <p className="blog-hero-excerpt">{post.excerpt}</p>
+            <p className="blog-hero-excerpt">{contentText(post.excerpt)}</p>
             {post.author?.name && (
               <div className="blog-author-row">
                 <div className="blog-author-avatar" style={{ background: `${color}20`, color }}>
@@ -711,7 +715,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
               )}
 
               {/* FAQ */}
-              <FaqSection faqs={faqs} />
+              {!hasArticleFaq(processed) && <FaqSection faqs={faqs} />}
 
               {/* Author Bio */}
               {post.author?.name && <AuthorBio name={post.author?.name} color={color} />}
@@ -728,11 +732,25 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
 
               {/* CTA card */}
               <div className="sidebar-card card">
-                <h4>🚀 Ready to Grow?</h4>
-                <p>Book a free strategy session and get a custom growth roadmap for your business.</p>
-                <Link href="/contact" className="btn btn-primary" style={{ width: "100%", textAlign: "center", marginTop: "1rem" }}>
-                  Book Free Call →
-                </Link>
+                {postService && postServiceSlug ? (
+                  <>
+                    <h4>Need help with this?</h4>
+                    <p>
+                      This is the kind of work our <Link href={`/services/${postServiceSlug}/`}>{postService.h1}</Link> team does every week.
+                    </p>
+                    <Link href={postService.href} className="btn btn-primary" style={{ width: "100%", textAlign: "center", marginTop: "1rem" }}>
+                      {postService.label} →
+                    </Link>
+                  </>
+                ) : (
+                  <>
+                    <h4>🚀 Ready to Grow?</h4>
+                    <p>Book a free strategy session and get a custom growth roadmap for your business.</p>
+                    <Link href="/contact" className="btn btn-primary" style={{ width: "100%", textAlign: "center", marginTop: "1rem" }}>
+                      Book Free Call →
+                    </Link>
+                  </>
+                )}
               </div>
 
               {/* Sidebar share */}
@@ -791,7 +809,9 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
       {/* Related Posts */}
       <RelatedPosts posts={relatedPosts} color={color} />
 
-      <CtaBanner />
+      <CalculatorPromo service={postServiceSlug ?? undefined} heading="Plan it with a free calculator" />
+
+      <CtaBanner serviceSlug={postServiceSlug} />
 
       <style>{`
         /* ── Hero ── */
@@ -815,7 +835,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
 
         /* ── Body layout ── */
         .blog-body-section { background: var(--color-bg); padding: 4rem 0; }
-        .blog-body-layout { display: grid; grid-template-columns: 1fr 300px; gap: 4rem; align-items: start; max-width: 1200px; }
+        .blog-body-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 4rem; align-items: start; max-width: 1200px; }
         .blog-article { min-width: 0; }
 
         /* ── Content typography ── */
@@ -864,7 +884,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
 
         /* ── Tools section ── */
         .tools-section { margin: 2.5rem 0; }
-        .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+        .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 1rem; }
         .tool-card { display: flex; align-items: flex-start; gap: .875rem; padding: 1rem 1.25rem; text-decoration: none; transition: border-color .2s, transform .2s; }
         .tool-card:hover { border-color: var(--color-mint); transform: translateY(-2px); }
         .tool-icon { font-size: 1.25rem; flex-shrink: 0; }

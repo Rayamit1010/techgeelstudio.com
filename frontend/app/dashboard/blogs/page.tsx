@@ -69,7 +69,8 @@ export default function BlogManagerPage() {
     if (!confirm("Delete this blog post? This cannot be undone.")) return;
     setDeleting(id);
     try {
-      await fetch(`${BACKEND}/api/dashboard/blogs/${id}`, { method: "DELETE", headers: { Authorization: `Bearer ${token}` } });
+      const res = await fetch(`${BACKEND}/api/dashboard/blogs/${id}`, { method: "DELETE", headers: { Authorization: `Bearer ${token}` } });
+      if (!res.ok) { showToast("Couldn't delete that post", false); return; }
       setBlogs(prev => prev.filter(b => b.id !== id));
     } finally {
       setDeleting(null);
@@ -79,11 +80,13 @@ export default function BlogManagerPage() {
   const handleToggleStatus = async (blog: Blog) => {
     const newStatus = blog.status === "published" ? "draft" : "published";
     try {
-      await fetch(`${BACKEND}/api/dashboard/blogs/${blog.id}`, {
+      const res = await fetch(`${BACKEND}/api/dashboard/blogs/${blog.id}`, {
         method: "PUT",
         headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
         body: JSON.stringify({ status: newStatus }),
       });
+      // The existing catch only fires on a network error; a 4xx sailed past it.
+      if (!res.ok) { showToast("Couldn't change that post's status", false); return; }
       setBlogs(prev => prev.map(b => b.id === blog.id ? { ...b, status: newStatus } : b));
     } catch { showToast("Failed to update status", false); }
   };

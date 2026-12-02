@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import AiSavingsClient from "./AiSavingsClient";
 import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
+import EmbedSnippet from "@/components/tools/EmbedSnippet";
+import CalcExtras from "@/components/tools/CalcExtras";
 
 const SITE = "https://techgeekstudio.com";
 
@@ -40,9 +42,9 @@ const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "How much can AI automation save a business?", "acceptedAnswer": { "@type": "Answer", "text": "Savings depend on how much repetitive, rules-based work your team does. This calculator estimates it as the share of labour cost AI can take over, minus the AI solution's running cost. Support, lead qualification and reporting typically offer the highest returns." } },
+    { "@type": "Question", "name": "How much can AI automation save a business?", "acceptedAnswer": { "@type": "Answer", "text": "Savings depend on how much repetitive, rules-based work your team does. This calculator estimates it as the share of labour cost AI can take over, minus the AI solution's running cost. Support replies, lead qualification and reporting are common places to start." } },
     { "@type": "Question", "name": "Does AI replace employees?", "acceptedAnswer": { "@type": "Answer", "text": "Usually it augments rather than replaces them — it takes over a share of repetitive tasks so your team focuses on higher-value work. That is why this calculator values a percentage of tasks automated, not entire salaries." } },
-    { "@type": "Question", "name": "How is AI automation payback calculated?", "acceptedAnswer": { "@type": "Answer", "text": "Payback period is the one-time build cost divided by the net monthly saving (automatable labour cost minus the AI's monthly running cost). Many focused automations pay back within a few months." } },
+    { "@type": "Question", "name": "How is AI automation payback calculated?", "acceptedAnswer": { "@type": "Answer", "text": "Payback period is the one-time build cost divided by the net monthly saving (automatable labour cost minus the AI's monthly running cost). How quickly depends on the build cost and how much work the automation takes over." } },
     { "@type": "Question", "name": "Is this AI savings calculator free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, it is completely free and runs instantly in your browser with no signup, and your inputs never leave your device." } },
   ],
 };
@@ -58,6 +60,8 @@ export default function AiSavingsPage() {
         { name: "AI Automation Savings Calculator", url: `${SITE}/tools/ai-agent-savings-calculator` },
       ]} />
       <AiSavingsClient />
+      <EmbedSnippet slug="ai-agent-savings-calculator" />
+      <CalcExtras current="/tools/ai-agent-savings-calculator/" faqs={faqSchema.mainEntity} />
     </>
   );
 }

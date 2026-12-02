@@ -1,7 +1,6 @@
 "use client";
 import { useState, useEffect, useRef, lazy, Suspense } from "react";
 import Image from "next/image";
-import DOMPurify from "isomorphic-dompurify";
 import { useAuth } from "@/contexts/AuthContext";
 
 const TipTapEditor = lazy(() => import("@/components/dashboard/TipTapEditor"));
@@ -405,18 +404,9 @@ export default function BlogEditor({ mode, initialData, onSuccess }: BlogEditorP
             <span>·</span>
             <span>{form.status}</span>
           </div>
-          {/*
-            Sanitised for the same reason the published page is
-            (app/blog/[slug]/BlogPostClient.tsx): this content can come from the
-            AI generator as well as from the editor, and the preview is the one
-            place an author looks to decide it is safe to publish. A preview
-            that renders more than the live page would is the wrong way round.
-          */}
           <div
             className="blog-post-content be-preview-content"
-            dangerouslySetInnerHTML={{
-              __html: DOMPurify.sanitize(form.content || "<p><em>No content yet…</em></p>"),
-            }}
+            dangerouslySetInnerHTML={{ __html: form.content || "<p><em>No content yet…</em></p>" }}
           />
         </div>
       )}

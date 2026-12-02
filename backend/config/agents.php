@@ -98,7 +98,7 @@ return [
         'devops' => [
             'label'   => 'DevOps',
             'manager' => null,
-            'agents'  => ['devops_monitor', 'integration_health'],
+            'agents'  => ['devops_monitor', 'integration_health', 'email_accounts'],
         ],
     ],
 
@@ -112,7 +112,7 @@ return [
     'permissions' => [
         'technical_seo'           => ['http.read', 'db.read', 'alerts.write'],
         'on_page_seo_fix'         => ['db.read', 'db.write.content', 'ai.generate'],
-        'seo_content_gap'         => ['db.read', 'ai.generate', 'mail.admin'],
+        'seo_content_gap'         => ['db.read', 'http.read', 'ai.generate', 'mail.admin', 'db.write.content'],
         'image_seo'               => ['db.read', 'db.write.content', 'ai.generate'],
         'blog_quality'            => ['db.read', 'ai.generate'],
         'content_scheduler'       => ['db.read', 'db.write.content'],
@@ -144,7 +144,7 @@ return [
         'ad_copy_generator'       => ['db.read', 'ai.generate', 'mail.admin'],
         // The COO reassigns and escalates work; it never sends anything
         // outward and never generates content, so it needs neither.
-        'operations_manager'      => ['db.read', 'db.write.tasks'],
+        'operations_manager'      => ['db.read', 'db.write.tasks', 'agents.pause'],
         // Managers observe their department and escalate. None is granted a
         // write beyond the task queue, or any outbound channel.
         'seo_manager'             => ['db.read', 'http.read', 'alerts.write'],
@@ -159,7 +159,7 @@ return [
         // Both inspect and report. Neither is granted any write: an agent
         // that can silently change production security settings or restart
         // services is a bigger risk than what it would find.
-        'security_audit'          => ['http.read', 'db.read', 'alerts.write'],
+        'security_audit'          => ['http.read', 'db.read', 'alerts.write', 'fs.tighten_secret_modes'],
         // Reads Search Console and writes only its own baseline memory.
         'search_console'          => ['http.read', 'db.read', 'alerts.write'],
         // Fetches public pages to qualify and verify links, and writes only its
@@ -170,6 +170,10 @@ return [
         // Reports which integrations are reachable. Reads config presence
         // and recorded outcomes; never a credential value.
         'integration_health'      => ['db.read', 'http.read', 'alerts.write'],
+        // Email operations are exposed through the admin-authenticated outbox:
+        // drafts can be created/edited, sends require human review, and delete
+        // is a reversible discard. No raw mailbox credentials are exposed.
+        'email_accounts'          => ['db.read', 'alerts.write', 'mail.draft', 'mail.edit', 'mail.send', 'mail.delete'],
     ],
 
     /*
@@ -177,6 +181,9 @@ return [
     | publicly, or spends money is B or C — never A.
     */
     'autonomy' => [
+        // Outbound email remains human-gated: the agent prepares the action,
+        // while the owner reviews, edits, sends, or discards it in the panel.
+        'email_accounts'          => 'B',
         'lead_nurture'            => 'B',
         'follow_up_sequencer'     => 'B',
         'stale_lead_reactivation' => 'B',
@@ -186,6 +193,16 @@ return [
         'subscriber_reengagement' => 'B',
         'social_auto_publish'     => 'B',
         'onboarding'              => 'B',
+        // Added 2026-09-14. All three write to clients or leads and were level
+        // A, so nothing held their mail: client_health emails an AI-written
+        // "re-engagement" message to any client it scores at-risk
+        // (auto_reengage defaults on), renewal_intelligence emails clients
+        // ahead of renewal, and proposal_generator mails a proposal the moment
+        // its auto_send is switched on. Each was dormant only because there
+        // are no invoices or qualified leads yet.
+        'client_health'           => 'B',
+        'renewal_intelligence'    => 'B',
+        'proposal_generator'      => 'B',
     ],
 
     /*
@@ -258,6 +275,39 @@ return [
         'CLIENT_COMPLAINT' => [
             ['department' => 'customer_success', 'agent' => null, 'priority' => 1, 'risk' => 'high',
              'approval'   => true, 'objective' => 'ESCALATE: client complaint needs a human reply'],
+        ],
+
+        // 'coalesce' routes wake an agent's sweep, which covers every event
+        // at once, so repeats fold into one queued task. Routes without it get
+        // a task per distinct payload (see EventBus::dispatchPending).
+        'BLOG_PUBLISHED' => [
+            ['department' => 'seo', 'agent' => 'on_page_seo_fix', 'priority' => 3,
+             'objective'  => 'Check and fix on-page SEO on the newly published post'],
+            // Auto-published posts skip the review gate entirely, so score them
+            // on the way out. Heuristic scoring - no AI call.
+            ['department' => 'content', 'agent' => 'blog_quality', 'priority' => 5,
+             'objective'  => 'Score the quality of the newly published post'],
+            ['department' => 'seo', 'agent' => 'image_seo', 'priority' => 4, 'coalesce' => true,
+             'objective'  => 'Write alt text for newly published images'],
+            ['department' => 'social', 'agent' => 'social_auto_publish', 'priority' => 4, 'coalesce' => true,
+             'objective'  => 'Draft social copy for newly published posts'],
+            ['department' => 'social', 'agent' => 'social_scheduler', 'priority' => 5, 'coalesce' => true,
+             'objective'  => 'Schedule social posts for new drafts'],
+        ],
+
+        'LEAD_QUALIFIED' => [
+            ['department' => 'sales', 'agent' => 'proposal_generator', 'priority' => 2, 'coalesce' => true,
+             'objective'  => 'Draft proposals for newly qualified leads'],
+        ],
+
+        'INVOICE_PAID' => [
+            ['department' => 'customer_success', 'agent' => 'onboarding', 'priority' => 2, 'coalesce' => true,
+             'objective'  => 'Start onboarding for newly paid clients'],
+        ],
+
+        'KEYWORD_POOL_LOW' => [
+            ['department' => 'seo', 'agent' => 'seo_content_gap', 'priority' => 2, 'coalesce' => true,
+             'objective'  => 'Refill the keyword pool with distinct, real search queries'],
         ],
 
         'CONTENT_READY' => [

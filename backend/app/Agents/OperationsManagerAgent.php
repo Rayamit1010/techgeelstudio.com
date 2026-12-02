@@ -29,6 +29,18 @@ class OperationsManagerAgent extends BaseAgent
 {
     protected function key(): string { return 'operations_manager'; }
 
+    /** Consecutive failed runs after which an agent is paused. */
+    private const PAUSE_AFTER_FAILURES = 6;
+
+    /**
+     * Never paused automatically. Silencing a monitor because it keeps failing
+     * removes the thing that would tell anyone something is wrong.
+     */
+    private const NEVER_PAUSE = [
+        'operations_manager', 'security_audit', 'devops_monitor', 'integration_health',
+        'qa_manager', 'development_manager',
+    ];
+
     /** A task RUNNING longer than this had its process die under it. */
     private const STUCK_AFTER_MINUTES = 30;
 
@@ -40,17 +52,41 @@ class OperationsManagerAgent extends BaseAgent
         $assigned  = $this->assignUnassigned();
         $recovered = $this->recoverStuck($engine);
         $breached  = $this->escalateOverdue($engine);
+        $paused    = $this->pauseChronicFailures();
 
         $depth = AgentTask::whereNotIn('status', AgentTask::TERMINAL)->count();
         $oldest = AgentTask::whereNotIn('status', AgentTask::TERMINAL)
             ->orderBy('created_at')->value('created_at');
 
         // A backlog that is merely large is not necessarily a problem; one that
-        // is old is, because it means nothing is draining it.
-        if ($oldest && $oldest->diffInHours(now()) > 24) {
+        // is old is. But "old" has two causes that need opposite responses, and
+        // conflating them produced 1,683 identical warnings about a queue that
+        // was not stalled at all — it was waiting for a person, correctly.
+        //
+        // Tasks marked approval_required are assigned to a human by design (no
+        // agent may reconnect OAuth or touch production infrastructure). Those
+        // are BLOCKED, not undrained, and the action is to answer them.
+        $awaitingApproval = AgentTask::whereNotIn('status', AgentTask::TERMINAL)
+            ->where('approval_required', true)->count();
+        $unblocked = $depth - $awaitingApproval;
+
+        $oldestUnblocked = AgentTask::whereNotIn('status', AgentTask::TERMINAL)
+            ->where('approval_required', false)
+            ->orderBy('created_at')->value('created_at');
+
+        if ($oldestUnblocked && $oldestUnblocked->diffInHours(now()) > 24) {
             $this->warning(sprintf(
-                'Oldest open task is %d hours old — the queue is not draining.',
-                (int) $oldest->diffInHours(now()),
+                'Oldest unblocked task is %d hours old — %d task(s) nothing is claiming.',
+                (int) $oldestUnblocked->diffInHours(now()),
+                $unblocked,
+            ));
+        }
+
+        if ($awaitingApproval > 0) {
+            $this->info(sprintf(
+                '%d task(s) awaiting human approval (oldest %dh) — blocked by design, not stalled.',
+                $awaitingApproval,
+                $oldest ? (int) $oldest->diffInHours(now()) : 0,
             ));
         }
 
@@ -60,6 +96,7 @@ class OperationsManagerAgent extends BaseAgent
             $assigned  ? "{$assigned} assigned"       : null,
             $recovered ? "{$recovered} recovered"     : null,
             $breached  ? "{$breached} escalated"      : null,
+            $paused    ? "{$paused} agent(s) paused"  : null,
             $moved['requeued']  ? "{$moved['requeued']} re-queued"  : null,
             $moved['unblocked'] ? "{$moved['unblocked']} unblocked" : null,
         ]);
@@ -73,6 +110,60 @@ class OperationsManagerAgent extends BaseAgent
                 'open_tasks' => $depth,
             ],
         );
+    }
+
+    /**
+     * Stop an agent that fails every run, and tell a person.
+     *
+     * An agent failing run after run on a 30-minute schedule keeps spending AI
+     * calls, keeps writing error rows that bury everything else, and - for the
+     * outbound agents - keeps retrying mail. Six consecutive failures is well
+     * past a transient fault. Pausing is reversible from the dashboard and is
+     * always escalated, so it can never be a silent fix.
+     */
+    private function pauseChronicFailures(): int
+    {
+        if (! $this->can('agents.pause')) {
+            return 0;
+        }
+
+        $paused = 0;
+
+        $chronic = AgentRun::where('enabled', true)
+            ->where('fail_streak', '>=', self::PAUSE_AFTER_FAILURES)
+            ->whereNotIn('agent_key', self::NEVER_PAUSE)
+            ->get();
+
+        foreach ($chronic as $agent) {
+            $config = $agent->config ?? [];
+            $config['paused'] = [
+                'by'             => $this->key(),
+                'at'             => now()->toDateTimeString(),
+                'after_failures' => (int) $agent->fail_streak,
+                'last_error'     => mb_substr((string) $agent->last_summary, 0, 300),
+            ];
+
+            // Reset the streak so a re-enabled agent gets a fresh set of tries
+            // instead of being paused again by its very next failure.
+            $agent->update(['enabled' => false, 'fail_streak' => 0, 'config' => $config]);
+
+            $this->warning(sprintf(
+                'Paused %s after %d consecutive failed runs: %s',
+                $agent->agent_key, $config['paused']['after_failures'], $config['paused']['last_error'],
+            ));
+
+            \App\Services\EventBus::emit('AGENT_FAILING', [
+                'agent'      => $agent->agent_key,
+                'paused'     => true,
+                'streak'     => $config['paused']['after_failures'],
+                'last_error' => $config['paused']['last_error'],
+                'resume'     => 'Fix the cause, then re-enable the agent in the dashboard.',
+            ], null, 'critical', $this->key());
+
+            $paused++;
+        }
+
+        return $paused;
     }
 
     /**

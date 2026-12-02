@@ -23,6 +23,7 @@ const navItems = [
       { href: "/dashboard/testimonials", label: "Testimonials", exact: false, icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> },
       { href: "/dashboard/pages", label: "Page Content", exact: false, icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> },
       { href: "/dashboard/ai-studio", label: "AI Studio", exact: false, icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg> },
+      { href: "/dashboard/creative", label: "Creative Studio", exact: false, icon: <span aria-hidden="true">✦</span> },
       { href: "/dashboard/calendar", label: "Content Calendar", exact: false, icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> },
     ],
   },
@@ -31,6 +32,8 @@ const navItems = [
     items: [
       { href: "/dashboard/leads", label: "Leads & CRM", exact: false, icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> },
       { href: "/dashboard/email", label: "Email Campaigns", exact: false, icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> },
+      { href: "/dashboard/mailbox", label: "Unified Mailbox", exact: false, icon: <span aria-hidden="true">▣</span> },
+      { href: "/dashboard/mailbox/rules", label: "Mailbox Rules", exact: false, icon: <span aria-hidden="true">⚙</span> },
       { href: "/dashboard/subscribers", label: "Subscribers", exact: false, icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 6l-6 4-3-2"/></svg> },
       { href: "/dashboard/clients", label: "Client Portal", exact: false, icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="10" r="2.5"/><path d="M8 17a4 4 0 0 1 8 0"/></svg> },
       { href: "/dashboard/chatbot", label: "Chatbot Inbox", exact: false, icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> },
@@ -47,6 +50,8 @@ const navItems = [
     items: [
       { href: "/dashboard/tasks", label: "Tasks & Projects", exact: false, icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> },
       { href: "/dashboard/agents", label: "AI Agents", exact: false, icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="12" y1="16" x2="12" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg> },
+      { href: "/dashboard/email-accounts", label: "Email Accounts Agent", exact: false, icon: <span aria-hidden="true">✉</span> },
+      { href: "/dashboard/automation", label: "Control Panel", exact: false, icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><circle cx="12" cy="12" r="3"/></svg> },
     ],
   },
   {
@@ -67,11 +72,14 @@ const PAGE_TITLES: Record<string, string> = {
   "/dashboard/testimonials": "Testimonials",
   "/dashboard/pages": "Page Content",
   "/dashboard/ai-studio": "AI Studio",
+  "/dashboard/creative": "Creative Studio",
   "/dashboard/analytics": "Analytics",
   "/dashboard/traffic": "Traffic",
   "/dashboard/gsc": "Search Console",
   "/dashboard/leads": "Leads & CRM",
   "/dashboard/email": "Email Campaigns",
+  "/dashboard/mailbox": "Unified Mailbox",
+  "/dashboard/mailbox/rules": "Mailbox Rules",
   "/dashboard/subscribers": "Newsletter Subscribers",
   "/dashboard/clients": "Client Portal Accounts",
   "/dashboard/chatbot": "Chatbot Inbox",
@@ -85,6 +93,8 @@ const PAGE_TITLES: Record<string, string> = {
   "/dashboard/tasks": "Tasks & Projects",
   "/dashboard/api-keys": "API Keys",
   "/dashboard/agents": "AI Agents",
+  "/dashboard/email-accounts": "Email Accounts Agent",
+  "/dashboard/automation": "Automation Control Panel",
   "/dashboard/audit-logs": "Audit Log",
   "/dashboard/settings": "Settings",
 };
@@ -94,6 +104,7 @@ const MOBILE_NAV = [
   { href: "/dashboard/leads", label: "Leads", exact: false, icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg> },
   { href: "/dashboard/blogs/new", label: "New Post", exact: true, icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg> },
   { href: "/dashboard/ai-studio", label: "AI Studio", exact: false, icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg> },
+  { href: "/dashboard/creative", label: "Creative Studio", exact: false, icon: <span aria-hidden="true">✦</span> },
   { href: "/dashboard/settings", label: "Settings", exact: false, icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> },
 ];
 
@@ -120,16 +131,26 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     localStorage.setItem("dash-theme", theme);
   }, [theme]);
 
-  // The client-side half of the dashboard guard, and the only half that runs in
-  // production — a static export has no middleware. `isAuthenticated` is set
-  // only after /api/auth/me validates the token against the server, so this is
-  // not a cookie-presence check. It is also not the security boundary: every
-  // dashboard route is behind auth:sanctum + EnsureAdmin (backend/routes/api.php),
-  // which is what actually stops an unauthenticated caller. This just keeps a
-  // logged-out visitor from staring at an empty shell.
   useEffect(() => {
-    if (!loading && !isAuthenticated) router.push("/login");
-  }, [loading, isAuthenticated, router]);
+    if (loading || isAuthenticated) return;
+
+    // Hard navigation, not router.push().
+    //
+    // This is a static export (output: "export"), and a client-side RSC
+    // navigation from /dashboard/* to /login fails its payload fetch every
+    // time with "Module N was instantiated because it was required from
+    // module M, but the module factory is not available" — the page bundles
+    // are generated separately and their module graphs do not line up. Next
+    // then falls back to a full browser navigation anyway, so the redirect
+    // has always worked; it just did a doomed RSC fetch and logged an error
+    // on every unauthenticated dashboard visit first.
+    //
+    // Going straight to a hard navigation skips the failed round-trip. A
+    // logged-out redirect wants a clean document load regardless: it drops any
+    // stale client state from the session that just expired. replace() keeps
+    // /dashboard out of history so Back does not bounce off the guard.
+    window.location.replace("/login/");
+  }, [loading, isAuthenticated]);
 
   useEffect(() => {
     const saved = localStorage.getItem("dash-sidebar-collapsed");
@@ -615,7 +636,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         .dash-site-link:hover { border-color: var(--color-mint); color: var(--color-mint); }
 
         /* ─── Content ─── */
-        .dash-content { flex: 1; padding: 2rem; overflow-x: hidden; }
+        .dash-content { flex: 1; width: 100%; min-width: 0; box-sizing: border-box; padding: 2rem; overflow-x: hidden; }
+        .dash-content img, .dash-content video, .dash-content canvas { max-width: 100%; height: auto; }
+        .dash-content table { max-width: 100%; }
 
         /* ─── Mobile overlay ─── */
         .dash-overlay { display: none; }
@@ -634,7 +657,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         /* ─── Responsive ─── */
         @media (max-width: 960px) {
           .dash-sidebar {
-            position: fixed; left: -280px; top: 0; height: 100%;
+            position: fixed; left: -280px; top: 0; height: 100dvh;
             transition: left 0.3s cubic-bezier(.4,0,.2,1); width: 260px !important; min-width: 260px !important;
           }
           .dash-sidebar.open { left: 0; }
@@ -653,13 +676,24 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           .dash-topbar { padding: 0 1rem; }
           .bc-link { display: none; }
           .bc-sep { display: none; }
+          .dash-content { padding: 1rem 0.75rem 5.5rem; }
+          .dash-topbar__right { gap: 0.35rem; }
+          .dash-site-link { padding: 0.35rem 0.5rem; }
+          .notifs-dropdown { position: fixed; top: 64px; left: 0.75rem; right: 0.75rem; width: auto; }
+        }
+
+        @media (max-width: 420px) {
+          .dash-topbar { padding: 0 0.7rem; gap: 0.5rem; }
+          .dash-topbar__left { gap: 0.45rem; }
+          .dash-topbar__right .dash-site-link { display: none; }
+          .bc-current { max-width: 42vw; }
         }
 
         /* ─── Bottom Nav ─── */
         .dash-bottom-nav {
           position: fixed; bottom: 0; left: 0; right: 0;
           background: var(--color-bg-card); border-top: 1px solid var(--color-border);
-          padding: 0.5rem 0; z-index: 50;
+          padding: 0.5rem 0 calc(0.5rem + env(safe-area-inset-bottom, 0px)); z-index: 50;
           align-items: center; justify-content: space-around;
           backdrop-filter: blur(12px);
         }
@@ -668,12 +702,13 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           padding: 0.35rem 0.75rem; border-radius: var(--radius-md);
           color: var(--color-text-muted); text-decoration: none;
           font-size: 0.6rem; font-weight: 500; transition: all 0.15s;
-          min-width: 52px;
+          min-width: 0;
+          flex: 1;
         }
         .bnav-item.active { color: var(--color-mint); }
         .bnav-item.bnav-fab {
           background: var(--color-mint); color: #000 !important;
-          border-radius: 50%; width: 48px; height: 48px; margin-top: -12px;
+          border-radius: 50%; width: 48px; height: 48px; flex: 0 0 48px; margin-top: -12px;
           padding: 0; justify-content: center; box-shadow: 0 4px 16px rgba(37,99,235,0.4);
         }
         .bnav-item.bnav-fab span { display: none; }

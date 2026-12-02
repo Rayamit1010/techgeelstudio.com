@@ -2,27 +2,30 @@
 import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
+import { getAttribution } from "@/lib/attribution";
+import { trackLeadFormSubmit } from "@/lib/analytics";
+import { LEAD_SERVICES } from "@/lib/cta";
 
 const STORAGE_KEY = "tgs_exit_popup_dismissed";
 const COOLDOWN_DAYS = 7;
-const AUTO_SHOW_DELAY = 5000;
+/**
+ * When the popup may open by itself.
+ *
+ * It used to open 5 seconds after landing, on every page, for every new
+ * visitor, covering the page before anyone had read a word - and on mobile a
+ * full-screen interstitial is what Google's intrusive-interstitial guidance
+ * penalises. Now: desktop only, on genuine exit intent (pointer leaves toward
+ * the tab bar) after MIN_DWELL_MS, or after reading SCROLL_TRIGGER of the page.
+ * Mobile never auto-opens; buttons can still open it via "open-audit-popup".
+ */
+const MIN_DWELL_MS = 15000;
+const SCROLL_TRIGGER = 0.6;
+/** Pages that already are a form: never interrupt them. */
+const NO_AUTO_OPEN = ["/contact", "/free-audit", "/free-website-audit", "/free-seo-checklist", "/free-ppc-budget-template", "/free-google-ads-audit", "/free-local-seo-audit", "/checkout", "/portal"];
 
-const SERVICES = [
-  "SEO & Search Marketing",
-  "PPC & Google Ads",
-  "Social Media Marketing",
-  "Web Design & Development",
-  "Content Marketing",
-  "Graphic Design",
-  "Shopify Development",
-  "App Development",
-  "CRM Solutions",
-  "CMS Development",
-  "UI/UX Design",
-  "Other / Not Sure",
-];
+const SERVICES = LEAD_SERVICES;
 
-const HIDDEN_ON = ["/dashboard", "/login", "/forgot-password", "/reset-password"];
+const HIDDEN_ON = ["/dashboard", "/portal", "/embed", "/login", "/forgot-password", "/reset-password"];
 
 export default function ExitIntentPopup() {
   const pathname = usePathname();
@@ -60,20 +63,42 @@ export default function ExitIntentPopup() {
     };
     window.addEventListener("open-audit-popup", handleOpenEvent);
 
-    const autoTimer = setTimeout(() => {
+    const recentlyDismissed = () => {
       try {
         const stored = localStorage.getItem(STORAGE_KEY);
-        if (stored) {
-          const daysSince = (Date.now() - parseInt(stored, 10)) / (1000 * 60 * 60 * 24);
-          if (daysSince < COOLDOWN_DAYS) return;
-        }
-      } catch {}
+        return !!stored && (Date.now() - parseInt(stored, 10)) / (1000 * 60 * 60 * 24) < COOLDOWN_DAYS;
+      } catch {
+        return false;
+      }
+    };
+    const path = window.location.pathname;
+    const canAutoOpen = window.matchMedia("(hover: hover) and (pointer: fine)").matches
+      && !NO_AUTO_OPEN.some((p) => path === p || path.startsWith(p + "/"))
+      && !recentlyDismissed();
+
+    const landedAt = Date.now();
+    let opened = false;
+    const open = () => {
+      if (opened || !canAutoOpen || recentlyDismissed()) return;
+      opened = true;
       setStep("form");
       setShow(true);
-    }, AUTO_SHOW_DELAY);
+    };
+    const onLeave = (e: MouseEvent) => {
+      if (e.clientY <= 0 && !e.relatedTarget && Date.now() - landedAt >= MIN_DWELL_MS) open();
+    };
+    const onScroll = () => {
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      if (total > 0 && window.scrollY / total >= SCROLL_TRIGGER) open();
+    };
+    if (canAutoOpen) {
+      document.addEventListener("mouseout", onLeave);
+      window.addEventListener("scroll", onScroll, { passive: true });
+    }
 
     return () => {
-      clearTimeout(autoTimer);
+      document.removeEventListener("mouseout", onLeave);
+      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("open-audit-popup", handleOpenEvent);
     };
   }, []);
@@ -112,6 +137,7 @@ export default function ExitIntentPopup() {
           source_type: "exit_intent_popup",
           service_interest: service,
           message: `Exit intent popup — interested in: ${service}`,
+          ...getAttribution(),
         }),
       });
       if (!res.ok) throw new Error(`lead submit failed: ${res.status}`);
@@ -123,6 +149,8 @@ export default function ExitIntentPopup() {
       setLoading(false);
       return;
     }
+    // This form never reported a conversion, so its leads were invisible in GA4.
+    trackLeadFormSubmit("exit_intent_popup", service, undefined, "audit_request");
     setStep("success");
     setLoading(false);
     // Only suppress the popup once the lead is actually recorded.
@@ -171,13 +199,13 @@ export default function ExitIntentPopup() {
           style={{
             pointerEvents: "auto",
             width: "min(500px, 100%)",
-            maxHeight: "90vh",
+            maxHeight: "calc(100dvh - 32px)",
             overflow: "hidden",
             overflowY: "auto",
             background: "#FFFFFF",
             border: "1px solid rgba(37, 99, 235, 0.22)",
             borderRadius: "20px",
-            padding: "2.25rem 2rem",
+            padding: "clamp(1.25rem, 5vw, 2.25rem) clamp(1rem, 5vw, 2rem)",
             boxShadow: "0 32px 64px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(37, 99, 235, 0.06)",
             scrollbarWidth: "thin",
             scrollbarColor: "rgba(37,99,235,0.2) transparent",
@@ -191,8 +219,8 @@ export default function ExitIntentPopup() {
               position: "absolute",
               top: "1rem",
               right: "1rem",
-              width: "30px",
-              height: "30px",
+              width: "44px",
+              height: "44px",
               borderRadius: "8px",
               background: "rgba(15, 23, 42, 0.06)",
               border: "none",
@@ -279,7 +307,7 @@ export default function ExitIntentPopup() {
               </h2>
 
               <p style={{ fontSize: "0.875rem", lineHeight: 1.6, color: "rgba(15, 23, 42, 0.6)", margin: "0 0 1.1rem" }}>
-                Tell us what you need — our experts will reach out within <strong>2 hours</strong> with
+                Tell us what you need — our experts will reach out within <strong>one business day</strong> with
                 a personalised strategy, completely free.
               </p>
 
@@ -287,7 +315,7 @@ export default function ExitIntentPopup() {
                 {[
                   "Dedicated expert matched to your service",
                   "Custom strategy tailored to your business goals",
-                  "Response within 2 hours — no spam, ever",
+                  "Response within one business day — no spam, ever",
                 ].map((item) => (
                   <li key={item} style={{ display: "flex", alignItems: "flex-start", gap: "0.5rem", fontSize: "0.815rem", color: "rgba(15, 23, 42, 0.72)", lineHeight: 1.45 }}>
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0, marginTop: "1px" }}>
@@ -505,7 +533,7 @@ export default function ExitIntentPopup() {
               </form>
 
               <p style={{ textAlign: "center", fontSize: "0.7rem", color: "rgba(15, 23, 42, 0.3)", margin: "0.6rem 0 0" }}>
-                🔒 No spam. We respond within 2 business hours.
+                🔒 No spam. We respond within one business day.
               </p>
             </>
           ) : (
@@ -518,7 +546,7 @@ export default function ExitIntentPopup() {
               </div>
               <h3 style={{ fontSize: "1.5rem", fontWeight: 800, color: "#0F172A", margin: 0 }}>Request Received! 🎉</h3>
               <p style={{ fontSize: "0.875rem", color: "rgba(15, 23, 42, 0.62)", lineHeight: 1.6, margin: 0 }}>
-                Our expert will reach out to you within <strong>2 hours</strong> with
+                Our expert will reach out to you within <strong>one business day</strong> with
                 a personalised strategy for your business. Check your inbox!
               </p>
               <button

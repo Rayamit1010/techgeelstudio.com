@@ -23,9 +23,12 @@ class LeadNurtureAgent extends BaseAgent
         $minHours = (int) $this->cfg('delay_hours_min', 2);
         $maxHours = (int) $this->cfg('delay_hours_max', 12);
         $maxRun   = (int) $this->cfg('max_per_run', 20);
+        if ($maxRun <= 0) {
+            return AgentResult::skipped('nurture batch limit is disabled');
+        }
 
         // Find leads in the nurture window that haven't been contacted yet
-        $leads = Lead::where('status', 'new')
+        $leads = \App\Support\LeadContactDelivery::available(Lead::prospects(), 'auto-nurtured')->where('status', 'new')
             ->whereBetween('created_at', [
                 now()->subHours($maxHours),
                 now()->subHours($minHours),
@@ -35,18 +38,13 @@ class LeadNurtureAgent extends BaseAgent
                 // auto-nurture nor a lead-magnet welcome (those are already handled).
                 $q->whereNull('notes')
                   ->orWhere(function ($q2) {
-                      // '%[auto-nurtured]%' never matched: the marker written
-                      // below is '[auto-nurtured:<timestamp>]', so the closing
-                      // bracket belongs after the timestamp, not before it. Only
-                      // the status flip to 'contacted' was holding the line — a
-                      // lead reopened to 'new' by a human was nurtured again.
-                      // Every other agent writes this pattern open-ended.
                       $q2->where('notes', 'not like', '%[auto-nurtured%')
                          ->where('notes', 'not like', '%[lead-magnet-welcome%');
                   });
             })
             ->whereNotNull('email')
             ->whereNull('unsubscribed_at')   // never contact opted-out leads
+            ->orderBy('id')
             ->limit($maxRun)
             ->get();
 
@@ -55,18 +53,23 @@ class LeadNurtureAgent extends BaseAgent
         }
 
         $ai   = app(AiProviderService::class);
-        $sent = $failed = 0;
+        $sent = $held = $failed = 0;
 
         foreach ($leads as $lead) {
             try {
+                if (\App\Support\LeadContactDelivery::blocked($lead, 'auto-nurtured')) {
+                    $held++;
+                    continue;
+                }
                 $emailHtml = $this->generateNurtureEmail($ai, $lead);
-                $this->sendEmail($lead, $emailHtml);
+                if (! $this->sendEmail($lead, $emailHtml)) {
+                    $held++;
+                    $this->info('Nurture not submitted; awaiting approval', ['lead_id' => $lead->id]);
+                    continue;
+                }
 
                 // Mark as nurtured — append tag to notes
-                $lead->update([
-                    'notes'  => trim(($lead->notes ?? '') . ' [auto-nurtured:' . now()->toDateTimeString() . ']'),
-                    'status' => 'contacted',
-                ]);
+                \App\Support\LeadContactDelivery::submitted($lead, 'auto-nurtured');
 
                 $this->info("Nurture email sent", ['lead_id' => $lead->id, 'email' => $lead->email]);
                 $sent++;
@@ -77,9 +80,9 @@ class LeadNurtureAgent extends BaseAgent
             }
         }
 
-        $summary = "Sent {$sent} nurture email(s)" . ($failed ? ", {$failed} failed" : '');
-        return $sent > 0
-            ? AgentResult::success($summary, ['sent' => $sent, 'failed' => $failed])
+        $summary = "Nurture — submitted:{$sent} awaiting approval:{$held} failed:{$failed}";
+        return ($sent + $held) > 0
+            ? AgentResult::success($summary, compact('sent', 'held', 'failed'))
             : AgentResult::failure($summary, ['failed' => $failed]);
     }
 
@@ -105,7 +108,8 @@ Instructions:
 - End with a soft CTA to book a 15-min discovery call
 - Output ONLY the email body HTML (no subject, no headers), use <p> tags
 
-Agency: TechGeekStudio — AI-powered digital marketing, 500+ clients, India
+Agency: TechGeekStudio — AI-powered digital marketing, Delhi, India
+Verified scale (do NOT inflate): 20+ projects delivered across 16 cities, 12+ industries
 WhatsApp: +91 93542 23369
 Booking link: https://techgeekstudio.com/contact
 PROMPT;
@@ -144,13 +148,14 @@ PROMPT;
 HTML;
     }
 
-    private function sendEmail(Lead $lead, string $html): void
+    private function sendEmail(Lead $lead, string $html): bool
     {
-        Mail::html($html, function ($mail) use ($lead) {
+        return Mail::html($html, function ($mail) use ($lead) {
+            \App\Support\LeadContactDelivery::headers($mail, $lead, 'auto-nurtured');
             $service = $lead->service_interest ?? 'your enquiry';
             $mail->to($lead->email, $lead->name)
                  ->subject("Following up on your {$service} enquiry — TechGeekStudio")
                  ->from(config('mail.from.address', 'hello@techgeekstudio.com'), 'TechGeekStudio');
-        });
+        }) !== null;
     }
 }

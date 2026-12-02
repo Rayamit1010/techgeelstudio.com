@@ -86,7 +86,10 @@ class BlogQualityAgent extends BaseAgent
         $autoFix       = (bool) $this->cfg('auto_fix', true);
         $maxPerRun     = (int)  $this->cfg('max_per_run', 10);
 
-        $blogs = Blog::where('status', 'review')
+        // 'ai_review', not 'review'. The blogs.status enum has no 'review'
+        // value, so this sweep matched nothing from the day it was written and
+        // the quality gate never ran on a single post.
+        $blogs = Blog::where('status', 'ai_review')
             ->where(function ($q) {
                 $q->whereNull('schema_markup')
                   ->orWhereRaw("JSON_EXTRACT(schema_markup, '$.quality_score') IS NULL");
@@ -129,7 +132,7 @@ class BlogQualityAgent extends BaseAgent
                     // is better, and only on a pass — so passing quality made a
                     // post look machine-written. quality_score already lives in
                     // schema_markup above.
-                    // Keep status as 'review' — human still publishes
+                    // Keep status as 'ai_review' — human still publishes
                     $passed++;
                     $this->info("Blog passed quality gate (score:{$score})", ['blog_id' => $blog->id, 'title' => $blog->title]);
                 } else {

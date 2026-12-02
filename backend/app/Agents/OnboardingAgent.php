@@ -35,6 +35,17 @@ class OnboardingAgent extends BaseAgent
 
     protected function key(): string { return 'onboarding'; }
 
+    /**
+     * Woken by events rather than polling for them.
+     *
+     * The event only says "there may be work"; run() decides what the work
+     * is, exactly as the scheduled sweep does. See BaseAgent::wakesOnEvents().
+     */
+    protected function wakesOnEvents(): bool
+    {
+        return true;
+    }
+
     protected function run(): AgentResult
     {
         $useWhatsApp = (bool) $this->cfg('use_whatsapp', true);

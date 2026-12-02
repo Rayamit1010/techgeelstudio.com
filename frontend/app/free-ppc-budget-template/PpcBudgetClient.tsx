@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { getAttribution } from "@/lib/attribution";
 import Link from "next/link";
 import { trackLeadFormSubmit } from "@/lib/analytics";
+import TurnstileWidget from "@/components/common/TurnstileWidget";
 
 const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "";
 
@@ -27,6 +29,7 @@ const SPLITS: Record<Goal, { name: string; pct: number; color: string }[]> = {
 const inr = (n: number) => "₹" + Math.round(n).toLocaleString("en-IN");
 
 export default function PpcBudgetClient() {
+  const [turnstileToken, setTurnstileToken] = useState("");
   const [budget, setBudget] = useState("60000");
   const [cpc, setCpc] = useState("25");
   const [convRate, setConvRate] = useState("3");
@@ -83,23 +86,39 @@ export default function PpcBudgetClient() {
     setStatus("loading");
     setError("");
     try {
-      await fetch(`${BACKEND}/api/leads`, {
+      const res = await fetch(`${BACKEND}/api/leads`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+        body: JSON.stringify({ ...getAttribution(),
           name: form.name,
           email: form.email,
           message: `PPC budget plan request — budget ${inr(budgetN)}/mo, goal: ${goal}, est. ${Math.round(leads)} conversions/mo at ${inr(cpl)} CPL`,
           source_type: "ppc_budget_template",
           service_interest: "PPC Budget Template",
+          turnstile_token: turnstileToken,
         }),
-      }).catch(() => { /* never block the value delivery on a backend hiccup */ });
+      });
+
+      // The CSV is delivered either way — it is already downloadable from the
+      // calculator above, so swallowing the error bought nothing and cost the
+      // lead. This previously did `.catch(() => {})` and then set success
+      // unconditionally, so a 422 or a dropped request showed the visitor
+      // "check your inbox" while the lead was discarded with no record —
+      // invisible in every metric. The same fault cost leads through
+      // ExitIntentPopup (641f2ef). It is also the only one of the three lead
+      // magnets that sent no turnstile_token, so enabling Turnstile (still on
+      // the activation runbook) would have made every submission a silent 422.
+      if (!res.ok) {
+        setTimeout(downloadCsv, 400);   // still honour the promise
+        throw new Error(`Lead submission failed (${res.status})`);
+      }
+
       setStatus("success");
       trackLeadFormSubmit("ppc_budget_template", "PPC");
       setTimeout(downloadCsv, 400);
     } catch {
       setStatus("error");
-      setError("Something went wrong. Please try again or WhatsApp us.");
+      setError("Your download has started, but we couldn't save your details — please try again or WhatsApp us so we can send the review.");
     }
   };
 
@@ -186,6 +205,7 @@ export default function PpcBudgetClient() {
               <form onSubmit={handleSubmit} className="pb-form">
                 <input type="text" placeholder="Your name" value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} required />
                 <input type="email" placeholder="Your email" value={form.email} onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))} required />
+                <TurnstileWidget onToken={setTurnstileToken} />
                 <button type="submit" className="btn btn-primary" disabled={status === "loading"}>
                   {status === "loading" ? "Sending…" : "Email me the plan + free review →"}
                 </button>
@@ -202,20 +222,20 @@ export default function PpcBudgetClient() {
         .pb-hero { text-align: center; max-width: 680px; }
         .pb-hero h1 { font-size: clamp(2rem, 4vw, 3rem); margin: 0.75rem 0 1rem; }
         .pb-sub { color: var(--color-text-secondary); line-height: 1.7; font-size: 1.05rem; }
-        .pb-calc { display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem; margin-top: 3rem; align-items: start; }
-        @media (max-width: 860px) { .pb-calc { grid-template-columns: 1fr; } }
-        .pb-inputs, .pb-results { background: rgba(15, 23, 42, 0.03); border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 18px; padding: 1.75rem; }
+        .pb-calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 2rem; margin-top: 3rem; align-items: start; }
+        @media (max-width: 860px) { .pb-calc { grid-template-columns: minmax(0, 1fr); } }
+        .pb-inputs, .pb-results { background: rgba(15, 23, 42, 0.03); border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 18px; padding: clamp(1rem, 4vw, 1.75rem); min-width: 0; }
         .pb-inputs h2, .pb-results h2 { font-size: 1.15rem; margin: 0 0 1.25rem; }
         .pb-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 1.1rem; }
         .pb-field label { font-size: 0.8rem; font-weight: 600; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.04em; }
-        .pb-field input { background: rgba(15,23,42,0.03); border: 1px solid rgba(15, 23, 42, 0.1); border-radius: 10px; padding: 11px 14px; color: var(--color-text-primary); font-size: 1rem; outline: none; }
+        .pb-field input { width: 100%; min-width: 0; background: rgba(15,23,42,0.03); border: 1px solid rgba(15, 23, 42, 0.1); border-radius: 10px; padding: 11px 14px; color: var(--color-text-primary); font-size: 1rem; outline: none; }
         .pb-field input:focus { border-color: #2563EB; }
         .pb-hint { font-size: 0.72rem; color: var(--color-text-muted); }
         .pb-toggle { display: flex; gap: 0.5rem; }
         .pb-toggle button { flex: 1; padding: 0.6rem; border-radius: 10px; border: 1px solid var(--color-border); background: transparent; color: var(--color-text-secondary); cursor: pointer; font-size: 0.85rem; font-family: inherit; }
         .pb-toggle button.active { background: var(--color-mint); color: #000; border-color: var(--color-mint); font-weight: 700; }
-        .pb-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 1.5rem; }
-        .pb-metric { background: rgba(37,99,235,0.05); border: 1px solid rgba(37,99,235,0.15); border-radius: 12px; padding: 1rem; text-align: center; }
+        .pb-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin-bottom: 1.5rem; }
+        .pb-metric { overflow-wrap: anywhere; min-width: 0; background: rgba(37,99,235,0.05); border: 1px solid rgba(37,99,235,0.15); border-radius: 12px; padding: 1rem; text-align: center; }
         .pb-metric__v { display: block; font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; color: #2563EB; }
         .pb-metric__l { font-size: 0.7rem; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.04em; }
         .pb-split__head { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-secondary); margin-bottom: 0.9rem; }
@@ -224,6 +244,7 @@ export default function PpcBudgetClient() {
         .pb-split__amt { color: var(--color-text-secondary); font-size: 0.78rem; }
         .pb-bar { height: 8px; background: rgba(15, 23, 42, 0.06); border-radius: 5px; overflow: hidden; }
         .pb-bar__fill { height: 100%; border-radius: 5px; transition: width 0.3s; }
+        @media (max-width: 480px) { .pb-metrics { grid-template-columns: minmax(0, 1fr); } .pb-lead__card { padding: 1rem !important; } }
         .pb-csv { width: 100%; margin-top: 0.5rem; }
         .pb-disc { font-size: 0.72rem; color: var(--color-text-muted); text-align: center; margin: 0.75rem 0 0; }
         .pb-lead { margin-top: 2.5rem; }
@@ -231,7 +252,7 @@ export default function PpcBudgetClient() {
         .pb-lead__card h2 { font-size: clamp(1.3rem, 2.5vw, 1.7rem); margin: 0 0 0.6rem; }
         .pb-lead__card p { color: var(--color-text-secondary); line-height: 1.6; }
         .pb-form { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; margin-top: 1.25rem; }
-        .pb-form input { flex: 1; min-width: 200px; background: rgba(15, 23, 42, 0.05); border: 1px solid rgba(15, 23, 42, 0.12); border-radius: 10px; padding: 12px 14px; color: var(--color-text-primary); font-size: 0.92rem; outline: none; }
+        .pb-form input { flex: 1; min-width: min(100%, 200px); background: rgba(15, 23, 42, 0.05); border: 1px solid rgba(15, 23, 42, 0.12); border-radius: 10px; padding: 12px 14px; color: var(--color-text-primary); font-size: 0.92rem; outline: none; }
         .pb-form input:focus { border-color: #4338CA; }
         .pb-form button { white-space: nowrap; }
         .pb-error { color: #7C3AED; font-size: 0.85rem; margin-top: 0.5rem; }

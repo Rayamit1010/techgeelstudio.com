@@ -114,12 +114,22 @@ PROMPT;
      * @param  string  $tone
      * @return array   {title, content, meta_title, meta_description, schema_markup, tags, reading_time, word_count, ai_tone_score, target_keyword}
      */
-    public function generateArticle(string $keyword, array $competitorInsights = [], string $tone = 'professional'): array
+    /**
+     * @param array{title?: string, intent?: string, cta?: string, secondary?: string} $brief
+     */
+    /**
+     * True when this generation fell back to canned text because the AI call
+     * failed. Callers must not publish such an article (see SeoAutopilotService).
+     */
+    private bool $usedFallback = false;
+
+    public function generateArticle(string $keyword, array $competitorInsights = [], string $tone = 'professional', array $brief = []): array
     {
+        $this->usedFallback = false;
         Log::info("HumanToneContentService: Generating article for '{$keyword}' (2-call mode, tone: {$tone})");
 
         // ── Call 1: Full article body ──────────────────────────────────────
-        $articleMarkdown = $this->generateArticleBody($keyword, $tone);
+        $articleMarkdown = $this->generateArticleBody($keyword, $tone, $brief);
         Log::info("Call 1 complete: article body generated (" . str_word_count(strip_tags($articleMarkdown)) . " words)");
 
         // ── Call 2: Meta + 15 FAQs (JSON) ─────────────────────────────────
@@ -128,6 +138,9 @@ PROMPT;
 
         $faqs   = $metaAndFaqs['faqs'];
         $meta   = $metaAndFaqs['meta'];
+        if (! empty($brief['title'])) {
+            $meta['title'] = $brief['title'];
+        }
 
         // ── Append FAQ HTML section to article ─────────────────────────────
         $finalContent = $this->appendFaqHtml($articleMarkdown, $faqs);
@@ -156,6 +169,7 @@ PROMPT;
             'word_count'       => $wordCount,
             'ai_tone_score'    => $aiToneScore,
             'target_keyword'   => $keyword,
+            'used_fallback'    => $this->usedFallback,
         ];
     }
 
@@ -163,13 +177,16 @@ PROMPT;
     // CALL 1: Full article in markdown
     // =============================================
 
-    private function generateArticleBody(string $keyword, string $tone): string
+    private function generateArticleBody(string $keyword, string $tone, array $brief = []): string
     {
         $year = now()->year;
         $toneInstruction = $this->toneInstruction($tone);
+        $briefBlock = $this->briefInstructions($brief);
+        $pricingFacts = \App\Support\PublishedPricing::factSheet();
 
         $prompt = <<<PROMPT
 Write a complete, SEO-optimized blog article for the keyword: "{$keyword}"
+{$briefBlock}
 
 TARGET: beat the pages currently ranking. Measured across live competitor
 articles (WebFX, Semrush, Ahrefs): median ~2,700 words, 4-9 H2 sections with
@@ -190,13 +207,25 @@ REQUIREMENTS:
 - Add 5-8 LSI/related keywords naturally
 - India-focused examples and pricing where relevant (₹ currency)
 - Include a "Common Questions" H2 section with 5 real questions and answers
-- Sound like a real expert who's opinionated and has lived experience
+- Sound like a real expert who's opinionated and practical
 - Use contractions (don't, you'll, it's), vary sentence length dramatically
-- Include specific numbers, timeframes, and actionable advice
+- Include specific timeframes and actionable advice. A statistic must name its
+  source (who published it, and the year); if you can't name one, leave it out
 
 HONESTY RULE (non-negotiable): never invent client names, testimonials, case
-studies or results for this business. No "one client saw X%". Teach from
+studies or results for this business. No "one client saw X%". Never state how
+many clients, sites, projects or years this business has ("we've worked with
+over 500 businesses"). Never describe tests, audits or measurements "we ran".
+Never write as an individual author with "10+ years of experience". Teach from
 industry knowledge and clearly-generic illustrative scenarios instead.
+
+PRICING RULE (non-negotiable): if you say what TechGeekStudio charges, use ONLY
+these published prices, word for word:
+{$pricingFacts}
+Never give TechGeekStudio a price for anything not listed. When you describe
+typical market prices from other providers, present them as rough ranges that
+vary widely, explain what moves the price, and never attribute them to a
+survey, study, report or "data".
 
 - Tone: {$toneInstruction}
 - Year: {$year}
@@ -219,10 +248,15 @@ PROMPT;
                     . "every H2 needs several substantial paragraphs, concrete examples and specifics, "
                     . "not a summary. Do not stop early.";
 
-                // 4000 was the original budget and truncated the body outright: a
-                // 2,500-word article is ~3,300 tokens, and on a thinking model
-                // (gemini-flash-latest) reasoning is billed from the same pool.
-                $response = trim($this->ai->generate($attemptPrompt, $this->writerSystemForTone($tone), 16000));
+                // A 2,500-word article is ~3,300 tokens, and on a thinking model
+                // reasoning is billed from the same pool, so ask for headroom.
+                // This used to request 16,000, which no longer fits any provider
+                // we can actually pay for: Groq's free tier allows 8,000 tokens
+                // per MINUTE across prompt and completion, so every attempt
+                // 429'd, three times per article, and then failed over to four
+                // providers that are out of credit. AiProviderService now clamps
+                // this per provider, so ask for a sane figure and let it decide.
+                $response = trim($this->ai->generate($attemptPrompt, $this->writerSystemForTone($tone), 6000));
                 $words = str_word_count(strip_tags($response));
 
                 if ($words > $bestWords) {
@@ -246,8 +280,76 @@ PROMPT;
             return $best;
         }
 
-        // Fallback: generate a shorter but functional article
+        // Every attempt failed. Return the canned body only so callers have
+        // something to inspect — it is flagged and must never be published.
+        $this->usedFallback = true;
+        Log::warning("Article body generation failed for '{$keyword}'; returning flagged fallback (not for publishing).");
         return $this->fallbackArticleBody($keyword);
+    }
+
+    /** Editorial brief from the content calendar, as prompt text. */
+    private function briefInstructions(array $brief): string
+    {
+        if ($brief === []) {
+            return '';
+        }
+
+        $stage = match (strtoupper((string) ($brief['intent'] ?? ''))) {
+            'BOFU' => 'ready to hire or buy, comparing providers, prices and approaches. Cover decision criteria, pricing models, what is included, red flags and the questions to ask before signing.',
+            'MOFU' => 'knows the problem and is weighing solutions. Lay out the options, their trade-offs and how to decide.',
+            'TOFU' => 'learning the basics. Explain clearly, with practical examples a small business owner can use.',
+            default => '',
+        };
+
+        $lines = ['', 'CONTENT BRIEF (from the editorial calendar — follow it):'];
+        if (! empty($brief['title'])) {
+            $lines[] = "- Use this exact H1 title: \"{$brief['title']}\"";
+        }
+        if ($stage !== '') {
+            $lines[] = "- The reader is {$stage}";
+        }
+        if (! empty($brief['secondary'])) {
+            $lines[] = "- Also cover these related searches naturally: {$brief['secondary']}";
+        }
+        if (! empty($brief['cta'])) {
+            $lines[] = "- End with a short section inviting the reader to \"{$brief['cta']}\" with TechGeekStudio.";
+        }
+
+        return implode("\n", $lines);
+    }
+
+    /**
+     * Turn a finished article (written or checked outside the autopilot) into
+     * the same shape generateArticle() returns, so it can be published through
+     * the normal pipeline. No AI calls and no phrase rewriting.
+     *
+     * @param array{keyword: string, title: string, content: string, meta_title?: string, meta_description?: string, tags?: string[], faqs?: array<array{question: string, answer: string}>} $article
+     */
+    public function prepareManualArticle(array $article): array
+    {
+        $faqs = array_values(array_filter($article['faqs'] ?? [], fn ($f) => ! empty($f['question']) && ! empty($f['answer'])));
+        $meta = [
+            'title'            => $article['title'],
+            'meta_title'       => $article['meta_title'] ?? $article['title'],
+            'meta_description' => $article['meta_description'] ?? '',
+            'tags'             => $article['tags'] ?? [],
+        ];
+
+        $content   = $this->appendFaqHtml($article['content'], $faqs);
+        $wordCount = str_word_count(strip_tags($content));
+
+        return [
+            'title'            => $meta['title'],
+            'content'          => $content,
+            'meta_title'       => self::truncateSeoTitle($meta['meta_title']),
+            'meta_description' => mb_substr($meta['meta_description'], 0, 155),
+            'schema_markup'    => $this->buildSchema($article['keyword'], $meta, $faqs),
+            'tags'             => $meta['tags'],
+            'reading_time'     => (int) ceil($wordCount / 200),
+            'word_count'       => $wordCount,
+            'ai_tone_score'    => $this->calculateAiToneScore($content),
+            'target_keyword'   => mb_strtolower(trim($article['keyword'])),
+        ];
     }
 
     // =============================================
@@ -299,9 +401,12 @@ PROMPT;
             Log::warning("Meta/FAQ generation failed for '{$keyword}': " . $e->getMessage());
         }
 
+        // No FAQs is better than the canned ones: they were identical on every
+        // post and made claims nobody measured ("3-5x faster", "40-120% more
+        // organic traffic").
         return [
             'meta' => $this->fallbackMeta($keyword),
-            'faqs' => $this->fallbackFaqs($keyword),
+            'faqs' => [],
         ];
     }
 
@@ -496,11 +601,11 @@ PROMPT;
 
 {$k} is a digital marketing approach that helps businesses reach their target audience more effectively. Unlike traditional marketing, it provides measurable results and allows you to optimize your campaigns in real-time.
 
-In our experience working with 500+ Indian brands, the businesses that implement {$keyword} consistently outperform their competitors by 3–5x in organic traffic within 6 months.
+Businesses that implement {$keyword} consistently and measure it properly tend to compound their organic traffic over six to twelve months, while those treating it as a one-off campaign rarely do.
 
 ## Why {$k} Matters for Indian Businesses
 
-The Indian digital market is growing at 25% annually. Here's the thing — most businesses are still using outdated strategies while their competitors are racing ahead with {$keyword}.
+Many businesses still rely on outdated strategies while their competitors put real effort into {$keyword}.
 
 Key benefits include:
 - Higher visibility in Google search results
@@ -529,14 +634,14 @@ The most effective approaches we've seen work consistently:
 For service businesses, local SEO delivers the fastest ROI. Optimize your Google Business Profile, build local citations, and create city-specific landing pages.
 
 **2. Long-tail Keyword Targeting**
-Competition for broad keywords is fierce. Target 3–5 word phrases specific to your service and location — conversion rates are 3x higher.
+Competition for broad keywords is fierce. Target longer phrases specific to your service and location; they usually attract people closer to buying.
 
 **3. Content Consistency**
 Publishing 2–4 quality articles per month builds authority faster than irregular bursts of content. Quality matters more than frequency.
 
 ## Common Mistakes to Avoid
 
-After working with hundreds of Indian businesses, these are the mistakes we see most often:
+These are the mistakes we see most often:
 
 - Targeting keywords that are too competitive for your current authority
 - Ignoring technical issues (slow page speed, broken links, missing meta tags)
@@ -545,15 +650,7 @@ After working with hundreds of Indian businesses, these are the mistakes we see 
 
 ## Pricing and Investment
 
-How much should you budget for {$keyword} in India?
-
-| Service Level | Monthly Cost | Best For |
-|--------------|-------------|----------|
-| Basic | ₹10,000–₹25,000 | Small local businesses |
-| Standard | ₹25,000–₹75,000 | Growing SMEs |
-| Premium | ₹75,000–₹2,00,000 | Competitive industries |
-
-These are ballpark figures. Your actual investment depends on industry competition, current website authority, and growth goals.
+Costs depend on industry competition, your site's current authority and your goals. Our own plans are published on the [pricing page](/pricing/).
 
 ## Common Questions About {$k}
 
@@ -561,7 +658,7 @@ These are ballpark figures. Your actual investment depends on industry competiti
 Most businesses see initial movement in 8–12 weeks, with significant results in 4–6 months. Competitive industries take longer.
 
 **Do I need a specialist for {$k}?**
-While you can learn the basics, a specialist will achieve results 3–5x faster and avoid expensive mistakes.
+You can learn the basics yourself. A specialist mainly saves you time and helps you avoid expensive mistakes.
 
 **What metrics should I track?**
 Focus on organic sessions, keyword rankings, conversion rate, and qualified leads — not just traffic volume.
@@ -580,7 +677,7 @@ MD;
         return [
             'title'            => Str::title($keyword) . " — Complete Guide {$year}",
             'meta_title'       => Str::limit(Str::title($keyword) . " Guide | TechGeekStudio", 60),
-            'meta_description' => Str::limit("Expert guide to {$keyword}. Data-driven strategies from TechGeekStudio, India's top digital marketing agency. Get results fast.", 155),
+            'meta_description' => Str::limit("A practical guide to {$keyword} for businesses in India, from TechGeekStudio.", 155),
             'tags'             => array_filter(array_slice(explode(' ', $keyword), 0, 5)),
         ];
     }
@@ -590,9 +687,9 @@ MD;
         $k = strtolower(trim($keyword));
         return [
             ['question' => "What is {$k}?",                                      'answer' => "It's a digital marketing strategy that helps businesses grow their online presence through targeted campaigns and proven techniques."],
-            ['question' => "How much does {$k} cost in India?",                   'answer' => "Pricing typically ranges from ₹10,000 to ₹1,00,000/month depending on scope, competition, and agency expertise."],
+            ['question' => "How much does {$k} cost in India?",                   'answer' => "It depends on scope and competition. Our own plans are published on our pricing page."],
             ['question' => "How long does {$k} take to show results?",            'answer' => "Most businesses see meaningful results within 3–6 months. Quick wins often appear in 4–8 weeks for low-competition keywords."],
-            ['question' => "Do I need an expert for {$k}?",                       'answer' => "While you can learn the basics yourself, a specialist will achieve results 3–5x faster and avoid costly mistakes."],
+            ['question' => "Do I need an expert for {$k}?",                       'answer' => "You can learn the basics yourself. A specialist mainly saves time and helps you avoid costly mistakes."],
             ['question' => "What is the difference between {$k} and paid ads?",   'answer' => "Organic strategies build long-term authority and free traffic, while paid ads give immediate visibility with ongoing spend required."],
             ['question' => "How do I measure {$k} success?",                      'answer' => "Track organic traffic, keyword rankings, conversion rate, and lead quality monthly using Google Analytics and Search Console."],
             ['question' => "Which industries benefit most from {$k}?",            'answer' => "E-commerce, service businesses, healthcare, real estate, and local businesses in competitive markets see the highest ROI."],
@@ -603,7 +700,7 @@ MD;
             ['question' => "How often should {$k} strategy be reviewed?",         'answer' => "Review performance monthly and make strategic adjustments quarterly based on ranking trends and competitor movements."],
             ['question' => "What content works best for {$k}?",                   'answer' => "Long-form guides (1500+ words), how-to articles, case studies, and FAQ pages consistently perform best for organic rankings."],
             ['question' => "How do I choose the right agency for {$k}?",          'answer' => "Look for case studies in your industry, transparent reporting, clear deliverables, and agencies that explain their strategy honestly."],
-            ['question' => "What results can I realistically expect from {$k}?",  'answer' => "A well-executed campaign typically delivers 40–120% increase in organic traffic within 6 months and 2–5x more qualified leads."],
+            ['question' => "What results can I realistically expect from {$k}?",  'answer' => "It depends on your market, competition and starting point. Judge progress on leads and their sources, not traffic alone."],
         ];
     }
 }

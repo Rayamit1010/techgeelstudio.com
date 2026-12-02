@@ -53,8 +53,21 @@ function fireLeadConversions(value = 1): void {
   }
 }
 
-/** Fire when contact / lead form is successfully submitted */
-export function trackLeadFormSubmit(source: string, service?: string, budget?: string) {
+/**
+ * Fire when a lead form is successfully submitted.
+ *
+ * Event names follow the brief's standard set: generate_lead (the conversion),
+ * form_submit (which form), and optionally the intent the CTA represented
+ * (audit_request / quote_request). Mark generate_lead, audit_request,
+ * quote_request, book_call, whatsapp_click and phone_click as key events in
+ * GA4 Admin > Events.
+ */
+export function trackLeadFormSubmit(
+  source: string,
+  service?: string,
+  budget?: string,
+  intent?: "audit_request" | "quote_request",
+) {
   track("generate_lead", {
     event_category: "Lead",
     event_label: source,
@@ -63,13 +76,29 @@ export function trackLeadFormSubmit(source: string, service?: string, budget?: s
     value: 1,
     currency: "INR",
   });
-  // Also fires the recommended GA4 conversion event
-  track("lead_form_submit", {
-    source,
+  track("form_submit", {
+    form: source,
     service_interest: service ?? "unknown",
-    budget_range: budget ?? "unknown",
   });
+  if (intent) {
+    track(intent, { event_category: "Lead", event_label: source, service_interest: service ?? "unknown" });
+  }
   fireLeadConversions();
+}
+
+/** Fire when an email address link is clicked */
+export function trackEmailClick(location: string) {
+  track("email_click", { event_category: "Contact", event_label: location });
+}
+
+/** Fire when a meeting-booking link is opened */
+export function trackBookCall(location: string) {
+  track("book_call", { event_category: "Lead", event_label: location });
+}
+
+/** Fire when a quote is requested outside a lead form (e.g. pricing CTA) */
+export function trackQuoteRequest(source: string, service?: string) {
+  track("quote_request", { event_category: "Lead", event_label: source, service_interest: service ?? "unknown" });
 }
 
 /** Fire when phone number is clicked */
@@ -88,12 +117,20 @@ export function trackWhatsAppClick(location: string) {
   });
 }
 
-/** Fire when chatbot captures a lead (email/phone collected) */
-export function trackChatbotLead() {
-  track("chatbot_lead", {
-    event_category: "Lead",
-    event_label: "chatbot",
-  });
+/**
+ * Fire when the chatbot captures a lead.
+ *
+ * This was a custom "chatbot_lead" event that GA4 did not count as a lead and
+ * that fired no ad conversion. It now reports as generate_lead like every
+ * other lead source; pass qualified=true when the visitor answered the
+ * qualification questions.
+ */
+export function trackChatbotLead(qualified = false) {
+  track("generate_lead", { event_category: "Lead", event_label: "chatbot", value: 1, currency: "INR" });
+  if (qualified) {
+    track("ai_qualified_lead", { event_category: "Lead", event_label: "chatbot" });
+  }
+  fireLeadConversions();
 }
 
 /** Fire when Free Audit form is submitted */
@@ -109,6 +146,11 @@ export function trackAuditRequest(source: string) {
     currency: "INR",
   });
   fireLeadConversions();
+}
+
+/** Fire once per page view when someone starts using a calculator */
+export function trackCalculatorUse(calculator: string) {
+  track("calculator_use", { event_category: "Tool", event_label: calculator });
 }
 
 /** Fire when pricing page CTA is clicked */

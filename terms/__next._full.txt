@@ -1,0 +1,340 @@
+1:"$Sreact.fragment"
+3:"/_next/static/chunks/27e2u1-8g6zqk.js"
+4:"/_next/static/chunks/2b_pyui685_v_.js"
+5:"/_next/static/chunks/1cd5iye1yir9o.js"
+6:I[83642,["$3","$4","$5"],"AuthProvider"]
+11:I[68027,["$3","$4","$5"],"default",1]
+:HL["/_next/static/chunks/30sz5mu6j0eq_.css","style"]
+:HL["/_next/static/media/Inter-s.p.0gsaq8ukbf34m.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/JetBrainsMono-s.p.2rmhnsrc80fag.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSans-s.p.1nsast9qgxif8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSansItalic-s.p.3ay2isny9j-bi.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/Syne-s.p.0q5yk5_7q8isg.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2:Ta03,{"@context":"https://schema.org","@graph":[{"@type":["Organization","LocalBusiness","ProfessionalService"],"@id":"https://techgeekstudio.com/#organization","name":"TechGeekStudio","url":"https://techgeekstudio.com","logo":{"@type":"ImageObject","url":"https://techgeekstudio.com/favicon-192x192.png","width":192,"height":192},"image":"https://techgeekstudio.com/og/home.png","description":"Delhi-based digital marketing agency specialising in SEO, Google Ads, social media, conversion-focused websites and AI automation for businesses in India, the US, the UK, the Middle East and Australia.","telephone":"+919354223369","email":"hello@techgeekstudio.com","address":{"@type":"PostalAddress","streetAddress":"E-23, Harijan Basti","addressLocality":"Delhi","addressRegion":"Delhi","postalCode":"110096","addressCountry":"IN"},"geo":{"@type":"GeoCoordinates","latitude":28.6063,"longitude":77.3152},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"19:00"}],"priceRange":"₹₹","currenciesAccepted":"INR","paymentAccepted":"Cash, Credit Card, UPI, Bank Transfer","areaServed":["India","United States","United Kingdom","United Arab Emirates","Saudi Arabia","Australia"],"knowsAbout":["Search engine optimization","Local SEO","Google Ads","Pay-per-click advertising","Social media marketing","Content marketing","Email marketing","WhatsApp marketing","Conversion rate optimization","Lead generation","Web design","Shopify development","AI automation","AI agents","CRM development","Mobile app development"],"serviceType":["SEO Services","PPC Advertising","Social Media Marketing","Web Design","AI Automation","Content Marketing","Graphic Design","Mobile App Development","CRM Development"],"founder":{"@type":"Person","name":"Amit Ray","jobTitle":"Founder & CEO"},"sameAs":["https://www.linkedin.com/company/techgeekstudio","https://www.instagram.com/techgeekstudio","https://twitter.com/techgeekstudio","https://www.facebook.com/profile.php?id=61591901880669","https://in.pinterest.com/techgeekstudio/"]},{"@type":"WebSite","@id":"https://techgeekstudio.com/#website","url":"https://techgeekstudio.com","name":"TechGeekStudio","description":"India's AI-Powered Digital Marketing Agency","publisher":{"@id":"https://techgeekstudio.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://techgeekstudio.com/blog?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}d:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$Lf","p":false,"v":null}}]]
+b:[["children",{"s":"terms","h":512,"d":{"r":"$Lc","p":false,"v":"$d"},"c":"$Qe"}]]
+0:{"P":null,"c":["","terms",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/27e2u1-8g6zqk.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/2b_pyui685_v_.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/1cd5iye1yir9o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"kIn5da_variable p5xfBG_variable _6jmlyq_variable SUfubq_variable","children":[["$","head",null,{"children":[["$","meta",null,{"name":"theme-color","content":"#F8F9FA"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"children":[["$","a",null,{"href":"#main-content","className":"skip-nav","children":"Skip to main content"}],["$","$L6",null,{"children":"$L7"}],"$L8","$L9","$La"]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":"$L10","p":false,"v":null}},"m":"$undefined","G":["$11",["$L12"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"mifCgTJLuS64tUfUnybv5"}
+13:I[65898,["$3","$4","$5"],"default"]
+14:I[57201,["$3","$4","$5"],"default"]
+15:I[14434,["$3","$4","$5"],"default"]
+16:I[7988,["$3","$4","$5"],"default"]
+17:I[39756,["$3","$4","$5"],"default"]
+18:"/_next/static/chunks/06wsb2315vvly.js"
+19:I[98168,["$3","$4","$5","$18"],"default"]
+1a:I[37457,["$3","$4","$5"],"default"]
+26:I[79520,["$3","$4","$5"],""]
+27:I[22016,["$3","$4","$5"],""]
+2e:"ViewportBoundary"
+2f:I[97367,["$3","$4","$5"],"$2e"]
+31:"MetadataBoundary"
+32:I[97367,["$3","$4","$5"],"$31"]
+33:"$Sreact.suspense"
+1b:T2126,
+        @keyframes floatUp {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-18px); }
+        }
+        @keyframes glowPulse {
+          0%, 100% { text-shadow: 0 0 20px #2563EB, 0 0 40px #2563EB, 0 0 80px #2563EB33; }
+          50% { text-shadow: 0 0 40px #4338CA, 0 0 80px #4338CA, 0 0 120px #4338CA55; }
+        }
+        @keyframes scanLine {
+          0% { top: -2px; }
+          100% { top: 100%; }
+        }
+        @keyframes fadeInUp {
+          from { opacity: 0; transform: translateY(30px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes borderGlow {
+          0%, 100% { border-color: #2563EB44; box-shadow: 0 0 12px #2563EB22; }
+          50% { border-color: #4338CA66; box-shadow: 0 0 20px #4338CA33; }
+        }
+        @keyframes spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+        @keyframes counterSpin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(-360deg); }
+        }
+        @keyframes particleFloat {
+          0% { opacity: 0; transform: translateY(0) scale(0); }
+          20% { opacity: 1; transform: translateY(-20px) scale(1); }
+          80% { opacity: 1; }
+          100% { opacity: 0; transform: translateY(-80px) scale(0.5); }
+        }
+
+        .not-found-wrap {
+          min-height: 100vh;
+          background: #F8F9FA;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding: 2rem 1.5rem;
+          position: relative;
+          overflow: hidden;
+          font-family: system-ui, -apple-system, sans-serif;
+        }
+        .not-found-wrap::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background:
+            radial-gradient(ellipse 60% 40% at 30% 20%, #4338CA18 0%, transparent 60%),
+            radial-gradient(ellipse 50% 35% at 75% 75%, #7C3AED14 0%, transparent 55%),
+            radial-gradient(ellipse 40% 30% at 60% 10%, #2563EB10 0%, transparent 50%);
+          pointer-events: none;
+        }
+        .grid-bg {
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(#2563EB08 1px, transparent 1px),
+            linear-gradient(90deg, #2563EB08 1px, transparent 1px);
+          background-size: 60px 60px;
+          pointer-events: none;
+        }
+        .four-o-four {
+          font-size: clamp(7rem, 22vw, 16rem);
+          font-weight: 700;
+          line-height: 1;
+          letter-spacing: -0.04em;
+          color: transparent;
+          -webkit-text-stroke: 2px #2563EB;
+          animation: floatUp 4s ease-in-out infinite, glowPulse 3s ease-in-out infinite;
+          position: relative;
+          user-select: none;
+        }
+        .four-o-four::after {
+          content: '404';
+          position: absolute;
+          inset: 0;
+          color: #2563EB;
+          opacity: 0.05;
+          filter: blur(12px);
+          transform: scale(1.02);
+        }
+        .scanner-box {
+          position: relative;
+          display: inline-block;
+          overflow: hidden;
+        }
+        .scan-line {
+          position: absolute;
+          left: 0;
+          right: 0;
+          height: 2px;
+          background: linear-gradient(90deg, transparent, #2563EB, transparent);
+          animation: scanLine 2.5s linear infinite;
+          pointer-events: none;
+        }
+        .orbit-ring {
+          position: absolute;
+          border-radius: 50%;
+          border: 1px solid #4338CA33;
+          pointer-events: none;
+        }
+        .orbit-ring-1 {
+          width: 400px; height: 400px;
+          top: 50%; left: 50%;
+          margin-top: -200px; margin-left: -200px;
+          animation: spin 20s linear infinite;
+        }
+        .orbit-ring-2 {
+          width: 600px; height: 600px;
+          top: 50%; left: 50%;
+          margin-top: -300px; margin-left: -300px;
+          border-color: #7C3AED18;
+          animation: counterSpin 30s linear infinite;
+        }
+        .orbit-dot {
+          position: absolute;
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          top: -3px;
+          left: 50%;
+          margin-left: -3px;
+          box-shadow: 0 0 8px #2563EB;
+        }
+        .content-block {
+          text-align: center;
+          z-index: 10;
+          animation: fadeInUp 0.7s ease-out both;
+        }
+        .badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: #2563EB15;
+          border: 1px solid #2563EB40;
+          border-radius: 50px;
+          padding: 6px 16px;
+          font-size: 0.78rem;
+          color: #2563EB;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          margin-bottom: 1.5rem;
+        }
+        .badge-dot {
+          width: 6px; height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          display: inline-block;
+          box-shadow: 0 0 6px #2563EB;
+        }
+        .headline {
+          font-size: clamp(1.5rem, 4vw, 2.25rem);
+          font-weight: 700;
+          color: #fff;
+          margin: 1rem 0 0.75rem;
+          line-height: 1.2;
+          animation: fadeInUp 0.7s ease-out 0.1s both;
+        }
+        .sub {
+          color: #6b7280;
+          font-size: 1rem;
+          max-width: 480px;
+          margin: 0 auto 2.5rem;
+          line-height: 1.6;
+          animation: fadeInUp 0.7s ease-out 0.2s both;
+        }
+        .cta-row {
+          display: flex;
+          gap: 1rem;
+          justify-content: center;
+          flex-wrap: wrap;
+          margin-bottom: 3rem;
+          animation: fadeInUp 0.7s ease-out 0.3s both;
+        }
+        .btn-primary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: linear-gradient(135deg, #2563EB, #00cc7a);
+          color: #F8F9FA;
+          font-weight: 700;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          text-decoration: none;
+          transition: transform 0.2s, box-shadow 0.2s;
+          box-shadow: 0 4px 20px #2563EB44;
+        }
+        .btn-primary:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 30px #2563EB66;
+        }
+        .btn-secondary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: transparent;
+          color: #e5e7eb;
+          font-weight: 600;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          border: 1px solid #374151;
+          text-decoration: none;
+          transition: border-color 0.2s, color 0.2s, transform 0.2s;
+        }
+        .btn-secondary:hover {
+          border-color: #4338CA88;
+          color: #c084fc;
+          transform: translateY(-2px);
+        }
+        .quick-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 0.75rem;
+          max-width: 560px;
+          width: 100%;
+          margin: 0 auto;
+          animation: fadeInUp 0.7s ease-out 0.4s both;
+        }
+        @media (max-width: 480px) {
+          .quick-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        .quick-card {
+          background: #F1F5F9;
+          border: 1px solid #1f2937;
+          border-radius: 12px;
+          padding: 14px 12px;
+          text-decoration: none;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 4px;
+          transition: border-color 0.25s, transform 0.2s, background 0.25s;
+          text-align: center;
+        }
+        .quick-card:hover {
+          border-color: #2563EB55;
+          background: #2563EB08;
+          transform: translateY(-3px);
+          animation: borderGlow 2s ease-in-out infinite;
+        }
+        .quick-icon {
+          font-size: 1.4rem;
+          line-height: 1;
+          margin-bottom: 2px;
+        }
+        .quick-label {
+          font-size: 0.85rem;
+          font-weight: 600;
+          color: #e5e7eb;
+        }
+        .quick-desc {
+          font-size: 0.7rem;
+          color: #4b5563;
+        }
+        .error-code {
+          margin-top: 3rem;
+          font-family: monospace;
+          font-size: 0.72rem;
+          color: #1f2937;
+          animation: fadeInUp 0.7s ease-out 0.5s both;
+        }
+      7:["$","$L13",null,{"children":[["$","$L14",null,{}],["$","$L15",null,{}],["$","$L16",null,{}],["$","main",null,{"id":"main-content","children":["$","$L17",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L19",null,{"children":["$","$L1a",null,{}]}],"templateStyles":[],"templateScripts":[["$","script","script-0",{"src":"/_next/static/chunks/06wsb2315vvly.js","async":true,"nonce":"$undefined"}]],"notFound":[[["$","style",null,{"children":"$1b"}],"$L1c"],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],"$L1d","$L1e","$L1f","$L20","$L21","$L22","$L23","$L24","$L25"]}]
+8:["$","$L26",null,{"id":"ga4-gtm","strategy":"lazyOnload","src":"https://www.googletagmanager.com/gtag/js?id=G-2EWTKRB03K"}]
+9:["$","$L26",null,{"id":"ga4-config","strategy":"afterInteractive","children":"\n          window.dataLayer = window.dataLayer || [];\n          function gtag(){dataLayer.push(arguments);}\n          gtag('js', new Date());\n          gtag('config', 'G-2EWTKRB03K', { page_path: window.location.pathname });\n        "}]
+a:["","","","",["$","$L26",null,{"id":"ms-clarity","strategy":"lazyOnload","children":"\n          (function(c,l,a,r,i,t,y){\n            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};\n            t=l.createElement(r);t.async=1;t.src=\"https://www.clarity.ms/tag/\"+i;\n            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);\n          })(window, document, \"clarity\", \"script\", \"xm6bumnalq\");\n        "}]]
+c:["$","$1","c",{"children":[null,["$","$L17",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1a",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+f:["$","$1","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://techgeekstudio.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Terms of Service\",\"item\":\"https://techgeekstudio.com/terms\"}]}"}}],["$","style",null,{"children":"\n        .legal-page { max-width: 800px; margin: 0 auto; padding: 6rem 1.5rem 4rem; }\n        .legal-page h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 800; margin-bottom: .5rem; }\n        .legal-page .updated { font-size: .8rem; color: var(--color-text-muted, #666); margin-bottom: 3rem; }\n        .legal-section { margin-bottom: 2rem; }\n        .legal-section h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: .75rem; color: var(--color-primary, #2563EB); }\n        .legal-section p { font-size: .95rem; line-height: 1.8; color: var(--color-text-secondary, #aaa); white-space: pre-line; }\n        .legal-back { display: inline-flex; align-items: center; gap: .5rem; color: var(--color-text-muted, #666); font-size: .85rem; text-decoration: none; margin-bottom: 2rem; transition: color .2s; }\n        .legal-back:hover { color: var(--color-primary, #2563EB); }\n      "}],["$","div",null,{"className":"legal-page","children":[["$","$L27",null,{"href":"/","className":"legal-back","children":"← Back to Home"}],["$","h1",null,{"children":"Terms of Service"}],["$","p",null,{"className":"updated","children":"Last updated: 1 May 2026"}],[["$","div","1. Acceptance of Terms",{"className":"legal-section","children":[["$","h2",null,{"children":"1. Acceptance of Terms"}],["$","p",null,{"children":"By accessing or using techgeekstudio.com or engaging our services, you agree to be bound by these Terms of Service and our Privacy Policy. If you do not agree to these terms, please do not use our website or services."}]]}],["$","div","2. Services",{"className":"legal-section","children":[["$","h2",null,{"children":"2. Services"}],["$","p",null,{"children":"TechGeekStudio provides digital marketing services including SEO, PPC advertising, social media marketing, web design, content marketing, and related consulting. The scope, deliverables, and timelines for each engagement are defined in individual service agreements or proposals."}]]}],["$","div","3. Client Responsibilities",{"className":"legal-section","children":[["$","h2",null,{"children":"3. Client Responsibilities"}],["$","p",null,{"children":"You agree to provide accurate information, timely feedback, and any materials necessary for us to deliver our services. You are responsible for ensuring you have the rights to any content, trademarks, or intellectual property you provide to us."}]]}],["$","div","4. Payments & Refunds",{"className":"legal-section","children":[["$","h2",null,{"children":"4. Payments & Refunds"}],["$","p",null,{"children":"Payment terms are specified in your individual service agreement. Monthly retainers are billed in advance. Project-based work may require a deposit. Refunds are evaluated on a case-by-case basis and are not guaranteed after work has commenced."}]]}],["$","div","5. Intellectual Property",{"className":"legal-section","children":[["$","h2",null,{"children":"5. Intellectual Property"}],["$","p",null,{"children":"Upon full payment, clients receive ownership of all creative deliverables (designs, written content, websites) produced specifically for their project. TechGeekStudio retains ownership of all proprietary tools, methodologies, frameworks, and templates used in delivering services."}]]}],"$L28","$L29","$L2a","$L2b","$L2c"]]}]],null,"$L2d"]}]
+10:["$","$1","h",{"children":[null,["$","$L2f",null,{"children":"$L30"}],["$","$L32",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$33",null,{"name":"Next.Metadata","children":"$L34"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+12:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+35:I[95051,["$3","$4","$5"],"default"]
+36:I[87392,["$3","$4","$5"],"default"]
+37:I[2247,["$3","$4","$5"],"default"]
+38:I[32754,["$3","$4","$5"],"default"]
+39:I[64925,["$3","$4","$5"],"default"]
+3a:I[53202,["$3","$4","$5"],"default"]
+3b:I[89283,["$3","$4","$5"],"default"]
+3c:I[4345,["$3","$4","$5"],"default"]
+3d:I[46420,["$3","$4","$5"],"default"]
+3e:I[97367,["$3","$4","$5"],"OutletBoundary"]
+d:C
+1c:["$","div",null,{"className":"not-found-wrap","children":[["$","div",null,{"className":"grid-bg"}],["$","div",null,{"className":"orbit-ring orbit-ring-1","children":["$","div",null,{"className":"orbit-dot"}]}],["$","div",null,{"className":"orbit-ring orbit-ring-2"}],["$","div",null,{"className":"content-block","children":[["$","div",null,{"className":"badge","children":[["$","span",null,{"className":"badge-dot"}],"Error 404"]}],["$","div",null,{"className":"scanner-box","children":[["$","div",null,{"className":"scan-line"}],["$","div",null,{"className":"four-o-four","aria-hidden":"true","children":"404"}]]}],["$","h1",null,{"className":"headline","children":["Lost in the"," ",["$","span",null,{"style":{"color":"#2563EB"},"children":"Digital Space?"}]]}],["$","p",null,{"className":"sub","children":"The page you're looking for doesn't exist or may have been moved. Let us guide you back to something useful."}],["$","div",null,{"className":"cta-row","children":[["$","$L27",null,{"href":"/","className":"btn-primary","children":"⌂ Go Home"}],["$","$L27",null,{"href":"/contact/","className":"btn-secondary","children":"✉ Contact Us"}]]}],["$","nav",null,{"aria-label":"Quick navigation","children":["$","div",null,{"className":"quick-grid","children":[["$","$L27","/",{"href":"/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⌂"}],["$","span",null,{"className":"quick-label","children":"Home"}],["$","span",null,{"className":"quick-desc","children":"Back to start"}]]}],["$","$L27","/services/",{"href":"/services/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⚡"}],["$","span",null,{"className":"quick-label","children":"Services"}],["$","span",null,{"className":"quick-desc","children":"What we do"}]]}],["$","$L27","/blog/",{"href":"/blog/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✍"}],["$","span",null,{"className":"quick-label","children":"Blog"}],["$","span",null,{"className":"quick-desc","children":"Expert insights"}]]}],["$","$L27","/portfolio/",{"href":"/portfolio/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◈"}],["$","span",null,{"className":"quick-label","children":"Portfolio"}],["$","span",null,{"className":"quick-desc","children":"Our work"}]]}],["$","$L27","/about/",{"href":"/about/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◎"}],["$","span",null,{"className":"quick-label","children":"About"}],["$","span",null,{"className":"quick-desc","children":"Our story"}]]}],["$","$L27","/contact/",{"href":"/contact/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✉"}],["$","span",null,{"className":"quick-label","children":"Contact"}],["$","span",null,{"className":"quick-desc","children":"Get in touch"}]]}]]}]}],["$","p",null,{"className":"error-code","children":"TechGeekStudio · HTTP 404 · Page not found"}]]}]]}]
+1d:["$","$L35",null,{}]
+1e:["$","$L36",null,{}]
+1f:["$","$L37",null,{}]
+20:["$","$L38",null,{}]
+21:["$","$L39",null,{}]
+22:["$","$L3a",null,{}]
+23:["$","$L3b",null,{}]
+24:["$","$L3c",null,{}]
+25:["$","$L3d",null,{}]
+28:["$","div","6. Confidentiality",{"className":"legal-section","children":[["$","h2",null,{"children":"6. Confidentiality"}],["$","p",null,{"children":"Both parties agree to keep confidential any proprietary information, trade secrets, or business information shared during the course of the engagement. This obligation survives termination of the service agreement."}]]}]
+29:["$","div","7. Limitation of Liability",{"className":"legal-section","children":[["$","h2",null,{"children":"7. Limitation of Liability"}],["$","p",null,{"children":"TechGeekStudio shall not be liable for any indirect, incidental, special, or consequential damages arising from our services or your use of our website. Our total liability for any claim shall not exceed the fees paid in the three months preceding the claim."}]]}]
+2a:["$","div","8. Termination",{"className":"legal-section","children":[["$","h2",null,{"children":"8. Termination"}],["$","p",null,{"children":"Monthly plans require 15 days' written notice to cancel. For annual billing, the commitment, cancellation and refund terms are confirmed in your written proposal before payment. Annual terms, project milestones, and any exceptions are confirmed in the applicable written proposal or service agreement. We reserve the right to terminate immediately for non-payment or breach of these terms."}]]}]
+2b:["$","div","9. Governing Law",{"className":"legal-section","children":[["$","h2",null,{"children":"9. Governing Law"}],["$","p",null,{"children":"These terms are governed by the laws of India. Any disputes shall be subject to the exclusive jurisdiction of the courts of Delhi."}]]}]
+2c:["$","div","10. Contact",{"className":"legal-section","children":[["$","h2",null,{"children":"10. Contact"}],["$","p",null,{"children":"For questions about these terms, contact us at:\n\nTechGeekStudio\nEmail: hello@techgeekstudio.com\nPhone: +91 93542 23369"}]]}]
+2d:["$","$L3e",null,{"children":["$","$33",null,{"name":"Next.MetadataOutlet","children":"$@3f"}]}]
+30:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+40:I[27201,["$3","$4","$5"],"IconMark"]
+34:[["$","title","0",{"children":"Terms of Service | TechGeekStudio"}],["$","meta","1",{"name":"description","content":"TechGeekStudio's terms of service — the rules governing our services and your use of this website."}],["$","meta","2",{"name":"author","content":"TechGeekStudio"}],["$","meta","3",{"name":"creator","content":"TechGeekStudio"}],["$","meta","4",{"name":"robots","content":"index, follow"}],["$","link","5",{"rel":"canonical","href":"https://techgeekstudio.com/terms/"}],["$","meta","6",{"property":"og:title","content":"TechGeekStudio — AI-Powered Digital Marketing Agency"}],["$","meta","7",{"property":"og:description","content":"AI-assisted SEO, PPC, content, and conversion strategy for growing Indian brands."}],["$","meta","8",{"property":"og:url","content":"https://techgeekstudio.com/"}],["$","meta","9",{"property":"og:site_name","content":"TechGeekStudio"}],["$","meta","10",{"property":"og:locale","content":"en_IN"}],["$","meta","11",{"property":"og:image","content":"https://techgeekstudio.com/og/home.png"}],["$","meta","12",{"property":"og:image:width","content":"1200"}],["$","meta","13",{"property":"og:image:height","content":"630"}],["$","meta","14",{"property":"og:image:alt","content":"TechGeekStudio"}],["$","meta","15",{"property":"og:type","content":"website"}],["$","meta","16",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","17",{"name":"twitter:creator","content":"@techgeekstudio"}],["$","meta","18",{"name":"twitter:title","content":"TechGeekStudio — AI-Powered Digital Marketing"}],["$","meta","19",{"name":"twitter:description","content":"AI-assisted SEO, PPC, content, and conversion strategy."}],["$","meta","20",{"name":"twitter:image","content":"https://techgeekstudio.com/og/home.png"}],["$","link","21",{"rel":"icon","href":"/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","link","22",{"rel":"icon","href":"/favicon.svg","type":"image/svg+xml"}],["$","link","23",{"rel":"icon","href":"/favicon-32x32.png","type":"image/png","sizes":"32x32"}],["$","link","24",{"rel":"icon","href":"/favicon-16x16.png","type":"image/png","sizes":"16x16"}],["$","link","25",{"rel":"icon","href":"/favicon.ico","type":"image/x-icon"}],["$","link","26",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png","sizes":"180x180"}],["$","link","27",{"rel":"icon","href":"/favicon-192x192.png","sizes":"192x192"}],["$","$L40","28",{}]]
+3f:null

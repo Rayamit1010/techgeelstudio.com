@@ -1,5 +1,10 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import studyData from "@/lib/research/website-seo-basics-2026.json";
+import { getAttribution } from "@/lib/attribution";
+import TurnstileWidget from "@/components/common/TurnstileWidget";
+import { useExperiment } from "@/components/common/Experiment";
+import { trackExperimentClick } from "@/lib/analytics";
 
 interface Check { category: string; label: string; status: "pass" | "warn" | "fail"; detail: string }
 interface Report {
@@ -33,16 +38,22 @@ export default function AuditClient() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [captureFailed, setCaptureFailed] = useState(false);
 
-  const runAudit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!url.trim()) return;
+  // Does hiding most of the report behind an email form win more leads than
+  // showing everything and asking for the email afterwards? v1 shows the lot.
+  const gate = useExperiment("audit_report_gate", ["control", "v1"]);
+  const openReport = gate === "v1";
+
+  const doAudit = async (target: string) => {
+    if (!target.trim()) return;
     setPhase("loading"); setError(""); setReport(null); setUnlocked(false);
     try {
       const res = await fetch(`${BACKEND}/api/audit`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url: url.trim() }),
+        body: JSON.stringify({ url: target.trim() }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -58,30 +69,56 @@ export default function AuditClient() {
     }
   };
 
+  const runAudit = (e: React.FormEvent) => { e.preventDefault(); void doAudit(url); };
+
+  // The homepage hero captures the URL and sends the visitor here with ?url=,
+  // so the audit starts on arrival instead of asking them to type it twice.
+  useEffect(() => {
+    const handed = new URLSearchParams(window.location.search).get("url");
+    if (!handed) return;
+    // The URL handoff is an intentional one-time hydration bridge from the homepage.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setUrl(handed);
+    void doAudit(handed);
+  }, []);
+
   const unlock = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.includes("@") || !name.trim() || !report) return;
     setSubmitting(true);
+    trackExperimentClick("audit_report_gate", gate, "lead_submit");
     try {
-      await fetch(`${BACKEND}/api/leads`, {
+      const res = await fetch(`${BACKEND}/api/leads`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+        body: JSON.stringify({ ...getAttribution(),
           name: name.trim(),
           email: email.trim(),
           source_type: "website_audit",
           message: `Requested full website audit for ${report.url} (score ${report.score}/100).`,
+          turnstile_token: turnstileToken,
         }),
       });
+
+      // Unlocking the report regardless is deliberate — the visitor earned it.
+      // Silently DISCARDING the lead was not: this never checked res.ok, so a
+      // 422 or a dropped request lost the lead with no record while the user
+      // saw their report, invisible in every metric. Same fault as
+      // ExitIntentPopup (641f2ef) and the PPC template. It also sent no
+      // turnstile_token, so enabling Turnstile — still pending on the
+      // activation runbook — would have made every capture here a silent 422.
+      if (!res.ok) throw new Error(`lead capture failed (${res.status})`);
+      setCaptureFailed(false);
     } catch {
-      /* even if lead capture hiccups, don't block the user from their report */
+      // Report still unlocks; we just know the lead did not land.
+      setCaptureFailed(true);
     } finally {
       setUnlocked(true);
       setSubmitting(false);
     }
   };
 
-  const visibleChecks = report ? (unlocked ? report.checks : report.checks.slice(0, FREE_CHECKS)) : [];
+  const visibleChecks = report ? (unlocked || openReport ? report.checks : report.checks.slice(0, FREE_CHECKS)) : [];
   const hiddenCount = report ? report.checks.length - FREE_CHECKS : 0;
 
   return (
@@ -125,6 +162,11 @@ export default function AuditClient() {
                 <span style={{ color: "#7C3AED" }}>✕ {report.counts.fail} critical</span>
               </div>
               <p className="aud-summary">{report.summary}</p>
+              <p className="aud-benchmark">
+                For comparison, the median homepage in our{" "}
+                <a href="/research/website-seo-basics-india-2026/">study of India&apos;s most-visited business websites</a>{" "}
+                scored {studyData.score_median}.
+              </p>
             </div>
           </div>
 
@@ -145,17 +187,29 @@ export default function AuditClient() {
           </div>
 
           {/* Gate */}
-          {!unlocked && hiddenCount > 0 && (
+          {!unlocked && (openReport || hiddenCount > 0) && (
             <div className="aud-gate">
-              <h3>Unlock your full report</h3>
-              <p>See all {report.checks.length} checks and exactly how to fix the {hiddenCount} hidden items. We&apos;ll email you a copy.</p>
+              <h3>{openReport ? "Want this report by email?" : "Unlock your full report"}</h3>
+              <p>
+                {openReport
+                  ? `Every one of the ${report.checks.length} checks is above — nothing is hidden. Leave your details and we'll email this report so you can forward it to whoever fixes the site.`
+                  : `See all ${report.checks.length} checks and exactly how to fix the ${hiddenCount} hidden items. We'll email you a copy.`}
+              </p>
               <form onSubmit={unlock} className="aud-gate-form">
                 <input type="text" placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)} required className="aud-input" aria-label="Your name" />
                 <input type="email" placeholder="you@company.com" value={email} onChange={(e) => setEmail(e.target.value)} required className="aud-input" aria-label="Your email" />
-                <button type="submit" className="aud-btn" disabled={submitting}>{submitting ? "Unlocking…" : "Unlock full report →"}</button>
+                <TurnstileWidget onToken={setTurnstileToken} />
+                <button type="submit" className="aud-btn" disabled={submitting}>{submitting ? "Sending…" : openReport ? "Email me this report →" : "Unlock full report →"}</button>
               </form>
               <p className="aud-privacy">🔒 No spam. Unsubscribe anytime.</p>
             </div>
+          )}
+
+          {unlocked && captureFailed && (
+            <p className="aud-note" style={{ color: "#FF9800", fontSize: ".85rem", marginTop: ".5rem" }}>
+              Your report is unlocked, but we couldn&apos;t save your details. If you&apos;d like the
+              full write-up emailed over, please <a href="/contact/">send it again</a>.
+            </p>
           )}
 
           {/* CTA after unlock */}
@@ -170,6 +224,8 @@ export default function AuditClient() {
       )}
 
       <style>{`
+        .aud-benchmark { font-size: 0.85rem; color: var(--color-text-secondary); margin: 0.5rem 0 0; }
+        .aud-benchmark a { color: #2563EB; }
         .aud-wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; color: var(--color-text-primary); }
         .aud-hero { text-align: center; padding: 1.5rem 0 1rem; }
         .aud-badge { display: inline-block; background: rgba(37,99,235,0.1); color: #2563EB; border: 1px solid rgba(37,99,235,0.25); border-radius: 100px; padding: 0.3rem 0.9rem; font-size: 0.78rem; font-weight: 700; margin-bottom: 1rem; }

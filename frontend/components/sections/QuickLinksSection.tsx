@@ -11,32 +11,31 @@ const tabs = [
       { label: "PPC Advertising", href: "/services/ppc" },
       { label: "Social Media Marketing", href: "/services/social-media" },
       { label: "Content Marketing", href: "/services/content-marketing" },
-      { label: "Web Design & Dev", href: "/services/web-design" },
-      { label: "Email Marketing", href: "/services/seo#email" },
-      { label: "Conversion Optimization", href: "/services/ppc#cro" },
-      { label: "Brand Strategy", href: "/about" },
-      { label: "Video Marketing", href: "/services/social-media#video" },
-      { label: "Marketing Automation", href: "/services/seo#automation" },
-      { label: "Analytics & Reporting", href: "/services/seo#analytics" },
-      { label: "Influencer Marketing", href: "/services/social-media#influencer" },
+      { label: "Lead Generation", href: "/services/lead-generation/" },
+      { label: "Conversion Rate Optimisation", href: "/services/conversion-rate-optimization/" },
+      { label: "Web Design", href: "/services/web-design/" },
+      { label: "Web Development", href: "/services/web-development/" },
+      { label: "Email Marketing", href: "/services/email-marketing/" },
+      { label: "Website Conversion Audit", href: "/free-website-audit/" },
+      { label: "Marketing Automation", href: "/services/marketing-automation/" },
     ],
   },
   {
     label: "SEO Services",
     links: [
-      { label: "Local SEO", href: "/services/seo#local" },
-      { label: "Technical SEO", href: "/services/seo#technical" },
+      { label: "Local SEO", href: "/services/local-seo/" },
+      { label: "Technical SEO", href: "/services/technical-seo/" },
       { label: "On-Page SEO", href: "/services/seo#onpage" },
       { label: "Off-Page SEO", href: "/services/seo#offpage" },
       { label: "Link Building", href: "/services/seo#links" },
       { label: "National SEO", href: "/services/seo#national" },
-      { label: "E-commerce SEO", href: "/services/seo#ecommerce" },
+      { label: "E-commerce SEO", href: "/services/ecommerce-seo/" },
       { label: "International SEO", href: "/services/seo#international" },
       { label: "Voice Search SEO", href: "/services/seo#voice" },
       { label: "Mobile SEO", href: "/services/seo#mobile" },
       { label: "WordPress SEO", href: "/services/seo#wordpress" },
-      { label: "Shopify SEO", href: "/services/seo#shopify" },
-      { label: "GMB Optimization", href: "/services/seo#gmb" },
+      { label: "Shopify SEO", href: "/services/shopify/" },
+      { label: "Google Business Profile", href: "/services/local-seo/" },
       { label: "Schema Markup", href: "/services/seo#schema" },
       { label: "Core Web Vitals", href: "/services/seo#cwv" },
     ],
@@ -44,7 +43,7 @@ const tabs = [
   {
     label: "PPC & Ads",
     links: [
-      { label: "Google Ads", href: "/services/ppc#google" },
+      { label: "Google Ads", href: "/services/google-ads/" },
       { label: "Facebook Ads", href: "/services/ppc#facebook" },
       { label: "Instagram Ads", href: "/services/ppc#instagram" },
       { label: "LinkedIn Ads", href: "/services/ppc#linkedin" },
@@ -100,6 +99,8 @@ const tabs = [
     links: [
       { label: "Mumbai", href: "/locations/mumbai" },
       { label: "Delhi", href: "/locations/delhi" },
+      { label: "Noida", href: "/locations/noida" },
+      { label: "Gurugram", href: "/locations/gurugram" },
       { label: "Bangalore", href: "/locations/bangalore" },
       { label: "Hyderabad", href: "/locations/hyderabad" },
       { label: "Chennai", href: "/locations/chennai" },
@@ -111,7 +112,7 @@ const tabs = [
   {
     label: "Web Design",
     links: [
-      { label: "WordPress Development", href: "/services/web-design#wordpress" },
+      { label: "WordPress Development", href: "/services/wordpress-development/" },
       { label: "Shopify Development", href: "/services/web-design#shopify" },
       { label: "Custom Web Design", href: "/services/web-design#custom" },
       { label: "Landing Page Design", href: "/services/web-design#landing" },
@@ -127,7 +128,7 @@ const tabs = [
   },
 ];
 
-const HIDDEN_ON = ["/dashboard", "/login", "/forgot-password", "/reset-password"];
+const HIDDEN_ON = ["/dashboard", "/portal", "/embed", "/login", "/forgot-password", "/reset-password"];
 
 export default function QuickLinksSection() {
   const pathname = usePathname();

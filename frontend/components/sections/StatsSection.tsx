@@ -6,9 +6,8 @@ import { useGSAPWithRef, gsap, SplitText } from "@/hooks/useGSAP";
 const stats = [
   {
     value: 90, suffix: " Days", prefix: "",
-    label: "First Results", color: "#2563EB",
-    icon: "🚀", desc: "Guaranteed roadmap delivery",
-    barPct: 90,
+    label: "Planning Horizon", color: "#2563EB",
+    icon: "🚀", desc: "Priorities for the next quarter",
     gradient: "linear-gradient(135deg, rgba(37,99,235,0.18) 0%, rgba(37,99,235,0.04) 100%)",
     glowColor: "rgba(37,99,235,0.25)",
   },
@@ -16,39 +15,34 @@ const stats = [
     value: 14, suffix: "+", prefix: "",
     label: "Services Offered", color: "#4338CA",
     icon: "⚙️", desc: "SEO, Ads, Web, AI & more",
-    barPct: 80,
     gradient: "linear-gradient(135deg, rgba(67,56,202,0.18) 0%, rgba(67,56,202,0.04) 100%)",
     glowColor: "rgba(67,56,202,0.25)",
   },
   {
-    value: 16, suffix: "+", prefix: "",
-    label: "Cities in India", color: "#7C3AED",
-    icon: "📍", desc: "Mumbai, Delhi, Bangalore & more",
-    barPct: 75,
+    value: 0, suffix: "Delhi", prefix: "",
+    label: "Based in India", color: "#7C3AED",
+    icon: "📍", desc: "See our work and contact details",
     gradient: "linear-gradient(135deg, rgba(124,58,237,0.18) 0%, rgba(124,58,237,0.04) 100%)",
     glowColor: "rgba(124,58,237,0.25)",
   },
   {
     value: 0, suffix: " Lock-in", prefix: "No", // displayed as "No Lock-in"
-    label: "Cancel Anytime", color: "#2563EB",
+    label: "Monthly Plans", color: "#2563EB",
     icon: "🔓", desc: "Month-to-month contracts",
-    barPct: 100,
     gradient: "linear-gradient(135deg, rgba(37,99,235,0.18) 0%, rgba(37,99,235,0.04) 100%)",
     glowColor: "rgba(37,99,235,0.25)",
   },
   {
-    value: 51, suffix: "+", prefix: "",
-    label: "Published Guides", color: "#4338CA",
+    value: 0, suffix: "Guides", prefix: "",
+    label: "Practical Reading", color: "#4338CA",
     icon: "📝", desc: "SEO & marketing content",
-    barPct: 65,
     gradient: "linear-gradient(135deg, rgba(67,56,202,0.18) 0%, rgba(67,56,202,0.04) 100%)",
     glowColor: "rgba(67,56,202,0.25)",
   },
   {
-    value: 24, suffix: "h", prefix: "",
+    value: 1, suffix: " day", prefix: "",
     label: "Response Time", color: "#7C3AED",
-    icon: "⚡", desc: "Avg. first reply time",
-    barPct: 85,
+    icon: "⚡", desc: "Business-day response target",
     gradient: "linear-gradient(135deg, rgba(124,58,237,0.18) 0%, rgba(124,58,237,0.04) 100%)",
     glowColor: "rgba(124,58,237,0.25)",
   },
@@ -108,28 +102,6 @@ export default function StatsSection() {
         }
       );
 
-      /* ── GSAP counter + bar fill for each card ─────────────── */
-      cards.forEach((card, i) => {
-        const stat = stats[i];
-        const barFill = card.querySelector<HTMLElement>(".stat-bar-fill");
-
-        // Numbers render statically + honestly in the markup and fade in with
-        // the card — no JS number counter that can ever flash "0".
-        if (barFill) {
-          gsap.fromTo(
-            barFill,
-            { scaleX: 0 },
-            {
-              scaleX: stat.barPct / 100,
-              duration: 1.8,
-              ease: "power3.out",
-              delay: i * 0.07 + 0.15,
-              scrollTrigger: { trigger: card, start: "top 80%", toggleActions: "play none none none" },
-            }
-          );
-        }
-      });
-
       /* ── Parallax background orbs ───────────────────────────── */
       const orb = sectionRef.current.querySelector<HTMLElement>(".stats-bg-orb");
       if (orb) {
@@ -160,12 +132,12 @@ export default function StatsSection() {
       <div className="container">
         {/* Header */}
         <div className="stats-header-v2">
-          <span className="section-label stats-section-label">By The Numbers</span>
+          <span className="section-label stats-section-label">Our Approach</span>
           <h2 className="stats-heading">
-            Results That <span className="gradient-text-mint">Speak Louder</span> Than Promises
+            How we <span className="gradient-text-mint">work</span>
           </h2>
           <p className="stats-subhead">
-            Real metrics. Real clients. Real compounding growth.
+            Explore our services, read our guides and review the work we share.
           </p>
         </div>
 
@@ -201,20 +173,6 @@ export default function StatsSection() {
 
               {/* Label */}
               <div className="sc-label">{s.label}</div>
-
-              {/* Progress bar */}
-              <div className="stat-bar-track">
-                <div
-                  className="stat-bar-fill"
-                  style={{
-                    background: `linear-gradient(90deg, ${s.color}, ${s.color}80)`,
-                    transformOrigin: "left center",
-                  }}
-                />
-                <span className="stat-bar-pct" style={{ color: s.color }}>
-                  {s.barPct}%
-                </span>
-              </div>
 
               {/* Glow border on hover */}
               <div className="sc-glow-border" />
@@ -349,32 +307,6 @@ export default function StatsSection() {
           font-size: 0.85rem; font-weight: 700;
           color: var(--color-text-primary);
           margin-bottom: 1.25rem;
-        }
-
-        /* ── Progress bar ─────────────────────────────────────────── */
-        .stat-bar-track {
-          display: flex; align-items: center; gap: 0.75rem;
-          height: 4px;
-          background: rgba(15, 23, 42, 0.07);
-          border-radius: 100px;
-          overflow: visible;
-          position: relative;
-        }
-        .stat-bar-fill {
-          height: 100%;
-          border-radius: 100px;
-          width: 100%;
-          position: absolute;
-          left: 0; top: 0;
-        }
-        .stat-bar-pct {
-          position: absolute;
-          right: 0;
-          top: -20px;
-          font-size: 0.58rem;
-          font-weight: 700;
-          letter-spacing: 0.04em;
-          white-space: nowrap;
         }
 
         /* ── Bottom CTA strip ─────────────────────────────────────── */

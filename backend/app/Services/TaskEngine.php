@@ -22,6 +22,9 @@ use Illuminate\Support\Facades\Log;
  */
 class TaskEngine
 {
+    /** Tasks are leased while running so a killed cron process cannot strand work forever. */
+    private const RUN_LEASE_MINUTES = 20;
+
     /**
      * Claim the next runnable task for an agent.
      *
@@ -106,7 +109,11 @@ class TaskEngine
             );
         }
 
-        $backoffMinutes = 2 ** $task->retry_count;   // 2, 4, 8...
+        // Add bounded jitter so a burst of failures does not make every task
+        // wake on the same minute and hammer the same provider again.
+        $baseMinutes = min(60, 2 ** $task->retry_count); // 2, 4, 8...60
+        $jitter       = random_int(0, max(1, (int) ceil($baseMinutes * 0.25)));
+        $backoffMinutes = $baseMinutes + $jitter;
 
         $task->update([
             'status'   => AgentTask::RETRYING,
@@ -159,6 +166,8 @@ class TaskEngine
      */
     public function tick(): array
     {
+        $recovered = $this->recoverStaleRuns();
+
         $requeued = AgentTask::where('status', AgentTask::RETRYING)
             ->where(fn ($q) => $q->whereNull('deadline')->orWhere('deadline', '<=', now()))
             ->update(['status' => AgentTask::PENDING]);
@@ -171,6 +180,32 @@ class TaskEngine
             }
         }
 
-        return ['requeued' => $requeued, 'unblocked' => $unblocked];
+        return ['requeued' => $requeued + $recovered, 'unblocked' => $unblocked, 'recovered' => $recovered];
+    }
+
+    /**
+     * Recover tasks whose worker died after claiming them. This is deliberately
+     * conservative: only RUNNING tasks with an old heartbeat are re-queued,
+     * and the normal retry ladder still decides whether they eventually
+     * escalate to a human.
+     */
+    private function recoverStaleRuns(): int
+    {
+        $stale = AgentTask::where('status', AgentTask::RUNNING)
+            ->whereNotNull('started_at')
+            ->where('started_at', '<=', now()->subMinutes(self::RUN_LEASE_MINUTES))
+            ->get();
+
+        $recovered = 0;
+        foreach ($stale as $task) {
+            $this->fail($task, 'Recovered stale worker lease after ' . self::RUN_LEASE_MINUTES . ' minutes.');
+            $recovered++;
+            Log::warning('agent task recovered from stale lease', [
+                'task_uid' => $task->task_uid,
+                'agent' => $task->assigned_agent,
+            ]);
+        }
+
+        return $recovered;
     }
 }

@@ -62,7 +62,7 @@ class NewsletterComposerAgent extends BaseAgent
         $week = now()->format('d M Y');
 
         // How many opted-in subscribers will this reach?
-        $subscriberCount = Lead::where('source_type', 'newsletter')
+        $subscriberCount = Lead::prospects()->where('source_type', 'newsletter')
             ->whereNull('unsubscribed_at')
             ->whereNotNull('email')
             ->count();
@@ -199,7 +199,7 @@ CARD;
   <!-- Footer -->
   <div style="text-align:center;margin-top:22px;">
     <p style="color:#444;font-size:.73rem;">
-      TechGeekStudio · Mumbai, India ·
+      TechGeekStudio · Delhi, India ·
       <a href="https://techgeekstudio.com" style="color:#0AFF9D">techgeekstudio.com</a><br>
       <a href="{{unsubscribe}}" style="color:#444">Unsubscribe</a> ·
       <a href="https://techgeekstudio.com/blog" style="color:#444">All Articles</a>
@@ -210,3 +210,4 @@ CARD;
 HTML;
     }
 }
+

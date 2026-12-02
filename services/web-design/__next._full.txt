@@ -1,0 +1,362 @@
+1:"$Sreact.fragment"
+f:"/_next/static/chunks/27e2u1-8g6zqk.js"
+10:"/_next/static/chunks/2b_pyui685_v_.js"
+11:"/_next/static/chunks/1cd5iye1yir9o.js"
+12:I[68027,["$f","$10","$11"],"default",1]
+:HL["/_next/static/chunks/30sz5mu6j0eq_.css","style"]
+:HL["/_next/static/media/Inter-s.p.0gsaq8ukbf34m.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/JetBrainsMono-s.p.2rmhnsrc80fag.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSans-s.p.1nsast9qgxif8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSansItalic-s.p.3ay2isny9j-bi.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/Syne-s.p.0q5yk5_7q8isg.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2:Ta03,{"@context":"https://schema.org","@graph":[{"@type":["Organization","LocalBusiness","ProfessionalService"],"@id":"https://techgeekstudio.com/#organization","name":"TechGeekStudio","url":"https://techgeekstudio.com","logo":{"@type":"ImageObject","url":"https://techgeekstudio.com/favicon-192x192.png","width":192,"height":192},"image":"https://techgeekstudio.com/og/home.png","description":"Delhi-based digital marketing agency specialising in SEO, Google Ads, social media, conversion-focused websites and AI automation for businesses in India, the US, the UK, the Middle East and Australia.","telephone":"+919354223369","email":"hello@techgeekstudio.com","address":{"@type":"PostalAddress","streetAddress":"E-23, Harijan Basti","addressLocality":"Delhi","addressRegion":"Delhi","postalCode":"110096","addressCountry":"IN"},"geo":{"@type":"GeoCoordinates","latitude":28.6063,"longitude":77.3152},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"19:00"}],"priceRange":"₹₹","currenciesAccepted":"INR","paymentAccepted":"Cash, Credit Card, UPI, Bank Transfer","areaServed":["India","United States","United Kingdom","United Arab Emirates","Saudi Arabia","Australia"],"knowsAbout":["Search engine optimization","Local SEO","Google Ads","Pay-per-click advertising","Social media marketing","Content marketing","Email marketing","WhatsApp marketing","Conversion rate optimization","Lead generation","Web design","Shopify development","AI automation","AI agents","CRM development","Mobile app development"],"serviceType":["SEO Services","PPC Advertising","Social Media Marketing","Web Design","AI Automation","Content Marketing","Graphic Design","Mobile App Development","CRM Development"],"founder":{"@type":"Person","name":"Amit Ray","jobTitle":"Founder & CEO"},"sameAs":["https://www.linkedin.com/company/techgeekstudio","https://www.instagram.com/techgeekstudio","https://twitter.com/techgeekstudio","https://www.facebook.com/profile.php?id=61591901880669","https://in.pinterest.com/techgeekstudio/"]},{"@type":"WebSite","@id":"https://techgeekstudio.com/#website","url":"https://techgeekstudio.com","name":"TechGeekStudio","description":"India's AI-Powered Digital Marketing Agency","publisher":{"@id":"https://techgeekstudio.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://techgeekstudio.com/blog?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}9:X
+c:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$Ld","p":false,"v":null}}]]
+a:[["children",{"s":"web-design","h":512,"d":{"r":"$Lb","p":false,"v":"$9"},"c":"$Qc"}]]
+7:[["children",{"s":"services","h":512,"d":{"r":"$L8","p":false,"v":"$9"},"c":"$Qa"}]]
+0:{"P":null,"c":["","services","web-design",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/27e2u1-8g6zqk.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/2b_pyui685_v_.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/1cd5iye1yir9o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"kIn5da_variable p5xfBG_variable _6jmlyq_variable SUfubq_variable","children":[["$","head",null,{"children":[["$","meta",null,{"name":"theme-color","content":"#F8F9FA"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"children":[["$","a",null,{"href":"#main-content","className":"skip-nav","children":"Skip to main content"}],"$L3","$L4","$L5","$L6"]}]]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":"$Le","p":false,"v":null}},"m":"$undefined","G":["$12",["$L13"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"mifCgTJLuS64tUfUnybv5"}
+14:I[83642,["$f","$10","$11"],"AuthProvider"]
+15:I[65898,["$f","$10","$11"],"default"]
+16:I[57201,["$f","$10","$11"],"default"]
+17:I[14434,["$f","$10","$11"],"default"]
+18:I[7988,["$f","$10","$11"],"default"]
+19:I[39756,["$f","$10","$11"],"default"]
+1a:"/_next/static/chunks/06wsb2315vvly.js"
+1b:I[98168,["$f","$10","$11","$1a"],"default"]
+1c:I[37457,["$f","$10","$11"],"default"]
+28:I[79520,["$f","$10","$11"],""]
+29:"/_next/static/chunks/1mjz6_o_2xzg2.js"
+2a:"/_next/static/chunks/1wlse_8fzxjph.js"
+2b:"/_next/static/chunks/09rnzkug_ldo2.js"
+2c:I[28046,["$f","$10","$11","$29","$2a","$2b"],"default"]
+33:"ViewportBoundary"
+34:I[97367,["$f","$10","$11"],"$33"]
+36:"MetadataBoundary"
+37:I[97367,["$f","$10","$11"],"$36"]
+38:"$Sreact.suspense"
+1d:T2126,
+        @keyframes floatUp {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-18px); }
+        }
+        @keyframes glowPulse {
+          0%, 100% { text-shadow: 0 0 20px #2563EB, 0 0 40px #2563EB, 0 0 80px #2563EB33; }
+          50% { text-shadow: 0 0 40px #4338CA, 0 0 80px #4338CA, 0 0 120px #4338CA55; }
+        }
+        @keyframes scanLine {
+          0% { top: -2px; }
+          100% { top: 100%; }
+        }
+        @keyframes fadeInUp {
+          from { opacity: 0; transform: translateY(30px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes borderGlow {
+          0%, 100% { border-color: #2563EB44; box-shadow: 0 0 12px #2563EB22; }
+          50% { border-color: #4338CA66; box-shadow: 0 0 20px #4338CA33; }
+        }
+        @keyframes spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+        @keyframes counterSpin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(-360deg); }
+        }
+        @keyframes particleFloat {
+          0% { opacity: 0; transform: translateY(0) scale(0); }
+          20% { opacity: 1; transform: translateY(-20px) scale(1); }
+          80% { opacity: 1; }
+          100% { opacity: 0; transform: translateY(-80px) scale(0.5); }
+        }
+
+        .not-found-wrap {
+          min-height: 100vh;
+          background: #F8F9FA;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding: 2rem 1.5rem;
+          position: relative;
+          overflow: hidden;
+          font-family: system-ui, -apple-system, sans-serif;
+        }
+        .not-found-wrap::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background:
+            radial-gradient(ellipse 60% 40% at 30% 20%, #4338CA18 0%, transparent 60%),
+            radial-gradient(ellipse 50% 35% at 75% 75%, #7C3AED14 0%, transparent 55%),
+            radial-gradient(ellipse 40% 30% at 60% 10%, #2563EB10 0%, transparent 50%);
+          pointer-events: none;
+        }
+        .grid-bg {
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(#2563EB08 1px, transparent 1px),
+            linear-gradient(90deg, #2563EB08 1px, transparent 1px);
+          background-size: 60px 60px;
+          pointer-events: none;
+        }
+        .four-o-four {
+          font-size: clamp(7rem, 22vw, 16rem);
+          font-weight: 700;
+          line-height: 1;
+          letter-spacing: -0.04em;
+          color: transparent;
+          -webkit-text-stroke: 2px #2563EB;
+          animation: floatUp 4s ease-in-out infinite, glowPulse 3s ease-in-out infinite;
+          position: relative;
+          user-select: none;
+        }
+        .four-o-four::after {
+          content: '404';
+          position: absolute;
+          inset: 0;
+          color: #2563EB;
+          opacity: 0.05;
+          filter: blur(12px);
+          transform: scale(1.02);
+        }
+        .scanner-box {
+          position: relative;
+          display: inline-block;
+          overflow: hidden;
+        }
+        .scan-line {
+          position: absolute;
+          left: 0;
+          right: 0;
+          height: 2px;
+          background: linear-gradient(90deg, transparent, #2563EB, transparent);
+          animation: scanLine 2.5s linear infinite;
+          pointer-events: none;
+        }
+        .orbit-ring {
+          position: absolute;
+          border-radius: 50%;
+          border: 1px solid #4338CA33;
+          pointer-events: none;
+        }
+        .orbit-ring-1 {
+          width: 400px; height: 400px;
+          top: 50%; left: 50%;
+          margin-top: -200px; margin-left: -200px;
+          animation: spin 20s linear infinite;
+        }
+        .orbit-ring-2 {
+          width: 600px; height: 600px;
+          top: 50%; left: 50%;
+          margin-top: -300px; margin-left: -300px;
+          border-color: #7C3AED18;
+          animation: counterSpin 30s linear infinite;
+        }
+        .orbit-dot {
+          position: absolute;
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          top: -3px;
+          left: 50%;
+          margin-left: -3px;
+          box-shadow: 0 0 8px #2563EB;
+        }
+        .content-block {
+          text-align: center;
+          z-index: 10;
+          animation: fadeInUp 0.7s ease-out both;
+        }
+        .badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: #2563EB15;
+          border: 1px solid #2563EB40;
+          border-radius: 50px;
+          padding: 6px 16px;
+          font-size: 0.78rem;
+          color: #2563EB;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          margin-bottom: 1.5rem;
+        }
+        .badge-dot {
+          width: 6px; height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          display: inline-block;
+          box-shadow: 0 0 6px #2563EB;
+        }
+        .headline {
+          font-size: clamp(1.5rem, 4vw, 2.25rem);
+          font-weight: 700;
+          color: #fff;
+          margin: 1rem 0 0.75rem;
+          line-height: 1.2;
+          animation: fadeInUp 0.7s ease-out 0.1s both;
+        }
+        .sub {
+          color: #6b7280;
+          font-size: 1rem;
+          max-width: 480px;
+          margin: 0 auto 2.5rem;
+          line-height: 1.6;
+          animation: fadeInUp 0.7s ease-out 0.2s both;
+        }
+        .cta-row {
+          display: flex;
+          gap: 1rem;
+          justify-content: center;
+          flex-wrap: wrap;
+          margin-bottom: 3rem;
+          animation: fadeInUp 0.7s ease-out 0.3s both;
+        }
+        .btn-primary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: linear-gradient(135deg, #2563EB, #00cc7a);
+          color: #F8F9FA;
+          font-weight: 700;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          text-decoration: none;
+          transition: transform 0.2s, box-shadow 0.2s;
+          box-shadow: 0 4px 20px #2563EB44;
+        }
+        .btn-primary:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 30px #2563EB66;
+        }
+        .btn-secondary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: transparent;
+          color: #e5e7eb;
+          font-weight: 600;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          border: 1px solid #374151;
+          text-decoration: none;
+          transition: border-color 0.2s, color 0.2s, transform 0.2s;
+        }
+        .btn-secondary:hover {
+          border-color: #4338CA88;
+          color: #c084fc;
+          transform: translateY(-2px);
+        }
+        .quick-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 0.75rem;
+          max-width: 560px;
+          width: 100%;
+          margin: 0 auto;
+          animation: fadeInUp 0.7s ease-out 0.4s both;
+        }
+        @media (max-width: 480px) {
+          .quick-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        .quick-card {
+          background: #F1F5F9;
+          border: 1px solid #1f2937;
+          border-radius: 12px;
+          padding: 14px 12px;
+          text-decoration: none;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 4px;
+          transition: border-color 0.25s, transform 0.2s, background 0.25s;
+          text-align: center;
+        }
+        .quick-card:hover {
+          border-color: #2563EB55;
+          background: #2563EB08;
+          transform: translateY(-3px);
+          animation: borderGlow 2s ease-in-out infinite;
+        }
+        .quick-icon {
+          font-size: 1.4rem;
+          line-height: 1;
+          margin-bottom: 2px;
+        }
+        .quick-label {
+          font-size: 0.85rem;
+          font-weight: 600;
+          color: #e5e7eb;
+        }
+        .quick-desc {
+          font-size: 0.7rem;
+          color: #4b5563;
+        }
+        .error-code {
+          margin-top: 3rem;
+          font-family: monospace;
+          font-size: 0.72rem;
+          color: #1f2937;
+          animation: fadeInUp 0.7s ease-out 0.5s both;
+        }
+      3:["$","$L14",null,{"children":["$","$L15",null,{"children":[["$","$L16",null,{}],["$","$L17",null,{}],["$","$L18",null,{}],["$","main",null,{"id":"main-content","children":["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1b",null,{"children":["$","$L1c",null,{}]}],"templateStyles":[],"templateScripts":[["$","script","script-0",{"src":"/_next/static/chunks/06wsb2315vvly.js","async":true,"nonce":"$undefined"}]],"notFound":[[["$","style",null,{"children":"$1d"}],"$L1e"],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],"$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27"]}]}]
+4:["$","$L28",null,{"id":"ga4-gtm","strategy":"lazyOnload","src":"https://www.googletagmanager.com/gtag/js?id=G-2EWTKRB03K"}]
+5:["$","$L28",null,{"id":"ga4-config","strategy":"afterInteractive","children":"\n          window.dataLayer = window.dataLayer || [];\n          function gtag(){dataLayer.push(arguments);}\n          gtag('js', new Date());\n          gtag('config', 'G-2EWTKRB03K', { page_path: window.location.pathname });\n        "}]
+6:["","","","",["$","$L28",null,{"id":"ms-clarity","strategy":"lazyOnload","children":"\n          (function(c,l,a,r,i,t,y){\n            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};\n            t=l.createElement(r);t.async=1;t.src=\"https://www.clarity.ms/tag/\"+i;\n            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);\n          })(window, document, \"clarity\", \"script\", \"xm6bumnalq\");\n        "}]]
+8:["$","$1","c",{"children":[null,["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1c",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+b:["$","$1","c",{"children":[null,["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1c",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+d:["$","$1","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"name\":\"Website Design Services\",\"description\":\"Conversion-focused websites and landing pages built on Next.js and WordPress. Fast, SEO-optimised and mobile-first.\",\"url\":\"https://techgeekstudio.com/services/web-design\",\"provider\":{\"@type\":\"Organization\",\"@id\":\"https://techgeekstudio.com/#organization\",\"name\":\"TechGeekStudio\"},\"areaServed\":{\"@type\":\"Country\",\"name\":\"India\"},\"offers\":{\"@type\":\"Offer\",\"price\":\"15000\",\"priceCurrency\":\"INR\",\"availability\":\"https://schema.org/InStock\"}}"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://techgeekstudio.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Services\",\"item\":\"https://techgeekstudio.com/services\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Website Design\",\"item\":\"https://techgeekstudio.com/services/web-design\"}]}"}}],["$","$L2c",null,{"hideSchemas":true,"color":"#2563EB","badge":"Website Design","title":"Websites That Convert.","titleHighlight":"Not Just Impress.","subtitle":"Every pixel has a purpose. We design and build high-performance websites that look stunning and systematically turn visitors into customers.","heroStats":[{"value":"Conversion","label":"Focused Layouts"},{"value":"Speed","label":"Core Web Vitals Work"},{"value":"₹15,000","label":"Landing Pages From"}],"services":[{"title":"Website Design","desc":"Custom, mobile-first website designs focused on clarity, trust and conversion. Need custom features or a new platform? See our website development service."},{"title":"Landing Page Design","desc":"High-converting landing pages for PPC campaigns, product launches, and lead generation. A/B tested from day one."},{"title":"E-Commerce Development","desc":"Shopify, WooCommerce, and custom e-commerce builds optimized for product discovery and checkout conversion."},{"title":"UI/UX Design","desc":"User research, wireframing, prototyping, and design systems that make complex products simple and delightful to use."},{"title":"Core Web Vitals Optimization","desc":"Page speed optimization, LCP/CLS/FID improvements, image optimization, and caching strategies for fast, stable pages."},{"title":"Conversion Rate Optimization","desc":"Heatmaps, session recordings, A/B testing, and UX improvements to squeeze more conversions from existing traffic."},{"title":"Website Maintenance","desc":"Monthly maintenance packages covering security updates, backups, content updates, and performance monitoring."},{"title":"Website SEO Integration","desc":"Technical SEO is baked into every build — schema markup, sitemap, robots.txt, canonical tags, and more."}],"process":[{"step":"01","title":"Discovery","desc":"Business goals, user personas, competitor analysis, and technical requirements gathering."},{"step":"02","title":"Wireframe & Design","desc":"Lo-fi wireframes → hi-fi Figma mockups → client approval before a single line of code."},{"step":"03","title":"Development","desc":"Fast, clean code. Mobile-first responsive build with CMS integration."},{"step":"04","title":"QA & Optimization","desc":"Cross-browser testing, Core Web Vitals optimization, and performance fine-tuning."},{"step":"05","title":"Launch & Support","desc":"Smooth launch with DNS management, post-launch monitoring, and ongoing support."}],"faq":[],"longForm":[{"heading":"Your Website Is Your Hardest-Working Marketing Asset","body":["Your website is the one channel you fully own — the place every ad, email, search result, and social post ultimately sends people. When it is fast, clear, and built to convert, it multiplies the return on everything else you do in marketing. When it is slow, confusing, or dated, it quietly undermines all of it, turning hard-won traffic into bounces.","We build websites as growth assets, not digital brochures. Every decision — structure, copy, speed, layout, and calls to action — is made to move a visitor toward an enquiry or a sale. The result is a site that does not just look professional but measurably earns its keep.","That mindset matters even more in competitive Indian markets, where buyers compare several options in minutes. A website that loads instantly, communicates value clearly, and makes the next step obvious wins business that a prettier-but-slower competitor loses. We bring the same discipline to every project regardless of size — a five-page brochure site and a large e-commerce platform are both engineered to earn attention, build trust, and convert, because the fundamentals of a high-performing website do not change with scale, only the complexity of executing them well."]},{"heading":"Performance and Core Web Vitals by Default","body":["Speed is not a nice-to-have; it is a ranking factor and a conversion factor. Google measures real-world loading, interactivity, and visual stability through Core Web Vitals, and every additional second of load time costs you conversions. We build sites that consistently score well on PageSpeed Insights through code splitting, image optimization in next-gen formats, lazy loading, CDN delivery, and minimal third-party bloat.","Because performance is engineered in from the first line of code rather than patched on later, your site stays fast as it grows. That foundation makes your SEO work harder, your ad landing pages convert better, and your visitors far less likely to leave before the page even finishes loading."]},{"heading":"Conversion-First Design, Not Just Pretty Pages","body":["A beautiful website that does not convert is an expensive liability. We design around the actions you want visitors to take, using clear visual hierarchy, persuasive copy, strategically placed calls to action, trust signals, and friction-free forms. Layout, colour, and content all work together to guide the visitor toward becoming a lead or customer.","We apply conversion-rate-optimization principles — reducing form fields, surfacing social proof near decision points, and making the primary action obvious on every screen. The goal is a site where a higher percentage of the traffic you already have turns into real business, which is almost always cheaper than buying more traffic."]},{"heading":"Built on Modern, SEO-Friendly Technology","body":["We build on a modern stack — Next.js and React for fast, SEO-friendly front-ends, Laravel for robust back-ends and APIs, and Shopify or WooCommerce for e-commerce — choosing the right tool for your needs rather than forcing every project into the same template. Semantic HTML, clean URL structures, schema markup, and server-side rendering are built in, so your site is primed to rank from launch day.","Crucially, SEO is baked in from the start rather than bolted on later. Proper heading structure, fast rendering, image alt text, XML sitemaps, and a blog-ready CMS mean you are not paying twice — once to build the site and again to make it search-friendly."]},{"heading":"Mobile-First for an India-First Audience","body":["With the majority of Indian web traffic coming from mobile devices, mobile-first is our default, not an afterthought. We design and test on real devices across iOS and Android, ensuring touch targets, navigation, and forms work flawlessly on smaller screens and slower connections.","A genuinely mobile-optimized experience — fast on 4G, easy to navigate with a thumb, and one tap away from calling or messaging you — is often the single biggest driver of conversions for local and service businesses whose customers are searching on the go."]},{"heading":"E-Commerce and Payment Integration","body":["For online stores we build high-performance e-commerce experiences with smooth product discovery, a frictionless checkout, and integrations that fit the Indian market — Razorpay, PayU, CCAvenue, Cashfree, and UPI, alongside international gateways like Stripe and PayPal for global sellers. We handle product catalog management, inventory, order tracking, and GST-compliant invoicing.","Every storefront is built for both conversion and SEO, with product schema, fast category and product pages, and a structure that scales from a handful of products to thousands without becoming slow or hard to crawl."]},{"heading":"Launch, Maintenance, and Ongoing Support","body":["A great launch is the start, not the finish. Every site ships with cross-browser testing, a security pass, and careful go-live handling, and comes with a maintenance warranty. Beyond that we offer ongoing plans covering hosting management, security and plugin updates, content edits, uptime monitoring, and performance tuning.","We also make sure you are never locked out of your own site — you get a user-friendly CMS to update content yourself, full ownership of all assets, and a partner on call when you need bigger changes. The result is a website that stays fast, secure, and effective long after launch."]},{"heading":"Redesigns and Migrations Without Losing Rankings","body":["Redesigning an existing website carries a hidden risk most teams discover too late: a careless migration can wipe out years of accumulated SEO authority overnight. We treat redesigns and replatforming as an SEO-critical exercise — mapping every existing URL, preserving or redirecting it correctly, and carrying over the on-page signals that earn your current rankings. The result is a site that looks and performs better without the traffic collapse that so often follows a rebuild.","Before launch we benchmark your current performance, and after go-live we monitor rankings and crawl health closely, catching and resolving any issues before they cost you visibility or revenue."]},{"heading":"Forms, CRM, and Lead Capture Integration","body":["A website that generates enquiries is only as valuable as what happens after someone hits submit. We integrate contact, quote, and lead-capture forms directly with your CRM or lead management system, auto-tagging leads by source and triggering instant email or WhatsApp follow-up so no enquiry slips through the cracks. Speed-to-lead is one of the strongest predictors of conversion, and automation makes fast, consistent follow-up effortless.","Combined with conversion tracking, this turns your website into a measurable part of your sales pipeline — you can see exactly which pages and channels produce real leads, and invest accordingly."]},{"heading":"Analytics and Continuous Improvement Built In","body":["A website should get smarter over time, not stay frozen at launch. We build in analytics from day one — GA4, conversion tracking, and event tracking on the actions that matter — so you can see how real visitors behave: where they come from, what they click, where they drop off, and which pages drive enquiries. That visibility turns guesswork into informed decisions.","With that data we run iterative improvements long after launch: testing headlines and calls to action, refining layouts that underperform, and doubling down on the pages and paths that convert. A website backed by analytics and a willingness to iterate compounds in value, steadily turning more of your existing traffic into customers month after month."]}]}],"$L2d","$L2e"],["$L2f","$L30","$L31"],"$L32"]}]
+e:["$","$1","h",{"children":[null,["$","$L34",null,{"children":"$L35"}],["$","$L37",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$38",null,{"name":"Next.Metadata","children":"$L39"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+13:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+3a:I[22016,["$f","$10","$11","$29","$2a","$2b"],""]
+3b:I[95051,["$f","$10","$11"],"default"]
+3c:I[87392,["$f","$10","$11"],"default"]
+3d:I[2247,["$f","$10","$11"],"default"]
+3e:I[32754,["$f","$10","$11"],"default"]
+3f:I[64925,["$f","$10","$11"],"default"]
+40:I[53202,["$f","$10","$11"],"default"]
+41:I[89283,["$f","$10","$11"],"default"]
+42:I[4345,["$f","$10","$11"],"default"]
+43:I[46420,["$f","$10","$11"],"default"]
+44:I[5500,["$f","$10","$11","$29","$2a","$2b"],"Image"]
+46:I[29748,["$f","$10","$11","$29","$2a","$2b"],"default"]
+47:I[97367,["$f","$10","$11"],"OutletBoundary"]
+9:C
+1e:["$","div",null,{"className":"not-found-wrap","children":[["$","div",null,{"className":"grid-bg"}],["$","div",null,{"className":"orbit-ring orbit-ring-1","children":["$","div",null,{"className":"orbit-dot"}]}],["$","div",null,{"className":"orbit-ring orbit-ring-2"}],["$","div",null,{"className":"content-block","children":[["$","div",null,{"className":"badge","children":[["$","span",null,{"className":"badge-dot"}],"Error 404"]}],["$","div",null,{"className":"scanner-box","children":[["$","div",null,{"className":"scan-line"}],["$","div",null,{"className":"four-o-four","aria-hidden":"true","children":"404"}]]}],["$","h1",null,{"className":"headline","children":["Lost in the"," ",["$","span",null,{"style":{"color":"#2563EB"},"children":"Digital Space?"}]]}],["$","p",null,{"className":"sub","children":"The page you're looking for doesn't exist or may have been moved. Let us guide you back to something useful."}],["$","div",null,{"className":"cta-row","children":[["$","$L3a",null,{"href":"/","className":"btn-primary","children":"⌂ Go Home"}],["$","$L3a",null,{"href":"/contact/","className":"btn-secondary","children":"✉ Contact Us"}]]}],["$","nav",null,{"aria-label":"Quick navigation","children":["$","div",null,{"className":"quick-grid","children":[["$","$L3a","/",{"href":"/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⌂"}],["$","span",null,{"className":"quick-label","children":"Home"}],["$","span",null,{"className":"quick-desc","children":"Back to start"}]]}],["$","$L3a","/services/",{"href":"/services/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⚡"}],["$","span",null,{"className":"quick-label","children":"Services"}],["$","span",null,{"className":"quick-desc","children":"What we do"}]]}],["$","$L3a","/blog/",{"href":"/blog/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✍"}],["$","span",null,{"className":"quick-label","children":"Blog"}],["$","span",null,{"className":"quick-desc","children":"Expert insights"}]]}],["$","$L3a","/portfolio/",{"href":"/portfolio/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◈"}],["$","span",null,{"className":"quick-label","children":"Portfolio"}],["$","span",null,{"className":"quick-desc","children":"Our work"}]]}],["$","$L3a","/about/",{"href":"/about/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◎"}],["$","span",null,{"className":"quick-label","children":"About"}],["$","span",null,{"className":"quick-desc","children":"Our story"}]]}],["$","$L3a","/contact/",{"href":"/contact/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✉"}],["$","span",null,{"className":"quick-label","children":"Contact"}],["$","span",null,{"className":"quick-desc","children":"Get in touch"}]]}]]}]}],["$","p",null,{"className":"error-code","children":"TechGeekStudio · HTTP 404 · Page not found"}]]}]]}]
+49:I[27201,["$f","$10","$11"],"IconMark"]
+1f:["$","$L3b",null,{}]
+20:["$","$L3c",null,{}]
+21:["$","$L3d",null,{}]
+22:["$","$L3e",null,{}]
+23:["$","$L3f",null,{}]
+24:["$","$L40",null,{}]
+25:["$","$L41",null,{}]
+26:["$","$L42",null,{}]
+27:["$","$L43",null,{}]
+45:T413,
+        .hostinger-partner { background: var(--color-bg-dark); }
+        .hostinger-partner__card {
+          display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2rem 3rem; align-items: center;
+          background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: 20px;
+          padding: clamp(1.5rem, 4vw, 2.5rem);
+        }
+        .hostinger-partner__copy h2 { font-size: clamp(1.4rem, 2.6vw, 2rem); margin: 0.5rem 0 0.75rem; }
+        .hostinger-partner__copy p { margin: 0; color: var(--color-text-secondary); line-height: 1.7; max-width: 60ch; }
+        .hostinger-partner__actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.25rem; }
+        .hostinger-badge { display: inline-block; line-height: 0; border-radius: 8px; }
+        .hostinger-badge:focus-visible { outline: 2px solid #673DE6; outline-offset: 3px; }
+        .hostinger-badge img { max-width: 100%; height: auto; }
+        @media (max-width: 720px) { .hostinger-partner__card { grid-template-columns: 1fr; } }
+      2d:["$","section",null,{"className":"hostinger-partner section-padding","aria-labelledby":"hostinger-partner-title","children":[["$","div",null,{"className":"container","children":["$","div",null,{"className":"hostinger-partner__card","children":[["$","div",null,{"className":"hostinger-partner__badge","children":["$","a",null,{"href":"https://www.hostinger.com/in?REFERRALCODE=KQERAYAMIUQL","target":"_blank","rel":"sponsored nofollow noopener noreferrer","className":"hostinger-badge","aria-label":"TechGeekStudio is an official Hostinger Partner. Opens Hostinger's partner page.","children":["$","$L44",null,{"src":"/partners/hostinger-partner-badge.svg","alt":"Hostinger Partner","width":200,"height":75,"loading":"lazy"}]}]}],["$","div",null,{"className":"hostinger-partner__copy","children":[["$","span",null,{"className":"section-label","children":"Hosting"}],["$","h2",null,{"id":"hostinger-partner-title","children":"Hosting Through Our Hostinger Partnership"}],["$","p",null,{"children":"TechGeekStudio is an official Hostinger partner. When your website needs hosting, we can set it up on Hostinger in an account you own, configure SSL, backups and caching, and let you know about any partner offers available when you sign up."}],["$","div",null,{"className":"hostinger-partner__actions","children":[["$","$L3a",null,{"href":"/contact/?service=Website%20Design%20%26%20Development","className":"btn btn-primary","children":"Ask About Hosting →"}],["$","$L3a",null,{"href":"/partners/","className":"btn btn-ghost","children":"Platforms We Work With"}]]}]]}]]}]}],["$","style",null,{"children":"$45"}]]}]
+2e:["$","$L46",null,{"pageSlug":"services/web-design","title":"Website Design FAQs","subtitle":"Answers about our web development process, technologies, timelines, and pricing."}]
+2f:["$","script","script-0",{"src":"/_next/static/chunks/1mjz6_o_2xzg2.js","async":true,"nonce":"$undefined"}]
+30:["$","script","script-1",{"src":"/_next/static/chunks/1wlse_8fzxjph.js","async":true,"nonce":"$undefined"}]
+31:["$","script","script-2",{"src":"/_next/static/chunks/09rnzkug_ldo2.js","async":true,"nonce":"$undefined"}]
+32:["$","$L47",null,{"children":["$","$38",null,{"name":"Next.MetadataOutlet","children":"$@48"}]}]
+35:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+39:[["$","title","0",{"children":"Website Design Services India | Conversion-Focused Web Design | TechGeekStudio"}],["$","meta","1",{"name":"description","content":"Website design services for businesses: conversion-focused, mobile-first websites and landing pages that turn visitors into enquiries. Landing pages from ₹15,000."}],["$","meta","2",{"name":"author","content":"TechGeekStudio"}],["$","meta","3",{"name":"creator","content":"TechGeekStudio"}],["$","meta","4",{"name":"robots","content":"index, follow"}],["$","meta","5",{"name":"googlebot","content":"index, follow"}],["$","link","6",{"rel":"canonical","href":"https://techgeekstudio.com/services/web-design/"}],["$","meta","7",{"property":"og:title","content":"Website Design Services India | TechGeekStudio"}],["$","meta","8",{"property":"og:description","content":"Conversion-focused, mobile-first websites and landing pages that turn visitors into enquiries."}],["$","meta","9",{"property":"og:url","content":"https://techgeekstudio.com/services/web-design/"}],["$","meta","10",{"property":"og:image","content":"https://techgeekstudio.com/og/web-design.png"}],["$","meta","11",{"property":"og:image:width","content":"1200"}],["$","meta","12",{"property":"og:image:height","content":"630"}],["$","meta","13",{"property":"og:image:alt","content":"TechGeekStudio Web Design"}],["$","meta","14",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","15",{"name":"twitter:title","content":"Website Design Services India | TechGeekStudio"}],["$","meta","16",{"name":"twitter:description","content":"Conversion-focused, mobile-first websites and landing pages. Landing pages from ₹15,000."}],["$","meta","17",{"name":"twitter:image","content":"https://techgeekstudio.com/og/web-design.png"}],["$","link","18",{"rel":"icon","href":"/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","link","19",{"rel":"icon","href":"/favicon.svg","type":"image/svg+xml"}],["$","link","20",{"rel":"icon","href":"/favicon-32x32.png","type":"image/png","sizes":"32x32"}],["$","link","21",{"rel":"icon","href":"/favicon-16x16.png","type":"image/png","sizes":"16x16"}],["$","link","22",{"rel":"icon","href":"/favicon.ico","type":"image/x-icon"}],["$","link","23",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png","sizes":"180x180"}],["$","link","24",{"rel":"icon","href":"/favicon-192x192.png","sizes":"192x192"}],["$","$L49","25",{}]]
+48:null

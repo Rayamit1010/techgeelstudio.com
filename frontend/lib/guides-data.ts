@@ -17,7 +17,7 @@ export interface GuideSection {
 export interface Guide {
   slug: string;
   title: string;
-  category: "SEO" | "PPC" | "Content" | "Conversion" | "AI";
+  category: "SEO" | "PPC" | "Content" | "Conversion" | "AI" | "Hiring";
   excerpt: string;
   readingTime: number; // minutes
   updated: string;     // ISO date
@@ -685,6 +685,11 @@ export const GUIDES: Guide[] = [
       "\"How much does SEO cost?\" is the first question every business owner asks — and most agencies dodge it. This guide gives you honest market ranges for India in 2026, explains what you're actually paying for, and shows you how to tell a fair quote from a waste of money. SEO is an investment with a lag, not a switch you flip, so understanding the pricing helps you budget for results rather than disappointment.",
     sections: [
       {
+        id: "compare-seo-quotes",
+        heading: "What should you compare in an SEO quote?",
+        body: ["Ask each agency to separate the audit, ongoing implementation, content production, and reporting. Find out who implements fixes, which pages are in scope, who approves content, and how enquiries are attributed. If the quote includes Google Ads, confirm the management fee and media spend separately."],
+      },
+      {
         id: "short-answer",
         heading: "The short answer",
         body: [
@@ -750,7 +755,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "seo-vs-ppc",
-    title: "SEO vs PPC: Which Is Right for Your Business?",
+    title: "SEO vs Google Ads for Small Businesses: Where to Put Your Budget",
     category: "SEO",
     excerpt: "Organic search or paid ads? A clear-eyed comparison of speed, cost, longevity and risk — and why the smartest businesses rarely choose just one.",
     readingTime: 8,
@@ -758,6 +763,12 @@ export const GUIDES: Guide[] = [
     intro:
       "SEO and PPC both put you in front of people searching on Google — but they work very differently, cost very differently, and suit different moments in a business's life. This guide compares them honestly so you can decide where your next rupee should go, rather than following whoever shouted loudest in your inbox.",
     sections: [
+      {
+        id: "where-to-start",
+        heading: "What should a small business start with?",
+        body: ["If you need to test demand quickly and can track qualified enquiries, Google Ads can help you learn which offers and landing pages convert. If buyers already search for your service and your organic pages are weak, improve those pages through SEO. If neither channel can produce measurable enquiries, fix tracking or the landing page first."],
+        list: ["Testing a new service: measure cost per qualified enquiry from a narrow campaign.", "Improving an established service: measure qualified organic enquiries by landing page.", "Running both: use the same qualification criteria for both channels and compare cost per qualified lead."],
+      },
       {
         id: "difference",
         heading: "The core difference",
@@ -1057,6 +1068,198 @@ export const GUIDES: Guide[] = [
     ],
     relatedGuides: ["ai-agents-for-business", "ai-automation-for-small-business"],
   },
+  {
+    slug: "outsource-digital-marketing-to-india",
+    title: "How to Outsource Digital Marketing to India: A Buyer's Guide",
+    category: "Hiring",
+    excerpt:
+      "What travels well offshore and what doesn't, how to vet an agency you'll never meet, who should own your accounts, and the data-protection and contract terms to settle before you sign.",
+    readingTime: 12,
+    updated: "2026-09-18",
+    intro:
+      "We're an Indian agency, so treat this as a guide written by an interested party — and judge it on whether the advice protects you. Most of it is about how to avoid a bad arrangement, including with us. Outsourcing marketing works when the work is well defined, you keep control of your own accounts, and the reporting shows leads rather than activity. It goes wrong in predictable ways, and almost all of them are avoidable at the contract stage.",
+    sections: [
+      {
+        id: "what-travels-well",
+        heading: "What works offshore, and what doesn't",
+        body: [
+          "Distance matters less for work that is measurable and system-based, and more for work that depends on being in the room. Before you look for a supplier, decide which parts of your marketing are which.",
+          "If a job needs someone to attend an event, walk into a shop, meet a journalist or answer a local phone number as your business, keep it at home. Most other marketing work is done in the same tools wherever the person sits.",
+        ],
+        list: [
+          "Travels well: technical SEO, content production, Google and Meta campaign management, website and store builds, analytics and tracking, reporting, automation.",
+          "Travels with care: content in your voice (agree a style guide and a named reviewer), design (agree references early), anything regulated where wording carries legal risk.",
+          "Keep local: in-person events, local PR and media relationships, sales calls in your accent and time zone, anything requiring physical presence.",
+        ],
+      },
+      {
+        id: "cost",
+        heading: "What the cost difference does and doesn't buy",
+        body: [
+          "The saving is real and it is mostly about salaries, not effort. The useful way to think about it is hours: for the same monthly fee you usually get more experienced hours on your account than you would at home. That's the whole trade.",
+          "What it doesn't buy is a supplier in your time zone, or someone who knows your local market instinctively. Good agencies close that gap with research and questions; bad ones paper over it with templates.",
+          "Be suspicious of prices far below the rest of the market. Marketing is labour, and a fee that can't fund the hours usually buys automated output, a shared junior, or work that quietly stops.",
+          "Agree the currency, payment method, schedule and who bears transfer fees before you sign. Indian agencies invoice from India; how VAT or GST applies to services you buy from overseas depends on your own registration and the reverse-charge rules, so confirm it with your accountant rather than your agency.",
+        ],
+      },
+      {
+        id: "vetting",
+        heading: "How to vet an agency you'll never meet",
+        body: [
+          "The aim is to replace claims with things you can check yourself. Anyone can write \"500+ projects\" on a homepage; very few can hand you five live URLs and two clients who'll take your call.",
+          "Ask these, and treat hesitation as an answer:",
+        ],
+        list: [
+          "Show me live client sites I can open right now, and tell me what you did on each.",
+          "Who will actually do the work, and will I speak to them or only to a manager?",
+          "Do you subcontract any of this? To whom?",
+          "Which of your case study results can you evidence in an analytics or ads account?",
+          "What would you do in the first 30 days, and what would you deliberately not do?",
+          "Can I speak to two current clients, including one who's been with you over a year?",
+          "What's your notice period, and what do I get if we stop — files, accounts, documentation?",
+        ],
+      },
+      {
+        id: "red-flags",
+        heading: "Red flags worth walking away from",
+        body: [
+          "These are not quirks of offshore suppliers; you'll meet them everywhere. They're just easier to miss when you can't drop by an office.",
+        ],
+        list: [
+          "Guaranteed rankings or guaranteed lead numbers. Nobody controls the search results, and a guarantee usually hides low-value keywords nobody searches.",
+          "Wanting your passwords instead of user access to your accounts.",
+          "Case studies with no client name, no URL and no way to verify the numbers.",
+          "A proposal with a price but no scope: no deliverables, no hours, no definition of done.",
+          "Reporting that shows impressions, rankings and \"activities completed\" but never leads or revenue.",
+          "Pressure to sign a twelve-month contract before any work has been done.",
+          "Vague answers about who owns the work and the accounts when the contract ends.",
+        ],
+      },
+      {
+        id: "access",
+        heading: "Access and ownership: the part people get wrong",
+        body: [
+          "This single decision prevents most horror stories. Every account should be created by you, in your name, with the agency added as a user. It costs nothing at the start and is painful to fix later.",
+          "If an agency creates your Google Ads account inside their own manager account, or registers your domain in their name, leaving them can mean losing your history, your data, or your website address.",
+        ],
+        list: [
+          "You own: the domain, hosting, website files, Google Analytics, Search Console, Google Ads, Meta Business Manager, your Google Business Profile, and your email platform.",
+          "The agency gets: user or manager access you can remove in one click.",
+          "Never share passwords. Every one of those platforms has a way to invite another user.",
+          "Agree in writing that content, designs and code produced for you belong to you on payment.",
+          "On exit: access removed, files handed over, and no 'setup fee' to get your own assets back.",
+        ],
+      },
+      {
+        id: "data-protection",
+        heading: "Data protection when the supplier is overseas",
+        body: [
+          "If you're sending personal data — customer lists, enquiry details, CRM exports — the responsibility stays with you, and the rules care about where the data goes. This is a summary of what usually applies, not legal advice; check it with your own adviser.",
+          "In the UK, personal data is covered by UK GDPR. India is not covered by the UK's adequacy regulations, so a transfer needs appropriate safeguards, typically the International Data Transfer Agreement or the UK addendum to the EU standard contractual clauses, plus a data processing agreement. The EU position is similar, using the EU clauses.",
+          "In Australia, Australian Privacy Principle 8 makes you accountable for what an overseas recipient does with personal information, so you need reasonable steps and usually a written agreement covering how it's handled.",
+          "The simplest risk reduction is to send less: give the agency access to your tools rather than exporting your customer database to them.",
+        ],
+        list: [
+          "Sign a data processing agreement, with the transfer mechanism your regulator expects.",
+          "Grant user access to your systems rather than sending exports.",
+          "Agree where data is stored and who can see it, including any subprocessors.",
+          "Set a rule for what happens to any data they do hold when the contract ends.",
+        ],
+      },
+      {
+        id: "communication",
+        heading: "Making the time difference a non-issue",
+        body: [
+          "India is on IST (UTC+5:30) all year and doesn't observe daylight saving. From the UK that's four and a half hours ahead in summer and five and a half in winter, so a UK morning is an Indian afternoon. From eastern Australia it's four and a half hours behind on AEST, so an Australian afternoon is an Indian morning; Perth is closer still, at two and a half hours.",
+          "In practice the gap causes delay through approvals, not through work. Decide who can say yes, and give that person a way to say it without a meeting.",
+        ],
+        list: [
+          "One standing weekly call at a time that suits you, same slot every week.",
+          "A written update that lands before your working day, so questions are ready when you start.",
+          "One named decision-maker on each side.",
+          "A shared board or document where work in progress is visible without asking.",
+          "An agreed response time for urgent issues, and a channel for them that isn't email.",
+        ],
+      },
+      {
+        id: "contract",
+        heading: "What to settle in the contract",
+        body: [
+          "A short, specific agreement protects both sides. The clauses below are the ones that matter when something goes wrong, which is the only time anyone reads a contract.",
+        ],
+        list: [
+          "Scope: the deliverables each month, and what counts as out of scope.",
+          "Ownership: accounts, content, designs and code are yours on payment.",
+          "Notice: a month either way is normal; be wary of long lock-ins early on.",
+          "Confidentiality and data processing, including subprocessors.",
+          "Payment: amount, currency, method, schedule, and who pays transfer charges.",
+          "Reporting: what you'll receive, how often, and which metrics define success.",
+          "Governing law and how disputes are handled, which matters more across borders.",
+        ],
+      },
+      {
+        id: "first-90-days",
+        heading: "What good looks like in the first 90 days",
+        body: [
+          "Set expectations by phase rather than by promised numbers. If an agency can't describe its first month in concrete tasks, it doesn't have a plan.",
+        ],
+        list: [
+          "Days 1–30: access granted, tracking and conversions verified, an audit of what exists, and a prioritised list of fixes with reasons.",
+          "Days 31–60: the fixes shipped, the first content or campaigns live, and reporting that already shows lead sources.",
+          "Days 61–90: results reviewed honestly, weak areas dropped, budget moved to what works, and a plan for the next quarter.",
+          "Throughout: you should be able to see what changed on your site and in your accounts without asking.",
+        ],
+      },
+      {
+        id: "start-small",
+        heading: "Start small, then commit",
+        body: [
+          "The cheapest way to test any agency, anywhere, is a small paid project with a clear deliverable: an audit, a landing page, a month of campaign management. You learn how they communicate, how they handle feedback and whether the work is any good, for a fraction of the cost of a bad year.",
+          "If the trial goes well, commit properly. Marketing rewards continuity, and switching supplier every few months resets the compounding that makes it work.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is outsourcing marketing to India cheaper?",
+        answer:
+          "Usually yes, because salaries are lower, and the practical effect is more experienced hours for the same monthly fee. The saving is not free: you give up a supplier in your own time zone, and you need to be clearer about scope and reporting than you would with someone down the road.",
+      },
+      {
+        question: "What should I never hand over to an agency?",
+        answer:
+          "Passwords, ownership of your domain, and ownership of your ad and analytics accounts. Create them yourself and add the agency as a user. Everything else is negotiable; those three cause the most damage when a relationship ends badly.",
+      },
+      {
+        question: "How do I check an agency's case studies are real?",
+        answer:
+          "Ask for live URLs you can open, then look for evidence of the work on the page itself. Ask which numbers can be shown inside an analytics or ads account, and ask to speak to two clients. An agency that can't produce any of that is asking you to take results on trust.",
+      },
+      {
+        question: "Does UK GDPR allow using an agency in India?",
+        answer:
+          "Yes, with safeguards. India isn't covered by the UK's adequacy regulations, so transfers of personal data normally need the International Data Transfer Agreement or the UK addendum to the EU clauses, along with a data processing agreement. Sending less data in the first place — access instead of exports — reduces the exposure. Confirm the details with your own adviser.",
+      },
+      {
+        question: "How do we handle the time difference day to day?",
+        answer:
+          "Fix one weekly call in your working hours, get a written update before your day starts, and name one decision-maker on each side. Most delays come from waiting for approvals, not from the work itself.",
+      },
+      {
+        question: "How long before we can judge the results?",
+        answer:
+          "Paid campaigns show signal within weeks, once conversion tracking is right. SEO and content take months, and how long depends on competition and where your site starts. What you can judge quickly is the quality of the work: audits, fixes shipped, reporting that shows lead sources.",
+      },
+    ],
+    related: [
+      { label: "Digital marketing for UK businesses", href: "/uk" },
+      { label: "Digital marketing for Australian businesses", href: "/australia" },
+      { label: "Marketing ROI Calculator", href: "/tools/marketing-roi-calculator" },
+      { label: "Free website audit", href: "/free-website-audit" },
+      { label: "Our pricing", href: "/pricing" },
+    ],
+    relatedGuides: ["how-much-does-seo-cost-in-india", "seo-vs-ppc", "technical-seo-basics"],
+  },
 ];
 
 export function getGuide(slug: string): Guide | undefined {
@@ -1067,6 +1270,6 @@ export function getAllGuideSlugs(): string[] {
   return GUIDES.map((g) => g.slug);
 }
 
-export const GUIDE_CATEGORIES = ["SEO", "PPC", "Content", "Conversion", "AI"] as const;
+export const GUIDE_CATEGORIES = ["SEO", "PPC", "Content", "Conversion", "AI", "Hiring"] as const;
 
 export const GUIDES_SITE = "https://techgeekstudio.com";

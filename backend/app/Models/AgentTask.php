@@ -67,6 +67,14 @@ class AgentTask extends Model
     {
         return $query->whereIn('status', [self::PENDING, self::QUEUED, self::RETRYING])
             ->where(function ($q) {
+                // RETRYING uses deadline as its backoff time. Without this
+                // guard the same worker claims its failed task again in this
+                // tick and exhausts every retry before the provider can recover.
+                $q->where('status', '!=', self::RETRYING)
+                    ->orWhereNull('deadline')
+                    ->orWhere('deadline', '<=', now());
+            })
+            ->where(function ($q) {
                 $q->where('approval_required', false)->orWhereNotNull('approved_at');
             });
     }
@@ -80,9 +88,10 @@ class AgentTask extends Model
             return true;
         }
 
-        return static::whereIn('task_uid', $uids)
-            ->where('status', '!=', self::COMPLETED)
-            ->doesntExist();
+        return static::whereIn('task_uid', array_unique($uids))
+            ->where('client_id', $this->client_id)
+            ->where('status', self::COMPLETED)
+            ->count() === count(array_unique($uids));
     }
 
     public function isTerminal(): bool
@@ -95,3 +104,4 @@ class AgentTask extends Model
         return $this->retry_count < $this->max_retries;
     }
 }
+

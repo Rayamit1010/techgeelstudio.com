@@ -46,6 +46,39 @@ final class KeywordSimilarity
         'canada','canadian','australia','australian',
     ];
 
+    /**
+     * Qualifiers that make a page a DIFFERENT page on the same subject.
+     *
+     * Same reasoning as TARGET_GEOS, one axis over. Jaccard treats every token
+     * equally, so a candidate that merely ADDS a qualifier to a covered head
+     * term scores high on the shared head alone:
+     *
+     *   "mobile app development case studies india"
+     *   "mobile app development company india"      -> 3/5 = 0.60
+     *
+     * which is exactly THRESHOLD, so it was rejected as a duplicate. But a case
+     * study, a pricing calculator and a company listing are three different
+     * pages serving three different searches. Blocking them is not preventing
+     * cannibalisation, it is refusing to write.
+     *
+     * Three axes, all genuine differentiators:
+     *  - FORMAT / INTENT: what kind of page is this
+     *  - TECHNOLOGY: which stack the reader is searching for
+     *  - SEGMENT: who it is for
+     */
+    public const DIFFERENTIATORS = [
+        // format / intent
+        'case','study','studies','pricing','price','cost','costs','calculator','checklist',
+        'template','templates','example','examples','tutorial','comparison','compare','review',
+        'reviews','alternative','alternatives','mistake','mistakes','trend','trends','statistic',
+        'statistics','choose','choosing','checklist','process','timeline','requirements',
+        // technology
+        'flutter','react','native','swift','kotlin','android','ios','wordpress','shopify',
+        'magento','laravel','nodejs','node','python','php','saas','ecommerce',
+        // segment
+        'enterprise','startup','startups','smb','freelance','agency-side','b2b','b2c',
+    ];
+
     /** Treat >= this as "the same topic". */
     public const THRESHOLD = 0.6;
 
@@ -86,6 +119,17 @@ final class KeywordSimilarity
             return array_values(array_unique($g));
         };
         if ($norm($ta) !== $norm($tb)) return 0.0;
+
+        // Differing qualifiers mean different pages, same as differing cities.
+        // "flutter app development india" is not a duplicate of
+        // "app development india", and a "pricing calculator" page is not a
+        // duplicate of a "company" page.
+        $quals = static function (array $t): array {
+            $q = array_values(array_intersect($t, self::DIFFERENTIATORS));
+            sort($q);
+            return $q;
+        };
+        if ($quals($ta) !== $quals($tb)) return 0.0;
 
         // Places already matched, so drop them from the topical comparison —
         // otherwise "india" inflates similarity between unrelated India posts.

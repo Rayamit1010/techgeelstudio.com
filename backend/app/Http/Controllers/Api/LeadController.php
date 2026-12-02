@@ -23,11 +23,13 @@ class LeadController extends Controller
             'service_interest' => 'nullable|string|max:255',
             'budget_range'     => 'nullable|string|max:100',
             'message'          => 'nullable|string|max:5000',
+            'website'          => 'nullable|string|max:500',
+            'goal'             => 'nullable|string|max:100',
             'turnstile_token'  => 'nullable|string',
-        ]);
+        ] + \App\Support\LeadAttribution::rules());
 
         // Strip HTML/script tags from free-text fields to prevent stored XSS
-        foreach (['name', 'company', 'message'] as $field) {
+        foreach (array_merge(['name', 'company', 'message', 'website', 'goal'], \App\Support\LeadAttribution::FIELDS) as $field) {
             if (isset($data[$field])) {
                 $data[$field] = strip_tags($data[$field]);
             }
@@ -63,10 +65,14 @@ class LeadController extends Controller
         $data['source_page'] = substr($referer, 0, 500);
         // Unrecognised values fall back to 'contact_form', so a surface missing
         // from this list is not rejected — it is silently misattributed.
-        $data['source_type'] = in_array($request->input('source_type'), ['contact_form','chatbot','audit_form','free_audit','whatsapp','referral','landing_page','organic','seo_checklist','lead_magnet','ppc_budget_template','website_audit','exit_intent_popup','cta_banner'])
+        $data['source_type'] = in_array($request->input('source_type'), ['contact_form','chatbot','audit_form','free_audit','whatsapp','referral','landing_page','organic','seo_checklist','lead_magnet','ppc_budget_template','website_audit','exit_intent_popup','cta_banner','google_ads_audit','local_seo_audit','website_cost_calculator'])
             ? $request->input('source_type')
             : 'contact_form';
         $data['status']      = 'new';
+
+        // Which channel produced this lead. Every lead before 2026-09-14 was
+        // stored without one, which made "revenue per channel" unanswerable.
+        $data['channel'] = \App\Support\LeadAttribution::channel($data);
 
         $lead = Lead::create($data);
 
@@ -130,7 +136,7 @@ class LeadController extends Controller
         // Lead-magnet downloaders get an instant welcome email that re-delivers the asset.
         // We tag the lead so the generic LeadNurtureAgent doesn't also send a follow-up;
         // the FollowUpSequencerAgent still runs its D+1..D+30 drip on top of this.
-        if (in_array($lead->source_type, ['seo_checklist', 'lead_magnet', 'ppc_budget_template'], true)) {
+        if (! $lead->is_test && in_array($lead->source_type, ['seo_checklist', 'lead_magnet', 'ppc_budget_template', 'google_ads_audit', 'local_seo_audit', 'website_cost_calculator'], true)) {
             try {
                 $this->sendLeadMagnetWelcome($lead);
                 $lead->update([
@@ -162,9 +168,57 @@ class LeadController extends Controller
         }
 
         return response()->json([
-            'message' => 'Thank you! We will reach out within 2 hours.',
-            'lead_id' => $lead->id,
+            'message'       => 'Thank you! We will reach out within 2 hours.',
+            'lead_id'       => $lead->id,
+            // Lets step 2 of the form add qualification details to THIS lead
+            // without an account. See details().
+            'details_token' => \App\Support\LeadAttribution::detailsToken($lead),
         ], 201);
+    }
+
+    /**
+     * Public: step 2 of the lead form - add qualification details.
+     *
+     * Step 1 saves the lead immediately, so a visitor who stops at step 2 is
+     * still captured. This fills in business, website, goal and budget
+     * afterwards. It needs the signed token step 1 returned, only fills empty
+     * fields, and expires after a day, so it cannot be used to rewrite
+     * someone else's enquiry.
+     */
+    public function details(Request $request, Lead $lead): JsonResponse
+    {
+        $data = $request->validate([
+            'details_token' => 'required|string',
+            'company'       => 'nullable|string|max:255',
+            'website'       => 'nullable|string|max:500',
+            'goal'          => 'nullable|string|max:100',
+            'budget_range'  => 'nullable|string|max:100',
+            'message'       => 'nullable|string|max:5000',
+        ]);
+
+        if (! \App\Support\LeadAttribution::detailsTokenValid($lead, $data['details_token'])) {
+            return response()->json(['message' => 'This form has expired. Please send a new enquiry.'], 403);
+        }
+
+        $updates = [];
+        foreach (['company', 'website', 'goal', 'budget_range', 'message'] as $field) {
+            $value = trim(strip_tags((string) ($data[$field] ?? '')));
+            if ($value !== '' && blank($lead->{$field})) {
+                $updates[$field] = $value;
+            }
+        }
+
+        if ($updates) {
+            $lead->update($updates);
+
+            try {
+                app(LeadScoringService::class)->scoreAndSave($lead->fresh());
+            } catch (\Throwable $e) {
+                \Illuminate\Support\Facades\Log::warning('Lead rescoring after details failed', ['lead_id' => $lead->id, 'error' => $e->getMessage()]);
+            }
+        }
+
+        return response()->json(['message' => 'Thanks - that helps us prepare.', 'updated' => array_keys($updates)]);
     }
 
     /**
@@ -178,22 +232,58 @@ class LeadController extends Controller
         $name = explode(' ', trim((string) $lead->name))[0] ?: 'there';
 
         // Asset per lead magnet — extendable as more magnets are added.
+        // Per-asset copy. The old single template told PPC calculator users to
+        // "download your checklist" and claimed "most sites we review fail
+        // 15-20 of these checks", a figure nobody measured.
         $assets = [
             'seo_checklist' => [
-                'label' => 'the 50-Point SEO Audit Checklist',
-                'url'   => 'https://techgeekstudio.com/resources/seo-audit-checklist.pdf',
+                'label'  => 'the 50-Point SEO Audit Checklist',
+                'url'    => 'https://techgeekstudio.com/resources/seo-audit-checklist.pdf',
+                'button' => 'Download your checklist',
+                'intro'  => 'In case your download did not start, here it is again:',
+                'body'   => 'Work through it section by section and tick off what you already have. The gaps you find are your roadmap.',
             ],
             'ppc_budget_template' => [
-                'label' => 'your PPC Budget Calculator & Plan',
-                'url'   => 'https://techgeekstudio.com/free-ppc-budget-template',
+                'label'  => 'your PPC Budget Calculator & Plan',
+                'url'    => 'https://techgeekstudio.com/free-ppc-budget-template',
+                'button' => 'Open your budget plan',
+                'intro'  => 'You can come back to the calculator any time:',
+                'body'   => 'Try a couple of budget and cost-per-click scenarios before you commit spend, and check that conversion tracking is in place so you can compare the plan with real results.',
+            ],
+            'google_ads_audit' => [
+                'label'  => 'your Google Ads audit request',
+                'url'    => 'https://techgeekstudio.com/free-google-ads-audit',
+                'button' => 'Revisit the scorecard',
+                'intro'  => 'We have your request and will reply within one business day to arrange read-only access to your account. You never need to share your password. Your scorecard is here if you want another look:',
+                'body'   => 'If you can, check that conversion tracking and location targeting are set up before we look. They affect every other number in the account.',
+            ],
+            'website_cost_calculator' => [
+                'label'  => 'your website quote request',
+                'url'    => 'https://techgeekstudio.com/tools/website-cost-calculator',
+                'button' => 'Revisit the calculator',
+                'intro'  => 'We have the scope you sent and will reply within one business day with any questions and a quote. The calculator is here if you want to change anything:',
+                'body'   => 'If you have examples of websites you like, or text and photos ready, send them to hello@techgeekstudio.com. They make the quote more accurate.',
+            ],
+            'local_seo_audit' => [
+                'label'  => 'your local SEO review request',
+                'url'    => 'https://techgeekstudio.com/free-local-seo-audit',
+                'button' => 'Revisit the scorecard',
+                'intro'  => 'We have your request and will reply within one business day. We review your Google Business Profile, reviews, listings and website from the outside, so you never need to share a password. Your scorecard is here if you want another look:',
+                'body'   => 'Before we look, check that you can log in to your Google Business Profile and that your business name, address and phone number match on your website and main listings.',
             ],
         ];
         $asset = $assets[$lead->source_type] ?? [
-            'label' => 'your free resource',
-            'url'   => 'https://techgeekstudio.com/free-seo-checklist',
+            'label'  => 'your free resource',
+            'url'    => 'https://techgeekstudio.com/tools',
+            'button' => 'See the free tools',
+            'intro'  => 'Here is the link again:',
+            'body'   => 'Take a look at the other free tools too.',
         ];
-        $assetLabel = $asset['label'];
-        $assetUrl   = $asset['url'];
+        $assetLabel  = $asset['label'];
+        $assetUrl    = $asset['url'];
+        $assetButton = $asset['button'];
+        $assetIntro  = $asset['intro'];
+        $assetBody   = $asset['body'];
 
         $html = <<<HTML
 <!DOCTYPE html><html>
@@ -208,11 +298,11 @@ class LeadController extends Controller
   </div>
   <div style="background:#13132a;border:1px solid rgba(123,47,255,.25);border-radius:14px;padding:28px;color:#C0C0DC;line-height:1.7;font-size:.94rem;">
     <p style="margin-top:0">Hi {$name},</p>
-    <p>Thanks for grabbing <strong style="color:#F0F0FF">{$assetLabel}</strong>! In case your download did not start, here it is again:</p>
+    <p>Thanks for <strong style="color:#F0F0FF">{$assetLabel}</strong>. {$assetIntro}</p>
     <div style="margin:22px 0;">
-      <a href="{$assetUrl}" style="display:inline-block;background:linear-gradient(135deg,#7B2FFF,#0AFF9D);color:#fff;text-decoration:none;padding:12px 24px;border-radius:8px;font-weight:700;font-size:.9rem">⬇ Download your checklist</a>
+      <a href="{$assetUrl}" style="display:inline-block;background:linear-gradient(135deg,#7B2FFF,#0AFF9D);color:#fff;text-decoration:none;padding:12px 24px;border-radius:8px;font-weight:700;font-size:.9rem">{$assetButton}</a>
     </div>
-    <p>Work through it section by section and tick off what you already have — the gaps you find are your roadmap. Most sites we review fail 15–20 of these checks, and each one is a ranking and revenue opportunity.</p>
+    <p>{$assetBody}</p>
     <p>Over the next couple of weeks we will share a few genuinely useful tips to help you act on it. And if you would rather we ran the audit for you — free — just hit reply or use the button below.</p>
     <div style="margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.06);">
       <a href="https://techgeekstudio.com/free-audit" style="display:inline-block;background:rgba(10,255,157,.12);border:1px solid rgba(10,255,157,.35);color:#0AFF9D;text-decoration:none;padding:11px 22px;border-radius:8px;font-weight:700;font-size:.87rem">Get a free professional audit →</a>
@@ -237,40 +327,39 @@ HTML;
     public function stats(): JsonResponse
     {
         $now = now();
-        $byStatus = Lead::selectRaw('status, COUNT(*) as count')
+        $byStatus = Lead::prospects()->selectRaw('status, COUNT(*) as count')
             ->groupBy('status')
             ->pluck('count', 'status')
             ->toArray();
 
         $total      = array_sum($byStatus);
-        $new        = $byStatus['new']        ?? 0;
-        $contacted  = $byStatus['contacted']  ?? 0;
-        $qualified  = $byStatus['qualified']  ?? 0;
-        $converted  = $byStatus['converted']  ?? 0;
-        $lost       = $byStatus['lost']       ?? 0;
+        $won        = $byStatus['won']        ?? 0;
 
-        $today    = Lead::whereDate('created_at', $now->toDateString())->count();
-        $thisWeek = Lead::whereBetween('created_at', [$now->copy()->startOfWeek(), $now->copy()->endOfWeek()])->count();
+        $today    = Lead::prospects()->whereDate('created_at', $now->toDateString())->count();
+        $thisWeek = Lead::prospects()->whereBetween('created_at', [$now->copy()->startOfWeek(), $now->copy()->endOfWeek()])->count();
 
         // 7-day trend (date → count)
         $trend = [];
         for ($i = 6; $i >= 0; $i--) {
             $date  = $now->copy()->subDays($i)->toDateString();
-            $count = Lead::whereDate('created_at', $date)->count();
+            $count = Lead::prospects()->whereDate('created_at', $date)->count();
             $trend[] = ['date' => $date, 'total' => $count];
         }
 
-        $conversionRate = $total > 0 ? round(($converted / $total) * 100, 1) : 0;
+        $conversionRate = $total > 0 ? round(($won / $total) * 100, 1) : 0;
+
+        $pipeline = [];
+        foreach (Lead::STATUSES as $status) {
+            $pipeline[$status] = (int) ($byStatus[$status] ?? 0);
+        }
 
         return response()->json([
             'total'           => $total,
-            'by_status'       => [
-                'new'        => $new,
-                'contacted'  => $contacted,
-                'qualified'  => $qualified,
-                'converted'  => $converted,
-                'lost'       => $lost,
-            ],
+            // 'converted' kept as an alias of won for older dashboard builds.
+            'by_status'       => $pipeline + ['converted' => $won],
+            'revenue_won'     => (float) Lead::prospects()->where('status', 'won')->sum('deal_value'),
+            'by_channel'      => Lead::prospects()->selectRaw("COALESCE(channel, 'unknown') as channel, COUNT(*) as leads, SUM(CASE WHEN status = 'won' THEN 1 ELSE 0 END) as won, SUM(CASE WHEN status = 'won' THEN COALESCE(deal_value, 0) ELSE 0 END) as revenue")
+                ->groupBy('channel')->orderByDesc('leads')->get(),
             'today'           => $today,
             'this_week'       => $thisWeek,
             'conversion_rate' => $conversionRate,
@@ -341,12 +430,24 @@ HTML;
     public function update(Request $request, Lead $lead): JsonResponse
     {
         $data = $request->validate([
-            'status'      => 'sometimes|in:new,contacted,qualified,converted,lost',
+            'is_test'     => 'sometimes|boolean',
+            'status'      => 'sometimes|in:' . implode(',', Lead::STATUSES) . ',converted',
+            'deal_value'  => 'sometimes|nullable|numeric|min:0',
             'notes'       => 'sometimes|nullable|string',
             'priority'    => 'sometimes|in:urgent,high,normal,low',
             'follow_up_at'=> 'sometimes|nullable|date',
             'assigned_to' => 'sometimes|nullable|string|max:255',
         ]);
+
+        // 'converted' was the old name for a won deal; accept it from any
+        // client still sending it.
+        if (($data['status'] ?? null) === 'converted') {
+            $data['status'] = 'won';
+        }
+
+        if (($data['status'] ?? null) === 'won' && ! $lead->won_at) {
+            $data['won_at'] = now();
+        }
 
         $lead->update($data);
         return response()->json($lead);
@@ -403,3 +504,4 @@ HTML;
         return $value;
     }
 }
+

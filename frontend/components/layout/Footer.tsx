@@ -1,14 +1,23 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { HostingerPartnerBadge } from "@/components/common/HostingerPartner";
 
 const services = [
   { href: "/services/seo", label: "SEO Services" },
+  { href: "/services/technical-seo", label: "Technical SEO" },
+  { href: "/services/ecommerce-seo", label: "Ecommerce SEO" },
   { href: "/services/ppc", label: "PPC / Google Ads" },
   { href: "/services/social-media", label: "Social Media Marketing" },
-  { href: "/services/web-design", label: "Web Design & Dev" },
+  { href: "/services/lead-generation", label: "Lead Generation" },
+  { href: "/services/conversion-rate-optimization", label: "Conversion Optimisation" },
+  { href: "/services/marketing-automation", label: "Marketing Automation" },
+  { href: "/services/web-design", label: "Web Design" },
+  { href: "/services/web-development", label: "Web Development" },
+  { href: "/services/wordpress-development", label: "WordPress Development" },
   { href: "/services/content-marketing", label: "Content Marketing" },
   { href: "/services/graphic-design", label: "Graphic Design" },
+  { href: "/services/white-label", label: "White Label for Agencies" },
   { href: "/services/shopify", label: "Shopify Development" },
   { href: "/services/app-development", label: "App Development" },
   { href: "/services/crm", label: "CRM Development" },
@@ -22,11 +31,19 @@ const quickLinks = [
   { href: "/portfolio", label: "Our Portfolio" },
   { href: "/blog", label: "Blog & Insights" },
   { href: "/guides", label: "Guides 📚" },
+  { href: "/research", label: "Research 📊" },
+  { href: "/uk", label: "For UK Businesses 🇬🇧" },
+  { href: "/australia", label: "For Australian Businesses 🇦🇺" },
+  { href: "/uae", label: "For UAE Businesses 🇦🇪" },
   { href: "/pricing", label: "Pricing" },
   { href: "/free-audit", label: "Free Website Audit 🎯" },
   { href: "/free-website-audit", label: "Instant Audit Tool ⚡" },
   { href: "/free-seo-checklist", label: "Free SEO Checklist 📋" },
   { href: "/free-ppc-budget-template", label: "Free PPC Calculator 🧮" },
+  { href: "/free-google-ads-audit", label: "Free Google Ads Audit 📋" },
+  { href: "/free-local-seo-audit", label: "Free Local SEO Audit 📍" },
+  { href: "/tools/website-cost-calculator", label: "Website Cost Calculator 🧱" },
+  { href: "/tools/marketing-roi-calculator", label: "Marketing ROI Calculator 💹" },
   { href: "/tools", label: "Free Tools & Calculators 🧰" },
   { href: "/resources", label: "Free Resources" },
   { href: "/industries", label: "Industries We Serve" },
@@ -75,7 +92,7 @@ const social = [
   },
 ];
 
-const HIDDEN_ON = ["/dashboard", "/login", "/forgot-password", "/reset-password"];
+const HIDDEN_ON = ["/dashboard", "/portal", "/embed", "/login", "/forgot-password", "/reset-password"];
 
 export default function Footer() {
   const pathname = usePathname();
@@ -145,6 +162,9 @@ export default function Footer() {
             <div className="footer__badge" style={{ marginTop: "1.5rem" }}>
               <span className="badge badge-mint">Strategy response within 1 business day</span>
             </div>
+            <div style={{ marginTop: "1.25rem" }}>
+              <HostingerPartnerBadge width={144} />
+            </div>
           </div>
         </div>
 
@@ -158,6 +178,7 @@ export default function Footer() {
           <div className="footer__legal">
             <Link href="/privacy-policy" className="footer__link">Privacy Policy</Link>
             <Link href="/terms" className="footer__link">Terms of Service</Link>
+            <Link href="/company-policies" className="footer__link">Company Policies</Link>
           </div>
         </div>
       </div>
@@ -180,15 +201,15 @@ export default function Footer() {
         }
         .footer__grid {
           display: grid;
-          grid-template-columns: 1.6fr 1fr 1fr 1fr;
+          grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
           gap: 2.5rem;
           padding-bottom: 3rem;
         }
         @media (max-width: 900px) {
-          .footer__grid { grid-template-columns: 1fr 1fr; }
+          .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
         @media (max-width: 560px) {
-          .footer__grid { grid-template-columns: 1fr; }
+          .footer__grid { grid-template-columns: minmax(0, 1fr); }
         }
         .footer__logo {
           display: flex;
@@ -248,14 +269,17 @@ export default function Footer() {
           flex-wrap: wrap;
         }
         .footer__copy { font-size: 0.8rem; color: #475569; }
-        .footer__legal { display: flex; gap: 1.5rem; }
+        .footer__legal { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
+        .footer__col { min-width: 0; }
+        .footer__logo, .footer__social { flex-wrap: wrap; }
+        .footer__contact-list li > :last-child { min-width:0; overflow-wrap:anywhere; }
         @media (max-width: 900px) {
-          .footer__grid { grid-template-columns: 1fr 1fr; }
+          .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
           .footer__col--brand { grid-column: 1 / -1; }
         }
         @media (max-width: 600px) {
           .footer { padding: 3rem 0 0; }
-          .footer__grid { grid-template-columns: 1fr; gap: 2rem; }
+          .footer__grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
           .footer__bottom { flex-direction: column; text-align: center; }
           .footer__legal { justify-content: center; }
         }

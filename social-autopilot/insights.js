@@ -1,52 +1,47 @@
-/**
- * insights.js — Phase 12 (performance analysis). Pull engagement metrics for a
- * previously-published post from the Graph API so each history record can be
- * scored, and Phase 13 can learn which hooks/pillars/topics win.
- *
- * Called on the PRIOR day's post (it needs ~24h to accrue engagement), never the
- * one just published. Fails soft — metrics are a bonus, never block posting.
- */
+/** Read-only Meta analytics. Missing measurements stay null, never zero. */
 const GRAPH = "https://graph.facebook.com/v21.0";
+const FB_FIELDS = ["likes", "comments", "shares"];
+const IG_FIELDS = ["reach", "likes", "comments", "saved", "shares"];
+const count = value => typeof value === "number" && Number.isFinite(value) && value >= 0 ? value : null;
 
-async function getJson(url) {
-  const r = await fetch(url);
-  return r.json();
+async function getJson(url, fetchImpl) {
+  try {
+    const response = await fetchImpl(url, { signal: AbortSignal.timeout(15000) });
+    if (!response.ok) return null;
+    const data = await response.json();
+    return data && !data.error ? data : null;
+  } catch { return null; } // never persist provider errors containing tokens/URLs
+}
+async function fbInsights(token, id, fetchImpl) {
+  if (!id) return null;
+  const data = await getJson(GRAPH + "/" + encodeURIComponent(id) + "?fields=likes.summary(true),comments.summary(true),shares&access_token=" + encodeURIComponent(token), fetchImpl);
+  const values = { likes: count(data?.likes?.summary?.total_count), comments: count(data?.comments?.summary?.total_count), shares: count(data?.shares?.count) };
+  return { ...values, status: FB_FIELDS.every(key => values[key] !== null) ? "available" : FB_FIELDS.some(key => values[key] !== null) ? "partial" : "unavailable" };
+}
+async function igInsights(token, id, fetchImpl) {
+  if (!id) return null;
+  const data = await getJson(GRAPH + "/" + encodeURIComponent(id) + "/insights?metric=" + IG_FIELDS.join(",") + "&access_token=" + encodeURIComponent(token), fetchImpl);
+  const values = Object.fromEntries(IG_FIELDS.map(key => [key, null]));
+  for (const metric of Array.isArray(data?.data) ? data.data : []) {
+    if (IG_FIELDS.includes(metric.name)) values[metric.name] = count(metric.values?.[0]?.value ?? metric.total_value?.value);
+  }
+  return { ...values, status: IG_FIELDS.every(key => values[key] !== null) ? "available" : IG_FIELDS.some(key => values[key] !== null) ? "partial" : "unavailable" };
+}
+function hasUnconfirmedMetaDelivery(record) {
+  return [["facebook", record.fbId], ["instagram", record.igId]].some(([platform, id]) => {
+    const status = record.platformResults?.[platform]?.status;
+    return !id && Boolean((status && status !== "skipped") || (platform === "facebook" && record.facebookReelId));
+  });
 }
 
-async function fbInsights(pageToken, fbPostId) {
-  if (!fbPostId) return null;
-  const fields = "likes.summary(true),comments.summary(true),shares";
-  const j = await getJson(`${GRAPH}/${fbPostId}?fields=${fields}&access_token=${pageToken}`);
-  if (j.error) return { error: j.error.message };
-  return {
-    likes: j.likes?.summary?.total_count ?? 0,
-    comments: j.comments?.summary?.total_count ?? 0,
-    shares: j.shares?.count ?? 0,
-  };
+async function collect(pageToken, fbPostId, igMediaId, { fetchImpl = fetch, missingDelivery = false } = {}) {
+  const [fb, ig] = await Promise.all([fbInsights(pageToken, fbPostId, fetchImpl), igInsights(pageToken, igMediaId, fetchImpl)]);
+  const active = [fb, ig].filter(Boolean);
+  const complete = !missingDelivery && active.length > 0 && active.every(metrics => metrics.status === "available");
+  const weights = { likes: 1, comments: 2, shares: 3, saved: 4 };
+  const score = complete ? active.reduce((sum, metrics) => sum + Object.entries(weights).reduce((subtotal, [key, weight]) => subtotal + (metrics[key] ?? 0) * weight, 0), 0) : null;
+  const any = active.some(metrics => metrics.status !== "unavailable");
+  return { fb, ig, complete, status: complete ? "available" : any ? "partial" : "unavailable", score, collectedAt: new Date().toISOString() };
 }
+module.exports = { collect, hasUnconfirmedMetaDelivery };
 
-async function igInsights(pageToken, igMediaId) {
-  if (!igMediaId) return null;
-  // reach = unique accounts reached; saved + shares are the strongest intent signals.
-  const j = await getJson(`${GRAPH}/${igMediaId}/insights?metric=reach,likes,comments,saved,shares&access_token=${pageToken}`);
-  if (j.error) return { error: j.error.message };
-  const out = {};
-  for (const m of j.data || []) out[m.name] = m.values?.[0]?.value ?? 0;
-  return out;
-}
-
-/** Collect FB + IG metrics for one post; returns a compact record. */
-async function collect(pageToken, fbPostId, igMediaId) {
-  const [fb, ig] = await Promise.all([
-    fbInsights(pageToken, fbPostId).catch((e) => ({ error: e.message })),
-    igInsights(pageToken, igMediaId).catch((e) => ({ error: e.message })),
-  ]);
-  // A single engagement score for easy ranking later (weights intent over vanity).
-  const n = (v) => (typeof v === "number" ? v : 0);
-  const score =
-    n(fb?.likes) + 2 * n(fb?.comments) + 3 * n(fb?.shares) +
-    n(ig?.likes) + 2 * n(ig?.comments) + 4 * n(ig?.saved) + 3 * n(ig?.shares);
-  return { fb, ig, score, collectedAt: new Date().toISOString() };
-}
-
-module.exports = { collect };

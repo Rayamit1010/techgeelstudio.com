@@ -1,4 +1,5 @@
 import { getCityData, getAllCitySlugs, type CityData } from "./location-data";
+import { isConsolidatedPair } from "./prog-index";
 
 /**
  * Programmatic SEO engine — service × city long-tail pages.
@@ -20,7 +21,8 @@ export interface ProgService {
   fullName: string;    // expanded, e.g. "Search Engine Optimization"
   emoji: string;
   keyword: string;     // primary keyword stem
-  priceFrom: string;
+  /** Published price only (see /pricing/); null = quoted after a scoping call. */
+  priceFrom: string | null;
   tagline: string;     // one-line value prop
   intro: string;       // service-level intro (city woven in at render)
   deliverables: ProgDeliverable[];
@@ -67,7 +69,7 @@ export const PROG_SERVICES: ProgService[] = [
     fullName: "Pay-Per-Click Advertising",
     emoji: "📣",
     keyword: "PPC services",
-    priceFrom: "₹30,000/mo",
+    priceFrom: "₹25,000/mo",
     tagline: "Profitable paid campaigns on Google & Meta that turn ad spend into measurable revenue.",
     intro:
       "Paid media is the fastest way to put your offer in front of ready buyers — but only with the right structure, targeting and creative. We build and manage campaigns engineered for return on ad spend, not just clicks.",
@@ -98,7 +100,7 @@ export const PROG_SERVICES: ProgService[] = [
     fullName: "Social Media Marketing & Management",
     emoji: "📱",
     keyword: "social media marketing",
-    priceFrom: "₹20,000/mo",
+    priceFrom: "₹25,000/mo",
     tagline: "Build a brand people follow, trust and buy from across Instagram, LinkedIn & more.",
     intro:
       "Social media is where brands are discovered, judged and chosen. We craft a content engine — strategy, creative and community — that grows an engaged audience and turns attention into customers.",
@@ -129,7 +131,7 @@ export const PROG_SERVICES: ProgService[] = [
     fullName: "Web Design & Development",
     emoji: "🌐",
     keyword: "web design services",
-    priceFrom: "₹40,000",
+    priceFrom: "₹15,000 (landing page)",
     tagline: "Fast, beautiful, conversion-focused websites that turn visitors into customers.",
     intro:
       "Your website is your hardest-working salesperson. We design and build fast, modern, mobile-first sites that look stunning, rank well, and are engineered to convert visitors into enquiries and sales.",
@@ -160,7 +162,7 @@ export const PROG_SERVICES: ProgService[] = [
     fullName: "Content Marketing & Strategy",
     emoji: "✍️",
     keyword: "content marketing",
-    priceFrom: "₹25,000/mo",
+    priceFrom: "₹3,500/post",
     tagline: "Content that earns trust, ranks on Google, and quietly compounds into pipeline.",
     intro:
       "Great content attracts, educates and converts — long after it's published. We build a content engine that answers your customers' real questions, ranks in search, and turns readers into qualified leads.",
@@ -191,7 +193,7 @@ export const PROG_SERVICES: ProgService[] = [
     fullName: "Shopify Store Design & Development",
     emoji: "🛍️",
     keyword: "Shopify development",
-    priceFrom: "₹50,000",
+    priceFrom: null,
     tagline: "High-converting Shopify stores built to sell, scale and run themselves.",
     intro:
       "Your store is your storefront, salesperson and checkout in one. We design and build fast, conversion-focused Shopify stores — and the marketing engine around them — so you turn browsers into buyers and one-time shoppers into repeat customers.",
@@ -222,7 +224,7 @@ export const PROG_SERVICES: ProgService[] = [
     fullName: "Mobile & Web App Development",
     emoji: "📲",
     keyword: "app development",
-    priceFrom: "₹1,50,000",
+    priceFrom: null,
     tagline: "Native-quality iOS, Android & web apps that users love and businesses scale on.",
     intro:
       "A great app is fast, intuitive and reliable. We design and build cross-platform mobile and web apps — from MVP to scale — with clean architecture, polished UX, and the analytics to keep improving after launch.",
@@ -253,7 +255,7 @@ export const PROG_SERVICES: ProgService[] = [
     fullName: "Graphic Design & Branding",
     emoji: "🎨",
     keyword: "graphic design services",
-    priceFrom: "₹15,000/mo",
+    priceFrom: null,
     tagline: "Standout brand identity and creative that makes your business impossible to ignore.",
     intro:
       "Design is how your brand earns trust in seconds. We craft cohesive visual identities and a steady stream of scroll-stopping creative — logos, social, ads and collateral — that make your business look as good as it is.",
@@ -287,10 +289,26 @@ export function getAllProgServiceSlugs(): string[] {
   return PROG_SERVICES.map((s) => s.slug);
 }
 
-/** Every service × city combination, for generateStaticParams. */
+/** Cities that get service × city pages (hub-only cities don't). */
+function progCitySlugs(): string[] {
+  return getAllCitySlugs().filter((slug) => !getCityData(slug)?.hubOnly);
+}
+
+/** Every service × city combination that builds, for generateStaticParams. */
 export function getAllProgParams(): { service: string; city: string }[] {
-  const cities = getAllCitySlugs();
+  const cities = progCitySlugs();
   return PROG_SERVICES.flatMap((s) => cities.map((city) => ({ service: s.slug, city })));
+}
+
+/** True when a pair has its own indexable page. */
+export function isIndexedPair(serviceSlug: string, citySlug: string): boolean {
+  if (!progCitySlugs().includes(citySlug)) return false;
+  return !isConsolidatedPair(serviceSlug, citySlug);
+}
+
+/** Pairs for the sitemap and internal links. */
+export function getIndexedProgParams(): { service: string; city: string }[] {
+  return getAllProgParams().filter(({ service, city }) => isIndexedPair(service, city));
 }
 
 /** Resolve a service+city pair to its data, or null if either is unknown. */
@@ -307,7 +325,7 @@ export function progFaqs(service: ProgService, city: CityData): { question: stri
   return [
     {
       question: `How much do ${service.keyword} cost in ${city.name}?`,
-      answer: `Our ${service.label.toLowerCase()} in ${city.name} start from ${service.priceFrom}. The right investment depends on your goals, competition and timeline — we'll recommend a scope and budget after a free consultation, with no obligation.`,
+      answer: `${service.priceFrom ? `Our ${service.label.toLowerCase()} in ${city.name} start from ${service.priceFrom}.` : `We quote ${service.label.toLowerCase()} in ${city.name} per project rather than from a price list.`} The right investment depends on your goals, competition and timeline — we'll recommend a scope and budget after a free consultation, with no obligation.`,
     },
     {
       question: `Why choose TechGeekStudio for ${service.keyword} in ${city.name}?`,

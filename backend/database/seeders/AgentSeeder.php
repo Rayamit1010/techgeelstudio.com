@@ -18,6 +18,16 @@ class AgentSeeder extends Seeder
     public function run(): void
     {
         $agents = [
+            // ── Email Accounts Agent ────────────────────────────────────────
+            [
+                'agent_key'   => 'email_accounts',
+                'name'        => 'Email Accounts Agent',
+                'description' => 'Inventories configured email identities and manages admin-reviewed drafts, edits, sends, and discards without exposing mailbox credentials or inbox contents.',
+                'category'    => 'devops',
+                'schedule'    => 'every_6h',
+                'enabled'     => true,
+                'config'      => [],
+            ],
             // ── Original Agents ───────────────────────────────────────────────
             [
                 'agent_key'   => 'content_scheduler',
@@ -33,7 +43,7 @@ class AgentSeeder extends Seeder
                 'name'        => 'Lead Nurture',
                 'description' => 'Sends personalised nurture emails to new leads after 2–12 hours of inactivity.',
                 'category'    => 'sales',
-                'schedule'    => 'every_30min',
+                'schedule'    => 'hourly',
                 'enabled'     => true,
                 'config'      => ['delay_hours_min' => 2, 'delay_hours_max' => 12, 'max_per_run' => 20],
             ],
@@ -69,7 +79,7 @@ class AgentSeeder extends Seeder
                 'name'        => 'Social Auto Publisher',
                 'description' => 'Auto-publishes approved social media drafts at optimal times.',
                 'category'    => 'marketing',
-                'schedule'    => 'every_6h',
+                'schedule'    => 'daily',
                 'enabled'     => true,
                 'config'      => [],
             ],
@@ -98,7 +108,7 @@ class AgentSeeder extends Seeder
                 'name'        => 'Lead Qualifier AI',
                 'description' => 'Deep-qualifies every new lead with AI reasoning — enriches score, adds qualification summary, and identifies priority prospects.',
                 'category'    => 'sales',
-                'schedule'    => 'every_30min',
+                'schedule'    => 'every_6h',
                 'enabled'     => true,
                 'config'      => ['delay_min' => 1, 'max_per_run' => 15],
             ],
@@ -109,7 +119,7 @@ class AgentSeeder extends Seeder
                 'name'        => 'Proposal Generator',
                 'description' => 'Auto-generates personalised proposals for qualified leads. Drafts by default, sends when auto_send = true.',
                 'category'    => 'sales',
-                'schedule'    => 'every_30min',
+                'schedule'    => 'daily',
                 'enabled'     => true,
                 'config'      => ['auto_send' => false, 'max_per_run' => 5],
             ],
@@ -122,7 +132,7 @@ class AgentSeeder extends Seeder
                 'category'    => 'sales',
                 'schedule'    => 'daily',
                 'enabled'     => true,
-                'config'      => ['use_whatsapp' => true, 'max_per_run' => 30, 'pause_statuses' => 'won,lost,spam'],
+                'config'      => ['use_whatsapp' => true, 'max_per_run' => 30, 'pause_statuses' => 'won,lost'],
             ],
 
             // ── AGENT-04: WhatsApp AI Responder ───────────────────────────────
@@ -131,7 +141,7 @@ class AgentSeeder extends Seeder
                 'name'        => 'WhatsApp AI Agent',
                 'description' => 'Generates and sends intelligent AI replies to WhatsApp leads. Real-time via webhook; periodic catch-up via schedule.',
                 'category'    => 'support',
-                'schedule'    => 'every_30min',
+                'schedule'    => 'every_6h',
                 'enabled'     => true,
                 'config'      => ['max_per_run' => 20, 'response_delay_min' => 0],
             ],
@@ -186,7 +196,7 @@ class AgentSeeder extends Seeder
                 'name'        => 'Social Media Scheduler',
                 'description' => 'Schedules approved social drafts at optimal posting times and auto-generates new drafts for recently published blogs.',
                 'category'    => 'marketing',
-                'schedule'    => 'every_6h',
+                'schedule'    => 'daily',
                 'enabled'     => true,
                 'config'      => ['platforms' => 'instagram,linkedin,twitter', 'posts_per_run' => 10, 'auto_generate' => true],
             ],
@@ -237,7 +247,7 @@ class AgentSeeder extends Seeder
                 'name'        => 'Blog Quality Gate',
                 'description' => 'Pre-publish quality gate for blogs — scores across 8 SEO/quality dimensions, auto-fixes minor issues, and blocks low-quality content.',
                 'category'    => 'content',
-                'schedule'    => 'hourly',
+                'schedule'    => 'daily',
                 'enabled'     => true,
                 'config'      => ['pass_threshold' => 60, 'auto_fix' => true, 'max_per_run' => 10],
             ],
@@ -248,7 +258,7 @@ class AgentSeeder extends Seeder
                 'name'        => 'Image SEO Agent',
                 'description' => 'Auto-generates optimized alt text, recommended filenames, and ImageObject schema markup for all blog featured images.',
                 'category'    => 'seo',
-                'schedule'    => 'hourly',
+                'schedule'    => 'every_6h',
                 'enabled'     => true,
                 'config'      => ['max_per_run' => 20],
             ],

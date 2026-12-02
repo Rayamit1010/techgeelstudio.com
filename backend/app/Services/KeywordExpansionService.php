@@ -89,7 +89,10 @@ class KeywordExpansionService
         )));
         $all = array_values(array_filter($all, function ($s) use ($core) {
             foreach ($core as $w) {
-                if (! str_contains($s, $w)) return false;
+                // Whole words, allowing a plural. A substring match let "india"
+                // keep "mobile app development company in indianapolis".
+                $stem = preg_quote(rtrim($w, 's'), '/');
+                if (! preg_match('/\b' . $stem . 's?\b/u', $s)) return false;
             }
             return true;
         }));

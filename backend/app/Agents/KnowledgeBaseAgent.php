@@ -144,7 +144,7 @@ class KnowledgeBaseAgent extends BaseAgent
 
     private function compileServiceDemand(): array
     {
-        $leads = Lead::whereNotNull('service_interest')
+        $leads = Lead::prospects()->whereNotNull('service_interest')
             ->where('created_at', '>=', now()->subMonths(3))
             ->pluck('service_interest');
 
@@ -173,7 +173,7 @@ Context:
 - {$blogSummary['count']} published blog articles covering topics in these categories
 - Top services requested by clients: {$topServices}
 - Average project values by service: {$topAvgPrices}
-- Agency: Full-service digital marketing + AI development, Mumbai, India
+- Agency: Full-service digital marketing + AI development, Delhi, India
 
 Write 8–10 Q&A pairs covering:
 1. Our most common services and pricing ranges
@@ -226,3 +226,4 @@ CONTEXT;
         );
     }
 }
+

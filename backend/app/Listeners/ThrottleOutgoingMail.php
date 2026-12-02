@@ -44,24 +44,12 @@ class ThrottleOutgoingMail
         // the end. Returning false cancels this send. Deliberately scoped to
         // the runner so a lead notification from an HTTP request is never
         // swallowed into a digest that arrives hours later.
-        if (AgentMailDigest::isCollecting()) {
+        if (AgentMailDigest::isCollecting() && $this->isInternalReport($event)) {
             $msg  = $event->message;
             $body = $msg->getHtmlBody() ?: $msg->getTextBody() ?: '';
             AgentMailDigest::capture((string) $msg->getSubject(), (string) $body);
 
             return false;
-        }
-
-        // Never sleep in the test suite. The gap exists to protect a live
-        // shared-hosting SMTP server; there isn't one here, and because
-        // $lastSentAt is static it survives between tests — so one mail-sending
-        // test silently taxed the next unrelated one by three seconds. The
-        // throttle's real duties above (autonomy gate, digest capture) still
-        // run, so what is under test is unchanged.
-        if (app()->runningUnitTests()) {
-            self::$lastSentAt = microtime(true);
-
-            return true;
         }
 
         if (self::$lastSentAt !== null) {
@@ -108,7 +96,9 @@ class ThrottleOutgoingMail
         }
 
         $external = array_values(array_filter(
-            array_map(fn ($a) => strtolower($a->getAddress()), $event->message->getTo() ?: []),
+            array_map(fn ($a) => strtolower($a->getAddress()), array_merge(
+                $event->message->getTo(), $event->message->getCc(), $event->message->getBcc(),
+            )),
             fn ($addr) => ! $this->isInternal($addr),
         ));
 
@@ -116,11 +106,21 @@ class ThrottleOutgoingMail
             return true;
         }
 
-        Log::warning('Outbound mail blocked by autonomy level B', [
+        // Keep the draft for a person to send. Until 2026-09-14 it was only
+        // logged here and lost - "a human approves" had nothing to approve.
+        try {
+            $draft = \App\Models\AgentOutbox::hold($agent->agent_key, $event->message);
+        } catch (\Throwable $e) {
+            $draft = null;
+            Log::error('Could not hold blocked mail for approval', ['agent' => $agent->agent_key, 'error' => $e->getMessage()]);
+        }
+
+        Log::warning('Outbound mail held for approval (autonomy level B)', [
             'agent'      => $agent->agent_key,
             'recipients' => $external,
             'subject'    => (string) $event->message->getSubject(),
-            'how_to_allow' => "set agents.autonomy.{$agent->agent_key} to 'A' in config/agents.php, then agents:registry-sync",
+            'draft_id'   => $draft?->id,
+            'review_at'  => '/dashboard/automation',
         ]);
 
         return false;
@@ -136,4 +136,18 @@ class ThrottleOutgoingMail
 
         return in_array($address, $ours, true) || str_ends_with($address, '@techgeekstudio.com');
     }
+
+    private function isInternalReport(MessageSending $event): bool
+    {
+        $message = $event->message;
+        // A customer touchpoint is never a report, even if its recipient is
+        // our own address during a controlled delivery check.
+        if ($message->getHeaders()->has('X-TGS-Lead-Id')) {
+            return false;
+        }
+        $recipients = array_merge($message->getTo(), $message->getCc(), $message->getBcc());
+        return $recipients !== [] && collect($recipients)
+            ->every(fn ($address) => $this->isInternal($address->getAddress()));
+    }
 }
+

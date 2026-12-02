@@ -116,6 +116,7 @@ class IntegrationHealthAgent extends BaseAgent
         $since = now()->subDay();
 
         $rows = AiUsage::where('created_at', '>=', $since)
+            ->where('provider', '!=', 'cache')
             ->select('provider', DB::raw('SUM(success = 1) ok'), DB::raw('SUM(success = 0) failed'))
             ->groupBy('provider')->get();
 
@@ -130,10 +131,18 @@ class IntegrationHealthAgent extends BaseAgent
             return ['status' => 'broken', 'detail' => 'every provider failed: ' . implode(', ', $failing)];
         }
 
+        // Paused providers are no longer called, so they stop appearing as
+        // failures. Name them, or a provider out of credit would vanish from
+        // the report instead of staying on it.
+        $paused = \App\Services\AiProviderService::breakerStatus();
+
         return [
             'status' => 'healthy',
             'detail' => 'working: ' . implode(', ', $working)
-                . ($failing ? '; failing: ' . implode(', ', $failing) : ''),
+                . ($failing ? '; failing: ' . implode(', ', $failing) : '')
+                . ($paused ? '; paused: ' . implode(', ', array_map(
+                    fn ($p, $s) => "{$p} ({$s['resumes_in']})", array_keys($paused), $paused
+                )) : ''),
         ];
     }
 

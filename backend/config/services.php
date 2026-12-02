@@ -51,12 +51,16 @@ return [
     // =============================================
     'ai' => [
         'provider'           => env('AI_PROVIDER', 'groq'),     // "groq", "claude", "openai", "gemini", "grok", "openrouter"
+        'litellm_key'        => env('LITELLM_API_KEY'),
+        'litellm_base_url'   => env('LITELLM_BASE_URL', 'http://127.0.0.1:4000/v1'),
+        'litellm_model'      => env('LITELLM_MODEL', 'techgeek-reasoning'),
         'groq_key'           => env('GROQ_API_KEY'),             // Groq (fast Llama inference) — groq.com
         // llama-3.3-70b-versatile was decommissioned by Groq — the API answers
         // "model does not exist or you do not have access to it", which reads
         // like a permissions problem and is not. Verified against the live
         // /v1/models list for this key: the llama models are gone entirely.
         'groq_model'         => env('GROQ_MODEL', 'openai/gpt-oss-120b'),
+        'groq_small_model'   => env('GROQ_SMALL_MODEL', 'openai/gpt-oss-20b'),
         'claude_key'         => env('CLAUDE_API_KEY'),
         'claude_model'       => env('CLAUDE_MODEL', 'claude-sonnet-4-6'),
         'openai_key'         => env('OPENAI_API_KEY'),
@@ -108,6 +112,35 @@ return [
 
     'pagespeed' => [
         'key' => env('PAGESPEED_API_KEY'),
+    ],
+
+    // Serper — Google SERP results. The discovery surface for off-page SEO:
+    // backlink_prospector can qualify and verify prospects on its own, but it
+    // cannot FIND them without a search index. 2,500 queries/month free.
+    // Must be read via config('services.serper.key'), never env() — env()
+    // returns null once the config cache is built, which is how this looked
+    // like an unset key on the first attempt despite being present in both
+    // env files.
+    // Bing Webmaster Tools — the only free source for this site's own inbound
+    // links. Google's Search Console exposes its Links report in the UI only,
+    // never through the API, so without this the site's actual backlink
+    // profile is unreadable programmatically.
+    //
+    // Bing's index is not Google's; treat it as a strong proxy, not a mirror.
+    'bing' => [
+        'key'      => env('BING_WEBMASTER_API_KEY'),
+        'endpoint' => env('BING_WEBMASTER_ENDPOINT', 'https://ssl.bing.com/webmaster/api.svc/json'),
+        // Bing wants the site exactly as verified there, including scheme.
+        'site'     => env('BING_WEBMASTER_SITE', 'https://techgeekstudio.com'),
+    ],
+
+    'serper' => [
+        'key'      => env('SERPER_API_KEY'),
+        'endpoint' => env('SERPER_ENDPOINT', 'https://google.serper.dev/search'),
+        // India-first business; SERPs are location-sensitive and a US-default
+        // result set would misrepresent who actually competes here.
+        'gl'       => env('SERPER_COUNTRY', 'in'),
+        'hl'       => env('SERPER_LANG', 'en'),
     ],
 
     'dataforseo' => [
@@ -178,6 +211,9 @@ return [
     'meta' => [
         'pixel_id'   => env('META_PIXEL_ID'),
         'capi_token' => env('META_CAPI_TOKEN'),
+        'graph_url'  => env('META_GRAPH_URL', 'https://graph.facebook.com/v21.0'),
+        'app_id'     => env('META_APP_ID'),
+        'app_secret' => env('META_APP_SECRET'),
     ],
 
     /*
@@ -215,6 +251,12 @@ return [
     // =============================================
     'indexnow' => [
         'key' => env('INDEXNOW_KEY'),
+    ],
+
+    // Aggregated lead KPIs as CSV for Looker Studio (/api/reports/kpi.csv).
+    // Unset = endpoint returns 404.
+    'kpi_export' => [
+        'token' => env('KPI_EXPORT_TOKEN'),
     ],
 
 ];

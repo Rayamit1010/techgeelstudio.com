@@ -38,6 +38,11 @@ class OnPageSeoFixAgent extends BaseAgent
         return true;
     }
 
+    protected function requiresRunLock(): bool
+    {
+        return true;
+    }
+
     /**
      * Fix the specific pages a task names.
      *
@@ -47,6 +52,7 @@ class OnPageSeoFixAgent extends BaseAgent
      */
     protected function runTask(AgentTask $task): AgentResult
     {
+        $this->stats = ['scanned' => 0, 'fixed' => 0, 'skipped' => 0, 'errors' => 0];
         $this->requirePermission('db.write.content');
 
         $this->ai = app(AiProviderService::class);
@@ -58,10 +64,15 @@ class OnPageSeoFixAgent extends BaseAgent
             (array) ($inputs['slugs'] ?? $inputs['slug'] ?? $inputs['urls'] ?? $inputs['url'] ?? []),
         ));
 
+        // The id/slug conditions must be grouped. Ungrouped, this read
+        // "status = published OR id IN (...)", so a task naming one post
+        // selected every published post on the site.
         $blogs = Blog::where('status', 'published')
-            ->when($ids, fn ($q) => $q->orWhereIn('id', $ids))
-            ->when($slugs, fn ($q) => $q->orWhereIn('slug', $slugs))
-            ->when(! $ids && ! $slugs, fn ($q) => $q->whereRaw('1 = 0'))
+            ->where(function ($q) use ($ids, $slugs) {
+                $q->when($ids, fn ($q) => $q->orWhereIn('id', $ids))
+                  ->when($slugs, fn ($q) => $q->orWhereIn('slug', $slugs))
+                  ->when(! $ids && ! $slugs, fn ($q) => $q->whereRaw('1 = 0'));
+            })
             ->get();
 
         if ($blogs->isEmpty()) {
@@ -88,7 +99,7 @@ class OnPageSeoFixAgent extends BaseAgent
             $this->processBlog($blog, $flags);
         }
 
-        return AgentResult::success(
+        return $this->outcome(
             sprintf('Processed %d page(s); %d fixed', $blogs->count(), $this->stats['fixed']),
             [
                 'pages'   => $blogs->map(fn ($b) => ['id' => $b->id, 'slug' => $b->slug])->all(),
@@ -102,6 +113,7 @@ class OnPageSeoFixAgent extends BaseAgent
 
     protected function run(): AgentResult
     {
+        $this->stats = ['scanned' => 0, 'fixed' => 0, 'skipped' => 0, 'errors' => 0];
         $this->ai = app(AiProviderService::class);
 
         $maxBlogsPerRun = $this->cfg('max_blogs_per_run', 20);
@@ -115,11 +127,18 @@ class OnPageSeoFixAgent extends BaseAgent
         // ── Prioritise blogs with the most SEO gaps ─────────────────────────
         // Order: blogs missing most fields come first (oldest first as tiebreaker)
         $blogs = Blog::where('status', 'published')
+            // Never-scored posts first. Without this the gap ranking below is
+            // identical for every healthy post, the tiebreaker hands back the
+            // SAME 20 rows every run, and with 140 published posts at
+            // max_blogs_per_run=20 the other 120 would never be scored at all.
+            ->orderByRaw('CASE WHEN seo_score IS NULL THEN 0 ELSE 1 END ASC')
             ->orderByRaw('(CASE WHEN seo_title IS NULL OR seo_title = \'\' THEN 1 ELSE 0 END
                          + CASE WHEN seo_description IS NULL OR seo_description = \'\' THEN 1 ELSE 0 END
                          + CASE WHEN target_keyword IS NULL OR target_keyword = \'\' THEN 1 ELSE 0 END
                          + CASE WHEN schema_markup IS NULL OR schema_markup = \'\' THEN 1 ELSE 0 END) DESC')
-            ->orderBy('created_at', 'asc')
+            // Then least-recently-touched, so coverage rotates rather than
+            // re-examining the same posts forever.
+            ->orderBy('updated_at', 'asc')
             ->take($maxBlogsPerRun)
             ->get();
 
@@ -133,15 +152,21 @@ class OnPageSeoFixAgent extends BaseAgent
         // ── Also fix pages table ─────────────────────────────────────────────
         $pages = Page::where('is_published', true)->take(20)->get();
         foreach ($pages as $page) {
+            $this->stats['scanned']++;
             $this->processPage($page, compact('fixTitle', 'fixDescription'));
         }
 
         $summary = "Scanned {$this->stats['scanned']} resources. Fixed {$this->stats['fixed']} issues. {$this->stats['errors']} errors.";
         $this->info($summary, $this->stats);
 
-        return $this->stats['fixed'] > 0
-            ? AgentResult::success($summary, $this->stats)
-            : AgentResult::success("All scanned content is SEO-healthy 🟢", $this->stats);
+        return $this->outcome($summary, $this->stats);
+    }
+
+    private function outcome(string $summary, array $metrics): AgentResult
+    {
+        return $this->stats['errors'] > 0
+            ? AgentResult::failure($summary, $metrics)
+            : AgentResult::success($summary, $metrics);
     }
 
     // ─────────────────────────────────────────────────────────────────────────
@@ -191,11 +216,18 @@ class OnPageSeoFixAgent extends BaseAgent
 
         if ($fixes > 0) {
             $this->stats['fixed'] += $fixes;
-            // Recalculate score after fixing
-            $this->recalculateScore($blog);
         } else {
             $this->stats['skipped']++;
         }
+
+        // Score EVERY blog inspected, not only the ones changed.
+        //
+        // This used to sit inside the `$fixes > 0` branch, so a blog that was
+        // already healthy never got a score at all — leaving it NULL and
+        // indistinguishable from "never assessed". The number is supposed to
+        // answer "how healthy is this post", which is exactly the question you
+        // cannot answer if only previously-broken posts carry a value.
+        $this->recalculateScore($blog);
     }
 
     // ── Title ─────────────────────────────────────────────────────────────────
@@ -235,7 +267,9 @@ PROMPT;
             $newTitle = trim($this->ai->generate($prompt, 'You are an expert SEO copywriter.', 80));
             $newTitle = $this->sanitizeSingleLine($newTitle, 60);
 
-            if (strlen($newTitle) < 20) return false; // AI returned garbage
+            if (strlen($newTitle) < 20) {
+                throw new \UnexpectedValueException('Generated title is too short.');
+            }
 
             $old = $blog->seo_title;
             $blog->update(['seo_title' => $newTitle]);
@@ -284,7 +318,9 @@ PROMPT;
             $newDesc = trim($this->ai->generate($prompt, 'You are an expert SEO copywriter.', 160));
             $newDesc = $this->sanitizeSingleLine($newDesc, 160);
 
-            if (strlen($newDesc) < 80) return false;
+            if (strlen($newDesc) < 80) {
+                throw new \UnexpectedValueException('Generated description is too short.');
+            }
 
             $old = $blog->seo_description;
             $blog->update(['seo_description' => $newDesc]);
@@ -326,7 +362,9 @@ PROMPT;
             $keyword = trim($this->ai->generate($prompt, 'You are an expert SEO strategist.', 20));
             $keyword = $this->sanitizeSingleLine($keyword, 100);
 
-            if (empty($keyword) || strlen($keyword) < 3) return false;
+            if (empty($keyword) || strlen($keyword) < 3) {
+                throw new \UnexpectedValueException('Generated keyword is empty or too short.');
+            }
 
             $blog->update(['target_keyword' => $keyword]);
             SeoFix::record('blog', $blog->id, $url, 'target_keyword', null, $keyword);
@@ -378,7 +416,9 @@ PROMPT;
             }
 
             $tags = array_values(array_unique(array_slice($tags, 0, 6)));
-            if (count($tags) === 0) return false;
+            if (count($tags) === 0) {
+                throw new \UnexpectedValueException('No valid tags were generated.');
+            }
 
             $old = json_encode($blog->tags ?? []);
             $blog->update(['tags' => $tags]);
@@ -423,9 +463,8 @@ Rules:
 - Return ONLY valid JSON array, nothing else
 PROMPT;
                 try {
-                    $faqRaw  = $this->ai->generate($faqPrompt, 'You are an SEO schema specialist.', 300);
-                    $faqData = json_decode(trim($faqRaw), true);
-                    if (is_array($faqData) && count($faqData) > 0) {
+                    $faqData = $this->ai->chatJson($faqPrompt, 'You are an SEO schema specialist.', 300);
+                    if (array_is_list($faqData) && count($faqData) > 0) {
                         $faqItems = array_map(fn($q) => [
                             "@type"          => "Question",
                             "name"           => $q['question'] ?? '',
@@ -550,10 +589,15 @@ PROMPT;
         if (($blog->word_count ?? 0) < 500)                             $score -= 20;
         if (empty($blog->featured_image))                               $score -= 5;
 
-        // Only update if column exists (some installs may not have it)
-        try {
-            $blog->update(['seo_score' => max(0, $score)]);
-        } catch (\Throwable) {}
+        // The column exists now (migration 2026_09_11_000001). This used to be
+        // wrapped in a bare `catch (\Throwable) {}` commented "only update if
+        // column exists" — and it did not exist, so every write threw and was
+        // swallowed silently. The seven-criteria score above was computed and
+        // discarded on every blog on every run, and nothing could read one back.
+        //
+        // No swallow here: a failure to persist is a real fault worth seeing,
+        // not something to hide behind a comment.
+        $blog->update(['seo_score' => max(0, $score)]);
     }
 
     // ─────────────────────────────────────────────────────────────────────────
@@ -567,6 +611,9 @@ PROMPT;
         if ($flags['fixTitle'] && (empty($page->seo_title) || strlen($page->seo_title) < 20)) {
             try {
                 $newTitle = $this->generatePageTitle($page);
+                if (strlen($newTitle ?? '') < 20) {
+                    throw new \UnexpectedValueException('Generated page title is too short.');
+                }
                 if ($newTitle) {
                     $old = $page->seo_title;
                     $page->update(['seo_title' => $newTitle]);
@@ -576,12 +623,16 @@ PROMPT;
                 }
             } catch (\Throwable $e) {
                 $this->warning("Page title fix failed #{$page->id}: " . $e->getMessage());
+                $this->stats['errors']++;
             }
         }
 
         if ($flags['fixDescription'] && (empty($page->seo_description) || strlen($page->seo_description) < 80)) {
             try {
                 $newDesc = $this->generatePageDescription($page);
+                if (strlen($newDesc ?? '') < 80) {
+                    throw new \UnexpectedValueException('Generated page description is too short.');
+                }
                 if ($newDesc) {
                     $old = $page->seo_description;
                     $page->update(['seo_description' => $newDesc]);
@@ -591,6 +642,7 @@ PROMPT;
                 }
             } catch (\Throwable $e) {
                 $this->warning("Page description fix failed #{$page->id}: " . $e->getMessage());
+                $this->stats['errors']++;
             }
         }
     }

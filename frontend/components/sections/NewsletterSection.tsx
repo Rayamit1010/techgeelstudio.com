@@ -29,7 +29,7 @@ export default function NewsletterSection() {
           <div className="nl-content">
             <span className="nl-badge">📧 Free Insights</span>
             <h2>Get <span className="gradient-text-mint">Growth Strategies</span> Every Week</h2>
-            <p>Join 2,000+ Indian founders and marketers who receive our weekly digest of AI marketing tactics, SEO insights, and growth experiments — no fluff.</p>
+            <p>Get our digest of AI marketing tactics, SEO insights, and growth experiments — no fluff.</p>
             <ul className="nl-points">
               <li>🤖 AI marketing tactics that actually work</li>
               <li>📊 SEO & PPC case studies with real numbers</li>
@@ -68,7 +68,7 @@ export default function NewsletterSection() {
                   <div key={a} className="nl-avatar">{a}</div>
                 ))}
               </div>
-              <span>2,000+ subscribers already growing faster</span>
+              <span>Marketing insights delivered to your inbox</span>
             </div>
           </div>
         </div>

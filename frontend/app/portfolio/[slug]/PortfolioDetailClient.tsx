@@ -1,4 +1,5 @@
 "use client";
+import { contentText } from "@/lib/content-text";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -71,7 +72,7 @@ function parseTestimonial(raw: PortfolioItem["testimonial"]): { text: string; au
 function Paragraphs({ text }: { text: string }) {
   return (
     <>
-      {text.split(/\n+/).map((p, i) => p.trim() && <p key={i}>{p.trim()}</p>)}
+      {text.split(/\n+/).map((p, i) => p.trim() && <p key={i}>{contentText(p)}</p>)}
     </>
   );
 }
@@ -99,7 +100,6 @@ export default function PortfolioDetailClient({ slug, initialItem = null }: Prop
       })
       .catch(() => {})
       .finally(() => setLoading(false));
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [slug]);
 
   if (loading && !item) {

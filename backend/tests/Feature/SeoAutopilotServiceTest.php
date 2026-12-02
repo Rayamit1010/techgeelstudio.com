@@ -95,7 +95,7 @@ class SeoAutopilotServiceTest extends TestCase
         $imageService->shouldReceive('generateForBlog')->andReturn(null);
         $content->shouldReceive('generateArticle')
             ->once()
-            ->with('seo services india', [], 'technical')
+            ->with('seo services india', [], 'technical', [])
             ->andReturn([
                 'title' => 'SEO Services India That Actually Rank',
                 'content' => 'Updated content for SEO services India.',

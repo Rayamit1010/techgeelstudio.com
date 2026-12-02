@@ -2,10 +2,12 @@
 import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { contentText } from "@/lib/content-text";
 import CtaBanner from "@/components/sections/CtaBanner";
 
 /* ── Types ── */
 interface PortfolioItem {
+  is_illustrative?: boolean;
   id: number;
   slug: string;
   title: string;
@@ -30,12 +32,13 @@ function normalizeItem(raw: any): PortfolioItem {
   const serviceType = raw.service_type || raw.category || "";
   return {
     id: raw.id,
+    is_illustrative: raw.is_illustrative === true,
     slug: raw.slug,
-    title: raw.title,
-    short_description: raw.short_description || raw.challenge?.slice(0, 130) || "",
+    title: contentText(raw.title),
+    short_description: contentText(raw.short_description || raw.challenge).slice(0, 130),
     category: SERVICE_TYPE_MAP[serviceType] || raw.category || "SEO",
     featured_image: raw.featured_image || raw.thumbnail || raw.hero_image || null,
-    results_summary: raw.results_summary || null,
+    results_summary: contentText(raw.results_summary) || null,
     tags: raw.tags || [],
   };
 }
@@ -66,12 +69,12 @@ const CATEGORY_CONFIG: Record<string, { color: string; icon: string }> = {
 
 /* ── Fallback case studies ── */
 const FALLBACK_CASES: PortfolioItem[] = [
-  { id: 1, slug: "healthcare-seo", title: "Healthcare SEO: Technical Cleanup", short_description: "SEO overhaul focused on crawlability, content depth, and qualified search demand.", category: "SEO", featured_image: null, results_summary: "Technical audit · Content roadmap · Local visibility", tags: ["Healthcare", "SEO", "Content"] },
-  { id: 2, slug: "ecommerce-ppc", title: "E-Commerce PPC: Budget Waste Audit", short_description: "Rebuilt campaign structure, search terms, and conversion tracking for clearer optimization.", category: "PPC", featured_image: null, results_summary: "Tracking cleanup · Search term control · Creative testing", tags: ["E-Commerce", "Google Ads"] },
-  { id: 3, slug: "d2c-social", title: "D2C Social: Content System", short_description: "Content pillars, creator-style assets, and paid social testing for a sharper brand engine.", category: "Social Media", featured_image: null, results_summary: "Content pillars · Creative testing · Community playbook", tags: ["D2C", "Instagram"] },
-  { id: 4, slug: "legal-seo", title: "Law Firm SEO: Local Lead Flow", short_description: "Local SEO and landing-page improvements designed to drive qualified enquiries.", category: "SEO", featured_image: null, results_summary: "Local SEO · Landing pages · Lead flow", tags: ["Legal", "Local SEO"] },
-  { id: 5, slug: "saas-content", title: "SaaS Content: Topic Cluster Plan", short_description: "Content strategy built around topical authority and demo-intent queries.", category: "Content Marketing", featured_image: null, results_summary: "Topic clusters · Content briefs · Internal links", tags: ["SaaS", "Content"] },
-  { id: 6, slug: "restaurant-web", title: "Restaurant Website: Conversion Redesign", short_description: "Rebuilt website and landing pages to improve reservation clarity and mobile usability.", category: "Web Design", featured_image: null, results_summary: "Mobile UX · Booking CTA · Speed focus", tags: ["F&B", "CRO"] },
+  { is_illustrative: true, id: 1, slug: "healthcare-seo", title: "Healthcare SEO: Technical Cleanup", short_description: "SEO overhaul focused on crawlability, content depth, and qualified search demand.", category: "SEO", featured_image: null, results_summary: "Technical audit · Content roadmap · Local visibility", tags: ["Healthcare", "SEO", "Content"] },
+  { is_illustrative: true, id: 2, slug: "ecommerce-ppc", title: "E-Commerce PPC: Budget Waste Audit", short_description: "Rebuilt campaign structure, search terms, and conversion tracking for clearer optimization.", category: "PPC", featured_image: null, results_summary: "Tracking cleanup · Search term control · Creative testing", tags: ["E-Commerce", "Google Ads"] },
+  { is_illustrative: true, id: 3, slug: "d2c-social", title: "D2C Social: Content System", short_description: "Content pillars, creator-style assets, and paid social testing for a sharper brand engine.", category: "Social Media", featured_image: null, results_summary: "Content pillars · Creative testing · Community playbook", tags: ["D2C", "Instagram"] },
+  { is_illustrative: true, id: 4, slug: "legal-seo", title: "Law Firm SEO: Local Lead Flow", short_description: "Local SEO and landing-page improvements designed to drive qualified enquiries.", category: "SEO", featured_image: null, results_summary: "Local SEO · Landing pages · Lead flow", tags: ["Legal", "Local SEO"] },
+  { is_illustrative: true, id: 5, slug: "saas-content", title: "SaaS Content: Topic Cluster Plan", short_description: "Content strategy built around topical authority and demo-intent queries.", category: "Content Marketing", featured_image: null, results_summary: "Topic clusters · Content briefs · Internal links", tags: ["SaaS", "Content"] },
+  { is_illustrative: true, id: 6, slug: "restaurant-web", title: "Restaurant Website: Conversion Redesign", short_description: "Rebuilt website and landing pages to improve reservation clarity and mobile usability.", category: "Web Design", featured_image: null, results_summary: "Mobile UX · Booking CTA · Speed focus", tags: ["F&B", "CRO"] },
 ];
 
 /* ── Tech badge config ── */
@@ -97,10 +100,8 @@ const DEMO_WEBSITES: WebsiteShowcase[] = [
   { id: 2,  name: "ROF Developers",         url: "https://rofdevelopers.in",            description: "Leading Gurgaon developer — affordable luxury homes and commercial spaces.", category: "Web Design",      tags: ["Real Estate", "Builder"],        color: "#2563EB", technology: "WordPress",   businessCategory: "Real Estate" },
   { id: 3,  name: "ROF Gurugram",           url: "https://rofgurugram.in",              description: "ROF Group Gurugram projects — modern living spaces and smart townships.", category: "SEO",              tags: ["Real Estate", "SEO"],            color: "#2563EB", technology: "WordPress",   businessCategory: "Real Estate" },
   { id: 4,  name: "Smartworld India",       url: "https://smartworldindia.com",         description: "Smartworld Developers — next-gen residential and commercial properties.", category: "Web Design",      tags: ["Real Estate", "Premium"],        color: "#2563EB", technology: "WordPress",   businessCategory: "Real Estate" },
-  { id: 5,  name: "Smartworld Developers",  url: "https://smartworld-developers.in",    description: "Official Smartworld brand site — luxury projects across Gurgaon sectors.", category: "Web Design",      tags: ["Real Estate", "Builder"],        color: "#2563EB", technology: "WordPress",   businessCategory: "Real Estate" },
   { id: 6,  name: "M3M Antalya Hills",      url: "https://m3mantalyahills.in",          description: "M3M Antalya Hills Gurugram — Turkish-inspired luxury villas and apartments.", category: "Web Design",      tags: ["Real Estate", "Luxury"],         color: "#2563EB", technology: "WordPress",   businessCategory: "Real Estate" },
   { id: 7,  name: "M3M New Launch",         url: "https://m3mnewlaunch.co.in",          description: "M3M Group new project launches — latest residential and commercial offerings.", category: "SEO",              tags: ["Real Estate", "Launch"],         color: "#2563EB", technology: "WordPress",   businessCategory: "Real Estate" },
-  { id: 8,  name: "M3M The Line",           url: "https://m3m-theline.in",              description: "M3M The Line Sector 72 — iconic commercial hub in the heart of Gurgaon.", category: "Web Design",      tags: ["Real Estate", "Commercial"],     color: "#2563EB", technology: "HTML/CSS",    businessCategory: "Real Estate" },
 
   // ── E-Commerce (Shopify) ──
   { id: 9,  name: "Opulent Echoes",         url: "https://opulentechoes.com",           description: "Luxury lifestyle e-commerce — curated fashion, accessories and home decor.", category: "Shopify",         tags: ["Fashion", "Lifestyle"],          color: "#2563EB", technology: "Shopify",     businessCategory: "E-Commerce" },
@@ -116,7 +117,6 @@ const DEMO_WEBSITES: WebsiteShowcase[] = [
   { id: 22, name: "Let's Blujam",           url: "https://letsblujam.com",              description: "Curated luxury holiday villa rentals in Goa — private pools, Airbnb-listed, ₹5K–15K/night.", category: "Web Design",      tags: ["Hospitality", "Goa", "Villas"],  color: "#7C3AED", technology: "WordPress",   businessCategory: "Hospitality" },
 
   // ── Healthcare ──
-  { id: 23, name: "Montrose Pet Clinic",    url: "https://montrosepetclinic.com",       description: "Full-service veterinary clinic in Beaumont, Alberta — built with Next.js for seamless bookings.", category: "Web Design",      tags: ["Healthcare", "Canada", "Vets"],  color: "#4338CA", technology: "Next.js",     businessCategory: "Healthcare" },
 
   // ── Technology ──
   { id: 15, name: "ShiftKey Labs",          url: "https://shiftkeylabs.ca",             description: "Canadian tech innovation lab — software development and digital solutions.", category: "Web Design",      tags: ["IT Services", "Canada"],         color: "#2563EB", technology: "WordPress",   businessCategory: "Technology" },
@@ -258,7 +258,8 @@ export default function PortfolioClient({ initialCases }: PortfolioClientProps) 
                               <span key={t} className="pf-tag">{t}</span>
                             ))}
                           </div>
-                          <h3 className="case-card__title">{item.title}</h3>
+                          {item.is_illustrative && <p className="badge badge-mint">Illustrative example — not a client result</p>}
+                          <h3 className="case-card__title">{contentText(item.title)}</h3>
                           <p className="case-card__desc">{item.short_description}</p>
                           {item.results_summary && (
                             <div className="case-card__results" style={{ borderColor: `${color}30`, background: `${color}08` }}>

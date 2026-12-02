@@ -162,17 +162,19 @@ class GscConnectCommand extends Command
                 return self::FAILURE;
             }
 
-            // ── Store refresh token in .env ────────────────────────────────────
-            $envPath = base_path('.env');
-            $envContent = file_get_contents($envPath);
-
-            if (str_contains($envContent, 'GSC_REFRESH_TOKEN=')) {
-                $envContent = preg_replace('/^GSC_REFRESH_TOKEN=.*/m', "GSC_REFRESH_TOKEN={$refreshToken}", $envContent);
-            } else {
-                $envContent .= PHP_EOL . "GSC_REFRESH_TOKEN={$refreshToken}" . PHP_EOL;
-            }
-
-            file_put_contents($envPath, $envContent, LOCK_EX);
+            // ── Store refresh token via EnvironmentManager ────────────────────
+            //
+            // Writing base_path('.env') directly leaves the token shadowed:
+            // production loads BOTH .env and .env.production, and the latter
+            // WINS for any key present in both. That is precisely how GSC sat
+            // broken with "invalid_grant" for months while a perfectly good
+            // token sat in .env. EnvironmentManager mirrors into
+            // .env.{APP_ENV} and rebuilds the config cache.
+            app(\App\Services\EnvironmentManager::class)->update(
+                ['GSC_REFRESH_TOKEN' => $refreshToken],
+                ['GSC_REFRESH_TOKEN'],
+                ['GSC_REFRESH_TOKEN' => 'services.google.gsc_refresh'],
+            );
 
             // Sync to runtime
             putenv("GSC_REFRESH_TOKEN={$refreshToken}");

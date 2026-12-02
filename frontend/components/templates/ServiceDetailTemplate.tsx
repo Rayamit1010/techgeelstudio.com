@@ -4,13 +4,20 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useGSAPWithRef, gsap, loadGsap } from "@/hooks/useGSAP";
 import CtaBanner from "@/components/sections/CtaBanner";
+import { SERVICE_CTAS, SERVICE_PRICING, serviceSlugFromPath } from "@/lib/cta";
+import { SERVICE_LINKS } from "@/lib/service-links";
+import { SERVICE_TOPIC_ALIASES } from "@/lib/topics";
+import topicReads from "@/lib/generated/topic-reads.json";
+import { BOOKING_URL, BookCallLink } from "@/lib/booking";
 import type { FeaturedRead, ProofCard } from "@/lib/proof-data";
+import { PROG_CITY_NAMES, isConsolidatedPair } from "@/lib/prog-index";
+import CalculatorPromo from "@/components/tools/CalculatorPromo";
 
 // ─── Programmatic city cross-links ────────────────────────────────────────────
-// Services that have /services/[slug]/[city] programmatic pages, plus the 16
-// cities they cover. Kept as a small local constant so the heavy location-data
-// module isn't pulled into every service page's client bundle. Keep in sync with
-// lib/programmatic-data (PROG_SERVICES) and lib/location-data (CITIES).
+// Services that have /services/[slug]/[city] pages. The city list and the
+// consolidated pairs come from lib/prog-index (kept light so location-data isn't
+// pulled into every service page's client bundle). Keep in sync with
+// lib/programmatic-data (PROG_SERVICES).
 const PROG_SERVICE_NAMES: Record<string, string> = {
   "seo": "SEO",
   "ppc": "PPC",
@@ -21,16 +28,6 @@ const PROG_SERVICE_NAMES: Record<string, string> = {
   "app-development": "App Development",
   "graphic-design": "Graphic Design",
 };
-const PROG_CITIES: { slug: string; name: string }[] = [
-  { slug: "mumbai", name: "Mumbai" }, { slug: "delhi", name: "Delhi" },
-  { slug: "bangalore", name: "Bangalore" }, { slug: "hyderabad", name: "Hyderabad" },
-  { slug: "chennai", name: "Chennai" }, { slug: "pune", name: "Pune" },
-  { slug: "ahmedabad", name: "Ahmedabad" }, { slug: "kolkata", name: "Kolkata" },
-  { slug: "noida", name: "Noida" }, { slug: "dubai", name: "Dubai" },
-  { slug: "new-york", name: "New York" }, { slug: "toronto", name: "Toronto" },
-  { slug: "london", name: "London" }, { slug: "frankfurt", name: "Frankfurt" },
-  { slug: "singapore", name: "Singapore" }, { slug: "sydney", name: "Sydney" },
-];
 
 /** Internal-linking section: links a service page to its /services/[slug]/[city]
  *  variants (a second, keyword-relevant crawl path in addition to the /locations
@@ -43,6 +40,8 @@ function ServiceCities({ slug: slugProp }: { slug?: string }) {
   const slug = slugProp || fromPath;
   if (!slug || !PROG_SERVICE_NAMES[slug]) return null;
   const name = PROG_SERVICE_NAMES[slug];
+  const cities = Object.entries(PROG_CITY_NAMES).filter(([city]) => !isConsolidatedPair(slug, city));
+  if (cities.length === 0) return null;
   return (
     <section className="section-padding" style={{ background: "var(--color-bg-card)", borderTop: "1px solid var(--color-border)" }}>
       <div className="container">
@@ -50,14 +49,14 @@ function ServiceCities({ slug: slugProp }: { slug?: string }) {
           <span className="section-label">Local Coverage</span>
           <h2 style={{ fontSize: "clamp(1.4rem,3vw,2rem)", fontWeight: 800, margin: "0.75rem 0" }}>{name} Services by City</h2>
           <p style={{ color: "var(--color-text-secondary)", lineHeight: 1.7 }}>
-            We deliver {name} to businesses across India and key global hubs — explore a location near you.
+            We deliver {name} to businesses across India. Explore a city near you.
           </p>
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "0.6rem", justifyContent: "center", maxWidth: 940, margin: "0 auto" }}>
-          {PROG_CITIES.map((c) => (
+          {cities.map(([citySlug, cityName]) => (
             <Link
-              key={c.slug}
-              href={`/services/${slug}/${c.slug}/`}
+              key={citySlug}
+              href={`/services/${slug}/${citySlug}/`}
               style={{
                 display: "inline-block", padding: "0.5rem 1rem", borderRadius: 100,
                 border: "1px solid var(--color-border)", background: "var(--color-bg)",
@@ -65,7 +64,7 @@ function ServiceCities({ slug: slugProp }: { slug?: string }) {
                 fontSize: "0.85rem", fontWeight: 600,
               }}
             >
-              {name} in {c.name}
+              {name} in {cityName}
             </Link>
           ))}
         </div>
@@ -251,7 +250,7 @@ interface ServiceDetailProps {
 
 // ─── Schema Generator ─────────────────────────────────────────────────────────
 function ServiceSchemas({ title, titleHighlight, subtitle, slug }: Pick<ServiceDetailProps, "title" | "titleHighlight" | "subtitle" | "slug">) {
-  const fullTitle = `${title} ${titleHighlight}`;
+  const fullTitle = SERVICE_CTAS[slug || ""]?.h1 ?? `${title} ${titleHighlight}`;
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -290,6 +289,18 @@ export default function ServiceDetailTemplate({
   slug, proofItems = [], featuredReads = [], hideSchemas = false, longForm = [],
 }: ServiceDetailProps) {
   const heroRef          = useRef<HTMLElement>(null);
+  const currentPath      = usePathname();
+  const serviceKey       = slug && SERVICE_CTAS[slug] ? slug : serviceSlugFromPath(currentPath) ?? "";
+  const cta              = SERVICE_CTAS[serviceKey];
+  const pricing          = SERVICE_PRICING[serviceKey];
+
+  // Hand-picked reads first, then the newest posts on this topic from the
+  // build-time list (scripts/generate-topic-reads.mjs), so new posts are
+  // linked from their service page instead of starting life orphaned.
+  const generatedReads = (topicReads as Record<string, FeaturedRead[]>)[SERVICE_TOPIC_ALIASES[serviceKey] ?? serviceKey] ?? [];
+  const reads = [...featuredReads, ...generatedReads]
+    .filter((r, i, all) => all.findIndex((x) => x.href.replace(/\/$/, "") === r.href.replace(/\/$/, "")) === i)
+    .slice(0, 6);
   const servicesSectionRef = useRef<HTMLElement>(null);
   const processSectionRef  = useRef<HTMLElement>(null);
   const proofSectionRef    = useRef<HTMLElement>(null);
@@ -297,7 +308,7 @@ export default function ServiceDetailTemplate({
   const faqRefs = useRef<Map<string, HTMLDivElement>>(new Map());
 
   const [openFaq, setOpenFaq] = useState<string | null>(null);
-  const hasProofContent = proofItems.length > 0 || featuredReads.length > 0;
+  const hasProofContent = proofItems.length > 0 || reads.length > 0;
 
   // Hero entrance
   useGSAPWithRef(
@@ -431,13 +442,17 @@ export default function ServiceDetailTemplate({
           <div className="sdt-hero-grid">
             {/* Left — text content */}
             <div className="sdt-hero-content">
-              <span className="section-label">{badge}</span>
+              {/* The H1 names the service ("SEO Services"). It used to be the
+                  slogan, so no service page's main heading contained the
+                  keyword it should rank for. Same look: the keyword keeps the
+                  small label style, the slogan keeps the large title style. */}
+              <h1 className="section-label sdt-h1">{cta?.h1 ?? badge}</h1>
 
-              <h1 className="sdt-title">
+              <p className="sdt-title">
                 {title}
                 <br />
                 <span className="sdt-title-hl" style={{ color }}>{titleHighlight}</span>
-              </h1>
+              </p>
 
               <p className="sdt-subtitle">{subtitle}</p>
 
@@ -448,8 +463,12 @@ export default function ServiceDetailTemplate({
               </div>
 
               <div className="sdt-hero-actions">
-                <Link href="/contact" className="btn btn-primary">Get Free Strategy Call →</Link>
-                <Link href="/pricing" className="btn btn-ghost">View Pricing</Link>
+                <Link href={cta?.href ?? "/contact/"} className="btn btn-primary">
+                  {cta ? `${cta.label} →` : "Get Free Strategy Call →"}
+                </Link>
+                {BOOKING_URL
+                  ? <BookCallLink className="btn btn-ghost">Book a Strategy Call</BookCallLink>
+                  : <Link href="/pricing/" className="btn btn-ghost">View Pricing</Link>}
               </div>
             </div>
 
@@ -480,7 +499,7 @@ export default function ServiceDetailTemplate({
                 <div className="sdt-service-num" style={{ color, background: `${color}15` }}>
                   {String(i + 1).padStart(2, "0")}
                 </div>
-                <h4 className="sdt-service-title">{svc.title}</h4>
+                <h3 className="sdt-service-title">{svc.title}</h3>
                 <p className="sdt-service-desc">{svc.desc}</p>
               </div>
             ))}
@@ -520,7 +539,7 @@ export default function ServiceDetailTemplate({
                   )}
                 </div>
                 <div className="sdt-process-body">
-                  <h4 className="sdt-process-title">{p.title}</h4>
+                  <h3 className="sdt-process-title">{p.title}</h3>
                   <p className="sdt-process-desc">{p.desc}</p>
                 </div>
               </div>
@@ -587,14 +606,14 @@ export default function ServiceDetailTemplate({
                 </div>
               )}
 
-              {featuredReads.length > 0 && (
+              {reads.length > 0 && (
                 <div className="sdt-reads-panel">
                   <div className="sdt-reads-panel__header">
-                    <h3>Content cluster support</h3>
-                    <p>Useful reads connected to this service so visitors and search engines can move deeper into the topic.</p>
+                    <h3>Guides on this topic</h3>
+                    <p>Practical articles from our blog if you want to understand the work before you talk to us.</p>
                   </div>
                   <div className="sdt-read-list">
-                    {featuredReads.map((read) => (
+                    {reads.map((read) => (
                       <Link key={read.href} href={read.href} className="sdt-read-item">
                         <span className="sdt-read-item__category" style={{ color }}>{read.category}</span>
                         <h4>{read.title}</h4>
@@ -610,6 +629,39 @@ export default function ServiceDetailTemplate({
         </section>
       )}
 
+      {/* ── PRICING ─────────────────────────────────────────────────────── */}
+      {pricing && cta && (
+        <section className="sdt-pricing section-padding" aria-labelledby="sdt-pricing-title">
+          <div className="container">
+            <div className="sdt-pricing-card">
+              <div className="sdt-pricing-main">
+                <span className="section-label">Pricing</span>
+                <h2 id="sdt-pricing-title" className="sdt-pricing-title">
+                  {pricing.from ? <>From <span style={{ color }}>{pricing.from}</span></> : "Custom quote"}
+                </h2>
+                <p className="sdt-pricing-note">{pricing.note}</p>
+              </div>
+              {pricing.includes.length > 0 && (
+                <ul className="sdt-pricing-list">
+                  {pricing.includes.map((item) => (
+                    <li key={item}>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <div className="sdt-pricing-actions">
+                <Link href={cta.href} className="btn btn-primary">{`${cta.label} →`}</Link>
+                {pricing.from && <Link href="/pricing/" className="btn btn-ghost">See all plans</Link>}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {faq.length > 0 && (
+      <>
       {/* ── FAQ ───────────────────────────────────────────────────────────── */}
       <section
         ref={faqSectionRef}
@@ -622,13 +674,15 @@ export default function ServiceDetailTemplate({
             <h2>Common Questions</h2>
           </div>
 
-          {faq.map(({ q, a }) => (
+          {faq.map(({ q, a }, index) => (
             <div
               key={q}
               className={`sdt-faq-item${openFaq === q ? " sdt-faq-item--open" : ""}`}
             >
               <button
                 className="sdt-faq-q"
+                aria-expanded={openFaq === q}
+                aria-controls={`service-faq-${index}`}
                 onClick={() => setOpenFaq(openFaq === q ? null : q)}
               >
                 <span>{q}</span>
@@ -642,6 +696,7 @@ export default function ServiceDetailTemplate({
               {/* Always-mounted answer div — GSAP animates height/opacity */}
               <div
                 className="sdt-faq-a"
+                id={`service-faq-${index}`}
                 ref={(el) => {
                   if (el) faqRefs.current.set(q, el);
                   else faqRefs.current.delete(q);
@@ -654,6 +709,24 @@ export default function ServiceDetailTemplate({
           ))}
         </div>
       </section>
+
+      </>
+      )}
+
+      {SERVICE_LINKS[serviceKey]?.length > 0 && (
+        <section className="section-padding" aria-labelledby="related-service-title">
+          <div className="container">
+            <h2 id="related-service-title">Choose the right next step</h2>
+            <ul className="mt-6 grid gap-4 md:grid-cols-3">
+              {SERVICE_LINKS[serviceKey].map((item) => (
+                <li key={item.href}><Link href={item.href} className="card block p-6">{item.label} →</Link></li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      <CalculatorPromo service={serviceKey} />
 
       <ServiceCities slug={slug} />
 
@@ -712,7 +785,22 @@ export default function ServiceDetailTemplate({
           z-index: 1;
         }
         .sdt-hero-content { position: relative; }
+        .sdt-h1 { margin: 0 0 0.25rem; line-height: 1.4; }
+        .sdt-pricing { background: var(--color-bg-dark); }
+        .sdt-pricing-card {
+          display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 2rem 3rem; align-items: center;
+          background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: 20px; padding: clamp(1.5rem, 4vw, 2.75rem);
+        }
+        .sdt-pricing-title { font-size: clamp(1.8rem, 3.4vw, 2.6rem); margin: 0.5rem 0 0.75rem; }
+        .sdt-pricing-note { margin: 0; color: var(--color-text-secondary); line-height: 1.7; max-width: 52ch; }
+        .sdt-pricing-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+        .sdt-pricing-list li { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.95rem; color: var(--color-text-primary); }
+        .sdt-pricing-list svg { flex-shrink: 0; margin-top: 4px; }
+        .sdt-pricing-actions { grid-column: 1 / -1; display: flex; gap: 1rem; flex-wrap: wrap; }
+        @media (max-width: 860px) { .sdt-pricing-card { grid-template-columns: 1fr; } }
         .sdt-title {
+          font-family: var(--font-display);
+          color: var(--color-text-primary);
           font-size: clamp(2.1rem, 4vw, 3.4rem);
           font-weight: 800;
           line-height: 1.1;

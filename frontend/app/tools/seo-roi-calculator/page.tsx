@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import SeoRoiClient from "./SeoRoiClient";
 import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
+import EmbedSnippet from "@/components/tools/EmbedSnippet";
+import CalcExtras from "@/components/tools/CalcExtras";
 
 const SITE = "https://techgeekstudio.com";
 
@@ -42,8 +44,8 @@ const faqSchema = {
   "mainEntity": [
     { "@type": "Question", "name": "How is SEO ROI calculated?", "acceptedAnswer": { "@type": "Answer", "text": "SEO ROI is (revenue generated from organic search minus SEO investment) divided by SEO investment, expressed as a percentage. This tool models it by chaining searches → clicks → leads → customers → revenue using your click-through rate, conversion rate, close rate and average customer value." } },
     { "@type": "Question", "name": "Is this SEO ROI calculator free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, it is completely free and runs instantly in your browser with no signup. Your inputs never leave your device." } },
-    { "@type": "Question", "name": "How long before SEO shows ROI?", "acceptedAnswer": { "@type": "Answer", "text": "Most sites see meaningful organic ROI in 3 to 9 months as rankings and authority compound. The calculator shows the steady-state monthly return once your target rankings are achieved, so use conservative inputs for early months." } },
-    { "@type": "Question", "name": "What is a good SEO ROI?", "acceptedAnswer": { "@type": "Answer", "text": "A healthy SEO programme typically returns several times its cost once rankings mature because organic clicks are unpaid. Any positive ROI on conservative inputs is a strong signal that SEO is worth investing in for your business." } },
+    { "@type": "Question", "name": "How long before SEO shows ROI?", "acceptedAnswer": { "@type": "Answer", "text": "SEO usually takes months rather than weeks to move rankings, depending on competition and where your site starts. The calculator shows the monthly return once your target rankings are reached, so use conservative inputs for the early months." } },
+    { "@type": "Question", "name": "What is a good SEO ROI?", "acceptedAnswer": { "@type": "Answer", "text": "It varies widely by market and starting point. Because organic clicks are unpaid, the return can grow as rankings improve, but that takes time. If the calculator shows a positive ROI on conservative inputs, SEO is worth a closer look for your business." } },
   ],
 };
 
@@ -58,6 +60,8 @@ export default function SeoRoiPage() {
         { name: "SEO ROI Calculator", url: `${SITE}/tools/seo-roi-calculator` },
       ]} />
       <SeoRoiClient />
+      <EmbedSnippet slug="seo-roi-calculator" />
+      <CalcExtras current="/tools/seo-roi-calculator/" faqs={faqSchema.mainEntity} />
     </>
   );
 }

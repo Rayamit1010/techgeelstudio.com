@@ -34,8 +34,19 @@ class LeadScoringService
         $score += $sourceScores[$lead->source_type ?? ''] ?? 5;
 
         // Status progression
-        if ($lead->status === 'qualified')  $score += 10;
-        elseif ($lead->status === 'contacted') $score += 5;
+        $score += match ($lead->status) {
+            'negotiation', 'proposal_sent' => 20,
+            'meeting_booked'               => 15,
+            'qualified'                    => 10,
+            'contacted'                    => 5,
+            default                        => 0,
+        };
+
+        // A business website is the strongest single signal that this is a
+        // real company rather than a job-seeker or a student.
+        if (filled($lead->website ?? null)) {
+            $score += 5;
+        }
 
         // How time-sensitive the AI judged this to be. Additive only, so the
         // score stays monotone and an unassessed lead is never penalised for
@@ -128,7 +139,7 @@ class LeadScoringService
     public function rescoreAll(): int
     {
         $count = 0;
-        Lead::chunk(100, function ($leads) use (&$count) {
+        Lead::prospects()->chunk(100, function ($leads) use (&$count) {
             foreach ($leads as $lead) {
                 $this->scoreAndSave($lead);
                 $count++;
@@ -137,3 +148,4 @@ class LeadScoringService
         return $count;
     }
 }
+

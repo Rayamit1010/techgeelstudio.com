@@ -21,10 +21,23 @@ const LINKEDIN_PARTNER_ID = process.env.NEXT_PUBLIC_LINKEDIN_PARTNER_ID || "";
 // Public Clarity project id (safe to commit — it ships in the page source
 // anyway, like the GA4 id). Override via env if you ever rotate projects.
 const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID || "xm6bumnalq";
+/** Google Tag Manager container (GTM-XXXXXXX). Renders nothing until set. */
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "";
 
 export default function MarketingTags() {
   return (
     <>
+      {/* ── Google Tag Manager ── GA4 stays hard-wired in the layout, so do not
+          also add a GA4 config tag inside the container or pageviews double. */}
+      {GTM_ID && (
+        <Script id="gtm" strategy="afterInteractive">{`
+          (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+          var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+          j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+          })(window,document,'script','dataLayer','${GTM_ID}');
+        `}</Script>
+      )}
+
       {/* ── Meta Pixel ── */}
       {META_PIXEL_ID && (
         <>

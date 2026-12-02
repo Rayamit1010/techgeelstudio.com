@@ -3,33 +3,26 @@ import { NextRequest, NextResponse } from "next/server";
 /**
  * Next.js 16 proxy (replaces middleware.ts).
  *
- * DEV SERVER ONLY. Production is a static export (NEXT_EXPORT=true), and a
- * static export has no Node process to run a proxy — Apache serves every
- * request from public/.htaccess, which carries its own copy of these rules.
- *
- * Handles one concern: the WordPress legacy URL handler — 301 redirects for old
- * WP query params, canonical trailing-slash cleanup, and blocking of WP attack
- * paths.
- *
- * There used to be a second: a /dashboard guard keyed on a `tgs_auth` presence
- * cookie, described in AuthContext as protecting the dashboard "instantly". It
- * never ran in production, so it protected nothing there — and it was redundant
- * everywhere else. The dashboard is actually guarded in two real places:
- *
- *   app/dashboard/layout.tsx  redirects to /login unless /api/auth/me has
- *                             validated the token, and renders null until then
- *   routes/api.php            auth:sanctum + EnsureAdmin on every dashboard
- *                             route — the only control an attacker cannot skip
- *
- * A cookie whose value is the literal "1" was never evidence of anything. Do
- * not reintroduce one here: a guard that runs in dev and not in production is
- * worse than no guard, because it reads like protection.
+ * Handles two concerns:
+ *  1. Dashboard auth guard — redirects unauthenticated users to /login.
+ *  2. WordPress legacy URL handler — 301 redirects for old WP query params,
+ *     canonical trailing-slash cleanup, and blocking of WP attack paths.
  */
 export function proxy(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
   const url = request.nextUrl.clone();
 
-  // ── WordPress post ID params ────────────────────────────────────────────
+  // ── 1. Dashboard auth guard ─────────────────────────────────────────────
+  if (pathname.startsWith("/dashboard")) {
+    const hasAuth = request.cookies.has("tgs_auth");
+    if (!hasAuth) {
+      const loginUrl = new URL("/login", request.url);
+      loginUrl.searchParams.set("from", pathname);
+      return NextResponse.redirect(loginUrl);
+    }
+  }
+
+  // ── 2. WordPress post ID params ─────────────────────────────────────────
   const postId  = searchParams.get("p");
   const pageId  = searchParams.get("page_id");
   const preview = searchParams.get("preview");
@@ -75,7 +68,6 @@ export function proxy(request: NextRequest) {
 
   // ── Block common WordPress attack / spam paths ──────────────────────────
   const blockedPaths = [
-    "/wp-admin",
     "/wp-login.php",
     "/wp-cron.php",
     "/xmlrpc.php",

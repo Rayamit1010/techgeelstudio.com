@@ -33,7 +33,15 @@ class AgentController extends Controller
                 'run_count'    => $record->run_count,
                 'success_count'=> $record->success_count,
                 'fail_count'   => $record->fail_count,
+                'fail_streak'  => $record->fail_streak,
+                'retry_limit'  => $record->retry_limit,
+                'health_status'=> $record->health_status,
+                'success_rate' => $record->run_count > 0 ? round(($record->success_count / $record->run_count) * 100, 1) : null,
                 'config'       => $record->config ?? [],
+                'autonomy'     => config("agents.autonomy.{$record->agent_key}", 'A'),
+                'capabilities' => $record->permissions ?? config("agents.permissions.{$record->agent_key}", []),
+                'capability_profile' => $agent->capabilityProfile(),
+                'health'       => ! $record->enabled ? 'disabled' : (in_array($record->health_status, ['failing', 'overdue'], true) || $record->last_status === 'failed' ? 'attention' : 'healthy'),
             ];
         }, $agents);
 
@@ -44,6 +52,8 @@ class AgentController extends Controller
     public function show(string $key): JsonResponse
     {
         $record = AgentRun::where('agent_key', $key)->firstOrFail();
+        $agent = BaseAgent::only([$key]);
+        $agent = $agent ? reset($agent) : null;
 
         return response()->json([
             'data' => [
@@ -60,7 +70,15 @@ class AgentController extends Controller
                 'run_count'    => $record->run_count,
                 'success_count'=> $record->success_count,
                 'fail_count'   => $record->fail_count,
+                'fail_streak'  => $record->fail_streak,
+                'retry_limit'  => $record->retry_limit,
+                'health_status'=> $record->health_status,
+                'success_rate' => $record->run_count > 0 ? round(($record->success_count / $record->run_count) * 100, 1) : null,
                 'config'       => $record->config ?? [],
+                'autonomy'     => config("agents.autonomy.{$record->agent_key}", 'A'),
+                'capabilities' => $record->permissions ?? config("agents.permissions.{$record->agent_key}", []),
+                'capability_profile' => $agent?->capabilityProfile(),
+                'health'       => ! $record->enabled ? 'disabled' : (in_array($record->health_status, ['failing', 'overdue'], true) || $record->last_status === 'failed' ? 'attention' : 'healthy'),
             ],
         ]);
     }
@@ -69,7 +87,18 @@ class AgentController extends Controller
     public function toggle(string $key): JsonResponse
     {
         $record = AgentRun::where('agent_key', $key)->firstOrFail();
-        $record->update(['enabled' => !$record->enabled]);
+        $enabling = ! $record->enabled;
+        $changes  = ['enabled' => $enabling];
+
+        // Re-enabling is the "fixed it" signal for an agent operations_manager
+        // paused: clear the pause note and give it a clean failure streak.
+        if ($enabling) {
+            $config = $record->config ?? [];
+            unset($config['paused']);
+            $changes += ['config' => $config, 'fail_streak' => 0];
+        }
+
+        $record->update($changes);
 
         return response()->json([
             'message' => "Agent {$key} " . ($record->enabled ? 'enabled' : 'disabled'),
@@ -173,6 +202,7 @@ class AgentController extends Controller
                     'target_keyword' => $blog->target_keyword,
                     'drafts'       => $meta['_social_drafts'],
                     'generated_at' => $meta['_social_generated_at'] ?? null,
+                    'metadata'     => $meta['_social_metadata'] ?? null,
                 ];
             })
             ->values();
@@ -182,7 +212,7 @@ class AgentController extends Controller
 
     /**
      * POST /api/dashboard/agents/social-drafts/{blog}/approve
-     * Mark social drafts as approved — clears the _social_drafts flag after review.
+     * Mark social drafts as approved while retaining the immutable provenance trail.
      * Optionally accepts edited copy in the request body.
      */
     public function approveSocialDraft(Request $request, int $blogId): JsonResponse
@@ -194,15 +224,27 @@ class AgentController extends Controller
             return response()->json(['message' => 'No pending drafts for this blog'], 404);
         }
 
-        // Optionally store edited copy if provided
+        // Optionally store edited copy if provided. Approval is explicit per asset
+        // so the scheduler can safely pick up only reviewed variants.
         $edited = $request->input('edited_drafts');
         if ($edited && is_array($edited)) {
             $meta['_social_drafts'] = $edited;
         }
 
+        $meta['_social_drafts'] = array_map(function (array $draft): array {
+            $draft['status'] = 'approved';
+            $draft['approved_at'] = now()->toIso8601String();
+            return $draft;
+        }, array_values($meta['_social_drafts']));
+
         $meta['_social_approved']    = true;
-        $meta['_social_approved_at'] = now()->toDateTimeString();
-        unset($meta['_social_drafts'], $meta['_needs_social']); // clear drafts after approval
+        $meta['_social_approved_at'] = now()->toIso8601String();
+        $meta['_social_metadata'] = array_merge($meta['_social_metadata'] ?? [], [
+            'approval_status' => 'approved',
+            'approved_at' => $meta['_social_approved_at'],
+            'approved_by' => auth()->id(),
+        ]);
+        unset($meta['_needs_social']);
 
         $blog->update(['schema_markup' => $meta]);
 
@@ -218,8 +260,22 @@ class AgentController extends Controller
         $blog = Blog::findOrFail($blogId);
         $meta = is_array($blog->schema_markup) ? $blog->schema_markup : [];
 
-        unset($meta['_social_drafts'], $meta['_needs_social'], $meta['_social_generated_at']);
-        $meta['_social_dismissed_at'] = now()->toDateTimeString();
+        unset($meta['_needs_social']);
+        $meta['_social_dismissed_at'] = now()->toIso8601String();
+        $meta['_social_metadata'] = array_merge($meta['_social_metadata'] ?? [], [
+            'approval_status' => 'rejected',
+            'rejected_at' => $meta['_social_dismissed_at'],
+            'rejected_by' => auth()->id(),
+        ]);
+
+        // Keep the audit record but make the assets ineligible for scheduling.
+        if (!empty($meta['_social_drafts']) && is_array($meta['_social_drafts'])) {
+            $meta['_social_drafts'] = array_map(function (array $draft): array {
+                $draft['status'] = 'rejected';
+                $draft['rejected_at'] = now()->toIso8601String();
+                return $draft;
+            }, array_values($meta['_social_drafts']));
+        }
 
         $blog->update(['schema_markup' => $meta]);
 

@@ -147,7 +147,7 @@ class ChatbotKnowledgeBaseService
 
         return match ($intent) {
             'greeting' => "Hey {$namePrefix}I'm Alex from TechGeekStudio. We help businesses grow with SEO, paid ads, websites, and AI automation. What are you trying to improve right now: traffic, leads, or operations?",
-            'pricing' => "We price based on goals and scope, not cookie-cutter packages. As a guide: SEO starts at Rs15,000/month, Google Ads at Rs12,000/month plus ad spend, web design from Rs25,000, and AI automation from Rs30,000 per project. If you share your business and goal, I can point you to the right starting range.",
+            'pricing' => \App\Support\PublishedPricing::oneLiner() . ' If you share your business and goal, I can point you to the right plan.',
             'seo' => "SEO is one of our strongest service lines. We handle technical SEO, on-page work, content strategy, local SEO, and authority building. Most clients start seeing movement in 3 to 4 months, with bigger gains around month 6 if the site and market are solid.",
             'ppc' => "We manage Google and Meta campaigns with a performance-first approach: cleaner tracking, tighter keyword/ad structure, better landing pages, and continuous budget optimisation. If you already run ads, the fastest win is usually an audit of wasted spend and conversion tracking.",
             'social' => "For social media, we focus on strategy plus execution: content planning, creative, posting, paid social, and reporting. The main question is whether you want brand growth, leads, or sales, because that changes the entire channel plan.",

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import CtaBanner from "@/components/sections/CtaBanner";
 import { GUIDES, GUIDE_CATEGORIES, GUIDES_SITE } from "@/lib/guides-data";
-import { jsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Guides — Practical Marketing & SEO Playbooks",
@@ -49,8 +48,8 @@ const breadcrumbSchema = {
 export default function GuidesHubPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(itemListSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
       <main className="gh-wrap">
         <header className="gh-hero">

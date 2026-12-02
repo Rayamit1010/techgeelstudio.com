@@ -31,9 +31,9 @@ const data = {
   subtitle:
     "Custom CRM development and integration that aligns with your unique sales process — not the other way around. Automate follow-ups, track every lead, and scale your revenue with precision.",
   heroStats: [
-    { value: "35+", label: "CRM Systems Built" },
-    { value: "3.8x", label: "Sales Team Efficiency Gain" },
-    { value: "90 Days", label: "Full CRM Delivery" },
+    { value: "Pipeline", label: "Stages You Define" },
+    { value: "WhatsApp", label: "Email + Payments" },
+    { value: "Reports", label: "Revenue by Source" },
   ],
   services: [
     {
@@ -160,7 +160,6 @@ const serviceJsonLd = {
   url: "https://techgeekstudio.com/services/crm",
   provider: { "@type": "Organization", "@id": "https://techgeekstudio.com/#organization", name: "TechGeekStudio" },
   areaServed: { "@type": "Country", name: "India" },
-  offers: { "@type": "Offer", price: "40000", priceCurrency: "INR", availability: "https://schema.org/InStock" },
 };
 
 const breadcrumbJsonLd = {

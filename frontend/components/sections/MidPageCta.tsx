@@ -1,6 +1,5 @@
 "use client";
 import Link from "next/link";
-import { trackWhatsAppClick } from "@/lib/analytics";
 
 interface MidPageCtaProps {
   heading: string;
@@ -43,7 +42,6 @@ export default function MidPageCta({ heading, sub, primaryLabel, primaryHref, wa
           <a
             href={wa}
             target="_blank" rel="noopener noreferrer"
-            onClick={() => trackWhatsAppClick("mid_page_cta")}
             style={{
               display: "inline-flex", alignItems: "center", gap: "8px",
               background: "#15803D", color: "#fff", padding: "13px 22px",
@@ -57,7 +55,7 @@ export default function MidPageCta({ heading, sub, primaryLabel, primaryHref, wa
           </a>
         </div>
         <p style={{ fontSize: "0.78rem", color: "rgba(15, 23, 42, 0.35)", marginTop: "14px" }}>
-          No lock-in contracts · Free audit included · Response within 2 hours
+          No lock-in contracts · Free audit included · Response within one business day
         </p>
       </div>
     </section>

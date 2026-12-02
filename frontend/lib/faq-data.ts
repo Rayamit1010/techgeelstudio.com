@@ -1,9 +1,55 @@
+import { businessTerms } from "./business-terms";
 export interface FAQ {
   question: string;
   answer: string;
 }
 
 export const faqData: Record<string, FAQ[]> = {
+  "services/email-marketing": [
+    {
+        "question": "What do your email marketing services include?",
+        "answer": "We scope list review, segmentation, newsletter campaigns and lifecycle sequences such as welcome, cart recovery and win-back. Deliverables, sending platforms and reporting are agreed before work starts."
+    },
+    {
+        "question": "How much does email marketing cost?",
+        "answer": "Published email marketing starts at ₹18,000 per month. Sending-platform charges and any work outside the agreed scope are separate; the proposal confirms inclusions."
+    },
+    {
+        "question": "Can you set up abandoned cart emails?",
+        "answer": "We can review the store integration and scope a reminder sequence with purchase, consent and unsubscribe suppression. Recovery revenue should be reported with its attribution limits."
+    },
+    {
+        "question": "How do you measure a win-back campaign?",
+        "answer": "We agree the eligible audience and track deliveries, clicks, unsubscribes and resulting orders or enquiries. Where audience size permits, a holdout helps distinguish campaign impact from customers who would return anyway."
+    },
+    {
+        "question": "Do you guarantee inbox placement or revenue?",
+        "answer": "No. Delivery depends on sender reputation, consent, list quality and recipient systems, while sales also depend on the offer. We document tests and observed outcomes rather than guarantee either."
+    }
+],
+  "services/google-ads": [
+    {
+        "question": "Which Google Ads campaigns do you manage?",
+        "answer": "Search, Standard Shopping, Performance Max, Display and YouTube can be scoped after a review of your account and goals. The channel mix depends on budget, customer intent and measurement readiness."
+    },
+    {
+        "question": "Can you manage an existing account?",
+        "answer": "Yes. The first step is an account and tracking review. Your business keeps account ownership and grants access through an invitation where supported."
+    },
+    {
+        "question": "Is conversion tracking included?",
+        "answer": "Tracking is reviewed during scoping. Any repairs, enhanced conversions, server events or CRM integrations are identified explicitly so the required work and costs are clear before launch."
+    },
+    {
+        "question": "How much does Google Ads management cost?",
+        "answer": "Published plans start at ₹25,000 per month; the Starter plan covers Google Ads up to its stated spend limit alongside the listed services. Ad spend is paid separately. Standalone or larger scopes are quoted after review."
+    },
+    {
+        "question": "Do you guarantee a specific ROAS?",
+        "answer": "No. Margins, pricing, demand, fulfilment and attribution all affect reported returns. We agree targets, definitions and a review cadence without promising a fixed multiple."
+    }
+],
+
   home: [
     {
       question: "What is TechGeekStudio and what services do you offer?",
@@ -19,11 +65,11 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "How much does digital marketing cost with TechGeekStudio?",
-      answer: "Our pricing starts from ₹15,000/month for starter plans and scales based on service scope and business size. We offer Starter, Growth, and Enterprise packages. All plans include AI-powered tools, monthly reporting, and dedicated account management. Visit our Pricing page for detailed breakdowns."
+      answer: "Plans start at ₹25,000/month (₹20,000/month billed annually). We offer three plans: Starter (₹25,000/month), Growth (₹55,000/month) and Scale (₹1,20,000/month), with no setup fees and month-to-month terms. Websites, apps, CRM and AI automation projects are quoted after a free scoping call. Visit our Pricing page for what each plan includes."
     },
     {
       question: "How long does it take to see digital marketing results?",
-      answer: "Timelines vary by service: SEO typically shows measurable improvements within 3–6 months. PPC campaigns can generate leads within 48–72 hours of launch. Social media growth is usually visible within 30–60 days. We share weekly progress updates so you're never left wondering."
+      answer: "Timelines vary by service: SEO typically shows measurable improvements within 3–6 months. PPC campaigns can generate leads within 48–72 hours of launch. Social media growth is usually visible within 30–60 days. Reporting frequency follows your selected plan."
     },
     {
       question: "Do you work with small businesses and startups?",
@@ -63,7 +109,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "How do I get started with TechGeekStudio?",
-      answer: "Getting started is simple: (1) Click 'Get Free Audit' to receive your complimentary website analysis. (2) Schedule a free 30-minute strategy call with our team. (3) We'll propose a custom plan based on your goals and budget. (4) Upon approval, we onboard you within 48 hours. No long contracts, no hidden fees."
+      answer: "Getting started is simple: (1) Click 'Get Free Audit' to receive your complimentary website analysis. (2) Schedule a free 30-minute strategy call with our team. (3) We'll propose a custom plan based on your goals and budget. (4) After approval, we agree the onboarding schedule around the scope and access needed. Monthly plans require 15 days' written cancellation notice; annual terms are confirmed in your proposal."
     },
   ],
 
@@ -90,7 +136,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "What is TechGeekStudio's team size and expertise?",
-      answer: "Our team of 20+ specialists includes SEO strategists, PPC managers, AI engineers, content writers, web developers, graphic designers, and data analysts. Every team member is certified in their domain and trained in our AI-first methodology."
+      answer: "Our work spans strategy, SEO, paid media, content, web development and automation. Ask us who will be responsible for your project and which experience is relevant to your brief."
     },
     {
       question: "Has TechGeekStudio received any awards or recognition?",
@@ -110,7 +156,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "What core values guide TechGeekStudio?",
-      answer: "Our three core values are: (1) AI-First Thinking — we use AI at every step to make smarter, faster decisions. (2) Radical Transparency — real-time dashboards, honest reporting, no vanity metrics. (3) Results Over Everything — we optimize for revenue, leads, and growth — not impressions or follower counts."
+      answer: "Our values include: (1) AI-First Thinking — we use AI at every step to make smarter, faster decisions. (2) Radical Transparency — real-time dashboards, honest reporting, no vanity metrics. (3) Results Over Everything — we optimize for revenue, leads, and growth — not impressions or follower counts."
     },
     {
       question: "Does TechGeekStudio have case studies or success stories?",
@@ -177,7 +223,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "What are Core Web Vitals and why do they matter for SEO?",
-      answer: "Core Web Vitals are Google's set of performance metrics that measure real-world user experience: LCP (Largest Contentful Paint) for loading speed, FID/INP for interactivity, and CLS (Cumulative Layout Shift) for visual stability. Google uses these as ranking signals. Poor scores can significantly hurt your rankings. We audit and optimize all three metrics as part of our technical SEO service."
+      answer: "Core Web Vitals are Google's set of performance metrics that measure real-world user experience: LCP (Largest Contentful Paint) for loading speed, INP (Interaction to Next Paint) for interactivity, and CLS (Cumulative Layout Shift) for visual stability. Google uses these as ranking signals. Poor scores can significantly hurt your rankings. We audit and optimize all three metrics as part of our technical SEO service."
     },
     {
       question: "Do you create SEO-optimized content as part of the service?",
@@ -189,7 +235,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "What is the minimum contract period for your SEO services?",
-      answer: "We recommend a minimum of 6 months to see meaningful SEO results — SEO is a long-term strategy. However, we offer month-to-month contracts with 30-day notice for cancellation. We don't believe in locking clients into contracts; we earn your business every month with results. Most clients stay with us for 2+ years."
+      answer: "We recommend a minimum of 6 months to see meaningful SEO results — SEO is a long-term strategy. However, we offer month-to-month contracts with 15 days' written notice for cancellation. We don't believe in locking clients into contracts; we earn your business every month with results. Most clients stay with us for 2+ years."
     },
   ],
 
@@ -244,7 +290,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "Do you offer Google Shopping campaigns for e-commerce?",
-      answer: "Yes. We specialize in Google Shopping campaigns (now Performance Max) for e-commerce brands. This includes product feed optimization, Google Merchant Center setup, Smart Shopping and Performance Max campaigns, and dynamic remarketing for abandoned carts. We've helped e-commerce clients achieve 10x+ ROAS on Shopping campaigns."
+      answer: "Yes. We support Standard Shopping and Performance Max campaigns for ecommerce stores, including Merchant Center setup, product feed reviews and purchase tracking. The campaign mix depends on your catalogue, margins, budget and measurement readiness. Returns vary by business; we agree reporting definitions before launch rather than promise a ROAS multiple."
     },
     {
       question: "What reporting do you provide for PPC campaigns?",
@@ -252,7 +298,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "How is TechGeekStudio's PPC pricing structured?",
-      answer: "Our PPC management is priced as a percentage of your ad spend (typically 15–20%) or a flat monthly fee, whichever is higher. This aligns our incentive with yours — we earn more when your campaigns perform better. There are no hidden fees. Ad spend goes directly to Google or Meta — we never take a cut of it."
+      answer: "Published plans start at ₹25,000 per month, with inclusions and ad-spend limits listed on our Pricing page. Standalone, larger or multichannel scopes are quoted after review. Ad spend is paid to the platforms separately; creative, development and specialist tracking work are identified in the agreed scope."
     },
   ],
 
@@ -287,7 +333,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "Do you respond to comments and messages (community management)?",
-      answer: "Yes. Community management — responding to comments, DMs, reviews, and mentions — is included in our service. Quick, genuine responses improve your brand reputation and algorithm visibility. We respond within 2 business hours during working days. Enterprise clients get extended coverage including weekends."
+      answer: "Yes. Community management — responding to comments, DMs, reviews, and mentions — is included in our service. Quick, genuine responses improve your brand reputation and algorithm visibility. Response coverage is agreed in your service scope. Enterprise clients get extended coverage including weekends."
     },
     {
       question: "Can you help with influencer marketing?",
@@ -316,6 +362,296 @@ export const faqData: Record<string, FAQ[]> = {
     {
       question: "How do I get started with social media management?",
       answer: "Getting started is simple: (1) Book a free consultation. (2) We audit your existing social profiles and competitors. (3) We propose a custom content strategy and plan. (4) Once approved, we begin content creation. (5) You review and approve the first month's calendar. (6) We go live! The entire onboarding process takes 5–7 business days."
+    },
+  ],
+
+  "services/conversion-rate-optimization": [
+    {
+      question: "How much does conversion rate optimisation cost?",
+      answer: "Conversion rate optimisation is part of our Growth plan at ₹55,000/month (₹45,000/month billed annually), which also covers SEO, Google and Meta Ads and content. Landing pages are ₹15,000 one-time. There are no setup fees and monthly plans have no minimum term; annual terms are confirmed in your proposal."
+    },
+    {
+      question: "Do you guarantee a conversion rate increase?",
+      answer: "No. Results depend on your traffic, offer and market, so nobody can honestly promise a percentage before seeing the data. We commit to fixing tracking, researching what stops visitors, prioritising the biggest problems and reporting honestly on what each change did."
+    },
+    {
+      question: "Is my website's traffic enough for A/B testing?",
+      answer: "It depends on how many visitors and conversions a page gets. Many small business pages don't have enough for a reliable A/B test; for those we make research-backed changes and compare performance before and after, and tell you how confident we are in the result."
+    },
+    {
+      question: "What do you look at first?",
+      answer: "Tracking, then the pages that get the most high-intent traffic: paid landing pages, key service pages and forms. Fixing a confusing form or a slow landing page usually matters more than redesigning pages few people see."
+    },
+    {
+      question: "Which tools do you use for CRO research?",
+      answer: "Google Analytics 4 for funnels and key events, heatmaps and session recordings such as Microsoft Clarity, page speed tools, and feedback from whoever handles your enquiries."
+    },
+    {
+      question: "Do I need a new website for CRO?",
+      answer: "Usually not. Most improvements are changes to existing pages, forms and speed. If the site can't be edited or is very slow, we'll explain the trade-offs of a rebuild before recommending one."
+    },
+  ],
+
+  "services/marketing-automation": [
+    {
+      question: "How much does marketing automation cost?",
+      answer: "Email automation such as drip sequences, newsletters and automated follow-up starts at ₹18,000/month. WhatsApp automation, CRM setup and multi-step lead routing depend on your tools and volume, so we quote them after a free scoping call."
+    },
+    {
+      question: "Which CRM do you work with?",
+      answer: "Your existing CRM if it works for your team. For new setups, HubSpot and Zoho are common choices, and we use n8n or custom integrations to connect tools that don't talk to each other. We can also build a lightweight custom CRM."
+    },
+    {
+      question: "Is WhatsApp automation allowed?",
+      answer: "Yes, when it uses the official WhatsApp Business API, with people who have opted in and approved message templates. We set it up that way and include an easy handover to a person."
+    },
+    {
+      question: "Will automated messages feel robotic?",
+      answer: "They shouldn't. We write short, specific messages in your voice, stop sequences as soon as someone replies or books, and keep a person involved for anything that needs judgement."
+    },
+    {
+      question: "Can you automate follow-up for leads from Meta and Google ads?",
+      answer: "Yes. Lead ads and website forms can feed the same CRM, trigger an instant reply and alert your team, with the campaign recorded on each lead."
+    },
+    {
+      question: "How is this different from your AI automation service?",
+      answer: "Marketing automation focuses on the journey from enquiry to sale: capture, scoring, follow-up and nurture. AI automation covers wider business workflows such as documents, internal operations and support."
+    },
+  ],
+
+  "services/technical-seo": [
+    {
+      question: "How much does a technical SEO audit cost?",
+      answer: "A one-time technical SEO audit costs ₹12,000 and includes a prioritised list of issues with clear fix instructions. Ongoing technical SEO with fixes implemented is part of our SEO plans from ₹25,000/month."
+    },
+    {
+      question: "What does a technical SEO audit check?",
+      answer: "Indexing and crawlability, redirects and canonical tags, duplicate content, Core Web Vitals and page speed, mobile usability, structured data, internal linking and site architecture, and any JavaScript rendering issues."
+    },
+    {
+      question: "Do you implement the fixes or just report them?",
+      answer: "Either. Some clients hand the audit to their own developers; others ask us to implement fixes as part of an ongoing SEO plan. We can also work alongside your developers."
+    },
+    {
+      question: "Will fixing technical SEO improve rankings quickly?",
+      answer: "Fixing indexing problems can help quickly because it lets existing pages compete. Other improvements, such as speed and architecture, support rankings over time alongside content and links. We don't promise specific ranking changes."
+    },
+    {
+      question: "Can you help with a website migration?",
+      answer: "Yes. We map old URLs to new ones, set up and test redirects, check that titles, canonicals and structured data carry over, and monitor Search Console after launch."
+    },
+    {
+      question: "Do I need access to Google Search Console?",
+      answer: "Yes, ideally with at least full user access. Search Console shows how Google actually sees your site, and we use it alongside our own crawl."
+    },
+  ],
+
+  "services/ecommerce-seo": [
+    {
+      question: "How much does ecommerce SEO cost?",
+      answer: "Our SEO plans start at ₹25,000/month (₹20,000/month billed annually) for 10 keywords. Most stores need a wider keyword set and regular content, which the Growth plan at ₹55,000/month includes. A technical SEO audit is ₹12,000 one-time."
+    },
+    {
+      question: "Do you work with Shopify and WooCommerce?",
+      answer: "Yes, as well as custom stores. Each platform has different limits on URLs, duplicates and speed, and we work within them and explain when a theme change, app or developer is needed."
+    },
+    {
+      question: "Should I optimise category pages or product pages first?",
+      answer: "Usually category pages, because broad buying searches are best answered by a category. Product pages matter for specific searches and need unique descriptions and product schema."
+    },
+    {
+      question: "How do you handle filters and duplicate URLs?",
+      answer: "We decide which filter combinations have genuine search demand and deserve indexable pages, and keep the rest out of the index with canonicals, noindex or robots rules as appropriate."
+    },
+    {
+      question: "How long does ecommerce SEO take to show results?",
+      answer: "Technical fixes can help within weeks once pages are recrawled, while rankings for competitive categories usually take several months. We report organic revenue by category so progress is visible."
+    },
+    {
+      question: "Do you manage Google Shopping too?",
+      answer: "Yes. Google Shopping setup is ₹20,000 one-time, and clean product feeds also help products appear in Google's free listings."
+    },
+  ],
+
+  "services/wordpress-development": [
+    {
+      question: "How much does WordPress development cost?",
+      answer: "It depends on the number of templates, custom blocks, integrations and whether it's a store, so WordPress projects are quoted after a free scoping call. You'll get an itemised quote before work starts."
+    },
+    {
+      question: "Can you speed up my existing WordPress site?",
+      answer: "Usually, yes. We measure first, then remove plugin bloat, optimise images, set up caching, clean the database and fix hosting bottlenecks, starting with the biggest causes."
+    },
+    {
+      question: "Do you use page builders like Elementor?",
+      answer: "We generally build custom themes and Gutenberg blocks instead, because they're faster and easier to maintain. If your site already uses a page builder, we can work with it or plan a move away from it."
+    },
+    {
+      question: "Can you fix a hacked WordPress site?",
+      answer: "Yes. We clean the malware, close the vulnerability that let it in, update everything, restore from clean backups where possible and request a review if search engines flagged the site."
+    },
+    {
+      question: "Where should my WordPress site be hosted?",
+      answer: "For most business sites we recommend Hostinger: TechGeekStudio is an official Hostinger partner and can set up hosting in an account you own. You keep ownership of hosting, domain and files."
+    },
+    {
+      question: "Do you offer WordPress maintenance?",
+      answer: "Yes, as an option: tested core, theme and plugin updates, backups, uptime monitoring and small content changes."
+    },
+  ],
+
+  "free-google-ads-audit": [
+    {
+      question: "Is the Google Ads audit really free?",
+      answer: "Yes. The scorecard is free and needs no login. If you ask for an expert review, that's free too, with no obligation to hire us."
+    },
+    {
+      question: "Do you need my Google Ads password?",
+      answer: "No, never. For an expert review we ask you to give read-only access to your account through Google Ads' own access settings, which you can remove at any time."
+    },
+    {
+      question: "What does the scorecard check?",
+      answer: "Conversion tracking, location targeting and networks, campaign structure, search terms and negative keywords, match types and bidding, ads and landing pages, and whether you know your cost per lead."
+    },
+    {
+      question: "Is my score a measurement of my account?",
+      answer: "No. It's a guide based on your answers to show where to look first. An expert review looks at the account data itself."
+    },
+    {
+      question: "What happens after I request an expert review?",
+      answer: "We reply within one business day to arrange read-only access, review the account and send you the problems we find and what we'd fix first."
+    },
+    {
+      question: "What does Google Ads management cost if I want help?",
+      answer: "Google Ads management is included in our plans from ₹25,000/month (₹20,000/month billed annually), covering up to ₹30K ad spend. Ad spend is paid to Google separately."
+    },
+  ],
+
+  "free-local-seo-audit": [
+    {
+      question: "Is the local SEO audit really free?",
+      answer: "Yes. The scorecard is free and needs no login, and your answers stay in your browser unless you ask for a review. The expert review is free too, with no obligation to hire us."
+    },
+    {
+      question: "Do you need my Google Business Profile login?",
+      answer: "No. We review your profile, reviews, listings and website the way a customer sees them. If you later hire us, you add us as a manager through Google's own settings and can remove us at any time."
+    },
+    {
+      question: "What does the scorecard check?",
+      answer: "Your Google Business Profile (verification, category, completeness and activity), reviews and replies, consistency of your name, address and phone number across listings, your website's service pages, contact details, mobile experience and structured data, and whether you track calls and enquiries."
+    },
+    {
+      question: "Is my score a measurement of my local rankings?",
+      answer: "No. It's a guide based on your answers to show where to look first. Local rankings also depend on your distance from the searcher and on competitors, which a checklist can't measure."
+    },
+    {
+      question: "What happens after I request a review?",
+      answer: "We reply within one business day, look at your profile, reviews, listings and website, and send you the problems we find and what we'd fix first."
+    },
+    {
+      question: "What does local SEO cost if I want help?",
+      answer: "Local SEO is quoted after a short call, because the work depends on how many locations and services you have. SEO is also included in all our monthly plans, which start at ₹25,000/month (₹20,000/month billed annually)."
+    },
+  ],
+
+  "services/white-label": [
+    {
+      question: "How is white label priced?",
+      answer: "Per account or per deliverable, quoted after we see the work. There's no published rate card because a brochure site and a 2,000-product store aren't the same job. Our published plan prices (from ₹25,000/month) are what a direct client pays — agencies buying several accounts pay less per account than that."
+    },
+    {
+      question: "Will you contact our clients?",
+      answer: "No. You own the relationship. We don't email them, don't appear in their inbox and don't pitch them anything. If you want us on a call, we join as part of your team and follow your lead on how we're introduced. We'll sign a non-solicitation clause so it isn't a matter of trust."
+    },
+    {
+      question: "Whose branding goes on the reports?",
+      answer: "Yours — logo, colours and tone, with the commentary written so your account manager can present it without rewriting it first. Reports land before your client reporting date, not on it."
+    },
+    {
+      question: "Do you need our clients' passwords?",
+      answer: "Never. You or your client invite us as users to the accounts we need — Google Ads, Analytics, Search Console, the CMS. Nothing is moved into our own manager account, and access is removed the day you ask."
+    },
+    {
+      question: "What's the minimum commitment?",
+      answer: "One account or one deliverable. We'd rather start with a pilot you can judge than a twelve-month agreement neither side has tested. Ongoing work runs month to month after that."
+    },
+    {
+      question: "Do you subcontract the work?",
+      answer: "No. It's our own team in Delhi. It's a fair question to ask any white-label supplier, and you should get the answer in writing — a chain of suppliers is where quality and confidentiality usually break down."
+    },
+    {
+      question: "How fast are turnarounds?",
+      answer: "We agree the cadence per account before starting — for example an audit within a set number of working days, and a fixed monthly deliverable. Rush work depends on what's already booked, so ask before you promise a date to your client."
+    },
+    {
+      question: "Can you white label websites as well as SEO and ads?",
+      answer: "Yes: WordPress, Shopify and custom builds from your designs or ours, handed over clean with documentation. Landing pages and tracking setup are the most common requests alongside campaign work."
+    },
+  ],
+
+  "services/lead-generation": [
+    {
+      question: "How much do lead generation services cost?",
+      answer: "Our plans start at ₹25,000/month (₹20,000/month billed annually), which covers SEO and Google Ads. Most lead generation programmes also need Meta Ads, landing pages and conversion work, which the Growth plan (₹55,000/month) includes. Ad spend is paid to the platforms separately, and landing pages are ₹15,000 one-time."
+    },
+    {
+      question: "Do you guarantee a number of leads?",
+      answer: "No. Lead volume depends on your market, offer, budget and how quickly leads are followed up, so nobody can honestly promise a number before testing. We agree a target cost per qualified lead from your own numbers, report against it every month, and move budget to what's working."
+    },
+    {
+      question: "Which channels do you use for lead generation?",
+      answer: "Google Ads and SEO for people actively searching, Meta and LinkedIn Ads for audiences who aren't searching yet, landing pages built for each offer, and email and WhatsApp follow-up. We usually start with one or two channels and add more once tracking shows what works."
+    },
+    {
+      question: "How do you make sure the leads are qualified?",
+      answer: "Landing pages and ads speak to the right buyer, and two-step forms ask for budget, timeline and goal after the first details. Every lead is scored, and we optimise campaigns for leads your team marks as qualified, not just form fills."
+    },
+    {
+      question: "How will I know which channel produced a lead?",
+      answer: "Each lead is saved with its source, campaign, landing page and the first page the visitor saw. Monthly reports show leads, qualified leads, meetings and sales by channel, so you can see where your budget works."
+    },
+    {
+      question: "How long before lead generation starts working?",
+      answer: "Paid campaigns can bring enquiries soon after launch once tracking is in place; the first weeks are for learning what converts. SEO for buying-intent searches takes longer, usually several months, and keeps working without paying for every click."
+    },
+    {
+      question: "Do you work with businesses outside India?",
+      answer: "Yes. We're based in Delhi and work remotely with businesses in the United States, the United Kingdom, the Middle East and Australia, adjusting channels, consent and follow-up to each market."
+    },
+  ],
+
+  "services/web-development": [
+    {
+      question: "How much does website development cost?",
+      answer: "It depends on the number of unique page templates, custom features, integrations and who provides the content, so full websites and web applications are quoted after a free scoping call. Landing pages are ₹15,000 one-time. You'll get an itemised quote before any work starts."
+    },
+    {
+      question: "Which platform should my website use?",
+      answer: "WordPress suits content-led sites that marketing teams update often. Next.js suits sites where speed and custom interactions matter. Laravel suits back ends, portals and custom business logic. We recommend the platform based on how your team will use and update the site."
+    },
+    {
+      question: "Will I own my website and code?",
+      answer: "Yes. Your domain, hosting, code, analytics and content belong to your business. We work in accounts you own or transfer everything at handover, with every login and documentation included."
+    },
+    {
+      question: "Can you rebuild my site without losing Google rankings?",
+      answer: "Yes. We map every existing URL to its new equivalent, set up redirects, carry over working titles and descriptions, and monitor Search Console after launch to fix any crawl errors quickly."
+    },
+    {
+      question: "Can you integrate payments, CRM and WhatsApp?",
+      answer: "Yes. We integrate Razorpay, Stripe and UPI payments, CRM and lead routing, WhatsApp and email notifications, and analytics with conversion tracking, and test each integration before launch."
+    },
+    {
+      question: "What's the difference between website design and website development?",
+      answer: "Design decides how the site looks and guides visitors to act; development decides how it works, how fast it is and what it connects to. If you mainly need a new look or landing pages, start with website design; for custom features, integrations or a new platform, start with website development."
+    },
+    {
+      question: "Where will my website be hosted?",
+      answer: "Wherever suits the site. For most business websites we recommend Hostinger: TechGeekStudio is an official Hostinger partner, so we can set up hosting in an account you own and tell you about partner offers when you sign up. Web applications with heavier needs can run on cloud hosting instead."
+    },
+    {
+      question: "Do you offer maintenance after launch?",
+      answer: "Yes, as an option: updates, security patches, backups, content changes and improvements. Your site doesn't depend on it, because you receive full access and documentation at handover."
     },
   ],
 
@@ -574,27 +910,27 @@ export const faqData: Record<string, FAQ[]> = {
   pricing: [
     {
       question: "What plans does TechGeekStudio offer?",
-      answer: "We offer three tiers: Starter (ideal for small businesses and startups), Growth (for scaling SMEs), and Enterprise (for large businesses with aggressive growth goals). Each plan is a bundled package of services with increasing levels of scope, frequency, and support. Custom plans are available for unique requirements."
+      answer: "We offer three tiers: Starter (ideal for small businesses and startups), Growth (for scaling SMEs), and Scale (for businesses coordinating growth across every channel). Each plan is a bundled package of services with increasing levels of scope, frequency, and support. Custom plans are available for unique requirements."
     },
     {
       question: "What is included in the Starter plan?",
-      answer: "The Starter plan is designed for businesses beginning their digital marketing journey. It typically includes basic SEO optimization, 2 blog posts/month, 12 social media posts/month (1 platform), monthly performance reporting, and access to our client dashboard. Pricing starts from ₹15,000/month. Contact us for the latest plan details."
+      answer: "The Starter plan is designed for businesses beginning their digital marketing journey. It includes SEO for 10 keywords, Google Ads management (up to ₹30K ad spend), social media on 2 platforms (8 posts/month), a monthly report, a dedicated account manager and email support. It costs ₹25,000/month, or ₹20,000/month billed annually."
     },
     {
       question: "What is included in the Growth plan?",
-      answer: "The Growth plan is for businesses ready to scale. It includes comprehensive SEO, Google Ads management (up to ₹50k ad spend), 4 blog posts/month, social media management (2 platforms, 20 posts/month), quarterly strategy reviews, fortnightly check-in calls, and AI SEO Autopilot access. Pricing starts from ₹40,000/month."
+      answer: "The Growth plan is for businesses ready to scale. It includes SEO for 30 keywords plus content, Google and Meta Ads (up to ₹1L ad spend), social media on 3 platforms (20 posts/month), 4 blog posts/month, conversion rate optimization, bi-weekly strategy calls, a real-time dashboard and priority email and WhatsApp support. It costs ₹55,000/month, or ₹45,000/month billed annually."
     },
     {
-      question: "What does the Enterprise plan include?",
-      answer: "The Enterprise plan includes everything in Growth plus: full-funnel paid advertising (Google + Meta + YouTube), daily social media content, dedicated account manager, weekly strategy calls, advanced AI features, priority support, custom reporting dashboards, and multi-channel integration. Pricing is custom based on scope. Book a consultation to discuss."
+      question: "What does the Scale plan include?",
+      answer: "The Scale plan includes a full SEO suite, all relevant paid platforms, social media content systems, 12 blog posts/month, web design updates, AI SEO Autopilot, weekly strategy calls, custom dashboards, a dedicated senior strategist, priority WhatsApp support and custom roadmap and SLA options. It costs ₹1,20,000/month, or ₹99,000/month billed annually."
     },
     {
       question: "Do you offer monthly billing or annual contracts?",
-      answer: "We offer both. Monthly billing gives you flexibility — you can scale up, scale down, or cancel with 30 days' notice. Annual billing offers a 15–20% discount. For larger clients, we also offer quarterly billing options. There are no hidden fees and no penalty for early cancellation with annual plans (subject to terms)."
+      answer: "Monthly and annual billing are available. Annual rates are shown as a monthly equivalent and billed annually. " + businessTerms.cancellation
     },
     {
       question: "Are there any setup fees or onboarding charges?",
-      answer: "For SEO and content plans, there is a one-time onboarding fee (typically ₹5,000–10,000) to cover the initial audit, strategy development, and account setup. For web design projects, there are no ongoing fees — just the project cost. PPC management starts at our monthly fee with no setup charge."
+      answer: businessTerms.setup
     },
     {
       question: "Is the ad spend included in the pricing?",
@@ -610,7 +946,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "What is your cancellation policy?",
-      answer: "For monthly plans, you can cancel anytime with 30 days' written notice. For annual plans, you can cancel after 6 months with 30 days' notice (subject to pro-rated refund on remaining term). We believe in earning your business every month, not locking you in. If you're unhappy with results, we'll work to fix it before accepting a cancellation."
+      answer: businessTerms.cancellation
     },
     {
       question: "Are there discounts for NGOs or startups?",
@@ -618,7 +954,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "Do prices include GST?",
-      answer: "All prices listed on our website are exclusive of GST (Goods and Services Tax). GST at 18% will be applicable as per Indian tax regulations. We provide proper GST invoices for all payments. Our GSTIN is available on request for businesses claiming input tax credit."
+      answer: businessTerms.tax
     },
     {
       question: "Can I pay in installments for large projects?",
@@ -626,7 +962,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "What happens if I want to upgrade or downgrade my plan?",
-      answer: "Plan changes are flexible and straightforward. To upgrade, you can switch at any time — the additional fee is prorated. To downgrade, you give 30 days' notice and the new plan starts from the next billing cycle. We work with you to ensure the plan always fits your current stage of growth."
+      answer: "Contact us to change your plan. We confirm the scope, price adjustment and effective date in writing before the change takes effect."
     },
     {
       question: "Do you offer refunds if I'm not satisfied?",
@@ -637,7 +973,7 @@ export const faqData: Record<string, FAQ[]> = {
   contact: [
     {
       question: "How can I contact TechGeekStudio?",
-      answer: "You can reach us through multiple channels: our contact form on this page, email at hello@techgeekstudio.com, WhatsApp at +91 93542 23369, or phone at +91 93542 23369. Our AI chatbot Alex is available 24/7 on our website to answer initial questions and schedule consultations. We respond to all enquiries within 2 business hours."
+      answer: "You can reach us through multiple channels: our contact form on this page, email at hello@techgeekstudio.com, WhatsApp at +91 93542 23369, or phone at +91 93542 23369. Our AI chatbot Alex is available 24/7 on our website to answer initial questions and schedule consultations. Our enquiry response target is one business day."
     },
     {
       question: "What are TechGeekStudio's working hours?",
@@ -645,7 +981,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "How quickly do you respond to enquiries?",
-      answer: "We respond to all contact form submissions and emails within 2 business hours during working days. WhatsApp messages get a response within 30 minutes during business hours. Our AI chatbot responds instantly 24/7 for common queries and lead qualification. For scheduled consultation calls, we confirm within 1 business day."
+      answer: businessTerms.response
     },
     {
       question: "Do you offer a free consultation before I commit?",

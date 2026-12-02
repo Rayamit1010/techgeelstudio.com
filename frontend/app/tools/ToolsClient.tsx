@@ -2,12 +2,16 @@
 import Link from "next/link";
 
 const tools = [
+  { href: "/tools/marketing-roi-calculator", icon: "💹", tag: "Calculator", title: "Marketing ROI Calculator", desc: "See the return, cost per customer and payback on a marketing budget, with agency fees counted.", accent: "#4338CA" },
+  { href: "/tools/website-cost-calculator", icon: "🧱", tag: "Calculator", title: "Website Cost Calculator", desc: "Scope your website, see what drives its cost and the yearly running costs, and get a quote.", accent: "#7C3AED" },
   { href: "/tools/seo-roi-calculator", icon: "📈", tag: "Calculator", title: "SEO ROI Calculator", desc: "Estimate the leads, customers and revenue organic search can return on your SEO spend.", accent: "#2563EB" },
   { href: "/tools/cost-per-lead-calculator", icon: "🎯", tag: "Calculator", title: "Cost Per Lead Calculator", desc: "Work out your CPL, cost per customer (CAC) and return on ad spend from any campaign.", accent: "#4338CA" },
   { href: "/tools/ai-agent-savings-calculator", icon: "🤖", tag: "Calculator", title: "AI Automation Savings Calculator", desc: "See the net savings, payback and ROI of automating repetitive work with an AI agent.", accent: "#7C3AED" },
   { href: "/tools/ad-budget-calculator", icon: "💸", tag: "Calculator", title: "Ad Budget Split Calculator", desc: "Split a monthly budget between Google and Meta and compare the leads and cost per lead each returns.", accent: "#2563EB" },
   { href: "/free-website-audit", icon: "🔍", tag: "Instant tool", title: "AI Website Audit", desc: "Get an instant, automated audit of any website's SEO, speed and technical health.", accent: "#2563EB" },
   { href: "/free-seo-checklist", icon: "✅", tag: "Download", title: "50-Point SEO Checklist", desc: "The exact printable framework our team uses before every client engagement.", accent: "#4338CA" },
+  { href: "/free-google-ads-audit", icon: "📋", tag: "Instant tool", title: "Google Ads Audit Scorecard", desc: "Answer 16 questions about your Google Ads account and get a score and a prioritised fix list.", accent: "#4338CA" },
+  { href: "/free-local-seo-audit", icon: "📍", tag: "Instant tool", title: "Local SEO Audit Scorecard", desc: "Answer 16 questions about your Google Business Profile, reviews and listings and get a score and a fix list.", accent: "#2563EB" },
   { href: "/free-ppc-budget-template", icon: "📊", tag: "Download", title: "PPC Budget Template", desc: "Plan and split your paid-ad budget across channels with a ready-made template.", accent: "#7C3AED" },
 ];
 
@@ -17,6 +21,7 @@ export default function ToolsClient() {
       <section className="thub-hero">
         <div className="container">
           <span className="section-label">Free Tools &amp; Resources</span>
+          <p className="thub-embed-note">Every calculator below can be embedded on your own site, free — the code is on each tool&apos;s page.</p>
           <h1>Free Marketing <span className="gradient-text-mint">Tools</span></h1>
           <p className="thub-sub">Practical calculators and resources to plan your growth — no signup, no fluff. Built by the team at TechGeekStudio.</p>
         </div>

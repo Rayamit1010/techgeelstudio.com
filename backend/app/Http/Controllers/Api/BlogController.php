@@ -42,6 +42,25 @@ class BlogController extends Controller
                       'published_at','reading_time','word_count','author_id','category_id','status',
                       'tags','target_keyword','ai_generated','created_at','updated_at']);
 
+        // ?fields=card: what a post card needs, nothing more. The full select
+        // above exists for the static build, but three BROWSER fetches used it
+        // too - the homepage's latest posts, /blog, and "related posts" on
+        // every article - and downloaded every article's full text to draw
+        // cards: 95 KB for 3 cards, 181 KB for related posts on each article
+        // view, 1 MB on /blog.
+        // ?fields=sitemap: just enough to list a post and decide whether it
+        // belongs in the sitemap (canonical_url), for the static build.
+        if ($request->query('fields') === 'sitemap') {
+            $query->select(['id', 'slug', 'canonical_url', 'published_at', 'updated_at']);
+        }
+
+        if ($request->query('fields') === 'card') {
+            // target_keyword and canonical_url let the build group posts by
+            // service and skip posts consolidated onto another post.
+            $query->select(['id', 'title', 'slug', 'excerpt', 'featured_image', 'published_at',
+                            'reading_time', 'author_id', 'category_id', 'tags', 'target_keyword', 'canonical_url']);
+        }
+
         if ($request->category) {
             $query->whereHas('category', fn($q) => $q->where('slug', $request->category));
         }

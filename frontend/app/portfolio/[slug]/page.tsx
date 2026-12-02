@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import PortfolioDetailClient, { type PortfolioItem } from "./PortfolioDetailClient";
 import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
-import { jsonLd } from "@/lib/seo";
 
 const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:8000";
 
@@ -93,7 +92,7 @@ export default async function PortfolioDetailPage({ params }: { params: Promise<
   return (
     <>
       {articleSchema && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(articleSchema) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       )}
       <BreadcrumbSchema items={[
         { name: "Home", url: "https://techgeekstudio.com" },

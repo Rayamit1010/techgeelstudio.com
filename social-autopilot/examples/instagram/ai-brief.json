@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "id": "ai-brief-before-automation",
+  "title": "Your AI needs a better brief",
+  "category": "AI for business",
+  "source": {
+    "kind": "industry-news",
+    "url": "https://cloud.google.com/blog/topics/startups/how-to-grow-your-small-business-using-google-gemini/",
+    "publishedAt": "2026-10-08T00:00:00Z",
+    "verifiedAt": "2026-10-28T00:00:00Z",
+    "note": "Google's SMB agent announcement is the timely context. The briefing checklist is TechGeekStudio editorial advice, not a tested product claim or evidence of Instagram popularity."
+  },
+  "caption": "Your AI tool cannot guess your business context. Before automating a customer reply, give it the audience, approved facts and a clear approval boundary. Example: a fictional bakery responding to a custom-cake enquiry. Never paste private customer information without a lawful basis and appropriate controls. Save this briefing checklist for your next workflow.",
+  "hashtags": [
+    "#AIForBusiness",
+    "#SmallBusinessIndia",
+    "#MarketingAutomation"
+  ],
+  "scenes": [
+    {
+      "role": "hook",
+      "seconds": 3,
+      "headline": "Your AI needs a better brief.",
+      "detail": "Start with three inputs.",
+      "narration": "Your AI needs a better brief.",
+      "visual": {
+        "kind": "flow",
+        "items": [
+          "Context",
+          "Approved facts",
+          "Approval boundary"
+        ]
+      }
+    },
+    {
+      "role": "context",
+      "seconds": 5,
+      "headline": "New agents. Same problem.",
+      "detail": "A smarter tool still needs your business context.",
+      "narration": "New AI agents are here. Your business context still matters.",
+      "visual": {
+        "kind": "cards",
+        "items": [
+          "What you sell",
+          "Who you help"
+        ]
+      }
+    },
+    {
+      "role": "step",
+      "seconds": 5,
+      "headline": "01. Give it context.",
+      "detail": "Name the customer, the task and the desired outcome.",
+      "narration": "First, name your customer, the task, and the outcome you need.",
+      "visual": {
+        "kind": "flow",
+        "items": [
+          "Customer",
+          "Task",
+          "Outcome"
+        ]
+      }
+    },
+    {
+      "role": "example",
+      "seconds": 5,
+      "headline": "Example: a local bakery.",
+      "detail": "Draft a reply to a custom-cake enquiry. Fictional example.",
+      "narration": "For example, ask for a reply to a bakery's custom cake enquiry.",
+      "visual": {
+        "kind": "cards",
+        "items": [
+          "Custom cake enquiry",
+          "Draft a helpful reply"
+        ]
+      }
+    },
+    {
+      "role": "step",
+      "seconds": 5,
+      "headline": "02. Give it approved facts.",
+      "detail": "Use your real catalogue, policies and opening hours.",
+      "narration": "Next, give it your approved catalogue, policies, and opening hours.",
+      "visual": {
+        "kind": "flow",
+        "items": [
+          "Catalogue",
+          "Policies",
+          "Opening hours"
+        ]
+      }
+    },
+    {
+      "role": "example",
+      "seconds": 5,
+      "headline": "Facts beat a vague prompt.",
+      "detail": "Ask for event date and servings. Do not invent a price.",
+      "narration": "Ask about the date and servings. Never let it invent a price.",
+      "visual": {
+        "kind": "compare",
+        "items": [
+          "Vague: Write a reply",
+          "Clear: Ask date + servings"
+        ]
+      }
+    },
+    {
+      "role": "step",
+      "seconds": 5,
+      "headline": "03. Set an approval boundary.",
+      "detail": "Draft first. A person approves prices and commitments.",
+      "narration": "Set a boundary. Have a person approve prices and commitments before sending.",
+      "visual": {
+        "kind": "flow",
+        "items": [
+          "Draft",
+          "Review",
+          "Send"
+        ]
+      }
+    },
+    {
+      "role": "context",
+      "seconds": 5,
+      "headline": "Keep private data private.",
+      "detail": "Use anonymised examples while testing your workflow.",
+      "narration": "Test with anonymised examples. Keep private customer details out of the prompt.",
+      "visual": {
+        "kind": "cards",
+        "items": [
+          "Remove customer details",
+          "Check data permissions"
+        ]
+      }
+    },
+    {
+      "role": "payoff",
+      "seconds": 4,
+      "headline": "A reusable briefing checklist.",
+      "detail": "Context. Approved facts. Approval boundary.",
+      "narration": "Now reuse this three-part brief for the next task.",
+      "visual": {
+        "kind": "flow",
+        "items": [
+          "Context",
+          "Approved facts",
+          "Approval boundary"
+        ]
+      }
+    },
+    {
+      "role": "cta",
+      "seconds": 3,
+      "headline": "Save your next AI brief.",
+      "detail": "Keep this checklist handy.",
+      "narration": "Save this checklist for your next AI brief.",
+      "visual": {
+        "kind": "cards",
+        "items": [
+          "Brief before automation",
+          "TechGeekStudio"
+        ]
+      }
+    }
+  ]
+}

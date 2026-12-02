@@ -1,8 +1,10 @@
 "use client";
+import TermsAtGlance from "@/components/sections/TermsAtGlance";
 import { useState, useRef } from "react";
 import Link from "next/link";
 import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
 import CtaBanner from "@/components/sections/CtaBanner";
+import BreakEvenCalculator from "@/components/sections/BreakEvenCalculator";
 import { useExperiment } from "@/components/common/Experiment";
 import { trackExperimentClick, trackPricingCTA } from "@/lib/analytics";
 
@@ -69,6 +71,8 @@ const plans = [
   },
 ];
 
+// Kept for the pricing content model; add-ons are not currently rendered.
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const addons = [
   { name: "Extra Blog Posts", price: "₹3,500/post", desc: "SEO-optimized, AI-assisted, human-edited" },
   { name: "Landing Page Design", price: "₹15,000 one-time", desc: "Conversion-focused, mobile-first" },
@@ -125,7 +129,7 @@ function ROICalculator() {
             See Your <span className="gradient-text-mint">Projected Growth</span>
           </h2>
           <p style={{ color: "var(--color-text-secondary)", maxWidth: 480, margin: "0.75rem auto 0" }}>
-            Based on median results from similar clients. Your actual results depend on industry, competition, and execution.
+            An illustration using assumed growth multipliers, not measured client results. Your actual results depend on industry, competition, and execution.
           </p>
         </div>
         <div
@@ -137,7 +141,7 @@ function ROICalculator() {
             padding: "2.5rem",
           }}
         >
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "2rem", marginBottom: "2.5rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "2rem", marginBottom: "2.5rem" }}>
             <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
               <label style={{ fontSize: "0.8rem", fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase", color: "var(--color-text-secondary)" }}>
                 Current Monthly Revenue
@@ -212,7 +216,7 @@ function ROICalculator() {
             </div>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1.5rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "1.5rem" }}>
             <div
               style={{
                 background: "rgba(15,23,42,0.03)",
@@ -281,7 +285,7 @@ function ROICalculator() {
             </div>
           </div>
           <p style={{ fontSize: "0.72rem", color: "var(--color-text-secondary)", textAlign: "center", margin: "1.5rem 0 0" }}>
-            *Projections based on median client results. Not a guarantee. Results vary by industry, budget, and competition.
+            *Illustrative projection from assumed multipliers, not client data. Not a guarantee. Results vary by industry, budget, and competition.
           </p>
         </div>
       </div>
@@ -408,9 +412,10 @@ export default function PricingClient() {
         </div>
       </section>
 
+      <div className="container"><TermsAtGlance /></div>
       <section className="section-padding" style={{ background: "var(--color-bg)" }} ref={plansRef}>
         <div className="container">
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1.5rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "1.5rem" }}>
             {plans.map((plan) => (
               <div
                 key={plan.name}
@@ -486,7 +491,7 @@ export default function PricingClient() {
                   ))}
                 </div>
                 <Link
-                  href="/contact"
+                  href={`/contact/?plan=${encodeURIComponent(plan.name)}`}
                   onClick={() => { trackPricingCTA(plan.name); trackExperimentClick("pricing_cta", pricingCta); }}
                   style={{
                     width: "100%",
@@ -511,33 +516,9 @@ export default function PricingClient() {
         </div>
       </section>
 
-      <ROICalculator />
+      <BreakEvenCalculator />
 
-      <section className="section-padding" style={{ background: "var(--color-bg)" }}>
-        <div className="container" style={{ maxWidth: 760 }}>
-          <div style={{ textAlign: "center", marginBottom: "3rem" }}>
-            <span className="section-label">FAQ</span>
-            <h2>Pricing Questions Answered</h2>
-          </div>
-          {[
-            { q: "Are there setup fees?", a: "No setup fees for any plan. You pay only the monthly rate from day one." },
-            { q: "Can I cancel anytime?", a: "Yes. All plans are month-to-month. We request 15 days notice but there are no penalties for cancelling." },
-            { q: "Is ad spend included in the price?", a: "No. Our fees cover management and strategy. Ad spend goes directly to Google/Meta and is separate." },
-            { q: "Do you work with businesses outside India?", a: "Yes! We work with clients globally. Pricing for non-India clients is in USD — contact us for rates." },
-            { q: "What if I don't see results?", a: "We set realistic targets before execution, review progress transparently, and adjust the roadmap when data shows a better path." },
-          ].map(({ q, a }) => (
-            <details key={q} style={{ padding: "1.25rem 0", borderBottom: "1px solid var(--color-border)" }}>
-              <summary style={{ fontWeight: 600, cursor: "pointer", color: "var(--color-text-primary)", listStyle: "none", display: "flex", justifyContent: "space-between" }}>
-                {q}
-              </summary>
-              <p style={{ marginTop: "0.75rem", fontSize: "0.875rem", color: "var(--color-text-secondary)", lineHeight: 1.7 }}>
-                {a}
-              </p>
-            </details>
-          ))}
-        </div>
-      </section>
-
+      <p className="container" style={{ color: "var(--color-text-secondary)", marginBottom: "1rem" }}>Prices exclude applicable GST and advertising spend. Annual rates are monthly equivalents, billed annually; confirm the annual commitment and refund terms before payment.</p>
       <CtaBanner />
     </>
   );

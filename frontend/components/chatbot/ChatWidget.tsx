@@ -1,9 +1,12 @@
 "use client";
 import { useReducer, useEffect, useRef, useCallback, useState } from "react";
+import { getAttribution } from "@/lib/attribution";
 import { usePathname } from "next/navigation";
 import { chatbot, leads, type ChatResponse } from "@/lib/api";
 import { trackChatbotLead } from "@/lib/analytics";
-import DOMPurify from "isomorphic-dompurify";
+import { chatTextParts } from "@/lib/chat-text";
+import { LEAD_BUDGETS, LEAD_SERVICES } from "@/lib/cta";
+import { LEAD_TIMELINES, conversationSummary, guessLeadService, isQualifiedLead } from "@/lib/chat-qualify";
 
 const WA_NUMBER = "919354223369";
 const WA_PREFILL = encodeURIComponent(
@@ -73,7 +76,7 @@ function smartFallback(input: string): { reply: string; quickReplies: string[] }
     return { reply: "Hey there! 👋 I'm **Alex** from TechGeekStudio. We help brands improve SEO, Google Ads, social media, web design, and AI-assisted workflows. What's on your mind today?", quickReplies: ["I need more website traffic 📈", "Help me get more leads 🎯", "I want to build something 🛠️", "Tell me about AI services 🤖"] };
 
   if (/(price|cost|pricing|how much|budget|package|plan|rate|fee|charges)/i.test(t))
-    return { reply: "Our pricing is fully customised to your goals — SEO from ₹15K/month, Google Ads from ₹12K/month, web design from ₹25K, and AI automation from ₹50K/project. Want a tailored quote for your specific needs?", quickReplies: ["Get Custom Quote", "SEO Pricing", "Web Design Pricing", "AI Services Cost"] };
+    return { reply: "Our plans start at **₹25,000/month** (SEO, Google Ads and social media), or ₹20,000/month billed annually, with no setup fees. Landing pages are ₹15,000 one-time and email marketing is ₹18,000/month. Websites, apps, CRM and AI automation are quoted after a free scoping call. Want a tailored quote?", quickReplies: ["Get Custom Quote", "SEO Pricing", "Web Design Pricing", "AI Services Cost"] };
 
   if (/(seo|search engine|organic|rank|keyword|backlink|serp|traffic)/i.test(t))
     return { reply: "SEO is one of our core growth channels. We start with crawlability, indexation, keyword intent, content gaps, internal links, and conversion paths. Results typically need 3–6 months depending on competition and site health. Want a free SEO audit?", quickReplies: ["Free SEO Audit", "See Our Process", "How Long?", "Get SEO Quote"] };
@@ -85,28 +88,28 @@ function smartFallback(input: string): { reply: string; quickReplies: string[] }
     return { reply: "Our social media work covers strategy, content creation, scheduling, paid social, and community management. We focus on useful content systems rather than vanity posting. Which platforms matter most to you?", quickReplies: ["Instagram Marketing", "LinkedIn B2B", "Full Social Package", "Social Media Quote"] };
 
   if (/(web design|website|landing page|redesign|wordpress|react|nextjs)/i.test(t))
-    return { reply: "We build high-converting websites on Next.js, React, and WordPress — delivered in 2–4 weeks with 3 months post-launch support. From ₹25K for landing pages, ₹60K+ for full corporate sites. What kind of site are you thinking?", quickReplies: ["Landing Page", "Corporate Site", "E-commerce", "Web Design Quote"] };
+    return { reply: "We build conversion-focused websites on Next.js, React, and WordPress. Landing pages start at ₹15,000 one-time; full websites are quoted after a short scoping call because they vary so much. What kind of site are you thinking?", quickReplies: ["Landing Page", "Corporate Site", "E-commerce", "Web Design Quote"] };
 
   if (/(shopify|ecommerce|e-commerce|online store|product)/i.test(t))
-    return { reply: "Shopify is our go-to for e-commerce — custom themes, payments, logistics, and conversion optimisation. From ₹35K. We make your store look great AND sell. What products are you selling?", quickReplies: ["Shopify Setup", "Theme Customisation", "Conversion Optimisation", "Get Quote"] };
+    return { reply: "Shopify is our go-to for e-commerce — custom themes, payments, logistics, and conversion optimisation, quoted per project after a free scoping call. What products are you selling?", quickReplies: ["Shopify Setup", "Theme Customisation", "Conversion Optimisation", "Get Quote"] };
 
   if (/(ai agent|ai automation|automate|automation|workflow|n8n|chatbot|bot)/i.test(t))
     return { reply: "Our AI agents can support sales, support, research, and operations with knowledge-base grounding and human escalation. Most projects start with workflow discovery before we quote. What process would you like to automate?", quickReplies: ["AI Sales Agent", "Support Bot", "Workflow Automation", "AI Quote"] };
 
   if (/(ai marketing|ai content|ai seo|artificial intelligence marketing)/i.test(t))
-    return { reply: "AI Marketing is our edge — we use AI for content creation, keyword research, ad copy generation, and predictive analytics. Your campaigns run smarter and faster than competitors. From ₹25K/month.", quickReplies: ["AI SEO", "AI Ad Copy", "AI Content", "Get Quote"] };
+    return { reply: "AI Marketing is our edge — we use AI for content creation, keyword research, ad copy generation, and predictive analytics. It's built into our Growth and Scale plans, and we can quote it on its own after a free consultation.", quickReplies: ["AI SEO", "AI Ad Copy", "AI Content", "Get Quote"] };
 
   if (/(graphic|design|logo|brand|branding|identity|packaging|creative)/i.test(t))
-    return { reply: "Our design team handles logo, brand identity, social templates, pitch decks, and packaging — all with a strong digital-first approach. From ₹8K/month retainer or project-based. What are you creating?", quickReplies: ["Logo Design", "Brand Identity", "Social Templates", "Design Quote"] };
+    return { reply: "Our design team handles logo, brand identity, social templates, pitch decks, and packaging — all with a strong digital-first approach, quoted per project after a quick brief. What are you creating?", quickReplies: ["Logo Design", "Brand Identity", "Social Templates", "Design Quote"] };
 
   if (/(crm|app|mobile app|flutter|react native|software|portal|custom dev)/i.test(t))
-    return { reply: "We build custom CRMs (from ₹60K), mobile apps on React Native/Flutter (from ₹1.5L), and web portals — all with WhatsApp, email, and payment integrations built in. What are you looking to build?", quickReplies: ["Custom CRM", "Mobile App", "Web Portal", "Software Quote"] };
+    return { reply: "We build custom CRMs, mobile apps on React Native/Flutter, and web portals (quoted after a free scoping call) — all with WhatsApp, email, and payment integrations built in. What are you looking to build?", quickReplies: ["Custom CRM", "Mobile App", "Web Portal", "Software Quote"] };
 
   if (/(cms|wordpress|webflow|content management)/i.test(t))
-    return { reply: "We implement WordPress, Webflow, and custom CMS solutions — giving your team full control over content updates without any tech knowledge. From ₹20K. What's your current setup?", quickReplies: ["WordPress Site", "Webflow Build", "CMS Migration", "CMS Quote"] };
+    return { reply: "We implement WordPress, Webflow, and custom CMS solutions — giving your team full control over content updates without any tech knowledge. Quoted per project. What's your current setup?", quickReplies: ["WordPress Site", "Webflow Build", "CMS Migration", "CMS Quote"] };
 
   if (/(ui ux|ui\/ux|user experience|user interface|design system|figma|prototype)/i.test(t))
-    return { reply: "Our UI/UX team works in Figma — user research, wireframes, prototypes, and full design systems. We also audit existing products for UX issues. From ₹30K. What are you building?", quickReplies: ["UI/UX Audit", "New Product Design", "Design System", "UX Quote"] };
+    return { reply: "Our UI/UX team works in Figma — user research, wireframes, prototypes, and full design systems. We also audit existing products for UX issues. Quoted per project. What are you building?", quickReplies: ["UI/UX Audit", "New Product Design", "Design System", "UX Quote"] };
 
   if (/(contact|talk|human|speak|call|meet|demo|reach|whatsapp)/i.test(t))
     return { reply: "You can reach us at **hello@techgeekstudio.com** or WhatsApp directly at **+91 93542 23369**. Our team is online 10am–7pm IST, Mon–Sat and typically responds within 1 business day. Want me to collect your details for a callback?", quickReplies: ["WhatsApp Now", "Request Callback", "Email the Team", "Book a Demo"] };
@@ -115,7 +118,7 @@ function smartFallback(input: string): { reply: string; quickReplies: string[] }
     return { reply: "You can inspect selected live work and delivery examples in our portfolio. We are moving toward proof visitors can verify instead of inflated claims. Check it here: https://techgeekstudio.com/portfolio", quickReplies: ["View Portfolio", "SEO Process", "Case Studies", "Book a Call"] };
 
   if (/(free|audit|trial|demo|check|review|analyse)/i.test(t))
-    return { reply: "Absolutely! We offer a **free SEO audit**, **Google Ads audit**, or **website performance review** — just share your URL and we send a detailed report within 24 hours. No strings attached. What's your website?", quickReplies: ["Free SEO Audit", "Free Ads Audit", "Website Review", "Get Started"] };
+    return { reply: "Absolutely! We offer a **free SEO audit**, **Google Ads audit**, or **website performance review** — just share your URL and we send a detailed report within one business day. No strings attached. What's your website?", quickReplies: ["Free SEO Audit", "Free Ads Audit", "Website Review", "Get Started"] };
 
   if (/(whatsapp|wa\.me|message)/i.test(t))
     return { reply: "WhatsApp us directly at **+91 93542 23369** 💬 Our team responds within 1 business day during business hours (10am–7pm IST).", quickReplies: ["Open WhatsApp", "Leave My Number", "Email Instead"] };
@@ -227,50 +230,9 @@ function isLeadTrigger(t: string): boolean {
   return /(quote|pricing|get started|book|call|start|interested|help me|hire|audit|proposal|work with|sign up|contact)/i.test(t);
 }
 
-/**
- * Turn a chatbot reply into the small subset of HTML the bubble renders.
- *
- * `s` is model output. The model is told what to say, not what it is allowed to
- * emit, and it has just been shown whatever the visitor typed — so this is
- * untrusted input on a PUBLIC page, not an admin surface. These replacements
- * build HTML out of it and previously handed the result straight to
- * dangerouslySetInnerHTML, so a reply containing
- *
- *     <img src=x onerror=…>
- *
- * executed. Nothing here escapes, and adding escaping before the replacements
- * would break them (they need the literal * and ` characters), so sanitise the
- * OUTPUT instead: DOMPurify keeps strong/em/code/br/a and drops scripts and
- * event handlers.
- *
- * ALLOWED_URI_REGEXP additionally holds the two anchor types this function
- * creates — tel: and mailto: — so a javascript: href cannot arrive by any route.
- */
-function fmtContent(s: string): string {
-  try {
-    const html = s
-      .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
-      .replace(/\*(.*?)\*/g, "<em>$1</em>")
-      .replace(/`([^`]+)`/g, "<code>$1</code>")
-      .replace(/(\+91[\s\-]?[0-9]{10}|[0-9]{10})/g, '<a href="tel:$1" style="color:#2563EB">$1</a>')
-      .replace(/([a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,})/g, '<a href="mailto:$1" style="color:#2563EB">$1</a>')
-      .replace(/\n/g, "<br/>");
-
-    return DOMPurify.sanitize(html, {
-      ALLOWED_TAGS: ["strong", "em", "code", "br", "a", "span"],
-      ALLOWED_ATTR: ["href", "style", "class"],
-      ALLOWED_URI_REGEXP: /^(?:tel:|mailto:)/i,
-    });
-  } catch {
-    // Never fall back to the raw string — that is the unsanitised path this
-    // function exists to close. Escape it and lose the formatting instead.
-    return s.replace(/[&<>"']/g, ch => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
-    })[ch] as string);
-  }
-}
-
 // ─── Component ────────────────────────────────────────────────────────────────
+const HIDDEN_ON = ["/dashboard", "/portal", "/embed", "/login", "/forgot-password", "/reset-password"];
+
 export default function ChatWidget() {
   const pathname = usePathname();
   const abortCtrl = useRef<AbortController | null>(null);
@@ -344,10 +306,10 @@ export default function ChatWidget() {
   useEffect(() => {
     if (isOpen || proactiveFired) return;
     const map: Record<string, string> = {
-      "/pricing": "Thinking about our pricing? 💡 Everything's customised — plans from ₹12K/month. I can help you find the right fit!",
+      "/pricing": "Thinking about our pricing? 💡 Plans start at ₹25,000/month with no setup fees. I can help you find the right fit!",
       "/services": "Exploring our services? 🎯 I can tell you exactly which ones match your business goals.",
       "/contact":  "Ready to connect? 📞 Drop your details here and we'll set up a free strategy call!",
-      "/portfolio":"Checking our work? 📊 These are real, verified results — want to know how we did it?",
+      "/portfolio":"Checking our work? 📊 These are real client sites you can open — want to know how we built them?",
     };
     const key = Object.keys(map).find(k => pathname?.includes(k));
     if (!key) return;
@@ -420,7 +382,7 @@ export default function ChatWidget() {
         setFormShown(true);
         setTimeout(() => {
           dispatch({ type: "ADD", msg: mkMsg("bot",
-            "Happy to put real numbers to that. Where should I send it? I'll come back within 24 hours — no cost, no obligation.",
+            "Happy to put real numbers to that. Where should I send it? I'll come back within one business day — no cost, no obligation.",
             { form: true },
           )});
         }, 700);
@@ -443,7 +405,14 @@ export default function ChatWidget() {
     const name = String(fd.get("name") || "").trim();
     const email = String(fd.get("email") || "").trim();
     const phone = String(fd.get("phone") || "").trim();
+    const service = String(fd.get("service") || "").trim();
+    const budget = String(fd.get("budget") || "").trim();
+    const timeline = String(fd.get("timeline") || "").trim();
+    const website = String(fd.get("website") || "").trim();
     if (!name || !email) { setFormErr("Name and email please."); return; }
+    if (!service || !budget || !timeline) { setFormErr("Pick a service, budget and timeline so we can reply with the right plan."); return; }
+    const userWords = messages.filter(m => m.role === "user").map(m => m.content);
+    const qualified = isQualifiedLead(budget, timeline);
 
     setFormBusy(true);
     setFormErr("");
@@ -452,13 +421,21 @@ export default function ChatWidget() {
       const res = await fetch(`${BACKEND}/api/leads`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+        body: JSON.stringify({ ...getAttribution(),
           name, email, phone,
           // Field names must match LeadController's validate() keys, or Laravel
           // silently drops them and the lead loses its attribution.
           source_type: "chatbot",
-          service_interest: "Chatbot enquiry",
-          message: `Chatbot enquiry. Session: ${sessionId}`,
+          service_interest: service,
+          budget_range: budget,
+          website: website || undefined,
+          message: [
+            `Website assistant enquiry (${qualified ? "qualified: budget and timeline fit" : "not yet qualified"}).`,
+            `Timeline: ${timeline}.`,
+            `Page: ${pathname || "/"}.`,
+            `Visitor said: ${conversationSummary(userWords) || "(used the form straight away)"}`,
+            `Session: ${sessionId}`,
+          ].join("\n"),
         }),
       });
       // Check the response. Reporting success on a 422 is how the exit-intent
@@ -466,9 +443,9 @@ export default function ChatWidget() {
       if (!res.ok) throw new Error(`lead submit failed: ${res.status}`);
 
       setFormDone(true);
-      trackChatbotLead();
+      trackChatbotLead(qualified);
       dispatch({ type: "ADD", msg: mkMsg("bot",
-        `Got it, ${name.split(" ")[0]} — I'll come back to you within 24 hours. Anything else you want to know meanwhile?`,
+        `Got it, ${name.split(" ")[0]} — I'll come back to you within one business day. Anything else you want to know meanwhile?`,
         { quickReplies: ["What do you charge?", "How long does SEO take?", "See your work"] },
       )});
     } catch {
@@ -476,7 +453,7 @@ export default function ChatWidget() {
     } finally {
       setFormBusy(false);
     }
-  }, [sessionId]);
+  }, [sessionId, messages, pathname]);
 
   // ── Handle lead step ────────────────────────────────────────────────────────
   const handleLeadStep = useCallback(async (value: string): Promise<boolean> => {
@@ -514,7 +491,7 @@ export default function ChatWidget() {
       trackChatbotLead();
 
       dispatch({ type: "ADD", msg: mkMsg("bot",
-        `🎉 Thanks, **${final.name}**! We've got your details and someone from our team will reach out within 2 hours. You can also WhatsApp us at +91 93542 23369 for a faster response!`,
+        `🎉 Thanks, **${final.name}**! We've got your details and someone from our team will reach out within one business day. You can also WhatsApp us at +91 93542 23369 for a faster response!`,
         { quickReplies: ["WhatsApp Now", "View Our Services", "See Case Studies"] }
       )});
     } catch (err) {
@@ -570,6 +547,14 @@ export default function ChatWidget() {
   })();
 
   const charsLeft = 500 - input.length;
+
+  // The admin dashboard and auth screens are ours, not a prospect's. Every
+  // other floating element (navbar, WhatsApp button, CTA bar, exit popup)
+  // already hides there; this one did not, and on narrow screens its WhatsApp
+  // button sat on top of dashboard controls - a click on "All agents" in the
+  // automation panel opened WhatsApp instead. Checked here, after every hook,
+  // so the hook order never changes between routes.
+  if (HIDDEN_ON.some((p) => pathname === p || pathname?.startsWith(p + "/"))) return null;
 
   return (
     <>
@@ -673,21 +658,44 @@ export default function ChatWidget() {
                 <div className="msg-body">
                   <div
                     className={`msg-bubble${msg.isError ? " msg-bubble--err" : ""}${msg.content === "..." ? " msg-bubble--typing" : ""}`}
-                    dangerouslySetInnerHTML={{
-                      __html: msg.content === "..."
-                        ? "<span class='tdots'><span/><span/><span/></span>"
-                        : fmtContent(msg.content)
-                    }}
-                  />
+                  >
+                    {msg.content === "..." ? <span className="tdots" aria-label="Typing"><span /><span /><span /></span> : chatTextParts(msg.content).map((part, index) => {
+                      switch (part.kind) {
+                        case "strong": return <strong key={index}>{part.text}</strong>;
+                        case "emphasis": return <em key={index}>{part.text}</em>;
+                        case "code": return <code key={index}>{part.text}</code>;
+                        case "link": return <a key={index} href={part.href} style={{ color: "#2563EB" }}>{part.text}</a>;
+                        case "break": return <br key={index} />;
+                        default: return part.text;
+                      }
+                    })}
+                  </div>
                   <span className="msg-time">{formatTime(msg.time instanceof Date ? msg.time : new Date(msg.time))}</span>
                   {msg.isError && msg.retryText && (
                     <button className="retry-btn" onClick={() => handleSend(msg.retryText)}>↺ Retry</button>
                   )}
                   {msg.form && !formDone && (
                     <form className="lead-inline" onSubmit={submitInlineLead}>
+                      <label className="lead-inline-label" htmlFor={`lead-service-${msg.id}`}>What do you need?</label>
+                      <select id={`lead-service-${msg.id}`} name="service" required
+                        defaultValue={guessLeadService(pathname, messages.filter(m => m.role === "user").map(m => m.content))}>
+                        <option value="" disabled>Choose a service</option>
+                        {LEAD_SERVICES.map(s => <option key={s} value={s}>{s}</option>)}
+                      </select>
+                      <label className="lead-inline-label" htmlFor={`lead-budget-${msg.id}`}>Monthly budget</label>
+                      <select id={`lead-budget-${msg.id}`} name="budget" required defaultValue="">
+                        <option value="" disabled>Choose a range</option>
+                        {LEAD_BUDGETS.map(b => <option key={b.value} value={b.value}>{b.label}</option>)}
+                      </select>
+                      <label className="lead-inline-label" htmlFor={`lead-timeline-${msg.id}`}>When do you want to start?</label>
+                      <select id={`lead-timeline-${msg.id}`} name="timeline" required defaultValue="">
+                        <option value="" disabled>Choose a timeline</option>
+                        {LEAD_TIMELINES.map(x => <option key={x} value={x}>{x}</option>)}
+                      </select>
                       <input name="name" placeholder="Your name" required autoComplete="name" />
                       <input name="email" type="email" placeholder="Email" required autoComplete="email" />
                       <input name="phone" placeholder="Phone / WhatsApp (optional)" autoComplete="tel" />
+                      <input name="website" placeholder="Website (optional)" autoComplete="url" inputMode="url" />
                       {formErr && <span className="lead-inline-err">{formErr}</span>}
                       <button type="submit" disabled={formBusy}>
                         {formBusy ? "Sending…" : "Send it over →"}
@@ -778,7 +786,10 @@ export default function ChatWidget() {
           padding: 12px; border-radius: 12px; background: #F1F5F9; border: 1px solid #E2E8F0; }
         .lead-inline input { padding: 9px 11px; border-radius: 8px; border: 1px solid #CBD5E1;
           font-size: 13.5px; font-family: inherit; color: #0F172A; background: #FFFFFF; outline: none; }
-        .lead-inline input:focus { border-color: #2563EB; box-shadow: 0 0 0 3px rgba(37,99,235,.14); }
+        .lead-inline input:focus, .lead-inline select:focus { border-color: #2563EB; box-shadow: 0 0 0 3px rgba(37,99,235,.14); }
+        .lead-inline select { padding: 9px 11px; border-radius: 8px; border: 1px solid #CBD5E1;
+          font-size: 13.5px; font-family: inherit; color: #0F172A; background: #FFFFFF; outline: none; }
+        .lead-inline-label { font-size: 12px; font-weight: 600; color: #334155; margin-top: 2px; }
         .lead-inline input::placeholder { color: #94A3B8; }
         .lead-inline button { margin-top: 2px; padding: 10px 12px; border: none; border-radius: 8px;
           background: #2563EB; color: #FFFFFF; font-weight: 600; font-size: 13.5px;
@@ -802,7 +813,7 @@ export default function ChatWidget() {
         @keyframes badge-pop{from{transform:scale(0)}to{transform:scale(1)}}
 
         /* ─── Panel ──────────────────────────────────────────────────────── */
-        .chat-panel{position:fixed;bottom:96px;right:24px;z-index:9997;width:420px;max-height:610px;background:rgba(7,7,18,.97);border:1px solid rgba(37,99,235,.12);border-radius:24px;display:flex;flex-direction:column;box-shadow:0 24px 80px rgba(0,0,0,.7),0 0 0 1px rgba(15, 23, 42, .04),inset 0 1px 0 rgba(15, 23, 42, .06);backdrop-filter:blur(24px);animation:chat-slide-up .35s cubic-bezier(.34,1.56,.64,1);overflow:hidden;}
+        .chat-panel{position:fixed;bottom:96px;right:24px;z-index:9997;width:420px;max-height:min(610px, calc(100dvh - 112px));background:rgba(7,7,18,.97);border:1px solid rgba(37,99,235,.12);border-radius:24px;display:flex;flex-direction:column;box-shadow:0 24px 80px rgba(0,0,0,.7),0 0 0 1px rgba(15, 23, 42, .04),inset 0 1px 0 rgba(15, 23, 42, .06);backdrop-filter:blur(24px);animation:chat-slide-up .35s cubic-bezier(.34,1.56,.64,1);overflow:hidden;}
         @keyframes chat-slide-up{from{opacity:0;transform:translateY(20px) scale(.95)}to{opacity:1;transform:none}}
 
         /* ─── Header ─────────────────────────────────────────────────────── */
@@ -840,7 +851,7 @@ export default function ChatWidget() {
         .banner-x{background:transparent;border:none;cursor:pointer;color:inherit;font-size:.8rem;margin-left:auto;flex-shrink:0;}
 
         /* ─── Messages ───────────────────────────────────────────────────── */
-        .chat-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;}
+        .chat-msgs{flex:1;min-height:0;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;}
         .chat-msgs::-webkit-scrollbar{width:3px;}
         .chat-msgs::-webkit-scrollbar-thumb{background:rgba(67,56,202,.25);border-radius:3px;}
         .msg{display:flex;gap:8px;align-items:flex-end;animation:msg-in .25s cubic-bezier(.4,0,.2,1) both;}
@@ -870,7 +881,7 @@ export default function ChatWidget() {
 
         /* ─── Quick replies ───────────────────────────────────────────────── */
         .qrs{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 4px;}
-        .qr{padding:6px 13px;border-radius:100px;font-size:.73rem;cursor:pointer;background:rgba(37,99,235,.05);color:rgba(37,99,235,.9);border:1px solid rgba(37,99,235,.2);transition:all .2s;white-space:nowrap;}
+        .qr{max-width:100%;padding:6px 13px;border-radius:100px;font-size:.73rem;cursor:pointer;background:rgba(37,99,235,.05);color:rgba(37,99,235,.9);border:1px solid rgba(37,99,235,.2);transition:all .2s;white-space:normal;overflow-wrap:anywhere;}
         .qr:hover:not(:disabled){background:rgba(37,99,235,.12);border-color:rgba(37,99,235,.5);transform:translateY(-1px);}
         .qr:disabled{opacity:.45;cursor:not-allowed;}
 
@@ -898,15 +909,15 @@ export default function ChatWidget() {
         /* ─── Mobile — must sit ABOVE the 64px MobileBottomNav ─────────── */
         @media(max-width:960px){
           /* chat-toggle: 64px nav + 12px gap = 76px from bottom */
-          .chat-toggle{right:14px;bottom:80px;width:52px;height:52px;}
+          .chat-toggle{right:14px;bottom:calc(80px + env(safe-area-inset-bottom, 0px));width:52px;height:52px;}
           /* wa-float: above toggle (52px) + 8px gap = 140px */
-          .wa-float{bottom:144px;right:14px;max-width:44px;}
+          .wa-float{bottom:calc(144px + env(safe-area-inset-bottom, 0px));right:14px;max-width:44px;}
           .wa-label{display:none;}
           /* chat panel: above toggle + gap */
-          .chat-panel{width:calc(100vw - 16px);right:8px;bottom:144px;border-radius:18px;max-height:calc(100dvh - 180px);}
+          .chat-panel{width:calc(100vw - 16px);right:8px;bottom:calc(144px + env(safe-area-inset-bottom, 0px));border-radius:18px;max-height:calc(100dvh - 160px - env(safe-area-inset-bottom, 0px));}
         }
         @media(max-width:480px){
-          .chat-panel{width:calc(100vw - 16px);right:8px;bottom:144px;border-radius:16px;max-height:calc(100dvh - 180px);}
+          .chat-panel{width:calc(100vw - 16px);right:8px;bottom:calc(144px + env(safe-area-inset-bottom, 0px));border-radius:16px;max-height:calc(100dvh - 160px - env(safe-area-inset-bottom, 0px));}
         }
       `}</style>
     </>

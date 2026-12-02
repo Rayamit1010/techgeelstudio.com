@@ -1,0 +1,48 @@
+name: Sitewide responsive browser audit (no deploy)
+on:
+  push:
+    branches: [fix/sitewide-responsive-20261201, fix/responsive-build-and-audit-20261201, fix/responsive-browser-findings-20261201]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: sitewide-responsive-browser-audit-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  responsive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci --no-audit --no-fund
+      - name: Build actual website export
+        working-directory: frontend
+        env:
+          NEXT_EXPORT: 'true'
+        run: npm run build
+      - name: Install isolated browser test tools
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/tgs-browser" --no-package-lock --no-audit --no-fund playwright@1.64.1
+          "$RUNNER_TEMP/tgs-browser/node_modules/.bin/playwright" install --with-deps chromium webkit
+      - name: Audit exported routes and capture browser screenshots
+        working-directory: frontend
+        env:
+          PLAYWRIGHT_MODULE_ROOT: ${{ runner.temp }}/tgs-browser
+        run: node scripts/responsive-audit.mjs out responsive-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sitewide-responsive-evidence
+          path: frontend/responsive-evidence
+          if-no-files-found: warn
+          retention-days: 7

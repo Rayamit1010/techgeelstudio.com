@@ -4,7 +4,8 @@ import Link from "next/link";
 import { getIndustryData, getAllIndustrySlugs } from "@/lib/industry-data";
 import FAQSection from "@/components/sections/FAQSection";
 import CtaBanner from "@/components/sections/CtaBanner";
-import { jsonLd } from "@/lib/seo";
+import { getIndustryExtras } from "@/lib/industry-extras";
+import industryReads from "@/lib/generated/industry-reads.json";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -30,14 +31,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: data.metaTitle,
       description: data.metaDescription,
       url,
-      images: [{ url: "https://techgeekstudio.com/og/home.png", width: 1200, height: 630, alt: `Digital Marketing for ${data.name}` }],
+      images: [{ url: `https://techgeekstudio.com/og/industry-${data.slug}.png`, width: 1200, height: 630, alt: `Digital Marketing for ${data.name}` }],
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
       title: data.metaTitle,
       description: data.metaDescription,
-      images: ["https://techgeekstudio.com/og/home.png"],
+      images: [`https://techgeekstudio.com/og/industry-${data.slug}.png`],
     },
   };
 }
@@ -49,6 +50,11 @@ export default async function IndustryPage({ params }: Props) {
 
   const accent = data.color;
   const url = `https://techgeekstudio.com/industries/${data.slug}`;
+  const extras = getIndustryExtras(data.slug);
+  const contactHref = extras ? `/contact/?service=${encodeURIComponent(extras.leadService)}` : "/contact/";
+  // Newest blog posts about this industry, generated at build time
+  // (scripts/generate-topic-reads.mjs + lib/industry-terms.json).
+  const reads = (industryReads as Record<string, { title: string; href: string; summary: string }[]>)[data.slug] ?? [];
 
   const serviceSchema = {
     "@context": "https://schema.org",
@@ -56,7 +62,7 @@ export default async function IndustryPage({ params }: Props) {
     name: `Digital Marketing for ${data.name}`,
     description: data.metaDescription,
     serviceType: `${data.name} Digital Marketing`,
-    areaServed: { "@type": "Country", name: "India" },
+    areaServed: ["India", "United States", "United Kingdom", "United Arab Emirates", "Australia"].map((name) => ({ "@type": "Country", name })),
     provider: {
       "@type": "Organization",
       "@id": "https://techgeekstudio.com/#organization",
@@ -79,8 +85,8 @@ export default async function IndustryPage({ params }: Props) {
   return (
     <>
       {/* Service + BreadcrumbList JSON-LD. FAQPage schema is emitted by <FAQSection> below — not duplicated here. */}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(serviceSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
       {/* ─── HERO ─────────────────────────────────────────────────────────── */}
       <section style={{ background: "var(--color-bg-dark)", padding: "clamp(80px,12vw,140px) 0 clamp(60px,8vw,100px)", position: "relative", overflow: "hidden" }}>
@@ -114,8 +120,12 @@ export default async function IndustryPage({ params }: Props) {
           </p>
 
           <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
-            <Link href="/contact" className="btn btn-primary">Get Free {data.name} Consultation →</Link>
-            <Link href="/free-audit" className="btn btn-ghost">Get a Free Audit</Link>
+            <Link href={contactHref} className="btn btn-primary">{extras?.ctaLabel ?? `Get Free ${data.name} Consultation`} →</Link>
+            {extras?.pricing ? (
+              <a href="#industry-pricing" className="btn btn-ghost">See Pricing</a>
+            ) : (
+              <Link href="/free-audit/" className="btn btn-ghost">Get a Free Audit</Link>
+            )}
           </div>
         </div>
       </section>
@@ -179,6 +189,28 @@ export default async function IndustryPage({ params }: Props) {
         </div>
       </section>
 
+      {/* ─── FIRST 90 DAYS ─────────────────────────────────────────────────── */}
+      {extras?.firstNinetyDays && (
+        <section className="ind-plan" aria-labelledby="ind-plan-title">
+          <div className="container">
+            <span className="section-label">How We Start</span>
+            <h2 id="ind-plan-title" className="ind-h2">Your first 90 days with us</h2>
+            <p className="ind-lead">A realistic sequence: measurement first, then the pages and campaigns most likely to bring enquiries, then the follow-up that turns them into customers.</p>
+            <ol className="ind-plan-grid">
+              {extras.firstNinetyDays.map((step) => (
+                <li key={step.phase} className="ind-plan-card" style={{ borderTopColor: accent }}>
+                  <span className="ind-plan-phase" style={{ color: accent }}>{step.phase}</span>
+                  <h3>{step.title}</h3>
+                  <ul>
+                    {step.items.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
+
       {/* ─── MARKET INSIGHT ────────────────────────────────────────────────── */}
       <section style={{ background: "var(--color-bg-dark)", padding: "clamp(40px,6vw,60px) 0" }}>
         <div className="container">
@@ -191,6 +223,38 @@ export default async function IndustryPage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      {/* ─── PRICING + FREE TOOLS ──────────────────────────────────────────── */}
+      {(extras?.pricing || extras?.tools) && (
+        <section id="industry-pricing" className="ind-pricing">
+          <div className="container ind-pricing-grid">
+            {extras?.pricing && (
+              <div className="ind-price-card">
+                <span className="section-label">Pricing</span>
+                <h2 className="ind-h2">From <span style={{ color: accent }}>{extras.pricing.from}</span></h2>
+                <p className="ind-lead">{extras.pricing.note}</p>
+                <div className="ind-actions">
+                  <Link href={contactHref} className="btn btn-primary">{extras.ctaLabel} →</Link>
+                  <Link href="/pricing/" className="btn btn-outline">See all plans</Link>
+                </div>
+              </div>
+            )}
+            {extras?.tools && (
+              <div className="ind-tools">
+                <h3>Free tools to start with</h3>
+                <ul>
+                  {extras.tools.map((tool) => (
+                    <li key={tool.href}>
+                      <Link href={tool.href}>{tool.label} →</Link>
+                      <span>{tool.desc}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* ─── PROOF, NOT PROMISES ───────────────────────────────────────────── */}
       <section style={{ background: "var(--color-bg-card)", padding: "clamp(60px,8vw,100px) 0", borderTop: "1px solid var(--color-border)" }}>
@@ -212,6 +276,24 @@ export default async function IndustryPage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      {/* ─── GUIDES ────────────────────────────────────────────────────────── */}
+      {reads.length > 0 && (
+        <section className="ind-reads">
+          <div className="container">
+            <span className="section-label">Guides</span>
+            <h2 className="ind-h2">Reading for {data.name} businesses</h2>
+            <div className="ind-reads-grid">
+              {reads.map((read) => (
+                <Link key={read.href} href={read.href} className="ind-read-card">
+                  <h3>{read.title}</h3>
+                  {read.summary && <p>{read.summary}</p>}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ─── RELATED SERVICES ──────────────────────────────────────────────── */}
       <section style={{ background: "var(--color-bg-dark)", padding: "clamp(48px,7vw,72px) 0" }}>
@@ -239,7 +321,7 @@ export default async function IndustryPage({ params }: Props) {
         pageSlug={`industries/${data.slug}`}
       />
 
-      <CtaBanner />
+      <CtaBanner serviceSlug={extras?.ctaServiceSlug} />
 
       <style>{`
         .ind-detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
@@ -248,6 +330,30 @@ export default async function IndustryPage({ params }: Props) {
         .ind-svc-card { padding: 1.75rem; border-radius: var(--radius-lg); background: var(--color-bg-dark); transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s; }
         .ind-svc-card:hover { border-color: var(--ind-accent) !important; transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.2); }
         .ind-proof-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .ind-h2 { font-size: clamp(1.6rem, 3.2vw, 2.3rem); font-weight: 800; margin: 1rem 0 0.75rem; text-wrap: balance; }
+        .ind-lead { color: var(--color-text-secondary); line-height: 1.75; max-width: 64ch; margin: 0; }
+        .ind-plan { background: var(--color-bg-dark); padding: clamp(56px, 8vw, 96px) 0; border-top: 1px solid var(--color-border); }
+        .ind-plan-grid { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+        .ind-plan-card { background: var(--color-bg-card); border: 1px solid var(--color-border); border-top: 3px solid; border-radius: var(--radius-lg); padding: 1.5rem; }
+        .ind-plan-phase { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+        .ind-plan-card h3 { font-size: 1.05rem; margin: 0.4rem 0 0.75rem; }
+        .ind-plan-card ul { margin: 0; padding-left: 1.1rem; color: var(--color-text-secondary); line-height: 1.65; font-size: 0.92rem; display: grid; gap: 0.35rem; }
+        .ind-pricing { background: var(--color-bg-card); padding: clamp(56px, 8vw, 96px) 0; border-top: 1px solid var(--color-border); }
+        .ind-pricing-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 2rem 3rem; align-items: start; }
+        .ind-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+        .ind-tools { border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 1.5rem; background: var(--color-bg-dark); }
+        .ind-tools h3 { margin: 0 0 1rem; font-size: 1.05rem; }
+        .ind-tools ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+        .ind-tools a { font-weight: 700; color: var(--color-text-primary); text-decoration: none; }
+        .ind-tools a:hover { text-decoration: underline; }
+        .ind-tools span { display: block; color: var(--color-text-secondary); font-size: 0.9rem; line-height: 1.55; margin-top: 0.2rem; }
+        .ind-reads { background: var(--color-bg-card); padding: clamp(48px, 7vw, 80px) 0; border-top: 1px solid var(--color-border); }
+        .ind-reads-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+        .ind-read-card { display: block; padding: 1.25rem; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg-dark); text-decoration: none; color: var(--color-text-primary); }
+        .ind-read-card:hover { border-color: var(--color-text-secondary); }
+        .ind-read-card h3 { font-size: 0.98rem; margin: 0 0 0.5rem; line-height: 1.45; }
+        .ind-read-card p { margin: 0; color: var(--color-text-secondary); font-size: 0.88rem; line-height: 1.55; }
+        @media (max-width: 900px) { .ind-plan-grid, .ind-pricing-grid { grid-template-columns: 1fr; } }
         @media (max-width: 768px) {
           .ind-detail-grid { grid-template-columns: 1fr; }
           .ind-svc-grid { grid-template-columns: 1fr; }

@@ -14,14 +14,88 @@ import type { NextConfig } from "next";
 
 const isStaticExport = process.env.NEXT_EXPORT === "true";
 
-// Redirect tables live in ./lib/redirects.mjs so that public/.htaccess — the file
-// that actually redirects production traffic — can be verified against the same
-// source. See scripts/verify-redirects.mjs and the header of redirects.mjs.
-import {
-  WP_POST_REDIRECTS,
-  CANNIBALIZATION_FIXES,
-  WP_ARCHIVE_REDIRECTS,
-} from "./lib/redirects.mjs";
+// WordPress post IDs → Next.js canonical URLs (fixes GSC "19 pages with redirects")
+// Format: [source_pattern, destination]
+const WP_POST_REDIRECTS: [string, string][] = [
+  ["/seo-services",               "/services/seo"],
+  ["/seo-company-india",          "/services/seo"],
+  ["/seo-agency",                 "/services/seo"],
+  ["/ppc-management",             "/services/ppc"],
+  ["/google-ads-management",      "/services/ppc"],
+  ["/social-media-marketing",     "/services/social-media"],
+  ["/social-media-agency",        "/services/social-media"],
+  ["/web-design-services",        "/services/web-design"],
+  ["/website-design-india",       "/services/web-design"],
+  ["/content-marketing-services", "/services/content-marketing"],
+  ["/graphic-design-services",    "/services/graphic-design"],
+  ["/shopify-development",        "/services/shopify"],
+  ["/app-development",            "/services/app-development"],
+  ["/mobile-app-development",     "/services/app-development"],
+  ["/crm-development",            "/services/crm"],
+  ["/custom-crm",                 "/services/crm"],
+  ["/cms-development",            "/services/cms-development"],
+  ["/ui-ux-design",               "/services/ui-ux"],
+  ["/ai-automation",              "/services/ai-automation"],
+  ["/ai-agents",                  "/services/ai-agents"],
+  ["/about-us",                   "/about"],
+  ["/our-work",                   "/portfolio"],
+  ["/get-quote",                  "/contact"],
+  ["/get-a-quote",                "/contact"],
+  ["/free-consultation",          "/contact"],
+  ["/hire-us",                    "/contact"],
+  ["/digital-marketing-services", "/services"],
+  ["/our-services",               "/services"],
+];
+
+// Keyword cannibalization fixes (2026-06-14 audit)
+// Redirect blog posts competing with service pages to service pages
+const CANNIBALIZATION_FIXES: [string, string][] = [
+  // SEO conflicts
+  ["/blog/seo-agency-india-complete-guide-uGV7",          "/services/seo"],
+  ["/blog/seo-services-india-complete-guide",             "/services/seo"],
+
+  // PPC conflicts
+  ["/blog/ppc-management-services-india-complete-guide-2026-DAQD", "/services/ppc"],
+
+  // Web Design conflicts
+  ["/blog/web-design-company-india-complete-guide-2026-EvII",     "/services/web-design"],
+  ["/blog/web-design-agency-india-complete-guide-2026-PcRz",      "/services/web-design"],
+
+  // Content Marketing conflicts
+  ["/blog/content-marketing-agency-india-complete-guide-2026-J0gl", "/services/content-marketing"],
+
+  // Shopify conflicts
+  ["/blog/shopify-development-india-complete-guide-2026-HYpB",     "/services/shopify"],
+
+  // CRM conflicts
+  ["/blog/crm-development-company-india-complete-guide-2026-jUR4",  "/services/crm"],
+
+  // AI Marketing conflicts
+  ["/blog/ai-marketing-agency-india-complete-guide-2026-IEtU",      "/services/ai-marketing"],
+
+  // Graphic Design conflicts
+  ["/blog/graphic-design-company-india-complete-guide-2026-cyV0",   "/services/graphic-design"],
+  ["/blog/graphic-design-agency-india-complete-guide-2026-XkUY",    "/services/graphic-design"],
+
+  // Digital Marketing conflicts
+  ["/blog/digital-marketing-agency-india-ultimate-guide-Em2L",      "/"],
+];
+
+// WordPress category/tag archive patterns → blog index
+const WP_ARCHIVE_REDIRECTS: [string, string][] = [
+  ["/blogs",             "/blog"],
+  ["/blogs/:slug*",      "/blog/:slug*"],
+  ["/category/:slug*",   "/blog"],
+  ["/tag/:slug*",        "/blog"],
+  ["/author/:slug*",     "/blog"],
+  ["/feed",              "/"],
+  ["/feed/",             "/"],
+  ["/wp-login.php",      "/"],
+  ["/wp-admin",          "/dashboard"],
+  ["/xmlrpc.php",        "/"],
+  ["/comments/feed",     "/"],
+  ["/comments/feed/",    "/"],
+];
 
 const nextConfig: NextConfig = {
   // Static export for Hostinger (no Node.js required on server)
@@ -41,20 +115,6 @@ const nextConfig: NextConfig = {
   compress: true,
   poweredByHeader: false,
 
-  // ⚠️  EVERYTHING BELOW IS DEV-SERVER ONLY.
-  //
-  // Production builds with NEXT_EXPORT=true, which takes the `{}` branch: the
-  // rewrites, the 301s, the CSP and the cache headers written here never run on
-  // techgeekstudio.com. Apache serves those, from public/.htaccess.
-  //
-  // This is not a bug to fix by moving the config — a static export has no Node
-  // process to run it. It is a fact to state, because reading this block and
-  // believing it describes production is how the two files drifted apart.
-  //
-  //   change a redirect  → edit lib/redirects.mjs AND public/.htaccess
-  //                        (scripts/verify-redirects.mjs fails the build otherwise)
-  //   change a header    → edit public/.htaccess; the CSP here is the stricter
-  //                        policy we would like, not the one being served
   ...(isStaticExport
     ? {}
     : {

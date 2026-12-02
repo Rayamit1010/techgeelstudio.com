@@ -55,7 +55,7 @@ export default function CheckoutClient() {
   const summary = isPackage
     ? `${PACKAGES[pkg].label} — ${PACKAGES[pkg].display}`
     : amount
-    ? `${currency} ${Number(amount).toLocaleString()}`
+    ? `${currency} ${Number(amount).toLocaleString("en-IN")}`
     : "Custom amount";
 
   const handlePay = async (e: React.FormEvent) => {
@@ -199,21 +199,23 @@ export default function CheckoutClient() {
 
       <style>{`
         .co-wrap { padding: clamp(80px, 10vw, 100px) 0 clamp(48px, 7vw, 80px); background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-dark) 100%); min-height: 70vh; }
-        .co-grid { display: grid; grid-template-columns: 1fr 440px; gap: 4rem; align-items: start; }
-        @media (max-width: 960px) { .co-grid { grid-template-columns: 1fr; gap: 2.5rem; } }
+        .co-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 4rem; align-items: start; }
+        @media (max-width: 960px) { .co-grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; } }
         .co-summary h1 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); margin: 0.75rem 0 1.5rem; }
         .co-amount { font-family: var(--font-display); font-size: 2.2rem; font-weight: 800; color: #2563EB; margin-bottom: 1.75rem; }
         .co-trust { list-style: none; padding: 0; margin: 0 0 1.75rem; display: flex; flex-direction: column; gap: 0.6rem; }
         .co-trust li { font-size: 0.92rem; color: var(--color-text-secondary); }
         .co-help { font-size: 0.9rem; color: var(--color-text-secondary); }
         .co-help a { color: #2563EB; }
-        .co-card { background: rgba(15, 23, 42, 0.03); border: 1px solid rgba(67,56,202,0.25); border-radius: 20px; padding: 2.25rem 2rem; position: sticky; top: 100px; }
+        .co-card { background: rgba(15, 23, 42, 0.03); border: 1px solid rgba(67,56,202,0.25); border-radius: 20px; padding: clamp(1rem, 4vw, 2.25rem) clamp(1rem, 4vw, 2rem); position: sticky; top: 100px; }
         .co-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 1rem; }
         .co-field label { font-size: 0.8rem; font-weight: 600; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.05em; }
-        .co-field input, .co-field select { background: rgba(15,23,42,0.03); border: 1px solid rgba(15, 23, 42, 0.1); border-radius: 10px; padding: 11px 14px; color: var(--color-text-primary); font-size: 0.92rem; outline: none; transition: border-color 0.2s; }
+        .co-field input, .co-field select { width: 100%; min-width: 0; background: rgba(15,23,42,0.03); border: 1px solid rgba(15, 23, 42, 0.1); border-radius: 10px; padding: 11px 14px; color: var(--color-text-primary); font-size: 0.92rem; outline: none; transition: border-color 0.2s; }
         .co-field input:focus, .co-field select:focus { border-color: #4338CA; }
         .co-field select option { background: #FFFFFF; }
-        .co-row { display: grid; grid-template-columns: 1fr 130px; gap: 1rem; }
+        .co-row { display: grid; grid-template-columns: minmax(0, 1fr) 130px; gap: 1rem; }
+        @media (max-width: 480px) { .co-row { grid-template-columns: minmax(0, 1fr); } }
+        @media (max-width: 960px) { .co-card { position: static; } }
         .co-error { color: #7C3AED; font-size: 0.85rem; margin: 0.25rem 0; }
         .co-submit { width: 100%; padding: 14px; font-size: 1rem; margin-top: 0.75rem; }
         .co-note { font-size: 0.75rem; color: var(--color-text-muted); text-align: center; margin: 0.6rem 0 0; }

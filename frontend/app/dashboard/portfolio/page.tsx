@@ -90,7 +90,9 @@ export default function PortfolioManagerPage() {
 
   const handleDelete = async (id: number) => {
     if (!confirm("Delete this portfolio item?")) return;
-    await fetch(`${BACKEND}/api/dashboard/portfolio/${id}`, { method: "DELETE", headers: { Authorization: `Bearer ${token}` } });
+    const res = await fetch(`${BACKEND}/api/dashboard/portfolio/${id}`, { method: "DELETE", headers: { Authorization: `Bearer ${token}` } });
+    // Only drop it from the grid if the server actually deleted it.
+    if (!res.ok) { setToast({ msg: "Couldn't delete that item", ok: false }); return; }
     setItems((prev) => prev.filter((i) => i.id !== id));
   };
 

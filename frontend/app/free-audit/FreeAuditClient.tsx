@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { getAttribution } from "@/lib/attribution";
 import Link from "next/link";
 import { trackAuditRequest } from "@/lib/analytics";
 import TurnstileWidget from "@/components/common/TurnstileWidget";
@@ -33,7 +34,7 @@ export default function FreeAuditClient() {
       const res = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL || ""}/api/leads`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+        body: JSON.stringify({ ...getAttribution(),
           name: form.name,
           email: form.email,
           phone: form.phone,
@@ -168,11 +169,11 @@ export default function FreeAuditClient() {
         }
         .fa-hero__inner {
           display: grid;
-          grid-template-columns: 1fr 420px;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
           gap: 4rem;
           align-items: start;
         }
-        @media (max-width: 960px) { .fa-hero__inner { grid-template-columns: 1fr; } }
+        @media (max-width: 1100px) { .fa-hero__inner { grid-template-columns: minmax(0, 1fr); } }
         .fa-hero__content h1 { font-size: clamp(2rem, 4vw, 3rem); margin: 0.75rem 0 1.25rem; line-height: 1.15; }
         .fa-hero__sub { font-size: 1.05rem; color: var(--color-text-secondary); line-height: 1.75; margin-bottom: 2.5rem; max-width: 520px; }
         .fa-checks { display: flex; flex-direction: column; gap: 1rem; }
@@ -184,21 +185,23 @@ export default function FreeAuditClient() {
           background: rgba(15, 23, 42, 0.03);
           border: 1px solid rgba(67,56,202,0.2);
           border-radius: 24px;
-          padding: 2.5rem 2rem;
+          padding: clamp(1rem, 4vw, 2.5rem) clamp(1rem, 4vw, 2rem);
           position: sticky;
           top: 100px;
         }
+        @media (max-width: 1100px) { .fa-form-card { position: static; } }
         .fa-form-header { margin-bottom: 1.75rem; }
         .fa-badge { display: inline-block; background: rgba(37,99,235,0.12); color: #2563EB; border: 1px solid rgba(37,99,235,0.3); border-radius: 20px; padding: 4px 14px; font-size: 0.75rem; font-weight: 700; margin-bottom: 0.75rem; }
         .fa-form-header h2 { font-size: 1.5rem; margin: 0 0 0.4rem; }
         .fa-form-header p { font-size: 0.85rem; color: var(--color-text-secondary); margin: 0; }
         .fa-form { display: flex; flex-direction: column; gap: 1rem; }
-        .fa-form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-        @media (max-width: 480px) { .fa-form__row { grid-template-columns: 1fr; } }
+        .fa-form__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+        @media (max-width: 480px) { .fa-form__row { grid-template-columns: minmax(0, 1fr); } }
         .fa-form__group { display: flex; flex-direction: column; gap: 6px; }
         .fa-form__group label { font-size: 0.8rem; font-weight: 600; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.05em; }
         .fa-form__group label span { color: #7C3AED; }
         .fa-form__group input, .fa-form__group select {
+          width: 100%; min-width: 0;
           background: rgba(15,23,42,0.03);
           border: 1px solid rgba(15, 23, 42, 0.1);
           border-radius: 10px;

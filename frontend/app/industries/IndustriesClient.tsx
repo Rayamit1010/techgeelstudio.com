@@ -21,6 +21,15 @@ const industries = [
     services: ["Shopify Development", "Performance SEO", "Meta & Google Ads", "WhatsApp Automation", "Email Flows"],
   },
   {
+    slug: "local-businesses",
+    icon: "📍",
+    title: "Local Businesses",
+    subtitle: "More Calls, Bookings and Walk-ins",
+    color: "#2563EB",
+    desc: "Clinics, salons, restaurants, coaching centres and home services: Google Business Profile, reviews, local ads and tracked enquiries.",
+    services: ["Google Business Profile", "Review Growth", "Local Search Ads", "Website & Landing Pages", "WhatsApp Follow-Up"],
+  },
+  {
     slug: "healthcare",
     icon: "🏥",
     title: "Healthcare & Clinics",

@@ -170,8 +170,12 @@ function statusColor(status?: string): string {
   switch ((status || "").toLowerCase()) {
     case "new": return "#2563EB";
     case "contacted": return "#4338CA";
-    case "qualified": return "#FFB800";
-    case "converted": return "#2563EB";
+    case "qualified": return "#B45309";
+    case "meeting_booked": return "#0E7490";
+    case "proposal_sent": return "#7C3AED";
+    case "negotiation": return "#C2410C";
+    case "won":
+    case "converted": return "#047857";
     case "closed": return "#2563EB";
     default: return "#475569";
   }
@@ -222,8 +226,11 @@ function computePipeline(allLeads: { status?: string }[]): PipelineStage[] {
   const stages: { label: string; color: string; key: string }[] = [
     { label: "New", color: "#2563EB", key: "new" },
     { label: "Contacted", color: "#4338CA", key: "contacted" },
-    { label: "Qualified", color: "#FFB800", key: "qualified" },
-    { label: "Converted", color: "#2563EB", key: "converted" },
+    { label: "Qualified", color: "#B45309", key: "qualified" },
+    { label: "Meeting", color: "#0E7490", key: "meeting_booked" },
+    { label: "Proposal", color: "#7C3AED", key: "proposal_sent" },
+    { label: "Negotiation", color: "#C2410C", key: "negotiation" },
+    { label: "Won", color: "#047857", key: "won" },
     { label: "Lost", color: "#555577", key: "lost" },
   ];
   return stages.map(s => {

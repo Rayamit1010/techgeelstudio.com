@@ -6,6 +6,7 @@ import { LeadImportModal } from "@/components/dashboard/LeadImportModal";
 
 interface Lead {
   id: number;
+  is_test?: boolean;
   name: string;
   email: string;
   phone: string | null;
@@ -14,7 +15,13 @@ interface Lead {
   budget_range: string | null;
   message: string | null;
   source_type: string;
-  status: "new" | "contacted" | "qualified" | "converted" | "lost";
+  status: "new" | "contacted" | "qualified" | "meeting_booked" | "proposal_sent" | "negotiation" | "won" | "lost";
+  website?: string | null;
+  goal?: string | null;
+  channel?: string | null;
+  utm_campaign?: string | null;
+  first_landing_page?: string | null;
+  deal_value?: string | number | null;
   notes: string | null;
   score: number;
   priority: "urgent" | "high" | "normal" | "low";
@@ -26,17 +33,20 @@ const PRIORITY_COLOR: Record<string, string> = {
 };
 
 const STATUS_COLORS: Record<string, string> = {
-  new: "#2563EB", contacted: "#4338CA", qualified: "#FFB800", converted: "#2563EB", lost: "#666",
+  new: "#2563EB", contacted: "#4338CA", qualified: "#B45309", meeting_booked: "#0E7490",
+  proposal_sent: "#7C3AED", negotiation: "#C2410C", won: "#047857", converted: "#047857", lost: "#666",
 };
 const STATUS_BG: Record<string, string> = {
-  new: "rgba(37,99,235,0.12)", contacted: "rgba(67,56,202,0.12)", qualified: "rgba(255,184,0,0.12)",
-  converted: "rgba(37,99,235,0.12)", lost: "rgba(102,102,102,0.12)",
+  new: "rgba(37,99,235,0.12)", contacted: "rgba(67,56,202,0.12)", qualified: "rgba(180,83,9,0.12)",
+  meeting_booked: "rgba(14,116,144,0.12)", proposal_sent: "rgba(124,58,237,0.12)", negotiation: "rgba(194,65,12,0.12)",
+  won: "rgba(4,120,87,0.12)", converted: "rgba(4,120,87,0.12)", lost: "rgba(102,102,102,0.12)",
 };
+const statusLabel = (s: string) => s.replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase());
 const SOURCE_LABELS: Record<string, string> = {
   contact_form: "Contact Form", chatbot: "Chatbot", audit_form: "Audit Form",
   whatsapp: "WhatsApp", referral: "Referral",
 };
-const STATUS_OPTIONS = ["new", "contacted", "qualified", "converted", "lost"] as const;
+const STATUS_OPTIONS = ["new", "contacted", "qualified", "meeting_booked", "proposal_sent", "negotiation", "won", "lost"] as const;
 
 export default function LeadsPage() {
   const { token } = useAuth();
@@ -48,6 +58,7 @@ export default function LeadsPage() {
   const [selected, setSelected] = useState<Lead | null>(null);
   const [notes, setNotes] = useState("");
   const [savingNotes, setSavingNotes] = useState(false);
+  const [savingTest, setSavingTest] = useState(false);
   const [notesSaved, setNotesSaved] = useState(false);
   const [deletingId, setDeletingId] = useState<number | null>(null);
   const [toast, setToast] = useState<{ msg: string; ok: boolean } | null>(null);
@@ -66,8 +77,11 @@ export default function LeadsPage() {
       const res = await fetch(`${BACKEND}/api/dashboard/leads?${params}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
+      if (!res.ok) throw new Error("Unable to load CRM records");
       const data = await res.json();
       setLeads(data?.data || data || []);
+    } catch {
+      setToast({ msg: "Couldn't load CRM records — please sign in again or retry", ok: false });
     } finally {
       setLoading(false);
     }
@@ -80,30 +94,48 @@ export default function LeadsPage() {
   }, [fetchLeads]);
 
   const handleStatusChange = async (lead: Lead, newStatus: string) => {
-    await fetch(`${BACKEND}/api/dashboard/leads/${lead.id}`, {
-      method: "PUT",
-      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ status: newStatus }),
-    });
-    const updated = { ...lead, status: newStatus as Lead["status"] };
-    setLeads(prev => prev.map(l => l.id === lead.id ? updated : l));
-    if (selected?.id === lead.id) setSelected(updated);
+    // Only move the UI once the server has actually accepted it. This used to
+    // update local state unconditionally, so an expired token (401) showed the
+    // new status while the database kept the old one — and the operator had no
+    // way to tell.
+    try {
+      const res = await fetch(`${BACKEND}/api/dashboard/leads/${lead.id}`, {
+        method: "PUT",
+        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ status: newStatus }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+
+      const updated = { ...lead, status: newStatus as Lead["status"] };
+      setLeads(prev => prev.map(l => l.id === lead.id ? updated : l));
+      if (selected?.id === lead.id) setSelected(updated);
+    } catch {
+      showToast("Couldn't update status — please try again", false);
+    }
   };
 
   const handleSaveNotes = async () => {
     if (!selected) return;
     setSavingNotes(true);
     try {
-      await fetch(`${BACKEND}/api/dashboard/leads/${selected.id}`, {
+      const res = await fetch(`${BACKEND}/api/dashboard/leads/${selected.id}`, {
         method: "PUT",
         headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
         body: JSON.stringify({ notes }),
       });
+      // Never show "saved" for something that was not saved.
+      if (!res.ok) {
+        showToast("Couldn't save notes — please try again", false);
+        return;
+      }
+
       const updated = { ...selected, notes };
       setLeads(prev => prev.map(l => l.id === selected.id ? updated : l));
       setSelected(updated);
       setNotesSaved(true);
       setTimeout(() => setNotesSaved(false), 2500);
+    } catch {
+      showToast("Couldn't save notes — please try again", false);
     } finally {
       setSavingNotes(false);
     }
@@ -117,12 +149,20 @@ export default function LeadsPage() {
     setConfirmDelete(null);
     setDeletingId(lead.id);
     try {
-      await fetch(`${BACKEND}/api/dashboard/leads/${lead.id}`, {
+      const res = await fetch(`${BACKEND}/api/dashboard/leads/${lead.id}`, {
         method: "DELETE", headers: { Authorization: `Bearer ${token}` },
       });
+      // A lead that is still in the database must not vanish from the list.
+      if (!res.ok) {
+        showToast(`Couldn't delete ${lead.name} — please try again`, false);
+        return;
+      }
+
       setLeads(prev => prev.filter(l => l.id !== lead.id));
       if (selected?.id === lead.id) setSelected(null);
       showToast(`${lead.name} deleted`);
+    } catch {
+      showToast(`Couldn't delete ${lead.name} — please try again`, false);
     } finally {
       setDeletingId(null);
     }
@@ -147,12 +187,32 @@ export default function LeadsPage() {
     setNotesSaved(false);
   };
 
+  const setTestRecord = async (lead: Lead, isTest: boolean) => {
+    setSavingTest(true);
+    try {
+      const res = await fetch(`${BACKEND}/api/dashboard/leads/${lead.id}`, {
+        method: "PUT", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ is_test: isTest }),
+      });
+      if (!res.ok) throw new Error("Save failed");
+      const updated: Lead = await res.json();
+      setLeads(previous => previous.map(item => item.id === updated.id ? updated : item));
+      setSelected(previous => previous?.id === updated.id ? updated : previous);
+      showToast(isTest ? "Test record excluded from automations and reports" : "Record restored as a prospect");
+    } catch {
+      showToast("Couldn't update test status — please retry", false);
+    } finally {
+      setSavingTest(false);
+    }
+  };
+
+  const prospects = leads.filter(lead => !lead.is_test);
   const stats = {
-    total: leads.length,
-    new: leads.filter(l => l.status === "new").length,
-    qualified: leads.filter(l => l.status === "qualified").length,
-    converted: leads.filter(l => l.status === "converted").length,
-    convRate: leads.length > 0 ? Math.round((leads.filter(l => l.status === "converted").length / leads.length) * 100) : 0,
+    total: prospects.length,
+    new: prospects.filter(l => l.status === "new").length,
+    qualified: prospects.filter(l => l.status === "qualified").length,
+    converted: prospects.filter(l => l.status === "won").length,
+    convRate: prospects.length > 0 ? Math.round((prospects.filter(l => l.status === "won").length / prospects.length) * 100) : 0,
   };
 
   return (
@@ -245,7 +305,7 @@ export default function LeadsPage() {
                 ? { background: STATUS_COLORS[s], color: s === "lost" ? "#fff" : "#000", borderColor: STATUS_COLORS[s] }
                 : {}}
             >
-              {s === "all" ? "All Leads" : s.charAt(0).toUpperCase() + s.slice(1)}
+              {s === "all" ? "All Leads" : statusLabel(s)}
               {s !== "all" && <span className="filter-count">{leads.filter(l => l.status === s).length}</span>}
             </button>
           ))}
@@ -304,12 +364,13 @@ export default function LeadsPage() {
                   >
                     <td>
                       <div className="lead-name">{lead.name}</div>
+                      {lead.is_test && <span className="src-badge">Test record</span>}
                       <div className="lead-email">{lead.email}</div>
                       {lead.company && <div className="lead-company">{lead.company}</div>}
                     </td>
                     <td className="muted-cell">{lead.service_interest || "General"}</td>
                     <td className="muted-cell">{lead.budget_range || "Not specified"}</td>
-                    <td><span className="src-badge">{SOURCE_LABELS[lead.source_type] || lead.source_type}</span></td>
+                    <td><span className="src-badge" title={lead.channel ? `Channel: ${lead.channel.replace(/_/g, " ")}` : undefined}>{SOURCE_LABELS[lead.source_type] || lead.source_type}</span></td>
                     <td onClick={e => e.stopPropagation()}>
                       <span className="score-chip" style={{ color: PRIORITY_COLOR[lead.priority ?? "normal"] }}>
                         {lead.score ?? 0}
@@ -318,7 +379,7 @@ export default function LeadsPage() {
                     <td>
                       <span className="status-pill" style={{ color: STATUS_COLORS[lead.status], background: STATUS_BG[lead.status] }}>
                         <span className="status-dot-xs" style={{ background: STATUS_COLORS[lead.status] }} />
-                        {lead.status}
+                        {statusLabel(lead.status)}
                       </span>
                     </td>
                     <td className="muted-cell" style={{ whiteSpace: "nowrap" }}>
@@ -387,6 +448,10 @@ export default function LeadsPage() {
                   { label: "Company", value: selected.company || "Not provided" },
                   { label: "Service", value: selected.service_interest || "General" },
                   { label: "Budget", value: selected.budget_range || "Not specified" },
+                  { label: "Website", value: selected.website || "Not provided" },
+                  { label: "Goal", value: selected.goal || "Not specified" },
+                  { label: "Channel", value: (selected.channel || "unknown").replace(/_/g, " ") + (selected.utm_campaign ? ` · ${selected.utm_campaign}` : "") },
+                  { label: "First landing", value: selected.first_landing_page || "Unknown" },
                   { label: "Joined", value: new Date(selected.created_at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) },
                 ].map(({ label, value }) => (
                   <div key={label} className="info-row">
@@ -413,7 +478,7 @@ export default function LeadsPage() {
                       style={selected.status === s ? { background: STATUS_BG[s], borderColor: STATUS_COLORS[s], color: STATUS_COLORS[s] } : {}}
                       onClick={() => handleStatusChange(selected, s)}
                     >
-                      {s}
+                      {statusLabel(s)}
                     </button>
                   ))}
                 </div>
@@ -421,6 +486,11 @@ export default function LeadsPage() {
 
               <div className="panel-section">
                 <div className="panel-section__title">Internal Notes</div>
+                <label style={{ fontSize: "0.8rem" }}>
+                  <input type="checkbox" checked={!!selected.is_test} disabled={savingTest}
+                    onChange={event => setTestRecord(selected, event.target.checked)} />
+                  {" "}Test record — exclude from automations and reports
+                </label>
                 <textarea
                   className="notes-area"
                   value={notes}
@@ -535,3 +605,4 @@ export default function LeadsPage() {
     </div>
   );
 }
+

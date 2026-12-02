@@ -1,8 +1,14 @@
 "use client";
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useSyncExternalStore } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/contexts/AuthContext";
+import { leadIdFromPath } from "@/lib/lead-route";
+
+function subscribeLocation(change: () => void) {
+  window.addEventListener("popstate", change);
+  return () => window.removeEventListener("popstate", change);
+}
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -14,6 +20,7 @@ interface TimelineEvent {
 
 interface LeadDetail {
   id: number;
+  is_test?: boolean;
   name: string;
   email: string;
   phone: string | null;
@@ -23,7 +30,18 @@ interface LeadDetail {
   message: string | null;
   source_type: string;
   source_page: string | null;
-  status: "new" | "contacted" | "qualified" | "converted" | "lost";
+  status: "new" | "contacted" | "qualified" | "meeting_booked" | "proposal_sent" | "negotiation" | "won" | "lost";
+  website?: string | null;
+  goal?: string | null;
+  channel?: string | null;
+  utm_source?: string | null;
+  utm_medium?: string | null;
+  utm_campaign?: string | null;
+  landing_page?: string | null;
+  first_landing_page?: string | null;
+  referrer?: string | null;
+  deal_value?: string | number | null;
+  won_at?: string | null;
   notes: string | null;
   score: number;
   priority: "urgent" | "high" | "normal" | "low";
@@ -36,16 +54,16 @@ interface LeadDetail {
 
 // ─── Constants ───────────────────────────────────────────────────────────────
 
-const STATUS_FLOW = ["new", "contacted", "qualified", "converted"] as const;
+const STATUS_FLOW = ["new", "contacted", "qualified", "meeting_booked", "proposal_sent", "negotiation", "won"] as const;
 
 const STATUS_COLOR: Record<string, string> = {
-  new: "#2563EB", contacted: "#4338CA", qualified: "#FFB800",
-  converted: "#2563EB", lost: "#7C3AED",
+  new: "#2563EB", contacted: "#4338CA", qualified: "#B45309", meeting_booked: "#0E7490",
+  proposal_sent: "#7C3AED", negotiation: "#C2410C", won: "#047857", lost: "#6B7280",
 };
 const STATUS_BG: Record<string, string> = {
-  new: "rgba(37,99,235,0.12)", contacted: "rgba(67,56,202,0.12)",
-  qualified: "rgba(255,184,0,0.12)", converted: "rgba(37,99,235,0.12)",
-  lost: "rgba(124,58,237,0.12)",
+  new: "rgba(37,99,235,0.12)", contacted: "rgba(67,56,202,0.12)", qualified: "rgba(180,83,9,0.12)",
+  meeting_booked: "rgba(14,116,144,0.12)", proposal_sent: "rgba(124,58,237,0.12)",
+  negotiation: "rgba(194,65,12,0.12)", won: "rgba(4,120,87,0.12)", lost: "rgba(107,114,128,0.12)",
 };
 
 const PRIORITY_COLOR: Record<string, string> = {
@@ -150,7 +168,7 @@ function PipelineSteps({
                 style={isActive ? { background: STATUS_BG[s], borderColor: STATUS_COLOR[s], color: STATUS_COLOR[s] } : {}}
               >
                 <span className="pip-dot" style={isActive || isPast ? { background: STATUS_COLOR[s] } : {}} />
-                {s.charAt(0).toUpperCase() + s.slice(1)}
+                {s.replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase())}
               </button>
               {i < STATUS_FLOW.length - 1 && (
                 <div className="pip-connector" style={{ background: isPast && i < idx ? STATUS_COLOR[s] : "var(--color-border)" }} />
@@ -173,14 +191,18 @@ function PipelineSteps({
 // ─── Main Page ────────────────────────────────────────────────────────────────
 
 export default function LeadDetailClient() {
-  const { id } = useParams<{ id: string }>();
+  const { id: templateId } = useParams<{ id: string }>();
+  const pathname = useSyncExternalStore(subscribeLocation, () => window.location.pathname, () => "");
+  const id = leadIdFromPath(pathname) ?? (/^[1-9]\d*$/.test(templateId) ? templateId : null);
   const router = useRouter();
   const { token } = useAuth();
   const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "";
 
   const [lead, setLead] = useState<LeadDetail | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loadedId, setLoadedId] = useState<string | null>(null);
+  const loading = !pathname || (id !== null && loadedId !== id);
   const [notFound, setNotFound] = useState(false);
+  const [loadError, setLoadError] = useState(false);
 
   // Edit state
   const [notes, setNotes] = useState("");
@@ -195,26 +217,36 @@ export default function LeadDetailClient() {
     setTimeout(() => setToast(null), 3000);
   };
 
-  const fetchLead = useCallback(async () => {
+  const fetchLead = useCallback((signal?: AbortSignal) => {
     if (!token || !id) return;
-    setLoading(true);
-    try {
-      const res = await fetch(`${BACKEND}/api/dashboard/leads/${id}`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      if (res.status === 404) { setNotFound(true); return; }
+    return fetch(`${BACKEND}/api/dashboard/leads/${id}`, {
+      signal,
+      headers: { Authorization: `Bearer ${token}` },
+    }).then(async res => {
+      if (signal?.aborted) return;
+      setNotFound(res.status === 404);
+      setLoadError(false);
+      if (res.status === 404) { setLead(null); return; }
+      if (!res.ok) throw new Error("Unable to load lead");
       const json = await res.json();
+      if (signal?.aborted) return;
       const l: LeadDetail = json.data ?? json;
       setLead(l);
       setNotes(l.notes ?? "");
       setPriority(l.priority ?? "normal");
       setFollowUp(l.follow_up_at ? l.follow_up_at.split("T")[0] : "");
-    } finally {
-      setLoading(false);
-    }
+    }).catch(() => {
+      if (!signal?.aborted) setLoadError(true);
+    }).finally(() => {
+      if (!signal?.aborted) setLoadedId(id);
+    });
   }, [token, id, BACKEND]);
 
-  useEffect(() => { fetchLead(); }, [fetchLead]);
+  useEffect(() => {
+    const controller = new AbortController();
+    void fetchLead(controller.signal);
+    return () => controller.abort();
+  }, [fetchLead]);
 
   const saveField = async (field: string, value: unknown) => {
     if (!lead) return;
@@ -240,13 +272,21 @@ export default function LeadDetailClient() {
     if (!lead) return;
     setSavingField("status");
     try {
-      await fetch(`${BACKEND}/api/dashboard/leads/${lead.id}`, {
+      const res = await fetch(`${BACKEND}/api/dashboard/leads/${lead.id}`, {
         method: "PUT",
         headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
         body: JSON.stringify({ status: s }),
       });
+      // Don't report a status change the server rejected.
+      if (!res.ok) {
+        showToast("Couldn't update status — please try again", false);
+        return;
+      }
+
       setLead(prev => prev ? { ...prev, status: s as LeadDetail["status"] } : prev);
       showToast(`Status → ${s}`);
+    } catch {
+      showToast("Couldn't update status — please try again", false);
     } finally {
       setSavingField(null);
     }
@@ -256,10 +296,19 @@ export default function LeadDetailClient() {
     if (!lead || !confirm(`Delete lead from ${lead.name}? This cannot be undone.`)) return;
     setDeleting(true);
     try {
-      await fetch(`${BACKEND}/api/dashboard/leads/${lead.id}`, {
+      const res = await fetch(`${BACKEND}/api/dashboard/leads/${lead.id}`, {
         method: "DELETE", headers: { Authorization: `Bearer ${token}` },
       });
+      // This used to navigate back to the list regardless, so a failed delete
+      // left the operator believing the lead was gone.
+      if (!res.ok) {
+        showToast("Couldn't delete this lead — please try again", false);
+        return;
+      }
+
       router.push("/dashboard/leads");
+    } catch {
+      showToast("Couldn't delete this lead — please try again", false);
     } finally {
       setDeleting(false);
     }
@@ -267,7 +316,7 @@ export default function LeadDetailClient() {
 
   // ── Render ─────────────────────────────────────────────────────────────────
 
-  if (loading) return (
+  if (loading && !(pathname && !id)) return (
     <div className="dash-page ld-loading">
       <div className="ld-skel-header" />
       <div className="ld-skel-body">
@@ -275,6 +324,12 @@ export default function LeadDetailClient() {
       </div>
     </div>
   );
+
+  if (loadError && loadedId === id) return <div className="dash-page"><p>Unable to load this lead. Check your connection or sign in again.</p><button onClick={() => {
+    setLoadedId(null);
+    setLoadError(false);
+    void fetchLead();
+  }}>Retry</button></div>;
 
   if (notFound || !lead) return (
     <div className="dash-page ld-not-found">
@@ -371,6 +426,14 @@ export default function LeadDetailClient() {
                 { label: "Service Interest", value: lead.service_interest ?? "General" },
                 { label: "Budget Range", value: lead.budget_range ?? "Not specified" },
                 { label: "Lead Source", value: SOURCE_LABELS[lead.source_type] ?? lead.source_type },
+                { label: "Website", value: lead.website ?? "—" },
+                { label: "Goal", value: lead.goal ?? "—" },
+                { label: "Channel", value: (lead.channel ?? "unknown").replace(/_/g, " ") },
+                { label: "Campaign", value: [lead.utm_source, lead.utm_medium, lead.utm_campaign].filter(Boolean).join(" / ") || "—" },
+                { label: "First Landing Page", value: lead.first_landing_page ?? "—" },
+                { label: "Converting Page", value: lead.landing_page ?? "—" },
+                { label: "Referrer", value: lead.referrer ?? "—" },
+                { label: "Deal Value (₹)", value: lead.deal_value != null ? Number(lead.deal_value).toLocaleString("en-IN") : "—" },
                 { label: "Source Page", value: lead.source_page ?? "—" },
                 { label: "Created", value: fmtDate(lead.created_at) },
               ].map(({ label, value, href }) => (

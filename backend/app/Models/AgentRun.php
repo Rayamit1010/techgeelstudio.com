@@ -12,7 +12,7 @@ class AgentRun extends Model
         'agent_key', 'name', 'description', 'category',
         'schedule', 'enabled', 'config',
         'last_run_at', 'last_status', 'last_summary',
-        'run_count', 'success_count', 'fail_count',
+        'run_count', 'success_count', 'fail_count', 'fail_streak',
         // Registry fields. Omitting these from $fillable made
         // agents:registry-sync report "Updated 28 agent(s)" while Eloquent
         // silently discarded every one of them.
@@ -43,6 +43,7 @@ class AgentRun extends Model
     {
         return match ($schedule) {
             'every_5min'  => 300,
+            'every_15min' => 900,
             'every_30min' => 1800,
             'hourly'      => 3600,
             'every_6h'    => 21600,

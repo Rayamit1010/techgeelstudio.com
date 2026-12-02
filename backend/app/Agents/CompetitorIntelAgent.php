@@ -2,6 +2,7 @@
 
 namespace App\Agents;
 
+use App\Models\AgentMemory;
 use App\Models\Blog;
 use App\Services\AiProviderService;
 use Illuminate\Support\Facades\Http;
@@ -31,29 +32,64 @@ class CompetitorIntelAgent extends BaseAgent
         );
 
         if (empty($competitorUrls)) {
-            // Use default top digital marketing agency competitors in India
+            // Every URL here was verified to return 200 on 2026-09-11. The
+            // previous defaults had rotted: webchutney.com no longer resolves
+            // at all (the agency was folded into Dentsu) and the iProspect
+            // India blog path 404s. Two of three targets were dead, and
+            // nothing reported it because the fetch failure was swallowed.
             $competitorUrls = [
-                'https://www.webchutney.com/blog',
-                'https://www.iprospect.com/en/in/blog',
                 'https://www.socialbeat.in/blog',
+                'https://www.pagetraffic.in/blog',
+                'https://www.orangemantra.com/blog/',
+                'https://www.techmagnate.com/blog/',
+                'https://www.webhopers.com/blog',
             ];
         }
 
         $maxCompetitors = (int) $this->cfg('max_competitors', 5);
         $reportEmail    = $this->cfg('report_email', config('mail.from.address', 'hello@techgeekstudio.com'));
-        $jinaKey        = $this->cfg('jina_api_key', config('services.jina.key', ''));
+        // Cast, do not trust the default. config('services.jina.key', '')
+        // returns NULL here, not '': Laravel only applies a config default when
+        // the key is ABSENT, and services.jina.key exists with a null value.
+        // That null was passed into a `string $jinaKey` parameter, so every
+        // fetch died with a TypeError before it made a single request — caught
+        // by a bare `catch` and reported as "Jina may be blocked or
+        // rate-limited". The reader was never contacted. This agent had never
+        // succeeded once.
+        $jinaKey        = (string) ($this->cfg('jina_api_key') ?? config('services.jina.key') ?? '');
 
         $competitorUrls = array_slice($competitorUrls, 0, $maxCompetitors);
         $ai             = app(AiProviderService::class);
         $intelligenceData = [];
+        $changed = 0;
 
         foreach ($competitorUrls as $url) {
             try {
                 $content = $this->fetchCompetitorContent($url, $jinaKey);
                 if (!$content) continue;
 
+                // This agent used 60% of all agent-attributed AI tokens,
+                // re-analysing the same five blog index pages every week whether
+                // or not anything on them had changed. Analyse a page only when
+                // its content has; otherwise reuse last week's analysis.
+                $memoryKey   = 'competitor:' . (parse_url($url, PHP_URL_HOST) ?: $url);
+                $fingerprint = self::fingerprint($content);
+                $previous    = AgentMemory::recall('agent', $memoryKey, null, $this->key());
+
+                if (is_array($previous) && ($previous['fingerprint'] ?? null) === $fingerprint && ! empty($previous['analysis'])) {
+                    $intelligenceData[] = ['url' => $url, 'analysis' => $previous['analysis'], 'changed' => false];
+                    continue;
+                }
+
                 $analysis = $this->analyzeCompetitorContent($ai, $url, $content);
-                $intelligenceData[] = ['url' => $url, 'analysis' => $analysis];
+                $intelligenceData[] = ['url' => $url, 'analysis' => $analysis, 'changed' => true];
+                $changed++;
+
+                AgentMemory::remember('agent', $memoryKey, [
+                    'fingerprint' => $fingerprint,
+                    'analysis'    => $analysis,
+                    'analysed_at' => now()->toDateTimeString(),
+                ], null, $this->key(), "Latest analysis of {$url}");
 
                 $this->info('Competitor analyzed', ['url' => $url, 'chars' => strlen($content)]);
 
@@ -62,9 +98,31 @@ class CompetitorIntelAgent extends BaseAgent
             }
         }
 
+        // Nothing moved, so last week's brief still stands: no brief call, no
+        // email saying the same thing again.
+        if ($intelligenceData && $changed === 0) {
+            return AgentResult::success(sprintf(
+                'No competitor changes since the last brief — %d competitor page(s) unchanged, no brief sent',
+                count($intelligenceData),
+            ), ['competitors' => count($intelligenceData), 'changed' => 0]);
+        }
+
         if (empty($intelligenceData)) {
-            $this->warning('No competitor data fetched — Jina reader may be blocked or rate-limited on this host');
-            return AgentResult::skipped('No competitor data available — try adding a JINA_API_KEY to config or check network access');
+            // Say which URLs failed and why. The old message guessed at a cause
+            // ("Jina may be blocked") that was never checked, and that guess
+            // sent readers looking for a missing API key for weeks while the
+            // real fault was a TypeError and two dead competitor URLs.
+            $this->warning(sprintf(
+                'No competitor data from %d URL(s): %s',
+                count($competitorUrls),
+                implode(', ', $competitorUrls),
+            ));
+
+            return AgentResult::skipped(sprintf(
+                'No competitor data — all %d source(s) failed. See the warnings above for the '
+                . 'per-URL reason; check those first before assuming a credential problem.',
+                count($competitorUrls),
+            ));
         }
 
         // Get our own published content for gap comparison
@@ -91,6 +149,24 @@ class CompetitorIntelAgent extends BaseAgent
         } catch (\Throwable $e) {
             return AgentResult::failure('Brief email failed: ' . $e->getMessage());
         }
+    }
+
+    /**
+     * Identity of a page's topics, ignoring what changes on every fetch.
+     *
+     * The set of words, not the text. Two fetches of techmagnate.com and
+     * pagetraffic.in two seconds apart differed in URLs and ordering while
+     * containing exactly the same words, so a hash of the raw text changed on
+     * every run and the reuse never happened. URLs (cache-busters, image
+     * hashes) and digits (dates, "3 min read") are dropped for the same reason.
+     */
+    public static function fingerprint(string $content): string
+    {
+        $text  = (string) preg_replace(['/\(\s*https?:\/\/[^)]*\)/i', '/https?:\/\/\S+/i', '/\d+/'], ' ', mb_strtolower($content));
+        $words = array_unique(preg_split('/[^\p{L}]+/u', $text, -1, PREG_SPLIT_NO_EMPTY) ?: []);
+        sort($words);
+
+        return sha1(implode(' ', $words));
     }
 
     private function fetchCompetitorContent(string $url, string $jinaKey): ?string

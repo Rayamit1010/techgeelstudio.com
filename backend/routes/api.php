@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AuditController;
+use App\Http\Controllers\Api\KpiExportController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\GoogleReviewsController;
 use App\Http\Controllers\Api\ClientAuthController;
@@ -28,6 +29,8 @@ use App\Http\Controllers\Api\AgentController;
 use App\Http\Controllers\Api\WhatsappController;
 use App\Http\Controllers\Api\GoogleOAuthController;
 use App\Http\Controllers\Api\PaymentController;
+use App\Http\Controllers\Api\CreativeStudioController;
+use App\Http\Controllers\Api\MetaAccountController;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
@@ -75,8 +78,13 @@ Route::get('/portfolio/{slug}',   [PortfolioController::class, 'show']);
 // GOOGLE_PLACES_API_KEY + GOOGLE_PLACE_ID are set).
 Route::get('/google-reviews',     [GoogleReviewsController::class, 'index']);
 
+// Aggregated lead KPIs (no personal data) for Looker Studio; 404 until
+// KPI_EXPORT_TOKEN is set.
+Route::get('/reports/kpi.csv',    KpiExportController::class)->middleware('throttle:30,1');
+
 // Contact form lead submission — rate-limited to 10/minute per IP
 Route::post('/leads', [LeadController::class, 'store'])->middleware('throttle:10,1');
+Route::post('/leads/{lead}/details', [LeadController::class, 'details'])->middleware('throttle:10,1');
 
 // Newsletter — public opt-in (throttled) + one-click HMAC-token unsubscribe
 Route::post('/subscribe',   [NewsletterController::class, 'subscribe'])->middleware('throttle:10,1');
@@ -143,6 +151,43 @@ Route::middleware(['auth:sanctum', \App\Http\Middleware\EnsureAdmin::class, \App
     Route::post('/auth/logout', [AuthController::class, 'logout']);
     Route::get('/auth/me',      [AuthController::class, 'me']);
     Route::put('/auth/me',      [AuthController::class, 'updateProfile'])->middleware('throttle:10,1');
+
+    // Read-only, secret-free integration readiness report for the admin
+    // dashboard. Network probes are opt-in because PageSpeed and Google OAuth
+    // calls consume quota and should never run on every dashboard refresh.
+    Route::get('/dashboard/integrations/health', function (\Illuminate\Http\Request $request) {
+        return response()->json(app(\App\Services\IntegrationHealthService::class)
+            ->report($request->boolean('probe')));
+    })->middleware('throttle:30,1');
+
+    // Phase 1 mailbox inventory. Credentials are encrypted at rest and never
+    // returned. Message contents arrive only after a provider adapter is live.
+    Route::prefix('dashboard/mail/accounts')->group(function () {
+        Route::get('/',             [\App\Http\Controllers\Api\MailAccountController::class, 'index']);
+        Route::post('/',            [\App\Http\Controllers\Api\MailAccountController::class, 'store']);
+        Route::post('/test-all',    [\App\Http\Controllers\Api\MailController::class, 'testAll']);
+        Route::get('/{account}',    [\App\Http\Controllers\Api\MailAccountController::class, 'show']);
+        Route::put('/{account}',    [\App\Http\Controllers\Api\MailAccountController::class, 'update']);
+        Route::delete('/{account}', [\App\Http\Controllers\Api\MailAccountController::class, 'destroy']);
+        Route::post('/{account}/test', [\App\Http\Controllers\Api\MailController::class, 'test']);
+        Route::get('/{account}/folders', [\App\Http\Controllers\Api\MailController::class, 'folders']);
+        Route::get('/{account}/messages', [\App\Http\Controllers\Api\MailController::class, 'index']);
+        Route::get('/{account}/messages/{uid}', [\App\Http\Controllers\Api\MailController::class, 'show']);
+        Route::post('/{account}/messages/{uid}/triage', [\App\Http\Controllers\Api\MailController::class, 'triage']);
+        Route::post('/{account}/messages/{uid}/reply-draft', [\App\Http\Controllers\Api\MailController::class, 'replyDraft']);
+        Route::patch('/{account}/messages/{uid}/flags', [\App\Http\Controllers\Api\MailController::class, 'flags']);
+        Route::post('/{account}/messages/{uid}/move', [\App\Http\Controllers\Api\MailController::class, 'move']);
+        Route::delete('/{account}/messages/{uid}', [\App\Http\Controllers\Api\MailController::class, 'destroy']);
+        Route::post('/{account}/send', [\App\Http\Controllers\Api\MailController::class, 'send']);
+        Route::get('/{account}/rules', [\App\Http\Controllers\Api\MailRuleController::class, 'index']);
+        Route::post('/{account}/rules', [\App\Http\Controllers\Api\MailRuleController::class, 'store']);
+        Route::put('/{account}/rules/{rule}', [\App\Http\Controllers\Api\MailRuleController::class, 'update']);
+        Route::delete('/{account}/rules/{rule}', [\App\Http\Controllers\Api\MailRuleController::class, 'destroy']);
+        Route::post('/{account}/rules/{rule}/run', [\App\Http\Controllers\Api\MailRuleController::class, 'run']);
+    });
+    Route::post('/dashboard/mail/reply-drafts/{draft}/learn', [\App\Http\Controllers\Api\MailController::class, 'learnReply']);
+    Route::get('/dashboard/mail/reply-learning', [\App\Http\Controllers\Api\MailController::class, 'learningProfile']);
+    Route::post('/dashboard/mail/reply-learning/reset', [\App\Http\Controllers\Api\MailController::class, 'resetLearning']);
 
     // 2FA management (requires existing Sanctum token)
     Route::get('/auth/2fa/setup',                              [TwoFactorController::class, 'setup']);
@@ -290,6 +335,35 @@ Route::middleware(['auth:sanctum', \App\Http\Middleware\EnsureAdmin::class, \App
         Route::patch('/posts/{post}/engagement',       [\App\Http\Controllers\Api\SocialMediaController::class, 'updateEngagement']);
     });
 
+    Route::prefix('dashboard/creative')->group(function () {
+        Route::get('/campaigns', [CreativeStudioController::class, 'campaigns']);
+        Route::post('/campaigns', [CreativeStudioController::class, 'createCampaign']);
+        Route::get('/projects', [CreativeStudioController::class, 'projects']);
+        Route::post('/projects', [CreativeStudioController::class, 'createProject']);
+        Route::put('/projects/{project}/timeline', [CreativeStudioController::class, 'replaceTimeline']);
+        Route::post('/projects/{project}/quality', [CreativeStudioController::class, 'quality']);
+        Route::post('/projects/{project}/approval', [CreativeStudioController::class, 'approve']);
+        Route::post('/projects/{project}/render', [CreativeStudioController::class, 'queueRender']);
+        Route::post('/renders/{render}/cancel', [CreativeStudioController::class, 'cancelRender']);
+        Route::get('/providers', [CreativeStudioController::class, 'providers']);
+        Route::put('/providers/{provider}', [CreativeStudioController::class, 'updateProvider']);
+        Route::post('/metrics', [CreativeStudioController::class, 'recordMetrics']);
+        Route::get('/analytics', [CreativeStudioController::class, 'analytics']);
+        Route::get('/brands', [CreativeStudioController::class, 'brands']);
+        Route::post('/brands', [CreativeStudioController::class, 'createBrand']);
+        Route::post('/brands/{brand}/activate', [CreativeStudioController::class, 'activateBrand']);
+        Route::get('/assets', [CreativeStudioController::class, 'assets']);
+        Route::post('/assets', [CreativeStudioController::class, 'uploadAsset']);
+        Route::post('/assets/{asset}/approve', [CreativeStudioController::class, 'approveAsset']);
+        Route::post('/assets/{asset}/analyze-reference', [CreativeStudioController::class, 'analyzeReference']);
+        Route::get('/meta-accounts', [MetaAccountController::class, 'index']);
+        Route::get('/meta-accounts/setup-status', [MetaAccountController::class, 'setupStatus']);
+        Route::post('/meta-accounts', [MetaAccountController::class, 'connect']);
+        Route::post('/meta-accounts/import-legacy', [MetaAccountController::class, 'importLegacy']);
+        Route::post('/meta-accounts/{account}/sync', [MetaAccountController::class, 'sync']);
+        Route::delete('/meta-accounts/{account}', [MetaAccountController::class, 'disconnect']);
+    });
+
     // Dashboard — Analytics
     // Dashboard — Testimonials CRUD
     Route::prefix('dashboard/testimonials')->group(function () {
@@ -390,6 +464,18 @@ Route::middleware(['auth:sanctum', \App\Http\Middleware\EnsureAdmin::class, \App
         Route::post('/{key}/run',                             [AgentController::class, 'run']);
         Route::get('/{key}/logs',                             [AgentController::class, 'logs']);
         Route::delete('/{key}/logs',                          [AgentController::class, 'clearLogs']);
+    });
+
+    // Dashboard — Automation control panel (approvals, AI spend, fleet health)
+    Route::prefix('dashboard/automation')->group(function () {
+        Route::get('/',                                [\App\Http\Controllers\Api\AutomationController::class, 'overview']);
+        Route::post('/drafts',                         [\App\Http\Controllers\Api\AutomationController::class, 'createDraft']);
+        Route::patch('/drafts/{draft}',                [\App\Http\Controllers\Api\AutomationController::class, 'updateDraft']);
+        Route::post('/drafts/{draft}/send',            [\App\Http\Controllers\Api\AutomationController::class, 'sendDraft']);
+        Route::post('/drafts/{draft}/discard',         [\App\Http\Controllers\Api\AutomationController::class, 'discardDraft']);
+        Route::delete('/drafts/{draft}',               [\App\Http\Controllers\Api\AutomationController::class, 'deleteDraft']);
+        Route::post('/tasks/{task}/{action}',          [\App\Http\Controllers\Api\AutomationController::class, 'decideTask'])
+            ->whereIn('action', ['approve', 'resolve', 'dismiss']);
     });
 
     // Dashboard — Proposals

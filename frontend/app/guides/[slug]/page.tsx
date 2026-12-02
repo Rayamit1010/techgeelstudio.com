@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import CtaBanner from "@/components/sections/CtaBanner";
 import { getGuide, getAllGuideSlugs, GUIDES, GUIDES_SITE } from "@/lib/guides-data";
-import { jsonLd } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -91,9 +90,9 @@ export default async function GuidePage({ params }: Props) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(articleSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
       <main className="gd-wrap">
         <nav className="gd-crumbs" aria-label="Breadcrumb">
@@ -106,7 +105,7 @@ export default async function GuidePage({ params }: Props) {
           <span className="gd-badge">{g.category} Guide</span>
           <h1>{g.title}</h1>
           <p className="gd-excerpt">{g.excerpt}</p>
-          <p className="gd-meta">{g.readingTime} min read · Updated {new Date(g.updated).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</p>
+          <p className="gd-meta">{g.readingTime} min read · Updated {new Date(g.updated).toLocaleDateString("en-US", { timeZone: "Asia/Kolkata", year: "numeric", month: "long", day: "numeric" })}</p>
         </header>
 
         <div className="gd-layout">

@@ -1,30 +1,6 @@
 "use client";
 import { useEffect, useState, useCallback } from "react";
-import DOMPurify from "isomorphic-dompurify";
 import { useAuth } from "@/contexts/AuthContext";
-
-/**
- * Campaign bodies are rendered as live HTML in two previews below.
- *
- * The author is an authenticated admin, so this is not a path a stranger
- * controls — but "admin-authored" is doing less work here than it looks. The
- * body can be produced by an AI agent, and it is stored, so a value written
- * once renders on every later view of that campaign. Sanitising costs one call
- * and removes the question entirely.
- *
- * Email HTML survives this intact — tables, inline styles, images, links all
- * come through. What goes is <script> and on* handlers, which an email client
- * would refuse to run anyway.
- *
- * WHOLE_DOCUMENT is required, not cosmetic. Campaign bodies are full documents
- * ("<html>...</html>" per the composer's own placeholder), and the default mode
- * parses a fragment and discards <head> — silently taking the <style> block
- * with it. The preview would then show unstyled output for a campaign that is
- * perfectly fine, which is a worse failure than the one being fixed: it makes
- * the author "correct" a working email.
- */
-const cleanEmailHtml = (html: string) =>
-  DOMPurify.sanitize(html || "", { WHOLE_DOCUMENT: true });
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -80,7 +56,7 @@ const STATUS_BG: Record<CampaignStatus, string> = {
 const SEGMENT_LABELS: Record<Segment, string> = {
   all: "All Leads", chatbot: "Chatbot Leads", contact_form: "Contact Form",
   newsletter: "Newsletter Subscribers",
-  qualified: "Qualified Leads", converted: "Converted Clients",
+  qualified: "Qualified Leads", converted: "Won Clients",
 };
 const SEGMENTS: Segment[] = ["all", "chatbot", "contact_form", "newsletter", "qualified", "converted"];
 
@@ -170,7 +146,7 @@ function CampaignModal({
                 required
               />
             ) : (
-              <div className="em-preview-frame" dangerouslySetInnerHTML={{ __html: cleanEmailHtml(body) }} />
+              <div className="em-preview-frame" dangerouslySetInnerHTML={{ __html: body }} />
             )}
           </div>
 
@@ -288,7 +264,7 @@ function CampaignPanel({
         {/* Body preview */}
         <div className="em-detail-section">
           <div className="em-detail-section-title">Email Body</div>
-          <div className="em-body-preview" dangerouslySetInnerHTML={{ __html: cleanEmailHtml(campaign.html_body) }} />
+          <div className="em-body-preview" dangerouslySetInnerHTML={{ __html: campaign.html_body }} />
         </div>
 
         {/* Actions */}
@@ -327,6 +303,8 @@ export default function EmailCampaignsPage() {
   const [showModal, setShowModal] = useState(false);
   const [editing, setEditing] = useState<Campaign | null>(null);
   const [toast, setToast] = useState<{ msg: string; ok: boolean } | null>(null);
+  const [campaignQuery, setCampaignQuery] = useState("");
+  const [campaignStatus, setCampaignStatus] = useState<CampaignStatus | "all">("all");
 
   const authHeaders = { Authorization: `Bearer ${token}`, "Content-Type": "application/json" };
 
@@ -355,6 +333,14 @@ export default function EmailCampaignsPage() {
   }, [token, BACKEND]);
 
   useEffect(() => { fetchAll(); }, [fetchAll]);
+
+  const filteredCampaigns = campaigns.filter(campaign => {
+    const query = campaignQuery.trim().toLowerCase();
+    const matchesQuery = !query || [campaign.name, campaign.subject, SEGMENT_LABELS[campaign.segment]]
+      .some(value => value.toLowerCase().includes(query));
+    const matchesStatus = campaignStatus === "all" || campaign.status === campaignStatus;
+    return matchesQuery && matchesStatus;
+  });
 
   const handleCreate = async (data: Partial<Campaign>) => {
     const res = await fetch(`${BACKEND}/api/dashboard/email`, {
@@ -391,9 +377,14 @@ export default function EmailCampaignsPage() {
 
   const handleDelete = async (campaign: Campaign) => {
     if (!confirm(`Delete "${campaign.name}"? This cannot be undone.`)) return;
-    await fetch(`${BACKEND}/api/dashboard/email/${campaign.id}`, {
+    const res = await fetch(`${BACKEND}/api/dashboard/email/${campaign.id}`, {
       method: "DELETE", headers: authHeaders,
     });
+    if (!res.ok) {
+      showToast("Couldn't delete that campaign", false);
+      fetchAll();
+      return;
+    }
     setSelected(null);
     showToast("Campaign deleted");
     fetchAll();
@@ -432,6 +423,29 @@ export default function EmailCampaignsPage() {
         ))}
       </div>
 
+      <div className="em-toolbar" aria-label="Filter campaigns">
+        <label className="em-search">
+          <span className="em-sr-only">Search campaigns</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input value={campaignQuery} onChange={e => setCampaignQuery(e.target.value)} placeholder="Search campaigns, subjects, or segments" />
+        </label>
+        <label className="em-filter">
+          <span className="em-sr-only">Filter campaign status</span>
+          <select value={campaignStatus} onChange={e => setCampaignStatus(e.target.value as CampaignStatus | "all")}>
+            <option value="all">All statuses</option>
+            {(["draft", "scheduled", "queued", "sending", "sent", "cancelled"] as CampaignStatus[]).map(status => (
+              <option key={status} value={status}>{status[0].toUpperCase() + status.slice(1)}</option>
+            ))}
+          </select>
+        </label>
+        {(campaignQuery || campaignStatus !== "all") && (
+          <>
+            <span className="em-filter-count">Showing {filteredCampaigns.length} of {campaigns.length}</span>
+            <button type="button" className="em-clear-filter" onClick={() => { setCampaignQuery(""); setCampaignStatus("all"); }}>Reset</button>
+          </>
+        )}
+      </div>
+
       <div className="em-layout">
         {/* Campaign List */}
         <div className="em-table-wrap card">
@@ -450,22 +464,31 @@ export default function EmailCampaignsPage() {
                 Array.from({ length: 6 }).map((_, i) => (
                   <tr key={i}>{Array.from({ length: 5 }).map((_, j) => <td key={j}><div className="em-skel" /></td>)}</tr>
                 ))
-              ) : campaigns.length === 0 ? (
+              ) : filteredCampaigns.length === 0 ? (
                 <tr>
                   <td colSpan={5}>
                     <div className="em-empty">
                       <span style={{ fontSize: "2rem", opacity: 0.3 }}>📧</span>
-                      <p>No campaigns yet</p>
-                      <p style={{ fontSize: "0.78rem", opacity: 0.5 }}>Create your first email campaign to get started.</p>
+                      <p>{campaigns.length === 0 ? "No campaigns yet" : "No campaigns match these filters"}</p>
+                      <p style={{ fontSize: "0.78rem", opacity: 0.5 }}>{campaigns.length === 0 ? "Create your first email campaign to get started." : "Try a broader search or reset the status filter."}</p>
+                      {campaigns.length > 0 && <button type="button" className="em-clear-filter" onClick={() => { setCampaignQuery(""); setCampaignStatus("all"); }}>Reset filters</button>}
                     </div>
                   </td>
                 </tr>
               ) : (
-                campaigns.map(c => (
+                filteredCampaigns.map(c => (
                   <tr
                     key={c.id}
                     className={`em-row${selected?.id === c.id ? " em-row-sel" : ""}`}
                     onClick={() => setSelected(prev => prev?.id === c.id ? null : c)}
+                    onKeyDown={e => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setSelected(prev => prev?.id === c.id ? null : c);
+                      }
+                    }}
+                    tabIndex={0}
+                    aria-selected={selected?.id === c.id}
                   >
                     <td>
                       <div className="em-camp-name">{c.name}</div>
@@ -529,6 +552,16 @@ export default function EmailCampaignsPage() {
         .em-stat-val{font-family:var(--font-display);font-size:1.75rem;font-weight:800;line-height:1}
         .em-stat-lbl{font-size:0.68rem;color:var(--color-text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-top:0.15rem}
 
+        .em-toolbar{display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:1rem}
+        .em-search{display:flex;align-items:center;gap:0.55rem;flex:1 1 280px;min-width:220px;color:var(--color-text-muted);background:var(--color-bg-card);border:1px solid var(--color-border);border-radius:9px;padding:0.55rem 0.75rem}
+        .em-search input{border:0;outline:0;background:transparent;color:var(--color-text-primary);width:100%;font-size:0.8rem}
+        .em-search:focus-within{border-color:rgba(37,99,235,0.55);box-shadow:0 0 0 3px rgba(37,99,235,0.08)}
+        .em-filter select{appearance:auto;border:1px solid var(--color-border);border-radius:9px;background:var(--color-bg-card);color:var(--color-text-secondary);padding:0.58rem 0.7rem;font-size:0.78rem}
+        .em-filter-count{color:var(--color-text-muted);font-size:0.72rem}
+        .em-clear-filter{border:0;background:transparent;color:#2563EB;cursor:pointer;font-size:0.75rem;font-weight:700;padding:0.25rem 0.35rem}
+        .em-clear-filter:hover{text-decoration:underline}
+        .em-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
         .em-layout{display:flex;gap:1.5rem;align-items:flex-start}
         .em-table-wrap{flex:1;min-width:0;overflow-x:auto;padding:0}
         .em-table{width:100%;border-collapse:collapse;font-size:0.875rem}
@@ -536,6 +569,7 @@ export default function EmailCampaignsPage() {
         .em-table td{padding:0.8rem 1rem;border-bottom:1px solid var(--color-border);vertical-align:middle}
         .em-table tr:last-child td{border-bottom:none}
         .em-row{cursor:pointer;transition:background 0.15s}
+        .em-row:focus-visible{outline:3px solid rgba(37,99,235,0.35);outline-offset:-3px}
         .em-row:hover td{background:rgba(15, 23, 42, 0.02)}
         .em-row-sel td{background:rgba(67,56,202,0.06)!important}
         .em-camp-name{font-weight:600;color:var(--color-text-primary);font-size:0.88rem}

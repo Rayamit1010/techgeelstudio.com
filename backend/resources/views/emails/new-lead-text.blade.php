@@ -15,6 +15,8 @@ Message:
 {{ $lead->message ?: 'No message provided.' }}
 
 Source: {{ $lead->source_page ?: 'Direct visit' }}
+Channel: {{ $lead->channel ?: 'unknown' }}{{ $lead->utm_campaign ? ' / campaign ' . $lead->utm_campaign : '' }}
+First landing page: {{ $lead->first_landing_page ?: 'unknown' }}
 Received: {{ now()->setTimezone('Asia/Kolkata')->format('d M Y, h:i A') }} IST
 
 --

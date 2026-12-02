@@ -31,7 +31,7 @@ export default function TestimonialsSection() {
         <div className="tst-header">
           <span className="section-label">Client Proof</span>
           <h2>
-            Proof Over <span className="gradient-text-mint">Promises</span>
+            What clients <span className="gradient-text-mint">say</span>
           </h2>
           <p className="tst-subtitle">
             We&apos;d rather show you real work than post invented five-star quotes. Here&apos;s how we

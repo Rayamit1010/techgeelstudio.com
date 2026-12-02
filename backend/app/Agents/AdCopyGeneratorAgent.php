@@ -36,24 +36,21 @@ class AdCopyGeneratorAgent extends BaseAgent
         $googleVariants    = (int) $this->cfg('google_variants', 5);
         $metaVariants      = (int) $this->cfg('meta_variants', 3);
 
+        // No availability ping first: it spent an AI call on every run to learn
+        // what the real call reports anyway, and provider outages are already
+        // handled by AiProviderService's failover and circuit breaker.
         $ai = app(AiProviderService::class);
-
-        // Bail early if AI provider is unavailable (quota exceeded, missing key, etc.)
-        if (!$ai->isAvailable()) {
-            $this->warning('AI provider unavailable — skipping ad copy generation');
-            return AgentResult::skipped(
-                'AI provider offline — add billing to OpenAI or set AI_PROVIDER=groq with a free Groq key'
-            );
-        }
 
         // Scrape landing page for messaging context
         $pageContent = $this->fetchPageContent($landingPageUrl);
+        $googleFailure = $metaFailure = null;
 
         // Generate Google Ads copy
         try {
             $googleCopy = $this->generateGoogleAdsCopy($ai, $pageContent, $campaignObjective, $targetIndustry, $googleVariants);
         } catch (\Throwable $e) {
             $this->warning('Google Ads copy generation failed: ' . $e->getMessage());
+            $googleFailure = $e->getMessage();
             $googleCopy = [];
         }
 
@@ -62,11 +59,23 @@ class AdCopyGeneratorAgent extends BaseAgent
             $metaCopy = $this->generateMetaAdsCopy($ai, $pageContent, $campaignObjective, $targetIndustry, $metaVariants);
         } catch (\Throwable $e) {
             $this->warning('Meta Ads copy generation failed: ' . $e->getMessage());
+            $metaFailure = $e->getMessage();
             $metaCopy = [];
         }
 
+        // A failure, not a skip. Reported as "Skipped" it counted as a successful
+        // run, so the first run on 2026-09-14 - three good AI replies, zero
+        // parsed variants - showed as healthy in the control panel.
         if (empty($googleCopy) && empty($metaCopy)) {
-            return AgentResult::skipped('AI failed to generate any copy — check provider logs');
+            $providerFailure = collect([$googleFailure ?? null, $metaFailure ?? null])
+                ->filter()
+                ->first(fn ($message) => $this->isAiProviderUnavailable($message));
+
+            if ($providerFailure) {
+                return AgentResult::skipped('AI provider unavailable — copy generation will retry automatically');
+            }
+
+            return AgentResult::failure('No usable ad copy: the AI replies could not be parsed into variants');
         }
 
         // Generate ad copy report
@@ -102,7 +111,7 @@ class AdCopyGeneratorAgent extends BaseAgent
                 return substr($response->body(), 0, 3000);
             }
         } catch (\Throwable) {}
-        return "TechGeekStudio — AI-powered digital marketing agency. Services: SEO, PPC, Social Media, Web Design, AI Automation. 500+ clients. India.";
+        return "TechGeekStudio — AI-powered digital marketing agency based in Delhi, India. Services: SEO, PPC, Social Media, Web Design, AI Automation. 20+ projects across 16 cities.";
     }
 
     private function generateGoogleAdsCopy(AiProviderService $ai, string $pageContent, string $objective, string $industry, int $variants): array
@@ -131,6 +140,11 @@ D2: [description]
 QUALITY: [score]/10 — [reason]
 
 Generate all {$variants} variants. Use urgency, specificity, and strong CTAs.
+
+Honesty rules (these override persuasion):
+- Use ONLY facts present in the landing page context above.
+- Never invent awards, years in business, client counts, ratings, rankings, percentages or results.
+- The agency is based in Delhi. Do not claim any other location.
 PROMPT;
 
         $raw = $ai->generate($prompt, 'You are a Google Ads copywriting expert with 10+ years experience.', 1500);
@@ -161,7 +175,12 @@ BODY: [text]
 CTA: [text]
 HEADLINE: [text]
 
-Generate all {$variants} variants with different angles (social proof, urgency, FOMO, curiosity).
+Generate all {$variants} variants with different angles (urgency, curiosity, a specific service benefit).
+
+Honesty rules (these override persuasion):
+- Use ONLY facts present in the landing page context above.
+- Never invent awards, years in business, client counts, ratings, rankings, percentages or results.
+- The agency is based in Delhi. Do not claim any other location.
 PROMPT;
 
         $raw = $ai->generate($prompt, 'You are a Meta Ads copywriting expert specializing in high-converting direct response ads.', 1200);
@@ -170,10 +189,13 @@ PROMPT;
 
     private function parseGoogleAdVariants(string $raw, int $count): array
     {
+        $raw = self::plain($raw);
+        if ($structured = $this->structuredVariants($raw, 'google', $count)) {
+            return $structured;
+        }
         $variants = [];
-        for ($i = 1; $i <= $count; $i++) {
-            preg_match("/VARIANT {$i}:(.*?)(?=VARIANT " . ($i + 1) . ":|$)/s", $raw, $match);
-            $block = $match[1] ?? '';
+        $blocks = $this->variantBlocks($raw, $count);
+        foreach ($blocks as $block) {
             $variants[] = [
                 'h1'      => $this->extractLine($block, 'H1'),
                 'h2'      => $this->extractLine($block, 'H2'),
@@ -188,10 +210,13 @@ PROMPT;
 
     private function parseMetaAdVariants(string $raw, int $count): array
     {
+        $raw = self::plain($raw);
+        if ($structured = $this->structuredVariants($raw, 'meta', $count)) {
+            return $structured;
+        }
         $variants = [];
-        for ($i = 1; $i <= $count; $i++) {
-            preg_match("/VARIANT {$i}:(.*?)(?=VARIANT " . ($i + 1) . ":|$)/s", $raw, $match);
-            $block = $match[1] ?? '';
+        $blocks = $this->variantBlocks($raw, $count);
+        foreach ($blocks as $block) {
             $variants[] = [
                 'hook'     => $this->extractLine($block, 'HOOK'),
                 'body'     => $this->extractLine($block, 'BODY'),
@@ -202,10 +227,110 @@ PROMPT;
         return array_filter($variants, fn($v) => !empty($v['hook']));
     }
 
+    /**
+     * Groq's structured replies are often JSON despite the text format prompt.
+     * Accept both a top-level list and {"variants": [...]} so valid copy is
+     * not discarded simply because the model chose a safer response format.
+     */
+    private function structuredVariants(string $raw, string $type, int $count): array
+    {
+        $candidate = trim(preg_replace('/^```(?:json)?\s*|\s*```$/i', '', $raw));
+        $decoded = json_decode($candidate, true);
+
+        if (!is_array($decoded)) {
+            $start = min(array_filter([
+                strpos($candidate, '['),
+                strpos($candidate, '{'),
+            ], static fn ($value) => $value !== false) ?: [0]);
+            $json = substr($candidate, $start);
+            $decoded = json_decode($json, true);
+        }
+
+        if (isset($decoded['variants']) && is_array($decoded['variants'])) {
+            $decoded = $decoded['variants'];
+        }
+        if (!is_array($decoded) || !array_is_list($decoded)) {
+            return [];
+        }
+
+        $variants = [];
+        foreach (array_slice($decoded, 0, $count) as $item) {
+            if (!is_array($item)) {
+                continue;
+            }
+            if ($type === 'google') {
+                $headlines = array_values(array_filter((array) ($item['headlines'] ?? []), 'is_scalar'));
+                $descriptions = array_values(array_filter((array) ($item['descriptions'] ?? []), 'is_scalar'));
+                $variant = [
+                    'h1' => (string) ($item['h1'] ?? $item['headline1'] ?? $headlines[0] ?? ''),
+                    'h2' => (string) ($item['h2'] ?? $item['headline2'] ?? $headlines[1] ?? ''),
+                    'h3' => (string) ($item['h3'] ?? $item['headline3'] ?? $headlines[2] ?? ''),
+                    'd1' => (string) ($item['d1'] ?? $item['description1'] ?? $descriptions[0] ?? ''),
+                    'd2' => (string) ($item['d2'] ?? $item['description2'] ?? $descriptions[1] ?? ''),
+                    'quality' => (string) ($item['quality'] ?? $item['quality_score'] ?? $item['score'] ?? ''),
+                ];
+                if ($variant['h1'] !== '') {
+                    $variants[] = $variant;
+                }
+            } else {
+                $variant = [
+                    'hook' => (string) ($item['hook'] ?? $item['opening'] ?? ''),
+                    'body' => (string) ($item['body'] ?? $item['copy'] ?? ''),
+                    'cta' => (string) ($item['cta'] ?? $item['call_to_action'] ?? ''),
+                    'headline' => (string) ($item['headline'] ?? $item['title'] ?? ''),
+                ];
+                if ($variant['hook'] !== '') {
+                    $variants[] = $variant;
+                }
+            }
+        }
+
+        return $variants;
+    }
+
+    /**
+     * Split the common model formats: VARIANT 1, Variant #1, and numbered
+     * markdown headings. The old parser required the exact uppercase label,
+     * so otherwise-valid replies produced zero variants and a false failure.
+     */
+    private function variantBlocks(string $raw, int $count): array
+    {
+        $matches = [];
+        preg_match_all('/(?:^|\n)\s*(?:#+\s*)?(?:\*\*)?\s*(?:variant\s*#?\s*|(?:\d+)\s*[.)]\s*variant\s*)(\d+)(?:\s*\*\*)?\s*:?(.*?)(?=(?:\n\s*(?:#+\s*)?(?:\*\*)?\s*(?:variant\s*#?\s*|(?:\d+)\s*[.)]\s*variant\s*)\d+)|$)/is', $raw, $matches, PREG_SET_ORDER);
+
+        $blocks = [];
+        foreach ($matches as $match) {
+            $index = (int) ($match[1] ?? 0);
+            if ($index >= 1 && $index <= $count) {
+                $blocks[$index] = trim($match[2] ?? '');
+            }
+        }
+
+        // Preserve requested order and tolerate a model that omitted a number.
+        return array_values($blocks);
+    }
+
     private function extractLine(string $block, string $key): string
     {
-        preg_match("/{$key}:\s*(.+)/", $block, $m);
+        preg_match("/^\s*[-*]?\s*{$key}\s*:\s*(.+)$/mi", $block, $m);
         return trim($m[1] ?? '');
+    }
+
+    /**
+     * Strip the markdown the model adds despite the format instructions.
+     *
+     * gpt-oss answers "**VARIANT 1:**" and "**H1:** headline"; the labels then
+     * came through as "** headline", or not at all.
+     */
+    public static function plain(string $raw): string
+    {
+        return (string) preg_replace(['/\*\*|__/', '/^\s*#{1,6}\s*/m'], '', $raw);
+    }
+
+    /** Parse a model reply into Google Ads variants. Public for tests. */
+    public function parseGoogleForTest(string $raw, int $count): array
+    {
+        return array_values($this->parseGoogleAdVariants($raw, $count));
     }
 
     private function buildCopyReport(array $googleCopy, array $metaCopy, string $url, string $objective): string

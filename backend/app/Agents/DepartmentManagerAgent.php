@@ -2,7 +2,6 @@
 
 namespace App\Agents;
 
-use App\Models\AgentLog;
 use App\Models\AgentRun;
 use App\Models\AgentTask;
 use App\Services\EventBus;
@@ -114,28 +113,23 @@ abstract class DepartmentManagerAgent extends BaseAgent
     /**
      * Agents whose recent runs are consistently failing.
      *
-     * Reads the last few log lines rather than only last_status, because a
-     * single successful run between failures resets the visible status while
-     * the underlying fault continues.
+     * Uses the run-level fail_streak counter. This used to read the last few
+     * error-level log rows, which conflated two different things: an agent
+     * whose RUN failed, and an agent that logs its FINDINGS at error level.
+     * security_audit reported 296 "errors" in two weeks while every run
+     * succeeded, and a failing run was invisible whenever it also wrote an
+     * info row first.
      */
     protected function failingAgents(array $team): array
     {
         $out = [];
 
         foreach ($team as $agent) {
-            $recent = AgentLog::where('agent_key', $agent->agent_key)
-                ->whereIn('level', ['error', 'success', 'info'])
-                ->latest('id')->limit(self::FAILURE_STREAK)->get();
-
-            if ($recent->count() < self::FAILURE_STREAK) {
-                continue;
-            }
-
-            if ($recent->every(fn ($l) => $l->level === 'error')) {
+            if ((int) $agent->fail_streak >= self::FAILURE_STREAK) {
                 $out[] = [
                     'agent'      => $agent->agent_key,
-                    'streak'     => $recent->count(),
-                    'last_error' => (string) $recent->first()->message,
+                    'streak'     => (int) $agent->fail_streak,
+                    'last_error' => (string) $agent->last_summary,
                 ];
             }
         }

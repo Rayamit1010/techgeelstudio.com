@@ -1,0 +1,298 @@
+{
+  "_comment": "Which service a blog post belongs to, by words in its title or target keyword. First matching rule wins, so specific services come before broad ones. Used at build time (scripts/generate-topic-reads.mjs) and by blog posts (lib/topics.ts).",
+  "rules": [
+    {
+      "service": "website-maintenance",
+      "label": "Website care",
+      "terms": [
+        "website maintenance",
+        "wordpress maintenance",
+        "woocommerce maintenance",
+        "next.js maintenance",
+        "website care"
+      ]
+    },
+    {
+      "service": "conversion-tracking",
+      "label": "Measurement",
+      "terms": [
+        "conversion tracking",
+        "ga4 setup",
+        "google tag manager",
+        "enhanced conversions",
+        "conversions api",
+        "revenue per marketing channel"
+      ]
+    },
+    {
+      "service": "marketing-automation",
+      "label": "Marketing automation",
+      "terms": [
+        "marketing automation",
+        "email automation",
+        "drip",
+        "lead nurturing",
+        "nurture sequence",
+        "lead scoring",
+        "automate lead",
+        "follow-up automation",
+        "crm automation"
+      ]
+    },
+    {
+      "service": "whatsapp-marketing",
+      "label": "WhatsApp",
+      "terms": [
+        "whatsapp"
+      ]
+    },
+    {
+      "service": "email-marketing",
+      "label": "Email marketing",
+      "terms": [
+        "email marketing",
+        "email campaign",
+        "newsletter",
+        "open rate"
+      ]
+    },
+    {
+      "service": "crm",
+      "label": "CRM",
+      "terms": [
+        "crm"
+      ]
+    },
+    {
+      "service": "ecommerce-seo",
+      "label": "Ecommerce SEO",
+      "terms": [
+        "ecommerce seo",
+        "e-commerce seo",
+        "shopify seo",
+        "woocommerce seo",
+        "product page seo",
+        "category page seo",
+        "store seo"
+      ]
+    },
+    {
+      "service": "google-shopping",
+      "label": "Shopping & Performance Max",
+      "terms": [
+        "google shopping",
+        "performance max",
+        "merchant center",
+        "product feed",
+        "google ads for ecommerce"
+      ]
+    },
+    {
+      "service": "shopify",
+      "label": "Ecommerce",
+      "terms": [
+        "shopify",
+        "ecommerce",
+        "e-commerce",
+        "woocommerce",
+        "online store"
+      ]
+    },
+    {
+      "service": "app-development",
+      "label": "App development",
+      "terms": [
+        "app development",
+        "mobile app",
+        "android app",
+        "ios app",
+        "flutter",
+        "react native",
+        "app developer",
+        "app developers",
+        "app agency"
+      ]
+    },
+    {
+      "service": "conversion-rate-optimization",
+      "label": "Conversion optimisation",
+      "terms": [
+        "conversion rate",
+        " cro ",
+        "a/b test",
+        "ab test",
+        "landing page optimi",
+        "no enquiries",
+        "no leads from website",
+        "bounce rate",
+        "form abandonment"
+      ]
+    },
+    {
+      "service": "lead-generation",
+      "label": "Lead generation",
+      "terms": [
+        "lead generation",
+        "lead gen",
+        "generate leads",
+        "more leads",
+        "qualified leads",
+        "lead magnet",
+        "lead follow",
+        "speed to lead"
+      ]
+    },
+    {
+      "service": "local-seo",
+      "label": "Local SEO",
+      "terms": [
+        "local seo",
+        "google business profile",
+        "google my business",
+        "gmb",
+        "near me",
+        "map pack",
+        "local search"
+      ]
+    },
+    {
+      "service": "google-ads",
+      "label": "Google Ads",
+      "terms": [
+        "google ads",
+        "ppc",
+        "pay per click",
+        "search ads",
+        "performance max",
+        "adwords",
+        "cost per click",
+        "ad budget",
+        "paid search",
+        "performance marketing"
+      ]
+    },
+    {
+      "service": "social-media",
+      "label": "Social media",
+      "terms": [
+        "social media",
+        "instagram",
+        "facebook",
+        "linkedin",
+        "reels",
+        "youtube",
+        "influencer",
+        "meta ads"
+      ]
+    },
+    {
+      "service": "ai-automation",
+      "label": "AI & automation",
+      "terms": [
+        "ai agent",
+        "ai automation",
+        "automation",
+        "chatbot",
+        "chatgpt",
+        "gemini",
+        "llm",
+        "generative engine",
+        "ai seo",
+        "artificial intelligence",
+        " ai ",
+        "n8n"
+      ]
+    },
+    {
+      "service": "wordpress-development",
+      "label": "WordPress",
+      "terms": [
+        "wordpress",
+        "woocommerce development",
+        "elementor",
+        "gutenberg",
+        "wp plugin"
+      ]
+    },
+    {
+      "service": "web-development",
+      "label": "Web development",
+      "terms": [
+        "website development",
+        "web development",
+        "web developer",
+        "web app",
+        "next.js",
+        "nextjs",
+        "laravel",
+        "website migration",
+        "website cost"
+      ]
+    },
+    {
+      "service": "technical-seo",
+      "label": "Technical SEO",
+      "terms": [
+        "technical seo",
+        "core web vitals",
+        "page speed",
+        "site speed",
+        "crawl",
+        "indexing",
+        "site audit",
+        "schema markup",
+        "structured data",
+        "sitemap",
+        "robots.txt",
+        "site migration"
+      ]
+    },
+    {
+      "service": "web-design",
+      "label": "Websites",
+      "terms": [
+        "website",
+        "web design",
+        "landing page",
+        "cms",
+        "ui/ux",
+        "ux design"
+      ]
+    },
+    {
+      "service": "graphic-design",
+      "label": "Design",
+      "terms": [
+        "graphic design",
+        "logo design",
+        "branding"
+      ]
+    },
+    {
+      "service": "content-marketing",
+      "label": "Content marketing",
+      "terms": [
+        "content marketing",
+        "content strategy",
+        "copywriting",
+        "blog writing"
+      ]
+    },
+    {
+      "service": "seo",
+      "label": "SEO",
+      "terms": [
+        "seo",
+        "search engine",
+        "ranking",
+        "rank",
+        "search console",
+        "backlink",
+        "keyword",
+        "google update",
+        "spam update",
+        "serp"
+      ]
+    }
+  ]
+}

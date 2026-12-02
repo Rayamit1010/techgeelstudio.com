@@ -41,6 +41,7 @@ class TaskController extends Controller
     public function store(Request $request): JsonResponse
     {
         $data = $request->validate([
+            'client_id'   => 'nullable|exists:clients,id',
             'title'       => 'required|string|max:500',
             'description' => 'nullable|string',
             'status'      => 'nullable|in:todo,in_progress,review,done',

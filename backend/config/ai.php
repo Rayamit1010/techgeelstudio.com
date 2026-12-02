@@ -55,6 +55,73 @@ return [
         // Warn by email once the window passes this fraction of its ceiling,
         // so the first signal is a warning rather than agents failing.
         'warn_at' => 0.8,
+
+        // Per-agent daily ceilings, so one looping agent cannot spend the
+        // fleet's allowance. Override per agent with agent_runs.cost_limit_usd
+        // or an "ai_daily_calls" key in its config. 0 disables.
+        'per_agent_daily_calls' => (int) env('AI_BUDGET_AGENT_DAILY_CALLS', 200),
+        'per_agent_daily_usd'   => (float) env('AI_BUDGET_AGENT_DAILY_USD', 0.50),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Groq per-minute token bucket
+    |--------------------------------------------------------------------------
+    |
+    | Free tier is 8,000 tokens per minute per model. Raise if the plan changes.
+    |
+    */
+    'groq_tpm' => (int) env('GROQ_TPM', 8000),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Model tier per caller
+    |--------------------------------------------------------------------------
+    |
+    | "small" uses the cheaper model (GROQ_SMALL_MODEL), which also has its own
+    | rate-limit bucket, leaving the large model's bucket to the work that needs
+    | it. The rule: small for internal reports, classification and short
+    | machine-checked fields (alt text, meta titles); standard for prose a
+    | person reads - articles, emails, social posts, the chatbot.
+    |
+    | Keys are agent keys, or the snake_case class name for non-agent callers.
+    |
+    */
+    'tiers' => [
+        'image_seo'          => 'small',
+        'on_page_seo_fix'    => 'small',
+        'blog_quality'       => 'small',
+        'support_classifier' => 'small',
+        'anomaly_detector'   => 'small',
+        'invoice_intel'      => 'small',
+        'weekly_analytics'   => 'small',
+        'seo_content_gap'    => 'small',
+        'client_report'      => 'small',
+        'audit_controller'   => 'small',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Reply cache, in seconds, per caller
+    |--------------------------------------------------------------------------
+    |
+    | An identical prompt returns the stored reply instead of a new call. Only
+    | for callers whose prompts genuinely repeat and where the same answer is
+    | the right answer - never for writing that should vary (social posts,
+    | emails, articles), and not for one-shot fixers, whose prompts rarely
+    | repeat and whose rejected output would stick.
+    |
+    */
+    'cache_ttl' => [
+        'invoice_intel'      => 86400,
+        'weekly_analytics'   => 86400,
+        'seo_content_gap'    => 86400,
+        'anomaly_detector'   => 6 * 3600,
+        'competitor_intel'   => 6 * 86400,
+        'knowledge_base'     => 7 * 86400,
+        'lead_qualifier'     => 7 * 86400,
+        'support_classifier' => 7 * 86400,
+        'audit_controller'   => 86400,
     ],
 
     /*

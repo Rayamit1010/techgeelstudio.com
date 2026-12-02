@@ -6,13 +6,17 @@ use App\Models\AgentTask;
 use Illuminate\Support\Facades\Http;
 
 /**
- * Security department — read-only posture checks.
+ * Security department — posture checks, with exactly one repair.
  *
- * Deliberately inspects and reports. It never edits a file, never changes a
- * permission and never touches configuration, because an agent that can
- * silently alter production security settings is a larger risk than the
- * misconfigurations it finds. Section 24 of the brief is explicit that an
- * agent gets only the access its job needs, and this job needs to look.
+ * It never edits a file's contents, never loosens anything and never touches
+ * configuration, because an agent that can alter production security settings
+ * is a larger risk than the misconfigurations it finds.
+ *
+ * The one exception is tightening a secret file to mode 0600 when granted
+ * 'fs.tighten_secret_modes'. That change can only reduce access, it cannot
+ * break the app (PHP runs as the file's owner), and the alternative was a
+ * human being asked the same question every six hours: a world-readable .env
+ * backup produced 296 critical findings in two weeks before anyone ran chmod.
  *
  * Every check here was written because it caught something real on
  * 2026-08-23: three .env backups containing ten secret lines between them were
@@ -110,18 +114,38 @@ class SecurityAuditAgent extends BaseAgent
                 $mode = fileperms($path) & 0777;
 
                 if ($mode & 0077) {
+                    $fixed = $this->can('fs.tighten_secret_modes') && self::tightenToOwnerOnly($path);
+
+                    // A verified fix is still reported - someone created a
+                    // readable secret file, and that habit is worth knowing
+                    // about - but it no longer pages anyone.
                     $findings[] = [
-                        'check'    => 'secret_file_permissions',
-                        'severity' => 'critical',
-                        'title'    => 'Secret file is readable by others',
-                        'detail'   => sprintf('%s is mode %04o, expected 0600', $name, $mode),
-                        'fix'      => "chmod 600 {$name}",
+                        'check'      => 'secret_file_permissions',
+                        'severity'   => $fixed ? 'warning' : 'critical',
+                        'title'      => $fixed ? 'Secret file was readable by others — locked down' : 'Secret file is readable by others',
+                        'detail'     => $fixed
+                            ? sprintf('%s was mode %04o; now 0600 (verified)', $name, $mode)
+                            : sprintf('%s is mode %04o, expected 0600', $name, $mode),
+                        'fix'        => $fixed ? 'none needed' : "chmod 600 {$name}",
+                        'auto_fixed' => $fixed,
                     ];
                 }
             }
         }
 
         return $findings;
+    }
+
+    /** chmod 0600, then re-read the mode: a fix is only claimed once verified. */
+    public static function tightenToOwnerOnly(string $path): bool
+    {
+        if (! @chmod($path, 0600)) {
+            return false;
+        }
+
+        clearstatcache(true, $path);
+
+        return (fileperms($path) & 0077) === 0;
     }
 
     /** A secret file answering anything but 403/404 over HTTP is an emergency. */
