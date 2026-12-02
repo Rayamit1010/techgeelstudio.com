@@ -1,0 +1,14 @@
+{
+  "name": "tgs-marketing-agent-preview",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "repomix": "1.19.0"
+  },
+  "overrides": {
+    "tar": "8.1.0"
+  }
+}
