@@ -255,3 +255,177 @@ body:has(#main-content > div > :is(#hero,.pf-hero,.contact-hero)) .navbar__mobil
   color: #20523e !important;
   border-color: #92ad9e !important;
 }
+
+/* Atlas visual direction. The existing route structure, order, and copy stay put. */
+#main-content > div:has(> :is(#hero,.pf-hero,.contact-hero,.atlas-services-hero)),
+#main-content > div:has(.pricing-hero) {
+  --studio-ink:#182e25;
+  --studio-forest:#204636;
+  --studio-muted:#43584c;
+  --studio-line:#cdd6c7;
+  --studio-paper:#f6f3e9;
+  --studio-wash:#e8eddf;
+  --color-bg:var(--studio-paper);
+  --color-bg-dark:var(--studio-paper);
+  --color-text-primary:var(--studio-ink);
+  --color-text-secondary:var(--studio-muted);
+  --color-text-accent:var(--studio-forest);
+  --color-primary:var(--studio-forest);
+  --color-mint:var(--studio-forest);
+  --color-border:var(--studio-line);
+}
+#main-content > div:has(> #hero) .trusted-by-v2 { background:#f0f0e4; }
+#main-content > div:has(> #hero) .tb-track:focus-visible { outline:3px solid #986428; outline-offset:3px; }
+#main-content > div:has(> #hero) .sg-section { background:#f9f7ef !important; }
+#main-content > div:has(> #hero) .sg-section .section-center-header { text-align:left; margin:0; min-width:0; }
+#main-content > div:has(> #hero) .sg-section .section-subtitle { margin: .9rem 0 0; }
+#main-content > div:has(> #hero) .sg-grid {
+  background: #aab9a9;
+  border:1px solid #aab9a9;
+  border-radius: 4px;
+  overflow: clip;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap:1px;
+}
+#main-content > div:has(> #hero) .sg-section .sg-wrap { perspective:none; border-radius:0; min-width:0; }
+#main-content > div:has(> #hero) .sg-section .sg-card {
+  background:#fafbf3;
+  height:100%;
+  border:0;
+  border-radius:0;
+  min-height:220px;
+  padding:clamp(16px,2.3vw,32px);
+  box-shadow:none;
+  transform:none !important;
+}
+#main-content > div:has(> #hero) .sg-section .sg-card:focus-visible { outline-offset:-4px; }
+#main-content > div:has(> #hero) .sg-section .sg-card:hover { background:#eaf0db; }
+#main-content > div:has(> #hero) .sg-section .sg-wrap:nth-child(4n+2) .sg-card,
+#main-content > div:has(> #hero) .sg-section .sg-wrap:nth-child(4n+3) .sg-card { background:#eef0e4; }
+#main-content > div:has(> #hero) .sg-section .sg-wrap:nth-child(4n+2) .sg-card:hover,
+#main-content > div:has(> #hero) .sg-section .sg-wrap:nth-child(4n+3) .sg-card:hover { background:#eaf0db; }
+#main-content > div:has(> #hero) .sg-card-top::after { display:none; }
+#main-content > div:has(> #hero) .sg-icon {
+  background:#ddecbd !important; color:#30533e !important;
+  border-radius:50%;
+  border:1px solid #c6d9a5;
+  height:48px; width:48px;
+}
+#main-content > div:has(> #hero) :is(.sg-card-num,.sg-cta) { color:#335c46 !important; }
+#main-content > div:has(> #hero) .sg-card-num { opacity:1; }
+#main-content > div:has(> #hero) .sg-arrow { opacity:1; color:#476752; }
+#main-content > div:has(> #hero) .sg-title { font-size:clamp(18px,2.1vw,25px); line-height:1.18; letter-spacing:-.035em; }
+#main-content > div:has(> #hero) .sg-desc { line-height:1.55; }
+#main-content > div:has(> #hero) .sg-cta { margin-top:auto; }
+#main-content > div:has(> #hero) .sg-card-border-top { display:none; }
+
+#main-content > div > div > .atlas-work { background:#20392e !important; }
+#main-content > div .atlas-work .section-label,
+#main-content > div .atlas-work .portfolio-header p { color:#d9ead4 !important; }
+#main-content > div .atlas-work .portfolio-header h2 { color:#fff; }
+#main-content > div .atlas-work .portfolio-header .gradient-text-pink { color:#dceb9d; }
+#main-content > div .atlas-work .portfolio-header .btn { border-color:#acc5af; color:#f3f6ee; }
+#main-content > div .atlas-work .portfolio-header .btn:hover { background:#314a3e; }
+#main-content > div .atlas-work .portfolio-grid { align-items:stretch; gap:clamp(13px,2.25vw,30px); }
+#main-content > div .atlas-work .case-study-card {
+  background:#f8f6e9;
+  height:100%;
+  padding:0 21px 22px;
+  gap:11px;
+  border:1px solid #93ac98;
+  border-radius:5px;
+}
+#main-content > div .atlas-work .case-study-bg { opacity:0; }
+#main-content .atlas-work-cover {
+  position:relative;
+  margin:0 -21px 4px;
+  aspect-ratio: 16 / 10;
+  background:#d3dfce;
+  border-bottom:1px solid #a6b69e;
+  overflow:hidden;
+}
+#main-content .atlas-work-cover img { width:100%; height:100%; object-fit:cover; object-position:top center; display:block; transition:transform .24s ease; }
+#main-content .case-study-card:hover .atlas-work-cover img { transform:scale(1.025); }
+#main-content > div .atlas-work .case-tag { background:#e6ebd6 !important; color:#304f3e !important; }
+#main-content > div .atlas-work .case-title { font-size:clamp(20px,2.3vw,28px); letter-spacing:-.04em; }
+#main-content > div .atlas-work .case-study-top { flex-wrap:wrap; gap:6px; }
+#main-content > div .atlas-work .case-proof { border-color:#c8d1be; background:transparent; padding:12px 0 0; }
+#main-content > div .atlas-work :is(.case-cta,.case-proof__stack) { color:#24523e !important; }
+#main-content > div .atlas-work .case-cta { margin-top:auto; }
+#main-content > div:has(> #hero) .pt-teaser { background:#eef0de !important; }
+#main-content > div:has(> #hero) .pt-teaser .pt-card { border-radius:5px; }
+#main-content > div:has(> #hero) .stats-section-v2 { background:#e7efcf; }
+#main-content > div:has(> #hero) .process-section-v2 { background:#f9f7ee; }
+#main-content > div:has(> #hero) .tst-section { background:#f5f3e7; }
+#main-content > div:has(> #hero) .process-section-v2 .section-center-header::before { width:118px; background-size:29.5px 8px,89px 1px; }
+#main-content > div > .studio-audit-strip {
+  background:#e6edc7 !important; padding-block:clamp(48px,6vw,84px) !important;
+}
+#main-content > div > .studio-audit-strip h2 { font-size:clamp(28px,4vw,49px) !important; letter-spacing:-.055em; line-height:1.08; }
+#main-content > div > .studio-audit-strip > div { max-width:min(560px,100%) !important; }
+#main-content > div > .studio-audit-strip::after { background-image:url("/studio-studies/audit-overlay.svg"); }
+#main-content > div > .contact-hero { background:#e9eddd !important; }
+#main-content > div > .contact-hero::after { background-image:url("/studio-studies/intake-routing.svg"); }
+#main-content > div > .pf-hero { background:#eff0e3 !important; }
+#main-content > div > .atlas-services-hero { position:relative; isolation:isolate; background:#eef0e2 !important; border-block-end:1px solid #bdcab9; }
+#main-content > div > .atlas-services-hero h1 { color:#152e24; font-size:clamp(36px,5vw,70px) !important; letter-spacing:-.058em; line-height:1.09; text-wrap:balance; }
+#main-content > div > .atlas-services-hero h1 span,
+#main-content > div .pricing-hero h1 span { background:none; color:#37644e; -webkit-text-fill-color:currentColor; }
+#main-content > div:has(> .atlas-services-hero) .btn.btn-primary,
+#main-content > div:has(.pricing-hero) .btn.btn-primary { background:#204636; color:#fff; }
+#main-content > div:has(.pricing-hero) .pricing-hero h1 { letter-spacing:-.058em; text-wrap:balance; color:#152e24; }
+
+@media(min-width: 980px) {
+  #main-content > div:has(> #hero) .sg-section > .container {
+    display:grid;
+    grid-template-columns:minmax(240px,.65fr) minmax(0,1.65fr);
+    align-items:start;
+    column-gap:clamp(28px,5vw,76px);
+  }
+  #main-content > div:has(> #hero) .sg-grid { grid-row:1 / span 2; grid-column:2; }
+  #main-content > div:has(> #hero) .sg-footer { grid-column:1; grid-row:2; justify-self:start; text-align:left; margin-top:20px; }
+  #main-content > div:has(> #hero) .sg-section .section-center-header::after {
+    content:""; display:block; width:100%; height:clamp(140px,22vw,295px);
+    margin-block:19px 0; background:url("/studio-studies/capability-lattice.svg") left center / contain no-repeat;
+    pointer-events:none;
+  }
+  #main-content > div > .atlas-services-hero::after {
+    content:"";position:absolute;inset:10% max(5%,calc((100vw - 1250px)/2)) 10% auto;width:min(29vw,395px);z-index:-1;
+    background:url("/studio-studies/capability-lattice.svg") center / contain no-repeat;
+  }
+  #main-content > div > .atlas-services-hero > .container > div { max-width:min(60%,720px) !important; }
+  #main-content > div > .studio-audit-strip::after { width: min(34vw, 470px); inset-block:0; }
+  #main-content > div > .contact-hero::after { width:min(32vw,430px); }
+}
+@media(max-width:979px) {
+  #main-content > div:has(> #hero) .sg-section .section-center-header { margin-bottom:25px; }
+}
+@media(max-width:679px) {
+  #main-content > div:has(> #hero) .sg-grid { grid-template-columns:minmax(0,1fr); }
+  #main-content > div:has(> #hero) .sg-section .sg-card { min-height:0; }
+  #main-content > div .atlas-work .case-study-card { padding:0 16px 19px; }
+  #main-content .atlas-work-cover { margin-inline:-16px; }
+  #main-content > div > .studio-audit-strip::after {
+    content:""; display:block; width:min(90%, 265px); height:146px; position:relative; margin:18px auto 0; z-index:-1;
+    background:url("/studio-studies/audit-overlay.svg") center / contain no-repeat;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  #main-content .atlas-work-cover img { transition:none; transform:none !important; }
+}
+/* Contrast rules for accented titles and the existing promotional bar. */
+#main-content > div:has(> #hero) .atlas-work .portfolio-header .gradient-text-pink {
+  color:#dcec9e !important; -webkit-text-fill-color:#dcec9e !important; background:none !important;
+}
+#main-content > div:has(> #hero) .sg-heading .gradient-text-mint {
+  color:#38644e !important; -webkit-text-fill-color:#38644e !important; background:none !important;
+}
+body:has(#main-content > div > :is(#hero,.pf-hero,.contact-hero,.atlas-services-hero)) .sticky-cta-bar {
+  background:#214536 !important;
+}
+body:has(#main-content > div > :is(#hero,.pf-hero,.contact-hero,.atlas-services-hero)) .sticky-cta-bar a {
+  background:#e3eeae !important; color:#244a38 !important;
+}
+body:has(#main-content > div > :is(#hero,.pf-hero,.contact-hero,.atlas-services-hero)) .navbar .navbar__link--active {
+  color:#235640 !important;
+}

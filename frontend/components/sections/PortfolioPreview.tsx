@@ -1,8 +1,15 @@
 "use client";
 import React, { useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
 import { homeSelectedWork } from "@/lib/proof-data";
+
+const projectCovers: Record<string, string> = {
+  "Opulent Echoes": "/clients/opulent-echoes.webp",
+  "Monk & Mei": "/clients/monk-mei.webp",
+  "Let's Blujam": "/clients/let-s-blujam.webp",
+};
 
 export default function PortfolioPreview() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -33,7 +40,7 @@ export default function PortfolioPreview() {
 
   return (
     <section
-      className="section-padding"
+      className="section-padding atlas-work"
       ref={sectionRef}
       style={{ background: "var(--color-bg-dark)" }}
     >
@@ -64,6 +71,17 @@ export default function PortfolioPreview() {
                   className="case-study-bg"
                   style={{ background: `linear-gradient(135deg, ${item.accent}20 0%, transparent 60%)` }}
                 />
+                {projectCovers[item.name] && (
+                  <div className="atlas-work-cover" aria-hidden="true">
+                    <Image
+                      src={projectCovers[item.name]}
+                      alt=""
+                      width={640}
+                      height={400}
+                      sizes="(max-width: 680px) 90vw, (max-width: 1024px) 45vw, 29vw"
+                    />
+                  </div>
+                )}
                 <div className="case-study-top">
                   <span className="case-tag" style={{ color: item.accent, background: `${item.accent}18` }}>{item.service}</span>
                   <span className="case-industry">{item.sector}</span>

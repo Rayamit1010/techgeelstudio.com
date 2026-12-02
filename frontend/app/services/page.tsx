@@ -323,7 +323,7 @@ export default function ServicesPage() {
         { name: "Home", url: "https://techgeekstudio.com" },
         { name: "Services", url: "https://techgeekstudio.com/services" },
       ]} />
-      <section className="section-padding" style={{ background: "var(--color-bg-dark)" }}>
+      <section className="section-padding atlas-services-hero" style={{ background: "var(--color-bg-dark)" }}>
         <div className="container">
           <div style={{ maxWidth: 700 }}>
             <span className="section-label">Our Services</span>
