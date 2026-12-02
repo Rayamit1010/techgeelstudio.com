@@ -1,43 +1,76 @@
-# TechGeekStudio marketing-agent integration pilot
+# Optional capabilities for TechGeekStudio agents
 
-This is a manually run review sandbox. It reuses the existing Social Autopilot brand, curated service campaigns and proof checks. LangGraph executes the preparation and review stages locally; Repomix packs only the checked-in editorial policy; the two skills projects inform our own editorial checklist. Nothing calls an AI provider, crawls websites, contacts a social account, changes a schedule, sends analytics or deploys production code.
+This companion adds tools to existing agent roles. The Laravel registry, schedules, outreach approvals, Social Autopilot publishing queue, and current providers are unchanged. No new agent is registered. The companion command is disabled by default and refuses production. The original `preview.py` entry point still works.
 
-## Run the pilot
+## Run the local preview
 
-From the repository root, with Node 22+ and Python 3.11+:
+From the repository root, with Node 22+ and Python 3.12:
 
 ```sh
 python3 -m venv /tmp/tgs-marketing-preview
 /tmp/tgs-marketing-preview/bin/python -m pip install -r integrations/marketing-preview/requirements.lock
 npm ci --ignore-scripts --prefix integrations/marketing-preview
-/tmp/tgs-marketing-preview/bin/python -B integrations/marketing-preview/preview.py --service seo --audience b2b
+PATH="/tmp/tgs-marketing-preview/bin:$PATH" npm --prefix social-autopilot run capabilities:preview -- --publisher postiz
+/tmp/tgs-marketing-preview/bin/python -B integrations/marketing-preview/extension_preview.py --agent analytics_manager
 /tmp/tgs-marketing-preview/bin/python -B -m unittest discover -s integrations/marketing-preview -v
 ```
 
-The result is an illustrative draft, not live research. It includes its buyer, practical teaching point, LinkedIn copy, review checklist and provenance. A valid run always ends as `needs_editor_review`; quality issues produce `draft_rejected`. Neither state is publishable. No external file or URL can be supplied to the command. Use only the checkout's reviewed code and lockfiles.
+Laravel operators in local, testing, or staging can explicitly opt in:
 
-## All 12 recommendations
+```sh
+cd backend
+MARKETING_PREVIEW_ENABLED=true MARKETING_PREVIEW_PYTHON=/tmp/tgs-marketing-preview/bin/python \
+  php artisan agents:capability-preview smm_manager --publisher=trypost
+```
 
-[Original Instagram carousel](https://www.instagram.com/p/DgNDAAWkZKl/). Existing agent names below refer to TechGeekStudio's registry or code; a proposed service is not a registered or healthy provider.
+The Laravel command checks the existing registry for the owner and passes no business credentials to the companion. It is a manual command, not part of the scheduler. The original publishing, outreach, and SEO workflows have no dependency on it. If the companion cannot run, it reports an error and leaves those workflows alone. Every successful result is review-only. No payload in this repository is authorization to publish or send.
 
-| Repository | Where it fits | Pilot result or deployment gate |
+## Research with actual Crawl4AI
+
+Use the separate dependency lock and run only on public HTML that an existing agent already fetched or an operator explicitly approves. The companion does not fetch the URL. If no snapshot is passed, it uses a built-in synthetic page. A source URL is a provenance label, not an independently verified claim.
+
+```sh
+python3 -m venv /tmp/tgs-crawl4ai-preview
+/tmp/tgs-crawl4ai-preview/bin/python -m pip install -r integrations/marketing-preview/requirements-crawl4ai.lock
+/tmp/tgs-crawl4ai-preview/bin/python -B integrations/marketing-preview/extension_preview.py \
+  --agent technical_seo --crawl4ai --snapshot-stdin < approved-snapshot.json
+```
+
+The JSON must have exactly `source_url` (HTTPS, without credentials, query or fragment) and `html` (up to 256 KB). Use `--agent follow_up_sequencer` for a review-only draft, never a recipient, send, or deliverable. The library parses HTML in a separate subprocess with a temporary home and no inherited credentials. This preview uses neither a browser nor remote crawling. If the SDK is missing or rejects a snapshot, the output reports `existing_agent_fallback` and supplies no draft; the original agent remains in control.
+
+## How each Instagram recommendation is used
+
+[Original Instagram carousel](https://www.instagram.com/p/DgNDAAWkZKl/).
+
+| Recommendation | Existing owner | Implemented in this preview / still gated |
 |---|---|---|
-| [LangGraph](https://github.com/langchain-ai/langgraph) | SMM/Content managers | Runs the local prepare-and-review graph. Keep Laravel job scheduling authoritative for any future production workflow. |
-| [n8n](https://github.com/n8n-io/n8n) | Operations/SMM approval reminders | Pending; private internal workflow only to start. Verify the [license for the exact agency use](https://support.n8n.io/article/can-i-use-your-license-for-my-use-case) and test signed, idempotent events before adding any production triggers. |
-| [Crawl4AI](https://github.com/unclecode/crawl4ai) | Competitor Intelligence/SEO Manager | Pending; run in a separate read-only worker with allowed public destinations, rate limits and crawl policy, no private networks, and no client credentials. Compare coverage against the current Jina-based fetcher before adding fallback. |
-| [Marketing Skills](https://github.com/coreyhaines31/marketingskills) | Content Manager/SEO | Adapted buyer, distribution and information-gain practices in the pilot. No remote skill installation or wholesale imports. |
-| [Social Media Skills](https://github.com/pavelhov/social-media-skills) | SMM editorial review | Adapted source verification, clear evidence labels and pre-scheduling review. No third-party publisher from the skill is enabled. |
-| [Repomix](https://github.com/yamadashy/repomix) | Local context preparation | Runs on a temporary directory containing one explicitly selected static policy. Keep the default secret scan; do not run against the full site or client folders or upload the output. |
-| [ComfyUI](https://github.com/Comfy-Org/ComfyUI) | Creative Studio image generation | Pending GPU worker and model/asset license checks; validate curated workflow and bounded jobs, no unreviewed custom nodes. Keep the existing image renderer as fallback. |
-| [Remotion](https://github.com/remotion-dev/remotion) | Creative Studio video templates | Pending validation of [commercial and automation terms](https://www.remotion.dev/docs/license/pricing) and a sample on the target renderer. Keep current FFmpeg rendering in control until measured. |
-| [Postiz](https://github.com/gitroomhq/postiz-app) | Social Scheduler publishing adapter | Pending AGPL review and staging sandbox. Candidate primary adapter for an agreed missing channel. One provider owns each scheduled item; no upload or token in this pilot. |
-| [TryPost](https://github.com/trypostit/trypost) | Social Scheduler alternative adapter | Pending AGPL review and sandbox parity tests. Evaluate behind the same contract; never send to both providers. Unknown publish outcomes must be reconciled rather than retried through another service. |
-| [Metabase](https://github.com/metabase/metabase) | Analytics Manager/client reporting | Pending [license/embedding review](https://www.metabase.com/license), isolated read-only reporting data and a tenant isolation test. Start with aggregate internal metrics, not an embedded client dashboard. |
-| [Langfuse](https://github.com/langfuse/langfuse) | Integration Health/agent QA | Pending confirmation of the chosen edition and hosting, storage and retention settings. Start with aggregate status, latency and error class. Do not export prompts, replies, tokens or client details. |
+| [LangGraph](https://github.com/langchain-ai/langgraph) | SMM Manager, Social Autopilot | Runs the local prepare/review graph over the existing campaign library and proof checks. No additional scheduler. |
+| [n8n](https://github.com/n8n-io/n8n) | Operations, Integration Health | Builds an inactive importable manual review workflow. Its JavaScript is tested locally. No n8n server imported it, and no schedules or credentials are active. Check [use-case licensing](https://support.n8n.io/article/can-i-use-your-license-for-my-use-case) before offering it to clients. |
+| [Crawl4AI](https://github.com/unclecode/crawl4ai) | Competitor Intel, SEO Manager, Technical SEO; review drafts for Outreach | Executes the genuine local HTML parser with an isolated optional runtime. Extracts title, first heading and description, labels snapshot provenance and leaves the existing fetch/validation path alone. No live sites crawled. |
+| [Marketing Skills](https://github.com/coreyhaines31/marketingskills) | Content and SEO | Reviewed and adapted buyer, intent and added-value checks in the editorial policy. No remote skills installed. |
+| [Social Media Skills](https://github.com/pavelhov/social-media-skills) | SMM and Outreach review | Reviewed and adapted claim verification and sourcing before review. No third-party publisher activated. |
+| [Repomix](https://github.com/yamadashy/repomix) | Editorial context | Packs only the audited local policy from an isolated temporary directory; default secret scan retained. No project or client folders uploaded. |
+| [ComfyUI](https://github.com/Comfy-Org/ComfyUI) | SMM creative review | Explicit loopback-only synthetic image job and status probe, tested against an HTTP fixture. No GPU/model worker has been verified. Never expose the service to the internet. |
+| [Remotion](https://github.com/remotion-dev/remotion) | Social creative review | Added a vertical draft composition and props generator. Real rendering remains unverified; confirm [license eligibility](https://www.remotion.dev/docs/license/pricing) before use. Keep FFmpeg as the existing renderer. |
+| [Postiz](https://github.com/gitroomhq/postiz-app) | Social Scheduler | Builds one draft API payload with a dummy account; never dispatches. Verify licensing and account support in staging before selecting a missing channel. |
+| [TryPost](https://github.com/trypostit/trypost) | Social Scheduler | Alternative draft API payload, also never dispatched. Selecting one does not schedule a duplicate through the other. |
+| [Metabase](https://github.com/metabase/metabase) | Analytics Manager | Native SQL for read-only per-agent and day aggregates, tested on synthetic PostgreSQL rows. No Metabase instance or production database connected. Validate tenant boundaries and [license](https://www.metabase.com/license) before reporting to clients. |
+| [Langfuse](https://github.com/langfuse/langfuse) | Integration Health | OpenTelemetry trace-shaped preview using an allowlist of anonymous timing/status fields. No prompt, recipient, contact detail, token, or trace export. No Langfuse instance connected. |
 
-## Next promotion gates
+### Optional creative probe
 
-1. Compare existing local drafts against the preview with human review; measure accepted draft rate, time per draft and sourcing misses using the same rubric. Keep the existing path available.
-2. Validate isolated research and creative prototypes on synthetic data. Record licenses, resource cost, timeouts, a rollback path and proof that the fallback stays healthy.
-3. Choose one publishing adapter per missing channel only after preview, explicit approval binding, duplicate-event and unknown-outcome tests. No parallel queues or automatic cross-provider retries.
-4. Add read-only aggregate dashboards and redacted tracing only after environment and access review. Connect no production accounts until their rollout is scoped and tested.
+After independently verifying the exact local ComfyUI instance, an operator may run:
+
+```sh
+/tmp/tgs-marketing-preview/bin/python -B integrations/marketing-preview/extension_preview.py \
+  --agent smm_manager --comfy-endpoint http://127.0.0.1:8188
+```
+
+This explicitly queues one fixed synthetic image on that local instance, then a separate invocation with `--comfy-prompt-id` can read its status. No downloads or arbitrary workflow graphs. For Remotion, use the generated `social.remotion.props` and the checked-in composition only in an eligible development environment. The preview does not render or install Remotion itself.
+
+### Before anything goes live
+
+1. Review SEO and draft quality using permissioned snapshots and compare against the existing agents. No production page edits or outreach from this preview.
+2. Verify actual staging services and applicable licenses. Validate default-off behavior, resource caps, failure fallback, read-only analytics, and trace redaction.
+3. For publishing, keep one authority per channel and the current approval gate. Reconcile unknown outcomes before retries. Never enable Postiz and TryPost for the same post. No publisher tokens are needed for this draft.
+4. Roll back by disabling the companion flag (or omitting the preview command). No migrations, schedules, or agent replacements need reversal.
