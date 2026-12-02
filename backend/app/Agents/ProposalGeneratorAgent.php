@@ -21,13 +21,28 @@ class ProposalGeneratorAgent extends BaseAgent
 {
     protected function key(): string { return 'proposal_generator'; }
 
+    /**
+     * Woken by events rather than polling for them.
+     *
+     * The event only says "there may be work"; run() decides what the work
+     * is, exactly as the scheduled sweep does. See BaseAgent::wakesOnEvents().
+     */
+    protected function wakesOnEvents(): bool
+    {
+        return true;
+    }
+
     protected function run(): AgentResult
     {
         $autoSend  = (bool) $this->cfg('auto_send', false);
         $maxPerRun = (int)  $this->cfg('max_per_run', 5);
+        if ($maxPerRun <= 0) {
+            return AgentResult::skipped('proposal batch limit is disabled');
+        }
 
         // Find qualified leads without a proposal sent in the last 7 days
-        $leads = Lead::where('status', 'qualified')
+        $leads = \App\Support\LeadContactDelivery::available(Lead::prospects(), 'proposal-sent')
+            ->whereNull('unsubscribed_at')->where('status', 'qualified')
             ->whereNotNull('email')
             ->where(function ($q) {
                 $q->whereNull('notes')
@@ -35,6 +50,7 @@ class ProposalGeneratorAgent extends BaseAgent
             })
             ->where('created_at', '>=', now()->subDays(30))
             ->orderByDesc('score')
+            ->orderBy('id')
             ->limit($maxPerRun)
             ->get();
 
@@ -47,15 +63,12 @@ class ProposalGeneratorAgent extends BaseAgent
 
         foreach ($leads as $lead) {
             try {
+                if (\App\Support\LeadContactDelivery::blocked($lead, 'proposal-sent')) { $drafted++; continue; }
                 $proposalHtml = $this->generateProposal($ai, $lead);
 
                 if ($autoSend) {
-                    $this->sendProposalEmail($lead, $proposalHtml);
-                    $lead->update([
-                        'notes' => trim(($lead->notes ?? '') .
-                            ' [proposal-sent:' . now()->toDateTimeString() . ']'
-                        ),
-                    ]);
+                    if (! $this->sendProposalEmail($lead, $proposalHtml)) { $drafted++; continue; }
+                    \App\Support\LeadContactDelivery::submitted($lead, 'proposal-sent');
                     $this->info('Proposal sent', ['lead_id' => $lead->id, 'email' => $lead->email]);
                     $sent++;
                 } else {
@@ -91,6 +104,7 @@ class ProposalGeneratorAgent extends BaseAgent
 
         // Build case study context for the service
         $caseStudies = $this->getCaseStudyForService($service);
+        $pricing     = \App\Support\PublishedPricing::factSheet();
 
         $prompt = <<<PROMPT
 Write a personalised, professional proposal email body for a digital marketing agency proposal.
@@ -101,14 +115,17 @@ Client details:
 - Service requested: {$service}
 - Budget: {$budget}
 
-Relevant case study for context:
+Proof you may use (do not add any other result, client name or figure):
 {$caseStudies}
+
+Published prices (quote only these):
+{$pricing}
 
 The email should:
 1. Open with a compelling statement about their specific industry/service need
 2. Present a clear 3-phase proposed approach specific to "{$service}"
-3. Include 2 relevant results/proof points from the case study
-4. Present a pricing overview: Starter (₹15K–25K/mo), Growth (₹30K–50K/mo), Scale (₹60K+/mo) — recommend the best fit based on their budget "{$budget}"
+3. Point to the proof above; never invent results, percentages, ROAS, client names or testimonials
+4. Present the published plans (Starter, Growth, Scale) with their exact prices and recommend the best fit for their budget "{$budget}"; if the service has no published price, say it is quoted after a scoping call
 5. List 5 deliverables they'll receive in the first month
 6. End with a clear CTA to book a discovery call
 7. Keep total length to 400–500 words
@@ -123,28 +140,14 @@ PROMPT;
 
     private function getCaseStudyForService(string $service): string
     {
-        $service = strtolower($service);
+        // The per-service "case studies" that used to live here (340% traffic,
+        // 8x ROAS, 754% MQL growth...) were never confirmed by the owner and
+        // went to prospects inside proposals. Only audited proof is allowed.
 
-        if (str_contains($service, 'seo')) {
-            return "Healthcare brand: 340% organic traffic growth in 8 months through technical SEO + content clusters. D2C brand: ranked #1 for 45 commercial keywords in 6 months.";
-        }
-        if (str_contains($service, 'ppc') || str_contains($service, 'ads') || str_contains($service, 'google')) {
-            return "Real estate client: CPL reduced from ₹4,200 to ₹680 (8× ROAS) using Smart Bidding + landing page optimization. E-commerce: 4.8× ROAS on Meta Ads in 90 days.";
-        }
-        if (str_contains($service, 'shopify') || str_contains($service, 'ecommerce')) {
-            return "D2C skincare brand: 340% revenue increase after Shopify rebuild + AI support agent. Luxury fashion brand: 12× ROI on Shopify + WhatsApp automation.";
-        }
-        if (str_contains($service, 'social')) {
-            return "EdTech brand: 5× engagement growth in 90 days through content strategy + paid social. SaaS startup: 250% increase in trial sign-ups via LinkedIn + content.";
-        }
-        if (str_contains($service, 'ai') || str_contains($service, 'automation') || str_contains($service, 'crm')) {
-            return "B2B SaaS: 754% MQL growth + 77% CAC reduction with AI lead scoring + automated onboarding. Real estate: 145 qualified leads/month via CRM automation.";
-        }
-        if (str_contains($service, 'web') || str_contains($service, 'design') || str_contains($service, 'development')) {
-            return "B2B SaaS: rebuilt platform increased trial conversions by 65%. D2C brand: new website + CRO improvements led to 2.3× conversion rate improvement.";
-        }
-
-        return "TechGeekStudio has delivered 500+ successful projects with average 3× ROI in the first 6 months, serving brands across India, UAE, US, and UK.";
+        // Audited figures only (commit 4c96396). This said "500+ successful
+        // projects with average 3x ROI" — a number the business cannot
+        // support, sent to prospects inside a commercial proposal.
+        return "TechGeekStudio has delivered 20+ projects across 16 cities and 12+ industries, with live client sites you can inspect at techgeekstudio.com/portfolio.";
     }
 
     private function wrapProposalEmail(string $name, string $body, string $service): string
@@ -187,7 +190,7 @@ PROMPT;
 
   <!-- Footer -->
   <p style="text-align:center;color:#444;font-size:.74rem;margin-top:20px;">
-    TechGeekStudio · Mumbai, India ·
+    TechGeekStudio · Delhi, India ·
     <a href="https://techgeekstudio.com" style="color:#0AFF9D">techgeekstudio.com</a><br>
     <span style="color:#333">This proposal was crafted specifically for you and is valid for 14 days.</span>
   </p>
@@ -196,13 +199,14 @@ PROMPT;
 HTML;
     }
 
-    private function sendProposalEmail(Lead $lead, string $html): void
+    private function sendProposalEmail(Lead $lead, string $html): bool
     {
         $service = $lead->service_interest ?? 'your project';
-        Mail::html($html, function ($mail) use ($lead, $service) {
+        return Mail::html($html, function ($mail) use ($lead, $service) {
+            \App\Support\LeadContactDelivery::headers($mail, $lead, 'proposal-sent');
             $mail->to($lead->email, $lead->name)
                  ->subject("Your Custom {$service} Proposal from TechGeekStudio")
                  ->from(config('mail.from.address', 'hello@techgeekstudio.com'), 'TechGeekStudio');
-        });
+        }) !== null;
     }
 }

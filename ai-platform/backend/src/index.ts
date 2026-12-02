@@ -9,6 +9,7 @@ import { Server as SocketIOServer } from 'socket.io';
 
 import { connectDatabase } from './config/database';
 import { connectRedis } from './config/redis';
+import { requireSigningSecret } from './config/auth';
 import './config/passport';
 import apiRouter from './routes/index';
 import { errorHandler, notFound } from './middleware/errorHandler';
@@ -66,6 +67,7 @@ const PORT = parseInt(process.env.PORT || '4000');
 
 async function start(): Promise<void> {
   try {
+    requireSigningSecret(process.env.JWT_SECRET);
     await connectDatabase();
     await connectRedis();
 

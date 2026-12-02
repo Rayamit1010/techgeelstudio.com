@@ -132,7 +132,7 @@ export default function FAQSection({ pageSlug, title, subtitle, faqs: faqsProp }
           transition: background 0.2s;
         }
         .faq-item:first-child { border-top: 1px solid var(--color-border); }
-        .faq-item.open { background: rgba(10,255,157,0.03); }
+        .faq-item.open { background: rgba(37,99,235,0.03); }
         .faq-question {
           width: 100%;
           display: flex;

@@ -28,7 +28,7 @@ const serviceJsonLd = {
   url: "https://techgeekstudio.com/services/content-marketing",
   provider: { "@type": "Organization", "@id": "https://techgeekstudio.com/#organization", name: "TechGeekStudio" },
   areaServed: { "@type": "Country", name: "India" },
-  offers: { "@type": "Offer", price: "12000", priceCurrency: "INR", availability: "https://schema.org/InStock" },
+  offers: { "@type": "Offer", price: "3500", priceCurrency: "INR", availability: "https://schema.org/InStock" },
 };
 
 const breadcrumbJsonLd = {
@@ -48,7 +48,7 @@ export default function ContentMarketingServicePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <ServiceDetailTemplate
         hideSchemas={true}
-        color="#7B2FFF"
+        color="#4338CA"
         badge="Content Marketing"
         title="Content That Ranks."
         titleHighlight="Content That Sells."

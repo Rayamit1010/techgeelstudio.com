@@ -2,31 +2,25 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
 import { useExperiment } from "@/components/common/Experiment";
-import { trackExperimentClick } from "@/lib/analytics";
+import { trackExperimentClick, trackLeadFormSubmit } from "@/lib/analytics";
+import TurnstileWidget from "@/components/common/TurnstileWidget";
+import LeadDetailsStep from "@/components/common/LeadDetailsStep";
+import { usePathname } from "next/navigation";
+import { getAttribution } from "@/lib/attribution";
+import { LEAD_SERVICES, SERVICE_CTAS, serviceSlugFromPath } from "@/lib/cta";
+import { BookCallLink } from "@/lib/booking";
 
-const SERVICES = [
-  "SEO Optimization",
-  "Google / Meta Ads",
-  "Social Media Marketing",
-  "Web Design & Development",
-  "Content Marketing",
-  "Graphic Design",
-  "Shopify Development",
-  "App Development",
-  "CRM Integration",
-  "CMS Development",
-  "UI/UX Design",
-  "Other / Not Sure",
-];
+const SERVICES = LEAD_SERVICES;
 
-export default function CtaBanner() {
+export default function CtaBanner({ serviceSlug }: { serviceSlug?: string | null } = {}) {
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef  = useRef<HTMLCanvasElement>(null);
 
   useGSAPWithRef(
     () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       gsap.from(".cta-copy", {
-        opacity: 0, x: -40, duration: 0.7,
+        opacity: 0, y: 16, duration: 0.7,
         ease: "power3.out",
         scrollTrigger: {
           trigger: sectionRef.current!,
@@ -35,7 +29,7 @@ export default function CtaBanner() {
         },
       });
       gsap.from(".cta-form-wrap", {
-        opacity: 0, x: 40, duration: 0.7,
+        opacity: 0, y: 16, duration: 0.7,
         delay: 0.15, ease: "power3.out",
         scrollTrigger: {
           trigger: sectionRef.current!,
@@ -48,13 +42,23 @@ export default function CtaBanner() {
     []
   );
 
-  const [form, setForm] = useState({ name: "", email: "", phone: "", service: "" });
+  // On a service page the banner asks for that service's next step instead of
+  // a generic audit, and pre-selects the service.
+  const pathname = usePathname();
+  const serviceCta = SERVICE_CTAS[serviceSlug ?? serviceSlugFromPath(pathname) ?? ""];
+
+  const [form, setForm] = useState({ name: "", email: "", phone: "", service: serviceCta?.service ?? "" });
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [savedLead, setSavedLead] = useState<{ id: number; token: string } | null>(null);
+  const [detailsDone, setDetailsDone] = useState(false);
 
   // A/B test: CTA-banner submit button copy (results in GA4; conversion = lead submit).
   const ctaBtn     = useExperiment("cta_banner_cta", ["control", "v1"]);
-  const ctaBtnText = ctaBtn === "v1" ? "Book My Free Strategy Call →" : "Get My Growth Audit →";
+  const ctaBtnText = serviceCta
+    ? `${serviceCta.label} →`
+    : ctaBtn === "v1" ? "Book My Free Strategy Call →" : "Get My Growth Audit →";
   const [error, setError] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -76,9 +80,9 @@ export default function CtaBanner() {
       const { width, height } = canvas;
       ctx.clearRect(0, 0, width, height);
       const orbs = [
-        { x: 0.15 + 0.1 * Math.sin(t * 0.5), y: 0.4 + 0.2 * Math.cos(t * 0.3), r: 0.4, color: "rgba(10,255,157,0.10)" },
-        { x: 0.75 + 0.1 * Math.cos(t * 0.4), y: 0.5 + 0.15 * Math.sin(t * 0.6), r: 0.35, color: "rgba(123,47,255,0.13)" },
-        { x: 0.5 + 0.15 * Math.sin(t * 0.7), y: 0.15 + 0.1 * Math.cos(t * 0.5), r: 0.22, color: "rgba(255,60,172,0.08)" },
+        { x: 0.15 + 0.1 * Math.sin(t * 0.5), y: 0.4 + 0.2 * Math.cos(t * 0.3), r: 0.4, color: "rgba(37,99,235,0.10)" },
+        { x: 0.75 + 0.1 * Math.cos(t * 0.4), y: 0.5 + 0.15 * Math.sin(t * 0.6), r: 0.35, color: "rgba(67,56,202,0.13)" },
+        { x: 0.5 + 0.15 * Math.sin(t * 0.7), y: 0.15 + 0.1 * Math.cos(t * 0.5), r: 0.22, color: "rgba(124,58,237,0.08)" },
       ];
       orbs.forEach((orb) => {
         const grd = ctx.createRadialGradient(
@@ -107,16 +111,41 @@ export default function CtaBanner() {
     setStatus("submitting");
     try {
       const backend = process.env.NEXT_PUBLIC_BACKEND_URL || "https://techgeekstudio.com";
-      const res = await fetch(`${backend}/api/contact`, {
+      // /api/leads, not /api/contact. No /api/contact route has ever existed,
+      // so this form - on the homepage, pricing, every service and city page
+      // and every blog post - answered every submission with HTTP 405 and
+      // "Something went wrong". Found 2026-09-14 with 0 real leads on record.
+      const res = await fetch(`${backend}/api/leads`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, source: "cta_banner" }),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          phone: form.phone,
+          service_interest: form.service,
+          message: serviceCta
+            ? `${serviceCta.formHeading} request (site-wide CTA form)`
+            : "Free strategy session request (site-wide CTA form)",
+          source_type: "landing_page",
+          turnstile_token: turnstileToken,
+          ...getAttribution(),
+        }),
       });
       if (res.ok) {
+        const saved = await res.json().catch(() => null);
+        if (saved?.lead_id && saved?.details_token) {
+          setSavedLead({ id: saved.lead_id, token: saved.details_token });
+        }
         setStatus("success");
-        setForm({ name: "", email: "", phone: "", service: "" });
+        setForm({ name: "", email: "", phone: "", service: serviceCta?.service ?? "" });
         trackExperimentClick("cta_banner_cta", ctaBtn, "lead_submit");
+        trackLeadFormSubmit("cta_banner", form.service, undefined, serviceCta?.intent === "book_call" ? undefined : serviceCta?.intent);
       } else {
+        // Show the server's reason (a mistyped email, a failed CAPTCHA)
+        // instead of a generic failure the visitor cannot act on.
+        const body = await res.json().catch(() => null);
+        const firstFieldError = body?.errors ? Object.values(body.errors as Record<string, string[]>)[0]?.[0] : null;
+        setError(firstFieldError || body?.message || "");
         setStatus("error");
       }
     } catch {
@@ -149,12 +178,12 @@ export default function CtaBanner() {
           <ul className="cta-trust-list">
             {[
               "No long-term contracts",
-              "48-hour onboarding",
+              "Onboarding schedule agreed with you",
               "Clear roadmap before any proposal",
               "Dedicated account manager",
             ].map((item) => (
               <li key={item} className="cta-trust-item">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0AFF9D" strokeWidth="2.5">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2.5">
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
                 <span>{item}</span>
@@ -178,16 +207,24 @@ export default function CtaBanner() {
 
         {/* RIGHT — Inline Form */}
         <div className="cta-form-wrap">
-          {status === "success" ? (
+          {status === "success" && savedLead && !detailsDone ? (
+            <LeadDetailsStep
+              leadId={savedLead.id}
+              token={savedLead.token}
+              idPrefix="cta-details"
+              variant="compact"
+              onDone={() => setDetailsDone(true)}
+            />
+          ) : status === "success" ? (
             <div className="cta-success">
               <div className="cta-success__icon">🎉</div>
               <h3>You&apos;re on the list!</h3>
-              <p>Our team will reach out within 24 hours with your custom growth roadmap.</p>
+              <p>Our team will reach out within one business day to discuss your goals and next steps.</p>
             </div>
           ) : (
             <form className="cta-form" onSubmit={handleSubmit} noValidate>
               <div className="cta-form__header">
-                <h3>Get Your Free Audit</h3>
+                <h3>{serviceCta?.formHeading ?? "Get Your Free Audit"}</h3>
                 <p>Takes 30 seconds. No spam, ever.</p>
               </div>
 
@@ -264,8 +301,12 @@ export default function CtaBanner() {
                 </div>
               </div>
 
+              <TurnstileWidget onToken={setTurnstileToken} />
+
               {error && <p className="cf-error">{error}</p>}
-              {status === "error" && <p className="cf-error">Something went wrong. Please try again.</p>}
+              {status === "error" && !error && (
+                <p className="cf-error">Something went wrong. Please try again, or email hello@techgeekstudio.com.</p>
+              )}
 
               <button
                 type="submit"
@@ -287,16 +328,18 @@ export default function CtaBanner() {
               <p className="cf-disclaimer">
                 🔒 100% confidential. No spam. Unsubscribe any time.
               </p>
+              <BookCallLink className="cf-book">Prefer to talk? Book a 20-minute call →</BookCallLink>
             </form>
           )}
         </div>
       </div>
 
       <style>{`
+        .cf-book { display: block; margin-top: 0.75rem; text-align: center; font-size: 0.85rem; font-weight: 600; color: var(--color-primary); }
         .cta-banner {
           position: relative;
           padding: clamp(64px, 9vw, 112px) 0;
-          background: linear-gradient(135deg, #050510 0%, #0D0525 50%, #050510 100%);
+          background: linear-gradient(135deg, #F8F9FA 0%, #EEF2FF 50%, #F8F9FA 100%);
           overflow: hidden;
         }
         .cta-canvas {
@@ -311,7 +354,7 @@ export default function CtaBanner() {
         .cta-inner {
           position: relative; z-index: 1;
           display: grid;
-          grid-template-columns: 1fr 1fr;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
           gap: 5rem;
           align-items: center;
         }
@@ -321,9 +364,9 @@ export default function CtaBanner() {
         .cta-badge {
           display: inline-flex; align-items: center; gap: 0.5rem;
           padding: 0.4rem 1.25rem;
-          background: rgba(10,255,157,0.08); border: 1px solid rgba(10,255,157,0.25);
-          border-radius: 100px; font-size: 0.8rem; color: #0AFF9D; font-weight: 500;
-          width: fit-content;
+          background: rgba(37,99,235,0.08); border: 1px solid rgba(37,99,235,0.25);
+          border-radius: 100px; font-size: 0.8rem; color: #2563EB; font-weight: 500;
+          width: fit-content; max-width: 100%; overflow-wrap: anywhere;
         }
         .cta-headline {
           font-size: clamp(2rem, 3.5vw, 3.2rem);
@@ -354,13 +397,13 @@ export default function CtaBanner() {
 
         /* RIGHT — Form */
         .cta-form-wrap {
-          background: rgba(255,255,255,0.04);
-          border: 1px solid rgba(255,255,255,0.1);
+          background: rgba(15,23,42,0.03);
+          border: 1px solid rgba(15, 23, 42, 0.1);
           border-radius: 24px;
           backdrop-filter: blur(20px);
           -webkit-backdrop-filter: blur(20px);
           overflow: hidden;
-          box-shadow: 0 32px 80px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06);
+          box-shadow: 0 10px 24px rgba(15,23,42,0.07), 0 32px 72px rgba(15,23,42,0.14), inset 0 1px 0 rgba(255,255,255,0.6);
         }
         .cta-form {
           display: flex; flex-direction: column; gap: 1.25rem;
@@ -378,19 +421,19 @@ export default function CtaBanner() {
         .cf-field {
           position: relative;
           display: flex; align-items: center;
-          background: rgba(255,255,255,0.05);
-          border: 1px solid rgba(255,255,255,0.1);
+          background: rgba(15, 23, 42, 0.05);
+          border: 1px solid rgba(15, 23, 42, 0.1);
           border-radius: 12px;
           transition: border-color 0.2s, box-shadow 0.2s;
         }
         .cf-field:focus-within {
-          border-color: rgba(10,255,157,0.4);
-          box-shadow: 0 0 0 3px rgba(10,255,157,0.08);
+          border-color: rgba(37,99,235,0.4);
+          box-shadow: 0 0 0 3px rgba(37,99,235,0.08);
         }
         .cf-field__icon {
           display: flex; align-items: center; justify-content: center;
           width: 44px; flex-shrink: 0;
-          color: rgba(255,255,255,0.3);
+          color: rgba(15, 23, 42, 0.3);
         }
         .cf-input {
           flex: 1; background: transparent; border: none; outline: none;
@@ -398,13 +441,13 @@ export default function CtaBanner() {
           color: var(--color-text-primary);
           font-size: 0.9rem; font-family: var(--font-body);
         }
-        .cf-input::placeholder { color: rgba(255,255,255,0.3); }
+        .cf-input::placeholder { color: rgba(15, 23, 42, 0.3); }
         .cf-select {
           appearance: none; -webkit-appearance: none;
           cursor: pointer;
         }
-        .cf-select option { background: #0D0525; color: #fff; }
-        .cf-error { font-size: 0.8rem; color: #FF3CAC; padding: 0; margin: -0.5rem 0 0; }
+        .cf-select option { background: #FFFFFF; color: #0F172A; }
+        .cf-error { font-size: 0.8rem; color: #7C3AED; padding: 0; margin: -0.5rem 0 0; }
         .cf-submit {
           width: 100%; justify-content: center;
           padding: 0.95rem 1.5rem;
@@ -435,7 +478,7 @@ export default function CtaBanner() {
         .cta-success p { font-size: 0.9rem; color: var(--color-text-secondary); max-width: 280px; line-height: 1.65; }
 
         @media(max-width: 900px) {
-          .cta-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+          .cta-inner { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
           .cta-headline { font-size: clamp(1.8rem, 5vw, 2.6rem); }
         }
         @media(max-width: 600px) {

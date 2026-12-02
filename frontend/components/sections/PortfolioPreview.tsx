@@ -41,7 +41,7 @@ export default function PortfolioPreview() {
         <div className="portfolio-header">
           <div>
             <span className="section-label">Selected Work</span>
-            <h2>Live Delivery That <span className="gradient-text-pink">Builds Trust</span></h2>
+            <h2>Websites we <span className="gradient-text-pink">built and run</span></h2>
             <p style={{ color: "var(--color-text-secondary)", marginTop: "0.75rem", maxWidth: 500 }}>
               A few real websites from sectors we actively work in, shown without inflated metrics or manufactured claims.
             </p>
@@ -58,7 +58,7 @@ export default function PortfolioPreview() {
                 href={item.href}
                 target="_blank"
                 rel="noreferrer"
-                className="case-study-card"
+                className="case-study-card lift"
               >
                 <div
                   className="case-study-bg"
@@ -111,7 +111,7 @@ export default function PortfolioPreview() {
         .case-study-card:hover {
           border-color: var(--color-border-glow);
           transform: translateY(-6px);
-          box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+          box-shadow: 0 8px 20px rgba(15,23,42,0.07), 0 22px 52px rgba(15,23,42,0.12);
         }
         .case-study-bg {
           position: absolute;

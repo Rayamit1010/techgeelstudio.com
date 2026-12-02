@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ComponentProps } from "react";
 import BlogClient from "./BlogClient";
 import FAQSection from "@/components/sections/FAQSection";
 import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
@@ -45,13 +46,20 @@ async function getInitialPosts() {
   try {
     // Must be build-resolvable for the static export (no-store stays empty at
     // build → the list wouldn't be in the crawlable HTML). Rebuilt daily via CI.
-    const res = await fetch(`${BACKEND}/api/blogs?status=published&limit=20`, {
-      next: { revalidate: 3600 },
-    });
-    if (!res.ok) return [];
-    const data = await res.json();
-    const list = data?.data || data;
-    return Array.isArray(list) ? list : [];
+    // Every published post, not the newest 20: the crawlable list was the
+    // only static link to most posts, so everything past 20 was orphaned.
+    const all: ComponentProps<typeof BlogClient>["initialPosts"] = [];
+    for (let page = 1, last = 1; page <= last && page <= 20; page++) {
+      const res = await fetch(`${BACKEND}/api/blogs?status=published&limit=200&fields=card&page=${page}`, {
+        next: { revalidate: 3600 },
+      });
+      if (!res.ok) break;
+      const data = await res.json();
+      const list = data?.data || data;
+      if (Array.isArray(list)) all.push(...list);
+      last = Number(data?.last_page ?? 1);
+    }
+    return all;
   } catch {
     return [];
   }

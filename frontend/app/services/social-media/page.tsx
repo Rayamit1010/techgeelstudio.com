@@ -28,7 +28,7 @@ const serviceJsonLd = {
   url: "https://techgeekstudio.com/services/social-media",
   provider: { "@type": "Organization", "@id": "https://techgeekstudio.com/#organization", name: "TechGeekStudio" },
   areaServed: { "@type": "Country", name: "India" },
-  offers: { "@type": "Offer", price: "15000", priceCurrency: "INR", availability: "https://schema.org/InStock" },
+  offers: { "@type": "Offer", price: "25000", priceCurrency: "INR", availability: "https://schema.org/InStock" },
 };
 
 const breadcrumbJsonLd = {
@@ -48,7 +48,7 @@ export default function SocialMediaServicePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <ServiceDetailTemplate
         hideSchemas={true}
-        color="#FF3CAC"
+        color="#7C3AED"
         badge="Social Media Marketing"
         title="Followers Don't Pay Bills."
         titleHighlight="Revenue Does."

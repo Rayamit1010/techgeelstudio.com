@@ -1,5 +1,5 @@
 import bcrypt from 'bcryptjs';
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from 'node:crypto';
 import { query } from '../config/database';
 import { User } from '../types';
 
@@ -29,7 +29,7 @@ export class UserModel {
   }
 
   static async create(data: CreateUserData): Promise<User> {
-    const id = uuidv4();
+    const id = randomUUID();
     const password_hash = data.password
       ? await bcrypt.hash(data.password, parseInt(process.env.BCRYPT_ROUNDS || '10'))
       : null;
@@ -45,7 +45,7 @@ export class UserModel {
     await query(
       `INSERT INTO credits (id, user_id, balance, total_purchased, total_used)
        VALUES ($1, $2, 100, 100, 0)`,
-      [uuidv4(), id]
+      [randomUUID(), id]
     );
 
     return rows[0];

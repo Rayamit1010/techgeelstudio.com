@@ -1,6 +1,6 @@
 import { S3Client, PutObjectCommand, DeleteObjectCommand, GetObjectCommand } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from 'node:crypto';
 
 const s3 = new S3Client({
   region: process.env.AWS_REGION || 'ap-south-1',
@@ -22,7 +22,7 @@ export const storageService = {
     folder = 'uploads'
   ): Promise<string> {
     const ext = originalName.split('.').pop() || 'bin';
-    const key = `${folder}/${uuidv4()}.${ext}`;
+    const key = `${folder}/${randomUUID()}.${ext}`;
 
     await s3.send(
       new PutObjectCommand({

@@ -16,6 +16,12 @@ return [
 
     'default' => env('MAIL_MAILER', 'log'),
 
+    // Hostinger adds aligned DKIM after relay processing. Application signing
+    // is opt-in for other, separately verified transports.
+    'dkim' => [
+        'enabled' => env('MAIL_DKIM_ENABLED', false),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Mailer Configurations
@@ -97,6 +103,16 @@ return [
             'retry_after' => 60,
         ],
 
+    ],
+
+    // Optional mailbox read access for the Email Accounts Agent. The agent
+    // only reports readiness unless an IMAP client is explicitly invoked.
+    'imap' => [
+        'host'       => env('MAIL_IMAP_HOST'),
+        'port'       => env('MAIL_IMAP_PORT', 993),
+        'username'   => env('MAIL_IMAP_USERNAME'),
+        'password'   => env('MAIL_IMAP_PASSWORD'),
+        'encryption' => env('MAIL_IMAP_ENCRYPTION', 'ssl'),
     ],
 
     /*

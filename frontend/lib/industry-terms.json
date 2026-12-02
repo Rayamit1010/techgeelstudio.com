@@ -1,0 +1,76 @@
+{
+  "_comment": "Which blog posts belong on each industry page, by words in the title or target keyword. Used by scripts/generate-topic-reads.mjs. Pad short words with spaces.",
+  "industries": {
+    "real-estate": [
+      "real estate",
+      "property",
+      "properties",
+      "realtor",
+      "builder",
+      "flats",
+      "apartment",
+      "housing"
+    ],
+    "ecommerce": [
+      "ecommerce",
+      "e-commerce",
+      "shopify",
+      "woocommerce",
+      " d2c ",
+      "online store",
+      "dropshipping"
+    ],
+    "saas": [
+      "saas",
+      "software company",
+      "b2b software",
+      "product-led"
+    ],
+    "healthcare": [
+      "clinic",
+      "hospital",
+      "doctor",
+      "dental",
+      "healthcare",
+      "medical"
+    ],
+    "education": [
+      "education",
+      "edtech",
+      "school",
+      "coaching",
+      "institute",
+      "university",
+      "enrol"
+    ],
+    "automotive": [
+      "automotive",
+      "car dealer",
+      "auto dealer",
+      "detailing",
+      "car service",
+      "automobile"
+    ],
+    "hospitality": [
+      "hotel",
+      "resort",
+      "restaurant",
+      "hospitality",
+      "travel",
+      "homestay"
+    ],
+    "manufacturing": [
+      "manufactur",
+      "industrial",
+      "exporter",
+      "b2b lead"
+    ],
+    "local-businesses": [
+      "local business",
+      "small business",
+      "google business profile",
+      "local seo",
+      "salon"
+    ]
+  }
+}

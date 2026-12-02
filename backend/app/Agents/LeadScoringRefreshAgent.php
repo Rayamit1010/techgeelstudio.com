@@ -25,7 +25,7 @@ class LeadScoringRefreshAgent extends BaseAgent
         $alertPhone = $this->cfg('alert_phone', env('SALES_ALERT_PHONE', '919354223369'));
 
         // Only rescore active pipeline leads
-        $leads = Lead::whereIn('status', ['new', 'contacted', 'qualified'])
+        $leads = Lead::prospects()->whereIn('status', Lead::ACTIVE_STATUSES)
             ->orderBy('updated_at')
             ->get();
 
@@ -100,3 +100,4 @@ MSG;
         }
     }
 }
+

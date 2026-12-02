@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from 'node:crypto';
 import { query } from '../config/database';
 import { streamResponse, detectIntent } from '../services/aiOrchestrator';
 import { creditService } from '../services/creditService';
@@ -53,7 +53,7 @@ export const chatController = {
     const { rows } = await query<Chat>(
       `INSERT INTO chats (id, user_id, title, model_used, provider)
        VALUES ($1, $2, $3, $4, $5) RETURNING *`,
-      [uuidv4(), userId, title, model || intent.model, intent.provider]
+      [randomUUID(), userId, title, model || intent.model, intent.provider]
     );
 
     res.status(201).json({ chat: rows[0] });
@@ -86,7 +86,7 @@ export const chatController = {
     if (balance < 1) throw new AppError('Insufficient credits', 402, 'INSUFFICIENT_CREDITS');
 
     // Save user message
-    const userMsgId = uuidv4();
+    const userMsgId = randomUUID();
     await query(
       `INSERT INTO messages (id, chat_id, role, content) VALUES ($1, $2, 'user', $3)`,
       [userMsgId, chatId, content]
@@ -104,7 +104,7 @@ export const chatController = {
     res.setHeader('Connection', 'keep-alive');
     res.flushHeaders();
 
-    const assistantMsgId = uuidv4();
+    const assistantMsgId = randomUUID();
     let fullContent = '';
 
     await streamResponse({

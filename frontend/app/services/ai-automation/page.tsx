@@ -4,34 +4,34 @@ import FAQSection from "@/components/sections/FAQSection";
 import { serviceProofContent } from "@/lib/proof-data";
 
 export const metadata: Metadata = {
-  title: "AI Automation Services India | Cut 80% Manual Work", // template adds brand
-  description: "End-to-end workflow automation, RPA, AI data processing, document extraction & intelligent decision engines. Average 40 hours/week saved per client.",
+  title: "AI Automation Services India | Workflow & Process Automation", // template adds brand
+  description: "End-to-end workflow automation, RPA, AI data processing, document extraction & intelligent decision engines, starting with the repetitive work that costs your team the most time.",
   alternates: { canonical: "https://techgeekstudio.com/services/ai-automation" },
   openGraph: {
-    title: "AI Automation Services India | Cut 80% Manual Work | TechGeekStudio",
-    description: "End-to-end workflow automation, RPA, AI data processing, document extraction & intelligent decision engines. Average 40 hours/week saved per client.",
+    title: "AI Automation Services India | Workflow & Process Automation | TechGeekStudio",
+    description: "End-to-end workflow automation, RPA, AI data processing, document extraction & intelligent decision engines, starting with the repetitive work that costs your team the most time.",
     url: "https://techgeekstudio.com/services/ai-automation",
     images: [{ url: "https://techgeekstudio.com/og/ai-automation.png", width: 1200, height: 630, alt: "TechGeekStudio AI Automation" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI Automation Services India | Cut 80% Manual Work | TechGeekStudio",
-    description: "Workflow automation, RPA, AI data processing & intelligent decision engines. 40 hours/week saved avg.",
+    title: "AI Automation Services India | Workflow & Process Automation | TechGeekStudio",
+    description: "Workflow automation, RPA, AI data processing & intelligent decision engines for Indian businesses.",
     images: ["https://techgeekstudio.com/og/ai-automation.png"],
   },
 };
 
 const data = {
   hideSchemas: true,
-  color: "#0AFF9D",
+  color: "#2563EB",
   badge: "AI Automation",
   title: "Automate Everything.",
   titleHighlight: "Scale Without Limits.",
   subtitle: "Replace repetitive manual work with intelligent AI workflows. From lead nurturing to invoice processing — we automate the tasks that drain your team so you can focus on growth.",
   heroStats: [
-    { value: "80%", label: "Manual Work Eliminated" },
-    { value: "10×", label: "Process Speed Increase" },
-    { value: "40hrs", label: "Avg. Weekly Hours Saved" },
+    { value: "Map", label: "Workflow Discovery" },
+    { value: "Build", label: "Automations + Agents" },
+    { value: "Track", label: "Hours Saved Reports" },
   ],
   services: [
     { title: "Workflow Automation", desc: "Design and deploy end-to-end automated workflows across your CRM, email, spreadsheets, and custom tools using AI decision logic." },
@@ -53,6 +53,7 @@ const data = {
   faq: [],
   slug: "ai-automation",
   longForm: [
+    {"heading": "n8n workflow automation services", "body": ["Connect approved lead forms, CRM, email and reporting tools through a documented n8n workflow. Agree where it runs, who owns the credentials and what happens when an upstream provider fails before implementation.", "A working demonstration should include a successful run, a repeat event, a provider error and recovery. Scope retries, idempotency, monitoring, human approval and running costs separately from the initial build. Do not send live customer data through a demo without an agreed data-handling plan."]},
     {
       heading: "Automation That Pays for Itself",
       body: [
@@ -152,11 +153,10 @@ const serviceJsonLd = {
   "@context": "https://schema.org",
   "@type": "Service",
   name: "AI Automation Services India",
-  description: "Cut manual work by 80% with AI-powered business automation. Workflow automation, RPA, AI data processing, intelligent document handling — all tailored for your business.",
+  description: "Reduce repetitive manual work with AI-powered business automation. Workflow automation, RPA, AI data processing, intelligent document handling — all tailored for your business.",
   url: "https://techgeekstudio.com/services/ai-automation",
   provider: { "@type": "Organization", "@id": "https://techgeekstudio.com/#organization", name: "TechGeekStudio" },
   areaServed: { "@type": "Country", name: "India" },
-  offers: { "@type": "Offer", price: "30000", priceCurrency: "INR", availability: "https://schema.org/InStock" },
 };
 
 const breadcrumbJsonLd = {

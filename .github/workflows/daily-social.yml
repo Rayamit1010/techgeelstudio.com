@@ -1,0 +1,85 @@
+name: Daily Social Post (multi-platform)
+
+# Trending-topic post to Facebook + Instagram, every day.
+# 05:30 UTC = 11:00 AM IST. Also runnable on demand (with a dry-run option).
+on:
+  # Hostinger cron remains the preferred on-the-minute trigger. This GitHub
+  # schedule is a recovery fallback when the host cron is paused or fails.
+  #
+  # GitHub's scheduler is best-effort and was firing this job 1-3 HOURS after the
+  # 11:00 IST target (Aug 2 13:12, Aug 3 14:14, Aug 5 13:28, Aug 7 12:09). The
+  # host fires on the minute. The guard prevents a duplicate if both run on one
+  # day, while the fallback covers a silent host-cron outage.
+  schedule:
+    - cron: '30 5 * * *' # 05:30 UTC = 11:00 IST
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Render + resolve only, do not publish"
+        type: boolean
+        default: false
+      skip_instagram:
+        description: "Post to Facebook only"
+        type: boolean
+        default: false
+
+concurrency:
+  group: daily-social
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "20"
+
+      - name: Install Node deps
+        working-directory: social-autopilot
+        run: npm ci || npm install
+
+      - name: Install paramiko (reliable SFTP upload)
+        run: python3 -m pip install --user paramiko
+
+      - name: Publish daily post
+        working-directory: social-autopilot
+        env:
+          FB_TOKEN: ${{ secrets.FB_TOKEN }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_USER_ID: ${{ vars.THREADS_USER_ID }}
+          LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+          LINKEDIN_ORG_ID: ${{ vars.LINKEDIN_ORG_ID }}
+          X_ENABLED: ${{ vars.SOCIAL_X_ENABLED }}
+          X_USER_ACCESS_TOKEN: ${{ secrets.X_USER_ACCESS_TOKEN }}
+          YOUTUBE_ENABLED: ${{ vars.SOCIAL_YOUTUBE_ENABLED }}
+          YOUTUBE_ACCESS_TOKEN: ${{ secrets.YOUTUBE_ACCESS_TOKEN }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_PRIVACY: ${{ vars.YOUTUBE_PRIVACY || 'private' }}
+          SOCIAL_TIMEZONE: Asia/Kolkata
+          SOCIAL_TREND_FEEDS: ${{ vars.SOCIAL_TREND_FEEDS }}
+          PYTHON_BIN: python3
+          # Gemini is preferred (Google AI Studio free tier); OpenRouter is the
+          # fallback. Without these two lines the runner never sees the key and
+          # the agent silently falls back to the curated topic bank.
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-flash-latest' }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
+          FB_PAGE_NAME: ${{ vars.FB_PAGE_NAME }}
+          FACEBOOK_REELS_ENABLED: ${{ vars.SOCIAL_FACEBOOK_REELS_ENABLED || '1' }}
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_PORT: ${{ secrets.SFTP_PORT }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          SFTP_PASS: ${{ secrets.SFTP_PASSWORD }}
+          REMOTE_SOCIAL_DIR: ${{ vars.REMOTE_SOCIAL_DIR }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+          SKIP_INSTAGRAM: ${{ inputs.skip_instagram && '1' || '' }}
+        run: node index.js
+
+

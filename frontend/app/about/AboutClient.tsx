@@ -1,29 +1,28 @@
 "use client";
 import { useRef } from "react";
-import Link from "next/link";
 import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
 import CtaBanner from "@/components/sections/CtaBanner";
 
 const stats = [
-  { value: "SEO", label: "Search Systems", color: "#0AFF9D" },
-  { value: "PPC", label: "Paid Growth", color: "#7B2FFF" },
-  { value: "CRO", label: "Conversion Focus", color: "#FF3CAC" },
-  { value: "AI", label: "Workflow Support", color: "#0AFF9D" },
+  { value: "SEO", label: "Search Systems", color: "#2563EB" },
+  { value: "PPC", label: "Paid Growth", color: "#4338CA" },
+  { value: "CRO", label: "Conversion Focus", color: "#7C3AED" },
+  { value: "AI", label: "Workflow Support", color: "#2563EB" },
 ];
 
 const values = [
   { icon: "🎯", title: "Results First", desc: "Every decision is driven by data and measured by ROI." },
   { icon: "🤖", title: "AI-Augmented", desc: "We use AI as a force multiplier for human creativity." },
   { icon: "🔍", title: "Radical Transparency", desc: "You'll always know what we're doing and how it's performing." },
-  { icon: "🚀", title: "Speed Without Compromise", desc: "48-hour onboarding. Weekly deliverables. We move fast." },
+  { icon: "🚀", title: "Speed Without Compromise", desc: "Clear milestones and an onboarding schedule agreed around your scope and access." },
   { icon: "🤝", title: "Partnership Mindset", desc: "We win when you win." },
   { icon: "📈", title: "Compound Growth", desc: "We build systems that get stronger over time." },
 ];
 
 const team = [
-  { name: "Rahul Sharma", role: "Founder & CEO", avatar: "RS", color: "#0AFF9D", bio: "Growth strategist focused on practical SEO, paid acquisition, and conversion systems." },
-  { name: "Priya Nair", role: "Head of SEO", avatar: "PN", color: "#7B2FFF", bio: "SEO strategist focused on technical cleanup and measurable search visibility." },
-  { name: "Arjun Mehta", role: "Head of Paid Media", avatar: "AM", color: "#FF3CAC", bio: "Paid media specialist focused on cleaner tracking and lead quality." },
+  { name: "Strategy & SEO", role: "Search visibility", avatar: "SEO", color: "#2563EB", bio: "Technical cleanup, content and local SEO, planned around the searches your buyers actually make." },
+  { name: "Paid media", role: "Google & Meta ads", avatar: "ADS", color: "#4338CA", bio: "Campaigns built on clean conversion tracking, judged on lead quality rather than clicks." },
+  { name: "Web & automation", role: "Sites, CRM & AI workflows", avatar: "WEB", color: "#7C3AED", bio: "Fast websites, landing pages and the automations that follow up on every enquiry." },
 ];
 
 export default function AboutClient() {
@@ -50,6 +49,7 @@ export default function AboutClient() {
           <span className="section-label">About TechGeekStudio</span>
           <h1 style={{ fontSize: "clamp(2.5rem, 5vw, 4rem)", fontWeight: 800, lineHeight: 1.1, margin: "1rem 0 1.5rem" }}>We Build <span className="gradient-text-mint">Growth Engines.</span></h1>
           <p style={{ fontSize: "1.2rem", color: "var(--color-text-secondary)", lineHeight: 1.8, marginBottom: "3rem", maxWidth: 700 }}>Founded in 2020, TechGeekStudio started with one mission: prove that small and mid-size businesses deserve the same AI-powered marketing sophistication as enterprise brands.</p>
+          <p style={{ fontSize: "1rem", color: "var(--color-text-secondary)", marginTop: "-2rem", marginBottom: "3rem" }}>Led by <strong style={{ color: "var(--color-text-primary)" }}>Amit Ray</strong>, Founder &amp; CEO.</p>
           <div style={{ display: "flex", gap: "2.5rem", flexWrap: "wrap" }}>
             {stats.map((s) => (
               <div key={s.label} className="about-stat">
@@ -64,14 +64,14 @@ export default function AboutClient() {
       <section className="section-padding" style={{ background: "var(--color-bg)" }}>
         <div className="container">
           <h2 style={{ fontSize: "2rem", fontWeight: 800, margin: "0 0 1rem" }}>Our <span className="gradient-text-violet">Mission</span></h2>
-          <p style={{ color: "var(--color-text-secondary)", lineHeight: 1.8, maxWidth: 700 }}>With AI-assisted workflows and a team of focused specialists, we make senior-level SEO, ads, content, and conversion thinking more accessible to growing teams.</p>
+          <p style={{ color: "var(--color-text-secondary)", lineHeight: 1.8, maxWidth: 700 }}>With AI-assisted workflows, we make senior-level SEO, ads, content, and conversion thinking more accessible to growing teams.</p>
         </div>
       </section>
 
       <section className="section-padding" style={{ background: "var(--color-bg-dark)" }} ref={valuesRef}>
         <div className="container">
           <h2 style={{ fontSize: "2rem", fontWeight: 800, margin: "0 0 2rem", textAlign: "center" }}>Our <span className="gradient-text-pink">Values</span></h2>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1.5rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "1.5rem" }}>
             {values.map((v) => (
               <div key={v.title} className="value-card" style={{ background: "var(--color-bg-card)", border: "1px solid var(--color-border)", borderRadius: "var(--radius-lg)", padding: "2rem", display: "flex", flexDirection: "column", gap: "0.75rem" }}>
                 <div style={{ fontSize: "2rem" }}>{v.icon}</div>
@@ -85,8 +85,8 @@ export default function AboutClient() {
 
       <section className="section-padding" style={{ background: "var(--color-bg)" }} ref={teamRef}>
         <div className="container">
-          <h2 style={{ fontSize: "2rem", fontWeight: 800, margin: "0 0 2rem", textAlign: "center" }}>The <span className="gradient-text-mint">Team</span></h2>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1.5rem" }}>
+          <h2 style={{ fontSize: "2rem", fontWeight: 800, margin: "0 0 2rem", textAlign: "center" }}>What we <span className="gradient-text-mint">cover</span></h2>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "1.5rem" }}>
             {team.map((member) => (
               <div key={member.name} className="team-card" style={{ background: "var(--color-bg-card)", border: "1px solid var(--color-border)", borderRadius: "var(--radius-lg)", padding: "2rem", display: "flex", gap: "1.25rem", alignItems: "flex-start" }}>
                 <div style={{ width: "64px", height: "64px", minWidth: "64px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: "1rem", background: `${member.color}20`, color: member.color }}>{member.avatar}</div>

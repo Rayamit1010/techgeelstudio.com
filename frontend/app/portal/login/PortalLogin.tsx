@@ -50,17 +50,17 @@ export default function PortalLogin() {
 
       <style>{`
         .pl-wrap { min-height: 60vh; display: flex; align-items: center; justify-content: center; }
-        .pl-card { width: 100%; max-width: 400px; background: var(--color-bg-card, rgba(255,255,255,0.03)); border: 1px solid var(--color-border, rgba(255,255,255,0.1)); border-radius: 16px; padding: 2rem; }
+        .pl-card { width: 100%; max-width: 400px; background: var(--color-bg-card, rgba(15, 23, 42, 0.03)); border: 1px solid var(--color-border, rgba(15, 23, 42, 0.1)); border-radius: 16px; padding: 2rem; }
         .pl-card h1 { font-size: 1.5rem; margin: 0 0 0.4rem; }
         .pl-sub { font-size: 0.88rem; color: var(--color-text-secondary, #8888AA); margin: 0 0 1.5rem; }
         .pl-label { display: block; font-size: 0.82rem; color: var(--color-text-secondary, #8888AA); margin-bottom: 1rem; }
-        .pl-input { display: block; width: 100%; margin-top: 0.35rem; background: rgba(255,255,255,0.05); border: 1px solid var(--color-border, rgba(255,255,255,0.15)); border-radius: 10px; padding: 0.7rem 0.9rem; color: var(--color-text-primary, #F0F0FF); font-size: 0.95rem; outline: none; box-sizing: border-box; }
-        .pl-input:focus { border-color: #7B2FFF; }
-        .pl-error { color: #FF3CAC; font-size: 0.85rem; margin: 0 0 1rem; }
-        .pl-btn { width: 100%; background: linear-gradient(135deg, #7B2FFF, #0AFF9D); color: #fff; border: none; border-radius: 10px; padding: 0.8rem; font-weight: 700; font-size: 0.95rem; cursor: pointer; }
+        .pl-input { display: block; width: 100%; margin-top: 0.35rem; background: rgba(15, 23, 42, 0.05); border: 1px solid var(--color-border, rgba(15, 23, 42, 0.15)); border-radius: 10px; padding: 0.7rem 0.9rem; color: var(--color-text-primary, #0F172A); font-size: 0.95rem; outline: none; box-sizing: border-box; }
+        .pl-input:focus { border-color: #4338CA; }
+        .pl-error { color: #7C3AED; font-size: 0.85rem; margin: 0 0 1rem; }
+        .pl-btn { width: 100%; background: linear-gradient(135deg, #4338CA, #2563EB); color: #fff; border: none; border-radius: 10px; padding: 0.8rem; font-weight: 700; font-size: 0.95rem; cursor: pointer; }
         .pl-btn:disabled { opacity: 0.6; cursor: default; }
         .pl-help { font-size: 0.8rem; color: var(--color-text-muted, #666); margin: 1.25rem 0 0; text-align: center; }
-        .pl-help a { color: #0AFF9D; }
+        .pl-help a { color: #2563EB; }
       `}</style>
     </div>
   );

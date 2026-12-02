@@ -23,10 +23,43 @@ class BlogController extends Controller
         $query = Blog::with(['author:id,name', 'category:id,name,slug'])
             ->where('status', 'published')
             ->latest('published_at')
-            // Include truncated content for API consumers; full content on single-post endpoint
+            // Carries everything a rendered post page needs, not just card fields.
+            //
+            // The static build used to fetch this list for the slugs and then
+            // re-fetch every post individually — one request per published
+            // post, fired at a shared host by 11 parallel workers. A slice of
+            // those requests was dropped on every run, and each drop shipped a
+            // post as an empty SPA shell, so the build gate refused to deploy:
+            // 18 of 20 runs to 2026-08-24 failed this way, on a DIFFERENT set
+            // of slugs each time.
+            //
+            // canonical_url and schema_markup were the only two fields the
+            // post page needed that this list did not already carry. With them
+            // here one crawl of this endpoint renders every page, so there is
+            // no burst of per-post requests left to drop.
             ->select(['id','title','slug','excerpt','content','featured_image','seo_title','seo_description',
+                      'canonical_url','schema_markup',
                       'published_at','reading_time','word_count','author_id','category_id','status',
                       'tags','target_keyword','ai_generated','created_at','updated_at']);
+
+        // ?fields=card: what a post card needs, nothing more. The full select
+        // above exists for the static build, but three BROWSER fetches used it
+        // too - the homepage's latest posts, /blog, and "related posts" on
+        // every article - and downloaded every article's full text to draw
+        // cards: 95 KB for 3 cards, 181 KB for related posts on each article
+        // view, 1 MB on /blog.
+        // ?fields=sitemap: just enough to list a post and decide whether it
+        // belongs in the sitemap (canonical_url), for the static build.
+        if ($request->query('fields') === 'sitemap') {
+            $query->select(['id', 'slug', 'canonical_url', 'published_at', 'updated_at']);
+        }
+
+        if ($request->query('fields') === 'card') {
+            // target_keyword and canonical_url let the build group posts by
+            // service and skip posts consolidated onto another post.
+            $query->select(['id', 'title', 'slug', 'excerpt', 'featured_image', 'published_at',
+                            'reading_time', 'author_id', 'category_id', 'tags', 'target_keyword', 'canonical_url']);
+        }
 
         if ($request->category) {
             $query->whereHas('category', fn($q) => $q->where('slug', $request->category));

@@ -29,7 +29,6 @@ const serviceJsonLd = {
   url: "https://techgeekstudio.com/services/ui-ux",
   provider: { "@type": "Organization", "@id": "https://techgeekstudio.com/#organization", name: "TechGeekStudio" },
   areaServed: { "@type": "Country", name: "India" },
-  offers: { "@type": "Offer", price: "30000", priceCurrency: "INR", availability: "https://schema.org/InStock" },
 };
 
 const breadcrumbJsonLd = {
@@ -44,16 +43,16 @@ const breadcrumbJsonLd = {
 
 const data = {
   hideSchemas: true,
-  color: "#7B2FFF",
+  color: "#4338CA",
   badge: "UI / UX Design",
   title: "Interfaces That",
   titleHighlight: "People Actually Want to Use.",
   subtitle:
     "Great design is invisible — it just works. We research, prototype, test, and iterate until every pixel serves a purpose and every interaction feels effortless for your users.",
   heroStats: [
-    { value: "+180%", label: "Avg. Conversion Rate Lift" },
-    { value: "70%", label: "Drop in User Abandonment" },
-    { value: "4.9★", label: "Usability Test Scores" },
+    { value: "Research", label: "User Journeys" },
+    { value: "Figma", label: "Prototypes" },
+    { value: "Systems", label: "Reusable Components" },
   ],
   services: [
     {

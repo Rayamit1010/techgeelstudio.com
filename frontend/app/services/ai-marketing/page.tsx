@@ -3,18 +3,18 @@ import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate"
 import FAQSection from "@/components/sections/FAQSection";
 
 export const metadata: Metadata = {
-  title: "AI Marketing Services India | GEO, AEO & AI SEO", // template adds brand
+  title: "AI Marketing Services India | Campaigns & Automation", // template adds brand
   description: "Rank in ChatGPT, Perplexity, and Google AI Overviews. Our AI marketing stack covers GEO, AEO, predictive analytics, and automated campaign optimization.",
   alternates: { canonical: "https://techgeekstudio.com/services/ai-marketing" },
   openGraph: {
-    title: "AI Marketing Services India | GEO, AEO & AI SEO | TechGeekStudio",
+    title: "AI Marketing Services India | Campaigns & Automation | TechGeekStudio",
     description: "Rank in ChatGPT, Perplexity, and Google AI Overviews. GEO, AEO, predictive analytics, and automated campaign optimization.",
     url: "https://techgeekstudio.com/services/ai-marketing",
     images: [{ url: "https://techgeekstudio.com/og/ai-marketing.png", width: 1200, height: 630, alt: "TechGeekStudio AI Marketing" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI Marketing Services India | GEO, AEO & AI SEO | TechGeekStudio",
+    title: "AI Marketing Services India | Campaigns & Automation | TechGeekStudio",
     description: "Rank in ChatGPT, Perplexity, and Google AI Overviews. GEO, AEO & automated campaign optimization.",
     images: ["https://techgeekstudio.com/og/ai-marketing.png"],
   },
@@ -28,7 +28,6 @@ const serviceJsonLd = {
   url: "https://techgeekstudio.com/services/ai-marketing",
   provider: { "@type": "Organization", "@id": "https://techgeekstudio.com/#organization", name: "TechGeekStudio" },
   areaServed: { "@type": "Country", name: "India" },
-  offers: { "@type": "Offer", price: "30000", priceCurrency: "INR", availability: "https://schema.org/InStock" },
 };
 
 const breadcrumbJsonLd = {
@@ -43,7 +42,7 @@ const breadcrumbJsonLd = {
 
 const data = {
   hideSchemas: true,
-  color: "#FF3CAC",
+  color: "#7C3AED",
   badge: "AI Marketing",
   title: "Marketing That",
   titleHighlight: "Thinks & Learns.",

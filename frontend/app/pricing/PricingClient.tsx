@@ -1,8 +1,10 @@
 "use client";
+import TermsAtGlance from "@/components/sections/TermsAtGlance";
 import { useState, useRef } from "react";
 import Link from "next/link";
 import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
 import CtaBanner from "@/components/sections/CtaBanner";
+import BreakEvenCalculator from "@/components/sections/BreakEvenCalculator";
 import { useExperiment } from "@/components/common/Experiment";
 import { trackExperimentClick, trackPricingCTA } from "@/lib/analytics";
 
@@ -11,7 +13,7 @@ type BillingCycle = "monthly" | "annual";
 const plans = [
   {
     name: "Starter",
-    color: "#0AFF9D",
+    color: "#2563EB",
     monthly: 25000,
     annual: 20000,
     badge: null,
@@ -28,7 +30,7 @@ const plans = [
   },
   {
     name: "Growth",
-    color: "#7B2FFF",
+    color: "#4338CA",
     monthly: 55000,
     annual: 45000,
     badge: "Most Popular",
@@ -47,7 +49,7 @@ const plans = [
   },
   {
     name: "Scale",
-    color: "#FF3CAC",
+    color: "#7C3AED",
     monthly: 120000,
     annual: 99000,
     badge: "Best ROI",
@@ -69,6 +71,8 @@ const plans = [
   },
 ];
 
+// Kept for the pricing content model; add-ons are not currently rendered.
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const addons = [
   { name: "Extra Blog Posts", price: "₹3,500/post", desc: "SEO-optimized, AI-assisted, human-edited" },
   { name: "Landing Page Design", price: "₹15,000 one-time", desc: "Conversion-focused, mobile-first" },
@@ -125,7 +129,7 @@ function ROICalculator() {
             See Your <span className="gradient-text-mint">Projected Growth</span>
           </h2>
           <p style={{ color: "var(--color-text-secondary)", maxWidth: 480, margin: "0.75rem auto 0" }}>
-            Based on median results from similar clients. Your actual results depend on industry, competition, and execution.
+            An illustration using assumed growth multipliers, not measured client results. Your actual results depend on industry, competition, and execution.
           </p>
         </div>
         <div
@@ -137,7 +141,7 @@ function ROICalculator() {
             padding: "2.5rem",
           }}
         >
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "2rem", marginBottom: "2.5rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "2rem", marginBottom: "2.5rem" }}>
             <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
               <label style={{ fontSize: "0.8rem", fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase", color: "var(--color-text-secondary)" }}>
                 Current Monthly Revenue
@@ -153,12 +157,12 @@ function ROICalculator() {
                   width: "100%",
                   height: "4px",
                   borderRadius: "4px",
-                  background: "rgba(255,255,255,0.1)",
+                  background: "rgba(15, 23, 42, 0.1)",
                   outline: "none",
                   cursor: "pointer",
                 }}
               />
-              <span style={{ fontSize: "1.1rem", fontWeight: 800, color: "#0AFF9D" }}>{fmt(revenue)}/mo</span>
+              <span style={{ fontSize: "1.1rem", fontWeight: 800, color: "#2563EB" }}>{fmt(revenue)}/mo</span>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
               <label style={{ fontSize: "0.8rem", fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase", color: "var(--color-text-secondary)" }}>
@@ -175,12 +179,12 @@ function ROICalculator() {
                   width: "100%",
                   height: "4px",
                   borderRadius: "4px",
-                  background: "rgba(255,255,255,0.1)",
+                  background: "rgba(15, 23, 42, 0.1)",
                   outline: "none",
                   cursor: "pointer",
                 }}
               />
-              <span style={{ fontSize: "1.1rem", fontWeight: 800, color: "#0AFF9D" }}>
+              <span style={{ fontSize: "1.1rem", fontWeight: 800, color: "#2563EB" }}>
                 {traffic.toLocaleString("en-IN")} visitors
               </span>
             </div>
@@ -188,14 +192,14 @@ function ROICalculator() {
               <label style={{ fontSize: "0.8rem", fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase", color: "var(--color-text-secondary)" }}>
                 Selected Plan
               </label>
-              <div style={{ display: "flex", gap: 0, background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "10px", overflow: "hidden" }}>
+              <div style={{ display: "flex", gap: 0, background: "rgba(15,23,42,0.03)", border: "1px solid rgba(15, 23, 42, 0.08)", borderRadius: "10px", overflow: "hidden" }}>
                 {(["Starter", "Growth", "Scale"] as const).map((p) => (
                   <button
                     key={p}
                     onClick={() => setPlan(p)}
                     style={{
                       flex: 1,
-                      background: plan === p ? "#7B2FFF" : "transparent",
+                      background: plan === p ? "#4338CA" : "transparent",
                       border: "none",
                       padding: "10px",
                       fontSize: "0.85rem",
@@ -212,11 +216,11 @@ function ROICalculator() {
             </div>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1.5rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "1.5rem" }}>
             <div
               style={{
-                background: "rgba(255,255,255,0.04)",
-                border: "1px solid rgba(255,255,255,0.08)",
+                background: "rgba(15,23,42,0.03)",
+                border: "1px solid rgba(15, 23, 42, 0.08)",
                 borderRadius: "16px",
                 padding: "1.5rem",
                 display: "flex",
@@ -228,7 +232,7 @@ function ROICalculator() {
               <span style={{ fontSize: "0.75rem", fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase", color: "var(--color-text-secondary)" }}>
                 Projected Traffic
               </span>
-              <span style={{ fontSize: "clamp(1.8rem, 3vw, 2.5rem)", fontWeight: 900, lineHeight: 1.1, color: "#0AFF9D" }}>
+              <span style={{ fontSize: "clamp(1.8rem, 3vw, 2.5rem)", fontWeight: 700, lineHeight: 1.1, color: "#2563EB" }}>
                 {projTraffic.toLocaleString("en-IN")}/mo
               </span>
               <span style={{ fontSize: "0.78rem", color: "var(--color-text-secondary)" }}>
@@ -237,8 +241,8 @@ function ROICalculator() {
             </div>
             <div
               style={{
-                background: "rgba(255,255,255,0.04)",
-                border: "1px solid rgba(255,255,255,0.08)",
+                background: "rgba(15,23,42,0.03)",
+                border: "1px solid rgba(15, 23, 42, 0.08)",
                 borderRadius: "16px",
                 padding: "1.5rem",
                 display: "flex",
@@ -250,7 +254,7 @@ function ROICalculator() {
               <span style={{ fontSize: "0.75rem", fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase", color: "var(--color-text-secondary)" }}>
                 Projected Revenue
               </span>
-              <span style={{ fontSize: "clamp(1.8rem, 3vw, 2.5rem)", fontWeight: 900, lineHeight: 1.1, color: "#7B2FFF" }}>
+              <span style={{ fontSize: "clamp(1.8rem, 3vw, 2.5rem)", fontWeight: 700, lineHeight: 1.1, color: "#4338CA" }}>
                 {fmt(projRevenue)}/mo
               </span>
               <span style={{ fontSize: "0.78rem", color: "var(--color-text-secondary)" }}>
@@ -259,8 +263,8 @@ function ROICalculator() {
             </div>
             <div
               style={{
-                background: "rgba(255,60,172,0.04)",
-                border: "1px solid rgba(255,60,172,0.25)",
+                background: "rgba(124,58,237,0.04)",
+                border: "1px solid rgba(124,58,237,0.25)",
                 borderRadius: "16px",
                 padding: "1.5rem",
                 display: "flex",
@@ -272,7 +276,7 @@ function ROICalculator() {
               <span style={{ fontSize: "0.75rem", fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase", color: "var(--color-text-secondary)" }}>
                 6-Month ROI Estimate
               </span>
-              <span style={{ fontSize: "clamp(1.8rem, 3vw, 2.5rem)", fontWeight: 900, lineHeight: 1.1, color: "#FF3CAC" }}>
+              <span style={{ fontSize: "clamp(1.8rem, 3vw, 2.5rem)", fontWeight: 700, lineHeight: 1.1, color: "#7C3AED" }}>
                 {roi > 0 ? `${roi}%` : "Calculating..."}
               </span>
               <span style={{ fontSize: "0.78rem", color: "var(--color-text-secondary)" }}>
@@ -281,7 +285,7 @@ function ROICalculator() {
             </div>
           </div>
           <p style={{ fontSize: "0.72rem", color: "var(--color-text-secondary)", textAlign: "center", margin: "1.5rem 0 0" }}>
-            *Projections based on median client results. Not a guarantee. Results vary by industry, budget, and competition.
+            *Illustrative projection from assumed multipliers, not client data. Not a guarantee. Results vary by industry, budget, and competition.
           </p>
         </div>
       </div>
@@ -393,8 +397,8 @@ export default function PricingClient() {
                 Annual{" "}
                 <span
                   style={{
-                    background: billing === "annual" ? "rgba(0,0,0,0.2)" : "rgba(10,255,157,0.2)",
-                    color: billing === "annual" ? "#000" : "#0AFF9D",
+                    background: billing === "annual" ? "rgba(0,0,0,0.2)" : "rgba(37,99,235,0.2)",
+                    color: billing === "annual" ? "#000" : "#2563EB",
                     fontSize: "0.7rem",
                     padding: "0.15rem 0.5rem",
                     borderRadius: "100px",
@@ -408,9 +412,10 @@ export default function PricingClient() {
         </div>
       </section>
 
+      <div className="container"><TermsAtGlance /></div>
       <section className="section-padding" style={{ background: "var(--color-bg)" }} ref={plansRef}>
         <div className="container">
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1.5rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "1.5rem" }}>
             {plans.map((plan) => (
               <div
                 key={plan.name}
@@ -458,7 +463,7 @@ export default function PricingClient() {
                     <span style={{ fontSize: "0.875rem", color: "var(--color-text-secondary)" }}>/mo</span>
                   </div>
                   {billing === "annual" && (
-                    <div style={{ fontSize: "0.75rem", color: "#0AFF9D", marginTop: "-0.5rem" }}>
+                    <div style={{ fontSize: "0.75rem", color: "#2563EB", marginTop: "-0.5rem" }}>
                       Save {formatINR((plan.monthly - plan.annual) * 12)}/year
                     </div>
                   )}
@@ -486,7 +491,7 @@ export default function PricingClient() {
                   ))}
                 </div>
                 <Link
-                  href="/contact"
+                  href={`/contact/?plan=${encodeURIComponent(plan.name)}`}
                   onClick={() => { trackPricingCTA(plan.name); trackExperimentClick("pricing_cta", pricingCta); }}
                   style={{
                     width: "100%",
@@ -496,7 +501,7 @@ export default function PricingClient() {
                     fontWeight: 700,
                     fontSize: "0.875rem",
                     textDecoration: "none",
-                    background: plan.badge === "Most Popular" ? "linear-gradient(135deg, #0AFF9D, #7B2FFF)" : "transparent",
+                    background: plan.badge === "Most Popular" ? "linear-gradient(135deg, #2563EB, #4338CA)" : "transparent",
                     color: plan.badge === "Most Popular" ? "#000" : "inherit",
                     border: plan.badge === "Most Popular" ? "none" : `1px solid var(--color-border)`,
                     cursor: "pointer",
@@ -511,33 +516,9 @@ export default function PricingClient() {
         </div>
       </section>
 
-      <ROICalculator />
+      <BreakEvenCalculator />
 
-      <section className="section-padding" style={{ background: "var(--color-bg)" }}>
-        <div className="container" style={{ maxWidth: 760 }}>
-          <div style={{ textAlign: "center", marginBottom: "3rem" }}>
-            <span className="section-label">FAQ</span>
-            <h2>Pricing Questions Answered</h2>
-          </div>
-          {[
-            { q: "Are there setup fees?", a: "No setup fees for any plan. You pay only the monthly rate from day one." },
-            { q: "Can I cancel anytime?", a: "Yes. All plans are month-to-month. We request 15 days notice but there are no penalties for cancelling." },
-            { q: "Is ad spend included in the price?", a: "No. Our fees cover management and strategy. Ad spend goes directly to Google/Meta and is separate." },
-            { q: "Do you work with businesses outside India?", a: "Yes! We work with clients globally. Pricing for non-India clients is in USD — contact us for rates." },
-            { q: "What if I don't see results?", a: "We set realistic targets before execution, review progress transparently, and adjust the roadmap when data shows a better path." },
-          ].map(({ q, a }) => (
-            <details key={q} style={{ padding: "1.25rem 0", borderBottom: "1px solid var(--color-border)" }}>
-              <summary style={{ fontWeight: 600, cursor: "pointer", color: "var(--color-text-primary)", listStyle: "none", display: "flex", justifyContent: "space-between" }}>
-                {q}
-              </summary>
-              <p style={{ marginTop: "0.75rem", fontSize: "0.875rem", color: "var(--color-text-secondary)", lineHeight: 1.7 }}>
-                {a}
-              </p>
-            </details>
-          ))}
-        </div>
-      </section>
-
+      <p className="container" style={{ color: "var(--color-text-secondary)", marginBottom: "1rem" }}>Prices exclude applicable GST and advertising spend. Annual rates are monthly equivalents, billed annually; confirm the annual commitment and refund terms before payment.</p>
       <CtaBanner />
     </>
   );

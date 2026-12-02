@@ -3,7 +3,7 @@ import { detectIntent } from '../services/aiOrchestrator';
 import { geminiService } from '../services/geminiService';
 import { openaiService } from '../services/openaiService';
 import { storageService } from '../services/storageService';
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from 'node:crypto';
 import { query } from '../config/database';
 
 export const aiController = {
@@ -40,7 +40,7 @@ export const aiController = {
     const { rows } = await query(
       `INSERT INTO generated_images (id, user_id, prompt, style, url, width, height, model, cost_credits)
        VALUES ($1, $2, $3, $4, $5, $6, $7, 'dall-e-3', 10) RETURNING *`,
-      [uuidv4(), userId, prompt, style, imageUrl, width, height]
+      [randomUUID(), userId, prompt, style, imageUrl, width, height]
     );
 
     res.json({ image: rows[0] });

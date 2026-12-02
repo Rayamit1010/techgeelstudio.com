@@ -51,7 +51,7 @@ export default function DashboardPage() {
         <h1 className="text-2xl font-bold text-white">
           Good morning, {user?.name?.split(' ')[0]} 👋
         </h1>
-        <p className="text-gray-400 text-sm mt-1">Here's your AI workspace overview</p>
+        <p className="text-gray-400 text-sm mt-1">Here&apos;s your AI workspace overview</p>
       </div>
 
       {/* Stats */}

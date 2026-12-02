@@ -1,6 +1,7 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { contentText } from "@/lib/content-text";
 import Image from "next/image";
 import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
 
@@ -17,11 +18,11 @@ interface BlogPost {
 }
 
 const categoryColors: Record<string, string> = {
-  SEO: "#0AFF9D",
-  PPC: "#7B2FFF",
-  "Social Media": "#FF3CAC",
-  "Web Design": "#0AFF9D",
-  "Content Marketing": "#7B2FFF",
+  SEO: "#2563EB",
+  PPC: "#4338CA",
+  "Social Media": "#7C3AED",
+  "Web Design": "#2563EB",
+  "Content Marketing": "#4338CA",
 };
 
 const fallbackPosts: BlogPost[] = [
@@ -34,7 +35,7 @@ function formatDate(dateStr: string | null | undefined): string {
   if (!dateStr) return "Recent";
   const d = new Date(dateStr);
   if (isNaN(d.getTime())) return "Recent";
-  return d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+  return d.toLocaleDateString("en-US", { timeZone: "Asia/Kolkata", year: "numeric", month: "short", day: "numeric" });
 }
 
 interface BlogPreviewProps {
@@ -52,7 +53,7 @@ export default function BlogPreview({ initialPosts = [] }: BlogPreviewProps) {
   // won't include posts published after the last deploy.
   useEffect(() => {
     const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "";
-    fetch(`${BACKEND}/api/blogs?limit=3&status=published`)
+    fetch(`${BACKEND}/api/blogs?limit=3&status=published&fields=card`)
       .then((r) => r.json())
       .then((data) => {
         const list = data?.data || data?.blogs || data;
@@ -133,7 +134,7 @@ export default function BlogPreview({ initialPosts = [] }: BlogPreviewProps) {
               ))
             : displayPosts.map((post) => {
                 const catName = post.category?.name || "Digital Marketing";
-                const catColor = categoryColors[catName] || "#0AFF9D";
+                const catColor = categoryColors[catName] || "#2563EB";
                 return (
                   <div key={post.id}>
                     <Link href={`/blog/${post.slug}`} className="blog-card">
@@ -156,7 +157,7 @@ export default function BlogPreview({ initialPosts = [] }: BlogPreviewProps) {
                           <span className="blog-read">{post.reading_time} min read</span>
                         </div>
                         <h3 className="blog-card__title">{post.title}</h3>
-                        <p className="blog-card__excerpt">{post.excerpt}</p>
+                        <p className="blog-card__excerpt">{contentText(post.excerpt)}</p>
                         <div className="blog-card__footer">
                           <span className="blog-date">{formatDate(post.published_at)}</span>
                           <span className="blog-cta" style={{ color: catColor }}>Read More →</span>
@@ -173,7 +174,7 @@ export default function BlogPreview({ initialPosts = [] }: BlogPreviewProps) {
         .blog-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; gap: 2rem; flex-wrap: wrap; }
         .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
         .blog-card { display: flex; flex-direction: column; background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; text-decoration: none; transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s; }
-        .blog-card:hover { border-color: var(--color-border-glow); transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+        .blog-card:hover { border-color: var(--color-border-glow); transform: translateY(-6px); box-shadow: 0 6px 16px rgba(15,23,42,0.06), 0 18px 44px rgba(15,23,42,0.10); }
         .blog-card__img { height: 200px; overflow: hidden; position: relative; }
         .blog-card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
         .blog-card:hover .blog-card__img img { transform: scale(1.05); }

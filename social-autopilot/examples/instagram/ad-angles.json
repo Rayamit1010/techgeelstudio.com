@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "id": "three-ad-angles-one-offer",
+  "title": "Three ad angles, one clear offer",
+  "category": "Creative testing",
+  "source": {
+    "kind": "industry-news",
+    "url": "https://business.google.com/us/accelerate/announcements/",
+    "publishedAt": "2026-10-19T00:00:00Z",
+    "verifiedAt": "2026-10-28T00:00:00Z",
+    "note": "Google's Oct 19 creative-variety announcement provides context. This is an editorial testing exercise, not a claim of measured uplift or guaranteed reach."
+  },
+  "caption": "Three colours are not three creative ideas. Try a problem-led opening, a short demonstration and an honest objection answer for the same offer. Keep the audience, budget and measurement consistent where possible. Compare qualified enquiries, not only views. Follow TechGeekStudio for practical marketing experiments.",
+  "hashtags": [
+    "#AdCreative",
+    "#DigitalMarketing",
+    "#SmallBusinessIndia"
+  ],
+  "scenes": [
+    {
+      "role": "hook",
+      "seconds": 3,
+      "headline": "Three colours. Same ad?",
+      "detail": "Change the angle.",
+      "narration": "Three colours are still the same ad.",
+      "visual": {
+        "kind": "compare",
+        "items": [
+          "Different colours",
+          "Different reasons to care"
+        ]
+      }
+    },
+    {
+      "role": "step",
+      "seconds": 5,
+      "headline": "01. Lead with the problem.",
+      "detail": "Show the everyday friction your offer helps resolve.",
+      "narration": "First, show the everyday problem your offer helps someone solve.",
+      "visual": {
+        "kind": "cards",
+        "items": [
+          "One specific problem",
+          "One clear offer"
+        ]
+      }
+    },
+    {
+      "role": "step",
+      "seconds": 5,
+      "headline": "02. Show the useful part.",
+      "detail": "Demonstrate one real feature, not a list of promises.",
+      "narration": "Next, demonstrate one useful feature instead of listing vague promises.",
+      "visual": {
+        "kind": "flow",
+        "items": [
+          "Real feature",
+          "Practical use"
+        ]
+      }
+    },
+    {
+      "role": "step",
+      "seconds": 5,
+      "headline": "03. Answer an objection.",
+      "detail": "Address a real buyer question without inventing proof.",
+      "narration": "Then answer a real buyer question. Use only evidence you can verify.",
+      "visual": {
+        "kind": "cards",
+        "items": [
+          "What does it cost?",
+          "What happens next?"
+        ]
+      }
+    },
+    {
+      "role": "example",
+      "seconds": 5,
+      "headline": "Example: website design.",
+      "detail": "Show a broken enquiry form, then a clear working version.",
+      "narration": "For a website service, demonstrate a clearer enquiry form. Label mockups honestly.",
+      "visual": {
+        "kind": "compare",
+        "items": [
+          "Problem: confusing form",
+          "Demo: clear next step"
+        ]
+      }
+    },
+    {
+      "role": "payoff",
+      "seconds": 4,
+      "headline": "Measure useful enquiries.",
+      "detail": "Compare lead quality, not views alone.",
+      "narration": "Compare useful enquiries, not views alone.",
+      "visual": {
+        "kind": "flow",
+        "items": [
+          "Consistent test setup",
+          "Qualified enquiries"
+        ]
+      }
+    },
+    {
+      "role": "cta",
+      "seconds": 3,
+      "headline": "Make your next test clearer.",
+      "detail": "Follow for practical experiments.",
+      "narration": "Follow TechGeekStudio for practical marketing experiments.",
+      "visual": {
+        "kind": "cards",
+        "items": [
+          "One variable at a time",
+          "Learn, then iterate"
+        ]
+      }
+    }
+  ]
+}

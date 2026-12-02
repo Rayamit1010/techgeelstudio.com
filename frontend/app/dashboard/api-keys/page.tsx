@@ -28,7 +28,7 @@ interface Category {
 const CATEGORIES: Category[] = [
   {
     label: "🧠 AI Providers",
-    color: "#7B2FFF",
+    color: "#4338CA",
     integrations: [
       {
         id: "anthropic", name: "Claude (Anthropic)", icon: "🧠",
@@ -146,6 +146,15 @@ const CATEGORIES: Category[] = [
           { key: "GMB_LOCATION_ID", label: "Location ID", placeholder: "accounts/xxx/locations/yyy", secret: false },
         ],
       },
+      {
+        id: "google-places", name: "Google Places Reviews", icon: "📍",
+        desc: "Show verified Google reviews and business rating on the website",
+        docs: "https://developers.google.com/maps/documentation/places/web-service/place-id",
+        fields: [
+          { key: "GOOGLE_PLACES_API_KEY", label: "Places API Key", placeholder: "AIzaSy•••", secret: true },
+          { key: "GOOGLE_PLACE_ID", label: "Google Place ID", placeholder: "ChIJ•••", secret: false },
+        ],
+      },
     ],
   },
   {
@@ -160,13 +169,14 @@ const CATEGORIES: Category[] = [
           { key: "WHATSAPP_TOKEN",        label: "Access Token",          placeholder: "EAA•••",           secret: true  },
           { key: "WHATSAPP_PHONE_ID",     label: "Phone Number ID",       placeholder: "1234567890",        secret: false },
           { key: "WHATSAPP_VERIFY_TOKEN", label: "Webhook Verify Token",  placeholder: "my_verify_token",  secret: true  },
+          { key: "WHATSAPP_APP_SECRET",   label: "App Secret (signature validation)", placeholder: "•••", secret: true },
         ],
       },
     ],
   },
   {
     label: "📊 Analytics & SEO",
-    color: "#0AFF9D",
+    color: "#2563EB",
     integrations: [
       {
         id: "gsc", name: "Google Search Console", icon: "🔍",
@@ -220,13 +230,18 @@ const CATEGORIES: Category[] = [
           { key: "MAIL_ENCRYPTION",   label: "Encryption",            placeholder: "tls",                      secret: false              },
           { key: "MAIL_FROM_ADDRESS", label: "From Address",          placeholder: "hello@techgeekstudio.com", secret: false              },
           { key: "ADMIN_EMAIL",       label: "Admin Notifications To",placeholder: "admin@techgeekstudio.com", secret: false              },
+          { key: "MAIL_IMAP_HOST",    label: "IMAP Host",              placeholder: "imap.hostinger.com",      secret: false              },
+          { key: "MAIL_IMAP_PORT",    label: "IMAP Port",              placeholder: "993",                     secret: false, type: "number" },
+          { key: "MAIL_IMAP_USERNAME",label: "IMAP Username / Email",   placeholder: "hello@techgeekstudio.com", secret: false             },
+          { key: "MAIL_IMAP_PASSWORD",label: "IMAP Password",           placeholder: "•••",                     secret: true               },
+          { key: "MAIL_IMAP_ENCRYPTION", label: "IMAP Encryption",       placeholder: "ssl",                    secret: false              },
         ],
       },
     ],
   },
   {
     label: "💳 Payments",
-    color: "#FF3CAC",
+    color: "#7C3AED",
     integrations: [
       {
         id: "razorpay", name: "Razorpay", icon: "💳",
@@ -348,8 +363,8 @@ const CATEGORIES: Category[] = [
 
 /* ─── Helpers ────────────────────────────────────────────────── */
 const isSet = (v: string | undefined) => !!v && v.trim() !== "";
-const NEON  = "#0AFF9D";
-const RED   = "#FF3CAC";
+const NEON  = "#2563EB";
+const RED   = "#7C3AED";
 
 /* ─── Sub-components ─────────────────────────────────────────── */
 function EyeIcon({ open }: { open: boolean }) {
@@ -434,8 +449,8 @@ function IntegrationCard({
 
   return (
     <div style={{
-      background: "rgba(255,255,255,0.03)",
-      border: `1px solid ${editing ? catColor + "55" : "rgba(255,255,255,0.07)"}`,
+      background: "rgba(15, 23, 42, 0.03)",
+      border: `1px solid ${editing ? catColor + "55" : "rgba(15, 23, 42, 0.07)"}`,
       borderRadius: 12,
       padding: "18px 20px",
       transition: "border-color 0.2s",
@@ -465,9 +480,9 @@ function IntegrationCard({
           {/* Status badge */}
           <span style={{
             fontSize: 11, fontWeight: 700, padding: "3px 8px", borderRadius: 100,
-            background: anySet ? "rgba(10,255,157,0.12)" : "rgba(255,60,172,0.1)",
+            background: anySet ? "rgba(37,99,235,0.12)" : "rgba(124,58,237,0.1)",
             color: anySet ? NEON : RED,
-            border: `1px solid ${anySet ? "rgba(10,255,157,0.3)" : "rgba(255,60,172,0.25)"}`,
+            border: `1px solid ${anySet ? "rgba(37,99,235,0.3)" : "rgba(124,58,237,0.25)"}`,
           }}>
             {anySet ? "✓ Set" : "Not Set"}
           </span>
@@ -487,7 +502,7 @@ function IntegrationCard({
           {!editing && (
             <button onClick={startEdit} style={{
               display: "flex", alignItems: "center", gap: 5, padding: "4px 10px",
-              background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)",
+              background: "rgba(15, 23, 42, 0.06)", border: "1px solid rgba(15, 23, 42, 0.1)",
               borderRadius: 7, color: "#ccc", cursor: "pointer", fontSize: 12, fontWeight: 600,
             }}>
               <EditIcon /> Edit
@@ -500,22 +515,22 @@ function IntegrationCard({
               {confirmClear ? (
                 <div style={{ display: "flex", gap: 4 }}>
                   <button onClick={handleClear} disabled={clearing} style={{
-                    padding: "4px 10px", background: "rgba(255,60,172,0.15)",
-                    border: "1px solid rgba(255,60,172,0.4)", borderRadius: 7,
+                    padding: "4px 10px", background: "rgba(124,58,237,0.15)",
+                    border: "1px solid rgba(124,58,237,0.4)", borderRadius: 7,
                     color: RED, cursor: "pointer", fontSize: 11, fontWeight: 700,
                   }}>
                     {clearing ? "…" : "Confirm"}
                   </button>
                   <button onClick={() => setConfirmClear(false)} style={{
-                    padding: "4px 8px", background: "none", border: "1px solid rgba(255,255,255,0.1)",
+                    padding: "4px 8px", background: "none", border: "1px solid rgba(15, 23, 42, 0.1)",
                     borderRadius: 7, color: "#666", cursor: "pointer", fontSize: 11,
                   }}>×</button>
                 </div>
               ) : (
                 <button onClick={() => setConfirmClear(true)} title="Clear all keys for this integration" style={{
                   display: "flex", alignItems: "center", padding: "4px 8px",
-                  background: "none", border: "1px solid rgba(255,60,172,0.2)",
-                  borderRadius: 7, color: "#FF3CAC88", cursor: "pointer",
+                  background: "none", border: "1px solid rgba(124,58,237,0.2)",
+                  borderRadius: 7, color: "#7C3AED88", cursor: "pointer",
                   transition: "all 0.2s",
                 }}>
                   <TrashIcon />
@@ -566,13 +581,13 @@ function IntegrationCard({
                     placeholder={isSet(values[f.key]) ? "Leave blank to keep current" : f.placeholder}
                     style={{
                       width: "100%", padding: f.secret ? "8px 34px 8px 10px" : "8px 10px",
-                      background: "rgba(0,0,0,0.3)", border: `1px solid rgba(255,255,255,0.1)`,
+                      background: "rgba(0,0,0,0.3)", border: `1px solid rgba(15, 23, 42, 0.1)`,
                       borderRadius: 8, color: "#e8e8e8", fontSize: 12,
                       fontFamily: "monospace", outline: "none",
                       transition: "border-color 0.2s",
                     }}
                     onFocus={(e) => (e.target.style.borderColor = catColor + "99")}
-                    onBlur={(e) => (e.target.style.borderColor = "rgba(255,255,255,0.1)")}
+                    onBlur={(e) => (e.target.style.borderColor = "rgba(15, 23, 42, 0.1)")}
                   />
                   {f.secret && (
                     <button type="button" onClick={() => toggle(f.key)} style={{
@@ -591,14 +606,14 @@ function IntegrationCard({
           {/* Save / Cancel */}
           <div style={{ display: "flex", gap: 8, justifyContent: "flex-end", marginTop: 4 }}>
             <button onClick={() => setEditing(false)} style={{
-              padding: "6px 14px", background: "none", border: "1px solid rgba(255,255,255,0.1)",
+              padding: "6px 14px", background: "none", border: "1px solid rgba(15, 23, 42, 0.1)",
               borderRadius: 8, color: "#888", cursor: "pointer", fontSize: 13,
             }}>
               Cancel
             </button>
             <button onClick={handleSave} disabled={saving} style={{
               padding: "6px 18px",
-              background: saving ? "rgba(10,255,157,0.15)" : `linear-gradient(135deg, ${catColor}cc, ${catColor}88)`,
+              background: saving ? "rgba(37,99,235,0.15)" : `linear-gradient(135deg, ${catColor}cc, ${catColor}88)`,
               border: `1px solid ${catColor}66`, borderRadius: 8,
               color: "#fff", cursor: saving ? "not-allowed" : "pointer",
               fontSize: 13, fontWeight: 700, transition: "all 0.2s",
@@ -639,7 +654,7 @@ function AddCustomKey({
     <button onClick={() => setOpen(true)} style={{
       display: "flex", alignItems: "center", gap: 8,
       padding: "10px 20px",
-      background: "rgba(255,255,255,0.04)", border: "1px dashed rgba(255,255,255,0.15)",
+      background: "rgba(15,23,42,0.03)", border: "1px dashed rgba(15, 23, 42, 0.15)",
       borderRadius: 10, color: "#888", cursor: "pointer", fontSize: 13, fontWeight: 600,
       transition: "all 0.2s", width: "fit-content",
     }}>
@@ -649,7 +664,7 @@ function AddCustomKey({
 
   return (
     <div style={{
-      background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.1)",
+      background: "rgba(15, 23, 42, 0.03)", border: "1px solid rgba(15, 23, 42, 0.1)",
       borderRadius: 12, padding: "18px 20px", display: "flex", flexDirection: "column", gap: 12,
     }}>
       <div style={{ fontWeight: 700, fontSize: 14, color: "#ccc" }}>➕ Add Custom Key</div>
@@ -662,7 +677,7 @@ function AddCustomKey({
             placeholder="MY_CUSTOM_KEY"
             style={{
               padding: "8px 10px", background: "rgba(0,0,0,0.3)",
-              border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8,
+              border: "1px solid rgba(15, 23, 42, 0.1)", borderRadius: 8,
               color: "#e8e8e8", fontSize: 12, fontFamily: "monospace", outline: "none",
             }}
           />
@@ -677,7 +692,7 @@ function AddCustomKey({
               placeholder="Enter value…"
               style={{
                 width: "100%", padding: "8px 34px 8px 10px",
-                background: "rgba(0,0,0,0.3)", border: "1px solid rgba(255,255,255,0.1)",
+                background: "rgba(0,0,0,0.3)", border: "1px solid rgba(15, 23, 42, 0.1)",
                 borderRadius: 8, color: "#e8e8e8", fontSize: 12,
                 fontFamily: "monospace", outline: "none",
               }}
@@ -694,11 +709,11 @@ function AddCustomKey({
       {err && <p style={{ color: RED, fontSize: 12, margin: 0 }}>{err}</p>}
       <div style={{ display: "flex", gap: 8 }}>
         <button onClick={() => setOpen(false)} style={{
-          padding: "6px 14px", background: "none", border: "1px solid rgba(255,255,255,0.1)",
+          padding: "6px 14px", background: "none", border: "1px solid rgba(15, 23, 42, 0.1)",
           borderRadius: 8, color: "#888", cursor: "pointer", fontSize: 13,
         }}>Cancel</button>
         <button onClick={save} disabled={saving} style={{
-          padding: "6px 18px", background: "rgba(10,255,157,0.15)", border: "1px solid rgba(10,255,157,0.4)",
+          padding: "6px 18px", background: "rgba(37,99,235,0.15)", border: "1px solid rgba(37,99,235,0.4)",
           borderRadius: 8, color: NEON, cursor: "pointer", fontSize: 13, fontWeight: 700,
         }}>
           {saving ? "Saving…" : "💾 Save Key"}
@@ -781,7 +796,7 @@ export default function ApiKeysPage() {
   if (loading) return (
     <div style={{ padding: "32px", display: "flex", flexDirection: "column", gap: 12 }}>
       {[1,2,3,4].map(i => (
-        <div key={i} style={{ height: 100, background: "rgba(255,255,255,0.03)", borderRadius: 12,
+        <div key={i} style={{ height: 100, background: "rgba(15, 23, 42, 0.03)", borderRadius: 12,
           animation: "pulse 1.5s ease-in-out infinite" }} />
       ))}
       <style>{`@keyframes pulse{0%,100%{opacity:.4}50%{opacity:.8}}`}</style>
@@ -796,8 +811,8 @@ export default function ApiKeysPage() {
         <div style={{
           position: "fixed", top: 20, right: 24, zIndex: 9999,
           padding: "12px 20px", borderRadius: 10,
-          background: toast.ok ? "rgba(10,255,157,0.15)" : "rgba(255,60,172,0.15)",
-          border: `1px solid ${toast.ok ? "rgba(10,255,157,0.4)" : "rgba(255,60,172,0.4)"}`,
+          background: toast.ok ? "rgba(37,99,235,0.15)" : "rgba(124,58,237,0.15)",
+          border: `1px solid ${toast.ok ? "rgba(37,99,235,0.4)" : "rgba(124,58,237,0.4)"}`,
           color: toast.ok ? NEON : RED, fontWeight: 700, fontSize: 13,
           boxShadow: "0 8px 32px rgba(0,0,0,0.4)",
           animation: "slideIn 0.3s ease",
@@ -813,7 +828,7 @@ export default function ApiKeysPage() {
         </h1>
         <p style={{ color: "#666", fontSize: 13, margin: "6px 0 0", lineHeight: 1.6 }}>
           All external service credentials in one place. Keys are stored in your server{" "}
-          <code style={{ color: "#888", background: "rgba(255,255,255,0.06)", padding: "1px 5px", borderRadius: 4 }}>.env</code>
+          <code style={{ color: "#888", background: "rgba(15, 23, 42, 0.06)", padding: "1px 5px", borderRadius: 4 }}>.env</code>
           {" "}file and never sent to the browser in plaintext.{" "}
           <strong style={{ color: "#aaa" }}>Leave a field blank when editing to keep the current value.</strong>
         </p>
@@ -822,7 +837,7 @@ export default function ApiKeysPage() {
       {/* Info banner */}
       <div style={{
         display: "flex", gap: 12, padding: "12px 16px",
-        background: "rgba(10,255,157,0.04)", border: "1px solid rgba(10,255,157,0.15)",
+        background: "rgba(37,99,235,0.04)", border: "1px solid rgba(37,99,235,0.15)",
         borderRadius: 10, marginBottom: 32, fontSize: 12, color: "#666", lineHeight: 1.6,
       }}>
         <span style={{ fontSize: 18 }}>🔐</span>
@@ -841,7 +856,7 @@ export default function ApiKeysPage() {
             <div style={{
               display: "flex", alignItems: "center", gap: 10,
               marginBottom: 14, paddingBottom: 10,
-              borderBottom: `1px solid rgba(255,255,255,0.06)`,
+              borderBottom: `1px solid rgba(15, 23, 42, 0.06)`,
             }}>
               <span style={{ fontWeight: 800, fontSize: 13, color: cat.color, letterSpacing: "0.05em" }}>
                 {cat.label}
@@ -876,7 +891,7 @@ export default function ApiKeysPage() {
         <section>
           <div style={{
             fontWeight: 800, fontSize: 13, color: "#555", letterSpacing: "0.05em",
-            marginBottom: 14, paddingBottom: 10, borderBottom: "1px solid rgba(255,255,255,0.06)",
+            marginBottom: 14, paddingBottom: 10, borderBottom: "1px solid rgba(15, 23, 42, 0.06)",
           }}>
             ⚙️ CUSTOM KEYS
           </div>

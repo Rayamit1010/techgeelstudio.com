@@ -25,17 +25,17 @@ interface Lead { id: number; name: string; email: string | null; }
 
 // ── Config ────────────────────────────────────────────────────────────────────
 const STATUS_CFG: Record<TaskStatus, { label: string; color: string; bg: string; next: TaskStatus | null; prev: TaskStatus | null }> = {
-  todo:        { label: "To Do",       color: "#8B8BAE", bg: "rgba(139,139,174,.15)", next: "in_progress", prev: null         },
-  in_progress: { label: "In Progress", color: "#7B2FFF", bg: "rgba(123,47,255,.15)",  next: "review",      prev: "todo"        },
+  todo:        { label: "To Do",       color: "#475569", bg: "rgba(139,139,174,.15)", next: "in_progress", prev: null         },
+  in_progress: { label: "In Progress", color: "#4338CA", bg: "rgba(67,56,202,.15)",  next: "review",      prev: "todo"        },
   review:      { label: "Review",      color: "#FFB800", bg: "rgba(255,184,0,.15)",   next: "done",        prev: "in_progress" },
-  done:        { label: "Done",        color: "#0AFF9D", bg: "rgba(10,255,157,.15)",  next: null,          prev: "review"      },
+  done:        { label: "Done",        color: "#2563EB", bg: "rgba(37,99,235,.15)",  next: null,          prev: "review"      },
 };
 
 const PRIORITY_CFG: Record<TaskPriority, { label: string; color: string; bg: string }> = {
-  urgent: { label: "Urgent", color: "#FF3CAC", bg: "rgba(255,60,172,.15)"  },
-  high:   { label: "High",   color: "#7B2FFF", bg: "rgba(123,47,255,.15)" },
+  urgent: { label: "Urgent", color: "#7C3AED", bg: "rgba(124,58,237,.15)"  },
+  high:   { label: "High",   color: "#4338CA", bg: "rgba(67,56,202,.15)" },
   normal: { label: "Normal", color: "#FFB800", bg: "rgba(255,184,0,.15)"  },
-  low:    { label: "Low",    color: "#8B8BAE", bg: "rgba(139,139,174,.15)" },
+  low:    { label: "Low",    color: "#475569", bg: "rgba(139,139,174,.15)" },
 };
 
 const COLUMNS: TaskStatus[] = ["todo", "in_progress", "review", "done"];
@@ -151,7 +151,7 @@ function TaskPanel({ task, onClose, onStatusChange, onDelete, onUpdate }: {
         <div className="task-panel__badges">
           <span className="status-pill" style={{ color: scfg.color, background: scfg.bg }}>{scfg.label}</span>
           <span className="status-pill" style={{ color: pcfg.color, background: pcfg.bg }}>{pcfg.label}</span>
-          {over && <span className="status-pill" style={{ color: "#FF3CAC", background: "rgba(255,60,172,.12)" }}>Overdue</span>}
+          {over && <span className="status-pill" style={{ color: "#7C3AED", background: "rgba(124,58,237,.12)" }}>Overdue</span>}
         </div>
 
         {/* Edit mode */}
@@ -193,7 +193,7 @@ function TaskPanel({ task, onClose, onStatusChange, onDelete, onUpdate }: {
               {task.due_date && (
                 <div className="task-meta-row">
                   <span className="task-meta-label">Due</span>
-                  <span style={{ color: over ? "#FF3CAC" : "var(--color-text-primary)" }}>
+                  <span style={{ color: over ? "#7C3AED" : "var(--color-text-primary)" }}>
                     {fmtDate(task.due_date)}
                   </span>
                 </div>
@@ -255,7 +255,7 @@ function TaskPanel({ task, onClose, onStatusChange, onDelete, onUpdate }: {
               <button className="task-delete-btn" onClick={() => setConfirmDel(true)}>🗑 Delete Task</button>
             ) : (
               <div style={{ display: "flex", gap: ".5rem", alignItems: "center", flexWrap: "wrap" }}>
-                <span style={{ fontSize: ".78rem", color: "#FF3CAC" }}>Delete this task?</span>
+                <span style={{ fontSize: ".78rem", color: "#7C3AED" }}>Delete this task?</span>
                 <button className="prop-del-yes" onClick={() => { setConfirmDel(false); onDelete(task.id); }}>Yes, delete</button>
                 <button className="prop-del-no" onClick={() => setConfirmDel(false)}>Cancel</button>
               </div>
@@ -340,11 +340,18 @@ export default function TasksPage() {
     setTasks(prev => prev.map(t => t.id === id ? { ...t, ...patch } : t));
     setSelected(prev => prev?.id === id ? { ...prev, ...patch } : prev);
     try {
-      await fetch(`${B}/api/dashboard/tasks/${id}`, {
+      const res = await fetch(`${B}/api/dashboard/tasks/${id}`, {
         method: "PUT",
         headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
         body: JSON.stringify(patch),
       });
+      // An optimistic update needs a rollback. Without one a rejected change
+      // stays on screen indefinitely and looks saved.
+      if (!res.ok) {
+        showToast("Couldn't save that change - reloading", false);
+        load();
+        return;
+      }
     } catch { /* optimistic already applied */ }
   }, [token]);
 
@@ -363,9 +370,15 @@ export default function TasksPage() {
     if (selected?.id === id) setSelected(null);
     showToast("Task deleted", false);
     try {
-      await fetch(`${B}/api/dashboard/tasks/${id}`, {
+      const res = await fetch(`${B}/api/dashboard/tasks/${id}`, {
         method: "DELETE", headers: { Authorization: `Bearer ${token}` },
       });
+      // A task still in the database must not stay hidden from the board.
+      if (!res.ok) {
+        showToast("Couldn't delete that task - reloading", false);
+        load();
+        return;
+      }
     } catch { /* optimistic */ }
   };
 
@@ -386,6 +399,8 @@ export default function TasksPage() {
         headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
+      // A failed create used to fall through to a phantom row with a Date.now() id.
+      if (!res.ok) { showToast("Couldn't create that task", false); return; }
       const data = await res.json();
       const newT: Task = data.data ?? data ?? { ...body, id: Date.now(), created_at: new Date().toISOString() };
       setTasks(prev => [newT, ...prev]);
@@ -446,12 +461,12 @@ export default function TasksPage() {
       {/* Stats strip */}
       <div className="tasks-stats">
         {[
-          { label: "Total Tasks",    value: stats.total,      color: "#F0F0FF"  },
-          { label: "To Do",          value: stats.todo,       color: "#8B8BAE"  },
-          { label: "In Progress",    value: stats.inProgress, color: "#7B2FFF"  },
+          { label: "Total Tasks",    value: stats.total,      color: "#0F172A"  },
+          { label: "To Do",          value: stats.todo,       color: "#475569"  },
+          { label: "In Progress",    value: stats.inProgress, color: "#4338CA"  },
           { label: "Due Today",      value: stats.dueToday,   color: "#FFB800"  },
-          { label: "Overdue",        value: stats.overdue,    color: "#FF3CAC"  },
-          { label: "Done This Week", value: stats.doneWeek,   color: "#0AFF9D"  },
+          { label: "Overdue",        value: stats.overdue,    color: "#7C3AED"  },
+          { label: "Done This Week", value: stats.doneWeek,   color: "#2563EB"  },
         ].map(s => (
           <div key={s.label} className="tasks-stat-card">
             <div className="tasks-stat-value" style={{ color: s.color }}>{s.value}</div>
@@ -689,8 +704,8 @@ export default function TasksPage() {
           display: flex; align-items: center; gap: .5rem;
           animation: toastIn .2s ease; box-shadow: 0 8px 24px rgba(0,0,0,.4);
         }
-        .tasks-toast--ok  { background: rgba(10,255,157,.12); border: 1px solid rgba(10,255,157,.3); color: #0AFF9D; }
-        .tasks-toast--err { background: rgba(255,60,172,.12); border: 1px solid rgba(255,60,172,.3); color: #FF3CAC; }
+        .tasks-toast--ok  { background: rgba(37,99,235,.12); border: 1px solid rgba(37,99,235,.3); color: #2563EB; }
+        .tasks-toast--err { background: rgba(124,58,237,.12); border: 1px solid rgba(124,58,237,.3); color: #7C3AED; }
         @keyframes toastIn { from { opacity:0; transform:translateY(-8px); } to { opacity:1; transform:translateY(0); } }
 
         /* Header */
@@ -702,7 +717,7 @@ export default function TasksPage() {
         /* View toggle */
         .view-toggle { display: flex; background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: 8px; overflow: hidden; }
         .view-btn { display: flex; align-items: center; gap: .4rem; background: transparent; border: none; padding: .4rem .875rem; font-size: .8rem; font-weight: 500; color: var(--color-text-muted); cursor: pointer; transition: all .15s; }
-        .view-btn.active { background: rgba(10,255,157,.1); color: #0AFF9D; }
+        .view-btn.active { background: rgba(37,99,235,.1); color: #2563EB; }
         .view-btn:hover:not(.active) { color: var(--color-text-primary); }
 
         /* Stats */
@@ -716,11 +731,11 @@ export default function TasksPage() {
         .tasks-search-wrap { position: relative; flex: 1; min-width: 180px; max-width: 280px; }
         .tasks-search-icon { position: absolute; left: .75rem; top: 50%; transform: translateY(-50%); color: var(--color-text-muted); pointer-events: none; }
         .tasks-search { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: 8px; padding: .5rem .875rem .5rem 2.25rem; color: var(--color-text-primary); font-size: .85rem; outline: none; width: 100%; box-sizing: border-box; transition: border .2s; }
-        .tasks-search:focus { border-color: rgba(10,255,157,.4); }
+        .tasks-search:focus { border-color: rgba(37,99,235,.4); }
         .tasks-priority-filter { display: flex; gap: .35rem; flex-wrap: wrap; }
         .priority-chip { background: transparent; border: 1px solid var(--color-border); border-radius: 100px; padding: .3rem .75rem; font-size: .75rem; font-weight: 500; color: var(--color-text-muted); cursor: pointer; transition: all .15s; }
-        .priority-chip:hover { color: var(--color-text-primary); border-color: rgba(255,255,255,.2); }
-        .priority-chip.active { border-color: rgba(10,255,157,.4); color: #0AFF9D; background: rgba(10,255,157,.08); }
+        .priority-chip:hover { color: var(--color-text-primary); border-color: rgba(15, 23, 42, .2); }
+        .priority-chip.active { border-color: rgba(37,99,235,.4); color: #2563EB; background: rgba(37,99,235,.08); }
 
         /* Main layout */
         .tasks-main { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
@@ -731,27 +746,27 @@ export default function TasksPage() {
         .board-col { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: 14px; display: flex; flex-direction: column; overflow: hidden; }
         .board-col__head { display: flex; align-items: center; justify-content: space-between; padding: .875rem 1rem; border-bottom: 2px solid; }
         .board-col__label { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
-        .board-col__count { font-size: .7rem; font-weight: 700; color: var(--color-text-muted); background: rgba(255,255,255,.06); border-radius: 100px; padding: 1px 8px; }
+        .board-col__count { font-size: .7rem; font-weight: 700; color: var(--color-text-muted); background: rgba(15, 23, 42, .06); border-radius: 100px; padding: 1px 8px; }
         .board-col__cards { flex: 1; padding: .75rem; display: flex; flex-direction: column; gap: .5rem; overflow-y: auto; }
         .board-col__empty { text-align: center; color: var(--color-text-muted); font-size: .8rem; padding: 2rem .5rem; }
         .board-col__add { margin: .5rem; background: transparent; border: 1px dashed var(--color-border); border-radius: 8px; padding: .5rem; color: var(--color-text-muted); font-size: .78rem; cursor: pointer; transition: all .15s; }
-        .board-col__add:hover { border-color: rgba(10,255,157,.4); color: #0AFF9D; }
+        .board-col__add:hover { border-color: rgba(37,99,235,.4); color: #2563EB; }
 
         /* Task card */
         .task-card { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 10px; padding: .875rem; cursor: pointer; transition: all .15s; display: flex; flex-direction: column; gap: .4rem; position: relative; }
-        .task-card:hover { border-color: rgba(123,47,255,.35); box-shadow: 0 4px 16px rgba(0,0,0,.2); }
-        .task-card.active { border-color: #0AFF9D; background: rgba(10,255,157,.04); }
+        .task-card:hover { border-color: rgba(67,56,202,.35); box-shadow: 0 4px 16px rgba(0,0,0,.2); }
+        .task-card.active { border-color: #2563EB; background: rgba(37,99,235,.04); }
         .task-card__top { display: flex; align-items: flex-start; gap: .5rem; }
         .task-priority-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
         .task-card__title { font-size: .83rem; font-weight: 600; color: var(--color-text-primary); line-height: 1.4; }
         .task-card__meta { font-size: .72rem; color: var(--color-text-muted); padding-left: 1.25rem; }
-        .task-card__due.overdue { color: #FF3CAC; }
+        .task-card__due.overdue { color: #7C3AED; }
         .task-card__due.today   { color: #FFB800; }
         .task-card__arrows { display: flex; gap: .35rem; justify-content: flex-end; margin-top: .25rem; }
-        .task-arrow { background: rgba(255,255,255,.05); border: 1px solid var(--color-border); border-radius: 6px; padding: 2px 8px; color: var(--color-text-muted); font-size: .75rem; cursor: pointer; transition: all .15s; line-height: 1.4; }
-        .task-arrow:hover { background: rgba(255,255,255,.1); color: var(--color-text-primary); }
-        .task-arrow--next:hover { border-color: rgba(10,255,157,.4); color: #0AFF9D; }
-        .task-arrow--prev:hover { border-color: rgba(123,47,255,.4); color: #9B6FFF; }
+        .task-arrow { background: rgba(15, 23, 42, .05); border: 1px solid var(--color-border); border-radius: 6px; padding: 2px 8px; color: var(--color-text-muted); font-size: .75rem; cursor: pointer; transition: all .15s; line-height: 1.4; }
+        .task-arrow:hover { background: rgba(15, 23, 42, .1); color: var(--color-text-primary); }
+        .task-arrow--next:hover { border-color: rgba(37,99,235,.4); color: #2563EB; }
+        .task-arrow--prev:hover { border-color: rgba(67,56,202,.4); color: #9B6FFF; }
 
         /* ─ List view ─ */
         .tasks-list { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: 14px; overflow: hidden; }
@@ -767,12 +782,12 @@ export default function TasksPage() {
           border-bottom: 1px solid var(--color-border); cursor: pointer; transition: background .15s;
         }
         .tasks-list__row:last-child { border-bottom: none; }
-        .tasks-list__row:hover { background: rgba(255,255,255,.03); }
-        .tasks-list__row.active { background: rgba(10,255,157,.05); border-left: 3px solid #0AFF9D; padding-left: calc(1.25rem - 3px); }
+        .tasks-list__row:hover { background: rgba(15, 23, 42, .03); }
+        .tasks-list__row.active { background: rgba(37,99,235,.05); border-left: 3px solid #2563EB; padding-left: calc(1.25rem - 3px); }
         .tasks-list__title { font-size: .875rem; font-weight: 600; color: var(--color-text-primary); }
         .tasks-list__muted { font-size: .8rem; color: var(--color-text-muted); }
         .tasks-list__due { font-size: .8rem; color: var(--color-text-secondary); }
-        .tasks-list__due.overdue { color: #FF3CAC; font-weight: 600; }
+        .tasks-list__due.overdue { color: #7C3AED; font-weight: 600; }
         .tasks-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4rem 1rem; text-align: center; }
 
         .status-pill { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 100px; font-size: .72rem; font-weight: 700; white-space: nowrap; }
@@ -782,7 +797,7 @@ export default function TasksPage() {
         .task-panel__head { display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; padding: 1.25rem; border-bottom: 1px solid var(--color-border); flex-shrink: 0; }
         .task-panel__title { font-size: .95rem; font-weight: 700; color: var(--color-text-primary); line-height: 1.4; }
         .panel-icon-btn { background: transparent; border: none; color: var(--color-text-muted); cursor: pointer; font-size: .9rem; padding: .25rem .4rem; border-radius: 6px; display: flex; align-items: center; }
-        .panel-icon-btn:hover { color: var(--color-text-primary); background: rgba(255,255,255,.06); }
+        .panel-icon-btn:hover { color: var(--color-text-primary); background: rgba(15, 23, 42, .06); }
         .task-panel__body { overflow-y: auto; padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; flex: 1; }
         .task-panel__badges { display: flex; gap: .4rem; flex-wrap: wrap; }
 
@@ -801,9 +816,9 @@ export default function TasksPage() {
 
         .task-panel__danger { padding-top: .5rem; border-top: 1px solid var(--color-border); }
         .task-delete-btn { font-size: .78rem; font-weight: 600; padding: .4rem .875rem; border-radius: 8px; background: transparent; color: var(--color-text-muted); border: 1px solid var(--color-border); cursor: pointer; transition: all .15s; }
-        .task-delete-btn:hover { color: #FF3CAC; border-color: rgba(255,60,172,.3); }
-        .prop-del-yes { font-size: .75rem; font-weight: 700; padding: .35rem .75rem; border-radius: 8px; background: rgba(255,60,172,.12); color: #FF3CAC; border: 1px solid rgba(255,60,172,.3); cursor: pointer; transition: all .15s; }
-        .prop-del-yes:hover { background: rgba(255,60,172,.2); }
+        .task-delete-btn:hover { color: #7C3AED; border-color: rgba(124,58,237,.3); }
+        .prop-del-yes { font-size: .75rem; font-weight: 700; padding: .35rem .75rem; border-radius: 8px; background: rgba(124,58,237,.12); color: #7C3AED; border: 1px solid rgba(124,58,237,.3); cursor: pointer; transition: all .15s; }
+        .prop-del-yes:hover { background: rgba(124,58,237,.2); }
         .prop-del-no  { font-size: .75rem; padding: .35rem .75rem; border-radius: 8px; background: transparent; color: var(--color-text-muted); border: 1px solid var(--color-border); cursor: pointer; transition: all .15s; }
         .prop-del-no:hover { color: var(--color-text-primary); }
 
@@ -826,14 +841,14 @@ export default function TasksPage() {
           padding: .65rem .875rem; color: var(--color-text-primary); font-size: .875rem;
           outline: none; transition: border .2s; width: 100%; box-sizing: border-box; font-family: inherit;
         }
-        .task-input:focus, .task-select:focus, .task-textarea:focus { border-color: rgba(10,255,157,.5); }
+        .task-input:focus, .task-select:focus, .task-textarea:focus { border-color: rgba(37,99,235,.5); }
         .task-textarea { resize: vertical; }
         .task-select { cursor: pointer; }
         .task-form-row--2 { display: grid; grid-template-columns: 1fr 1fr; gap: .875rem; }
         .task-form-row--3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .875rem; }
         .task-btn { padding: .5rem .875rem; border-radius: 8px; font-size: .875rem; font-weight: 600; cursor: pointer; transition: all .15s; }
         .task-btn--ghost { background: transparent; border: 1px solid var(--color-border); color: var(--color-text-secondary); }
-        .task-btn--ghost:hover { border-color: rgba(255,255,255,.2); color: var(--color-text-primary); }
+        .task-btn--ghost:hover { border-color: rgba(15, 23, 42, .2); color: var(--color-text-primary); }
 
         /* Responsive */
         @media(max-width: 1200px) { .tasks-stats { grid-template-columns: repeat(3,1fr); } }

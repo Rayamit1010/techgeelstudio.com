@@ -35,6 +35,13 @@ class InvoiceIntelAgent extends BaseAgent
         $autoDraftRecurring = (bool) $this->cfg('auto_draft_recurring', true);
         $recurringInterval = (int)  $this->cfg('recurring_interval', 30);
 
+        // A daily "Revenue ₹0 | Overdue ₹0 | Drafts 0" brief, written by an AI
+        // call, for a business with no invoices in the system at all. It said
+        // nothing, every day, and taught its reader to skip the digest.
+        if (! Invoice::exists()) {
+            return AgentResult::skipped('no invoices in the system yet — nothing to report');
+        }
+
         $ai      = app(AiProviderService::class);
         $metrics = $this->gatherFinancialMetrics($forecastDays);
 

@@ -29,7 +29,6 @@ const serviceJsonLd = {
   url: "https://techgeekstudio.com/services/app-development",
   provider: { "@type": "Organization", "@id": "https://techgeekstudio.com/#organization", name: "TechGeekStudio" },
   areaServed: { "@type": "Country", name: "India" },
-  offers: { "@type": "Offer", price: "150000", priceCurrency: "INR", availability: "https://schema.org/InStock" },
 };
 
 const breadcrumbJsonLd = {
@@ -44,16 +43,16 @@ const breadcrumbJsonLd = {
 
 const data = {
   hideSchemas: true,
-  color: "#7B2FFF",
+  color: "#4338CA",
   badge: "App Development",
   title: "Mobile Apps That",
   titleHighlight: "Users Actually Love.",
   subtitle:
     "From startup MVPs to enterprise apps — we design and build iOS and Android applications with exceptional UX, scalable architecture, and performance that impresses in every app store review.",
   heroStats: [
-    { value: "40+", label: "Apps Launched" },
-    { value: "4.8★", label: "Avg. App Store Rating" },
-    { value: "60 Days", label: "MVP Delivery Timeline" },
+    { value: "iOS + Android", label: "Cross-Platform Builds" },
+    { value: "MVP", label: "Scope First" },
+    { value: "Launch", label: "Store Submission Support" },
   ],
   services: [
     {
@@ -66,7 +65,7 @@ const data = {
     },
     {
       title: "React Native Development",
-      desc: "Cross-platform apps for iOS and Android from a single codebase — 70% code reuse, 40% faster development, same native performance feel.",
+      desc: "Cross-platform apps for iOS and Android from a single codebase, so most code is shared and features ship to both platforms together.",
     },
     {
       title: "Flutter Development",

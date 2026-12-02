@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Blog;
+use App\Support\KeywordSimilarity;
 use App\Models\Keyword;
 use App\Models\SeoAutopilotConfig;
 use App\Models\SeoAutopilotLog;
@@ -60,6 +61,31 @@ class SeoAutopilotService
             ['user_id' => $userId],
             ['enabled' => false, 'blogs_per_day' => 1, 'auto_publish' => true, 'content_tone' => 'professional']
         );
+
+        // Publishing volume was the problem, not the cadence code: 151 posts
+        // earned 1 click in 90 days. publish_days lets the schedule say "twice a
+        // week" instead of the minimum the old config could express (1/day).
+        $days = $config->publish_days;
+        if (is_string($days)) {
+            $days = json_decode($days, true);
+        }
+        if (is_array($days) && $days && ! in_array((int) now()->dayOfWeekIso, array_map('intval', $days), true)) {
+            $details = 'Not a publishing day (' . now()->format('l') . ').';
+            $this->log($userId, 'daily', 'pipeline_check', 'skipped', $details);
+
+            return [
+                'success' => true,
+                'phase' => 'daily',
+                'blogs_created' => 0,
+                'blogs_refreshed' => 0,
+                'summary' => ['Pipeline skipped.'],
+                'steps' => [
+                    $this->makeStep('pipeline_check', 'Publishing day', 'skipped', $details),
+                ],
+                'ran_at' => now()->toIso8601String(),
+                'skipped' => true,
+            ];
+        }
 
         if ($config->last_daily_run_at && $config->last_daily_run_at->diffInHours(now()) < 12) {
             $details = 'Already ran within the last 12 hours.';
@@ -143,7 +169,60 @@ class SeoAutopilotService
                     continue;
                 }
 
-                $result = $this->contentService->generateArticle($kw->keyword, [], $config->content_tone);
+                // A refresh keeps the existing article's angle; a new post follows its brief.
+                $brief  = $selection['mode'] === 'create' && method_exists($kw, 'brief') ? $kw->brief() : [];
+                $result = $this->contentService->generateArticle($kw->keyword, [], $config->content_tone, $brief);
+
+                // The generator falls back to canned text when every AI call
+                // fails. That text was published as real articles for months:
+                // 48 of 96 live posts were one template with the keyword swapped
+                // in. A failed generation now publishes nothing.
+                if (! empty($result['used_fallback'])) {
+                    $details = "AI generation failed for '{$kw->keyword}'; nothing published (fallback text is never published).";
+                    Log::warning('[SeoAutopilot] ' . $details);
+                    $contentMessages[] = $details;
+                    $contentSkips++;
+                    $this->log($userId, 'daily', 'generate_blog', 'skipped', $details, ['keyword' => $kw->keyword]);
+                    continue;
+                }
+
+                  // Never let a refresh replace a good article with a worse one.
+                  //
+                  // On 2026-09-11 this rewrote a 1,892-word post down to 404
+                  // words and published it, because the run coincided with a
+                  // Groq rate-limit and the generator returned a truncated
+                  // draft. persistGeneratedBlog() overwrites the target
+                  // unconditionally, so a degraded generation silently destroys
+                  // content that took a previous run to produce — and it is
+                  // logged as "generate_blog success".
+                  //
+                  // A refresh is only an improvement if it is at least roughly
+                  // as substantial as what it replaces. Otherwise keep what we
+                  // have: the existing article is live, indexed, and known good.
+                  if ($refreshTarget && $config->auto_publish) {
+                      $existingWords = (int) ($refreshTarget->word_count ?: 0);
+                      $newWords      = (int) ($result['word_count'] ?? 0);
+                      $floor         = (int) max(600, round($existingWords * 0.7));
+
+                      if ($existingWords > 0 && $newWords < $floor) {
+                          $details = sprintf(
+                              "Refresh REJECTED for '%s': new draft is %d words against an existing %d "
+                              . '(floor %d). Keeping the existing article.',
+                              $kw->keyword, $newWords, $existingWords, $floor,
+                          );
+                          $contentMessages[] = $details;
+                          $contentSkips++;
+                          $this->log($userId, 'daily', 'generate_blog', 'skipped', $details, [
+                              'keyword'        => $kw->keyword,
+                              'blog_id'        => $refreshTarget->id,
+                              'mode'           => 'refresh',
+                              'existing_words' => $existingWords,
+                              'new_words'      => $newWords,
+                          ]);
+                          continue;
+                      }
+                  }
+
 
                 $blog = $this->persistGeneratedBlog(
                     $result,
@@ -400,19 +479,107 @@ PROMPT;
     // DAILY HELPERS
     // =============================================
 
+    /**
+     * A keyword discovered by research rather than taken from the static table.
+     *
+     * The static list is what produced 27 posts chasing one query. Research asks
+     * what the competition is actually publishing, what's trending, and which of
+     * those we don't cover — then expands the winner with Google Autocomplete and
+     * targets the most specific commercial variant, because "best X services in
+     * india" is winnable where the bare head term is not.
+     *
+     * Fails soft: any problem returns null and the caller falls back to the
+     * existing keyword table, so a flaky feed can never cost us the day's post.
+     */
+    private function researchDrivenKeyword(int $userId): ?Keyword
+    {
+        try {
+            $best = app(TopicResearchService::class)->bestOpportunity();
+            if (! $best) return null;
+
+            $topic = $best['phrase'];
+
+            // Prefer a specific commercial variant of the researched topic.
+            $expanded = app(KeywordExpansionService::class)->expand($topic, false);
+            $candidates = array_merge($expanded['commercial'] ?? [], $expanded['long_tail'] ?? []);
+
+            $chosen = $topic;
+            foreach ($candidates as $c) {
+                if (str_word_count($c) >= 3 && str_word_count($c) <= 8) {
+                    $chosen = $c;
+                    break;
+                }
+            }
+
+            // Never resurrect something we already cover, even via a variant.
+            $existing = Blog::where('author_id', $userId)
+                ->whereNotNull('target_keyword')
+                ->pluck('target_keyword');
+            foreach ($existing as $k) {
+                if (KeywordSimilarity::score($chosen, (string) $k) >= KeywordSimilarity::THRESHOLD) {
+                    Log::info("[SeoAutopilot] Research topic '{$chosen}' already covered — falling back.");
+                    return null;
+                }
+            }
+
+            $keyword = Keyword::firstOrCreate(
+                ['user_id' => $userId, 'keyword' => $chosen],
+                ['status' => 'tracking'],
+            );
+
+            Log::info("[SeoAutopilot] Research-driven topic '{$chosen}' (from '{$topic}'; competitors: "
+                . implode(', ', $best['competitors']) . ').');
+
+            return $keyword;
+        } catch (\Throwable $e) {
+            Log::warning('[SeoAutopilot] Topic research skipped: ' . $e->getMessage());
+            return null;
+        }
+    }
+
     private function selectKeywordsForDailyRun(int $userId, Collection $allKeywords, int $limit): array
     {
-        $writtenKeywords = Blog::where('author_id', $userId)
-            ->whereIn('status', ['published', 'ai_review', 'scheduled', 'draft'])
-            ->whereNotNull('target_keyword')
-            ->pluck('target_keyword')
-            ->map(fn($keyword) => strtolower(trim((string) $keyword)))
-            ->toArray();
+        // Reject anything that merely rephrases a topic we've already covered.
+        $eligible = app(KeywordPoolService::class)->eligible($userId, $allKeywords);
 
-        $newKeywords = $allKeywords
-            ->filter(fn($keyword) => !in_array(strtolower(trim($keyword->keyword)), $writtenKeywords, true))
-            ->take($limit)
-            ->values();
+        // The content calendar (seo:load-calendar) comes first: those topics
+        // were chosen for readers close to hiring, which is what brings leads.
+        // Competitor-research topics were winning every day and skewed the
+        // blog towards news and definitions.
+        $calendar = $eligible->filter(fn ($k) => $k->calendar_rank !== null)->take($limit)->values();
+        if ($calendar->isNotEmpty()) {
+            return [
+                'mode'     => 'create',
+                'keywords' => $calendar,
+                'details'  => 'Content calendar: ' . $calendar->map(fn ($k) => "#{$k->calendar_rank} {$k->intent} '{$k->keyword}'")->implode(', ') . '.',
+            ];
+        }
+
+        // Then research — a corroborated, uncovered gap beats the static table.
+        if ($researched = $this->researchDrivenKeyword($userId)) {
+            return [
+                'mode'     => 'create',
+                'keywords' => collect([$researched])->take($limit),
+                'details'  => "Research-driven topic '{$researched->keyword}' — competitor-corroborated gap not covered by existing posts.",
+            ];
+        }
+
+        $newKeywords = $eligible->take($limit)->values();
+
+        // Say so BEFORE the pool is empty. It ran dry once already and the
+        // autopilot spent weeks rewriting old posts without anyone noticing.
+        // KEYWORD_POOL_LOW wakes seo_content_gap to refill it from real queries.
+        $remaining = $eligible->count() - $newKeywords->count();
+        if ($remaining < KeywordPoolService::LOW_WATER) {
+            try {
+                EventBus::emit('KEYWORD_POOL_LOW', [
+                    'user_id'  => $userId,
+                    'eligible' => $remaining,
+                ], null, 'warning', 'seo_autopilot');
+            } catch (\Throwable $e) {
+                Log::warning('[SeoAutopilot] KEYWORD_POOL_LOW emit failed: ' . $e->getMessage());
+            }
+        }
 
         if ($newKeywords->isNotEmpty()) {
             return [
@@ -427,17 +594,59 @@ PROMPT;
         return [
             'mode' => 'refresh',
             'keywords' => $refreshKeywords,
-            'details' => 'All tracked keywords already map to existing content. Refreshing the oldest matching URLs instead of creating duplicate posts.',
+            // Say what actually happened. This used to read "All tracked
+            // keywords already map to existing content", which was false:
+            // 14 of 135 had no post at all and seo_content_gap was reporting
+            // exactly those 14 as gaps. They were rejected by the similarity
+            // guard, not covered — and the wrong wording is why the autopilot
+            // producing 0 new posts for weeks read as normal.
+            'details' => sprintf(
+                '%d tracked keyword(s) were all rejected as too similar to existing posts '
+                . '(cannibalisation guard). Refreshing the oldest matching URLs instead. '
+                . 'This is NOT "everything is covered" — add genuinely distinct keywords to get new posts.',
+                $allKeywords->count(),
+            ),
         ];
     }
 
     private function findRefreshTarget(int $userId, string $keyword): ?Blog
     {
-        return Blog::where('author_id', $userId)
+        $candidates = Blog::where('author_id', $userId)
             ->whereIn('status', ['published', 'scheduled', 'ai_review', 'draft'])
-            ->whereRaw('LOWER(target_keyword) = ?', [strtolower(trim($keyword))])
+            ->whereNotNull('target_keyword')
             ->orderByRaw('COALESCE(published_at, created_at) asc')
-            ->first();
+            ->get();
+
+        // Exact match wins; otherwise fall back to the closest topical match so
+        // a rephrased keyword refreshes the post that already owns the topic
+        // instead of silently creating yet another near-duplicate.
+        $needle = strtolower(trim($keyword));
+        $exact = $candidates->first(fn ($b) => strtolower(trim((string) $b->target_keyword)) === $needle);
+        if ($exact) return $exact;
+
+        $best = null;
+        $bestScore = 0.0;
+        foreach ($candidates as $blog) {
+            $score = KeywordSimilarity::score($needle, (string) $blog->target_keyword);
+            if ($score > $bestScore) {
+                $bestScore = $score;
+                $best = $blog;
+            }
+        }
+
+        return $bestScore >= 0.6 ? $best : null;
+    }
+
+    /**
+     * Publish an article prepared outside the daily run (blog:import-article)
+     * through the same pipeline: dedup guard, images, internal links, IndexNow.
+     */
+    public function publishPrepared(array $result, int $userId): Blog
+    {
+        $config = SeoAutopilotConfig::where('user_id', $userId)->first() ?? new SeoAutopilotConfig(['user_id' => $userId]);
+        $config->auto_publish = true; // an imported article is finished; not saved
+
+        return $this->persistGeneratedBlog($result, $userId, $config);
     }
 
     private function persistGeneratedBlog(
@@ -514,6 +723,46 @@ PROMPT;
             }
         }
 
+        // Break up the wall of text with credited section images — non-fatal.
+        try {
+            $sec = app(BlogSectionImageService::class)->addToPost($blog);
+            if (! empty($sec['added'])) {
+                $blog->content = $sec['content'];
+                $blog->saveQuietly();
+                Log::info("[SeoAutopilot] Added " . count($sec['added']) . " section image(s) to '{$blog->slug}'.");
+            }
+        } catch (\Throwable $e) {
+            Log::warning("[SeoAutopilot] Section images skipped for '{$blog->slug}': " . $e->getMessage());
+        }
+
+        // Weave the post into the internal link mesh — failure is non-fatal.
+        // Forward: link out to related posts + the service/tool page its topic
+        // implies. Backward: update a few older related posts to link to this
+        // one, so new content isn't an orphan at the bottom of the link graph.
+        try {
+            $linker = app(InternalLinkService::class);
+            $result = $linker->linkify($blog);
+            $blog->content = $result['content'];
+            // Related-reading block: guarantees the post joins its topic
+            // cluster even when no inline anchor happens to match.
+            $rel = $linker->appendRelatedSection($blog);
+            $count = count($result['added']) + count($rel['added']);
+            if ($count > 0) {
+                $blog->content = $rel['content'] ?: $result['content'];
+                $blog->saveQuietly();
+                Log::info("[SeoAutopilot] Added {$count} internal links to '{$blog->slug}'.");
+            }
+            if ($blog->status === 'published') {
+                $back = $linker->addBacklinks($blog);
+                if ($back) {
+                    Log::info("[SeoAutopilot] Added backlinks from " . count($back) . " older posts to '{$blog->slug}'.");
+                }
+            }
+            $blog = $blog->fresh();
+        } catch (\Throwable $e) {
+            Log::warning("[SeoAutopilot] Internal linking skipped for '{$blog->slug}': " . $e->getMessage());
+        }
+
         // Ping search engines for fast indexing — failure is non-fatal
         if ($blog->status === 'published' && $blog->slug) {
             $this->pingSearchEngines($blog->slug);
@@ -543,19 +792,15 @@ PROMPT;
             } catch (\Throwable $e) {
                 Log::warning("[SeoAutopilot] IndexNow ping failed: " . $e->getMessage());
             }
+        } else {
+            Log::warning('[SeoAutopilot] INDEXNOW_KEY not set — published post was not submitted for indexing.');
         }
 
-        // Google + Bing sitemap ping
-        foreach ([
-            'https://www.google.com/ping?sitemap=' . urlencode($sitemapUrl),
-            'https://www.bing.com/ping?sitemap=' . urlencode($sitemapUrl),
-        ] as $pingUrl) {
-            try {
-                \Illuminate\Support\Facades\Http::timeout(8)->get($pingUrl);
-            } catch (\Throwable) {
-                // non-fatal
-            }
-        }
+        // NOTE: the old Google/Bing "?ping?sitemap=" calls were removed. Google
+        // retired that endpoint in 2023 (it now 404s) and Bing deprecated its
+        // own in favour of IndexNow, so both were silently doing nothing.
+        // Google discovery is handled by the sitemap + Search Console instead.
+        unset($sitemapUrl);
     }
 
     private function runDailyOnPageCheck(int $userId): array

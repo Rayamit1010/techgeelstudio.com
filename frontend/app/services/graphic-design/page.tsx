@@ -29,7 +29,6 @@ const serviceJsonLd = {
   url: "https://techgeekstudio.com/services/graphic-design",
   provider: { "@type": "Organization", "@id": "https://techgeekstudio.com/#organization", name: "TechGeekStudio" },
   areaServed: { "@type": "Country", name: "India" },
-  offers: { "@type": "Offer", price: "8000", priceCurrency: "INR", availability: "https://schema.org/InStock" },
 };
 
 const breadcrumbJsonLd = {
@@ -44,7 +43,7 @@ const breadcrumbJsonLd = {
 
 const data = {
   hideSchemas: true,
-  color: "#FF3CAC",
+  color: "#7C3AED",
   badge: "Graphic Design",
   title: "Design That",
   titleHighlight: "Speaks Before You Do.",

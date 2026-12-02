@@ -1,4 +1,4 @@
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from 'node:crypto';
 import { query, transaction } from '../config/database';
 import { AppError } from '../middleware/errorHandler';
 
@@ -38,7 +38,7 @@ export const creditService = {
       await client.query(
         `INSERT INTO transactions (id, user_id, type, amount, credits_delta, description)
          VALUES ($1, $2, 'credit_usage', 0, $3, $4)`,
-        [uuidv4(), userId, -amount, reason]
+        [randomUUID(), userId, -amount, reason]
       );
     });
   },
@@ -51,7 +51,7 @@ export const creditService = {
     await query(
       `INSERT INTO transactions (id, user_id, type, amount, credits_delta, description)
        VALUES ($1, $2, 'credit_purchase', 0, $3, $4)`,
-      [uuidv4(), userId, amount, reason]
+      [randomUUID(), userId, amount, reason]
     );
   },
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate";
 import FAQSection from "@/components/sections/FAQSection";
+import HostingerPartnerSection from "@/components/common/HostingerPartner";
 
 export const metadata: Metadata = {
   title: "CMS Development India | Headless & Custom CMS", // template adds brand
@@ -29,7 +30,6 @@ const serviceJsonLd = {
   url: "https://techgeekstudio.com/services/cms-development",
   provider: { "@type": "Organization", "@id": "https://techgeekstudio.com/#organization", name: "TechGeekStudio" },
   areaServed: { "@type": "Country", name: "India" },
-  offers: { "@type": "Offer", price: "20000", priceCurrency: "INR", availability: "https://schema.org/InStock" },
 };
 
 const breadcrumbJsonLd = {
@@ -44,16 +44,16 @@ const breadcrumbJsonLd = {
 
 const data = {
   hideSchemas: true,
-  color: "#0AFF9D",
+  color: "#2563EB",
   badge: "CMS Development",
   title: "Content Systems That",
   titleHighlight: "Scale With You.",
   subtitle:
     "From WordPress powerhouses to cutting-edge headless CMS architectures — we build content management systems that give your team full control without needing a developer for every update.",
   heroStats: [
-    { value: "60+", label: "CMS Projects Delivered" },
-    { value: "99.9%", label: "Uptime Guaranteed" },
-    { value: "5x", label: "Content Publishing Speed" },
+    { value: "Headless", label: "Or WordPress" },
+    { value: "Roles", label: "Editor Permissions" },
+    { value: "No-Code", label: "Content Updates" },
   ],
   services: [
     {
@@ -197,6 +197,7 @@ export default function CmsDevelopmentPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <ServiceDetailTemplate {...data} />
+      <HostingerPartnerSection service="Website Design & Development" />
       <FAQSection
         pageSlug="services/cms-development"
         title="CMS Development FAQs"

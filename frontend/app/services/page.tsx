@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 const services = [
   {
     slug: "seo",
-    color: "#0AFF9D",
+    color: "#2563EB",
     icon: (
       <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
@@ -37,7 +37,7 @@ const services = [
   },
   {
     slug: "ppc",
-    color: "#7B2FFF",
+    color: "#4338CA",
     icon: (
       <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>
@@ -50,7 +50,7 @@ const services = [
   },
   {
     slug: "social-media",
-    color: "#FF3CAC",
+    color: "#7C3AED",
     icon: (
       <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <path d="M17 2H7C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5z"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
@@ -62,21 +62,112 @@ const services = [
     results: ["Content calendar systems", "Creative testing rhythm", "Community-led campaigns"],
   },
   {
+    slug: "technical-seo",
+    color: "#2563EB",
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+    ),
+    title: "Technical SEO",
+    headline: "Make Every Good Page Crawlable.",
+    desc: "Indexing and crawl fixes, Core Web Vitals, structured data and SEO-safe migrations. Technical audits from ₹12,000.",
+    results: ["Search Console-led audits", "Fixes by template, not page", "Migrations without traffic loss"],
+  },
+  {
+    slug: "ecommerce-seo",
+    color: "#4338CA",
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+      </svg>
+    ),
+    title: "Ecommerce SEO",
+    headline: "Rank Categories and Products.",
+    desc: "Category and product page SEO, filter and duplicate control, product schema and speed for Shopify, WooCommerce and custom stores.",
+    results: ["Keyword-to-category mapping", "Faceted navigation handled", "Organic revenue tracked"],
+  },
+  {
+    slug: "wordpress-development",
+    color: "#2563EB",
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="12" cy="12" r="10"/><path d="M3.5 9h17M3.5 15h17M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>
+      </svg>
+    ),
+    title: "WordPress Development",
+    headline: "Fast WordPress Sites Your Team Can Edit.",
+    desc: "Custom themes and blocks, WooCommerce, speed and security fixes, migrations and maintenance.",
+    results: ["No page-builder bloat", "Tested updates and backups", "Hostinger partner hosting"],
+  },
+  {
+    slug: "lead-generation",
+    color: "#4338CA",
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M3 4h18l-7 8v6l-4 2v-8z"/>
+      </svg>
+    ),
+    title: "Lead Generation",
+    headline: "More Enquiries, Traced to Their Source.",
+    desc: "Search, ads and landing pages that bring buyers in, plus qualification, fast follow-up and reporting that shows which channel produced each lead.",
+    results: ["Channel-level lead tracking", "Two-step qualifying forms", "Speed-to-lead follow-up"],
+  },
+  {
     slug: "web-design",
-    color: "#0AFF9D",
+    color: "#2563EB",
     icon: (
       <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/>
       </svg>
     ),
-    title: "Web Design & Development",
+    title: "Website Design",
     headline: "Websites That Convert, Not Just Impress.",
     desc: "Conversion-optimized websites and landing pages built for speed, SEO, and user experience. Every design decision is backed by data and tested for results.",
     results: ["Conversion-first sections", "Core Web Vitals focus", "SEO-ready structure"],
   },
   {
+    slug: "web-development",
+    color: "#2563EB",
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+      </svg>
+    ),
+    title: "Website Development",
+    headline: "Websites and Web Apps Built to Grow.",
+    desc: "Next.js, WordPress and Laravel builds, web applications, payment and CRM integrations, and migrations that keep your rankings.",
+    results: ["Right platform for your team", "Integrations that remove manual work", "You own the code and hosting"],
+  },
+  {
+    slug: "conversion-rate-optimization",
+    color: "#4338CA",
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>
+      </svg>
+    ),
+    title: "Conversion Rate Optimisation",
+    headline: "More Enquiries From Your Traffic.",
+    desc: "Research with analytics and recordings, then landing page, form and speed improvements measured against real enquiries.",
+    results: ["Tracking you can trust", "Biggest leaks fixed first", "Tests where traffic allows"],
+  },
+  {
+    slug: "marketing-automation",
+    color: "#7C3AED",
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+      </svg>
+    ),
+    title: "Marketing Automation",
+    headline: "Every Lead Followed Up, Automatically.",
+    desc: "Leads routed into your CRM, scored and followed up by email and WhatsApp, with sales alerts and nurture sequences.",
+    results: ["Replies in minutes", "Lead scoring and routing", "Consent and approval guardrails"],
+  },
+  {
     slug: "content-marketing",
-    color: "#7B2FFF",
+    color: "#4338CA",
     icon: (
       <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
@@ -89,7 +180,7 @@ const services = [
   },
   {
     slug: "graphic-design",
-    color: "#FF3CAC",
+    color: "#7C3AED",
     icon: (
       <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
@@ -101,8 +192,21 @@ const services = [
     results: ["Brand-first creative", "Ad and social formats", "Reusable design systems"],
   },
   {
+    slug: "white-label",
+    color: "#4338CA",
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M20.59 13.41 13.42 20.6a2 2 0 0 1-2.83 0l-7.18-7.18a2 2 0 0 1-.58-1.41V4a2 2 0 0 1 2-2h8a2 2 0 0 1 1.41.59l6.35 6.35a2 2 0 0 1 0 2.83z"/><circle cx="7.5" cy="6.5" r="1.5"/>
+      </svg>
+    ),
+    title: "White Label SEO & PPC",
+    headline: "Delivery Capacity, Under Your Brand.",
+    desc: "For agencies and studios that need SEO, Google Ads, content or builds delivered behind their own brand. NDA first, your reports, your client relationship.",
+    results: ["Reports in your branding", "No contact with your clients", "Quoted per account"],
+  },
+  {
     slug: "shopify",
-    color: "#0AFF9D",
+    color: "#2563EB",
     icon: (
       <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
@@ -115,7 +219,7 @@ const services = [
   },
   {
     slug: "app-development",
-    color: "#7B2FFF",
+    color: "#4338CA",
     icon: (
       <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>
@@ -128,7 +232,7 @@ const services = [
   },
   {
     slug: "ui-ux",
-    color: "#FF3CAC",
+    color: "#7C3AED",
     icon: (
       <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
@@ -141,7 +245,7 @@ const services = [
   },
   {
     slug: "crm",
-    color: "#0AFF9D",
+    color: "#2563EB",
     icon: (
       <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
@@ -154,7 +258,7 @@ const services = [
   },
   {
     slug: "cms-development",
-    color: "#7B2FFF",
+    color: "#4338CA",
     icon: (
       <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
@@ -170,7 +274,7 @@ const services = [
 const aiServices = [
   {
     slug: "ai-automation",
-    color: "#0AFF9D",
+    color: "#2563EB",
     badge: "NEW",
     icon: (
       <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -184,7 +288,7 @@ const aiServices = [
   },
   {
     slug: "ai-agents",
-    color: "#7B2FFF",
+    color: "#4338CA",
     badge: "NEW",
     icon: (
       <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -198,7 +302,7 @@ const aiServices = [
   },
   {
     slug: "ai-marketing",
-    color: "#FF3CAC",
+    color: "#7C3AED",
     badge: "NEW",
     icon: (
       <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -234,10 +338,10 @@ export default function ServicesPage() {
       </section>
 
       {/* AI Services — Featured Section */}
-      <section className="section-padding" style={{ background: "linear-gradient(135deg, rgba(123,47,255,0.08) 0%, rgba(10,255,157,0.04) 100%)", borderBottom: "1px solid rgba(123,47,255,0.15)" }}>
+      <section className="section-padding" style={{ background: "linear-gradient(135deg, rgba(67,56,202,0.08) 0%, rgba(37,99,235,0.04) 100%)", borderBottom: "1px solid rgba(67,56,202,0.15)" }}>
         <div className="container">
           <div style={{ textAlign: "center", marginBottom: "3rem" }}>
-            <span className="section-label" style={{ color: "#7B2FFF" }}>🤖 New AI Services</span>
+            <span className="section-label" style={{ color: "#4338CA" }}>🤖 New AI Services</span>
             <h2 style={{ fontSize: "clamp(1.5rem,3vw,2.25rem)", fontWeight: 800, margin: "0.75rem 0 0.5rem" }}>
               The Future Is <span className="gradient-text-violet">AI-Powered</span>
             </h2>
@@ -278,6 +382,10 @@ export default function ServicesPage() {
               Full-Funnel <span className="gradient-text-mint">Marketing Services</span>
             </h2>
           </div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem", marginBottom: "2rem" }}>
+            <Link href="/services/ai-search-visibility/" className="btn btn-outline">AI Search Visibility Audit</Link>
+            <Link href="/services/white-label/" className="btn btn-outline">White Label SEO &amp; PPC</Link>
+          </div>
           <div className="services-full-list">
             {services.map((svc, i) => (
               <div key={svc.slug} className={`service-row ${i % 2 !== 0 ? "reverse" : ""}`}>
@@ -307,13 +415,25 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      <section className="section-padding" aria-labelledby="specialist-services-title">
+        <div className="container">
+          <h2 id="specialist-services-title">Specialist setup and ongoing support</h2>
+          <div className="mt-6 grid gap-6 md:grid-cols-2">
+            <Link href="/services/conversion-tracking/" className="card block p-6"><h3>Conversion Tracking & GA4</h3><p>Measurement plans, event setup and validation.</p><span>Explore service →</span></Link>
+            <Link href="/services/google-shopping/" className="card block p-6"><h3>Google Shopping & Performance Max</h3><p>Merchant Center, product feeds and paid store growth.</p><span>Explore service →</span></Link>
+            <Link href="/services/website-maintenance/" className="card block p-6"><h3>Website Maintenance Plans</h3><p>Takeover reviews, updates and recovery procedures.</p><span>Explore service →</span></Link>
+            <Link href="/services/ai-search-visibility/" className="card block p-6"><h3>AI Search Visibility</h3><p>AEO and GEO audits with dated evidence.</p><span>Explore service →</span></Link>
+          </div>
+        </div>
+      </section>
+
       <CtaBanner />
 
       <style>{`
         /* AI Services Grid */
         .ai-services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
         .ai-svc-card { background: var(--color-bg-card); border: 1px solid; border-radius: var(--radius-xl); padding: 2rem; text-decoration: none; display: flex; flex-direction: column; gap: 0.75rem; transition: transform 0.2s, box-shadow 0.2s; }
-        .ai-svc-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.3), 0 0 20px var(--ai-color, rgba(10,255,157,0.1)); }
+        .ai-svc-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.3), 0 0 20px var(--ai-color, rgba(37,99,235,0.1)); }
         .ai-svc-card__header { display: flex; align-items: flex-start; justify-content: space-between; }
         .ai-svc-icon { width: 60px; height: 60px; border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .ai-svc-badge { font-size: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.2rem 0.6rem; border-radius: 100px; }

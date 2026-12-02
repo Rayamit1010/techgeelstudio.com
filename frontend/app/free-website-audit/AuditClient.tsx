@@ -1,5 +1,10 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import studyData from "@/lib/research/website-seo-basics-2026.json";
+import { getAttribution } from "@/lib/attribution";
+import TurnstileWidget from "@/components/common/TurnstileWidget";
+import { useExperiment } from "@/components/common/Experiment";
+import { trackExperimentClick } from "@/lib/analytics";
 
 interface Check { category: string; label: string; status: "pass" | "warn" | "fail"; detail: string }
 interface Report {
@@ -12,15 +17,15 @@ const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "";
 const FREE_CHECKS = 3;
 
 const STATUS_META: Record<Check["status"], { color: string; bg: string; icon: string }> = {
-  pass: { color: "#0AFF9D", bg: "rgba(10,255,157,0.1)", icon: "✓" },
+  pass: { color: "#2563EB", bg: "rgba(37,99,235,0.1)", icon: "✓" },
   warn: { color: "#FFB800", bg: "rgba(255,184,0,0.1)", icon: "!" },
-  fail: { color: "#FF3CAC", bg: "rgba(255,60,172,0.1)", icon: "✕" },
+  fail: { color: "#7C3AED", bg: "rgba(124,58,237,0.1)", icon: "✕" },
 };
 
 function gradeColor(score: number) {
-  if (score >= 75) return "#0AFF9D";
+  if (score >= 75) return "#2563EB";
   if (score >= 50) return "#FFB800";
-  return "#FF3CAC";
+  return "#7C3AED";
 }
 
 export default function AuditClient() {
@@ -33,16 +38,22 @@ export default function AuditClient() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [captureFailed, setCaptureFailed] = useState(false);
 
-  const runAudit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!url.trim()) return;
+  // Does hiding most of the report behind an email form win more leads than
+  // showing everything and asking for the email afterwards? v1 shows the lot.
+  const gate = useExperiment("audit_report_gate", ["control", "v1"]);
+  const openReport = gate === "v1";
+
+  const doAudit = async (target: string) => {
+    if (!target.trim()) return;
     setPhase("loading"); setError(""); setReport(null); setUnlocked(false);
     try {
       const res = await fetch(`${BACKEND}/api/audit`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url: url.trim() }),
+        body: JSON.stringify({ url: target.trim() }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -58,30 +69,56 @@ export default function AuditClient() {
     }
   };
 
+  const runAudit = (e: React.FormEvent) => { e.preventDefault(); void doAudit(url); };
+
+  // The homepage hero captures the URL and sends the visitor here with ?url=,
+  // so the audit starts on arrival instead of asking them to type it twice.
+  useEffect(() => {
+    const handed = new URLSearchParams(window.location.search).get("url");
+    if (!handed) return;
+    // The URL handoff is an intentional one-time hydration bridge from the homepage.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setUrl(handed);
+    void doAudit(handed);
+  }, []);
+
   const unlock = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.includes("@") || !name.trim() || !report) return;
     setSubmitting(true);
+    trackExperimentClick("audit_report_gate", gate, "lead_submit");
     try {
-      await fetch(`${BACKEND}/api/leads`, {
+      const res = await fetch(`${BACKEND}/api/leads`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+        body: JSON.stringify({ ...getAttribution(),
           name: name.trim(),
           email: email.trim(),
           source_type: "website_audit",
           message: `Requested full website audit for ${report.url} (score ${report.score}/100).`,
+          turnstile_token: turnstileToken,
         }),
       });
+
+      // Unlocking the report regardless is deliberate — the visitor earned it.
+      // Silently DISCARDING the lead was not: this never checked res.ok, so a
+      // 422 or a dropped request lost the lead with no record while the user
+      // saw their report, invisible in every metric. Same fault as
+      // ExitIntentPopup (641f2ef) and the PPC template. It also sent no
+      // turnstile_token, so enabling Turnstile — still pending on the
+      // activation runbook — would have made every capture here a silent 422.
+      if (!res.ok) throw new Error(`lead capture failed (${res.status})`);
+      setCaptureFailed(false);
     } catch {
-      /* even if lead capture hiccups, don't block the user from their report */
+      // Report still unlocks; we just know the lead did not land.
+      setCaptureFailed(true);
     } finally {
       setUnlocked(true);
       setSubmitting(false);
     }
   };
 
-  const visibleChecks = report ? (unlocked ? report.checks : report.checks.slice(0, FREE_CHECKS)) : [];
+  const visibleChecks = report ? (unlocked || openReport ? report.checks : report.checks.slice(0, FREE_CHECKS)) : [];
   const hiddenCount = report ? report.checks.length - FREE_CHECKS : 0;
 
   return (
@@ -120,11 +157,16 @@ export default function AuditClient() {
             <div className="aud-score-meta">
               <p className="aud-score-url">{report.url}</p>
               <div className="aud-counts">
-                <span style={{ color: "#0AFF9D" }}>✓ {report.counts.pass} passed</span>
+                <span style={{ color: "#2563EB" }}>✓ {report.counts.pass} passed</span>
                 <span style={{ color: "#FFB800" }}>! {report.counts.warn} to improve</span>
-                <span style={{ color: "#FF3CAC" }}>✕ {report.counts.fail} critical</span>
+                <span style={{ color: "#7C3AED" }}>✕ {report.counts.fail} critical</span>
               </div>
               <p className="aud-summary">{report.summary}</p>
+              <p className="aud-benchmark">
+                For comparison, the median homepage in our{" "}
+                <a href="/research/website-seo-basics-india-2026/">study of India&apos;s most-visited business websites</a>{" "}
+                scored {studyData.score_median}.
+              </p>
             </div>
           </div>
 
@@ -145,17 +187,29 @@ export default function AuditClient() {
           </div>
 
           {/* Gate */}
-          {!unlocked && hiddenCount > 0 && (
+          {!unlocked && (openReport || hiddenCount > 0) && (
             <div className="aud-gate">
-              <h3>Unlock your full report</h3>
-              <p>See all {report.checks.length} checks and exactly how to fix the {hiddenCount} hidden items. We&apos;ll email you a copy.</p>
+              <h3>{openReport ? "Want this report by email?" : "Unlock your full report"}</h3>
+              <p>
+                {openReport
+                  ? `Every one of the ${report.checks.length} checks is above — nothing is hidden. Leave your details and we'll email this report so you can forward it to whoever fixes the site.`
+                  : `See all ${report.checks.length} checks and exactly how to fix the ${hiddenCount} hidden items. We'll email you a copy.`}
+              </p>
               <form onSubmit={unlock} className="aud-gate-form">
                 <input type="text" placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)} required className="aud-input" aria-label="Your name" />
                 <input type="email" placeholder="you@company.com" value={email} onChange={(e) => setEmail(e.target.value)} required className="aud-input" aria-label="Your email" />
-                <button type="submit" className="aud-btn" disabled={submitting}>{submitting ? "Unlocking…" : "Unlock full report →"}</button>
+                <TurnstileWidget onToken={setTurnstileToken} />
+                <button type="submit" className="aud-btn" disabled={submitting}>{submitting ? "Sending…" : openReport ? "Email me this report →" : "Unlock full report →"}</button>
               </form>
               <p className="aud-privacy">🔒 No spam. Unsubscribe anytime.</p>
             </div>
+          )}
+
+          {unlocked && captureFailed && (
+            <p className="aud-note" style={{ color: "#FF9800", fontSize: ".85rem", marginTop: ".5rem" }}>
+              Your report is unlocked, but we couldn&apos;t save your details. If you&apos;d like the
+              full write-up emailed over, please <a href="/contact/">send it again</a>.
+            </p>
           )}
 
           {/* CTA after unlock */}
@@ -170,21 +224,23 @@ export default function AuditClient() {
       )}
 
       <style>{`
+        .aud-benchmark { font-size: 0.85rem; color: var(--color-text-secondary); margin: 0.5rem 0 0; }
+        .aud-benchmark a { color: #2563EB; }
         .aud-wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; color: var(--color-text-primary); }
         .aud-hero { text-align: center; padding: 1.5rem 0 1rem; }
-        .aud-badge { display: inline-block; background: rgba(10,255,157,0.1); color: #0AFF9D; border: 1px solid rgba(10,255,157,0.25); border-radius: 100px; padding: 0.3rem 0.9rem; font-size: 0.78rem; font-weight: 700; margin-bottom: 1rem; }
+        .aud-badge { display: inline-block; background: rgba(37,99,235,0.1); color: #2563EB; border: 1px solid rgba(37,99,235,0.25); border-radius: 100px; padding: 0.3rem 0.9rem; font-size: 0.78rem; font-weight: 700; margin-bottom: 1rem; }
         .aud-hero h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 0.75rem; }
-        .aud-grad { background: linear-gradient(135deg, #7B2FFF, #0AFF9D); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .aud-grad { background: linear-gradient(135deg, #4338CA, #2563EB); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
         .aud-sub { font-size: clamp(1rem, 2vw, 1.15rem); color: var(--color-text-secondary); max-width: 600px; margin: 0 auto 1.75rem; line-height: 1.6; }
         .aud-form { display: flex; gap: 0.6rem; max-width: 560px; margin: 0 auto; flex-wrap: wrap; }
-        .aud-input { flex: 1; min-width: 200px; background: rgba(255,255,255,0.05); border: 1px solid var(--color-border, rgba(255,255,255,0.15)); border-radius: 10px; padding: 0.85rem 1rem; color: var(--color-text-primary); font-size: 0.95rem; outline: none; }
-        .aud-input:focus { border-color: #7B2FFF; }
-        .aud-btn { background: linear-gradient(135deg, #7B2FFF, #0AFF9D); color: #fff; border: none; border-radius: 10px; padding: 0.85rem 1.5rem; font-weight: 700; font-size: 0.95rem; cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-block; }
+        .aud-input { flex: 1; min-width: 200px; background: rgba(15, 23, 42, 0.05); border: 1px solid var(--color-border, rgba(15, 23, 42, 0.15)); border-radius: 10px; padding: 0.85rem 1rem; color: var(--color-text-primary); font-size: 0.95rem; outline: none; }
+        .aud-input:focus { border-color: #4338CA; }
+        .aud-btn { background: linear-gradient(135deg, #4338CA, #2563EB); color: #fff; border: none; border-radius: 10px; padding: 0.85rem 1.5rem; font-weight: 700; font-size: 0.95rem; cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-block; }
         .aud-btn:disabled { opacity: 0.6; cursor: default; }
-        .aud-error { color: #FF3CAC; font-size: 0.88rem; margin: 1rem auto 0; max-width: 560px; }
+        .aud-error { color: #7C3AED; font-size: 0.88rem; margin: 1rem auto 0; max-width: 560px; }
         .aud-hint { color: var(--color-text-muted); font-size: 0.85rem; margin-top: 1rem; }
         .aud-report { margin-top: 2.5rem; }
-        .aud-scorecard { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; background: var(--color-bg-card, rgba(255,255,255,0.03)); border: 1px solid var(--color-border, rgba(255,255,255,0.08)); border-radius: 16px; padding: 1.5rem; margin-bottom: 1.5rem; }
+        .aud-scorecard { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; background: var(--color-bg-card, rgba(15, 23, 42, 0.03)); border: 1px solid var(--color-border, rgba(15, 23, 42, 0.08)); border-radius: 16px; padding: 1.5rem; margin-bottom: 1.5rem; }
         .aud-score-ring { flex-shrink: 0; width: 110px; height: 110px; border-radius: 50%; border: 5px solid; display: flex; flex-direction: column; align-items: center; justify-content: center; }
         .aud-score-num { font-size: 2.4rem; font-weight: 800; line-height: 1; }
         .aud-score-grade { font-size: 0.72rem; color: var(--color-text-secondary); margin-top: 0.2rem; }
@@ -193,12 +249,12 @@ export default function AuditClient() {
         .aud-counts { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.75rem; }
         .aud-summary { font-size: 0.9rem; line-height: 1.6; color: var(--color-text-secondary); margin: 0; }
         .aud-checks { display: grid; gap: 0.6rem; }
-        .aud-check { display: flex; gap: 0.85rem; align-items: flex-start; background: var(--color-bg-card, rgba(255,255,255,0.03)); border: 1px solid; border-radius: 12px; padding: 0.9rem 1rem; }
+        .aud-check { display: flex; gap: 0.85rem; align-items: flex-start; background: var(--color-bg-card, rgba(15, 23, 42, 0.03)); border: 1px solid; border-radius: 12px; padding: 0.9rem 1rem; }
         .aud-check-icon { flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; }
         .aud-check-label { font-weight: 600; font-size: 0.92rem; }
         .aud-check-cat { font-size: 0.68rem; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-left: 0.4rem; }
         .aud-check-detail { font-size: 0.83rem; color: var(--color-text-secondary); line-height: 1.55; margin-top: 0.2rem; }
-        .aud-gate, .aud-cta { text-align: center; margin-top: 1.5rem; background: linear-gradient(135deg, rgba(123,47,255,0.1), rgba(10,255,157,0.06)); border: 1px solid rgba(123,47,255,0.25); border-radius: 16px; padding: 1.75rem 1.5rem; }
+        .aud-gate, .aud-cta { text-align: center; margin-top: 1.5rem; background: linear-gradient(135deg, rgba(67,56,202,0.1), rgba(37,99,235,0.06)); border: 1px solid rgba(67,56,202,0.25); border-radius: 16px; padding: 1.75rem 1.5rem; }
         .aud-gate h3, .aud-cta h3 { font-size: 1.25rem; margin: 0 0 0.5rem; }
         .aud-gate p, .aud-cta p { font-size: 0.9rem; color: var(--color-text-secondary); margin: 0 0 1.25rem; }
         .aud-gate-form { display: flex; gap: 0.6rem; max-width: 520px; margin: 0 auto; flex-wrap: wrap; }

@@ -1,41 +1,47 @@
 "use client";
 import Link from "next/link";
+import { HostingerPartnerBadge } from "@/components/common/HostingerPartner";
 
+// Platforms the team sets up and runs for clients. Partner or certification
+// badges are shown only with proof: Hostinger approved the partnership on
+// 2026-09-14 and supplied the official badge. A claim like "Certified Google
+// Partner" is publicly checkable, so add one only with the certificate or
+// directory listing to back it.
 const partners = [
   {
     category: "Search & Advertising",
-    color: "#0AFF9D",
+    color: "#2563EB",
     items: [
-      { name: "Google Partner", desc: "Certified Google Ads Partner — Premium Badge status. Managing ₹5Cr+ in annual ad spend across search, display, shopping, and YouTube.", badge: "Certified Partner" },
-      { name: "Meta Business Partner", desc: "Meta Business Partner with expertise in Facebook Ads, Instagram Ads, and WhatsApp Business API integration.", badge: "Business Partner" },
-      { name: "Microsoft Advertising", desc: "Microsoft Advertising Partner for Bing Ads — expanding reach beyond Google for select verticals.", badge: "Partner" },
+      { name: "Google Ads", desc: "Search, Shopping, Performance Max, Display and YouTube campaigns, with conversion tracking set up before spend goes live.", badge: "Ads" },
+      { name: "Meta Ads", desc: "Facebook and Instagram lead and sales campaigns, plus WhatsApp Business API integrations.", badge: "Ads" },
+      { name: "Microsoft Advertising", desc: "Bing search campaigns for businesses whose buyers also search outside Google.", badge: "Ads" },
     ],
   },
   {
     category: "E-Commerce Platforms",
-    color: "#7B2FFF",
+    color: "#4338CA",
     items: [
-      { name: "Shopify Partners", desc: "Shopify Expert Partner — custom theme development, app integrations, and full-store builds for D2C and B2B brands.", badge: "Expert Partner" },
-      { name: "WooCommerce", desc: "Certified WooCommerce developer with 50+ store builds. Custom plugins, payment integrations, and performance optimization.", badge: "Certified Dev" },
-      { name: "Razorpay", desc: "Razorpay integration partner — payment gateway setup, subscription billing, and UPI optimization for Indian businesses.", badge: "Integration Partner" },
+      { name: "Shopify", desc: "Theme customisation, app integrations and full store builds for D2C and B2B brands.", badge: "Ecommerce" },
+      { name: "WooCommerce", desc: "WordPress stores with custom plugins, payment integrations and performance work.", badge: "Ecommerce" },
+      { name: "Razorpay", desc: "Payment gateway setup, subscription billing and UPI payments for Indian businesses.", badge: "Payments" },
     ],
   },
   {
     category: "AI & Technology",
-    color: "#FF3CAC",
+    color: "#7C3AED",
     items: [
-      { name: "OpenAI API Partner", desc: "Building production AI agents and automation systems using GPT-4, Assistants API, and fine-tuning capabilities.", badge: "API Partner" },
-      { name: "Anthropic Claude", desc: "Deploying Claude-powered solutions for enterprise content generation, customer support AI, and complex reasoning tasks.", badge: "Integration Partner" },
-      { name: "AWS Partner Network", desc: "AWS cloud infrastructure setup, serverless architecture, and DevOps automation for scalable applications.", badge: "APN Partner" },
+      { name: "OpenAI API", desc: "AI agents and automations built on OpenAI models, with human review where it matters.", badge: "AI" },
+      { name: "Anthropic Claude", desc: "Claude-powered content, support and reasoning workflows.", badge: "AI" },
+      { name: "AWS", desc: "Cloud hosting, serverless functions and deployment automation for applications that need to scale.", badge: "Cloud" },
     ],
   },
   {
-    category: "Analytics & Automation",
-    color: "#0AFF9D",
+    category: "CRM & Automation",
+    color: "#2563EB",
     items: [
-      { name: "HubSpot Solutions Partner", desc: "HubSpot CRM implementation, marketing automation, and sales pipeline configuration for SMB and enterprise clients.", badge: "Solutions Partner" },
-      { name: "Zoho Partner", desc: "Zoho CRM, Zoho Campaigns, and Zoho One implementation — preferred for Indian SMB clients looking for affordable CRM.", badge: "Authorised Partner" },
-      { name: "n8n Automation", desc: "Building complex multi-step workflow automations connecting 400+ tools through n8n's open-source platform.", badge: "Integration Expert" },
+      { name: "HubSpot", desc: "CRM setup, marketing automation and sales pipeline configuration.", badge: "CRM" },
+      { name: "Zoho", desc: "Zoho CRM, Campaigns and Zoho One implementation for businesses that want an affordable CRM.", badge: "CRM" },
+      { name: "n8n", desc: "Multi-step workflow automations connecting the tools a business already uses.", badge: "Automation" },
     ],
   },
 ];
@@ -53,11 +59,29 @@ export default function PartnersClient() {
       {/* Hero */}
       <section className="pt-hero">
         <div className="container">
-          <span className="section-label">Our Partner Network</span>
-          <h1>Enterprise Capabilities Through <span className="gradient-text-mint">Strategic Partnerships</span></h1>
+          <span className="section-label">Platforms We Work With</span>
+          <h1>The Platforms Behind <span className="gradient-text-mint">Our Client Work</span></h1>
           <p className="pt-hero__sub">
-            We don&apos;t just use tools — we&apos;re certified partners with the platforms that power the best marketing and technology stacks in the world.
+            These are the ad platforms, stores, CRMs and AI tools we set up and run for clients. We pick whichever fits your business, not whichever pays us.
           </p>
+        </div>
+      </section>
+
+      {/* Verified partnership */}
+      <section className="pt-verified">
+        <div className="container">
+          <div className="pt-verified__card">
+            <HostingerPartnerBadge width={240} />
+            <div>
+              <span className="section-label">Official Partner</span>
+              <h2 className="pt-verified__title">Hostinger Partner</h2>
+              <p className="pt-verified__desc">
+                TechGeekStudio is an official Hostinger partner. We set up and manage Hostinger hosting for client websites
+                in accounts the client owns, and can share Hostinger&apos;s partner offers when you sign up.
+              </p>
+              <Link href="/services/web-development/" className="btn btn-outline">Website development &amp; hosting</Link>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -127,14 +151,19 @@ export default function PartnersClient() {
         .pt-hero { padding: clamp(80px, 10vw, 100px) 0 clamp(40px, 6vw, 60px); background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-dark) 100%); }
         .pt-hero h1 { font-size: clamp(2rem, 3.5vw, 3rem); margin: 0.75rem 0 1.25rem; max-width: 720px; line-height: 1.15; }
         .pt-hero__sub { font-size: 1.05rem; color: var(--color-text-secondary); max-width: 560px; line-height: 1.7; }
+        .pt-verified { padding: clamp(40px, 6vw, 56px) 0 0; }
+        .pt-verified__card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.5rem 2.5rem; align-items: center; background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: 20px; padding: clamp(1.5rem, 4vw, 2.25rem); }
+        .pt-verified__title { font-size: clamp(1.4rem, 2.6vw, 1.9rem); margin: 0.5rem 0 0.5rem; }
+        .pt-verified__desc { color: var(--color-text-secondary); line-height: 1.7; margin: 0 0 1.25rem; max-width: 60ch; }
+        @media (max-width: 720px) { .pt-verified__card { grid-template-columns: 1fr; } }
         .pt-grid-section { padding: clamp(56px, 8vw, 80px) 0; }
         .pt-group { margin-bottom: 3.5rem; }
         .pt-group__title { font-size: 1rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-secondary); border-left: 3px solid; padding-left: 12px; margin-bottom: 1.5rem; }
         .pt-items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
         @media (max-width: 900px) { .pt-items { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 560px) { .pt-items { grid-template-columns: 1fr; } }
-        .pt-item { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 16px; padding: 1.5rem; transition: border-color 0.25s, transform 0.25s; }
-        .pt-item:hover { transform: translateY(-3px); border-color: rgba(10,255,157,0.2); }
+        .pt-item { background: rgba(15, 23, 42, 0.03); border: 1px solid rgba(15, 23, 42, 0.07); border-radius: 16px; padding: 1.5rem; transition: border-color 0.25s, transform 0.25s; }
+        .pt-item:hover { transform: translateY(-3px); border-color: rgba(37,99,235,0.2); }
         .pt-item__header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
         .pt-item__name { font-size: 1rem; font-weight: 700; color: var(--color-text-primary); margin: 0; }
         .pt-badge { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; border: 1px solid; border-radius: 20px; padding: 2px 10px; white-space: nowrap; }
@@ -143,12 +172,12 @@ export default function PartnersClient() {
         .pt-section-title { font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 0.75rem; }
         .pt-stack-desc { color: var(--color-text-secondary); font-size: 0.95rem; margin-bottom: 2rem; }
         .pt-stack-grid { display: flex; flex-wrap: wrap; gap: 1rem; }
-        .pt-stack-item { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 8px 16px; transition: border-color 0.2s; }
-        .pt-stack-item:hover { border-color: rgba(10,255,157,0.2); }
+        .pt-stack-item { display: flex; align-items: center; gap: 8px; background: rgba(15,23,42,0.03); border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 10px; padding: 8px 16px; transition: border-color 0.2s; }
+        .pt-stack-item:hover { border-color: rgba(37,99,235,0.2); }
         .pt-stack-icon { font-size: 1rem; }
         .pt-stack-name { font-size: 0.875rem; font-weight: 600; color: var(--color-text-primary); }
         .pt-join-section { padding: 0 0 80px; }
-        .pt-join-card { display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: start; background: rgba(10,255,157,0.04); border: 1px solid rgba(10,255,157,0.15); border-radius: 24px; padding: 3rem; }
+        .pt-join-card { display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: start; background: rgba(37,99,235,0.04); border: 1px solid rgba(37,99,235,0.15); border-radius: 24px; padding: 3rem; }
         @media (max-width: 760px) { .pt-join-card { grid-template-columns: 1fr; } }
         .pt-join-content h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 0.75rem; }
         .pt-join-content p { color: var(--color-text-secondary); line-height: 1.7; margin-bottom: 1.5rem; }

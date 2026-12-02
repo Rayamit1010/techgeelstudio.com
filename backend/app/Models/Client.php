@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * Client — a portal user (distinct from admin `User`). Authenticates via Sanctum
@@ -26,5 +27,20 @@ class Client extends Authenticatable
             'password'      => 'hashed',
             'last_login_at' => 'datetime',
         ];
+    }
+
+    public function brandProfiles(): HasMany
+    {
+        return $this->hasMany(ClientBrandProfile::class);
+    }
+
+    public function brandDecisions(): HasMany
+    {
+        return $this->hasMany(ClientBrandDecision::class);
+    }
+
+    public function creativeProjects(): HasMany
+    {
+        return $this->hasMany(CreativeProject::class);
     }
 }

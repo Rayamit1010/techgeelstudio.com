@@ -30,7 +30,6 @@ const serviceJsonLd = {
   url: "https://techgeekstudio.com/services/local-seo",
   provider: { "@type": "Organization", "@id": "https://techgeekstudio.com/#organization", name: "TechGeekStudio" },
   areaServed: { "@type": "Country", name: "India" },
-  offers: { "@type": "Offer", price: "12000", priceCurrency: "INR", availability: "https://schema.org/InStock" },
 };
 
 const breadcrumbJsonLd = {
@@ -50,11 +49,11 @@ export default function LocalSeoPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <ServiceDetailTemplate
         hideSchemas={true}
-        color="#0AFF9D"
+        color="#2563EB"
         badge="Local SEO"
         title="Rank Where Your"
         titleHighlight="Customers Search Locally."
-        subtitle="76% of people who search for something nearby on mobile visit a business within 24 hours. If you're not in the Google Maps 3-pack, you're invisible to that traffic."
+        subtitle="People searching for a business nearby are usually ready to call, visit or book. If you don't show up in Google Maps and local results, those customers go to a competitor who does."
         heroStats={[
           { value: "Maps", label: "3-Pack Rankings" },
           { value: "GMB", label: "Profile Optimisation" },
@@ -65,7 +64,7 @@ export default function LocalSeoPage() {
           { title: "Local Keyword Research", desc: "Find exactly what your local customers are searching — 'plumber near me in Andheri', 'best dentist Koramangala' — and map each to a page." },
           { title: "Local On-Page SEO", desc: "NAP consistency, local schema markup (LocalBusiness), city landing pages, and localised content that ranks for area-specific searches." },
           { title: "Citation Building", desc: "Submit your business to 50+ Indian and global directories (JustDial, Sulekha, IndiaMART, Yelp, etc.) with consistent NAP data." },
-          { title: "Review Generation Strategy", desc: "A repeatable system to get more genuine Google reviews from real customers — the single biggest local ranking factor." },
+          { title: "Review Generation Strategy", desc: "A repeatable system to get more genuine Google reviews from real customers, one of the most visible signals in local search." },
           { title: "Local Link Building", desc: "Build backlinks from local news sites, city directories, chambers of commerce, and industry associations in your target cities." },
           { title: "Multi-Location SEO", desc: "For businesses with multiple branches — separate optimised pages and GMB profiles for each location, with zero duplicate content." },
           { title: "Local Competitor Analysis", desc: "Reverse-engineer what the top local competitors are doing for rankings, reviews, and citations — then outrank them." },
@@ -81,6 +80,14 @@ export default function LocalSeoPage() {
         slug="local-seo"
         {...serviceProofContent.seo}
       />
+      <section style={{ background: "var(--color-bg-card)", padding: "clamp(40px,6vw,64px) 0", borderTop: "1px solid var(--color-border)" }}>
+        <div className="container" style={{ textAlign: "center", maxWidth: 640 }}>
+          <span className="section-label">Free Tool</span>
+          <h2 style={{ fontSize: "clamp(1.4rem,3vw,2rem)", fontWeight: 800, margin: "0.75rem 0" }}>Check your local search presence in three minutes</h2>
+          <p style={{ color: "var(--color-text-secondary)", margin: "0 auto 1.5rem", maxWidth: 520, lineHeight: 1.7 }}>Answer 16 questions about your Google Business Profile, reviews, listings and website, and get a score with a prioritised fix list. Free, no login.</p>
+          <a href="/free-local-seo-audit/" className="btn btn-primary">Take the Local SEO Audit →</a>
+        </div>
+      </section>
       <FAQSection
         pageSlug="services/seo"
         title="Local SEO FAQs"

@@ -1,60 +1,50 @@
 "use client";
 import { useRef } from "react";
-import { useGSAPWithRef, gsap, ScrollTrigger } from "@/hooks/useGSAP";
-import { SplitText } from "gsap/SplitText";
+import { useGSAPWithRef, gsap, SplitText } from "@/hooks/useGSAP";
 
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger, SplitText);
-}
 
 const stats = [
   {
     value: 90, suffix: " Days", prefix: "",
-    label: "First Results", color: "#0AFF9D",
-    icon: "🚀", desc: "Guaranteed roadmap delivery",
-    barPct: 90,
-    gradient: "linear-gradient(135deg, rgba(10,255,157,0.18) 0%, rgba(10,255,157,0.04) 100%)",
-    glowColor: "rgba(10,255,157,0.25)",
+    label: "Planning Horizon", color: "#2563EB",
+    icon: "🚀", desc: "Priorities for the next quarter",
+    gradient: "linear-gradient(135deg, rgba(37,99,235,0.18) 0%, rgba(37,99,235,0.04) 100%)",
+    glowColor: "rgba(37,99,235,0.25)",
   },
   {
     value: 14, suffix: "+", prefix: "",
-    label: "Services Offered", color: "#7B2FFF",
+    label: "Services Offered", color: "#4338CA",
     icon: "⚙️", desc: "SEO, Ads, Web, AI & more",
-    barPct: 80,
-    gradient: "linear-gradient(135deg, rgba(123,47,255,0.18) 0%, rgba(123,47,255,0.04) 100%)",
-    glowColor: "rgba(123,47,255,0.25)",
+    gradient: "linear-gradient(135deg, rgba(67,56,202,0.18) 0%, rgba(67,56,202,0.04) 100%)",
+    glowColor: "rgba(67,56,202,0.25)",
   },
   {
-    value: 16, suffix: "+", prefix: "",
-    label: "Cities in India", color: "#FF3CAC",
-    icon: "📍", desc: "Mumbai, Delhi, Bangalore & more",
-    barPct: 75,
-    gradient: "linear-gradient(135deg, rgba(255,60,172,0.18) 0%, rgba(255,60,172,0.04) 100%)",
-    glowColor: "rgba(255,60,172,0.25)",
+    value: 0, suffix: "Delhi", prefix: "",
+    label: "Based in India", color: "#7C3AED",
+    icon: "📍", desc: "See our work and contact details",
+    gradient: "linear-gradient(135deg, rgba(124,58,237,0.18) 0%, rgba(124,58,237,0.04) 100%)",
+    glowColor: "rgba(124,58,237,0.25)",
   },
   {
     value: 0, suffix: " Lock-in", prefix: "No", // displayed as "No Lock-in"
-    label: "Cancel Anytime", color: "#0AFF9D",
+    label: "Monthly Plans", color: "#2563EB",
     icon: "🔓", desc: "Month-to-month contracts",
-    barPct: 100,
-    gradient: "linear-gradient(135deg, rgba(10,255,157,0.18) 0%, rgba(10,255,157,0.04) 100%)",
-    glowColor: "rgba(10,255,157,0.25)",
+    gradient: "linear-gradient(135deg, rgba(37,99,235,0.18) 0%, rgba(37,99,235,0.04) 100%)",
+    glowColor: "rgba(37,99,235,0.25)",
   },
   {
-    value: 51, suffix: "+", prefix: "",
-    label: "Published Guides", color: "#7B2FFF",
+    value: 0, suffix: "Guides", prefix: "",
+    label: "Practical Reading", color: "#4338CA",
     icon: "📝", desc: "SEO & marketing content",
-    barPct: 65,
-    gradient: "linear-gradient(135deg, rgba(123,47,255,0.18) 0%, rgba(123,47,255,0.04) 100%)",
-    glowColor: "rgba(123,47,255,0.25)",
+    gradient: "linear-gradient(135deg, rgba(67,56,202,0.18) 0%, rgba(67,56,202,0.04) 100%)",
+    glowColor: "rgba(67,56,202,0.25)",
   },
   {
-    value: 24, suffix: "h", prefix: "",
-    label: "Response Time", color: "#FF3CAC",
-    icon: "⚡", desc: "Avg. first reply time",
-    barPct: 85,
-    gradient: "linear-gradient(135deg, rgba(255,60,172,0.18) 0%, rgba(255,60,172,0.04) 100%)",
-    glowColor: "rgba(255,60,172,0.25)",
+    value: 1, suffix: " day", prefix: "",
+    label: "Response Time", color: "#7C3AED",
+    icon: "⚡", desc: "Business-day response target",
+    gradient: "linear-gradient(135deg, rgba(124,58,237,0.18) 0%, rgba(124,58,237,0.04) 100%)",
+    glowColor: "rgba(124,58,237,0.25)",
   },
 ];
 
@@ -112,45 +102,6 @@ export default function StatsSection() {
         }
       );
 
-      /* ── GSAP counter + bar fill for each card ─────────────── */
-      cards.forEach((card, i) => {
-        const stat = stats[i];
-        const numEl = card.querySelector<HTMLElement>(".stat-num");
-        const barFill = card.querySelector<HTMLElement>(".stat-bar-fill");
-
-        if (numEl) {
-          const proxy = { val: 0 };
-          gsap.to(proxy, {
-            val: stat.value,
-            duration: 2.2,
-            ease: "power2.out",
-            delay: i * 0.07,
-            scrollTrigger: { trigger: card, start: "top 80%", toggleActions: "play none none none" },
-            onUpdate() {
-              const v = Math.round(proxy.val);
-              numEl.textContent = `${stat.prefix}${v.toLocaleString()}${stat.suffix}`;
-            },
-            onComplete() {
-              numEl.textContent = `${stat.prefix}${stat.value.toLocaleString()}${stat.suffix}`;
-            },
-          });
-        }
-
-        if (barFill) {
-          gsap.fromTo(
-            barFill,
-            { scaleX: 0 },
-            {
-              scaleX: stat.barPct / 100,
-              duration: 1.8,
-              ease: "power3.out",
-              delay: i * 0.07 + 0.15,
-              scrollTrigger: { trigger: card, start: "top 80%", toggleActions: "play none none none" },
-            }
-          );
-        }
-      });
-
       /* ── Parallax background orbs ───────────────────────────── */
       const orb = sectionRef.current.querySelector<HTMLElement>(".stats-bg-orb");
       if (orb) {
@@ -181,12 +132,12 @@ export default function StatsSection() {
       <div className="container">
         {/* Header */}
         <div className="stats-header-v2">
-          <span className="section-label stats-section-label">By The Numbers</span>
+          <span className="section-label stats-section-label">Our Approach</span>
           <h2 className="stats-heading">
-            Results That <span className="gradient-text-mint">Speak Louder</span> Than Promises
+            How we <span className="gradient-text-mint">work</span>
           </h2>
           <p className="stats-subhead">
-            Real metrics. Real clients. Real compounding growth.
+            Explore our services, read our guides and review the work we share.
           </p>
         </div>
 
@@ -216,26 +167,12 @@ export default function StatsSection() {
                   className="stat-num"
                   style={{ color: s.color }}
                 >
-                  {s.prefix}0{s.suffix}
+                  {s.value > 0 ? `${s.prefix}${s.value}${s.suffix}` : `${s.prefix}${s.suffix}`}
                 </span>
               </div>
 
               {/* Label */}
               <div className="sc-label">{s.label}</div>
-
-              {/* Progress bar */}
-              <div className="stat-bar-track">
-                <div
-                  className="stat-bar-fill"
-                  style={{
-                    background: `linear-gradient(90deg, ${s.color}, ${s.color}80)`,
-                    transformOrigin: "left center",
-                  }}
-                />
-                <span className="stat-bar-pct" style={{ color: s.color }}>
-                  {s.barPct}%
-                </span>
-              </div>
 
               {/* Glow border on hover */}
               <div className="sc-glow-border" />
@@ -246,7 +183,7 @@ export default function StatsSection() {
         {/* Bottom banner */}
         <div className="stats-cta-strip">
           <span className="stats-cta-text">
-            Join 500+ brands growing with AI-powered digital marketing
+            Join growth-focused brands scaling with AI-powered digital marketing
           </span>
           <a href="/contact" className="btn btn-primary">
             Start Your Growth Audit →
@@ -266,7 +203,7 @@ export default function StatsSection() {
         /* Faint dot grid */
         .stats-grid-bg {
           position: absolute; inset: 0; pointer-events: none;
-          background-image: radial-gradient(circle, rgba(123,47,255,0.08) 1px, transparent 1px);
+          background-image: radial-gradient(circle, rgba(67,56,202,0.08) 1px, transparent 1px);
           background-size: 40px 40px;
           mask-image: radial-gradient(ellipse 70% 80% at 50% 50%, black 10%, transparent 70%);
           -webkit-mask-image: radial-gradient(ellipse 70% 80% at 50% 50%, black 10%, transparent 70%);
@@ -277,7 +214,7 @@ export default function StatsSection() {
           width: 800px; height: 800px;
           top: 50%; left: 50%; transform: translate(-50%, -50%);
           border-radius: 50%; filter: blur(120px);
-          background: radial-gradient(circle, rgba(123,47,255,0.09) 0%, rgba(10,255,157,0.04) 50%, transparent 70%);
+          background: radial-gradient(circle, rgba(67,56,202,0.09) 0%, rgba(37,99,235,0.04) 50%, transparent 70%);
         }
 
         /* ── Header ───────────────────────────────────────────────── */
@@ -288,7 +225,7 @@ export default function StatsSection() {
         .stats-section-label { display: block; margin-bottom: 1rem; }
         .stats-heading {
           font-size: clamp(1.9rem, 3.2vw, 2.8rem);
-          font-weight: 900;
+          font-weight: 700;
           letter-spacing: -0.03em;
           line-height: 1.15;
           font-family: var(--font-display);
@@ -312,7 +249,7 @@ export default function StatsSection() {
           position: relative;
           padding: 1.75rem 1.75rem 1.5rem;
           border-radius: 20px;
-          border: 1px solid rgba(255,255,255,0.07);
+          border: 1px solid rgba(15, 23, 42, 0.07);
           overflow: hidden;
           cursor: default;
           transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1),
@@ -335,7 +272,7 @@ export default function StatsSection() {
         /* Glow border top */
         .sc-glow-border {
           position: absolute; top: 0; left: 0; right: 0; height: 2px;
-          background: var(--accent, #0AFF9D);
+          background: var(--accent, #2563EB);
           border-radius: 2px 2px 0 0;
           opacity: 0; transition: opacity 0.3s ease;
         }
@@ -359,7 +296,7 @@ export default function StatsSection() {
         .stat-num {
           font-family: var(--font-display);
           font-size: clamp(2rem, 3.5vw, 3rem);
-          font-weight: 900;
+          font-weight: 700;
           letter-spacing: -0.04em;
           line-height: 1;
           display: block;
@@ -372,32 +309,6 @@ export default function StatsSection() {
           margin-bottom: 1.25rem;
         }
 
-        /* ── Progress bar ─────────────────────────────────────────── */
-        .stat-bar-track {
-          display: flex; align-items: center; gap: 0.75rem;
-          height: 4px;
-          background: rgba(255,255,255,0.07);
-          border-radius: 100px;
-          overflow: visible;
-          position: relative;
-        }
-        .stat-bar-fill {
-          height: 100%;
-          border-radius: 100px;
-          width: 100%;
-          position: absolute;
-          left: 0; top: 0;
-        }
-        .stat-bar-pct {
-          position: absolute;
-          right: 0;
-          top: -20px;
-          font-size: 0.58rem;
-          font-weight: 700;
-          letter-spacing: 0.04em;
-          white-space: nowrap;
-        }
-
         /* ── Bottom CTA strip ─────────────────────────────────────── */
         .stats-cta-strip {
           display: flex;
@@ -406,8 +317,8 @@ export default function StatsSection() {
           gap: 1.5rem;
           margin-top: clamp(2.5rem, 4vw, 4rem);
           padding: 1.5rem 2rem;
-          background: rgba(255,255,255,0.03);
-          border: 1px solid rgba(255,255,255,0.08);
+          background: rgba(15, 23, 42, 0.03);
+          border: 1px solid rgba(15, 23, 42, 0.08);
           border-radius: 16px;
           flex-wrap: wrap;
         }

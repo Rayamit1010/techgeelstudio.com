@@ -7,11 +7,8 @@
  * </GSAPReveal>
  */
 import React, { useRef, type ReactNode } from "react";
-import { useGSAPWithRef, gsap, ScrollTrigger } from "@/hooks/useGSAP";
+import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
 
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger);
-}
 
 type Variant =
   | "fade-up"

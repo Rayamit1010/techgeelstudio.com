@@ -1,21 +1,22 @@
 import type { Metadata } from "next";
 import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate";
 import FAQSection from "@/components/sections/FAQSection";
+import HostingerPartnerSection from "@/components/common/HostingerPartner";
 
 export const metadata: Metadata = {
-  title: "Web Design & Development India | Next.js & WordPress", // template adds brand
-  description: "High-converting websites built on Next.js and WordPress. Core Web Vitals-optimized, mobile-first, SEO-ready. From landing pages to full e-commerce builds.",
+  title: "Website Design Services India | Conversion-Focused Web Design", // template adds brand
+  description: "Website design services for businesses: conversion-focused, mobile-first websites and landing pages that turn visitors into enquiries. Landing pages from ₹15,000.",
   alternates: { canonical: "https://techgeekstudio.com/services/web-design" },
   openGraph: {
-    title: "Web Design & Development India | Next.js & WordPress | TechGeekStudio",
-    description: "High-converting websites built on Next.js and WordPress. Core Web Vitals-optimized, mobile-first, SEO-ready. From landing pages to full e-commerce builds.",
+    title: "Website Design Services India | TechGeekStudio",
+    description: "Conversion-focused, mobile-first websites and landing pages that turn visitors into enquiries.",
     url: "https://techgeekstudio.com/services/web-design",
     images: [{ url: "https://techgeekstudio.com/og/web-design.png", width: 1200, height: 630, alt: "TechGeekStudio Web Design" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Web Design & Development India | Next.js & WordPress | TechGeekStudio",
-    description: "High-converting websites built on Next.js and WordPress. Core Web Vitals-optimized, mobile-first, SEO-ready.",
+    title: "Website Design Services India | TechGeekStudio",
+    description: "Conversion-focused, mobile-first websites and landing pages. Landing pages from ₹15,000.",
     images: ["https://techgeekstudio.com/og/web-design.png"],
   },
 };
@@ -23,12 +24,12 @@ export const metadata: Metadata = {
 const serviceJsonLd = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: "Web Design & Development Services",
-  description: "Conversion-focused websites and landing pages built on Next.js and WordPress. Fast, SEO-optimised, mobile-first with 95+ Core Web Vitals.",
+  name: "Website Design Services",
+  description: "Conversion-focused websites and landing pages built on Next.js and WordPress. Fast, SEO-optimised and mobile-first.",
   url: "https://techgeekstudio.com/services/web-design",
   provider: { "@type": "Organization", "@id": "https://techgeekstudio.com/#organization", name: "TechGeekStudio" },
   areaServed: { "@type": "Country", name: "India" },
-  offers: { "@type": "Offer", price: "25000", priceCurrency: "INR", availability: "https://schema.org/InStock" },
+  offers: { "@type": "Offer", price: "15000", priceCurrency: "INR", availability: "https://schema.org/InStock" },
 };
 
 const breadcrumbJsonLd = {
@@ -37,7 +38,7 @@ const breadcrumbJsonLd = {
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "Home", item: "https://techgeekstudio.com" },
     { "@type": "ListItem", position: 2, name: "Services", item: "https://techgeekstudio.com/services" },
-    { "@type": "ListItem", position: 3, name: "Web Design & Development", item: "https://techgeekstudio.com/services/web-design" },
+    { "@type": "ListItem", position: 3, name: "Website Design", item: "https://techgeekstudio.com/services/web-design" },
   ],
 };
 
@@ -48,22 +49,22 @@ export default function WebDesignServicePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <ServiceDetailTemplate
         hideSchemas={true}
-        color="#0AFF9D"
-        badge="Web Design & Development"
+        color="#2563EB"
+        badge="Website Design"
         title="Websites That Convert."
         titleHighlight="Not Just Impress."
         subtitle="Every pixel has a purpose. We design and build high-performance websites that look stunning and systematically turn visitors into customers."
         heroStats={[
-          { value: "+180%", label: "Avg. Conversion Rate Lift" },
-          { value: "95+", label: "Core Web Vitals Score" },
-          { value: "48hrs", label: "Landing Page Delivery" },
+          { value: "Conversion", label: "Focused Layouts" },
+          { value: "Speed", label: "Core Web Vitals Work" },
+          { value: "₹15,000", label: "Landing Pages From" },
         ]}
         services={[
-          { title: "Website Design & Development", desc: "Custom, mobile-first websites built on Next.js or WordPress with a focus on speed, UX, and conversion rate optimization." },
+          { title: "Website Design", desc: "Custom, mobile-first website designs focused on clarity, trust and conversion. Need custom features or a new platform? See our website development service." },
           { title: "Landing Page Design", desc: "High-converting landing pages for PPC campaigns, product launches, and lead generation. A/B tested from day one." },
           { title: "E-Commerce Development", desc: "Shopify, WooCommerce, and custom e-commerce builds optimized for product discovery and checkout conversion." },
           { title: "UI/UX Design", desc: "User research, wireframing, prototyping, and design systems that make complex products simple and delightful to use." },
-          { title: "Core Web Vitals Optimization", desc: "Page speed optimization, LCP/CLS/FID improvements, image optimization, and caching strategies for 95+ scores." },
+          { title: "Core Web Vitals Optimization", desc: "Page speed optimization, LCP/CLS/FID improvements, image optimization, and caching strategies for fast, stable pages." },
           { title: "Conversion Rate Optimization", desc: "Heatmaps, session recordings, A/B testing, and UX improvements to squeeze more conversions from existing traffic." },
           { title: "Website Maintenance", desc: "Monthly maintenance packages covering security updates, backups, content updates, and performance monitoring." },
           { title: "Website SEO Integration", desc: "Technical SEO is baked into every build — schema markup, sitemap, robots.txt, canonical tags, and more." },
@@ -150,7 +151,8 @@ export default function WebDesignServicePage() {
           },
         ]}
       />
-      <FAQSection pageSlug="services/web-design" title="Web Design & Development FAQs" subtitle="Answers about our web development process, technologies, timelines, and pricing." />
+      <HostingerPartnerSection service="Website Design & Development" />
+      <FAQSection pageSlug="services/web-design" title="Website Design FAQs" subtitle="Answers about our web development process, technologies, timelines, and pricing." />
     </>
   );
 }

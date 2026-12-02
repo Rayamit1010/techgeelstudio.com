@@ -6,6 +6,7 @@ import { LeadImportModal } from "@/components/dashboard/LeadImportModal";
 
 interface Lead {
   id: number;
+  is_test?: boolean;
   name: string;
   email: string;
   phone: string | null;
@@ -14,7 +15,13 @@ interface Lead {
   budget_range: string | null;
   message: string | null;
   source_type: string;
-  status: "new" | "contacted" | "qualified" | "converted" | "lost";
+  status: "new" | "contacted" | "qualified" | "meeting_booked" | "proposal_sent" | "negotiation" | "won" | "lost";
+  website?: string | null;
+  goal?: string | null;
+  channel?: string | null;
+  utm_campaign?: string | null;
+  first_landing_page?: string | null;
+  deal_value?: string | number | null;
   notes: string | null;
   score: number;
   priority: "urgent" | "high" | "normal" | "low";
@@ -22,21 +29,24 @@ interface Lead {
 }
 
 const PRIORITY_COLOR: Record<string, string> = {
-  urgent: "#FF3CAC", high: "#FFB800", normal: "#7B2FFF", low: "#555577",
+  urgent: "#7C3AED", high: "#FFB800", normal: "#4338CA", low: "#555577",
 };
 
 const STATUS_COLORS: Record<string, string> = {
-  new: "#0AFF9D", contacted: "#7B2FFF", qualified: "#FFB800", converted: "#0AFF9D", lost: "#666",
+  new: "#2563EB", contacted: "#4338CA", qualified: "#B45309", meeting_booked: "#0E7490",
+  proposal_sent: "#7C3AED", negotiation: "#C2410C", won: "#047857", converted: "#047857", lost: "#666",
 };
 const STATUS_BG: Record<string, string> = {
-  new: "rgba(10,255,157,0.12)", contacted: "rgba(123,47,255,0.12)", qualified: "rgba(255,184,0,0.12)",
-  converted: "rgba(10,255,157,0.12)", lost: "rgba(102,102,102,0.12)",
+  new: "rgba(37,99,235,0.12)", contacted: "rgba(67,56,202,0.12)", qualified: "rgba(180,83,9,0.12)",
+  meeting_booked: "rgba(14,116,144,0.12)", proposal_sent: "rgba(124,58,237,0.12)", negotiation: "rgba(194,65,12,0.12)",
+  won: "rgba(4,120,87,0.12)", converted: "rgba(4,120,87,0.12)", lost: "rgba(102,102,102,0.12)",
 };
+const statusLabel = (s: string) => s.replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase());
 const SOURCE_LABELS: Record<string, string> = {
   contact_form: "Contact Form", chatbot: "Chatbot", audit_form: "Audit Form",
   whatsapp: "WhatsApp", referral: "Referral",
 };
-const STATUS_OPTIONS = ["new", "contacted", "qualified", "converted", "lost"] as const;
+const STATUS_OPTIONS = ["new", "contacted", "qualified", "meeting_booked", "proposal_sent", "negotiation", "won", "lost"] as const;
 
 export default function LeadsPage() {
   const { token } = useAuth();
@@ -48,6 +58,7 @@ export default function LeadsPage() {
   const [selected, setSelected] = useState<Lead | null>(null);
   const [notes, setNotes] = useState("");
   const [savingNotes, setSavingNotes] = useState(false);
+  const [savingTest, setSavingTest] = useState(false);
   const [notesSaved, setNotesSaved] = useState(false);
   const [deletingId, setDeletingId] = useState<number | null>(null);
   const [toast, setToast] = useState<{ msg: string; ok: boolean } | null>(null);
@@ -66,8 +77,11 @@ export default function LeadsPage() {
       const res = await fetch(`${BACKEND}/api/dashboard/leads?${params}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
+      if (!res.ok) throw new Error("Unable to load CRM records");
       const data = await res.json();
       setLeads(data?.data || data || []);
+    } catch {
+      setToast({ msg: "Couldn't load CRM records — please sign in again or retry", ok: false });
     } finally {
       setLoading(false);
     }
@@ -80,30 +94,48 @@ export default function LeadsPage() {
   }, [fetchLeads]);
 
   const handleStatusChange = async (lead: Lead, newStatus: string) => {
-    await fetch(`${BACKEND}/api/dashboard/leads/${lead.id}`, {
-      method: "PUT",
-      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ status: newStatus }),
-    });
-    const updated = { ...lead, status: newStatus as Lead["status"] };
-    setLeads(prev => prev.map(l => l.id === lead.id ? updated : l));
-    if (selected?.id === lead.id) setSelected(updated);
+    // Only move the UI once the server has actually accepted it. This used to
+    // update local state unconditionally, so an expired token (401) showed the
+    // new status while the database kept the old one — and the operator had no
+    // way to tell.
+    try {
+      const res = await fetch(`${BACKEND}/api/dashboard/leads/${lead.id}`, {
+        method: "PUT",
+        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ status: newStatus }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+
+      const updated = { ...lead, status: newStatus as Lead["status"] };
+      setLeads(prev => prev.map(l => l.id === lead.id ? updated : l));
+      if (selected?.id === lead.id) setSelected(updated);
+    } catch {
+      showToast("Couldn't update status — please try again", false);
+    }
   };
 
   const handleSaveNotes = async () => {
     if (!selected) return;
     setSavingNotes(true);
     try {
-      await fetch(`${BACKEND}/api/dashboard/leads/${selected.id}`, {
+      const res = await fetch(`${BACKEND}/api/dashboard/leads/${selected.id}`, {
         method: "PUT",
         headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
         body: JSON.stringify({ notes }),
       });
+      // Never show "saved" for something that was not saved.
+      if (!res.ok) {
+        showToast("Couldn't save notes — please try again", false);
+        return;
+      }
+
       const updated = { ...selected, notes };
       setLeads(prev => prev.map(l => l.id === selected.id ? updated : l));
       setSelected(updated);
       setNotesSaved(true);
       setTimeout(() => setNotesSaved(false), 2500);
+    } catch {
+      showToast("Couldn't save notes — please try again", false);
     } finally {
       setSavingNotes(false);
     }
@@ -117,12 +149,20 @@ export default function LeadsPage() {
     setConfirmDelete(null);
     setDeletingId(lead.id);
     try {
-      await fetch(`${BACKEND}/api/dashboard/leads/${lead.id}`, {
+      const res = await fetch(`${BACKEND}/api/dashboard/leads/${lead.id}`, {
         method: "DELETE", headers: { Authorization: `Bearer ${token}` },
       });
+      // A lead that is still in the database must not vanish from the list.
+      if (!res.ok) {
+        showToast(`Couldn't delete ${lead.name} — please try again`, false);
+        return;
+      }
+
       setLeads(prev => prev.filter(l => l.id !== lead.id));
       if (selected?.id === lead.id) setSelected(null);
       showToast(`${lead.name} deleted`);
+    } catch {
+      showToast(`Couldn't delete ${lead.name} — please try again`, false);
     } finally {
       setDeletingId(null);
     }
@@ -147,19 +187,39 @@ export default function LeadsPage() {
     setNotesSaved(false);
   };
 
+  const setTestRecord = async (lead: Lead, isTest: boolean) => {
+    setSavingTest(true);
+    try {
+      const res = await fetch(`${BACKEND}/api/dashboard/leads/${lead.id}`, {
+        method: "PUT", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ is_test: isTest }),
+      });
+      if (!res.ok) throw new Error("Save failed");
+      const updated: Lead = await res.json();
+      setLeads(previous => previous.map(item => item.id === updated.id ? updated : item));
+      setSelected(previous => previous?.id === updated.id ? updated : previous);
+      showToast(isTest ? "Test record excluded from automations and reports" : "Record restored as a prospect");
+    } catch {
+      showToast("Couldn't update test status — please retry", false);
+    } finally {
+      setSavingTest(false);
+    }
+  };
+
+  const prospects = leads.filter(lead => !lead.is_test);
   const stats = {
-    total: leads.length,
-    new: leads.filter(l => l.status === "new").length,
-    qualified: leads.filter(l => l.status === "qualified").length,
-    converted: leads.filter(l => l.status === "converted").length,
-    convRate: leads.length > 0 ? Math.round((leads.filter(l => l.status === "converted").length / leads.length) * 100) : 0,
+    total: prospects.length,
+    new: prospects.filter(l => l.status === "new").length,
+    qualified: prospects.filter(l => l.status === "qualified").length,
+    converted: prospects.filter(l => l.status === "won").length,
+    convRate: prospects.length > 0 ? Math.round((prospects.filter(l => l.status === "won").length / prospects.length) * 100) : 0,
   };
 
   return (
     <div className="dash-page">
       {/* Toast */}
       {toast && (
-        <div style={{ position:"fixed",bottom:"1.5rem",right:"1.5rem",zIndex:9000,padding:"0.75rem 1.25rem",borderRadius:10,fontSize:"0.82rem",fontWeight:600,backdropFilter:"blur(8px)",border:`1px solid ${toast.ok?"rgba(10,255,157,0.4)":"rgba(255,60,172,0.4)"}`,background:toast.ok?"rgba(10,255,157,0.15)":"rgba(255,60,172,0.15)",color:toast.ok?"#0AFF9D":"#FF3CAC",animation:"lcFadeUp .2s ease" }}>
+        <div style={{ position:"fixed",bottom:"1.5rem",right:"1.5rem",zIndex:9000,padding:"0.75rem 1.25rem",borderRadius:10,fontSize:"0.82rem",fontWeight:600,backdropFilter:"blur(8px)",border:`1px solid ${toast.ok?"rgba(37,99,235,0.4)":"rgba(124,58,237,0.4)"}`,background:toast.ok?"rgba(37,99,235,0.15)":"rgba(124,58,237,0.15)",color:toast.ok?"#2563EB":"#7C3AED",animation:"lcFadeUp .2s ease" }}>
           {toast.msg}
         </div>
       )}
@@ -167,9 +227,9 @@ export default function LeadsPage() {
       {/* Confirm delete dialog */}
       {confirmDelete && (
         <div style={{ position:"fixed",inset:0,background:"rgba(0,0,0,0.7)",zIndex:2000,display:"flex",alignItems:"center",justifyContent:"center",padding:"1rem" }} onClick={() => setConfirmDelete(null)}>
-          <div style={{ background:"var(--color-bg-card)",border:"1px solid rgba(255,60,172,0.3)",borderRadius:"var(--radius-xl)",padding:"2rem",maxWidth:420,width:"100%",textAlign:"center",display:"flex",flexDirection:"column",gap:"1rem" }} onClick={e => e.stopPropagation()}>
-            <div style={{ width:48,height:48,borderRadius:"50%",background:"rgba(255,60,172,0.1)",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto" }}>
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF3CAC" strokeWidth="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6M9 6V4h6v2"/></svg>
+          <div style={{ background:"var(--color-bg-card)",border:"1px solid rgba(124,58,237,0.3)",borderRadius:"var(--radius-xl)",padding:"2rem",maxWidth:420,width:"100%",textAlign:"center",display:"flex",flexDirection:"column",gap:"1rem" }} onClick={e => e.stopPropagation()}>
+            <div style={{ width:48,height:48,borderRadius:"50%",background:"rgba(124,58,237,0.1)",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto" }}>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" strokeWidth="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6M9 6V4h6v2"/></svg>
             </div>
             <div>
               <div style={{ fontWeight:700,fontSize:"1rem",marginBottom:"0.4rem" }}>Delete this lead?</div>
@@ -179,7 +239,7 @@ export default function LeadsPage() {
             </div>
             <div style={{ display:"flex",gap:"0.6rem",justifyContent:"center" }}>
               <button className="btn btn-outline" style={{ fontSize:"0.85rem" }} onClick={() => setConfirmDelete(null)}>Cancel</button>
-              <button style={{ padding:"0.5rem 1.25rem",borderRadius:"var(--radius-md)",border:"none",background:"#FF3CAC",color:"#fff",fontWeight:700,fontSize:"0.85rem",cursor:"pointer" }} onClick={confirmDeleteLead}>Delete</button>
+              <button style={{ padding:"0.5rem 1.25rem",borderRadius:"var(--radius-md)",border:"none",background:"#7C3AED",color:"#fff",fontWeight:700,fontSize:"0.85rem",cursor:"pointer" }} onClick={confirmDeleteLead}>Delete</button>
             </div>
           </div>
         </div>
@@ -216,11 +276,11 @@ export default function LeadsPage() {
         {[
           { label: "Total Leads", value: stats.total, color: "var(--color-text-primary)", bg: "var(--color-bg)",
             icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> },
-          { label: "New Leads", value: stats.new, color: "#0AFF9D", bg: "rgba(10,255,157,0.1)",
+          { label: "New Leads", value: stats.new, color: "#2563EB", bg: "rgba(37,99,235,0.1)",
             icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg> },
           { label: "Qualified", value: stats.qualified, color: "#FFB800", bg: "rgba(255,184,0,0.1)",
             icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> },
-          { label: "Converted", value: stats.converted, color: "#7B2FFF", bg: "rgba(123,47,255,0.1)",
+          { label: "Converted", value: stats.converted, color: "#4338CA", bg: "rgba(67,56,202,0.1)",
             icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> },
         ].map(s => (
           <div key={s.label} className="lcrm-stat-card card">
@@ -245,7 +305,7 @@ export default function LeadsPage() {
                 ? { background: STATUS_COLORS[s], color: s === "lost" ? "#fff" : "#000", borderColor: STATUS_COLORS[s] }
                 : {}}
             >
-              {s === "all" ? "All Leads" : s.charAt(0).toUpperCase() + s.slice(1)}
+              {s === "all" ? "All Leads" : statusLabel(s)}
               {s !== "all" && <span className="filter-count">{leads.filter(l => l.status === s).length}</span>}
             </button>
           ))}
@@ -304,12 +364,13 @@ export default function LeadsPage() {
                   >
                     <td>
                       <div className="lead-name">{lead.name}</div>
+                      {lead.is_test && <span className="src-badge">Test record</span>}
                       <div className="lead-email">{lead.email}</div>
                       {lead.company && <div className="lead-company">{lead.company}</div>}
                     </td>
                     <td className="muted-cell">{lead.service_interest || "General"}</td>
                     <td className="muted-cell">{lead.budget_range || "Not specified"}</td>
-                    <td><span className="src-badge">{SOURCE_LABELS[lead.source_type] || lead.source_type}</span></td>
+                    <td><span className="src-badge" title={lead.channel ? `Channel: ${lead.channel.replace(/_/g, " ")}` : undefined}>{SOURCE_LABELS[lead.source_type] || lead.source_type}</span></td>
                     <td onClick={e => e.stopPropagation()}>
                       <span className="score-chip" style={{ color: PRIORITY_COLOR[lead.priority ?? "normal"] }}>
                         {lead.score ?? 0}
@@ -318,7 +379,7 @@ export default function LeadsPage() {
                     <td>
                       <span className="status-pill" style={{ color: STATUS_COLORS[lead.status], background: STATUS_BG[lead.status] }}>
                         <span className="status-dot-xs" style={{ background: STATUS_COLORS[lead.status] }} />
-                        {lead.status}
+                        {statusLabel(lead.status)}
                       </span>
                     </td>
                     <td className="muted-cell" style={{ whiteSpace: "nowrap" }}>
@@ -387,6 +448,10 @@ export default function LeadsPage() {
                   { label: "Company", value: selected.company || "Not provided" },
                   { label: "Service", value: selected.service_interest || "General" },
                   { label: "Budget", value: selected.budget_range || "Not specified" },
+                  { label: "Website", value: selected.website || "Not provided" },
+                  { label: "Goal", value: selected.goal || "Not specified" },
+                  { label: "Channel", value: (selected.channel || "unknown").replace(/_/g, " ") + (selected.utm_campaign ? ` · ${selected.utm_campaign}` : "") },
+                  { label: "First landing", value: selected.first_landing_page || "Unknown" },
                   { label: "Joined", value: new Date(selected.created_at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) },
                 ].map(({ label, value }) => (
                   <div key={label} className="info-row">
@@ -413,7 +478,7 @@ export default function LeadsPage() {
                       style={selected.status === s ? { background: STATUS_BG[s], borderColor: STATUS_COLORS[s], color: STATUS_COLORS[s] } : {}}
                       onClick={() => handleStatusChange(selected, s)}
                     >
-                      {s}
+                      {statusLabel(s)}
                     </button>
                   ))}
                 </div>
@@ -421,6 +486,11 @@ export default function LeadsPage() {
 
               <div className="panel-section">
                 <div className="panel-section__title">Internal Notes</div>
+                <label style={{ fontSize: "0.8rem" }}>
+                  <input type="checkbox" checked={!!selected.is_test} disabled={savingTest}
+                    onChange={event => setTestRecord(selected, event.target.checked)} />
+                  {" "}Test record — exclude from automations and reports
+                </label>
                 <textarea
                   className="notes-area"
                   value={notes}
@@ -461,7 +531,7 @@ export default function LeadsPage() {
         .lcrm-filters{display:flex;gap:0.4rem;flex-wrap:wrap}
         .filter-btn{display:flex;align-items:center;gap:0.4rem;padding:0.4rem 0.875rem;border-radius:100px;border:1px solid var(--color-border);background:transparent;color:var(--color-text-secondary);cursor:pointer;font-size:0.78rem;font-weight:500;transition:all 0.2s}
         .filter-btn.active{background:var(--color-mint);color:#000;border-color:var(--color-mint);font-weight:700}
-        .filter-count{background:rgba(255,255,255,0.15);border-radius:100px;padding:0 6px;font-size:0.68rem;min-width:18px;text-align:center;font-weight:700}
+        .filter-count{background:rgba(15, 23, 42, 0.15);border-radius:100px;padding:0 6px;font-size:0.68rem;min-width:18px;text-align:center;font-weight:700}
         .dash-search{display:flex;align-items:center;gap:0.5rem;background:var(--color-bg-card);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:0.5rem 0.875rem;transition:border-color 0.2s}
         .dash-search:focus-within{border-color:var(--color-mint)}
         .dash-search svg{color:var(--color-text-muted);flex-shrink:0}
@@ -474,23 +544,23 @@ export default function LeadsPage() {
         .lcrm-table td{padding:0.75rem 1rem;border-bottom:1px solid var(--color-border);vertical-align:middle}
         .lcrm-table tr:last-child td{border-bottom:none}
         .lead-row{cursor:pointer;transition:background 0.15s}
-        .lead-row:hover td{background:rgba(255,255,255,0.02)}
-        .row-selected td{background:rgba(10,255,157,0.04)!important}
+        .lead-row:hover td{background:rgba(15, 23, 42, 0.02)}
+        .row-selected td{background:rgba(37,99,235,0.04)!important}
         .lead-name{font-weight:600;color:var(--color-text-primary);font-size:0.875rem}
         .lead-email{font-size:0.75rem;color:var(--color-text-muted);margin-top:0.1rem}
         .lead-company{font-size:0.7rem;color:var(--color-text-muted);margin-top:0.05rem;opacity:0.7}
         .muted-cell{color:var(--color-text-muted);font-size:0.8rem}
-        .src-badge{font-size:0.68rem;background:rgba(123,47,255,0.08);border:1px solid rgba(123,47,255,0.2);padding:0.15rem 0.5rem;border-radius:100px;color:#9B6FFF;white-space:nowrap}
+        .src-badge{font-size:0.68rem;background:rgba(67,56,202,0.08);border:1px solid rgba(67,56,202,0.2);padding:0.15rem 0.5rem;border-radius:100px;color:#9B6FFF;white-space:nowrap}
         .status-pill{display:inline-flex;align-items:center;gap:0.3rem;font-size:0.7rem;font-weight:700;padding:0.2rem 0.55rem;border-radius:100px;text-transform:capitalize;white-space:nowrap}
         .status-dot-xs{width:5px;height:5px;border-radius:50%;flex-shrink:0}
         .tbl-skel{height:13px;background:var(--color-bg);border-radius:4px;animation:shimmer 1.5s infinite}
         .score-chip{font-family:var(--font-mono);font-size:0.78rem;font-weight:800}
         .view-btn{width:26px;height:26px;border-radius:4px;border:1px solid var(--color-border);background:transparent;cursor:pointer;color:var(--color-text-muted);display:flex;align-items:center;justify-content:center;transition:all 0.15s;text-decoration:none}
-        .view-btn:hover{border-color:var(--color-mint);color:var(--color-mint);background:rgba(10,255,157,0.08)}
+        .view-btn:hover{border-color:var(--color-mint);color:var(--color-mint);background:rgba(37,99,235,0.08)}
         .del-btn{width:26px;height:26px;border-radius:4px;border:1px solid var(--color-border);background:transparent;cursor:pointer;color:var(--color-text-muted);display:flex;align-items:center;justify-content:center;transition:all 0.15s}
-        .del-btn:hover{border-color:#FF3CAC;color:#FF3CAC;background:rgba(255,60,172,0.08)}
+        .del-btn:hover{border-color:#7C3AED;color:#7C3AED;background:rgba(124,58,237,0.08)}
         .del-btn:disabled{opacity:0.4;cursor:not-allowed}
-        .mini-spin{width:10px;height:10px;border:2px solid rgba(255,255,255,0.2);border-top-color:currentColor;border-radius:50%;animation:spin 0.6s linear infinite}
+        .mini-spin{width:10px;height:10px;border:2px solid rgba(15, 23, 42, 0.2);border-top-color:currentColor;border-radius:50%;animation:spin 0.6s linear infinite}
         .leads-empty{display:flex;flex-direction:column;align-items:center;gap:0.25rem;padding:4rem 2rem;color:var(--color-text-secondary);text-align:center}
         @keyframes shimmer{0%,100%{opacity:.4}50%{opacity:.8}}
         @keyframes spin{to{transform:rotate(360deg)}}
@@ -500,15 +570,15 @@ export default function LeadsPage() {
         .panel-name{font-weight:700;font-size:1rem;margin-bottom:0.4rem;color:var(--color-text-primary)}
         .panel-close{background:transparent;border:none;cursor:pointer;color:var(--color-text-muted);padding:0.2rem;display:flex;align-items:center;border-radius:var(--radius-sm);transition:color 0.15s}
         .panel-close:hover{color:var(--color-text-primary)}
-        .panel-view-btn{display:inline-flex;align-items:center;gap:0.3rem;font-size:0.68rem;font-weight:700;color:var(--color-mint);text-decoration:none;padding:0.2rem 0.5rem;border-radius:var(--radius-sm);border:1px solid rgba(10,255,157,0.25);transition:all 0.15s}
-        .panel-view-btn:hover{background:rgba(10,255,157,0.08)}
+        .panel-view-btn{display:inline-flex;align-items:center;gap:0.3rem;font-size:0.68rem;font-weight:700;color:var(--color-mint);text-decoration:none;padding:0.2rem 0.5rem;border-radius:var(--radius-sm);border:1px solid rgba(37,99,235,0.25);transition:all 0.15s}
+        .panel-view-btn:hover{background:rgba(37,99,235,0.08)}
         .panel-body{flex:1;overflow-y:auto;padding:1.25rem;display:flex;flex-direction:column;gap:1rem}
         .panel-body::-webkit-scrollbar{width:3px}
         .panel-body::-webkit-scrollbar-thumb{background:var(--color-border);border-radius:2px}
         .panel-actions{display:flex;gap:0.5rem;flex-wrap:wrap}
         .qact-btn{display:flex;align-items:center;gap:0.4rem;padding:0.4rem 0.75rem;border-radius:var(--radius-md);border:1px solid var(--color-border);background:var(--color-bg);color:var(--color-text-secondary);font-size:0.75rem;font-weight:600;text-decoration:none;cursor:pointer;transition:all 0.2s}
-        .qact-btn.email:hover{border-color:#0AFF9D;color:#0AFF9D;background:rgba(10,255,157,0.05)}
-        .qact-btn.phone:hover{border-color:#7B2FFF;color:#7B2FFF;background:rgba(123,47,255,0.05)}
+        .qact-btn.email:hover{border-color:#2563EB;color:#2563EB;background:rgba(37,99,235,0.05)}
+        .qact-btn.phone:hover{border-color:#4338CA;color:#4338CA;background:rgba(67,56,202,0.05)}
         .qact-btn.whatsapp:hover{border-color:#25D366;color:#25D366;background:rgba(37,211,102,0.05)}
         .info-rows{display:flex;flex-direction:column}
         .info-row{display:flex;justify-content:space-between;align-items:center;padding:0.45rem 0;border-bottom:1px solid var(--color-border)}
@@ -524,8 +594,8 @@ export default function LeadsPage() {
         .status-opt.active{font-weight:700}
         .notes-area{width:100%;padding:0.6rem 0.75rem;background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-md);color:var(--color-text-primary);font-size:0.8rem;resize:vertical;outline:none;font-family:inherit;line-height:1.5;box-sizing:border-box;transition:border-color 0.2s}
         .notes-area:focus{border-color:var(--color-mint)}
-        .delete-lead-btn{width:100%;padding:0.6rem;border-radius:var(--radius-md);border:1px solid rgba(255,60,172,0.25);background:transparent;color:#FF3CAC;cursor:pointer;font-size:0.8rem;font-weight:600;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:0.4rem}
-        .delete-lead-btn:hover{background:rgba(255,60,172,0.08);border-color:#FF3CAC}
+        .delete-lead-btn{width:100%;padding:0.6rem;border-radius:var(--radius-md);border:1px solid rgba(124,58,237,0.25);background:transparent;color:#7C3AED;cursor:pointer;font-size:0.8rem;font-weight:600;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:0.4rem}
+        .delete-lead-btn:hover{background:rgba(124,58,237,0.08);border-color:#7C3AED}
         .delete-lead-btn:disabled{opacity:0.4;cursor:not-allowed}
         @media(max-width:1200px){.lead-panel{width:280px;min-width:280px}}
         @media(max-width:1000px){.lead-panel{display:none}}
@@ -535,3 +605,4 @@ export default function LeadsPage() {
     </div>
   );
 }
+

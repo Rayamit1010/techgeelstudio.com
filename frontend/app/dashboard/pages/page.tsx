@@ -691,7 +691,7 @@ export default function PagesEditorPage() {
                         placeholder="SEO title (max 60 chars)"
                         maxLength={70}
                       />
-                      <span className="char-count" style={{ color: metaData.title.length > 60 ? "#FF3CAC" : "var(--color-text-muted)" }}>
+                      <span className="char-count" style={{ color: metaData.title.length > 60 ? "#7C3AED" : "var(--color-text-muted)" }}>
                         {metaData.title.length}/60
                       </span>
                     </div>
@@ -704,7 +704,7 @@ export default function PagesEditorPage() {
                         rows={3}
                         maxLength={180}
                       />
-                      <span className="char-count" style={{ color: metaData.desc.length > 160 ? "#FF3CAC" : "var(--color-text-muted)" }}>
+                      <span className="char-count" style={{ color: metaData.desc.length > 160 ? "#7C3AED" : "var(--color-text-muted)" }}>
                         {metaData.desc.length}/160
                       </span>
                     </div>
@@ -725,7 +725,7 @@ export default function PagesEditorPage() {
         .pe-sidebar__label{font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--color-text-muted);padding:0.5rem 0.75rem;margin-bottom:0.25rem}
         .pe-nav-item{width:100%;display:flex;align-items:center;gap:0.625rem;padding:0.5rem 0.75rem;border-radius:var(--radius-md);border:none;background:transparent;cursor:pointer;transition:background 0.2s;text-align:left}
         .pe-nav-item:hover{background:var(--color-bg)}
-        .pe-nav-item.active{background:rgba(10,255,157,0.1);border:1px solid rgba(10,255,157,0.2)}
+        .pe-nav-item.active{background:rgba(37,99,235,0.1);border:1px solid rgba(37,99,235,0.2)}
         .pe-nav-icon{font-size:1rem;flex-shrink:0}
         .pe-nav-name{font-size:0.8rem;font-weight:600;color:var(--color-text-primary)}
         .pe-nav-slug{font-size:0.65rem;color:var(--color-text-muted);font-family:var(--font-mono)}
@@ -736,7 +736,7 @@ export default function PagesEditorPage() {
         .pe-page-slug{font-size:0.75rem;font-family:var(--font-mono);color:var(--color-text-muted)}
         .pe-section{padding:0;overflow:hidden}
         .pe-section__toggle{width:100%;display:flex;justify-content:space-between;align-items:center;padding:1rem 1.25rem;background:transparent;border:none;cursor:pointer;color:var(--color-text-primary);font-family:var(--font-body)}
-        .pe-section__toggle:hover{background:rgba(255,255,255,0.02)}
+        .pe-section__toggle:hover{background:rgba(15, 23, 42, 0.02)}
         .pe-section__title{display:flex;align-items:center;gap:0.5rem;font-weight:600;font-size:0.9rem}
         .pe-section__body{padding:0 1.25rem 1.25rem;display:flex;flex-direction:column;gap:1rem;border-top:1px solid var(--color-border)}
         .form-group{display:flex;flex-direction:column;gap:0.3rem}
@@ -748,18 +748,18 @@ export default function PagesEditorPage() {
         .img-field>label{font-size:0.75rem;font-weight:600;color:var(--color-text-secondary)}
         .img-preview-wrap{position:relative;width:fit-content}
         .img-preview{max-height:120px;max-width:300px;border-radius:var(--radius-md);border:1px solid var(--color-border);object-fit:cover}
-        .img-remove{position:absolute;top:-8px;right:-8px;width:20px;height:20px;border-radius:50%;background:#FF3CAC;border:none;cursor:pointer;font-size:0.6rem;color:#fff;display:flex;align-items:center;justify-content:center}
+        .img-remove{position:absolute;top:-8px;right:-8px;width:20px;height:20px;border-radius:50%;background:#7C3AED;border:none;cursor:pointer;font-size:0.6rem;color:#fff;display:flex;align-items:center;justify-content:center}
         .img-upload-row{display:flex;gap:0.5rem;align-items:center}
         .img-upload-row input{flex:1;padding:0.55rem 0.875rem;background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-md);color:var(--color-text-primary);font-size:0.8rem;outline:none;transition:border-color 0.2s}
         .img-upload-row input:focus{border-color:var(--color-mint)}
-        .btn-upload{padding:0.55rem 1rem;background:rgba(10,255,157,0.1);border:1px solid rgba(10,255,157,0.3);border-radius:var(--radius-md);cursor:pointer;font-size:0.8rem;font-weight:600;color:var(--color-mint);white-space:nowrap;transition:all 0.2s}
-        .btn-upload:hover:not(:disabled){background:rgba(10,255,157,0.2)}
+        .btn-upload{padding:0.55rem 1rem;background:rgba(37,99,235,0.1);border:1px solid rgba(37,99,235,0.3);border-radius:var(--radius-md);cursor:pointer;font-size:0.8rem;font-weight:600;color:var(--color-mint);white-space:nowrap;transition:all 0.2s}
+        .btn-upload:hover:not(:disabled){background:rgba(37,99,235,0.2)}
         .btn-upload:disabled{opacity:0.5;cursor:not-allowed}
-        .img-error{font-size:0.75rem;color:#FF3CAC}
+        .img-error{font-size:0.75rem;color:#7C3AED}
         .section-skeleton{height:56px;background:var(--color-bg-card);border-radius:var(--radius-lg);animation:shimmer 1.5s infinite;margin-bottom:0.75rem}
         @keyframes shimmer{0%,100%{opacity:.4}50%{opacity:.8}}
-        .status-saved{font-size:0.8rem;color:#0AFF9D;font-weight:600}
-        .status-error{font-size:0.8rem;color:#FF3CAC;font-weight:600}
+        .status-saved{font-size:0.8rem;color:#2563EB;font-weight:600}
+        .status-error{font-size:0.8rem;color:#7C3AED;font-weight:600}
         @media(max-width:900px){.pe-layout{grid-template-columns:1fr}.pe-sidebar{position:static;max-height:none;display:flex;flex-wrap:wrap;gap:0.5rem;padding:0.75rem}.pe-nav-item{width:auto;flex-shrink:0}}
       `}</style>
     </div>

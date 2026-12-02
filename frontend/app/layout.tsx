@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Inter, JetBrains_Mono, Syne } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import QuickLinksSection from "@/components/sections/QuickLinksSection";
-import CustomCursor from "@/components/common/CustomCursor";
 import SmoothScroll from "@/components/common/SmoothScroll";
 import ChatWidget from "@/components/chatbot/ChatWidget";
 import ExitIntentPopup from "@/components/common/ExitIntentPopup";
@@ -15,36 +14,45 @@ import MobileBottomNav from "@/components/common/MobileBottomNav";
 import { AuthProvider } from "@/contexts/AuthContext";
 import WhatsAppButton from "@/components/common/WhatsAppButton";
 import ScrollTracker from "@/components/common/ScrollTracker";
+import PageViewBeacon from "@/components/common/PageViewBeacon";
+import ConversionTracking from "@/components/common/ConversionTracking";
 import MarketingTags from "@/components/common/MarketingTags";
 
-// ── Self-hosted fonts via next/font (no external network request at runtime) ──
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
+// ── Fonts: self-hosted files, NOT next/font/google ────────────────────────────
+// next/font/google downloads the woff2 from fonts.gstatic.com AT BUILD TIME, so
+// a hiccup at Google breaks the deploy. That is what killed run #223: every
+// Inter file came back 404 and Turbopack failed with 35 module-not-found
+// errors, even though nothing in the repo had changed.
+//
+// These are the same faces, as variable fonts (latin subset), committed to the
+// repo — one file per family, ~180KB total. The build is now hermetic: no
+// network, no third-party outage, and faster. Regenerate with
+// scripts/fetch-fonts.py if a family ever needs to change.
+const plusJakartaSans = localFont({
   variable: "--nf-pjs",
   display: "swap",
-  weight: ["300", "400", "500", "600", "700", "800"],
-  style: ["normal", "italic"],
+  src: [
+    { path: "./fonts/PlusJakartaSans.woff2", weight: "200 800", style: "normal" },
+    { path: "./fonts/PlusJakartaSansItalic.woff2", weight: "200 800", style: "italic" },
+  ],
 });
 
-const inter = Inter({
-  subsets: ["latin"],
+const inter = localFont({
   variable: "--nf-inter",
   display: "swap",
-  weight: ["300", "400", "500", "600", "700"],
+  src: [{ path: "./fonts/Inter.woff2", weight: "100 900", style: "normal" }],
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
+const jetbrainsMono = localFont({
   variable: "--nf-mono",
   display: "swap",
-  weight: ["400", "600"],
+  src: [{ path: "./fonts/JetBrainsMono.woff2", weight: "100 800", style: "normal" }],
 });
 
-const syne = Syne({
-  subsets: ["latin"],
+const syne = localFont({
   variable: "--nf-syne",
   display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
+  src: [{ path: "./fonts/Syne.woff2", weight: "400 800", style: "normal" }],
 });
 
 const GA_ID = "G-2EWTKRB03K";
@@ -118,7 +126,7 @@ const ORGANISATION_SCHEMA = {
         "height": 192,
       },
       "image": "https://techgeekstudio.com/og/home.png",
-      "description": "AI-powered digital marketing agency specialising in SEO, PPC, social media, web development, and AI automation for Indian businesses.",
+      "description": "Delhi-based digital marketing agency specialising in SEO, Google Ads, social media, conversion-focused websites and AI automation for businesses in India, the US, the UK, the Middle East and Australia.",
       "telephone": "+919354223369",
       "email": "hello@techgeekstudio.com",
       "address": {
@@ -145,17 +153,25 @@ const ORGANISATION_SCHEMA = {
       "priceRange": "₹₹",
       "currenciesAccepted": "INR",
       "paymentAccepted": "Cash, Credit Card, UPI, Bank Transfer",
-      "areaServed": ["India", "UAE", "United States", "United Kingdom"],
+      "areaServed": ["India", "United States", "United Kingdom", "United Arab Emirates", "Saudi Arabia", "Australia"],
+      "knowsAbout": [
+        "Search engine optimization", "Local SEO", "Google Ads", "Pay-per-click advertising",
+        "Social media marketing", "Content marketing", "Email marketing", "WhatsApp marketing",
+        "Conversion rate optimization", "Lead generation", "Web design", "Shopify development",
+        "AI automation", "AI agents", "CRM development", "Mobile app development",
+      ],
       "serviceType": [
         "SEO Services", "PPC Advertising", "Social Media Marketing",
         "Web Design", "AI Automation", "Content Marketing",
         "Graphic Design", "Mobile App Development", "CRM Development",
       ],
+      "founder": { "@type": "Person", "name": "Amit Ray", "jobTitle": "Founder & CEO" },
       "sameAs": [
         "https://www.linkedin.com/company/techgeekstudio",
         "https://www.instagram.com/techgeekstudio",
         "https://twitter.com/techgeekstudio",
         "https://www.facebook.com/profile.php?id=61591901880669",
+        "https://in.pinterest.com/techgeekstudio/",
       ],
     },
     {
@@ -190,7 +206,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={fontClasses}>
       <head>
-        <meta name="theme-color" content="#030712" />
+        <meta name="theme-color" content="#F8F9FA" />
         {/* ── JSON-LD Structured Data ── */}
         <script
           type="application/ld+json"
@@ -201,7 +217,6 @@ export default function RootLayout({
         {/* Skip navigation for keyboard/screen-reader users */}
         <a href="#main-content" className="skip-nav">Skip to main content</a>
         <AuthProvider>
-          <CustomCursor />
           <SmoothScroll>
             <ProgressBar />
             <StickyCtaBar />
@@ -214,12 +229,27 @@ export default function RootLayout({
             <MobileBottomNav />
             <WhatsAppButton />
             <ScrollTracker />
+            <PageViewBeacon />
+            <ConversionTracking />
           </SmoothScroll>
         </AuthProvider>
         {/* ── Google Analytics 4 — loaded after interactive for performance ── */}
+        {/*
+          lazyOnload, not afterInteractive. gtag.js is 183KB with 40% of it
+          unused, and afterInteractive fetches and executes it while the page is
+          still hydrating — competing with LCP on the one thread that matters.
+          lazyOnload waits for the window load event, so it lands after the page
+          is usable.
+
+          Measurement is not lost: the inline config below defines gtag() and
+          queues into dataLayer immediately, and gtag.js drains that queue when
+          it arrives. Pageviews and any events fired before load still report.
+          The only real cost is a visitor who leaves before window load, which
+          is a fair trade for taking 183KB off the critical path.
+        */}
         <Script
           id="ga4-gtm"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
         />
         <Script id="ga4-config" strategy="afterInteractive">{`

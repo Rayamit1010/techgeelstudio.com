@@ -4,20 +4,20 @@ import FAQSection from "@/components/sections/FAQSection";
 import { serviceProofContent } from "@/lib/proof-data";
 
 export const metadata: Metadata = {
-  title: "Google Ads Management India | Certified Expert Agency",
-  description: "Google Ads management by certified experts. Search, Shopping, Display & YouTube campaigns. Reduce wasted spend, improve Quality Score, and get more leads for less.",
+  title: "Google Ads Management Agency in India",
+  description: "Google Search, Shopping, Performance Max and YouTube campaign management, with account reviews, conversion tracking and search-term optimization.",
   alternates: { canonical: "https://techgeekstudio.com/services/google-ads" },
   keywords: "google ads management india, google ads agency india, google adwords management, google ads expert india, google ads services",
   openGraph: {
     title: "Google Ads Management India | TechGeekStudio",
-    description: "Certified Google Ads management. Stop wasting budget — we fix tracking, restructure campaigns, and scale what converts.",
+    description: "Google Ads management that stops wasted budget — we fix tracking, restructure campaigns, and scale what converts.",
     url: "https://techgeekstudio.com/services/google-ads",
     images: [{ url: "https://techgeekstudio.com/og/ppc.png", width: 1200, height: 630, alt: "Google Ads Management India" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Google Ads Management India | TechGeekStudio",
-    description: "Certified Google Ads management. Fix tracking, cut waste, scale leads.",
+    description: "Google Ads management: fix tracking, cut waste, scale leads.",
     images: ["https://techgeekstudio.com/og/ppc.png"],
   },
 };
@@ -30,7 +30,7 @@ const serviceJsonLd = {
   url: "https://techgeekstudio.com/services/google-ads",
   provider: { "@type": "Organization", "@id": "https://techgeekstudio.com/#organization", name: "TechGeekStudio" },
   areaServed: { "@type": "Country", name: "India" },
-  offers: { "@type": "Offer", price: "15000", priceCurrency: "INR", availability: "https://schema.org/InStock" },
+  offers: { "@type": "Offer", price: "25000", priceCurrency: "INR", availability: "https://schema.org/InStock" },
 };
 
 const breadcrumbJsonLd = {
@@ -50,11 +50,11 @@ export default function GoogleAdsServicePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <ServiceDetailTemplate
         hideSchemas={true}
-        color="#7B2FFF"
+        color="#4338CA"
         badge="Google Ads Management"
         title="Google Ads That"
         titleHighlight="Actually Convert."
-        subtitle="Most Google Ads accounts waste 40–60% of their budget on the wrong keywords, broken tracking, and poor landing pages. We fix all three — then scale what works."
+        subtitle="Google campaign management starts with your account structure, conversion signals and landing pages. We review the evidence, agree priorities and test improvements against lead quality and sales."
         heroStats={[
           { value: "Audit", label: "Account Review" },
           { value: "Fix", label: "Waste Elimination" },
@@ -62,7 +62,7 @@ export default function GoogleAdsServicePage() {
         ]}
         services={[
           { title: "Google Search Campaigns", desc: "Intent-led search ads targeting buyers at the exact moment they're looking for your service. Negative keyword sculpting, ad group restructuring, and Quality Score improvement." },
-          { title: "Google Shopping Ads", desc: "Product feed optimization and Smart Shopping/Performance Max campaigns for e-commerce brands. Lower CPC, higher ROAS." },
+          { title: "Google Shopping Ads", desc: "Product feed optimization and Standard Shopping and Performance Max campaigns for e-commerce brands. Lower CPC, higher ROAS." },
           { title: "Display & GDN Remarketing", desc: "Retarget visitors across the Google Display Network. Keep your brand visible to people who visited but didn't convert." },
           { title: "YouTube Ads", desc: "In-stream and bumper ads for brand awareness and direct response. Targeted by intent, search behaviour, and demographics." },
           { title: "Performance Max Campaigns", desc: "AI-driven campaigns across Search, Display, YouTube, Gmail, and Maps — with proper asset grouping and audience signals." },
@@ -81,8 +81,16 @@ export default function GoogleAdsServicePage() {
         slug="google-ads"
         {...serviceProofContent.ppc}
       />
+      <section style={{ background: "var(--color-bg-card)", padding: "clamp(40px,6vw,64px) 0", borderTop: "1px solid var(--color-border)" }}>
+        <div className="container" style={{ textAlign: "center", maxWidth: 640 }}>
+          <span className="section-label">Free Tool</span>
+          <h2 style={{ fontSize: "clamp(1.4rem,3vw,2rem)", fontWeight: 800, margin: "0.75rem 0" }}>Audit your Google Ads account in three minutes</h2>
+          <p style={{ color: "var(--color-text-secondary)", margin: "0 auto 1.5rem", maxWidth: 520, lineHeight: 1.7 }}>Answer 16 questions about tracking, targeting, search terms and landing pages, and get a score with a prioritised fix list. Free, no login.</p>
+          <a href="/free-google-ads-audit/" className="btn btn-primary">Take the Google Ads Audit →</a>
+        </div>
+      </section>
       <FAQSection
-        pageSlug="services/ppc"
+        pageSlug="services/google-ads"
         title="Google Ads FAQs"
         subtitle="Common questions about Google Ads management costs, timelines, and results for Indian businesses."
       />

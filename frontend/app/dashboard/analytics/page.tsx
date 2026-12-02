@@ -33,8 +33,8 @@ const SOURCE_LABELS: Record<string, string> = {
   contact_form: "Contact Form", chatbot: "Chatbot", audit_form: "Audit Form",
   whatsapp: "WhatsApp", referral: "Referral",
 };
-const SOURCE_COLORS = ["#0AFF9D", "#7B2FFF", "#FF3CAC", "#FFB800", "#00BFFF"];
-const FUNNEL_COLORS = ["#0AFF9D", "#7B2FFF", "#FFB800", "#FF3CAC"];
+const SOURCE_COLORS = ["#2563EB", "#4338CA", "#7C3AED", "#FFB800", "#00BFFF"];
+const FUNNEL_COLORS = ["#2563EB", "#4338CA", "#FFB800", "#7C3AED"];
 
 // ─── Date Range Pills ─────────────────────────────────────────────────────────
 
@@ -64,7 +64,7 @@ function SectionSep({ icon, title }: { icon: string; title: string }) {
 
 // ─── SVG Bar Chart ───────────────────────────────────────────────────────────
 
-function BarChart({ data, color = "#0AFF9D", height = 120 }: {
+function BarChart({ data, color = "#2563EB", height = 120 }: {
   data: TrendPoint[]; color?: string; height?: number;
 }) {
   const [tooltip, setTooltip] = useState<{ x: number; y: number; d: TrendPoint } | null>(null);
@@ -87,7 +87,7 @@ function BarChart({ data, color = "#0AFF9D", height = 120 }: {
             key={pct}
             x1={0} y1={height * (1 - pct)}
             x2={W} y2={height * (1 - pct)}
-            stroke="rgba(255,255,255,0.05)" strokeWidth={0.8}
+            stroke="rgba(15, 23, 42, 0.05)" strokeWidth={0.8}
           />
         ))}
         {data.map((d, i) => {
@@ -178,7 +178,7 @@ function Funnel({ pipeline }: { pipeline: PipelineCount }) {
 
 // ─── Score Meter ──────────────────────────────────────────────────────────────
 
-function ScoreMeter({ value, label, color = "#0AFF9D", size = 64 }: {
+function ScoreMeter({ value, label, color = "#2563EB", size = 64 }: {
   value: number | null; label: string; color?: string; size?: number;
 }) {
   const r = Math.round(size * 0.344);
@@ -190,9 +190,9 @@ function ScoreMeter({ value, label, color = "#0AFF9D", size = 64 }: {
   return (
     <div className="an-score-meter">
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
-        <circle cx={cx} cy={cx} r={r} fill="none" stroke="rgba(255,255,255,0.07)" strokeWidth={sw} />
+        <circle cx={cx} cy={cx} r={r} fill="none" stroke="rgba(15, 23, 42, 0.07)" strokeWidth={sw} />
         <circle cx={cx} cy={cx} r={r} fill="none"
-          stroke={value !== null ? color : "rgba(255,255,255,0.1)"}
+          stroke={value !== null ? color : "rgba(15, 23, 42, 0.1)"}
           strokeWidth={sw}
           strokeDasharray={circ} strokeDashoffset={fill}
           strokeLinecap="round" transform={`rotate(-90 ${cx} ${cx})`} />
@@ -209,7 +209,7 @@ function ScoreMeter({ value, label, color = "#0AFF9D", size = 64 }: {
 
 // ─── Stat Card ─────────────────────────────────────────────────────────────────
 
-function StatCard({ label, value, sub, color = "#0AFF9D", delta, icon }: {
+function StatCard({ label, value, sub, color = "#2563EB", delta, icon }: {
   label: string; value: string | number; sub?: string; color?: string;
   delta?: number; icon: React.ReactNode;
 }) {
@@ -259,10 +259,10 @@ function GscSection({ data, source, message, days }: { data: GscPoint[]; source:
     <div>
       <div className="an-gsc-kpi">
         {[
-          { label: "Total Clicks", value: totalClicks.toLocaleString(), color: "#0AFF9D" },
-          { label: "Impressions", value: totalImpr.toLocaleString(), color: "#7B2FFF" },
+          { label: "Total Clicks", value: totalClicks.toLocaleString(), color: "#2563EB" },
+          { label: "Impressions", value: totalImpr.toLocaleString(), color: "#4338CA" },
           { label: "Avg CTR", value: `${avgCtr}%`, color: "#FFB800" },
-          { label: "Avg Position", value: `#${avgPos}`, color: "#FF3CAC" },
+          { label: "Avg Position", value: `#${avgPos}`, color: "#7C3AED" },
         ].map(k => (
           <div key={k.label} className="an-gsc-kpi-box" style={{ borderTop: `2px solid ${k.color}` }}>
             <div className="an-gsc-kpi-val" style={{ color: k.color }}>{k.value}</div>
@@ -273,11 +273,11 @@ function GscSection({ data, source, message, days }: { data: GscPoint[]; source:
       <div className="an-gsc-chart-row">
         <div style={{ flex: 1 }}>
           <div className="an-chart-label">Clicks — last {days}d</div>
-          <BarChart data={data.map(d => ({ date: d.date, total: d.clicks }))} color="#0AFF9D" height={80} />
+          <BarChart data={data.map(d => ({ date: d.date, total: d.clicks }))} color="#2563EB" height={80} />
         </div>
         <div style={{ flex: 1 }}>
           <div className="an-chart-label">Impressions — last {days}d</div>
-          <BarChart data={data.map(d => ({ date: d.date, total: d.impressions }))} color="#7B2FFF" height={80} />
+          <BarChart data={data.map(d => ({ date: d.date, total: d.impressions }))} color="#4338CA" height={80} />
         </div>
       </div>
     </div>
@@ -307,7 +307,7 @@ function Ga4Section({ data, source, message, onConnect, days }: { data: Ga4Data 
           </button>
         )}
         <p className="an-gsc-sub" style={{ marginTop: "0.75rem", fontSize: "0.72rem", color: "#666" }}>
-          Requires <code style={{ background: "#1a1a2e", padding: "2px 6px", borderRadius: 4 }}>https://techgeekstudio.com/api/dashboard/analytics/ga4/callback</code> in authorized redirect URIs.
+          Requires <code style={{ background: "#F1F5F9", padding: "2px 6px", borderRadius: 4 }}>https://techgeekstudio.com/api/dashboard/analytics/ga4/callback</code> in authorized redirect URIs.
         </p>
       </div>
     );
@@ -321,9 +321,9 @@ function Ga4Section({ data, source, message, onConnect, days }: { data: Ga4Data 
     <div>
       <div className="an-gsc-kpi" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))" }}>
         {[
-          { label: "Page Views", value: t.page_views.toLocaleString(), color: "#0AFF9D" },
-          { label: "Sessions", value: t.sessions.toLocaleString(), color: "#7B2FFF" },
-          { label: "Users", value: t.users.toLocaleString(), color: "#FF3CAC" },
+          { label: "Page Views", value: t.page_views.toLocaleString(), color: "#2563EB" },
+          { label: "Sessions", value: t.sessions.toLocaleString(), color: "#4338CA" },
+          { label: "Users", value: t.users.toLocaleString(), color: "#7C3AED" },
           { label: "Bounce Rate", value: `${t.bounce_rate}%`, color: "#FFB800" },
           { label: "Avg Session", value: fmtDur(t.avg_session), color: "#00BFFF" },
         ].map(k => (
@@ -336,11 +336,11 @@ function Ga4Section({ data, source, message, onConnect, days }: { data: Ga4Data 
       <div className="an-gsc-chart-row">
         <div style={{ flex: 1 }}>
           <div className="an-chart-label">Page Views — last {days}d</div>
-          <BarChart data={data.trend.map(d => ({ date: d.date, total: d.page_views }))} color="#0AFF9D" height={80} />
+          <BarChart data={data.trend.map(d => ({ date: d.date, total: d.page_views }))} color="#2563EB" height={80} />
         </div>
         <div style={{ flex: 1 }}>
           <div className="an-chart-label">Sessions — last {days}d</div>
-          <BarChart data={data.trend.map(d => ({ date: d.date, total: d.sessions }))} color="#7B2FFF" height={80} />
+          <BarChart data={data.trend.map(d => ({ date: d.date, total: d.sessions }))} color="#4338CA" height={80} />
         </div>
       </div>
     </div>
@@ -370,7 +370,7 @@ function PageSpeedSection({ data, source, message }: { data: PageSpeedData | nul
   }
 
   const scoreColor = (v: number | null, good: number, warn: number) =>
-    v === null ? "#555" : v >= good ? "#0AFF9D" : v >= warn ? "#FFB800" : "#FF3CAC";
+    v === null ? "#555" : v >= good ? "#2563EB" : v >= warn ? "#FFB800" : "#7C3AED";
 
   return (
     <div>
@@ -393,12 +393,12 @@ function PageSpeedSection({ data, source, message }: { data: PageSpeedData | nul
       {(data.lcp !== null || data.cls !== null) && (
         <div className="an-ps-cwv">
           {data.lcp !== null && (
-            <span className="an-ps-cwv-item" style={{ color: data.lcp <= 2.5 ? "#0AFF9D" : data.lcp <= 4 ? "#FFB800" : "#FF3CAC" }}>
+            <span className="an-ps-cwv-item" style={{ color: data.lcp <= 2.5 ? "#2563EB" : data.lcp <= 4 ? "#FFB800" : "#7C3AED" }}>
               LCP {data.lcp}s
             </span>
           )}
           {data.cls !== null && (
-            <span className="an-ps-cwv-item" style={{ color: data.cls <= 0.1 ? "#0AFF9D" : data.cls <= 0.25 ? "#FFB800" : "#FF3CAC" }}>
+            <span className="an-ps-cwv-item" style={{ color: data.cls <= 0.1 ? "#2563EB" : data.cls <= 0.25 ? "#FFB800" : "#7C3AED" }}>
               CLS {data.cls}
             </span>
           )}
@@ -574,17 +574,17 @@ export default function AnalyticsPage() {
 
           {/* ── KPI Row ──────────────────────────────────────────────────── */}
           <div className="an-kpi-grid">
-            <StatCard label="Total Leads" value={overview?.leads.total ?? 0} color="#F0F0FF"
+            <StatCard label="Total Leads" value={overview?.leads.total ?? 0} color="#0F172A"
               delta={monthDelta}
               icon={<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>} />
-            <StatCard label="This Month" value={overview?.leads.this_month ?? 0} color="#0AFF9D"
+            <StatCard label="This Month" value={overview?.leads.this_month ?? 0} color="#2563EB"
               sub={`${overview?.leads.last_month ?? 0} last month`}
               icon={<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>} />
-            <StatCard label="Today" value={overview?.leads.today ?? 0} color="#FF3CAC"
+            <StatCard label="Today" value={overview?.leads.today ?? 0} color="#7C3AED"
               icon={<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>} />
             <StatCard label="Conversion Rate" value={`${overview?.leads.conversion_rate ?? 0}%`} color="#FFB800"
               icon={<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>} />
-            <StatCard label="Chat Sessions" value={chatData?.total_sessions ?? 0} color="#7B2FFF"
+            <StatCard label="Chat Sessions" value={chatData?.total_sessions ?? 0} color="#4338CA"
               icon={<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>} />
             <StatCard label="Chat-to-Lead" value={`${chatData?.capture_rate ?? 0}%`} color="#00BFFF"
               sub={`${chatData?.leads_captured ?? 0} leads captured`}
@@ -598,7 +598,7 @@ export default function AnalyticsPage() {
                 <h3 className="an-card-title">Lead Trend</h3>
                 <span className="an-card-badge">{trend.length} active days</span>
               </div>
-              <BarChart data={trend} color="#0AFF9D" height={130} />
+              <BarChart data={trend} color="#2563EB" height={130} />
               <div className="an-trend-footer">
                 {trend.length >= 2 && (
                   <span style={{ fontSize: "0.72rem", color: "var(--color-text-muted)" }}>
@@ -646,11 +646,11 @@ export default function AnalyticsPage() {
                 <h3 className="an-card-title">Chatbot Performance</h3>
               </div>
               <div className="an-scores-row">
-                <ScoreMeter value={chatData?.capture_rate ?? 0} label="Capture Rate" color="#0AFF9D" size={72} />
+                <ScoreMeter value={chatData?.capture_rate ?? 0} label="Capture Rate" color="#2563EB" size={72} />
                 <div className="an-chat-stats">
                   {[
-                    { label: "Sessions", value: chatData?.total_sessions ?? 0, color: "#7B2FFF" },
-                    { label: "Leads Captured", value: chatData?.leads_captured ?? 0, color: "#0AFF9D" },
+                    { label: "Sessions", value: chatData?.total_sessions ?? 0, color: "#4338CA" },
+                    { label: "Leads Captured", value: chatData?.leads_captured ?? 0, color: "#2563EB" },
                   ].map(s => (
                     <div key={s.label} className="an-chat-stat-row">
                       <span className="an-chat-stat-lbl">{s.label}</span>
@@ -667,9 +667,9 @@ export default function AnalyticsPage() {
               </div>
               <div className="an-content-grid">
                 {[
-                  { label: "Published", value: overview?.content.published_blogs ?? 0, color: "#0AFF9D", icon: "✓" },
+                  { label: "Published", value: overview?.content.published_blogs ?? 0, color: "#2563EB", icon: "✓" },
                   { label: "Drafts", value: overview?.content.draft_blogs ?? 0, color: "#8888AA", icon: "✎" },
-                  { label: "Portfolio", value: overview?.content.portfolio_items ?? 0, color: "#7B2FFF", icon: "◈" },
+                  { label: "Portfolio", value: overview?.content.portfolio_items ?? 0, color: "#4338CA", icon: "◈" },
                   { label: "Avg AI Tone", value: contentData?.avg_tone_score ? `${(contentData.avg_tone_score * 100).toFixed(0)}%` : "—", color: "#FFB800", icon: "✦" },
                 ].map(item => (
                   <div key={item.label} className="an-content-item" style={{ borderTop: `2px solid ${item.color}40` }}>
@@ -802,7 +802,7 @@ export default function AnalyticsPage() {
                       <div className="an-blog-info">
                         <a href={`/dashboard/blogs/${b.id}/edit`} className="an-blog-title">{b.title}</a>
                         {b.ai_tone_score != null && (
-                          <span className="an-tone" style={{ color: b.ai_tone_score >= 0.7 ? "#0AFF9D" : b.ai_tone_score >= 0.4 ? "#FFB800" : "#FF3CAC" }}>
+                          <span className="an-tone" style={{ color: b.ai_tone_score >= 0.7 ? "#2563EB" : b.ai_tone_score >= 0.4 ? "#FFB800" : "#7C3AED" }}>
                             AI {Math.round(b.ai_tone_score * 100)}%
                           </span>
                         )}
@@ -825,7 +825,7 @@ export default function AnalyticsPage() {
         .an-title-grad {
           font-size: 1.75rem;
           font-weight: 800;
-          background: linear-gradient(120deg, #F0F0FF 0%, #0AFF9D 55%, #7B2FFF 100%);
+          background: linear-gradient(120deg, #0F172A 0%, #2563EB 55%, #4338CA 100%);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           background-clip: text;
@@ -837,10 +837,10 @@ export default function AnalyticsPage() {
         .an-header-right { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap }
 
         /* ── Date pills ─────────────────────────────────────────────────── */
-        .an-date-pills { display: flex; gap: 0.2rem; background: rgba(255,255,255,0.03); border: 1px solid var(--color-border); border-radius: 8px; padding: 0.2rem }
+        .an-date-pills { display: flex; gap: 0.2rem; background: rgba(15, 23, 42, 0.03); border: 1px solid var(--color-border); border-radius: 8px; padding: 0.2rem }
         .an-date-pill { font-size: 0.72rem; font-weight: 600; padding: 0.28rem 0.65rem; border-radius: 6px; border: none; background: transparent; color: var(--color-text-muted); cursor: pointer; transition: all 0.15s; line-height: 1 }
         .an-date-pill:hover { color: var(--color-text-primary) }
-        .an-date-pill.active { background: #0AFF9D; color: #050510 }
+        .an-date-pill.active { background: #2563EB; color: #F8F9FA }
 
         /* ── Section separator ──────────────────────────────────────────── */
         .an-section-sep { display: flex; align-items: center; gap: 0.65rem; margin: 2.25rem 0 1.25rem }
@@ -863,15 +863,15 @@ export default function AnalyticsPage() {
         .an-stat-label { font-size: 0.76rem; color: var(--color-text-muted); margin-top: 0.1rem }
         .an-stat-sub { font-size: 0.69rem; color: var(--color-text-muted) }
         .an-delta { font-size: 0.65rem; font-weight: 700; padding: 0.15rem 0.4rem; border-radius: 100px; flex-shrink: 0 }
-        .an-delta.up { color: #0AFF9D; background: rgba(10,255,157,0.12) }
-        .an-delta.down { color: #FF3CAC; background: rgba(255,60,172,0.12) }
+        .an-delta.up { color: #2563EB; background: rgba(37,99,235,0.12) }
+        .an-delta.down { color: #7C3AED; background: rgba(124,58,237,0.12) }
 
         /* ── Cards ──────────────────────────────────────────────────────── */
         .an-card { padding: 1.5rem; margin-bottom: 1.25rem }
         .an-card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; gap: 0.75rem }
         .an-card-title { font-size: 0.9rem; font-weight: 600; color: var(--color-text-primary); margin: 0 }
         .an-card-badge { font-size: 0.64rem; color: var(--color-text-muted); background: var(--color-bg); padding: 0.15rem 0.5rem; border-radius: 4px; border: 1px solid var(--color-border); white-space: nowrap }
-        .an-badge-live { color: #0AFF9D; border-color: rgba(10,255,157,0.3) }
+        .an-badge-live { color: #2563EB; border-color: rgba(37,99,235,0.3) }
         .an-card-link { font-size: 0.72rem; color: var(--color-mint); text-decoration: none; font-weight: 600; flex-shrink: 0 }
         .an-card-link:hover { text-decoration: underline }
         .an-empty-chart { color: var(--color-text-muted); font-size: 0.82rem; text-align: center; padding: 2.5rem 0; margin: 0 }
@@ -883,8 +883,8 @@ export default function AnalyticsPage() {
         /* ── Bar chart ──────────────────────────────────────────────────── */
         .an-bar-wrap { width: 100%; overflow: hidden }
         .an-bar-svg { width: 100%; height: auto; display: block }
-        .an-tooltip { background: #1A1A2E; border: 1px solid var(--color-border); border-radius: 6px; padding: 0.35rem 0.6rem; font-size: 0.72rem; color: var(--color-text-primary); z-index: 100; pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: 0.1rem; white-space: nowrap }
-        .an-tooltip strong { font-family: var(--font-display); font-size: 0.9rem; color: #0AFF9D }
+        .an-tooltip { background: #F1F5F9; border: 1px solid var(--color-border); border-radius: 6px; padding: 0.35rem 0.6rem; font-size: 0.72rem; color: var(--color-text-primary); z-index: 100; pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: 0.1rem; white-space: nowrap }
+        .an-tooltip strong { font-family: var(--font-display); font-size: 0.9rem; color: #2563EB }
         .an-trend-footer { margin-top: 0.6rem }
         .an-chart-label { font-size: 0.63rem; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem }
 
@@ -903,7 +903,7 @@ export default function AnalyticsPage() {
         .an-hbar-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.45rem 0; border-bottom: 1px solid var(--color-border) }
         .an-hbar-row:last-child { border-bottom: none }
         .an-hbar-label { font-size: 0.75rem; color: var(--color-text-secondary); flex-shrink: 0; width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
-        .an-hbar-track { flex: 1; height: 7px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden }
+        .an-hbar-track { flex: 1; height: 7px; background: rgba(15, 23, 42, 0.05); border-radius: 4px; overflow: hidden }
         .an-hbar-fill { height: 100%; border-radius: 4px; transition: width 0.5s ease }
         .an-hbar-val { font-size: 0.75rem; font-weight: 700; font-family: var(--font-mono); flex-shrink: 0; min-width: 26px; text-align: right }
 
@@ -929,7 +929,7 @@ export default function AnalyticsPage() {
         .an-gsc-heading { font-weight: 600; font-size: 0.9rem; color: var(--color-text-primary); margin: 0 }
         .an-gsc-sub { font-size: 0.78rem; color: var(--color-text-muted); margin: 0 0 0.75rem; max-width: 400px }
         .an-gsc-loading { display: flex; align-items: center; gap: 0.5rem; padding: 2rem 0; color: var(--color-text-muted); font-size: 0.8rem; justify-content: center }
-        .spinner-xs { width: 16px; height: 16px; border: 2px solid rgba(10,255,157,0.2); border-top-color: #0AFF9D; border-radius: 50%; animation: spin 0.7s linear infinite; flex-shrink: 0 }
+        .spinner-xs { width: 16px; height: 16px; border: 2px solid rgba(37,99,235,0.2); border-top-color: #2563EB; border-radius: 50%; animation: spin 0.7s linear infinite; flex-shrink: 0 }
         @keyframes spin { to { transform: rotate(360deg) } }
         .an-gsc-kpi { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; margin-bottom: 1.25rem }
         .an-gsc-kpi-box { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 1rem; text-align: center; transition: transform 0.15s }
@@ -941,14 +941,14 @@ export default function AnalyticsPage() {
         /* ── PageSpeed meters ───────────────────────────────────────────── */
         .an-ps-meters { display: flex; justify-content: space-around; align-items: center; gap: 1rem; padding: 0.75rem 0 1.25rem }
         .an-ps-cwv { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.5rem }
-        .an-ps-cwv-item { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; padding: 0.2rem 0.6rem; background: rgba(255,255,255,0.04); border-radius: 4px; border: 1px solid var(--color-border) }
+        .an-ps-cwv-item { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; padding: 0.2rem 0.6rem; background: rgba(15,23,42,0.03); border-radius: 4px; border: 1px solid var(--color-border) }
 
         /* ── Top pages table ────────────────────────────────────────────── */
         .an-pages-table-wrap { overflow-x: auto }
         .an-pages-table { width: 100%; border-collapse: collapse; font-size: 0.82rem }
         .an-pages-table th { padding: 0.6rem 0.875rem; text-align: left; font-size: 0.64rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--color-text-muted); border-bottom: 1px solid var(--color-border); white-space: nowrap }
         .an-pages-table td { padding: 0.65rem 0.875rem; border-bottom: 1px solid var(--color-border); vertical-align: middle; transition: background 0.12s }
-        .an-page-row:hover td { background: rgba(255,255,255,0.025) }
+        .an-page-row:hover td { background: rgba(15, 23, 42, 0.025) }
         .an-pages-table tr:last-child td { border-bottom: none }
         .an-page-rank { font-size: 0.7rem; font-weight: 700; color: var(--color-text-muted); text-align: center; font-family: var(--font-mono) }
         .an-page-url { color: var(--color-text-secondary); font-size: 0.78rem; max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
@@ -959,12 +959,12 @@ export default function AnalyticsPage() {
         .an-blog-list { display: flex; flex-direction: column }
         .an-blog-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.7rem 0; border-bottom: 1px solid var(--color-border); transition: background 0.12s }
         .an-blog-row:last-child { border-bottom: none }
-        .an-blog-row:hover { background: rgba(255,255,255,0.02); margin: 0 -0.5rem; padding-left: 0.5rem; padding-right: 0.5rem; border-radius: 4px }
+        .an-blog-row:hover { background: rgba(15, 23, 42, 0.02); margin: 0 -0.5rem; padding-left: 0.5rem; padding-right: 0.5rem; border-radius: 4px }
         .an-blog-rank-num { font-size: 0.68rem; font-weight: 700; font-family: var(--font-mono); color: var(--color-text-muted); min-width: 1.5rem; text-align: center; flex-shrink: 0 }
         .an-blog-info { display: flex; align-items: center; gap: 0.75rem; min-width: 0; flex: 1 }
         .an-blog-title { font-size: 0.83rem; font-weight: 500; color: var(--color-text-primary); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: color 0.15s }
         .an-blog-title:hover { color: var(--color-mint) }
-        .an-tone { font-size: 0.63rem; font-weight: 700; flex-shrink: 0; padding: 0.1rem 0.4rem; border-radius: 4px; background: rgba(255,255,255,0.05) }
+        .an-tone { font-size: 0.63rem; font-weight: 700; flex-shrink: 0; padding: 0.1rem 0.4rem; border-radius: 4px; background: rgba(15, 23, 42, 0.05) }
         .an-reading { font-size: 0.69rem; color: var(--color-text-muted); white-space: nowrap; flex-shrink: 0 }
 
         /* ── Responsive ─────────────────────────────────────────────────── */

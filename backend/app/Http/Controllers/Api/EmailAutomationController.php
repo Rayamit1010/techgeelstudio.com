@@ -80,7 +80,7 @@ class EmailAutomationController extends Controller
 
         // Count recipients so the caller gets an estimate up-front.
         // Unsubscribed leads are never contacted (compliance).
-        $q = Lead::whereNotNull('email')->whereNull('unsubscribed_at');
+        $q = Lead::prospects()->whereNotNull('email')->whereNull('unsubscribed_at');
 
         switch ($campaign->segment) {
             case 'chatbot':
@@ -89,12 +89,24 @@ class EmailAutomationController extends Controller
                 $q->where('source_type', $campaign->segment);
                 break;
             case 'qualified':
+                $q->where('status', 'qualified');
+                break;
+            // 'converted' is the old name for won; existing campaigns keep working.
             case 'converted':
-                $q->where('status', $campaign->segment);
+            case 'won':
+                $q->where('status', 'won');
                 break;
         }
 
         $total = $q->count();
+
+        if ($total === 0) {
+            return response()->json([
+                'message' => 'This campaign has no eligible subscribed recipients.',
+                'status'  => $campaign->status,
+                'estimated' => 0,
+            ], 422);
+        }
 
         // Reset progress counter and mark as queued — cron will pick it up within 60 s
         $campaign->update([
@@ -177,7 +189,7 @@ class EmailAutomationController extends Controller
             'sent_campaigns'  => EmailCampaign::where('status', 'sent')->count(),
             'draft_campaigns' => EmailCampaign::where('status', 'draft')->count(),
             'total_sent'      => (int) EmailCampaign::sum('sent_count'),
-            'total_leads'     => Lead::whereNotNull('email')->count(),
+            'total_leads'     => Lead::prospects()->whereNotNull('email')->count(),
         ]);
     }
 
@@ -218,3 +230,4 @@ class EmailAutomationController extends Controller
 HTML;
     }
 }
+

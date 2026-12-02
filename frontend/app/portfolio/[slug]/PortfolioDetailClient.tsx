@@ -1,4 +1,5 @@
 "use client";
+import { contentText } from "@/lib/content-text";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -21,6 +22,9 @@ export interface PortfolioItem {
   execution: string | null;
   results_detail: string | null;
   testimonial: { text: string; author?: string; name?: string; role?: string; position?: string } | string | null;
+  /** True when this case study is an illustrative scenario, not a real client
+   *  engagement. It MUST be labelled on screen — see the notice below. */
+  is_illustrative?: boolean;
   tags: string[] | null;
   seo_title?: string | null;
   seo_description?: string | null;
@@ -29,16 +33,16 @@ export interface PortfolioItem {
 }
 
 const SERVICE_TYPE_MAP: Record<string, { name: string; color: string }> = {
-  "seo":               { name: "SEO", color: "#0AFF9D" },
-  "ppc":               { name: "PPC", color: "#7B2FFF" },
-  "social-media":      { name: "Social Media", color: "#FF3CAC" },
-  "web-design":        { name: "Web Design", color: "#0AFF9D" },
-  "content-marketing": { name: "Content Marketing", color: "#7B2FFF" },
-  "shopify":           { name: "Shopify", color: "#0AFF9D" },
-  "app-development":   { name: "App Development", color: "#FF3CAC" },
-  "ai-automation":     { name: "AI & Automation", color: "#7B2FFF" },
-  "ai-agents":         { name: "AI & Automation", color: "#7B2FFF" },
-  "local-seo":         { name: "Local SEO", color: "#0AFF9D" },
+  "seo":               { name: "SEO", color: "#2563EB" },
+  "ppc":               { name: "PPC", color: "#4338CA" },
+  "social-media":      { name: "Social Media", color: "#7C3AED" },
+  "web-design":        { name: "Web Design", color: "#2563EB" },
+  "content-marketing": { name: "Content Marketing", color: "#4338CA" },
+  "shopify":           { name: "Shopify", color: "#2563EB" },
+  "app-development":   { name: "App Development", color: "#7C3AED" },
+  "ai-automation":     { name: "AI & Automation", color: "#4338CA" },
+  "ai-agents":         { name: "AI & Automation", color: "#4338CA" },
+  "local-seo":         { name: "Local SEO", color: "#2563EB" },
 };
 
 function parseMetrics(raw: PortfolioItem["results_metrics"]): { label: string; value: string }[] {
@@ -68,7 +72,7 @@ function parseTestimonial(raw: PortfolioItem["testimonial"]): { text: string; au
 function Paragraphs({ text }: { text: string }) {
   return (
     <>
-      {text.split(/\n+/).map((p, i) => p.trim() && <p key={i}>{p.trim()}</p>)}
+      {text.split(/\n+/).map((p, i) => p.trim() && <p key={i}>{contentText(p)}</p>)}
     </>
   );
 }
@@ -96,7 +100,6 @@ export default function PortfolioDetailClient({ slug, initialItem = null }: Prop
       })
       .catch(() => {})
       .finally(() => setLoading(false));
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [slug]);
 
   if (loading && !item) {
@@ -118,7 +121,7 @@ export default function PortfolioDetailClient({ slug, initialItem = null }: Prop
     );
   }
 
-  const svc = SERVICE_TYPE_MAP[item.service_type || ""] || { name: item.service_type || "Digital Marketing", color: "#0AFF9D" };
+  const svc = SERVICE_TYPE_MAP[item.service_type || ""] || { name: item.service_type || "Digital Marketing", color: "#2563EB" };
   const color = svc.color;
   const metrics = parseMetrics(item.results_metrics);
   const testimonial = parseTestimonial(item.testimonial);
@@ -184,10 +187,24 @@ export default function PortfolioDetailClient({ slug, initialItem = null }: Prop
             ))}
           </div>
 
+          {item.is_illustrative && (
+            <aside className="pf-illustrative" role="note">
+              <strong>Illustrative example.</strong> This case study shows the approach we take
+              and the kind of outcome it is designed to produce. It is not a record of a specific
+              client engagement, and the company name, quote and figures are not real.{" "}
+              <Link href="/portfolio">See the real client sites we have built</Link>.
+            </aside>
+          )}
+
           {testimonial && (
             <blockquote className="pf-detail-quote" style={{ borderColor: `${color}40` }}>
               <p>&ldquo;{testimonial.text}&rdquo;</p>
-              {testimonial.author && <footer>— {testimonial.author}</footer>}
+              {testimonial.author && (
+                <footer>
+                  — {testimonial.author}
+                  {item.is_illustrative && <span className="pf-quote-tag">illustrative, not a real quote</span>}
+                </footer>
+              )}
             </blockquote>
           )}
         </div>
@@ -196,6 +213,18 @@ export default function PortfolioDetailClient({ slug, initialItem = null }: Prop
       <CtaBanner />
 
       <style>{`
+        /* Illustrative-case notice. Deliberately prominent: a disclaimer a
+           reader can skim past is not a disclaimer. */
+        .pf-illustrative { margin: 0 0 1.75rem; padding: 1rem 1.15rem; border-radius: 12px;
+          background: #FEF3C7; border: 1px solid #FCD34D; color: #713F12;
+          font-size: 0.94rem; line-height: 1.6; }
+        .pf-illustrative strong { color: #713F12; }
+        .pf-illustrative a { color: #92400E; text-decoration: underline; font-weight: 600; }
+        .pf-quote-tag { display: inline-block; margin-left: 0.55rem; padding: 0.12rem 0.5rem;
+          border-radius: 999px; background: #FEF3C7; border: 1px solid #FCD34D;
+          color: #713F12; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.01em;
+          text-transform: none; }
+
         .pf-detail-cat { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.3rem 0.75rem; border-radius: 100px; }
         .pf-detail-tag { font-size: 0.75rem; color: var(--color-text-muted); background: var(--color-bg-card); border: 1px solid var(--color-border); padding: 0.2rem 0.6rem; border-radius: 100px; }
         .pf-detail-meta { display: flex; gap: 2.5rem; flex-wrap: wrap; margin-top: 1.5rem; }

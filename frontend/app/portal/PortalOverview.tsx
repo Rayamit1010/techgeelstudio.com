@@ -15,8 +15,8 @@ interface Overview {
 const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "";
 
 const STATUS_COLOR: Record<string, string> = {
-  paid: "#0AFF9D", sent: "#7B2FFF", overdue: "#FF3CAC", draft: "#8888AA", cancelled: "#666",
-  done: "#0AFF9D", in_progress: "#7B2FFF", todo: "#8888AA", blocked: "#FF3CAC",
+  paid: "#2563EB", sent: "#4338CA", overdue: "#7C3AED", draft: "#8888AA", cancelled: "#666",
+  done: "#2563EB", in_progress: "#4338CA", todo: "#8888AA", blocked: "#7C3AED",
 };
 
 function money(v: number, c = "INR") {
@@ -64,8 +64,8 @@ export default function PortalOverview() {
       {/* Stats */}
       <div className="cp-stats">
         <div className="cp-stat"><span className="cp-stat-v">{data?.invoices.total ?? "—"}</span><span className="cp-stat-l">Invoices</span></div>
-        <div className="cp-stat"><span className="cp-stat-v" style={{ color: "#0AFF9D" }}>{data?.invoices.paid ?? "—"}</span><span className="cp-stat-l">Paid</span></div>
-        <div className="cp-stat"><span className="cp-stat-v" style={{ color: "#FF3CAC" }}>{data?.invoices.due ?? "—"}</span><span className="cp-stat-l">Due</span></div>
+        <div className="cp-stat"><span className="cp-stat-v" style={{ color: "#2563EB" }}>{data?.invoices.paid ?? "—"}</span><span className="cp-stat-l">Paid</span></div>
+        <div className="cp-stat"><span className="cp-stat-v" style={{ color: "#7C3AED" }}>{data?.invoices.due ?? "—"}</span><span className="cp-stat-l">Due</span></div>
         <div className="cp-stat"><span className="cp-stat-v" style={{ color: "#FFB800" }}>{data ? money(data.invoices.outstanding) : "—"}</span><span className="cp-stat-l">Outstanding</span></div>
       </div>
 
@@ -123,18 +123,18 @@ export default function PortalOverview() {
         .cp-h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin: 0 0 0.4rem; }
         .cp-lead { color: var(--color-text-secondary, #8888AA); margin: 0 0 2rem; }
         .cp-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; margin-bottom: 2.5rem; }
-        .cp-stat { background: var(--color-bg-card, rgba(255,255,255,0.03)); border: 1px solid var(--color-border, rgba(255,255,255,0.08)); border-radius: 14px; padding: 1.25rem; display: flex; flex-direction: column; gap: 0.25rem; }
+        .cp-stat { background: var(--color-bg-card, rgba(15, 23, 42, 0.03)); border: 1px solid var(--color-border, rgba(15, 23, 42, 0.08)); border-radius: 14px; padding: 1.25rem; display: flex; flex-direction: column; gap: 0.25rem; }
         .cp-stat-v { font-size: 1.6rem; font-weight: 800; }
         .cp-stat-l { font-size: 0.75rem; color: var(--color-text-secondary, #8888AA); text-transform: uppercase; letter-spacing: 0.05em; }
         .cp-section { margin-bottom: 2.5rem; }
         .cp-section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
         .cp-section h2 { font-size: 1.2rem; margin: 0 0 1rem; }
         .cp-section-head h2 { margin: 0; }
-        .cp-viewall { color: #0AFF9D; text-decoration: none; font-size: 0.85rem; font-weight: 600; }
-        .cp-table-wrap { background: var(--color-bg-card, rgba(255,255,255,0.03)); border: 1px solid var(--color-border, rgba(255,255,255,0.08)); border-radius: 12px; overflow-x: auto; }
+        .cp-viewall { color: #2563EB; text-decoration: none; font-size: 0.85rem; font-weight: 600; }
+        .cp-table-wrap { background: var(--color-bg-card, rgba(15, 23, 42, 0.03)); border: 1px solid var(--color-border, rgba(15, 23, 42, 0.08)); border-radius: 12px; overflow-x: auto; }
         .cp-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-        .cp-table th { text-align: left; padding: 0.8rem 1rem; color: var(--color-text-muted, #666); font-weight: 600; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--color-border, rgba(255,255,255,0.08)); }
-        .cp-table td { padding: 0.8rem 1rem; border-bottom: 1px solid var(--color-border, rgba(255,255,255,0.06)); }
+        .cp-table th { text-align: left; padding: 0.8rem 1rem; color: var(--color-text-muted, #666); font-weight: 600; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--color-border, rgba(15, 23, 42, 0.08)); }
+        .cp-table td { padding: 0.8rem 1rem; border-bottom: 1px solid var(--color-border, rgba(15, 23, 42, 0.06)); }
         .cp-table tr:last-child td { border-bottom: none; }
         .cp-mono { font-family: var(--font-mono, monospace); }
         .cp-badge { font-size: 0.75rem; font-weight: 700; text-transform: capitalize; }

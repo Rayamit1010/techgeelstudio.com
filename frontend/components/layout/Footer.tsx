@@ -1,14 +1,23 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { HostingerPartnerBadge } from "@/components/common/HostingerPartner";
 
 const services = [
   { href: "/services/seo", label: "SEO Services" },
+  { href: "/services/technical-seo", label: "Technical SEO" },
+  { href: "/services/ecommerce-seo", label: "Ecommerce SEO" },
   { href: "/services/ppc", label: "PPC / Google Ads" },
   { href: "/services/social-media", label: "Social Media Marketing" },
-  { href: "/services/web-design", label: "Web Design & Dev" },
+  { href: "/services/lead-generation", label: "Lead Generation" },
+  { href: "/services/conversion-rate-optimization", label: "Conversion Optimisation" },
+  { href: "/services/marketing-automation", label: "Marketing Automation" },
+  { href: "/services/web-design", label: "Web Design" },
+  { href: "/services/web-development", label: "Web Development" },
+  { href: "/services/wordpress-development", label: "WordPress Development" },
   { href: "/services/content-marketing", label: "Content Marketing" },
   { href: "/services/graphic-design", label: "Graphic Design" },
+  { href: "/services/white-label", label: "White Label for Agencies" },
   { href: "/services/shopify", label: "Shopify Development" },
   { href: "/services/app-development", label: "App Development" },
   { href: "/services/crm", label: "CRM Development" },
@@ -22,11 +31,20 @@ const quickLinks = [
   { href: "/portfolio", label: "Our Portfolio" },
   { href: "/blog", label: "Blog & Insights" },
   { href: "/guides", label: "Guides 📚" },
+  { href: "/research", label: "Research 📊" },
+  { href: "/uk", label: "For UK Businesses 🇬🇧" },
+  { href: "/australia", label: "For Australian Businesses 🇦🇺" },
+  { href: "/uae", label: "For UAE Businesses 🇦🇪" },
   { href: "/pricing", label: "Pricing" },
   { href: "/free-audit", label: "Free Website Audit 🎯" },
   { href: "/free-website-audit", label: "Instant Audit Tool ⚡" },
   { href: "/free-seo-checklist", label: "Free SEO Checklist 📋" },
   { href: "/free-ppc-budget-template", label: "Free PPC Calculator 🧮" },
+  { href: "/free-google-ads-audit", label: "Free Google Ads Audit 📋" },
+  { href: "/free-local-seo-audit", label: "Free Local SEO Audit 📍" },
+  { href: "/tools/website-cost-calculator", label: "Website Cost Calculator 🧱" },
+  { href: "/tools/marketing-roi-calculator", label: "Marketing ROI Calculator 💹" },
+  { href: "/tools", label: "Free Tools & Calculators 🧰" },
   { href: "/resources", label: "Free Resources" },
   { href: "/industries", label: "Industries We Serve" },
   { href: "/careers", label: "Careers" },
@@ -74,7 +92,7 @@ const social = [
   },
 ];
 
-const HIDDEN_ON = ["/dashboard", "/login", "/forgot-password", "/reset-password"];
+const HIDDEN_ON = ["/dashboard", "/portal", "/embed", "/login", "/forgot-password", "/reset-password"];
 
 export default function Footer() {
   const pathname = usePathname();
@@ -87,10 +105,10 @@ export default function Footer() {
           {/* Column 1: Brand */}
           <div className="footer__col footer__col--brand">
             <Link href="/" className="footer__logo">
-              <span className="mono" style={{ color: "#7B2FFF" }}>&lt;</span>
+              <span className="mono" style={{ color: "#4338CA" }}>&lt;</span>
               <span style={{ fontFamily: "var(--font-syne,'Syne',sans-serif)", fontWeight: 800 }}>TechGeek</span>
-              <span className="mono" style={{ color: "#7B2FFF" }}>/&gt;</span>
-              <span style={{ fontFamily: "var(--font-mono,'JetBrains Mono',monospace)", color: "#0AFF9D", fontSize: "0.85rem", marginLeft: 4 }}>Studio</span>
+              <span className="mono" style={{ color: "#4338CA" }}>/&gt;</span>
+              <span style={{ fontFamily: "var(--font-mono,'JetBrains Mono',monospace)", color: "#2563EB", fontSize: "0.85rem", marginLeft: 4 }}>Studio</span>
             </Link>
             <p className="footer__desc">
               AI-assisted SEO, PPC, content, and conversion support for Indian brands that need cleaner pipeline and sharper reporting.
@@ -130,7 +148,7 @@ export default function Footer() {
             <ul className="footer__contact-list">
               <li>
                 <span className="footer__contact-icon">📍</span>
-                <span>Delhi, India (Remote-first)</span>
+                <span>E-23, Harijan Basti, Delhi 110096, India</span>
               </li>
               <li>
                 <span className="footer__contact-icon">✉️</span>
@@ -144,24 +162,31 @@ export default function Footer() {
             <div className="footer__badge" style={{ marginTop: "1.5rem" }}>
               <span className="badge badge-mint">Strategy response within 1 business day</span>
             </div>
+            <div style={{ marginTop: "1.25rem" }}>
+              <HostingerPartnerBadge width={144} />
+            </div>
           </div>
         </div>
 
         <div className="footer__bottom">
           <p className="footer__copy">
-            © {new Date().getFullYear()} TechGeekStudio. All rights reserved.
+            © {new Date().getFullYear()} TechGeekStudio. All rights reserved.<br />
+            <span style={{ opacity: 0.65, fontSize: "0.82em" }}>
+              Registered Office: E-23, Harijan Basti, Delhi 110096, India
+            </span>
           </p>
           <div className="footer__legal">
             <Link href="/privacy-policy" className="footer__link">Privacy Policy</Link>
             <Link href="/terms" className="footer__link">Terms of Service</Link>
+            <Link href="/company-policies" className="footer__link">Company Policies</Link>
           </div>
         </div>
       </div>
 
       <style>{`
         .footer {
-          background: #0D0D1F;
-          border-top: 1px solid rgba(123,47,255,0.2);
+          background: #FFFFFF;
+          border-top: 1px solid rgba(67,56,202,0.2);
           padding: 80px 0 0;
           position: relative;
           overflow: hidden;
@@ -171,20 +196,20 @@ export default function Footer() {
           position: absolute;
           bottom: 0; left: -20%;
           width: 600px; height: 400px;
-          background: radial-gradient(circle, rgba(123,47,255,0.08), transparent 70%);
+          background: radial-gradient(circle, rgba(67,56,202,0.08), transparent 70%);
           pointer-events: none;
         }
         .footer__grid {
           display: grid;
-          grid-template-columns: 1.6fr 1fr 1fr 1fr;
+          grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
           gap: 2.5rem;
           padding-bottom: 3rem;
         }
         @media (max-width: 900px) {
-          .footer__grid { grid-template-columns: 1fr 1fr; }
+          .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
         @media (max-width: 560px) {
-          .footer__grid { grid-template-columns: 1fr; }
+          .footer__grid { grid-template-columns: minmax(0, 1fr); }
         }
         .footer__logo {
           display: flex;
@@ -197,7 +222,7 @@ export default function Footer() {
         .footer__desc {
           font-size: 0.875rem;
           line-height: 1.7;
-          color: #8B8BAE;
+          color: #475569;
           margin-bottom: 1.5rem;
         }
         .footer__social { display: flex; gap: 12px; }
@@ -207,51 +232,54 @@ export default function Footer() {
           justify-content: center;
           width: 36px; height: 36px;
           border-radius: 8px;
-          background: rgba(255,255,255,0.04);
-          border: 1px solid rgba(123,47,255,0.2);
-          color: #8B8BAE;
+          background: rgba(15,23,42,0.03);
+          border: 1px solid rgba(67,56,202,0.2);
+          color: #475569;
           transition: all 0.2s;
           text-decoration: none;
         }
-        .footer__social-link:hover { color: #0AFF9D; border-color: #0AFF9D; background: rgba(10,255,157,0.05); }
+        .footer__social-link:hover { color: #2563EB; border-color: #2563EB; background: rgba(37,99,235,0.05); }
         .footer__heading {
           font-size: 0.75rem;
           font-weight: 700;
           letter-spacing: 0.1em;
           text-transform: uppercase;
-          color: #F0F0FF;
+          color: #0F172A;
           margin-bottom: 1.25rem;
           font-family: 'JetBrains Mono', monospace;
         }
         .footer__links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
         .footer__link {
-          color: #8B8BAE;
+          color: #475569;
           text-decoration: none;
           font-size: 0.875rem;
           transition: color 0.2s;
         }
-        .footer__link:hover { color: #0AFF9D; }
+        .footer__link:hover { color: #2563EB; }
         .footer__contact-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-        .footer__contact-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 0.875rem; color: #8B8BAE; }
+        .footer__contact-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 0.875rem; color: #475569; }
         .footer__contact-icon { flex-shrink: 0; }
         .footer__bottom {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          border-top: 1px solid rgba(123,47,255,0.1);
+          border-top: 1px solid rgba(67,56,202,0.1);
           padding: 1.5rem 0;
           gap: 1rem;
           flex-wrap: wrap;
         }
-        .footer__copy { font-size: 0.8rem; color: #8B8BAE; }
-        .footer__legal { display: flex; gap: 1.5rem; }
+        .footer__copy { font-size: 0.8rem; color: #475569; }
+        .footer__legal { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
+        .footer__col { min-width: 0; }
+        .footer__logo, .footer__social { flex-wrap: wrap; }
+        .footer__contact-list li > :last-child { min-width:0; overflow-wrap:anywhere; }
         @media (max-width: 900px) {
-          .footer__grid { grid-template-columns: 1fr 1fr; }
+          .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
           .footer__col--brand { grid-column: 1 / -1; }
         }
         @media (max-width: 600px) {
           .footer { padding: 3rem 0 0; }
-          .footer__grid { grid-template-columns: 1fr; gap: 2rem; }
+          .footer__grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
           .footer__bottom { flex-direction: column; text-align: center; }
           .footer__legal { justify-content: center; }
         }

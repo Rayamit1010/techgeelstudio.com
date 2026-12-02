@@ -1,20 +1,16 @@
 "use client";
 import React, { useRef, useEffect } from "react";
 import Link from "next/link";
-import { useGSAPWithRef, gsap, ScrollTrigger } from "@/hooks/useGSAP";
-import { SplitText } from "gsap/SplitText";
+import { useGSAPWithRef, gsap, SplitText } from "@/hooks/useGSAP";
 
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger, SplitText);
-}
 
 const services = [
-  { href: "/services/seo",              title: "SEO Services",          desc: "Improve qualified search visibility with technical SEO, content strategy, and authority building.",             color: "#0AFF9D", num: "01" },
-  { href: "/services/ppc",              title: "PPC & Google Ads",      desc: "Data-driven paid campaigns with AI bid optimization for maximum ROAS across Google and Meta.",                  color: "#7B2FFF", num: "02" },
-  { href: "/services/social-media",     title: "Social Media Marketing",desc: "Build audience, drive engagement, and convert followers into customers across all platforms.",                  color: "#FF3CAC", num: "03" },
-  { href: "/services/web-design",       title: "Web Design & Dev",      desc: "High-converting websites and landing pages built for speed, SEO, and beautiful UX.",                           color: "#0AFF9D", num: "04" },
-  { href: "/services/content-marketing",title: "Content Marketing",     desc: "AI-written, human-refined content that ranks, educates, and drives qualified traffic.",                         color: "#7B2FFF", num: "05" },
-  { href: "/services",                  title: "Analytics & Reporting", desc: "Real-time dashboards, weekly reports, and AI-powered insights that actually make sense.",                       color: "#FF3CAC", num: "06" },
+  { href: "/services/seo",              title: "SEO Services",          desc: "Improve qualified search visibility with technical SEO, content strategy, and authority building.",             color: "#2563EB", num: "01" },
+  { href: "/services/ppc",              title: "PPC & Google Ads",      desc: "Data-driven paid campaigns with AI bid optimization for maximum ROAS across Google and Meta.",                  color: "#4338CA", num: "02" },
+  { href: "/services/social-media",     title: "Social Media Marketing",desc: "Build audience, drive engagement, and convert followers into customers across all platforms.",                  color: "#7C3AED", num: "03" },
+  { href: "/services/web-design",       title: "Web Design & Dev",      desc: "High-converting websites and landing pages built for speed, SEO, and beautiful UX.",                           color: "#2563EB", num: "04" },
+  { href: "/services/content-marketing",title: "Content Marketing",     desc: "AI-written, human-refined content that ranks, educates, and drives qualified traffic.",                         color: "#4338CA", num: "05" },
+  { href: "/services",                  title: "Analytics & Reporting", desc: "Real-time dashboards, weekly reports, and AI-powered insights that actually make sense.",                       color: "#7C3AED", num: "06" },
 ];
 
 const icons = [
@@ -39,6 +35,9 @@ function MagneticCard({ children, color }: { children: React.ReactNode; color: s
     if (!wrap || !inner) return;
 
     const handleMove = (e: MouseEvent) => {
+      // GSAP loads on demand; a mousemove can beat the chunk. Skipping a frame
+      // of the magnetic effect is fine — throwing on every early move is not.
+      if (!gsap) return;
       const { left, top, width, height } = wrap.getBoundingClientRect();
       const nx = ((e.clientX - left) / width  - 0.5) * 2;  // -1 to 1
       const ny = ((e.clientY - top)  / height - 0.5) * 2;
@@ -51,6 +50,7 @@ function MagneticCard({ children, color }: { children: React.ReactNode; color: s
     };
 
     const handleLeave = () => {
+      if (!gsap) return;
       gsap.to(inner, {
         x: 0, y: 0, rotateY: 0, rotateX: 0,
         duration: 0.55, ease: "elastic.out(1, 0.5)",
@@ -150,7 +150,7 @@ export default function ServicesGrid() {
         <div className="sg-grid">
           {services.map((s, i) => (
             <MagneticCard key={s.title} color={s.color} index={i}>
-              <Link href={s.href} className="sg-card">
+              <Link href={s.href} className="sg-card sheen lift">
                 {/* Number */}
                 <span className="sg-card-num" style={{ color: s.color }}>{s.num}</span>
 
@@ -203,7 +203,7 @@ export default function ServicesGrid() {
         /* ── Heading ─────────────────────────────────────────────── */
         .sg-heading {
           font-size: clamp(1.9rem, 3.2vw, 2.75rem);
-          font-weight: 900; letter-spacing: -0.03em; line-height: 1.15;
+          font-weight: 700; letter-spacing: -0.03em; line-height: 1.15;
           font-family: var(--font-display);
         }
 
@@ -227,7 +227,7 @@ export default function ServicesGrid() {
           display: flex; flex-direction: column; gap: 0.875rem;
           padding: 1.875rem 1.875rem 1.625rem;
           background: var(--color-bg-card);
-          border: 1px solid rgba(255,255,255,0.07);
+          border: 1px solid rgba(15, 23, 42, 0.07);
           border-radius: 20px;
           text-decoration: none; overflow: hidden;
           transform-style: preserve-3d;
@@ -276,7 +276,7 @@ export default function ServicesGrid() {
           transform-style: preserve-3d;
         }
         .sg-arrow {
-          color: rgba(255,255,255,0.3);
+          color: rgba(15, 23, 42, 0.4);
           opacity: 0;
           transition: opacity 0.25s ease, transform 0.25s ease;
           flex-shrink: 0;
@@ -304,8 +304,8 @@ export default function ServicesGrid() {
         .sg-all-link {
           display: inline-flex; align-items: center; gap: 8px;
           padding: 0.75rem 1.75rem;
-          background: rgba(255,255,255,0.05);
-          border: 1px solid rgba(255,255,255,0.12);
+          background: rgba(15, 23, 42, 0.05);
+          border: 1px solid rgba(15, 23, 42, 0.12);
           border-radius: 100px;
           color: var(--color-text-secondary);
           font-size: 0.875rem; font-weight: 600;
@@ -314,9 +314,9 @@ export default function ServicesGrid() {
           font-family: var(--font-display);
         }
         .sg-all-link:hover {
-          background: rgba(255,255,255,0.08);
-          border-color: rgba(10,255,157,0.3);
-          color: #0AFF9D;
+          background: rgba(15, 23, 42, 0.08);
+          border-color: rgba(37,99,235,0.3);
+          color: #2563EB;
           gap: 12px;
         }
 

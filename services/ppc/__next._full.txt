@@ -1,0 +1,347 @@
+1:"$Sreact.fragment"
+3:"/_next/static/chunks/27e2u1-8g6zqk.js"
+4:"/_next/static/chunks/2b_pyui685_v_.js"
+5:"/_next/static/chunks/1cd5iye1yir9o.js"
+6:I[83642,["$3","$4","$5"],"AuthProvider"]
+13:I[68027,["$3","$4","$5"],"default",1]
+:HL["/_next/static/chunks/30sz5mu6j0eq_.css","style"]
+:HL["/_next/static/media/Inter-s.p.0gsaq8ukbf34m.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/JetBrainsMono-s.p.2rmhnsrc80fag.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSans-s.p.1nsast9qgxif8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSansItalic-s.p.3ay2isny9j-bi.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/Syne-s.p.0q5yk5_7q8isg.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2:Ta03,{"@context":"https://schema.org","@graph":[{"@type":["Organization","LocalBusiness","ProfessionalService"],"@id":"https://techgeekstudio.com/#organization","name":"TechGeekStudio","url":"https://techgeekstudio.com","logo":{"@type":"ImageObject","url":"https://techgeekstudio.com/favicon-192x192.png","width":192,"height":192},"image":"https://techgeekstudio.com/og/home.png","description":"Delhi-based digital marketing agency specialising in SEO, Google Ads, social media, conversion-focused websites and AI automation for businesses in India, the US, the UK, the Middle East and Australia.","telephone":"+919354223369","email":"hello@techgeekstudio.com","address":{"@type":"PostalAddress","streetAddress":"E-23, Harijan Basti","addressLocality":"Delhi","addressRegion":"Delhi","postalCode":"110096","addressCountry":"IN"},"geo":{"@type":"GeoCoordinates","latitude":28.6063,"longitude":77.3152},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"19:00"}],"priceRange":"₹₹","currenciesAccepted":"INR","paymentAccepted":"Cash, Credit Card, UPI, Bank Transfer","areaServed":["India","United States","United Kingdom","United Arab Emirates","Saudi Arabia","Australia"],"knowsAbout":["Search engine optimization","Local SEO","Google Ads","Pay-per-click advertising","Social media marketing","Content marketing","Email marketing","WhatsApp marketing","Conversion rate optimization","Lead generation","Web design","Shopify development","AI automation","AI agents","CRM development","Mobile app development"],"serviceType":["SEO Services","PPC Advertising","Social Media Marketing","Web Design","AI Automation","Content Marketing","Graphic Design","Mobile App Development","CRM Development"],"founder":{"@type":"Person","name":"Amit Ray","jobTitle":"Founder & CEO"},"sameAs":["https://www.linkedin.com/company/techgeekstudio","https://www.instagram.com/techgeekstudio","https://twitter.com/techgeekstudio","https://www.facebook.com/profile.php?id=61591901880669","https://in.pinterest.com/techgeekstudio/"]},{"@type":"WebSite","@id":"https://techgeekstudio.com/#website","url":"https://techgeekstudio.com","name":"TechGeekStudio","description":"India's AI-Powered Digital Marketing Agency","publisher":{"@id":"https://techgeekstudio.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://techgeekstudio.com/blog?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}d:X
+10:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$L11","p":false,"v":null}}]]
+e:[["children",{"s":"ppc","h":512,"d":{"r":"$Lf","p":false,"v":"$d"},"c":"$Q10"}]]
+b:[["children",{"s":"services","h":512,"d":{"r":"$Lc","p":false,"v":"$d"},"c":"$Qe"}]]
+0:{"P":null,"c":["","services","ppc",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/27e2u1-8g6zqk.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/2b_pyui685_v_.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/1cd5iye1yir9o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"kIn5da_variable p5xfBG_variable _6jmlyq_variable SUfubq_variable","children":[["$","head",null,{"children":[["$","meta",null,{"name":"theme-color","content":"#F8F9FA"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"children":[["$","a",null,{"href":"#main-content","className":"skip-nav","children":"Skip to main content"}],["$","$L6",null,{"children":"$L7"}],"$L8","$L9","$La"]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":"$L12","p":false,"v":null}},"m":"$undefined","G":["$13",["$L14"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"mifCgTJLuS64tUfUnybv5"}
+15:I[65898,["$3","$4","$5"],"default"]
+16:I[57201,["$3","$4","$5"],"default"]
+17:I[14434,["$3","$4","$5"],"default"]
+18:I[7988,["$3","$4","$5"],"default"]
+19:I[39756,["$3","$4","$5"],"default"]
+1a:"/_next/static/chunks/06wsb2315vvly.js"
+1b:I[98168,["$3","$4","$5","$1a"],"default"]
+1c:I[37457,["$3","$4","$5"],"default"]
+28:I[79520,["$3","$4","$5"],""]
+29:"/_next/static/chunks/1mjz6_o_2xzg2.js"
+2a:"/_next/static/chunks/1wlse_8fzxjph.js"
+2b:"/_next/static/chunks/09rnzkug_ldo2.js"
+2c:I[28046,["$3","$4","$5","$29","$2a","$2b"],"default"]
+33:"ViewportBoundary"
+34:I[97367,["$3","$4","$5"],"$33"]
+36:"MetadataBoundary"
+37:I[97367,["$3","$4","$5"],"$36"]
+38:"$Sreact.suspense"
+1d:T2126,
+        @keyframes floatUp {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-18px); }
+        }
+        @keyframes glowPulse {
+          0%, 100% { text-shadow: 0 0 20px #2563EB, 0 0 40px #2563EB, 0 0 80px #2563EB33; }
+          50% { text-shadow: 0 0 40px #4338CA, 0 0 80px #4338CA, 0 0 120px #4338CA55; }
+        }
+        @keyframes scanLine {
+          0% { top: -2px; }
+          100% { top: 100%; }
+        }
+        @keyframes fadeInUp {
+          from { opacity: 0; transform: translateY(30px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes borderGlow {
+          0%, 100% { border-color: #2563EB44; box-shadow: 0 0 12px #2563EB22; }
+          50% { border-color: #4338CA66; box-shadow: 0 0 20px #4338CA33; }
+        }
+        @keyframes spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+        @keyframes counterSpin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(-360deg); }
+        }
+        @keyframes particleFloat {
+          0% { opacity: 0; transform: translateY(0) scale(0); }
+          20% { opacity: 1; transform: translateY(-20px) scale(1); }
+          80% { opacity: 1; }
+          100% { opacity: 0; transform: translateY(-80px) scale(0.5); }
+        }
+
+        .not-found-wrap {
+          min-height: 100vh;
+          background: #F8F9FA;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding: 2rem 1.5rem;
+          position: relative;
+          overflow: hidden;
+          font-family: system-ui, -apple-system, sans-serif;
+        }
+        .not-found-wrap::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background:
+            radial-gradient(ellipse 60% 40% at 30% 20%, #4338CA18 0%, transparent 60%),
+            radial-gradient(ellipse 50% 35% at 75% 75%, #7C3AED14 0%, transparent 55%),
+            radial-gradient(ellipse 40% 30% at 60% 10%, #2563EB10 0%, transparent 50%);
+          pointer-events: none;
+        }
+        .grid-bg {
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(#2563EB08 1px, transparent 1px),
+            linear-gradient(90deg, #2563EB08 1px, transparent 1px);
+          background-size: 60px 60px;
+          pointer-events: none;
+        }
+        .four-o-four {
+          font-size: clamp(7rem, 22vw, 16rem);
+          font-weight: 700;
+          line-height: 1;
+          letter-spacing: -0.04em;
+          color: transparent;
+          -webkit-text-stroke: 2px #2563EB;
+          animation: floatUp 4s ease-in-out infinite, glowPulse 3s ease-in-out infinite;
+          position: relative;
+          user-select: none;
+        }
+        .four-o-four::after {
+          content: '404';
+          position: absolute;
+          inset: 0;
+          color: #2563EB;
+          opacity: 0.05;
+          filter: blur(12px);
+          transform: scale(1.02);
+        }
+        .scanner-box {
+          position: relative;
+          display: inline-block;
+          overflow: hidden;
+        }
+        .scan-line {
+          position: absolute;
+          left: 0;
+          right: 0;
+          height: 2px;
+          background: linear-gradient(90deg, transparent, #2563EB, transparent);
+          animation: scanLine 2.5s linear infinite;
+          pointer-events: none;
+        }
+        .orbit-ring {
+          position: absolute;
+          border-radius: 50%;
+          border: 1px solid #4338CA33;
+          pointer-events: none;
+        }
+        .orbit-ring-1 {
+          width: 400px; height: 400px;
+          top: 50%; left: 50%;
+          margin-top: -200px; margin-left: -200px;
+          animation: spin 20s linear infinite;
+        }
+        .orbit-ring-2 {
+          width: 600px; height: 600px;
+          top: 50%; left: 50%;
+          margin-top: -300px; margin-left: -300px;
+          border-color: #7C3AED18;
+          animation: counterSpin 30s linear infinite;
+        }
+        .orbit-dot {
+          position: absolute;
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          top: -3px;
+          left: 50%;
+          margin-left: -3px;
+          box-shadow: 0 0 8px #2563EB;
+        }
+        .content-block {
+          text-align: center;
+          z-index: 10;
+          animation: fadeInUp 0.7s ease-out both;
+        }
+        .badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: #2563EB15;
+          border: 1px solid #2563EB40;
+          border-radius: 50px;
+          padding: 6px 16px;
+          font-size: 0.78rem;
+          color: #2563EB;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          margin-bottom: 1.5rem;
+        }
+        .badge-dot {
+          width: 6px; height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          display: inline-block;
+          box-shadow: 0 0 6px #2563EB;
+        }
+        .headline {
+          font-size: clamp(1.5rem, 4vw, 2.25rem);
+          font-weight: 700;
+          color: #fff;
+          margin: 1rem 0 0.75rem;
+          line-height: 1.2;
+          animation: fadeInUp 0.7s ease-out 0.1s both;
+        }
+        .sub {
+          color: #6b7280;
+          font-size: 1rem;
+          max-width: 480px;
+          margin: 0 auto 2.5rem;
+          line-height: 1.6;
+          animation: fadeInUp 0.7s ease-out 0.2s both;
+        }
+        .cta-row {
+          display: flex;
+          gap: 1rem;
+          justify-content: center;
+          flex-wrap: wrap;
+          margin-bottom: 3rem;
+          animation: fadeInUp 0.7s ease-out 0.3s both;
+        }
+        .btn-primary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: linear-gradient(135deg, #2563EB, #00cc7a);
+          color: #F8F9FA;
+          font-weight: 700;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          text-decoration: none;
+          transition: transform 0.2s, box-shadow 0.2s;
+          box-shadow: 0 4px 20px #2563EB44;
+        }
+        .btn-primary:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 30px #2563EB66;
+        }
+        .btn-secondary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: transparent;
+          color: #e5e7eb;
+          font-weight: 600;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          border: 1px solid #374151;
+          text-decoration: none;
+          transition: border-color 0.2s, color 0.2s, transform 0.2s;
+        }
+        .btn-secondary:hover {
+          border-color: #4338CA88;
+          color: #c084fc;
+          transform: translateY(-2px);
+        }
+        .quick-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 0.75rem;
+          max-width: 560px;
+          width: 100%;
+          margin: 0 auto;
+          animation: fadeInUp 0.7s ease-out 0.4s both;
+        }
+        @media (max-width: 480px) {
+          .quick-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        .quick-card {
+          background: #F1F5F9;
+          border: 1px solid #1f2937;
+          border-radius: 12px;
+          padding: 14px 12px;
+          text-decoration: none;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 4px;
+          transition: border-color 0.25s, transform 0.2s, background 0.25s;
+          text-align: center;
+        }
+        .quick-card:hover {
+          border-color: #2563EB55;
+          background: #2563EB08;
+          transform: translateY(-3px);
+          animation: borderGlow 2s ease-in-out infinite;
+        }
+        .quick-icon {
+          font-size: 1.4rem;
+          line-height: 1;
+          margin-bottom: 2px;
+        }
+        .quick-label {
+          font-size: 0.85rem;
+          font-weight: 600;
+          color: #e5e7eb;
+        }
+        .quick-desc {
+          font-size: 0.7rem;
+          color: #4b5563;
+        }
+        .error-code {
+          margin-top: 3rem;
+          font-family: monospace;
+          font-size: 0.72rem;
+          color: #1f2937;
+          animation: fadeInUp 0.7s ease-out 0.5s both;
+        }
+      7:["$","$L15",null,{"children":[["$","$L16",null,{}],["$","$L17",null,{}],["$","$L18",null,{}],["$","main",null,{"id":"main-content","children":["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1b",null,{"children":["$","$L1c",null,{}]}],"templateStyles":[],"templateScripts":[["$","script","script-0",{"src":"/_next/static/chunks/06wsb2315vvly.js","async":true,"nonce":"$undefined"}]],"notFound":[[["$","style",null,{"children":"$1d"}],"$L1e"],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],"$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27"]}]
+8:["$","$L28",null,{"id":"ga4-gtm","strategy":"lazyOnload","src":"https://www.googletagmanager.com/gtag/js?id=G-2EWTKRB03K"}]
+9:["$","$L28",null,{"id":"ga4-config","strategy":"afterInteractive","children":"\n          window.dataLayer = window.dataLayer || [];\n          function gtag(){dataLayer.push(arguments);}\n          gtag('js', new Date());\n          gtag('config', 'G-2EWTKRB03K', { page_path: window.location.pathname });\n        "}]
+a:["","","","",["$","$L28",null,{"id":"ms-clarity","strategy":"lazyOnload","children":"\n          (function(c,l,a,r,i,t,y){\n            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};\n            t=l.createElement(r);t.async=1;t.src=\"https://www.clarity.ms/tag/\"+i;\n            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);\n          })(window, document, \"clarity\", \"script\", \"xm6bumnalq\");\n        "}]]
+c:["$","$1","c",{"children":[null,["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1c",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+f:["$","$1","c",{"children":[null,["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1c",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+11:["$","$1","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"name\":\"PPC & Google Ads Management India\",\"description\":\"PPC management for Google Ads, Meta Ads & more. Improve tracking, reduce wasted spend, test creatives, and scale what works.\",\"url\":\"https://techgeekstudio.com/services/ppc\",\"provider\":{\"@type\":\"Organization\",\"@id\":\"https://techgeekstudio.com/#organization\",\"name\":\"TechGeekStudio\"},\"areaServed\":{\"@type\":\"Country\",\"name\":\"India\"},\"offers\":{\"@type\":\"Offer\",\"price\":\"25000\",\"priceCurrency\":\"INR\",\"availability\":\"https://schema.org/InStock\"}}"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://techgeekstudio.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Services\",\"item\":\"https://techgeekstudio.com/services\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"PPC & Google Ads\",\"item\":\"https://techgeekstudio.com/services/ppc\"}]}"}}],["$","$L2c",null,{"hideSchemas":true,"color":"#4338CA","badge":"PPC & Paid Ads","title":"Every Ad Rupee,","titleHighlight":"Engineered for ROI.","subtitle":"Stop burning budget on underperforming campaigns. Our paid media system improves tracking, finds wasted spend, tests creative, and scales what works.","heroStats":[{"value":"Audit","label":"Tracking Baseline"},{"value":"Waste","label":"Budget Cleanup"},{"value":"Testing","label":"Creative Rhythm"}],"services":[{"title":"Google Search Ads","desc":"Intent-driven search campaigns with AI-optimized bid strategies, negative keyword sculpting, and ad copy testing."},{"title":"Google Shopping","desc":"Product feed optimization, Smart Shopping campaigns, and Performance Max setup for e-commerce brands."},{"title":"Meta (Facebook/Instagram) Ads","desc":"Audience strategy, creative testing frameworks, and pixel optimization for awareness through retargeting."},{"title":"YouTube Advertising","desc":"Video ad strategy, targeting, and optimization for brand awareness and direct response campaigns."},{"title":"Display & Remarketing","desc":"Strategic retargeting across Google Display Network to recapture lost visitors and push them to convert."},{"title":"Landing Page Optimization","desc":"Conversion rate optimization for your ad landing pages — because getting clicks is only half the battle."},{"title":"Competitor Ad Intelligence","desc":"We monitor competitor ads, keywords, and landing pages to find gaps you can exploit for lower CPA."},{"title":"Bi-weekly Reporting","desc":"Detailed reports showing spend, conversions, CPA, ROAS where applicable, and actionable insights every two weeks."}],"process":[{"step":"01","title":"Account Audit","desc":"Deep analysis of current campaigns, wasted spend, quality scores, and audience gaps."},{"step":"02","title":"Strategy Build","desc":"New campaign architecture, keyword themes, audience segments, and bid strategy selection."},{"step":"03","title":"Launch & Test","desc":"Systematic A/B testing of ad copy, landing pages, and audience targeting."},{"step":"04","title":"Optimize & Scale","desc":"AI-driven optimization. Scale winning ad sets, pause losers, reallocate budget dynamically."},{"step":"05","title":"Report & Expand","desc":"Bi-weekly performance reviews with new opportunities identified each cycle."}],"faq":[],"slug":"ppc","longForm":[{"heading":"What Separates Profitable PPC From Wasted Budget","body":["Paid advertising is the fastest way to generate leads and sales — and the fastest way to burn money if it is run badly. The difference between profitable PPC and wasted budget is rarely the platform or the bid; it is the system around the ads. Profitable accounts are built on clean conversion tracking, tight account structure, disciplined search-term management, and relentless creative testing. Without those, even a generous budget quietly leaks into irrelevant clicks.","Our PPC management starts by auditing exactly where your money is going today. We find the wasted spend — broad keywords with no intent, missing negative keywords, untracked conversions, and underperforming ad groups — before we touch the budget. Cutting waste is usually the single biggest lever we pull in the first month, and it costs nothing extra: the same spend simply works harder.","From there, every rupee is measured against the outcome that matters to your business, whether that is return on ad spend for an e-commerce store or cost per qualified lead for a service business. We do not optimize for clicks or impressions — we optimize for revenue and pipeline."]},{"heading":"Account Structure and Conversion Tracking Come First","body":["Most underperforming accounts share two root problems: messy structure and broken tracking. If campaigns are disorganized, the algorithm cannot learn efficiently and your budget spreads thin across the wrong searches. If conversion tracking is incomplete or double-counting, every optimization decision after that is based on bad data.","We rebuild the account around clear, intent-themed campaigns and ad groups, then implement comprehensive conversion tracking through Google Tag Manager — form submissions, calls, WhatsApp clicks, purchases, and meaningful micro-conversions. Accurate tracking is the foundation that lets smart bidding actually work, because the algorithm can only optimize toward conversions it can see.","With structure and tracking right, the account becomes a system that compounds: clean data feeds better bidding, better bidding finds more of the right customers, and a tighter structure keeps spend focused on the searches that convert."]},{"heading":"Google Search, Shopping, and Performance Max","body":["Google is where intent lives — people actively searching for what you sell. We build search campaigns around high-intent keywords with careful negative-keyword sculpting so you stop paying for searches that will never convert. Ad copy is tested continuously, and landing pages are aligned to the promise of the ad to protect Quality Score and conversion rate.","For e-commerce, Google Shopping and Performance Max turn your product feed into a powerful sales channel. We optimize the feed itself — titles, attributes, and imagery — because feed quality drives Shopping performance more than bids do. We then use Performance Max strategically, with the right asset groups and audience signals, rather than handing Google a blank cheque and hoping for the best."]},{"heading":"Meta, YouTube, and the Full Funnel","body":["Search captures existing demand; Meta and YouTube create it. We use Meta Ads (Facebook and Instagram) to reach the right audiences with scroll-stopping creative, then build retargeting funnels that re-engage people who visited your site or interacted with your brand but did not convert. Warm audiences convert several times more efficiently than cold traffic, so a well-built retargeting layer is often the highest-ROAS part of an account.","YouTube extends reach for brand awareness and direct response, and across every platform we coordinate the funnel so awareness, consideration, and conversion campaigns reinforce each other instead of competing for the same budget."]},{"heading":"Creative Testing Is the Real Growth Lever","body":["Once tracking and structure are solid, creative becomes the biggest driver of performance — especially on Meta, where the algorithm is excellent at distribution but can only work with the creative you give it. We run systematic A/B tests on hooks, angles, formats, and calls to action, retire losers quickly, and scale winners. This is a rhythm, not a one-time setup: the best-performing ad today will fatigue, and a disciplined testing pipeline is what keeps results climbing.","We treat ad copy and creative as a core deliverable, not an afterthought, producing and iterating on the assets that move click-through and conversion rates rather than just managing bids on stale ads."]},{"heading":"Bidding, Budgets, and Scaling Profitably","body":["Smart bidding strategies — Target CPA, Target ROAS, and Maximize Conversions — are powerful when they are fed clean data and the right signals. We choose the strategy that fits each campaign's goal and maturity, layer in audience signals, and adjust as the account accumulates conversion data. Scaling is done deliberately: we increase budget on proven winners while protecting efficiency, rather than doubling spend overnight and resetting the learning phase.","We also advise honestly on budget. Starting too small starves the algorithm of the data it needs to optimize, while spreading budget across too many campaigns dilutes results. On a free account review we will recommend a realistic budget for your goals and margins before you commit a rupee."]},{"heading":"Reporting You Can Actually Act On","body":["You get a live dashboard showing spend, clicks, conversions, cost per acquisition, and ROAS where applicable, plus a clear bi-weekly report that explains what changed, what we learned, and what we are doing next. We focus on the metrics tied to your business outcome — qualified leads, sales, and return on ad spend — not vanity numbers like impressions.","PPC is never finished; it is a continuous cycle of testing, learning, and reallocating budget toward what works. Our job is to make that cycle disciplined and transparent, so your paid media becomes a predictable, scalable engine for growth rather than a monthly gamble."]},{"heading":"Remarketing That Turns Lost Visitors Into Customers","body":["Most people do not convert on their first visit — they get distracted, comparison-shop, or simply are not ready to buy. Remarketing keeps your brand in front of those warm prospects across Google Display, YouTube, and Meta, and it is consistently one of the most cost-effective parts of a paid account because you are re-engaging people who already know you. We segment audiences by how they interacted — cart abandoners, pricing-page visitors, past customers — and tailor the message and offer to each, so the ad feels relevant rather than repetitive.","Layered correctly on top of search and prospecting campaigns, remarketing lifts the efficiency of the entire account: it recovers revenue that would otherwise be lost, shortens the path from first click to conversion, and squeezes more return from the traffic your other campaigns already paid to generate."]}],"proofItems":[{"company":"Opulent Echoes","service":"E-commerce funnel alignment","href":"https://opulentechoes.com","summary":"A storefront structure that supports cleaner paid-traffic routing into collections and products.","outcome":"Better landing-page intent match for prospecting, retargeting, and promotional campaigns."},{"company":"Monk & Mei","service":"Campaign-ready luxury commerce","href":"https://monkandmei.com","summary":"A luxury ethnic wear store with the product presentation and trust signals required to convert high-value paid traffic.","outcome":"Premium brand positioning and a clean purchase flow built to convert fashion ad clicks at high AOV."},{"company":"Detailing Bull","service":"Service lead capture flow","href":"https://detailingbull.com","summary":"A local-service layout designed to support high-intent campaign traffic and enquiry capture.","outcome":"Better ad-to-page continuity for automotive service offers and location-based campaign messaging."}],"featuredReads":[{"title":"Google Ads Agency Mumbai Under 15000","href":"/blog/google-ads-agency-mumbai-under-15000-guide","category":"PPC","summary":"A practical look at what smaller paid-media budgets need to focus on first."},{"title":"PPC Agency for SaaS Startups Bangalore","href":"/blog/ppc-agency-for-saas-startups-bangalore-guide","category":"PPC","summary":"How SaaS funnels, demo intent, and city-level competition change paid acquisition."},{"title":"AI Marketing Automation for Real Estate India","href":"/blog/ai-marketing-automation-for-real-estate-india-guide","category":"AI & Automation","summary":"How automation can tighten lead follow-up and nurture after the initial paid click."}]}],"$L2d","$L2e"],["$L2f","$L30","$L31"],"$L32"]}]
+12:["$","$1","h",{"children":[null,["$","$L34",null,{"children":"$L35"}],["$","$L37",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$38",null,{"name":"Next.Metadata","children":"$L39"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+14:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+3a:I[22016,["$3","$4","$5"],""]
+3b:I[95051,["$3","$4","$5"],"default"]
+3c:I[87392,["$3","$4","$5"],"default"]
+3d:I[2247,["$3","$4","$5"],"default"]
+3e:I[32754,["$3","$4","$5"],"default"]
+3f:I[64925,["$3","$4","$5"],"default"]
+40:I[53202,["$3","$4","$5"],"default"]
+41:I[89283,["$3","$4","$5"],"default"]
+42:I[4345,["$3","$4","$5"],"default"]
+43:I[46420,["$3","$4","$5"],"default"]
+44:I[29748,["$3","$4","$5","$29","$2a","$2b"],"default"]
+45:I[97367,["$3","$4","$5"],"OutletBoundary"]
+d:C
+1e:["$","div",null,{"className":"not-found-wrap","children":[["$","div",null,{"className":"grid-bg"}],["$","div",null,{"className":"orbit-ring orbit-ring-1","children":["$","div",null,{"className":"orbit-dot"}]}],["$","div",null,{"className":"orbit-ring orbit-ring-2"}],["$","div",null,{"className":"content-block","children":[["$","div",null,{"className":"badge","children":[["$","span",null,{"className":"badge-dot"}],"Error 404"]}],["$","div",null,{"className":"scanner-box","children":[["$","div",null,{"className":"scan-line"}],["$","div",null,{"className":"four-o-four","aria-hidden":"true","children":"404"}]]}],["$","h1",null,{"className":"headline","children":["Lost in the"," ",["$","span",null,{"style":{"color":"#2563EB"},"children":"Digital Space?"}]]}],["$","p",null,{"className":"sub","children":"The page you're looking for doesn't exist or may have been moved. Let us guide you back to something useful."}],["$","div",null,{"className":"cta-row","children":[["$","$L3a",null,{"href":"/","className":"btn-primary","children":"⌂ Go Home"}],["$","$L3a",null,{"href":"/contact/","className":"btn-secondary","children":"✉ Contact Us"}]]}],["$","nav",null,{"aria-label":"Quick navigation","children":["$","div",null,{"className":"quick-grid","children":[["$","$L3a","/",{"href":"/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⌂"}],["$","span",null,{"className":"quick-label","children":"Home"}],["$","span",null,{"className":"quick-desc","children":"Back to start"}]]}],["$","$L3a","/services/",{"href":"/services/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⚡"}],["$","span",null,{"className":"quick-label","children":"Services"}],["$","span",null,{"className":"quick-desc","children":"What we do"}]]}],["$","$L3a","/blog/",{"href":"/blog/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✍"}],["$","span",null,{"className":"quick-label","children":"Blog"}],["$","span",null,{"className":"quick-desc","children":"Expert insights"}]]}],["$","$L3a","/portfolio/",{"href":"/portfolio/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◈"}],["$","span",null,{"className":"quick-label","children":"Portfolio"}],["$","span",null,{"className":"quick-desc","children":"Our work"}]]}],["$","$L3a","/about/",{"href":"/about/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◎"}],["$","span",null,{"className":"quick-label","children":"About"}],["$","span",null,{"className":"quick-desc","children":"Our story"}]]}],["$","$L3a","/contact/",{"href":"/contact/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✉"}],["$","span",null,{"className":"quick-label","children":"Contact"}],["$","span",null,{"className":"quick-desc","children":"Get in touch"}]]}]]}]}],["$","p",null,{"className":"error-code","children":"TechGeekStudio · HTTP 404 · Page not found"}]]}]]}]
+47:I[27201,["$3","$4","$5"],"IconMark"]
+1f:["$","$L3b",null,{}]
+20:["$","$L3c",null,{}]
+21:["$","$L3d",null,{}]
+22:["$","$L3e",null,{}]
+23:["$","$L3f",null,{}]
+24:["$","$L40",null,{}]
+25:["$","$L41",null,{}]
+26:["$","$L42",null,{}]
+27:["$","$L43",null,{}]
+2d:["$","section",null,{"style":{"background":"var(--color-bg-card)","padding":"clamp(40px,6vw,64px) 0","borderTop":"1px solid var(--color-border)"},"children":["$","div",null,{"className":"container","style":{"textAlign":"center","maxWidth":640},"children":[["$","span",null,{"className":"section-label","children":"Free Tool"}],["$","h2",null,{"style":{"fontSize":"clamp(1.4rem,3vw,2rem)","fontWeight":800,"margin":"0.75rem 0"},"children":"Plan your ad budget with our free PPC calculator"}],["$","p",null,{"style":{"color":"var(--color-text-secondary)","margin":"0 auto 1.5rem","maxWidth":520,"lineHeight":1.7},"children":"See your recommended channel split, estimated leads, and cost per lead in seconds — then download the plan. Free and instant."}],["$","div",null,{"style":{"display":"flex","gap":"1rem","justifyContent":"center","flexWrap":"wrap"},"children":[["$","a",null,{"href":"/free-ppc-budget-template","className":"btn btn-primary","children":"Open the PPC Calculator →"}],["$","a",null,{"href":"/free-google-ads-audit/","className":"btn btn-outline","children":"Audit My Google Ads"}]]}]]}]}]
+2e:["$","$L44",null,{"pageSlug":"services/ppc","title":"PPC & Google Ads FAQs","subtitle":"Everything you need to know about our PPC management, ROAS expectations, and ad platforms."}]
+2f:["$","script","script-0",{"src":"/_next/static/chunks/1mjz6_o_2xzg2.js","async":true,"nonce":"$undefined"}]
+30:["$","script","script-1",{"src":"/_next/static/chunks/1wlse_8fzxjph.js","async":true,"nonce":"$undefined"}]
+31:["$","script","script-2",{"src":"/_next/static/chunks/09rnzkug_ldo2.js","async":true,"nonce":"$undefined"}]
+32:["$","$L45",null,{"children":["$","$38",null,{"name":"Next.MetadataOutlet","children":"$@46"}]}]
+35:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+39:[["$","title","0",{"children":"PPC & Google Ads Management India | ROI-First | TechGeekStudio"}],["$","meta","1",{"name":"description","content":"Google Search, Shopping, Meta & YouTube Ads managed for maximum ROAS. Every rupee tracked. Bi-weekly reports included. Start with an account audit."}],["$","meta","2",{"name":"author","content":"TechGeekStudio"}],["$","meta","3",{"name":"creator","content":"TechGeekStudio"}],["$","meta","4",{"name":"robots","content":"index, follow"}],["$","meta","5",{"name":"googlebot","content":"index, follow"}],["$","link","6",{"rel":"canonical","href":"https://techgeekstudio.com/services/ppc/"}],["$","meta","7",{"property":"og:title","content":"PPC & Google Ads Management India | ROI-First | TechGeekStudio"}],["$","meta","8",{"property":"og:description","content":"Google Search, Shopping, Meta & YouTube Ads managed for maximum ROAS. Every rupee tracked. Bi-weekly reports included."}],["$","meta","9",{"property":"og:url","content":"https://techgeekstudio.com/services/ppc/"}],["$","meta","10",{"property":"og:image","content":"https://techgeekstudio.com/og/ppc.png"}],["$","meta","11",{"property":"og:image:width","content":"1200"}],["$","meta","12",{"property":"og:image:height","content":"630"}],["$","meta","13",{"property":"og:image:alt","content":"TechGeekStudio PPC Services"}],["$","meta","14",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","15",{"name":"twitter:title","content":"PPC & Google Ads Management | TechGeekStudio"}],["$","meta","16",{"name":"twitter:description","content":"Google Ads & Meta Ads management focused on tracking cleanup and wasted spend reduction."}],["$","meta","17",{"name":"twitter:image","content":"https://techgeekstudio.com/og/ppc.png"}],["$","link","18",{"rel":"icon","href":"/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","link","19",{"rel":"icon","href":"/favicon.svg","type":"image/svg+xml"}],["$","link","20",{"rel":"icon","href":"/favicon-32x32.png","type":"image/png","sizes":"32x32"}],["$","link","21",{"rel":"icon","href":"/favicon-16x16.png","type":"image/png","sizes":"16x16"}],["$","link","22",{"rel":"icon","href":"/favicon.ico","type":"image/x-icon"}],["$","link","23",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png","sizes":"180x180"}],["$","link","24",{"rel":"icon","href":"/favicon-192x192.png","sizes":"192x192"}],["$","$L47","25",{}]]
+46:null

@@ -12,6 +12,8 @@ const QUICK_ACTIONS = [
   { id: "agents",     icon: "⚙️",  label: "AI Agents",           sub: "Autonomous background agents",     href: "/dashboard/agents",      kw: "agents automation background" },
   { id: "invoices",   icon: "💰",  label: "Invoices",            sub: "Billing & payments",               href: "/dashboard/invoices",    kw: "invoice billing payment" },
   { id: "email",      icon: "📧",  label: "Email Campaigns",     sub: "Campaign management",              href: "/dashboard/email",       kw: "email campaigns newsletter" },
+  { id: "mailbox",    icon: "✉️",  label: "Unified Mailbox",      sub: "Inbox, send and folders",           href: "/dashboard/mailbox",     kw: "mail inbox email account folders" },
+  { id: "mail-rules", icon: "⚙️",  label: "Mailbox Rules",         sub: "Automate safe mailbox triage",      href: "/dashboard/mailbox/rules", kw: "mail rules automation triage" },
   { id: "chatbot",    icon: "💬",  label: "Chatbot Inbox",       sub: "Conversation transcripts",         href: "/dashboard/chatbot",     kw: "chatbot chat inbox conversations" },
   { id: "social",     icon: "📱",  label: "Social Media AI",     sub: "7-platform content generator",    href: "/dashboard/social",      kw: "social instagram facebook twitter linkedin" },
   { id: "seo",        icon: "🔍",  label: "SEO Autopilot",       sub: "Keyword tracking & gap analysis",  href: "/dashboard/seo",         kw: "seo search optimisation keywords" },
@@ -272,9 +274,9 @@ export function CommandPalette({
         .cmd-panel {
           width: 100%; max-width: 580px;
           background: var(--color-bg-card);
-          border: 1px solid rgba(10, 255, 157, 0.25);
+          border: 1px solid rgba(37, 99, 235, 0.25);
           border-radius: 16px;
-          box-shadow: 0 32px 96px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.04) inset;
+          box-shadow: 0 32px 96px rgba(0,0,0,0.7), 0 0 0 1px rgba(15,23,42,0.03) inset;
           display: flex; flex-direction: column;
           max-height: min(520px, calc(100vh - 8rem));
           animation: cmdIn 0.15s cubic-bezier(0.16, 1, 0.3, 1);
@@ -324,7 +326,7 @@ export function CommandPalette({
           transition: background 0.08s; position: relative;
           border-left: 2px solid transparent;
         }
-        .cmd-item:hover, .cmd-item.sel { background: rgba(10,255,157,0.06); }
+        .cmd-item:hover, .cmd-item.sel { background: rgba(37,99,235,0.06); }
         .cmd-item.sel { border-left-color: var(--color-mint); padding-left: calc(1rem - 2px); }
         .cmd-item-icon { font-size: 0.9rem; width: 22px; text-align: center; flex-shrink: 0; line-height: 1; }
         .cmd-item-label { font-size: 0.85rem; font-weight: 500; color: var(--color-text-primary); flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

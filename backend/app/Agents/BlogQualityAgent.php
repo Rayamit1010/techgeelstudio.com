@@ -2,6 +2,7 @@
 
 namespace App\Agents;
 
+use App\Models\AgentTask;
 use App\Models\Blog;
 use App\Services\AiProviderService;
 
@@ -31,13 +32,64 @@ class BlogQualityAgent extends BaseAgent
 {
     protected function key(): string { return 'blog_quality'; }
 
+    protected function handlesTasks(): bool
+    {
+        return true;
+    }
+
+    /**
+     * QA the specific post a CONTENT_READY event names.
+     *
+     * Returns success with a verdict rather than failing a low score: "this
+     * post scores 41 and here is why" is the QA result, not a broken task.
+     * Failing it would trigger the retry ladder and re-score identical content
+     * three times before escalating.
+     */
+    protected function runTask(AgentTask $task): AgentResult
+    {
+        $this->requirePermission('db.read');
+
+        $inputs = $task->inputs ?: [];
+        $id     = $inputs['blog_id'] ?? null;
+        $slug   = $inputs['slug'] ?? null;
+
+        $blog = $id ? Blog::find($id) : ($slug ? Blog::where('slug', $slug)->first() : null);
+
+        if (! $blog) {
+            return AgentResult::success('No matching post named by the task', [
+                'blog_id' => $id, 'slug' => $slug, 'matched' => 0,
+            ]);
+        }
+
+        [$score, $breakdown, $issues] = $this->scoreBlog($blog);
+
+        $threshold = (int) $this->cfg('min_score', 60);
+        $passed    = $score >= $threshold;
+
+        return AgentResult::success(
+            sprintf('%s scored %d/100 — %s', $blog->slug, $score, $passed ? 'PASS' : 'BELOW THRESHOLD'),
+            [
+                'blog_id'   => $blog->id,
+                'slug'      => $blog->slug,
+                'score'     => $score,
+                'threshold' => $threshold,
+                'verdict'   => $passed ? 'pass' : 'below_threshold',
+                'issues'    => $issues,
+                'breakdown' => $breakdown,
+            ],
+        );
+    }
+
     protected function run(): AgentResult
     {
         $passThreshold = (int)  $this->cfg('pass_threshold', 60);
         $autoFix       = (bool) $this->cfg('auto_fix', true);
         $maxPerRun     = (int)  $this->cfg('max_per_run', 10);
 
-        $blogs = Blog::where('status', 'review')
+        // 'ai_review', not 'review'. The blogs.status enum has no 'review'
+        // value, so this sweep matched nothing from the day it was written and
+        // the quality gate never ran on a single post.
+        $blogs = Blog::where('status', 'ai_review')
             ->where(function ($q) {
                 $q->whereNull('schema_markup')
                   ->orWhereRaw("JSON_EXTRACT(schema_markup, '$.quality_score') IS NULL");
@@ -74,8 +126,13 @@ class BlogQualityAgent extends BaseAgent
 
                 // Clear for publishing or flag as blocked
                 if ($score >= $passThreshold) {
-                    $updates['ai_tone_score'] = round($score / 10, 1);
-                    // Keep status as 'review' — human still publishes
+                    // Deliberately does NOT touch ai_tone_score. That column
+                    // holds AI-tell PENALTY points from HumanToneContentService
+                    // where higher is worse; this wrote quality/10 where higher
+                    // is better, and only on a pass — so passing quality made a
+                    // post look machine-written. quality_score already lives in
+                    // schema_markup above.
+                    // Keep status as 'ai_review' — human still publishes
                     $passed++;
                     $this->info("Blog passed quality gate (score:{$score})", ['blog_id' => $blog->id, 'title' => $blog->title]);
                 } else {

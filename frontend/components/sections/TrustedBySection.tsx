@@ -1,172 +1,80 @@
 "use client";
-import { useRef } from "react";
 import Link from "next/link";
-import { useGSAPWithRef, gsap, ScrollTrigger } from "@/hooks/useGSAP";
+import Image from "next/image";
 
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger);
-}
 
+// Screenshots of client sites that are serving right now, captured from the
+// same URLs the portfolio links to. Proof a visitor can click and check.
+// Sites that returned 403/503/404 when captured are NOT listed here: a proof
+// strip that links to an error page is worse than no strip. Re-check before
+// adding any back (scratchpad shots.js).
 const clients = [
-  { name: "Opulent Echoes",      category: "Jewellery",       color: "#0AFF9D" },
-  { name: "Monk & Mei",          category: "Luxury Fashion",  color: "#7B2FFF" },
-  { name: "AutoNexus",           category: "Automotive",      color: "#FF3CAC" },
-  { name: "Label Iris",          category: "Designer Wear",   color: "#0AFF9D" },
-  { name: "Fine Silver Jewels",  category: "Jewellery",       color: "#7B2FFF" },
-  { name: "ShiftKey Labs",       category: "EdTech",          color: "#FF3CAC" },
-  { name: "Let's Blujam",        category: "Hospitality",     color: "#0AFF9D" },
-  { name: "SkillzRevo",          category: "Ed-Tech",         color: "#7B2FFF" },
-  { name: "Montrose Pet Clinic", category: "Healthcare",      color: "#FF3CAC" },
-  { name: "Nobarr",              category: "Fashion",         color: "#0AFF9D" },
-  { name: "Healsyns",            category: "Supplements",     color: "#7B2FFF" },
-  { name: "Lammer",              category: "Outdoor Apparel", color: "#FF3CAC" },
+  { slug: "smartworld-india", name: "Smartworld India", url: "https://smartworldindia.com", category: "Real Estate" },
+  { slug: "m3m-antalya-hills", name: "M3M Antalya Hills", url: "https://m3mantalyahills.in", category: "Real Estate" },
+  { slug: "opulent-echoes", name: "Opulent Echoes", url: "https://opulentechoes.com", category: "Fashion" },
+  { slug: "monk-mei", name: "Monk & Mei", url: "https://monkandmei.com", category: "Fashion" },
+  { slug: "fine-silver-jewels", name: "Fine Silver Jewels", url: "https://finesilverjewels.com", category: "Jewelry" },
+  { slug: "label-iris", name: "Label Iris", url: "https://labeliris.com", category: "Fashion" },
+  { slug: "autonexus", name: "AutoNexus", url: "https://autonexus.in", category: "Automotive" },
+  { slug: "detailing-bull", name: "Detailing Bull", url: "https://detailingbull.com", category: "Automotive" },
+  { slug: "let-s-blujam", name: "Let's Blujam", url: "https://letsblujam.com", category: "Hospitality" },
+  { slug: "shiftkey-labs", name: "ShiftKey Labs", url: "https://shiftkeylabs.ca", category: "IT Services" },
+  { slug: "skillzrevo", name: "SkillzRevo", url: "https://skillzrevo.com", category: "Ed-Tech" },
+  { slug: "verma-driving-school", name: "Verma Driving School", url: "https://vermadrivingschool.com.au", category: "Driving" },
+  { slug: "craze-neurons", name: "Craze Neurons", url: "https://crazeneurons.com", category: "Education" },
+  { slug: "fin-trench", name: "Fin-Trench", url: "https://fin-trench.com", category: "Finance" },
+  { slug: "ledgerprime", name: "LedgerPrime", url: "https://ledgerprime.in", category: "Accounting" },
+  { slug: "dollars-accounting", name: "Dollars Accounting", url: "https://dollarsaccounting.com", category: "Accounting" },
 ];
 
 // Row 1 = all clients, Row 2 = clients in reverse order
-const row1 = [...clients, ...clients];
-const row2 = [...clients].reverse().concat([...clients].reverse());
-
 export default function TrustedBySection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const row1Ref   = useRef<HTMLDivElement>(null);
-  const row2Ref   = useRef<HTMLDivElement>(null);
-
-  useGSAPWithRef(
-    () => {
-      if (!row1Ref.current || !row2Ref.current) return;
-
-      /* ── Row 1 — scrolls left continuously ─────────────────── */
-      const totalWidth1 = row1Ref.current.scrollWidth / 2;
-      gsap.to(row1Ref.current, {
-        x: -totalWidth1,
-        duration: 38,
-        ease: "none",
-        repeat: -1,
-        modifiers: {
-          x: gsap.utils.unitize((x) => parseFloat(x) % totalWidth1),
-        },
-      });
-
-      /* ── Row 2 — scrolls right continuously ─────────────────── */
-      const totalWidth2 = row2Ref.current.scrollWidth / 2;
-      gsap.fromTo(
-        row2Ref.current,
-        { x: -totalWidth2 },
-        {
-          x: 0,
-          duration: 44,
-          ease: "none",
-          repeat: -1,
-          modifiers: {
-            x: gsap.utils.unitize((x) => -(Math.abs(parseFloat(x)) % totalWidth2)),
-          },
-        }
-      );
-
-      /* ── Header stats counter ───────────────────────────────── */
-      const statNums = sectionRef.current?.querySelectorAll<HTMLElement>(".tb-stat-num");
-      // Honest, verifiable numbers only: 12 client sites + 8 case studies shown
-      // in /portfolio = 20+ projects; 16 cities; 12+ industries. (No inflated
-      // "500+/98%" claims — over-claiming destroys trust with real buyers.)
-      const targetVals = [20, 16, 12];
-      statNums?.forEach((el, i) => {
-        const proxy = { val: 0 };
-        gsap.to(proxy, {
-          val: targetVals[i],
-          duration: 1.6,
-          ease: "power2.out",
-          delay: i * 0.12,
-          scrollTrigger: { trigger: sectionRef.current, start: "top 85%", toggleActions: "play none none none" },
-          onUpdate() { el.textContent = Math.round(proxy.val) + "+"; },
-          onComplete() { el.textContent = targetVals[i] + "+"; },
-        });
-      });
-
-      /* ── Section fade-in ────────────────────────────────────── */
-      const headerEl = sectionRef.current?.querySelector(".trusted-header");
-      if (headerEl) gsap.fromTo(
-        headerEl,
-        { opacity: 0, y: 24 },
-        {
-          opacity: 1, y: 0, duration: 0.7, ease: "power2.out",
-          scrollTrigger: { trigger: sectionRef.current, start: "top 85%" },
-        }
-      );
-    },
-    sectionRef,
-    []
-  );
-
-  /* Pause both rows on hover */
-  const pauseRows = () => {
-    gsap.globalTimeline.getChildren(true, false, true).forEach((tl) => {
-      if (tl.targets && (tl.targets().includes(row1Ref.current) || tl.targets().includes(row2Ref.current))) {
-        tl.pause();
-      }
-    });
-  };
-  const resumeRows = () => {
-    gsap.globalTimeline.getChildren(true, false, true).forEach((tl) => {
-      if (tl.targets && (tl.targets().includes(row1Ref.current) || tl.targets().includes(row2Ref.current))) {
-        tl.resume();
-      }
-    });
-  };
-
   return (
-    <section className="trusted-by-v2" ref={sectionRef}>
+    <section className="trusted-by-v2">
       {/* Header */}
       <div className="container trusted-header">
         <div className="tb-left">
           <p className="tb-eyebrow">Trusted by growth-focused brands</p>
-          <p className="tb-sub">12+ industries · India, US, UAE & beyond</p>
-          <Link href="/portfolio" style={{ display: "inline-block", marginTop: "0.6rem", color: "#0AFF9D", fontSize: "0.85rem", fontWeight: 600, textDecoration: "none" }}>
+          <p className="tb-sub">Selected websites · India and international markets</p>
+          <Link href="/portfolio" style={{ display: "inline-block", marginTop: "0.6rem", color: "#2563EB", fontSize: "0.85rem", fontWeight: 600, textDecoration: "none" }}>
             See the real client sites we&apos;ve built →
           </Link>
         </div>
         <div className="tb-stats">
           {[
-            { label: "Projects" },
-            { label: "Cities" },
-            { label: "Industries" },
-          ].map(({ label }) => (
+            { label: "Websites", value: "Selected" },
+            { label: "Markets", value: "India + global" },
+            { label: "Proof", value: "Open links" },
+          ].map(({ label, value }) => (
             <div key={label} className="tb-stat">
-              <span className="tb-stat-num">0</span>
+              <span className="tb-stat-num">{value}</span>
               <span className="tb-stat-label">{label}</span>
             </div>
           ))}
         </div>
       </div>
 
-      {/* Row 1 — left scroll */}
-      <div
-        className="tb-marquee-wrap"
-        aria-hidden="true"
-        onMouseEnter={pauseRows}
-        onMouseLeave={resumeRows}
-      >
-        {/* Row 1 */}
-        <div className="tb-track">
-          <div ref={row1Ref} className="tb-row">
-            {row1.map((c, i) => (
-              <div key={i} className="tb-chip" style={{ "--chip-color": c.color } as React.CSSProperties}>
-                <span className="tb-chip-dot" style={{ background: c.color }} />
-                <span className="tb-chip-name">{c.name}</span>
-                <span className="tb-chip-cat">{c.category}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Row 2 */}
-        <div className="tb-track tb-track--r2">
-          <div ref={row2Ref} className="tb-row">
-            {row2.map((c, i) => (
-              <div key={i} className="tb-chip tb-chip--alt" style={{ "--chip-color": c.color } as React.CSSProperties}>
-                <span className="tb-chip-dot" style={{ background: c.color }} />
-                <span className="tb-chip-name">{c.name}</span>
-                <span className="tb-chip-cat">{c.category}</span>
-              </div>
+      {/* User-controlled carousel: keyboard, touch and trackpad scrolling. */}
+      <div className="tb-marquee-wrap">
+        <div className="tb-track" tabIndex={0} role="region" aria-label="Client website examples — scroll horizontally">
+          <div className="tb-row">
+            {clients.map((c) => (
+              <a
+                key={c.slug}
+                href={c.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="tb-shot"
+              >
+                <span className="tb-shot-frame">
+                  <Image src={`/clients/${c.slug}.webp`} alt={`${c.name} website built by TechGeekStudio`} width={640} height={400} loading="lazy" />
+                  <span className="tb-shot-open">Open site ↗</span>
+                </span>
+                <span className="tb-shot-meta">
+                  <span className="tb-shot-name">{c.name}</span>
+                  <span className="tb-shot-cat">{c.category}</span>
+                </span>
+              </a>
             ))}
           </div>
         </div>
@@ -176,8 +84,8 @@ export default function TrustedBySection() {
         .trusted-by-v2 {
           padding: clamp(40px, 6vw, 64px) 0;
           background: var(--color-bg-card);
-          border-top:    1px solid rgba(255,255,255,0.04);
-          border-bottom: 1px solid rgba(255,255,255,0.04);
+          border-top:    1px solid rgba(15,23,42,0.03);
+          border-bottom: 1px solid rgba(15,23,42,0.03);
           overflow: hidden;
         }
 
@@ -204,10 +112,37 @@ export default function TrustedBySection() {
         .tb-stat { display: flex; flex-direction: column; align-items: center; gap: 2px; }
         .tb-stat-num {
           font-family: var(--font-display);
-          font-size: 1.35rem; font-weight: 900;
-          color: #0AFF9D; line-height: 1; letter-spacing: -0.03em;
+          font-size: 1.35rem; font-weight: 700;
+          color: #2563EB; line-height: 1; letter-spacing: -0.03em;
         }
         .tb-stat-label { font-size: 0.65rem; color: var(--color-text-muted); font-weight: 600; }
+
+        /* ── Screenshot cards ────────────────────────────────────── */
+        .tb-shot { display: flex; flex-direction: column; gap: 8px; width: 260px; flex-shrink: 0; scroll-snap-align: start; text-decoration: none; }
+        .tb-shot-frame {
+          position: relative; display: block; overflow: hidden;
+          border-radius: 14px; border: 1px solid var(--color-border);
+          background: #fff; aspect-ratio: 16 / 10;
+          box-shadow: 0 6px 20px rgba(15,23,42,0.07);
+          transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+        }
+        .tb-shot-frame img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+        .tb-shot-open {
+          position: absolute; inset: auto 0 0 0; padding: 7px 10px;
+          font-size: 0.72rem; font-weight: 700; color: #fff;
+          background: linear-gradient(to top, rgba(15,23,42,0.82), rgba(15,23,42,0));
+          opacity: 0; transition: opacity .25s ease;
+        }
+        .tb-shot:hover .tb-shot-frame, .tb-shot:focus-visible .tb-shot-frame {
+          transform: translateY(-4px); border-color: #2563EB;
+          box-shadow: 0 14px 34px rgba(37,99,235,0.18);
+        }
+        .tb-shot:hover .tb-shot-open, .tb-shot:focus-visible .tb-shot-open { opacity: 1; }
+        .tb-shot-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; padding-left: 2px; }
+        .tb-shot-name { font-size: 0.85rem; font-weight: 700; color: var(--color-text-primary); }
+        .tb-shot-cat { font-size: 0.7rem; color: var(--color-text-secondary); }
+        @media (max-width: 600px) { .tb-shot { width: 210px; } }
+        @media (prefers-reduced-motion: reduce) { .tb-shot-frame { transition: none; } }
 
         /* ── Marquee wrapper ─────────────────────────────────────── */
         .tb-marquee-wrap {
@@ -215,14 +150,13 @@ export default function TrustedBySection() {
           cursor: default;
         }
         .tb-track {
-          position: relative; overflow: hidden;
-          mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
-          -webkit-mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+          position: relative; overflow-x: auto; overflow-y: hidden;
+          max-width: 100%; scroll-snap-type: x proximity; overscroll-behavior-inline: contain;
+          padding: .5rem clamp(1rem, 4vw, 2.5rem) 1rem;
         }
         .tb-row {
           display: flex; gap: 0.75rem;
-          will-change: transform;
-          white-space: nowrap;
+          white-space: normal;
           width: max-content;
         }
 
@@ -230,19 +164,19 @@ export default function TrustedBySection() {
         .tb-chip {
           display: inline-flex; align-items: center; gap: 8px;
           padding: 0.65rem 1.25rem;
-          background: rgba(255,255,255,0.04);
-          border: 1px solid rgba(255,255,255,0.08);
+          background: rgba(15,23,42,0.03);
+          border: 1px solid rgba(15, 23, 42, 0.08);
           border-radius: 100px;
           flex-shrink: 0;
           transition: border-color 0.25s, background 0.25s;
         }
         .tb-chip:hover {
-          background: rgba(255,255,255,0.07);
+          background: rgba(15, 23, 42, 0.07);
           border-color: color-mix(in srgb, var(--chip-color) 30%, transparent);
         }
         .tb-chip--alt {
-          background: rgba(255,255,255,0.025);
-          border-color: rgba(255,255,255,0.05);
+          background: rgba(15, 23, 42, 0.025);
+          border-color: rgba(15, 23, 42, 0.05);
         }
         .tb-chip-dot {
           width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; opacity: 0.8;
@@ -254,7 +188,7 @@ export default function TrustedBySection() {
         }
         .tb-chip-cat {
           font-size: 0.65rem; color: var(--color-text-secondary);
-          background: rgba(255,255,255,0.06);
+          background: rgba(15, 23, 42, 0.06);
           border-radius: 20px; padding: 2px 8px;
         }
 

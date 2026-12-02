@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { getAttribution } from "@/lib/attribution";
 import Link from "next/link";
 import { trackLeadFormSubmit } from "@/lib/analytics";
 import TurnstileWidget from "@/components/common/TurnstileWidget";
@@ -38,7 +39,7 @@ export default function FreeSeoChecklistClient() {
       const res = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL || ""}/api/leads`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+        body: JSON.stringify({ ...getAttribution(),
           name: form.name,
           email: form.email,
           company: form.business,
@@ -92,7 +93,7 @@ export default function FreeSeoChecklistClient() {
                   </button>
                   <p className="sc-success__next">
                     Want us to run this audit on your site — free?{" "}
-                    <Link href="/free-audit" style={{ color: "#0AFF9D" }}>Get a free professional audit →</Link>
+                    <Link href="/free-audit" style={{ color: "#2563EB" }}>Get a free professional audit →</Link>
                   </p>
                 </div>
               ) : (
@@ -173,30 +174,30 @@ export default function FreeSeoChecklistClient() {
         .sc-hero__sub { font-size: 1.05rem; color: var(--color-text-secondary); line-height: 1.75; margin-bottom: 1.75rem; max-width: 540px; }
         .sc-bullets { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.6rem; }
         .sc-bullets li { font-size: 0.92rem; color: var(--color-text-secondary); }
-        .sc-form-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(123,47,255,0.2); border-radius: 24px; padding: 2.5rem 2rem; position: sticky; top: 100px; }
+        .sc-form-card { background: rgba(15, 23, 42, 0.03); border: 1px solid rgba(67,56,202,0.2); border-radius: 24px; padding: 2.5rem 2rem; position: sticky; top: 100px; }
         .sc-form-header { margin-bottom: 1.5rem; }
-        .sc-badge { display: inline-block; background: rgba(10,255,157,0.12); color: #0AFF9D; border: 1px solid rgba(10,255,157,0.3); border-radius: 20px; padding: 4px 14px; font-size: 0.75rem; font-weight: 700; margin-bottom: 0.75rem; }
+        .sc-badge { display: inline-block; background: rgba(37,99,235,0.12); color: #2563EB; border: 1px solid rgba(37,99,235,0.3); border-radius: 20px; padding: 4px 14px; font-size: 0.75rem; font-weight: 700; margin-bottom: 0.75rem; }
         .sc-form-header h2 { font-size: 1.5rem; margin: 0 0 0.4rem; }
         .sc-form-header p { font-size: 0.85rem; color: var(--color-text-secondary); margin: 0; }
         .sc-form { display: flex; flex-direction: column; gap: 1rem; }
         .sc-form__group { display: flex; flex-direction: column; gap: 6px; }
         .sc-form__group label { font-size: 0.8rem; font-weight: 600; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.05em; }
-        .sc-form__group label span { color: #FF3CAC; }
-        .sc-form__group input, .sc-form__group select { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 10px 14px; color: var(--color-text-primary); font-size: 0.9rem; transition: border-color 0.2s; outline: none; }
-        .sc-form__group input:focus, .sc-form__group select:focus { border-color: #7B2FFF; }
-        .sc-form__group select option { background: #0D0D1F; }
-        .sc-error { color: #FF3CAC; font-size: 0.82rem; margin: 0; }
+        .sc-form__group label span { color: #7C3AED; }
+        .sc-form__group input, .sc-form__group select { background: rgba(15,23,42,0.03); border: 1px solid rgba(15, 23, 42, 0.1); border-radius: 10px; padding: 10px 14px; color: var(--color-text-primary); font-size: 0.9rem; transition: border-color 0.2s; outline: none; }
+        .sc-form__group input:focus, .sc-form__group select:focus { border-color: #4338CA; }
+        .sc-form__group select option { background: #FFFFFF; }
+        .sc-error { color: #7C3AED; font-size: 0.82rem; margin: 0; }
         .sc-submit { width: 100%; padding: 14px; font-size: 1rem; margin-top: 0.5rem; }
         .sc-privacy { font-size: 0.75rem; color: var(--color-text-secondary); text-align: center; margin: 0.5rem 0 0; }
         .sc-success { text-align: center; padding: 1.5rem 0; }
         .sc-success__icon { font-size: 3rem; margin-bottom: 1rem; }
-        .sc-success h3 { font-size: 1.4rem; margin-bottom: 0.6rem; color: #0AFF9D; }
+        .sc-success h3 { font-size: 1.4rem; margin-bottom: 0.6rem; color: #2563EB; }
         .sc-success p { color: var(--color-text-secondary); line-height: 1.6; }
         .sc-success__next { margin-top: 1.5rem; font-size: 0.9rem; }
         .sc-inside { padding: clamp(48px, 7vw, 70px) 0; }
         .sc-inside__title { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0.5rem 0 2.5rem; }
         .sc-inside__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
-        .sc-inside__card { display: flex; align-items: flex-start; gap: 1rem; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 16px; padding: 1.5rem; }
+        .sc-inside__card { display: flex; align-items: flex-start; gap: 1rem; background: rgba(15, 23, 42, 0.03); border: 1px solid rgba(15, 23, 42, 0.07); border-radius: 16px; padding: 1.5rem; }
         .sc-inside__icon { font-size: 1.6rem; flex-shrink: 0; }
         .sc-inside__card strong { display: block; font-size: 1rem; color: var(--color-text-primary); margin-bottom: 4px; }
         .sc-inside__card p { font-size: 0.85rem; color: var(--color-text-secondary); margin: 0; line-height: 1.55; }

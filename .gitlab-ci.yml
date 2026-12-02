@@ -1,0 +1,60 @@
+# Independent, manual validation only. No production secrets or deployment.
+stages: [verify]
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+    - when: never
+
+variables:
+  GIT_DEPTH: "1"
+  REVIEWED_COMMIT:
+    value: "REQUIRED"
+    description: "Full reviewed source SHA; select its branch when running the pipeline."
+
+default:
+  before_script:
+    - bash scripts/ci-verify-source.sh "$REVIEWED_COMMIT"
+
+social_autopilot:
+  stage: verify
+  image: node:20-bookworm
+  timeout: 20m
+  script:
+    - bash scripts/ci-portable.sh social-install
+    - bash scripts/ci-portable.sh social-test
+    - bash scripts/ci-portable.sh social-health
+
+frontend:
+  stage: verify
+  image: node:22-bookworm
+  timeout: 30m
+  script:
+    - for phase in install test typecheck lint build; do bash scripts/ci-portable.sh "frontend-$phase" || exit 1; done
+
+backend:
+  stage: verify
+  image: ubuntu:24.04
+  timeout: 30m
+  before_script:
+    - apt-get update -qq
+    - DEBIAN_FRONTEND=noninteractive apt-get install -y git
+    - bash scripts/ci-verify-source.sh "$REVIEWED_COMMIT"
+    - DEBIAN_FRONTEND=noninteractive apt-get install -y software-properties-common ca-certificates curl unzip python3
+    - add-apt-repository -y ppa:ondrej/php
+    - apt-get update -qq
+    - DEBIAN_FRONTEND=noninteractive apt-get install -y php8.4-cli php8.4-sqlite3 php8.4-mbstring php8.4-xml php8.4-curl php8.4-imap php8.4-zip composer
+    - update-alternatives --set php /usr/bin/php8.4
+    - php -r 'if (PHP_MAJOR_VERSION !== 8 || PHP_MINOR_VERSION !== 4) exit(1); foreach (["pdo","pdo_sqlite","sqlite3","mbstring","xml","curl","imap"] as $e) if (!extension_loaded($e)) exit(1);'
+  script:
+    - for phase in guard lint install env key migrate; do bash scripts/ci-portable.sh "backend-$phase" || exit 1; done
+    - |
+      test_status=0
+      bash scripts/ci-portable.sh backend-test || test_status=$?
+      baseline_status=0
+      bash scripts/ci-portable.sh backend-baseline || baseline_status=$?
+      if [ "$test_status" -ne 0 ] || [ "$baseline_status" -ne 0 ]; then exit 1; fi
+  artifacts:
+    when: always
+    expire_in: 7 days
+    reports:
+      junit: backend/junit.xml

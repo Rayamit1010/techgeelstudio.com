@@ -6,7 +6,7 @@ import { useClientAuth } from "@/contexts/ClientAuthContext";
 interface Doc { id: number; title: string; category: string; file_name: string; file_size: number; created_at: string }
 
 const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "";
-const CAT_COLOR: Record<string, string> = { report: "#0AFF9D", contract: "#7B2FFF", invoice: "#FFB800", other: "#8888AA" };
+const CAT_COLOR: Record<string, string> = { report: "#2563EB", contract: "#4338CA", invoice: "#FFB800", other: "#8888AA" };
 
 function fmtSize(b: number) { if (!b) return ""; const kb = b / 1024; return kb < 1024 ? `${Math.round(kb)} KB` : `${(kb / 1024).toFixed(1)} MB`; }
 function fmtDate(d: string) { const dt = new Date(d); return isNaN(dt.getTime()) ? "" : dt.toLocaleDateString(undefined, { dateStyle: "medium" }); }
@@ -81,14 +81,14 @@ export default function PortalDocuments() {
         .cp-lead { color: var(--color-text-secondary, #8888AA); margin: 0 0 2rem; }
         .cp-muted { color: var(--color-text-secondary, #8888AA); font-size: 0.9rem; }
         .dc-list { display: grid; gap: 0.75rem; }
-        .dc-card { display: flex; align-items: center; gap: 1rem; background: var(--color-bg-card, rgba(255,255,255,0.03)); border: 1px solid var(--color-border, rgba(255,255,255,0.08)); border-radius: 12px; padding: 1rem 1.25rem; }
+        .dc-card { display: flex; align-items: center; gap: 1rem; background: var(--color-bg-card, rgba(15, 23, 42, 0.03)); border: 1px solid var(--color-border, rgba(15, 23, 42, 0.08)); border-radius: 12px; padding: 1rem 1.25rem; }
         .dc-icon { flex-shrink: 0; width: 42px; height: 42px; border-radius: 10px; border: 1px solid; display: flex; align-items: center; justify-content: center; }
         .dc-meta { flex: 1; display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
-        .dc-title { font-weight: 600; color: var(--color-text-primary, #F0F0FF); }
+        .dc-title { font-weight: 600; color: var(--color-text-primary, #0F172A); }
         .dc-sub { font-size: 0.78rem; color: var(--color-text-muted, #666); }
         .dc-cat { text-transform: capitalize; font-weight: 700; }
-        .dc-dl { flex-shrink: 0; background: transparent; border: 1px solid var(--color-border, rgba(255,255,255,0.15)); color: var(--color-text-primary, #F0F0FF); border-radius: 8px; padding: 0.5rem 1rem; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
-        .dc-dl:hover:not(:disabled) { border-color: #0AFF9D; color: #0AFF9D; }
+        .dc-dl { flex-shrink: 0; background: transparent; border: 1px solid var(--color-border, rgba(15, 23, 42, 0.15)); color: var(--color-text-primary, #0F172A); border-radius: 8px; padding: 0.5rem 1rem; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+        .dc-dl:hover:not(:disabled) { border-color: #2563EB; color: #2563EB; }
         .dc-dl:disabled { opacity: 0.5; cursor: default; }
       `}</style>
     </div>

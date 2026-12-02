@@ -29,7 +29,7 @@ export default function NewsletterSection() {
           <div className="nl-content">
             <span className="nl-badge">📧 Free Insights</span>
             <h2>Get <span className="gradient-text-mint">Growth Strategies</span> Every Week</h2>
-            <p>Join 2,000+ Indian founders and marketers who receive our weekly digest of AI marketing tactics, SEO insights, and growth experiments — no fluff.</p>
+            <p>Get our digest of AI marketing tactics, SEO insights, and growth experiments — no fluff.</p>
             <ul className="nl-points">
               <li>🤖 AI marketing tactics that actually work</li>
               <li>📊 SEO & PPC case studies with real numbers</li>
@@ -68,7 +68,7 @@ export default function NewsletterSection() {
                   <div key={a} className="nl-avatar">{a}</div>
                 ))}
               </div>
-              <span>2,000+ subscribers already growing faster</span>
+              <span>Marketing insights delivered to your inbox</span>
             </div>
           </div>
         </div>
@@ -78,12 +78,12 @@ export default function NewsletterSection() {
         .nl-card {
           display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
           align-items: center;
-          background: linear-gradient(135deg, rgba(123,47,255,0.08) 0%, rgba(10,255,157,0.05) 100%);
-          border: 1px solid rgba(123,47,255,0.2);
+          background: linear-gradient(135deg, rgba(67,56,202,0.08) 0%, rgba(37,99,235,0.05) 100%);
+          border: 1px solid rgba(67,56,202,0.2);
           border-radius: 28px; padding: 3rem 3.5rem;
         }
         @media (max-width: 860px) { .nl-card { grid-template-columns: 1fr; gap: 2.5rem; padding: 2.5rem 2rem; } }
-        .nl-badge { display: inline-block; background: rgba(10,255,157,0.1); color: #0AFF9D; border: 1px solid rgba(10,255,157,0.25); border-radius: 20px; padding: 4px 14px; font-size: 0.75rem; font-weight: 700; margin-bottom: 1rem; }
+        .nl-badge { display: inline-block; background: rgba(37,99,235,0.1); color: #2563EB; border: 1px solid rgba(37,99,235,0.25); border-radius: 20px; padding: 4px 14px; font-size: 0.75rem; font-weight: 700; margin-bottom: 1rem; }
         .nl-content h2 { font-size: clamp(1.6rem, 2.5vw, 2.2rem); margin-bottom: 0.75rem; line-height: 1.25; }
         .nl-content p { color: var(--color-text-secondary); line-height: 1.7; font-size: 0.95rem; margin-bottom: 1.5rem; }
         .nl-points { list-style: none; display: flex; flex-direction: column; gap: 8px; }
@@ -93,23 +93,23 @@ export default function NewsletterSection() {
         .nl-form__inner { display: flex; gap: 0.75rem; flex-wrap: wrap; }
         .nl-input {
           flex: 1; min-width: 200px;
-          background: rgba(255,255,255,0.06);
-          border: 1px solid rgba(255,255,255,0.12);
+          background: rgba(15, 23, 42, 0.06);
+          border: 1px solid rgba(15, 23, 42, 0.12);
           border-radius: 12px; padding: 12px 16px;
           color: var(--color-text-primary); font-size: 0.95rem;
           outline: none; transition: border-color 0.2s;
         }
-        .nl-input:focus { border-color: #7B2FFF; }
+        .nl-input:focus { border-color: #4338CA; }
         .nl-btn { padding: 12px 24px; white-space: nowrap; flex-shrink: 0; }
-        .nl-error { color: #FF3CAC; font-size: 0.8rem; margin: 0; }
+        .nl-error { color: #7C3AED; font-size: 0.8rem; margin: 0; }
         .nl-privacy { font-size: 0.75rem; color: var(--color-text-secondary); margin: 0; }
         .nl-success { text-align: center; padding: 1rem; }
         .nl-success__icon { font-size: 2.5rem; display: block; margin-bottom: 0.75rem; }
-        .nl-success h3 { font-size: 1.4rem; color: #0AFF9D; margin-bottom: 0.5rem; }
+        .nl-success h3 { font-size: 1.4rem; color: #2563EB; margin-bottom: 0.5rem; }
         .nl-success p { font-size: 0.88rem; color: var(--color-text-secondary); line-height: 1.6; margin: 0; }
         .nl-social-proof { display: flex; align-items: center; gap: 12px; }
         .nl-avatars { display: flex; }
-        .nl-avatar { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #7B2FFF, #0AFF9D); display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 800; color: #000; border: 2px solid var(--color-bg); margin-left: -8px; }
+        .nl-avatar { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #4338CA, #2563EB); display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 800; color: #000; border: 2px solid var(--color-bg); margin-left: -8px; }
         .nl-avatar:first-child { margin-left: 0; }
         .nl-social-proof span { font-size: 0.78rem; color: var(--color-text-secondary); }
       `}</style>

@@ -24,6 +24,17 @@ class SocialSchedulerAgent extends BaseAgent
 {
     protected function key(): string { return 'social_scheduler'; }
 
+    /**
+     * Woken by events rather than polling for them.
+     *
+     * The event only says "there may be work"; run() decides what the work
+     * is, exactly as the scheduled sweep does. See BaseAgent::wakesOnEvents().
+     */
+    protected function wakesOnEvents(): bool
+    {
+        return true;
+    }
+
     protected function run(): AgentResult
     {
         $platforms    = explode(',', $this->cfg('platforms', 'instagram,linkedin,twitter'));
@@ -54,6 +65,18 @@ class SocialSchedulerAgent extends BaseAgent
                 $markup                      = $blog->schema_markup ?? [];
                 $markup['_social_scheduled'] = now()->toIso8601String();
                 $markup['_social_platforms'] = $platforms;
+                $markup['_social_drafts'] = array_map(function (array $draft): array {
+                    if (($draft['status'] ?? null) === 'approved') {
+                        $draft['status'] = 'scheduled';
+                        $draft['scheduled_at'] = now()->toIso8601String();
+                    }
+                    return $draft;
+                }, array_values($markup['_social_drafts'] ?? []));
+                $markup['_social_metadata'] = array_merge($markup['_social_metadata'] ?? [], [
+                    'approval_status' => 'scheduled',
+                    'scheduled_at' => now()->toIso8601String(),
+                    'scheduled_by' => $this->key(),
+                ]);
                 $blog->update(['schema_markup' => $markup]);
 
                 $this->info('Social posts scheduled', [
@@ -142,6 +165,14 @@ PROMPT;
 
         $markup                    = $blog->schema_markup ?? [];
         $markup['_social_drafts']  = $drafts;
+        $markup['_social_metadata'] = [
+            'source_type' => 'blog',
+            'source_id' => $blog->id,
+            'source_url' => $url,
+            'generated_by' => $this->key(),
+            'approval_status' => 'draft',
+            'generated_at' => now()->toIso8601String(),
+        ];
         $blog->update(['schema_markup' => $markup]);
     }
 
@@ -170,6 +201,10 @@ PROMPT;
                         'blog_slug'    => $blog->slug,
                         'ai_generated' => true,
                         'source'       => 'social_scheduler_agent',
+                        'source_type'  => 'blog',
+                        'source_id'    => $blog->id,
+                        'source_url'   => 'https://techgeekstudio.com/blog/' . $blog->slug,
+                        'approval_status' => 'approved',
                     ],
                 ]);
                 Log::info('[SocialScheduler] Post queued', ['id' => $socialPost->id, 'platform' => $platform]);

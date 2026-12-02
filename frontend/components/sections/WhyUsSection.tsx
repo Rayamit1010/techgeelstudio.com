@@ -1,11 +1,7 @@
 "use client";
 import React, { useRef } from "react";
-import { useGSAPWithRef, gsap, ScrollTrigger } from "@/hooks/useGSAP";
-import { SplitText } from "gsap/SplitText";
+import { useGSAPWithRef, gsap, SplitText } from "@/hooks/useGSAP";
 
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger, SplitText);
-}
 
 const advantages = [
   {
@@ -14,7 +10,7 @@ const advantages = [
         <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
       </svg>
     ),
-    color: "#0AFF9D",
+    color: "#2563EB",
     title: "AI-First Methodology",
     desc: "Every strategy, campaign, and content piece starts with AI-powered analysis and is refined by human expertise — not bolted on as an afterthought.",
   },
@@ -24,7 +20,7 @@ const advantages = [
         <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
       </svg>
     ),
-    color: "#7B2FFF",
+    color: "#4338CA",
     title: "Fast, Structured Onboarding",
     desc: "We start with access, measurement, and priority mapping so the first sprint focuses on the work most likely to move pipeline.",
   },
@@ -34,7 +30,7 @@ const advantages = [
         <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/>
       </svg>
     ),
-    color: "#FF3CAC",
+    color: "#7C3AED",
     title: "Transparent ROI Reporting",
     desc: "Real-time dashboards. Weekly reports showing exactly what's working and what isn't. No vanity metrics — only revenue, leads, and conversions.",
   },
@@ -44,9 +40,9 @@ const advantages = [
         <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
       </svg>
     ),
-    color: "#0AFF9D",
-    title: "Dedicated Growth Team",
-    desc: "Your dedicated team: strategist, SEO specialist, paid media expert, and content writer — focused exclusively on your account. Zero outsourcing.",
+    color: "#2563EB",
+    title: "Experienced Specialists",
+    desc: "Bring the right mix of strategy, SEO, paid media, content, and conversion skills to the priorities agreed for your engagement.",
   },
   {
     icon: (
@@ -54,7 +50,7 @@ const advantages = [
         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
       </svg>
     ),
-    color: "#7B2FFF",
+    color: "#4338CA",
     title: "No Lock-in Contracts",
     desc: "Flexible engagements. We earn your business through clarity, useful delivery, and transparent reporting — not lock-ins.",
   },
@@ -64,7 +60,7 @@ const advantages = [
         <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
       </svg>
     ),
-    color: "#FF3CAC",
+    color: "#7C3AED",
     title: "Measurable Growth Roadmaps",
     desc: "Every engagement is tied to a 90-day roadmap, baseline metrics, experiments, and clear next actions so progress is visible early.",
   },
@@ -179,9 +175,9 @@ export default function WhyUsSection() {
           <span className="section-label why-label">Why TechGeekStudio</span>
 
           <h2 className="why-heading">
-            We Don&apos;t Just Manage<br />
-            <span className="gradient-text-violet">Campaigns. We Build</span><br />
-            Growth Engines.
+            Why hire us<br />
+            <span className="gradient-text-violet">instead of a bigger</span><br />
+            agency.
           </h2>
 
           <p className="why-body">
@@ -195,7 +191,7 @@ export default function WhyUsSection() {
               <span className="why-stat-num">0</span>
               <span className="why-stat-days">Days</span>
             </div>
-            <div className="why-stat-label">Growth Roadmap — results visible in the first 30 days</div>
+            <div className="why-stat-label">Growth Roadmap — priorities agreed for the first 30 days</div>
             <div className="why-stat-badges">
               {["SEO", "PPC", "Content", "CRO"].map((tag) => (
                 <span key={tag} className="why-stat-badge">{tag}</span>
@@ -242,11 +238,11 @@ export default function WhyUsSection() {
         }
         .why-orb-1 {
           width: 550px; height: 550px; top: -120px; left: -160px;
-          background: radial-gradient(circle, rgba(123,47,255,0.13), transparent 70%);
+          background: radial-gradient(circle, rgba(67,56,202,0.13), transparent 70%);
         }
         .why-orb-2 {
           width: 420px; height: 420px; bottom: 0; right: -120px;
-          background: radial-gradient(circle, rgba(10,255,157,0.09), transparent 70%);
+          background: radial-gradient(circle, rgba(37,99,235,0.09), transparent 70%);
         }
 
         /* ── Layout ──────────────────────────────────────────────── */
@@ -263,7 +259,7 @@ export default function WhyUsSection() {
         }
         .why-heading {
           font-size: clamp(1.75rem, 2.8vw, 2.5rem);
-          font-weight: 900; line-height: 1.15; letter-spacing: -0.03em;
+          font-weight: 700; line-height: 1.15; letter-spacing: -0.03em;
           font-family: var(--font-display);
         }
         .why-body {
@@ -275,7 +271,7 @@ export default function WhyUsSection() {
           position: relative;
           padding: 1.75rem 2rem;
           background: var(--color-bg-card);
-          border: 1px solid rgba(255,255,255,0.08);
+          border: 1px solid rgba(15, 23, 42, 0.08);
           border-radius: 20px;
           overflow: hidden;
           cursor: default;
@@ -283,11 +279,11 @@ export default function WhyUsSection() {
         }
         .why-stat-card:hover {
           transform: translateY(-4px) rotateY(3deg);
-          box-shadow: 0 20px 60px rgba(10,255,157,0.12);
+          box-shadow: 0 20px 60px rgba(37,99,235,0.12);
         }
         .why-stat-glow {
           position: absolute; inset: 0;
-          background: radial-gradient(ellipse at 20% 40%, rgba(10,255,157,0.07), transparent 60%);
+          background: radial-gradient(ellipse at 20% 40%, rgba(37,99,235,0.07), transparent 60%);
           animation: stat-breathe 4s ease-in-out infinite;
         }
         @keyframes stat-breathe {
@@ -300,8 +296,8 @@ export default function WhyUsSection() {
         }
         .why-stat-num {
           font-family: var(--font-display); font-size: 3.5rem;
-          font-weight: 900; letter-spacing: -0.04em; line-height: 1;
-          background: linear-gradient(135deg, #0AFF9D, #7B2FFF);
+          font-weight: 700; letter-spacing: -0.04em; line-height: 1;
+          background: linear-gradient(135deg, #2563EB, #4338CA);
           -webkit-background-clip: text; -webkit-text-fill-color: transparent;
           background-clip: text;
         }
@@ -321,8 +317,8 @@ export default function WhyUsSection() {
         .why-stat-badge {
           font-size: 0.62rem; font-weight: 700; letter-spacing: 0.06em;
           padding: 3px 10px; border-radius: 100px;
-          background: rgba(10,255,157,0.1); color: #0AFF9D;
-          border: 1px solid rgba(10,255,157,0.25);
+          background: rgba(37,99,235,0.1); color: #2563EB;
+          border: 1px solid rgba(37,99,235,0.25);
         }
 
         /* ── Cards grid ──────────────────────────────────────────── */
@@ -335,7 +331,7 @@ export default function WhyUsSection() {
           display: flex; gap: 1rem;
           padding: 1.5rem 1.5rem 1.5rem 1.75rem;
           background: var(--color-bg-card);
-          border: 1px solid rgba(255,255,255,0.07);
+          border: 1px solid rgba(15, 23, 42, 0.07);
           border-radius: 18px;
           position: relative; overflow: hidden;
           cursor: default;
@@ -344,7 +340,7 @@ export default function WhyUsSection() {
         .why-card:hover {
           border-color: color-mix(in srgb, var(--card-accent) 28%, transparent);
           transform: translateY(-4px);
-          box-shadow: 0 12px 36px rgba(0,0,0,0.25);
+          box-shadow: 0 4px 12px rgba(15,23,42,0.06), 0 14px 34px rgba(15,23,42,0.10);
         }
         .why-card:hover .why-card-accent { opacity: 1; }
 

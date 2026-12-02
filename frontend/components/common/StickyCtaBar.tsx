@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 const STORAGE_KEY = "sticky_cta_dismissed";
 const COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24 hours
 
-const HIDDEN_ON = ["/dashboard", "/login", "/forgot-password", "/reset-password"];
+const HIDDEN_ON = ["/dashboard", "/portal", "/embed", "/login", "/forgot-password", "/reset-password"];
 
 const MESSAGES = [
   "🚀 Get a practical SEO, ads, and conversion audit for your website",
@@ -53,6 +53,7 @@ export default function StickyCtaBar() {
 
   return (
     <div
+      className="sticky-cta-bar"
       style={{
         position: "fixed",
         top: 0,
@@ -60,13 +61,13 @@ export default function StickyCtaBar() {
         right: 0,
         zIndex: 9998,
         height: "48px",
-        background: "linear-gradient(90deg, #7B2FFF 0%, #0AFF9D 100%)",
+        background: "linear-gradient(90deg, #4338CA 0%, #2563EB 100%)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
         gap: "12px",
         padding: "0 16px",
-        boxShadow: "0 2px 16px rgba(123,47,255,0.4)",
+        boxShadow: "0 2px 16px rgba(67,56,202,0.4)",
         animation: "slideDownSticky 0.35s ease-out",
       }}
     >
@@ -88,7 +89,7 @@ export default function StickyCtaBar() {
         style={{
           flexShrink: 0,
           background: "#fff",
-          color: "#7B2FFF",
+          color: "#4338CA",
           border: "none",
           borderRadius: "20px",
           padding: "4px 16px",
@@ -100,7 +101,7 @@ export default function StickyCtaBar() {
         }}
         onMouseEnter={(e) => {
           e.currentTarget.style.transform = "scale(1.05)";
-          e.currentTarget.style.boxShadow = "0 4px 12px rgba(255,255,255,0.2)";
+          e.currentTarget.style.boxShadow = "0 4px 12px rgba(15, 23, 42, 0.2)";
         }}
         onMouseLeave={(e) => {
           e.currentTarget.style.transform = "scale(1)";

@@ -2,9 +2,10 @@
 
 namespace App\Agents;
 
+use App\Models\AgentTask;
 use App\Models\Blog;
 use App\Models\Page;
-use App\Services\AiProviderService;
+use App\Services\RenderedPageMetadataService;
 use Illuminate\Support\Facades\Mail;
 
 /**
@@ -26,6 +27,107 @@ class SeoContentGapAgent extends BaseAgent
 {
     protected function key(): string { return 'seo_content_gap'; }
 
+    protected function handlesTasks(): bool
+    {
+        return true;
+    }
+
+    /**
+     * Answer a content-decay question about specific pages.
+     *
+     * findGaps() scans every published post; this filters that to the pages the
+     * task actually names. The scan is a database read, not a crawl, so
+     * filtering afterwards is cheaper than a second traversal and keeps one
+     * definition of what a "gap" is.
+     *
+     * Reports honestly when it finds nothing: "no decay signals" is a real
+     * answer to "is this content decay?", not a failure.
+     */
+    /**
+     * Top the autopilot's keyword pool back up.
+     *
+     * Fails (and so retries, then escalates to a person) when nothing distinct
+     * can be found: an empty pool means the autopilot goes back to rewriting
+     * old posts, which is worth a human's attention.
+     */
+    private function refillKeywordPool(AgentTask $task): AgentResult
+    {
+        $this->requirePermission('db.write.content');
+
+        $userId = (int) ($task->inputs['user_id'] ?? 0);
+        if ($userId <= 0) {
+            return AgentResult::success('No autopilot user named by the task', ['matched' => 0]);
+        }
+
+        $pool   = app(\App\Services\KeywordPoolService::class);
+        $before = $pool->eligible($userId)->count();
+
+        if ($before >= \App\Services\KeywordPoolService::LOW_WATER) {
+            return AgentResult::success("Keyword pool already has {$before} eligible keyword(s)", ['eligible' => $before]);
+        }
+
+        $out   = $pool->refill($userId);
+        $after = $pool->eligible($userId)->count();
+
+        if (! $out['added']) {
+            return AgentResult::failure(sprintf(
+                'Keyword pool still low (%d eligible): %d real queries considered, none distinct from existing posts',
+                $after, $out['considered'],
+            ));
+        }
+
+        return AgentResult::success(
+            sprintf('Keyword pool refilled: +%d keyword(s), %d -> %d eligible', count($out['added']), $before, $after),
+            ['added' => $out['added'], 'eligible_before' => $before, 'eligible_after' => $after, 'sources' => $out['sources']],
+        );
+    }
+
+    protected function runTask(AgentTask $task): AgentResult
+    {
+        $this->requirePermission('db.read');
+
+        if (($task->context['event'] ?? null) === 'KEYWORD_POOL_LOW') {
+            return $this->refillKeywordPool($task);
+        }
+
+        $inputs = $task->inputs ?: [];
+
+        $wanted = array_filter(array_map(
+            fn ($v) => trim(basename(rtrim((string) $v, '/'))),
+            (array) ($inputs['slugs'] ?? $inputs['slug'] ?? $inputs['urls'] ?? $inputs['url'] ?? []),
+        ));
+
+        // Signals that speak to decay specifically, rather than every gap type.
+        $decaySignals = ['thin_content', 'stale_no_keyword', 'no_target_keyword', 'low_tone_score'];
+
+        $all   = $this->findGaps();
+        $found = [];
+
+        foreach ($decaySignals as $signal) {
+            foreach ($all[$signal] ?? [] as $row) {
+                if ($wanted && ! in_array($row['slug'] ?? '', $wanted, true)) {
+                    continue;
+                }
+
+                $found[$signal][] = ['slug' => $row['slug'] ?? null, 'id' => $row['id'] ?? null];
+            }
+        }
+
+        $count = array_sum(array_map('count', $found));
+
+        return AgentResult::success(
+            $wanted
+                ? sprintf('Checked %d named page(s); %d decay signal(s)', count($wanted), $count)
+                : sprintf('Checked all published posts; %d decay signal(s)', $count),
+            [
+                'scope'          => $wanted ? array_values($wanted) : 'all_published',
+                'signals_found'  => $count,
+                'by_signal'      => array_map('count', $found),
+                'pages'          => $found,
+            ],
+        );
+    }
+
     protected function run(): AgentResult
     {
         $recipient = $this->cfg('report_email', config('mail.from.address', 'hello@techgeekstudio.com'));
@@ -35,12 +137,10 @@ class SeoContentGapAgent extends BaseAgent
 
         if ($total === 0) {
             $this->info('SEO audit: no gaps found');
-            return AgentResult::success('No SEO gaps found — content is healthy ✅', ['total_gaps' => 0]);
+            return AgentResult::success('No stored-content gaps found in this scan', ['total_gaps' => 0]);
         }
 
-        $ai      = app(AiProviderService::class);
-        $summary = $this->generatePrioritySummary($ai, $gaps, $total);
-        $html    = $this->buildReport($gaps, $summary, $total);
+        $html    = $this->buildReport($gaps, $total);
 
         try {
             Mail::html($html, function ($mail) use ($recipient, $total) {
@@ -50,7 +150,7 @@ class SeoContentGapAgent extends BaseAgent
             });
 
             $this->info('SEO gap report sent', ['recipient' => $recipient, 'total_gaps' => $total]);
-            return AgentResult::success("SEO report sent — {$total} gap(s) found", ['total_gaps' => $total, 'breakdown' => array_map('count', $gaps)]);
+            return AgentResult::success("SEO report sent — {$total} finding(s) and verification gap(s)", ['total_gaps' => $total, 'breakdown' => array_map('count', $gaps), 'findings' => $gaps]);
 
         } catch (\Throwable $e) {
             return AgentResult::failure('Report email failed: ' . $e->getMessage());
@@ -65,6 +165,7 @@ class SeoContentGapAgent extends BaseAgent
             'no_target_keyword'       => [],
             'thin_content'            => [],
             'no_og_image'             => [],
+            'og_verification_unavailable' => [],
             'low_tone_score'          => [],
             'no_tags'                 => [],
             'stale_no_keyword'        => [],
@@ -91,7 +192,9 @@ class SeoContentGapAgent extends BaseAgent
                     $gaps['thin_content'][] = $ref + ['word_count' => $blog->word_count ?? 0];
                 }
 
-                if ($blog->ai_generated && ($blog->ai_tone_score ?? 1.0) < 0.6) {
+                // Higher ai_tone_score = MORE AI tells. This previously read
+                // "< 0.6", which selected the cleanest posts on the site.
+                if ($blog->ai_generated && ($blog->ai_tone_score ?? 0) >= 6) {
                     $gaps['low_tone_score'][] = $ref + ['tone_score' => $blog->ai_tone_score];
                 }
 
@@ -107,7 +210,8 @@ class SeoContentGapAgent extends BaseAgent
         });
 
         // ── Page audits ────────────────────────────────────────────────────
-        Page::where('is_published', true)->chunk(50, function ($pages) use (&$gaps) {
+        $rendered = new RenderedPageMetadataService;
+        Page::where('is_published', true)->chunk(50, function ($pages) use (&$gaps, $rendered) {
             foreach ($pages as $page) {
                 $ref = ['id' => $page->id, 'slug' => $page->slug, 'title' => $page->page_name];
 
@@ -120,7 +224,13 @@ class SeoContentGapAgent extends BaseAgent
                 }
 
                 if (empty($page->og_image)) {
-                    $gaps['no_og_image'][] = $ref + ['type' => 'page'];
+                    $evidence = $this->can('http.read')
+                        ? $rendered->inspect((string) $page->slug)
+                        : ['status' => 'unavailable', 'reason' => 'http.read permission is required'];
+                    if ($evidence['status'] !== 'verified') {
+                        $category = $evidence['status'] === 'missing' ? 'no_og_image' : 'og_verification_unavailable';
+                        $gaps[$category][] = $ref + ['type' => 'page', 'evidence' => $evidence];
+                    }
                 }
             }
         });
@@ -129,37 +239,7 @@ class SeoContentGapAgent extends BaseAgent
         return array_filter($gaps, fn($list) => count($list) > 0);
     }
 
-    private function generatePrioritySummary(AiProviderService $ai, array $gaps, int $total): string
-    {
-        $breakdown = implode("\n", array_map(
-            fn($k, $v) => "- " . ucwords(str_replace('_', ' ', $k)) . ": " . count($v) . " items",
-            array_keys($gaps), $gaps
-        ));
-
-        $prompt = <<<PROMPT
-You are an SEO strategist. Write a 3-4 sentence priority summary for a content team based on this audit.
-
-Total gaps: {$total}
-Breakdown:
-{$breakdown}
-
-Focus on:
-1. The highest-impact issues to fix first (missing meta descriptions + thin content hurt rankings most)
-2. Quick wins (adding tags, keywords)
-3. One action to take this week
-
-Tone: direct, actionable, no fluff. Plain text, no markdown.
-PROMPT;
-
-        try {
-            return $ai->generate($prompt, 'You are a senior SEO strategist writing to a content team.', 250);
-        } catch (\Throwable $e) {
-            $this->warning('AI summary failed: ' . $e->getMessage());
-            return "Audit found {$total} SEO gaps across your content library. Prioritise fixing missing meta descriptions and thin content first, as these have the highest ranking impact. Then address missing target keywords and OG images.";
-        }
-    }
-
-    private function buildReport(array $gaps, string $summary, int $total): string
+    private function buildReport(array $gaps, int $total): string
     {
         $week = now()->format('d M Y');
 
@@ -169,16 +249,24 @@ PROMPT;
             'no_target_keyword'       => ['label' => 'No Target Keyword',         'color' => '#FF9D00', 'tip' => 'Set primary keyword to guide internal linking'],
             'thin_content'            => ['label' => 'Thin Content (<300 words)', 'color' => '#FF9D00', 'tip' => 'Expand to 600+ words with examples & FAQs'],
             'no_og_image'             => ['label' => 'No OG / Social Image',      'color' => '#7B2FFF', 'tip' => 'Add 1200×630 image for social sharing'],
+            'og_verification_unavailable' => ['label' => 'OG Verification Unavailable', 'color' => '#8888AA', 'tip' => 'Stored image is empty; verify the public page before changing it'],
             'low_tone_score'          => ['label' => 'Low Human Tone Score',      'color' => '#7B2FFF', 'tip' => 'Re-run through HumanTone tool to humanise'],
             'no_tags'                 => ['label' => 'Missing Tags',              'color' => '#0AFF9D', 'tip' => 'Add 3–5 tags to improve cross-linking'],
             'stale_no_keyword'        => ['label' => 'Stale (6m+) No Keyword',   'color' => '#0AFF9D', 'tip' => 'Update + add keyword to recover old rankings'],
         ];
 
+        $firstIssue = array_key_first(array_intersect_key($labelsMap, $gaps));
+        $summary = "The audit found {$total} SEO gaps. Review the findings below.";
+        if ($firstIssue !== null) {
+            $summary .= ' Start with ' . strtolower($labelsMap[$firstIssue]['label']) . '.';
+        }
+
+
         $tableRows = '';
         foreach ($gaps as $key => $items) {
             $meta   = $labelsMap[$key] ?? ['label' => $key, 'color' => '#888', 'tip' => ''];
             $count  = count($items);
-            $sample = implode(', ', array_slice(array_column($items, 'slug'), 0, 3));
+            $sample = e(implode(', ', array_slice(array_column($items, 'slug'), 0, 3)));
             if (count($items) > 3) $sample .= ' …';
 
             $tableRows .= <<<ROW
@@ -207,7 +295,7 @@ ROW;
 
   <!-- Summary -->
   <div style="background:linear-gradient(135deg,rgba(123,47,255,.15),rgba(10,255,157,.08));border:1px solid rgba(123,47,255,.4);border-radius:12px;padding:20px 24px;margin-bottom:24px;">
-    <p style="color:#7B2FFF;font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px">AI Priority Summary</p>
+    <p style="color:#7B2FFF;font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px">Audit Summary</p>
     <p style="color:#D0D0E8;line-height:1.7;margin:0">{$summary}</p>
   </div>
 
@@ -215,8 +303,8 @@ ROW;
   <div style="background:#13132a;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:18px 24px;margin-bottom:24px;display:flex;align-items:center;">
     <span style="color:#FF3CAC;font-size:2.4rem;font-weight:900;margin-right:16px">{$total}</span>
     <div>
-      <p style="color:#F0F0FF;font-weight:700;margin:0">Total SEO Gaps Found</p>
-      <p style="color:#8888AA;font-size:.85rem;margin:4px 0 0">Fix these to improve organic rankings and CTR</p>
+      <p style="color:#F0F0FF;font-weight:700;margin:0">Findings and Verification Gaps</p>
+      <p style="color:#8888AA;font-size:.85rem;margin:4px 0 0">Review the evidence and verify unavailable checks before making changes</p>
     </div>
   </div>
 

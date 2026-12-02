@@ -27,8 +27,8 @@ export default function NotFound() {
           50% { transform: translateY(-18px); }
         }
         @keyframes glowPulse {
-          0%, 100% { text-shadow: 0 0 20px #0AFF9D, 0 0 40px #0AFF9D, 0 0 80px #0AFF9D33; }
-          50% { text-shadow: 0 0 40px #7B2FFF, 0 0 80px #7B2FFF, 0 0 120px #7B2FFF55; }
+          0%, 100% { text-shadow: 0 0 20px #2563EB, 0 0 40px #2563EB, 0 0 80px #2563EB33; }
+          50% { text-shadow: 0 0 40px #4338CA, 0 0 80px #4338CA, 0 0 120px #4338CA55; }
         }
         @keyframes scanLine {
           0% { top: -2px; }
@@ -39,8 +39,8 @@ export default function NotFound() {
           to { opacity: 1; transform: translateY(0); }
         }
         @keyframes borderGlow {
-          0%, 100% { border-color: #0AFF9D44; box-shadow: 0 0 12px #0AFF9D22; }
-          50% { border-color: #7B2FFF66; box-shadow: 0 0 20px #7B2FFF33; }
+          0%, 100% { border-color: #2563EB44; box-shadow: 0 0 12px #2563EB22; }
+          50% { border-color: #4338CA66; box-shadow: 0 0 20px #4338CA33; }
         }
         @keyframes spin {
           from { transform: rotate(0deg); }
@@ -59,7 +59,7 @@ export default function NotFound() {
 
         .not-found-wrap {
           min-height: 100vh;
-          background: #030712;
+          background: #F8F9FA;
           display: flex;
           flex-direction: column;
           align-items: center;
@@ -74,27 +74,27 @@ export default function NotFound() {
           position: absolute;
           inset: 0;
           background:
-            radial-gradient(ellipse 60% 40% at 30% 20%, #7B2FFF18 0%, transparent 60%),
-            radial-gradient(ellipse 50% 35% at 75% 75%, #FF3CAC14 0%, transparent 55%),
-            radial-gradient(ellipse 40% 30% at 60% 10%, #0AFF9D10 0%, transparent 50%);
+            radial-gradient(ellipse 60% 40% at 30% 20%, #4338CA18 0%, transparent 60%),
+            radial-gradient(ellipse 50% 35% at 75% 75%, #7C3AED14 0%, transparent 55%),
+            radial-gradient(ellipse 40% 30% at 60% 10%, #2563EB10 0%, transparent 50%);
           pointer-events: none;
         }
         .grid-bg {
           position: absolute;
           inset: 0;
           background-image:
-            linear-gradient(#0AFF9D08 1px, transparent 1px),
-            linear-gradient(90deg, #0AFF9D08 1px, transparent 1px);
+            linear-gradient(#2563EB08 1px, transparent 1px),
+            linear-gradient(90deg, #2563EB08 1px, transparent 1px);
           background-size: 60px 60px;
           pointer-events: none;
         }
         .four-o-four {
           font-size: clamp(7rem, 22vw, 16rem);
-          font-weight: 900;
+          font-weight: 700;
           line-height: 1;
           letter-spacing: -0.04em;
           color: transparent;
-          -webkit-text-stroke: 2px #0AFF9D;
+          -webkit-text-stroke: 2px #2563EB;
           animation: floatUp 4s ease-in-out infinite, glowPulse 3s ease-in-out infinite;
           position: relative;
           user-select: none;
@@ -103,7 +103,7 @@ export default function NotFound() {
           content: '404';
           position: absolute;
           inset: 0;
-          color: #0AFF9D;
+          color: #2563EB;
           opacity: 0.05;
           filter: blur(12px);
           transform: scale(1.02);
@@ -118,14 +118,14 @@ export default function NotFound() {
           left: 0;
           right: 0;
           height: 2px;
-          background: linear-gradient(90deg, transparent, #0AFF9D, transparent);
+          background: linear-gradient(90deg, transparent, #2563EB, transparent);
           animation: scanLine 2.5s linear infinite;
           pointer-events: none;
         }
         .orbit-ring {
           position: absolute;
           border-radius: 50%;
-          border: 1px solid #7B2FFF33;
+          border: 1px solid #4338CA33;
           pointer-events: none;
         }
         .orbit-ring-1 {
@@ -138,7 +138,7 @@ export default function NotFound() {
           width: 600px; height: 600px;
           top: 50%; left: 50%;
           margin-top: -300px; margin-left: -300px;
-          border-color: #FF3CAC18;
+          border-color: #7C3AED18;
           animation: counterSpin 30s linear infinite;
         }
         .orbit-dot {
@@ -146,11 +146,11 @@ export default function NotFound() {
           width: 6px;
           height: 6px;
           border-radius: 50%;
-          background: #0AFF9D;
+          background: #2563EB;
           top: -3px;
           left: 50%;
           margin-left: -3px;
-          box-shadow: 0 0 8px #0AFF9D;
+          box-shadow: 0 0 8px #2563EB;
         }
         .content-block {
           text-align: center;
@@ -161,12 +161,12 @@ export default function NotFound() {
           display: inline-flex;
           align-items: center;
           gap: 6px;
-          background: #0AFF9D15;
-          border: 1px solid #0AFF9D40;
+          background: #2563EB15;
+          border: 1px solid #2563EB40;
           border-radius: 50px;
           padding: 6px 16px;
           font-size: 0.78rem;
-          color: #0AFF9D;
+          color: #2563EB;
           letter-spacing: 0.1em;
           text-transform: uppercase;
           margin-bottom: 1.5rem;
@@ -174,9 +174,9 @@ export default function NotFound() {
         .badge-dot {
           width: 6px; height: 6px;
           border-radius: 50%;
-          background: #0AFF9D;
+          background: #2563EB;
           display: inline-block;
-          box-shadow: 0 0 6px #0AFF9D;
+          box-shadow: 0 0 6px #2563EB;
         }
         .headline {
           font-size: clamp(1.5rem, 4vw, 2.25rem);
@@ -206,19 +206,19 @@ export default function NotFound() {
           display: inline-flex;
           align-items: center;
           gap: 8px;
-          background: linear-gradient(135deg, #0AFF9D, #00cc7a);
-          color: #030712;
+          background: linear-gradient(135deg, #2563EB, #00cc7a);
+          color: #F8F9FA;
           font-weight: 700;
           font-size: 0.95rem;
           padding: 12px 28px;
           border-radius: 10px;
           text-decoration: none;
           transition: transform 0.2s, box-shadow 0.2s;
-          box-shadow: 0 4px 20px #0AFF9D44;
+          box-shadow: 0 4px 20px #2563EB44;
         }
         .btn-primary:hover {
           transform: translateY(-2px);
-          box-shadow: 0 8px 30px #0AFF9D66;
+          box-shadow: 0 8px 30px #2563EB66;
         }
         .btn-secondary {
           display: inline-flex;
@@ -235,7 +235,7 @@ export default function NotFound() {
           transition: border-color 0.2s, color 0.2s, transform 0.2s;
         }
         .btn-secondary:hover {
-          border-color: #7B2FFF88;
+          border-color: #4338CA88;
           color: #c084fc;
           transform: translateY(-2px);
         }
@@ -252,7 +252,7 @@ export default function NotFound() {
           .quick-grid { grid-template-columns: repeat(2, 1fr); }
         }
         .quick-card {
-          background: #0d1117;
+          background: #F1F5F9;
           border: 1px solid #1f2937;
           border-radius: 12px;
           padding: 14px 12px;
@@ -265,8 +265,8 @@ export default function NotFound() {
           text-align: center;
         }
         .quick-card:hover {
-          border-color: #0AFF9D55;
-          background: #0AFF9D08;
+          border-color: #2563EB55;
+          background: #2563EB08;
           transform: translateY(-3px);
           animation: borderGlow 2s ease-in-out infinite;
         }
@@ -319,7 +319,7 @@ export default function NotFound() {
           {/* Headline */}
           <h1 className="headline">
             Lost in the{" "}
-            <span style={{ color: "#0AFF9D" }}>Digital Space?</span>
+            <span style={{ color: "#2563EB" }}>Digital Space?</span>
           </h1>
 
           <p className="sub">

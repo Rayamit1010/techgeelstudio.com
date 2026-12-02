@@ -178,8 +178,8 @@ export default function ClientsPage() {
       {/* Stats */}
       <div className="cl-stats">
         <div className="cl-stat"><span className="cl-stat-v">{clients.length}</span><span className="cl-stat-l">Total</span></div>
-        <div className="cl-stat"><span className="cl-stat-v" style={{ color: "#0AFF9D" }}>{active}</span><span className="cl-stat-l">Active</span></div>
-        <div className="cl-stat"><span className="cl-stat-v" style={{ color: "#FF3CAC" }}>{clients.length - active}</span><span className="cl-stat-l">Suspended</span></div>
+        <div className="cl-stat"><span className="cl-stat-v" style={{ color: "#2563EB" }}>{active}</span><span className="cl-stat-l">Active</span></div>
+        <div className="cl-stat"><span className="cl-stat-v" style={{ color: "#7C3AED" }}>{clients.length - active}</span><span className="cl-stat-l">Suspended</span></div>
       </div>
 
       {/* Create form */}
@@ -212,7 +212,7 @@ export default function ClientsPage() {
                     <td>{c.company || "—"}</td>
                     <td>{c.invoice_count}</td>
                     <td>{fmtDate(c.last_login_at)}</td>
-                    <td><span className="cl-badge" style={c.status === "active" ? { color: "#0AFF9D", background: "rgba(10,255,157,0.12)" } : { color: "#FF3CAC", background: "rgba(255,60,172,0.12)" }}>{c.status}</span></td>
+                    <td><span className="cl-badge" style={c.status === "active" ? { color: "#2563EB", background: "rgba(37,99,235,0.12)" } : { color: "#7C3AED", background: "rgba(124,58,237,0.12)" }}>{c.status}</span></td>
                     <td className="cl-actions">
                       <button className="cl-act" onClick={() => openDocs(c)}>Docs</button>
                       <button className="cl-act" disabled={busyId === c.id} onClick={() => toggleStatus(c)}>{c.status === "active" ? "Suspend" : "Activate"}</button>
@@ -260,18 +260,18 @@ export default function ClientsPage() {
         </div>
       )}
 
-      {toast && <div className="cl-toast" style={{ borderColor: toast.ok ? "#0AFF9D" : "#FF3CAC" }}>{toast.msg}</div>}
+      {toast && <div className="cl-toast" style={{ borderColor: toast.ok ? "#2563EB" : "#7C3AED" }}>{toast.msg}</div>}
 
       <style>{`
         .cl-wrap { padding: 1.5rem; }
         .cl-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
         .cl-head h1 { font-size: 1.5rem; font-weight: 800; margin: 0; }
         .cl-head p { color: var(--color-text-secondary); font-size: 0.875rem; margin: 0.25rem 0 0; }
-        .cl-head code, .cl-hint code { background: rgba(255,255,255,0.06); padding: 0.1rem 0.35rem; border-radius: 5px; font-size: 0.85em; }
+        .cl-head code, .cl-hint code { background: rgba(15, 23, 42, 0.06); padding: 0.1rem 0.35rem; border-radius: 5px; font-size: 0.85em; }
         .cl-head-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-        .cl-btn { background: rgba(255,255,255,0.05); border: 1px solid var(--color-border); color: var(--color-text-primary); border-radius: 8px; padding: 0.5rem 1rem; font-size: 0.85rem; cursor: pointer; }
-        .cl-btn:hover:not(:disabled) { border-color: var(--color-mint, #0AFF9D); }
-        .cl-btn-primary { background: linear-gradient(135deg, #7B2FFF, #0AFF9D); color: #fff; border: none; font-weight: 700; }
+        .cl-btn { background: rgba(15, 23, 42, 0.05); border: 1px solid var(--color-border); color: var(--color-text-primary); border-radius: 8px; padding: 0.5rem 1rem; font-size: 0.85rem; cursor: pointer; }
+        .cl-btn:hover:not(:disabled) { border-color: var(--color-mint, #2563EB); }
+        .cl-btn-primary { background: linear-gradient(135deg, #4338CA, #2563EB); color: #fff; border: none; font-weight: 700; }
         .cl-btn:disabled { opacity: 0.6; cursor: default; }
         .cl-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
         .cl-stat { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: 12px; padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.2rem; }
@@ -279,8 +279,8 @@ export default function ClientsPage() {
         .cl-stat-l { font-size: 0.72rem; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.05em; }
         .cl-form { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: 12px; padding: 1.25rem; margin-bottom: 1.5rem; }
         .cl-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; margin-bottom: 0.75rem; }
-        .cl-input { background: rgba(255,255,255,0.05); border: 1px solid var(--color-border); border-radius: 8px; padding: 0.6rem 0.85rem; color: var(--color-text-primary); font-size: 0.9rem; outline: none; }
-        .cl-input:focus { border-color: #7B2FFF; }
+        .cl-input { background: rgba(15, 23, 42, 0.05); border: 1px solid var(--color-border); border-radius: 8px; padding: 0.6rem 0.85rem; color: var(--color-text-primary); font-size: 0.9rem; outline: none; }
+        .cl-input:focus { border-color: #4338CA; }
         .cl-hint { font-size: 0.78rem; color: var(--color-text-muted); margin: 0 0 0.85rem; }
         .cl-table-wrap { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: 12px; overflow-x: auto; }
         .cl-empty { padding: 3rem; text-align: center; color: var(--color-text-secondary); font-size: 0.9rem; }
@@ -292,11 +292,11 @@ export default function ClientsPage() {
         .cl-badge { font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 100px; text-transform: capitalize; }
         .cl-actions { display: flex; gap: 0.4rem; flex-wrap: wrap; }
         .cl-act { background: transparent; border: 1px solid var(--color-border); color: var(--color-text-secondary); border-radius: 7px; padding: 0.3rem 0.6rem; font-size: 0.75rem; cursor: pointer; white-space: nowrap; }
-        .cl-act:hover:not(:disabled) { border-color: var(--color-mint, #0AFF9D); color: var(--color-text-primary); }
-        .cl-act-danger:hover:not(:disabled) { border-color: #FF3CAC; color: #FF3CAC; }
+        .cl-act:hover:not(:disabled) { border-color: var(--color-mint, #2563EB); color: var(--color-text-primary); }
+        .cl-act-danger:hover:not(:disabled) { border-color: #7C3AED; color: #7C3AED; }
         .cl-act:disabled { opacity: 0.5; cursor: default; }
         .cl-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: flex; align-items: flex-start; justify-content: center; padding: 5vh 1rem; z-index: 200; overflow-y: auto; }
-        .cl-modal { width: 100%; max-width: 560px; background: var(--color-bg-dark, #0D0D1F); border: 1px solid var(--color-border); border-radius: 14px; padding: 1.5rem; }
+        .cl-modal { width: 100%; max-width: 560px; background: var(--color-bg-dark, #FFFFFF); border: 1px solid var(--color-border); border-radius: 14px; padding: 1.5rem; }
         .cl-modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
         .cl-modal-head h3 { margin: 0; font-size: 1.1rem; }
         .cl-x { background: none; border: none; color: var(--color-text-secondary); font-size: 1.5rem; line-height: 1; cursor: pointer; }

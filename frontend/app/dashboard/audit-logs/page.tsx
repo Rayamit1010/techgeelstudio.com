@@ -37,34 +37,34 @@ const KNOWN_ACTIONS = [
 ];
 
 const ACTION_COLOR: Record<string, string> = {
-  created:        "#0AFF9D",
-  published:      "#0AFF9D",
-  approved:       "#0AFF9D",
-  updated:        "#7B2FFF",
-  toggled:        "#7B2FFF",
-  status_changed: "#7B2FFF",
+  created:        "#2563EB",
+  published:      "#2563EB",
+  approved:       "#2563EB",
+  updated:        "#4338CA",
+  toggled:        "#4338CA",
+  status_changed: "#4338CA",
   sent:           "#5B8FF9",
   ran:            "#5B8FF9",
   exported:       "#5B8FF9",
-  deleted:        "#FF3CAC",
-  dismissed:      "#FF3CAC",
+  deleted:        "#7C3AED",
+  dismissed:      "#7C3AED",
   archived:       "#FF9D00",
   logged_in:      "#8888AA",
   logged_out:     "#8888AA",
 };
 
 const ACTION_BG: Record<string, string> = {
-  created:        "rgba(10,255,157,0.12)",
-  published:      "rgba(10,255,157,0.12)",
-  approved:       "rgba(10,255,157,0.12)",
-  updated:        "rgba(123,47,255,0.12)",
-  toggled:        "rgba(123,47,255,0.12)",
-  status_changed: "rgba(123,47,255,0.12)",
+  created:        "rgba(37,99,235,0.12)",
+  published:      "rgba(37,99,235,0.12)",
+  approved:       "rgba(37,99,235,0.12)",
+  updated:        "rgba(67,56,202,0.12)",
+  toggled:        "rgba(67,56,202,0.12)",
+  status_changed: "rgba(67,56,202,0.12)",
   sent:           "rgba(91,143,249,0.12)",
   ran:            "rgba(91,143,249,0.12)",
   exported:       "rgba(91,143,249,0.12)",
-  deleted:        "rgba(255,60,172,0.12)",
-  dismissed:      "rgba(255,60,172,0.12)",
+  deleted:        "rgba(124,58,237,0.12)",
+  dismissed:      "rgba(124,58,237,0.12)",
   archived:       "rgba(255,157,0,0.12)",
   logged_in:      "rgba(136,136,170,0.12)",
   logged_out:     "rgba(136,136,170,0.12)",
@@ -211,9 +211,9 @@ export default function AuditLogsPage() {
       {/* Stats strip */}
       <div className="al-stats">
         {[
-          { label: "Total (this page)", value: entries.length, color: "#F0F0FF" },
-          { label: "Total records", value: meta?.total ?? "—", color: "#0AFF9D" },
-          { label: "On this page today", value: totalToday, color: "#7B2FFF" },
+          { label: "Total (this page)", value: entries.length, color: "#0F172A" },
+          { label: "Total records", value: meta?.total ?? "—", color: "#2563EB" },
+          { label: "On this page today", value: totalToday, color: "#4338CA" },
           { label: "Unique users", value: uniqueUsers, color: "#FFB800" },
           { label: "Modules touched", value: uniqueModules, color: "#5B8FF9" },
         ].map(({ label, value, color }) => (
@@ -462,14 +462,14 @@ export default function AuditLogsPage() {
           font-size: 0.78rem; color: var(--color-text-primary); cursor: pointer;
           transition: border-color .15s;
         }
-        .al-select:focus { outline: none; border-color: rgba(10,255,157,0.4); }
+        .al-select:focus { outline: none; border-color: rgba(37,99,235,0.4); }
         .al-clear-btn {
-          background: transparent; border: 1px solid rgba(255,60,172,0.3);
+          background: transparent; border: 1px solid rgba(124,58,237,0.3);
           border-radius: 7px; padding: 0.35rem 0.75rem;
-          font-size: 0.72rem; color: #FF3CAC; cursor: pointer; transition: all .15s;
+          font-size: 0.72rem; color: #7C3AED; cursor: pointer; transition: all .15s;
           white-space: nowrap;
         }
-        .al-clear-btn:hover { background: rgba(255,60,172,0.1); }
+        .al-clear-btn:hover { background: rgba(124,58,237,0.1); }
         .al-filter-info { margin-left: auto; font-size: 0.72rem; color: var(--color-text-muted); }
 
         /* Table wrap */
@@ -492,11 +492,11 @@ export default function AuditLogsPage() {
           white-space: nowrap; background: var(--color-bg-card);
           position: sticky; top: 0; z-index: 1;
         }
-        .al-row td { padding: 0.625rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.04); vertical-align: middle; }
+        .al-row td { padding: 0.625rem 1rem; border-bottom: 1px solid rgba(15,23,42,0.03); vertical-align: middle; }
         .al-row:last-child td { border-bottom: none; }
         .al-row-clickable { cursor: pointer; }
-        .al-row-clickable:hover td { background: rgba(255,255,255,0.02); }
-        .al-row-expanded td { background: rgba(10,255,157,0.03); }
+        .al-row-clickable:hover td { background: rgba(15, 23, 42, 0.02); }
+        .al-row-expanded td { background: rgba(37,99,235,0.03); }
 
         /* Cells */
         .al-td-time { white-space: nowrap; min-width: 110px; }
@@ -506,7 +506,7 @@ export default function AuditLogsPage() {
         .al-user { display: flex; align-items: center; gap: 0.5rem; }
         .al-avatar {
           width: 26px; height: 26px; border-radius: 50%;
-          background: rgba(123,47,255,0.15); color: #7B2FFF;
+          background: rgba(67,56,202,0.15); color: #4338CA;
           font-size: 0.6rem; font-weight: 800;
           display: flex; align-items: center; justify-content: center; flex-shrink: 0;
         }
@@ -523,7 +523,7 @@ export default function AuditLogsPage() {
           display: inline-flex; align-items: center;
           font-size: 0.65rem; font-weight: 600; padding: 0.15rem 0.55rem;
           border-radius: 100px; white-space: nowrap; text-transform: capitalize;
-          background: rgba(255,255,255,0.06); color: var(--color-text-secondary);
+          background: rgba(15, 23, 42, 0.06); color: var(--color-text-secondary);
           border: 1px solid var(--color-border);
         }
 
@@ -543,18 +543,18 @@ export default function AuditLogsPage() {
           display: flex; align-items: center; justify-content: center;
           transition: all .15s;
         }
-        .al-expand-btn:hover, .al-expand-btn.open { background: rgba(10,255,157,0.1); border-color: rgba(10,255,157,0.4); color: #0AFF9D; }
+        .al-expand-btn:hover, .al-expand-btn.open { background: rgba(37,99,235,0.1); border-color: rgba(37,99,235,0.4); color: #2563EB; }
 
         /* Diff panel */
         .al-diff-row-wrap td { padding: 0; }
-        .al-diff-panel { padding: 1rem 1.25rem; background: rgba(10,255,157,0.03); border-top: 1px solid rgba(10,255,157,0.1); }
+        .al-diff-panel { padding: 1rem 1.25rem; background: rgba(37,99,235,0.03); border-top: 1px solid rgba(37,99,235,0.1); }
         .al-diff-header { font-size: 0.75rem; font-weight: 600; color: var(--color-text-secondary); margin-bottom: 0.75rem; }
 
         .al-diff-table { width: 100%; border-collapse: collapse; font-size: 0.72rem; }
         .al-diff-table th { text-align: left; padding: 0.3rem 0.6rem; font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-text-muted); border-bottom: 1px solid var(--color-border); }
-        .al-diff-table td { padding: 0.35rem 0.6rem; border-bottom: 1px solid rgba(255,255,255,0.04); vertical-align: top; }
+        .al-diff-table td { padding: 0.35rem 0.6rem; border-bottom: 1px solid rgba(15,23,42,0.03); vertical-align: top; }
         .al-diff-row.changed .al-diff-old { color: #ff6060; }
-        .al-diff-row.changed .al-diff-new { color: #0AFF9D; }
+        .al-diff-row.changed .al-diff-new { color: #2563EB; }
         .al-diff-key  { font-weight: 600; color: var(--color-text-secondary); white-space: nowrap; font-family: monospace; font-size: 0.7rem; }
         .al-diff-old code, .al-diff-new code { font-family: monospace; font-size: 0.7rem; word-break: break-all; }
         .al-nil { color: var(--color-text-muted); font-style: italic; }

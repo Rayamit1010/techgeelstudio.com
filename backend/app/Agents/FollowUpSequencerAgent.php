@@ -5,6 +5,7 @@ namespace App\Agents;
 use App\Models\Lead;
 use App\Services\AiProviderService;
 use App\Services\WhatsappService;
+use App\Support\LeadContactDelivery;
 use Illuminate\Support\Facades\Mail;
 
 /**
@@ -20,7 +21,7 @@ use Illuminate\Support\Facades\Mail;
  * Config keys:
  *   use_whatsapp   — send WhatsApp messages in addition to email (default: true)
  *   max_per_run    — max leads to process per run (default: 30)
- *   pause_statuses — comma-separated statuses to skip (default: "won,lost,spam")
+ *   pause_statuses — comma-separated statuses to skip (default: "won,lost")
  */
 class FollowUpSequencerAgent extends BaseAgent
 {
@@ -32,48 +33,74 @@ class FollowUpSequencerAgent extends BaseAgent
     {
         $useWhatsApp  = (bool)   $this->cfg('use_whatsapp', true);
         $maxPerRun    = (int)    $this->cfg('max_per_run', 30);
-        $pauseStatuses = explode(',', $this->cfg('pause_statuses', 'won,lost,spam'));
+        if ($maxPerRun <= 0) {
+            return AgentResult::skipped('sequence batch limit is disabled');
+        }
+        // The old default "won,lost,spam" named two statuses leads.status does
+        // not have and missed 'converted', so a lead who became a customer
+        // stayed in the follow-up sequence.
+        $pauseStatuses = array_unique(array_merge(['won', 'lost', 'converted'],
+            array_map('trim', explode(',', $this->cfg('pause_statuses', 'won,lost')))));
 
-        $leads = Lead::whereNotNull('email')
+        $leads = Lead::prospects()->whereNotNull('email')
             ->whereNull('unsubscribed_at')   // never contact opted-out leads
             ->whereNotIn('status', $pauseStatuses)
-            ->where('created_at', '>=', now()->subDays(35))
-            ->where(function ($q) {
-                $q->whereNull('notes')
-                  ->orWhere('notes', 'not like', '%[seq-d30%');
-            })
-            ->limit($maxPerRun)
-            ->get();
-
-        if ($leads->isEmpty()) {
-            return AgentResult::skipped('no leads in sequence window');
-        }
+            ->where('created_at', '>=', now()->subDays(35));
 
         $ai          = app(AiProviderService::class);
         $wa          = $useWhatsApp ? app(WhatsappService::class) : null;
-        $emailed     = $whatsapped = $skipped = $failed = 0;
+        $emailed     = $held = $whatsapped = $skipped = $failed = $processed = 0;
 
-        foreach ($leads as $lead) {
+        // Cursor through held rows without letting them exhaust the work limit.
+        foreach ($leads->lazyById(100) as $lead) {
             try {
-                $step = $this->determineNextStep($lead);
+                $step = $this->determineNextStep($lead, $useWhatsApp);
                 if (!$step) { $skipped++; continue; }
+                if ($processed >= $maxPerRun) { break; }
+                $processed++;
 
                 [$day, $tag] = $step;
-
-                $emailHtml = $this->generateFollowUp($ai, $lead, $day);
-                $this->sendEmail($lead, $emailHtml, $day);
-                $emailed++;
-
+                $waTag = $tag . '-wa';
                 if ($wa && $lead->phone && $day >= 3) {
-                    $this->sendWhatsApp($wa, $lead, $day);
-                    $whatsapped++;
+                    // Persist intent before either submission. A failed WhatsApp
+                    // send remains due even if email approval arrives first.
+                    LeadContactDelivery::requested($lead, $waTag . '-required');
                 }
 
-                $lead->update([
-                    'notes' => trim(($lead->notes ?? '') . " [{$tag}:" . now()->toDateString() . ']'),
-                ]);
+                if (! LeadContactDelivery::completed($lead, $tag) && ! LeadContactDelivery::blocked($lead, $tag)) {
+                    try {
+                        $emailHtml = $this->generateFollowUp($ai, $lead, $day);
+                        if ($this->sendEmail($lead, $emailHtml, $day)) {
+                            LeadContactDelivery::submitted($lead, $tag);
+                            $emailed++;
+                        } else {
+                            $held++;
+                        }
+                    } catch (\Throwable $e) {
+                        $this->warning("Email D+{$day} failed for lead #{$lead->id}: " . $e->getMessage());
+                        $failed++;
+                    }
+                }
 
-                $this->info("Follow-up D+{$day} sent", ['lead_id' => $lead->id, 'day' => $day]);
+                // Channel approval/failure is independent: holding email must
+                // never prevent the configured WhatsApp draft from being made.
+                if ($wa && $lead->phone && $day >= 3
+                    && ! LeadContactDelivery::completed($lead, $waTag)
+                    && ! LeadContactDelivery::blocked($lead, $waTag, 'whatsapp')) {
+                    try {
+                        if ($this->sendWhatsApp($wa, $lead, $day)) {
+                            LeadContactDelivery::submitted($lead, $waTag);
+                            $whatsapped++;
+                        } elseif (LeadContactDelivery::blocked($lead, $waTag, 'whatsapp')) {
+                            $held++;
+                        } else {
+                            $failed++;
+                        }
+                    } catch (\Throwable $e) {
+                        $this->warning("WhatsApp D+{$day} failed for lead #{$lead->id}: " . $e->getMessage());
+                        $failed++;
+                    }
+                }
 
             } catch (\Throwable $e) {
                 $this->warning("Follow-up failed for lead #{$lead->id}: " . $e->getMessage());
@@ -81,24 +108,37 @@ class FollowUpSequencerAgent extends BaseAgent
             }
         }
 
-        $summary = "Sequences — emailed:{$emailed} whatsapp:{$whatsapped} skipped:{$skipped} failed:{$failed}";
-        return $emailed > 0
-            ? AgentResult::success($summary, compact('emailed', 'whatsapped', 'skipped', 'failed'))
-            : AgentResult::skipped('all leads already sequenced or no due steps');
+        $summary = "Sequences — submitted:{$emailed} awaiting approval:{$held} whatsapp:{$whatsapped} skipped:{$skipped} failed:{$failed}";
+        $metrics = compact('emailed', 'held', 'whatsapped', 'skipped', 'failed', 'processed');
+        if ($failed > 0) {
+            return AgentResult::failure($summary, $metrics);
+        }
+        return $processed > 0
+            ? AgentResult::success($summary, $metrics)
+            : AgentResult::skipped('all leads already sequenced, held, or no due steps');
     }
 
     /** Determine which day step is due next and hasn't been sent */
-    private function determineNextStep(Lead $lead): ?array
+    private function determineNextStep(Lead $lead, bool $useWhatsApp): ?array
     {
-        $notes      = $lead->notes ?? '';
         $ageInDays  = (int) $lead->created_at->diffInDays(now());
 
         foreach (self::SEQUENCE_DAYS as $day) {
             $tag = 'seq-d' . $day;
-            if (str_contains($notes, "[{$tag}:")) continue; // already sent
-
             if ($ageInDays >= $day) {
-                return [$day, $tag];
+                $emailDone = LeadContactDelivery::completed($lead, $tag);
+                $waTag = $tag . '-wa';
+                // Do not replay WhatsApp for historical email-only markers.
+                // New multichannel work records its intent before submission.
+                $waRequired = $useWhatsApp && $lead->phone && $day >= 3
+                    && (! $emailDone || LeadContactDelivery::completed($lead, $waTag . '-required'));
+                $waDone = ! $waRequired || LeadContactDelivery::completed($lead, $waTag);
+                if ($emailDone && $waDone) {
+                    continue;
+                }
+                $emailAvailable = ! $emailDone && ! LeadContactDelivery::blocked($lead, $tag);
+                $waAvailable = ! $waDone && ! LeadContactDelivery::blocked($lead, $waTag, 'whatsapp');
+                return ($emailAvailable || $waAvailable) ? [$day, $tag] : null;
             }
         }
         return null;
@@ -185,7 +225,7 @@ PROMPT;
 HTML;
     }
 
-    private function sendEmail(Lead $lead, string $html, int $day): void
+    private function sendEmail(Lead $lead, string $html, int $day): bool
     {
         $subjects = [
             1  => "Quick follow-up on your enquiry — TechGeekStudio",
@@ -195,14 +235,15 @@ HTML;
             30 => "One last thought from TechGeekStudio",
         ];
 
-        Mail::html($html, function ($mail) use ($lead, $subjects, $day) {
+        return Mail::html($html, function ($mail) use ($lead, $subjects, $day) {
+            \App\Support\LeadContactDelivery::headers($mail, $lead, 'seq-d' . $day);
             $mail->to($lead->email, $lead->name)
                  ->subject($subjects[$day] ?? "Checking in — TechGeekStudio")
                  ->from(config('mail.from.address', 'hello@techgeekstudio.com'), 'TechGeekStudio');
-        });
+        }) !== null;
     }
 
-    private function sendWhatsApp(WhatsappService $wa, Lead $lead, int $day): void
+    private function sendWhatsApp(WhatsappService $wa, Lead $lead, int $day): bool
     {
         $name    = explode(' ', trim($lead->name))[0];
         $service = $lead->service_interest ?? 'digital marketing';
@@ -216,7 +257,8 @@ HTML;
 
         $msg = $messages[$day] ?? null;
         if ($msg) {
-            $wa->sendText($lead->phone, $msg);
+            return $wa->sendText($lead->phone, $msg, $lead, 'seq-d' . $day . '-wa');
         }
+        return false;
     }
 }

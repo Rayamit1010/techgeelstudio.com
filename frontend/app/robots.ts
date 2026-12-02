@@ -59,11 +59,17 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/dashboard/", "/api/"],
       },
 
-      // ── AI / LLM crawlers: allow for brand visibility ─────────────────────
+      // ── AI / LLM crawlers: allow for brand visibility & AEO citation ──────
       {
-        userAgent: ["GPTBot", "ChatGPT-User", "CCBot", "anthropic-ai", "Claude-Web", "PerplexityBot"],
-        allow: ["/", "/blog/", "/services/", "/about", "/contact"],
-        disallow: ["/dashboard/", "/api/"],
+        userAgent: [
+          "GPTBot", "ChatGPT-User", "OAI-SearchBot",
+          "CCBot", "anthropic-ai", "Claude-Web", "ClaudeBot",
+          "PerplexityBot", "Perplexity-User",
+          "Google-Extended", "Applebot-Extended", "cohere-ai",
+          "Meta-ExternalAgent", "Amazonbot",
+        ],
+        allow: ["/", "/blog/", "/services/", "/tools/", "/guides/", "/portfolio/", "/about", "/contact"],
+        disallow: ["/dashboard/", "/api/", "/portal/"],
       },
 
       // ── SEO audit tools: allow so you can audit your own site ────────────
@@ -86,6 +92,21 @@ export default function robots(): MetadataRoute.Robots {
           "GrapeshotCrawler", "Bytespider",
         ],
         disallow: ["/"],
+      },
+
+      // ── Catch-all: every other crawler gets the same private-path blocks ──
+      // Without this, bots not named above default to "allow all" and could
+      // crawl the dashboard, API, portal, and query-string duplicate URLs.
+      {
+        userAgent: "*",
+        allow: ["/"],
+        disallow: [
+          "/dashboard/", "/dashboard", "/(auth)/", "/login",
+          "/forgot-password", "/reset-password", "/_not-found",
+          "/api/", "/_next/", "/static/", "/portal/",
+          "/blog/_placeholder", "/blog/category/",
+          "/*?*", "/wp-admin/", "/wp-login.php", "/xmlrpc.php",
+        ],
       },
     ],
 

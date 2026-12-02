@@ -35,8 +35,8 @@ function fmt(n: number) { return n >= 1000 ? (n / 1000).toFixed(1) + "k" : Strin
 function clr(v: string | null) {
   if (!v) return "#888";
   const lc = v.toLowerCase();
-  if (lc.includes("pass") || lc.includes("valid") || lc.includes("indexed") || lc.includes("allowed")) return "#0AFF9D";
-  if (lc.includes("fail") || lc.includes("error") || lc.includes("block")) return "#FF3CAC";
+  if (lc.includes("pass") || lc.includes("valid") || lc.includes("indexed") || lc.includes("allowed")) return "#2563EB";
+  if (lc.includes("fail") || lc.includes("error") || lc.includes("block")) return "#7C3AED";
   if (lc.includes("warn") || lc.includes("excluded") || lc.includes("soft_404")) return "#FFB800";
   return "#8888AA";
 }
@@ -45,7 +45,7 @@ function Delta({ v }: { v: number | null }) {
   if (v === null) return null;
   const up = v >= 0;
   return (
-    <span style={{ fontSize: "0.72rem", color: up ? "#0AFF9D" : "#FF3CAC", marginLeft: 6 }}>
+    <span style={{ fontSize: "0.72rem", color: up ? "#2563EB" : "#7C3AED", marginLeft: 6 }}>
       {up ? "▲" : "▼"} {Math.abs(v)}%
     </span>
   );
@@ -71,7 +71,7 @@ function MiniBar({ data, field, color }: { data: GscTrend[]; field: keyof GscTre
 // ─── KPI Card ─────────────────────────────────────────────────────────────────
 function KpiCard({ label, value, sub, delta, color }: { label: string; value: string; sub?: string; delta?: number | null; color: string }) {
   return (
-    <div style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12, padding: "1.1rem 1.25rem" }}>
+    <div style={{ background: "rgba(15,23,42,0.03)", border: "1px solid rgba(15, 23, 42, 0.08)", borderRadius: 12, padding: "1.1rem 1.25rem" }}>
       <p style={{ fontSize: "0.72rem", color: "#8888AA", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 4 }}>{label}</p>
       <div style={{ display: "flex", alignItems: "baseline", gap: 4 }}>
         <span style={{ fontSize: "1.8rem", fontWeight: 700, color }}>{value}</span>
@@ -118,13 +118,13 @@ function PerfTable({ rows, dimension }: { rows: PerfRow[]; dimension: string }) 
             <tr key={i}>
               <td style={{ maxWidth: 340, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", color: "#E0E0FF" }} title={row.key}>
                 {dimension === "page"
-                  ? <a href={row.key} target="_blank" rel="noreferrer" style={{ color: "#0AFF9D", textDecoration: "none" }}>{row.key.replace(/^https?:\/\/[^/]+/, "")}</a>
+                  ? <a href={row.key} target="_blank" rel="noreferrer" style={{ color: "#2563EB", textDecoration: "none" }}>{row.key.replace(/^https?:\/\/[^/]+/, "")}</a>
                   : row.key}
               </td>
-              <td style={{ color: "#0AFF9D", fontWeight: 600 }}>{fmt(row.clicks)}</td>
+              <td style={{ color: "#2563EB", fontWeight: 600 }}>{fmt(row.clicks)}</td>
               <td>{fmt(row.impressions)}</td>
               <td>{row.ctr}%</td>
-              <td style={{ color: row.avg_position <= 10 ? "#0AFF9D" : row.avg_position <= 30 ? "#FFB800" : "#FF3CAC" }}>
+              <td style={{ color: row.avg_position <= 10 ? "#2563EB" : row.avg_position <= 30 ? "#FFB800" : "#7C3AED" }}>
                 {row.avg_position}
               </td>
             </tr>
@@ -143,6 +143,27 @@ export default function GscPage() {
 
   const [section, setSection] = useState<Section>("overview");
   const [days, setDays] = useState(28);
+  const [connecting, setConnecting] = useState(false);
+  const [connectionError, setConnectionError] = useState<string | null>(null);
+
+  const connectSearchConsole = async () => {
+    if (!token || connecting) return;
+    setConnecting(true);
+    setConnectionError(null);
+
+    try {
+      const response = await fetch(`${B}/api/dashboard/gsc/auth-url`, { headers });
+      const result = await response.json();
+      if (!response.ok || typeof result.auth_url !== "string") {
+        throw new Error(result.message || "Unable to start Google authorization.");
+      }
+
+      window.location.assign(result.auth_url);
+    } catch (error) {
+      setConnectionError(error instanceof Error ? error.message : "Unable to start Google authorization.");
+      setConnecting(false);
+    }
+  };
 
   // Overview
   const [overview, setOverview]   = useState<GscOverview | null>(null);
@@ -232,6 +253,10 @@ export default function GscPage() {
   useEffect(() => { if (section === "coverage")    loadCoverage(); }, [section, loadCoverage]);
 
   const notConfigured = ovSource === "not_configured";
+  const [oauthResult, setOauthResult] = useState<URLSearchParams | null>(null);
+  useEffect(() => {
+    setOauthResult(new URLSearchParams(window.location.search));
+  }, []);
 
   // ── Render ────────────────────────────────────────────────────────────────
   return (
@@ -257,8 +282,8 @@ export default function GscPage() {
               onClick={() => setDays(d)}
               style={{
                 display: "block", width: "100%", textAlign: "left",
-                background: days === d ? "rgba(10,255,157,0.12)" : "transparent",
-                color: days === d ? "#0AFF9D" : "#8888AA",
+                background: days === d ? "rgba(37,99,235,0.12)" : "transparent",
+                color: days === d ? "#2563EB" : "#8888AA",
                 border: "none", borderRadius: 6, padding: "0.3rem 0.6rem",
                 cursor: "pointer", fontSize: "0.78rem", marginBottom: 2,
               }}
@@ -271,10 +296,24 @@ export default function GscPage() {
       <main className="gsc-main">
 
         {/* ── Not configured banner ── */}
+        <div className="gsc-banner">
+          <button type="button" onClick={connectSearchConsole} disabled={!token || connecting}>
+            {connecting ? "Opening Google…" : "Connect Google Search Console"}
+          </button>
+          {connectionError && <span role="alert">{connectionError}</span>}
+          {oauthResult?.get("gsc") === "error" && (
+            <span role="alert">
+              {oauthResult.get("reason") === "property_access"
+                ? "The selected Google account could not access the configured Search Console property."
+                : "Google authorization failed. Try connecting again."}
+            </span>
+          )}
+        </div>
+
         {notConfigured && (
           <div className="gsc-banner">
             <span>⚠️</span>
-            <span>Google Search Console not connected. Go to <a href="/dashboard/settings?tab=api-keys" style={{ color: "#0AFF9D" }}>Settings → API Keys</a> to connect.</span>
+            <span>Search Console data is unavailable. Check the property in <a href="/dashboard/api-keys" style={{ color: "#2563EB" }}>API Keys</a> and connect with the Google account that has access.</span>
           </div>
         )}
 
@@ -293,24 +332,24 @@ export default function GscPage() {
             {overview && (
               <>
                 <div className="gsc-kpi-grid">
-                  <KpiCard label="Total Clicks"       value={fmt(overview.totals.clicks)}      delta={overview.deltas.clicks}      color="#0AFF9D" />
-                  <KpiCard label="Total Impressions"  value={fmt(overview.totals.impressions)} delta={overview.deltas.impressions} color="#7B2FFF" />
-                  <KpiCard label="Average CTR"        value={`${overview.totals.ctr}%`}                                           color="#FF3CAC" />
+                  <KpiCard label="Total Clicks"       value={fmt(overview.totals.clicks)}      delta={overview.deltas.clicks}      color="#2563EB" />
+                  <KpiCard label="Total Impressions"  value={fmt(overview.totals.impressions)} delta={overview.deltas.impressions} color="#4338CA" />
+                  <KpiCard label="Average CTR"        value={`${overview.totals.ctr}%`}                                           color="#7C3AED" />
                   <KpiCard label="Average Position"   value={`${overview.totals.avg_position}`} sub="Lower is better"            color="#FFB800" />
                 </div>
 
                 <div className="gsc-chart-row">
                   <div className="gsc-chart-card">
                     <p className="gsc-chart-lbl">Clicks</p>
-                    <MiniBar data={overview.trend} field="clicks" color="#0AFF9D" />
+                    <MiniBar data={overview.trend} field="clicks" color="#2563EB" />
                   </div>
                   <div className="gsc-chart-card">
                     <p className="gsc-chart-lbl">Impressions</p>
-                    <MiniBar data={overview.trend} field="impressions" color="#7B2FFF" />
+                    <MiniBar data={overview.trend} field="impressions" color="#4338CA" />
                   </div>
                   <div className="gsc-chart-card">
                     <p className="gsc-chart-lbl">CTR %</p>
-                    <MiniBar data={overview.trend} field="ctr" color="#FF3CAC" />
+                    <MiniBar data={overview.trend} field="ctr" color="#7C3AED" />
                   </div>
                   <div className="gsc-chart-card">
                     <p className="gsc-chart-lbl">Avg Position</p>
@@ -377,7 +416,7 @@ export default function GscPage() {
             </div>
 
             {inspectError && (
-              <div className="gsc-banner" style={{ borderColor: "#FF3CAC", color: "#FF3CAC", marginTop: "1rem" }}>
+              <div className="gsc-banner" style={{ borderColor: "#7C3AED", color: "#7C3AED", marginTop: "1rem" }}>
                 ⚠️ {inspectError}
               </div>
             )}
@@ -412,7 +451,7 @@ export default function GscPage() {
                   <div style={{ marginTop: "1rem" }}>
                     <p style={{ color: "#FFB800", fontSize: "0.8rem", marginBottom: 6 }}>Mobile Usability Issues:</p>
                     {(inspectResult.mobile_usability.issues as { issueType?: string; message?: string }[]).map((issue, i) => (
-                      <div key={i} style={{ fontSize: "0.8rem", color: "#FF3CAC", padding: "4px 0" }}>
+                      <div key={i} style={{ fontSize: "0.8rem", color: "#7C3AED", padding: "4px 0" }}>
                         • {issue.issueType ?? issue.message ?? JSON.stringify(issue)}
                       </div>
                     ))}
@@ -436,9 +475,9 @@ export default function GscPage() {
             {coverage && (
               <>
                 <div className="gsc-kpi-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}>
-                  <KpiCard label="Indexed Pages (90d)"    value={fmt(coverage.indexed_pages_90d)} color="#0AFF9D" />
-                  <KpiCard label="Active Pages (28d)"     value={fmt(coverage.active_pages_28d)}  color="#7B2FFF" />
-                  <KpiCard label="Total Clicks (90d)"     value={fmt(coverage.total_clicks_90d)}  color="#FF3CAC" />
+                  <KpiCard label="Indexed Pages (90d)"    value={fmt(coverage.indexed_pages_90d)} color="#2563EB" />
+                  <KpiCard label="Active Pages (28d)"     value={fmt(coverage.active_pages_28d)}  color="#4338CA" />
+                  <KpiCard label="Total Clicks (90d)"     value={fmt(coverage.total_clicks_90d)}  color="#7C3AED" />
                 </div>
 
                 <h2 className="gsc-section-title">Top Indexed Pages</h2>
@@ -449,11 +488,11 @@ export default function GscPage() {
                       {coverage.top_indexed_pages.map((p, i) => (
                         <tr key={i}>
                           <td>
-                            <a href={p.url} target="_blank" rel="noreferrer" style={{ color: "#0AFF9D", textDecoration: "none" }}>
+                            <a href={p.url} target="_blank" rel="noreferrer" style={{ color: "#2563EB", textDecoration: "none" }}>
                               {p.url.replace(/^https?:\/\/[^/]+/, "") || "/"}
                             </a>
                           </td>
-                          <td style={{ color: "#0AFF9D", fontWeight: 600 }}>{fmt(p.clicks)}</td>
+                          <td style={{ color: "#2563EB", fontWeight: 600 }}>{fmt(p.clicks)}</td>
                           <td>{fmt(p.impressions)}</td>
                         </tr>
                       ))}
@@ -481,7 +520,7 @@ export default function GscPage() {
                   <div key={i} className="gsc-sitemap-card">
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
                       <div>
-                        <a href={sm.path} target="_blank" rel="noreferrer" style={{ color: "#0AFF9D", fontWeight: 600, textDecoration: "none", fontSize: "0.9rem" }}>
+                        <a href={sm.path} target="_blank" rel="noreferrer" style={{ color: "#2563EB", fontWeight: 600, textDecoration: "none", fontSize: "0.9rem" }}>
                           {sm.path}
                         </a>
                         <div style={{ fontSize: "0.75rem", color: "#8888AA", marginTop: 4 }}>
@@ -490,20 +529,20 @@ export default function GscPage() {
                         </div>
                       </div>
                       <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-                        {sm.errors > 0 && <span className="gsc-badge" style={{ background: "rgba(255,60,172,0.15)", color: "#FF3CAC" }}>{sm.errors} error{sm.errors > 1 ? "s" : ""}</span>}
+                        {sm.errors > 0 && <span className="gsc-badge" style={{ background: "rgba(124,58,237,0.15)", color: "#7C3AED" }}>{sm.errors} error{sm.errors > 1 ? "s" : ""}</span>}
                         {sm.warnings > 0 && <span className="gsc-badge" style={{ background: "rgba(255,184,0,0.15)", color: "#FFB800" }}>{sm.warnings} warn</span>}
                       </div>
                     </div>
                     <div className="gsc-sitemap-stats">
                       <div><span className="gsc-stat-lbl">Submitted</span><span className="gsc-stat-val">{sm.pages.toLocaleString()}</span></div>
-                      <div><span className="gsc-stat-lbl">Indexed</span><span className="gsc-stat-val" style={{ color: "#0AFF9D" }}>{sm.indexed.toLocaleString()}</span></div>
+                      <div><span className="gsc-stat-lbl">Indexed</span><span className="gsc-stat-val" style={{ color: "#2563EB" }}>{sm.indexed.toLocaleString()}</span></div>
                       <div><span className="gsc-stat-lbl">Type</span><span className="gsc-stat-val">{sm.type}</span></div>
                     </div>
                   </div>
                 ))}
               </div>
             ) : smSource !== "loading" ? (
-              <div className="gsc-empty">No sitemaps found. Submit your sitemap at <a href="https://search.google.com/search-console" target="_blank" rel="noreferrer" style={{ color: "#0AFF9D" }}>Google Search Console</a>.</div>
+              <div className="gsc-empty">No sitemaps found. Submit your sitemap at <a href="https://search.google.com/search-console" target="_blank" rel="noreferrer" style={{ color: "#2563EB" }}>Google Search Console</a>.</div>
             ) : null}
           </div>
         )}
@@ -511,10 +550,10 @@ export default function GscPage() {
       </main>
 
       <style>{`
-        .gsc-wrap { display: flex; min-height: 100vh; background: #070714; }
+        .gsc-wrap { display: flex; min-height: 100vh; background: #F8F9FA; }
         .gsc-nav {
-          width: 220px; min-width: 220px; background: rgba(255,255,255,0.03);
-          border-right: 1px solid rgba(255,255,255,0.07);
+          width: 220px; min-width: 220px; background: rgba(15, 23, 42, 0.03);
+          border-right: 1px solid rgba(15, 23, 42, 0.07);
           display: flex; flex-direction: column; padding: 1.25rem 0;
         }
         .gsc-nav-title {
@@ -528,38 +567,38 @@ export default function GscPage() {
           cursor: pointer; font-size: 0.84rem; border-radius: 0;
           transition: background 0.15s, color 0.15s;
         }
-        .gsc-nav-item:hover { background: rgba(255,255,255,0.05); color: #E0E0FF; }
-        .gsc-nav-item.active { background: rgba(10,255,157,0.1); color: #0AFF9D; border-left: 3px solid #0AFF9D; }
+        .gsc-nav-item:hover { background: rgba(15, 23, 42, 0.05); color: #E0E0FF; }
+        .gsc-nav-item.active { background: rgba(37,99,235,0.1); color: #2563EB; border-left: 3px solid #2563EB; }
         .gsc-nav-icon { font-size: 1rem; width: 20px; text-align: center; }
         .gsc-main { flex: 1; padding: 2rem 2.5rem; overflow-y: auto; }
         .gsc-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
-        .gsc-title { font-size: 1.5rem; font-weight: 700; color: #F0F0FF; margin: 0; }
+        .gsc-title { font-size: 1.5rem; font-weight: 700; color: #0F172A; margin: 0; }
         .gsc-kpi-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; margin-bottom: 1.5rem; }
         .gsc-chart-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; margin-bottom: 1.5rem; }
-        .gsc-chart-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 1rem; }
+        .gsc-chart-card { background: rgba(15,23,42,0.03); border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 12px; padding: 1rem; }
         .gsc-chart-lbl { font-size: 0.72rem; color: #8888AA; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 0.5rem; }
         .gsc-banner { display: flex; gap: 0.75rem; align-items: center; background: rgba(255,184,0,0.08); border: 1px solid rgba(255,184,0,0.3); border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1.25rem; color: #FFB800; font-size: 0.85rem; }
         .gsc-loading { display: flex; gap: 0.5rem; align-items: center; color: #8888AA; padding: 2rem 0; }
         .gsc-empty { color: #8888AA; padding: 3rem 0; text-align: center; }
         .gsc-section-title { font-size: 1rem; font-weight: 600; color: #E0E0FF; margin: 1.5rem 0 0.75rem; }
         .gsc-select {
-          background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+          background: rgba(15, 23, 42, 0.06); border: 1px solid rgba(15, 23, 42, 0.1);
           color: #E0E0FF; border-radius: 8px; padding: 0.4rem 0.8rem; font-size: 0.82rem;
         }
         .gsc-refresh { padding: 0.4rem 0.875rem; }
         .gsc-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
-        .gsc-table th { color: #8888AA; font-weight: 600; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.07em; text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid rgba(255,255,255,0.07); }
-        .gsc-table td { padding: 0.6rem 0.75rem; border-bottom: 1px solid rgba(255,255,255,0.05); color: #C0C0D8; }
-        .gsc-table tr:hover td { background: rgba(255,255,255,0.03); }
+        .gsc-table th { color: #8888AA; font-weight: 600; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.07em; text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid rgba(15, 23, 42, 0.07); }
+        .gsc-table td { padding: 0.6rem 0.75rem; border-bottom: 1px solid rgba(15, 23, 42, 0.05); color: #C0C0D8; }
+        .gsc-table tr:hover td { background: rgba(15, 23, 42, 0.03); }
         .gsc-inspect-bar { display: flex; gap: 0.75rem; margin-bottom: 1.5rem; }
-        .gsc-inspect-input { flex: 1; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: #E0E0FF; border-radius: 10px; padding: 0.65rem 1rem; font-size: 0.9rem; outline: none; }
-        .gsc-inspect-input:focus { border-color: #0AFF9D; }
-        .gsc-inspect-result { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; padding: 1.5rem; }
+        .gsc-inspect-input { flex: 1; background: rgba(15, 23, 42, 0.06); border: 1px solid rgba(15, 23, 42, 0.12); color: #E0E0FF; border-radius: 10px; padding: 0.65rem 1rem; font-size: 0.9rem; outline: none; }
+        .gsc-inspect-input:focus { border-color: #2563EB; }
+        .gsc-inspect-result { background: rgba(15,23,42,0.03); border: 1px solid rgba(15, 23, 42, 0.09); border-radius: 12px; padding: 1.5rem; }
         .gsc-inspect-verdict { font-size: 1.4rem; font-weight: 700; margin-bottom: 1.25rem; }
         .gsc-inspect-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
-        .gsc-inspect-row { display: flex; justify-content: space-between; padding: 0.5rem 0.75rem; background: rgba(255,255,255,0.03); border-radius: 6px; }
+        .gsc-inspect-row { display: flex; justify-content: space-between; padding: 0.5rem 0.75rem; background: rgba(15, 23, 42, 0.03); border-radius: 6px; }
         .gsc-inspect-lbl { color: #8888AA; font-size: 0.8rem; }
-        .gsc-sitemap-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 1.25rem; }
+        .gsc-sitemap-card { background: rgba(15,23,42,0.03); border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 12px; padding: 1.25rem; }
         .gsc-sitemap-stats { display: flex; gap: 2rem; margin-top: 0.75rem; }
         .gsc-stat-lbl { display: block; font-size: 0.7rem; color: #8888AA; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 2px; }
         .gsc-stat-val { font-size: 1.1rem; font-weight: 700; color: #E0E0FF; }

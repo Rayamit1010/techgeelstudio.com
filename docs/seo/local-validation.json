@@ -1,0 +1,17 @@
+{
+  "source_base": "e69fe17f71b33565185274e6f85cc7ab474499a1",
+  "frontend_tests": {
+    "passed": 40,
+    "failed": 0
+  },
+  "static_html_checks": 8,
+  "static_routes_generated": 280,
+  "typecheck": "passed",
+  "changed_file_lint": "passed",
+  "next_version": "16.4.6",
+  "next_advisory_after_update": false,
+  "remaining_moderate_dev_dependency_findings": 7,
+  "visual_qa": "not verified: browser preview unavailable",
+  "live_delivery": "not tested",
+  "deployed": false
+}

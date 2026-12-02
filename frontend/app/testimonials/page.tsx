@@ -3,19 +3,19 @@ import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 import TestimonialsClient from "./TestimonialsClient";
 
 export const metadata: Metadata = {
-  title: "Client Testimonials | What Our Clients Say",
-  description: "Read what 500+ satisfied clients say about TechGeekStudio's digital marketing, AI automation, and web development services. Real reviews, real results.",
+  title: "Client Proof — Real Brands We've Built",
+  description: "See real client brands TechGeekStudio has designed and built — live sites you can inspect, references on request, and results tracked in a shared dashboard.",
   alternates: { canonical: "https://techgeekstudio.com/testimonials" },
   openGraph: {
-    title: "Client Testimonials — TechGeekStudio",
-    description: "500+ satisfied clients. Read real reviews about our digital marketing and AI automation services.",
+    title: "Client Proof — TechGeekStudio",
+    description: "Real client brands we've designed and built — live sites, references on request, measurable results.",
     url: "https://techgeekstudio.com/testimonials",
-    images: [{ url: "https://techgeekstudio.com/og/home.png", width: 1200, height: 630, alt: "Client Testimonials" }],
+    images: [{ url: "https://techgeekstudio.com/og/home.png", width: 1200, height: 630, alt: "Client Proof — TechGeekStudio" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Client Testimonials | TechGeekStudio — What Our Clients Say",
-    description: "500+ satisfied clients. Real reviews about our digital marketing and AI automation services.",
+    title: "Client Proof — TechGeekStudio",
+    description: "Real client brands we've designed and built — live sites, references on request, measurable results.",
     images: ["https://techgeekstudio.com/og/home.png"],
   },
 };

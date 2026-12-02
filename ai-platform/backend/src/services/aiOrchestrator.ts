@@ -4,7 +4,7 @@ import { anthropicService } from './anthropicService';
 import { geminiService } from './geminiService';
 import { cacheService } from './cacheService';
 import { query } from '../config/database';
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from 'node:crypto';
 import { logger } from '../utils/logger';
 
 // Keyword maps for intent detection
@@ -68,7 +68,7 @@ async function logUsage(params: {
       `INSERT INTO ai_usage_logs (id, user_id, chat_id, provider, model, task_type, prompt_tokens, completion_tokens, total_tokens, cost_usd, latency_ms, status)
        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)`,
       [
-        uuidv4(), params.userId, params.chatId || null, params.provider, params.model,
+        randomUUID(), params.userId, params.chatId || null, params.provider, params.model,
         params.taskType, params.promptTokens, params.completionTokens,
         params.promptTokens + params.completionTokens, params.costUsd, params.latencyMs, params.status,
       ]

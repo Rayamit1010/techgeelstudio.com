@@ -3,13 +3,22 @@
  * TechGeekStudio Cron Runner
  * Runs Laravel scheduler via web request (for Hostinger shared hosting).
  * Called by Hostinger hPanel cron every minute.
- * Protected by secret token.
+ * Protected by a strong CRON_SECRET supplied by the server environment.
  */
 
-$token = getenv('CRON_SECRET') ?: 'tgs_cron_8527_secure';
-$provided = $_GET['token'] ?? $_SERVER['HTTP_X_CRON_TOKEN'] ?? '';
+use App\Support\CronRequestGuard;
 
-if ($provided !== $token) {
+require_once __DIR__ . '/../app/Support/CronRequestGuard.php';
+
+$token = getenv('CRON_SECRET');
+$provided = $_SERVER['HTTP_X_CRON_TOKEN'] ?? $_GET['token'] ?? '';
+
+if (! CronRequestGuard::isConfigured($token)) {
+    http_response_code(503);
+    die('Cron runner is not configured');
+}
+
+if (! CronRequestGuard::authorizes($token, $provided)) {
     http_response_code(403);
     die('Forbidden');
 }
@@ -21,7 +30,7 @@ require $api . '/vendor/autoload.php';
 $app = require_once $api . '/bootstrap/app.php';
 $kernel = $app->make(Illuminate\Contracts\Console\Kernel::class);
 
-$input  = new Symfony\Component\Console\Input\ArrayInput(['command' => 'schedule:run']);
+$input = new Symfony\Component\Console\Input\ArrayInput(['command' => 'schedule:run']);
 $output = new Symfony\Component\Console\Output\BufferedOutput();
 
 try {

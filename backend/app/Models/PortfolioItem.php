@@ -11,12 +11,13 @@ class PortfolioItem extends Model
         'duration', 'results_metrics', 'thumbnail', 'hero_image',
         'challenge', 'strategy', 'execution', 'results_detail',
         'testimonial', 'tags', 'seo_title', 'seo_description',
-        'sort_order', 'status',
+        'sort_order', 'status', 'is_illustrative',
     ];
 
     protected $casts = [
         'results_metrics' => 'array',
         'testimonial'     => 'array',
         'tags'            => 'array',
+        'is_illustrative' => 'boolean',
     ];
 }

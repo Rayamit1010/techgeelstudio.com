@@ -426,6 +426,8 @@ export interface ChatResponse {
   quick_replies: string[];
   lead_captured: boolean;
   lead_name?: string;
+  /** Server detected buying intent — show the inline contact form. */
+  capture?: boolean;
 }
 
 export interface Keyword {
@@ -592,4 +594,78 @@ export const dashboardWhatsapp = {
   status: (token: string) => request<{ configured: boolean; leads_via_whatsapp: number }>("/dashboard/whatsapp/status", { token }),
   send: (token: string, to: string, message: string) =>
     request<{ success: boolean; message: string }>("/dashboard/whatsapp/send", { method: "POST", body: { to, message }, token }),
+};
+
+// =============================================
+// MAILBOX (V2)
+// =============================================
+
+export interface MailAccountSummary {
+  id: number; name: string; address: string; provider: string; username?: string | null;
+  status: string; active: boolean; capabilities?: string[]; created_at?: string;
+}
+
+export interface MailFolder { name: string; mailbox: string; }
+export interface MailMessage {
+  uid: number; message_id?: string | null; subject: string; from: string; to: string;
+  date?: string | null; seen: boolean; flagged: boolean; answered: boolean; size: number;
+  body?: string; headers?: Record<string, string>;
+}
+export interface MailRule {
+  id: number; mail_account_id: number; name: string; folder: string; from_contains?: string | null;
+  subject_contains?: string | null; action: "mark_read" | "flag" | "move"; destination?: string | null;
+  enabled: boolean; run_count: number; last_run_at?: string | null; last_error?: string | null;
+}
+export interface EmailReplyTriage { category: string; priority: string; skip_reply: boolean; confidence: number; reasons: string[]; suggested_action: string; }
+
+export type MailReplyDraft = {
+  id: number;
+  subject: string;
+  text_body?: string | null;
+  to?: string[] | null;
+  confidence?: number;
+};
+
+export const dashboardMail = {
+  accounts: (token: string) => request<{ accounts: MailAccountSummary[] }>("/dashboard/mail/accounts", { token }),
+  createAccount: (token: string, data: { name: string; address: string; provider: string; username: string; connection: Record<string, unknown>; active?: boolean }) =>
+    request<{ account: MailAccountSummary }>("/dashboard/mail/accounts", { method: "POST", body: data, token }),
+  updateAccount: (token: string, accountId: number, data: Record<string, unknown>) =>
+    request<{ account: MailAccountSummary }>(`/dashboard/mail/accounts/${accountId}`, { method: "PUT", body: data, token }),
+  testAccount: (token: string, accountId: number) =>
+    request<{ result: { status: string; folders: number; message: string } }>(`/dashboard/mail/accounts/${accountId}/test`, { method: "POST", token }),
+  testAllAccounts: (token: string) =>
+    request<{ results: Array<{ id: number; address: string; status: string; folders: number; message: string }>; summary: { total: number; ready: number; error: number } }>("/dashboard/mail/accounts/test-all", { method: "POST", token }),
+  folders: (token: string, accountId: number) => request<{ folders: MailFolder[] }>(`/dashboard/mail/accounts/${accountId}/folders`, { token }),
+  messages: (token: string, accountId: number, params?: { folder?: string; search?: string; limit?: number }) => {
+    const q = new URLSearchParams();
+    if (params?.folder) q.set("folder", params.folder);
+    if (params?.search) q.set("search", params.search);
+    if (params?.limit) q.set("limit", String(params.limit));
+    return request<{ messages: MailMessage[] }>(`/dashboard/mail/accounts/${accountId}/messages?${q}`, { token });
+  },
+  message: (token: string, accountId: number, uid: number, folder = "INBOX") =>
+    request<{ message: MailMessage }>(`/dashboard/mail/accounts/${accountId}/messages/${uid}?folder=${encodeURIComponent(folder)}`, { token }),
+  triage: (token: string, accountId: number, uid: number, folder = "INBOX") =>
+    request<{ triage: EmailReplyTriage }>(`/dashboard/mail/accounts/${accountId}/messages/${uid}/triage?folder=${encodeURIComponent(folder)}`, { method: "POST", token }),
+  replyDraft: (token: string, accountId: number, uid: number, folder = "INBOX") =>
+    request<{ draft: MailReplyDraft | null; message: string; triage: EmailReplyTriage }>(`/dashboard/mail/accounts/${accountId}/messages/${uid}/reply-draft?folder=${encodeURIComponent(folder)}`, { method: "POST", token }),
+  flags: (token: string, accountId: number, uid: number, data: { folder?: string; seen?: boolean; flagged?: boolean; answered?: boolean }) =>
+    request<{ message: string }>(`/dashboard/mail/accounts/${accountId}/messages/${uid}/flags`, { method: "PATCH", body: data, token }),
+  move: (token: string, accountId: number, uid: number, folder: string, destination: string) =>
+    request<{ message: string }>(`/dashboard/mail/accounts/${accountId}/messages/${uid}/move`, { method: "POST", body: { folder, destination }, token }),
+  remove: (token: string, accountId: number, uid: number, folder: string) =>
+    request<{ message: string }>(`/dashboard/mail/accounts/${accountId}/messages/${uid}?folder=${encodeURIComponent(folder)}`, { method: "DELETE", token }),
+  send: (token: string, accountId: number, data: { to: string; cc?: string; subject: string; html_body?: string; text_body?: string; from_name?: string }) =>
+    request<{ message: string }>(`/dashboard/mail/accounts/${accountId}/send`, { method: "POST", body: data, token }),
+  rules: (token: string, accountId: number) =>
+    request<{ rules: MailRule[] }>(`/dashboard/mail/accounts/${accountId}/rules`, { token }),
+  createRule: (token: string, accountId: number, data: Partial<MailRule>) =>
+    request<{ rule: MailRule }>(`/dashboard/mail/accounts/${accountId}/rules`, { method: "POST", body: data, token }),
+  updateRule: (token: string, accountId: number, ruleId: number, data: Partial<MailRule>) =>
+    request<{ rule: MailRule }>(`/dashboard/mail/accounts/${accountId}/rules/${ruleId}`, { method: "PUT", body: data, token }),
+  deleteRule: (token: string, accountId: number, ruleId: number) =>
+    request<{ message: string }>(`/dashboard/mail/accounts/${accountId}/rules/${ruleId}`, { method: "DELETE", token }),
+  runRule: (token: string, accountId: number, ruleId: number, limit = 50) =>
+    request<{ result: { matched: number; processed: number; action: string } }>(`/dashboard/mail/accounts/${accountId}/rules/${ruleId}/run`, { method: "POST", body: { limit }, token }),
 };

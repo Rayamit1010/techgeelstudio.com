@@ -84,19 +84,19 @@ export default function GuidesHubPage() {
       <style>{`
         .gh-wrap { color: var(--color-text-primary); }
         .gh-hero { max-width: 800px; margin: 0 auto; text-align: center; padding: clamp(48px, 8vw, 88px) 1.25rem 1.5rem; }
-        .gh-badge { display: inline-block; background: rgba(123,47,255,0.12); color: #7B2FFF; border: 1px solid rgba(123,47,255,0.3); border-radius: 100px; padding: 0.3rem 0.9rem; font-size: 0.78rem; font-weight: 700; margin-bottom: 1rem; }
+        .gh-badge { display: inline-block; background: rgba(67,56,202,0.12); color: #4338CA; border: 1px solid rgba(67,56,202,0.3); border-radius: 100px; padding: 0.3rem 0.9rem; font-size: 0.78rem; font-weight: 700; margin-bottom: 1rem; }
         .gh-hero h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 0.75rem; }
-        .gh-grad { background: linear-gradient(135deg, #7B2FFF, #0AFF9D); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .gh-grad { background: linear-gradient(135deg, #4338CA, #2563EB); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
         .gh-hero p { font-size: clamp(1rem, 2vw, 1.15rem); color: var(--color-text-secondary); line-height: 1.6; margin: 0; }
         .gh-cat { max-width: 1080px; margin: 0 auto; padding: 1.5rem 1.25rem; }
         .gh-cat h2 { font-size: 1.4rem; margin: 0 0 1.25rem; }
         .gh-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
-        .gh-card { display: flex; flex-direction: column; gap: 0.6rem; background: var(--color-bg-card, rgba(255,255,255,0.03)); border: 1px solid var(--color-border, rgba(255,255,255,0.08)); border-radius: 16px; padding: 1.5rem; text-decoration: none; transition: border-color 0.2s, transform 0.2s; }
-        .gh-card:hover { border-color: #0AFF9D; transform: translateY(-4px); }
-        .gh-card-cat { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: #7B2FFF; font-weight: 700; }
+        .gh-card { display: flex; flex-direction: column; gap: 0.6rem; background: var(--color-bg-card, rgba(15, 23, 42, 0.03)); border: 1px solid var(--color-border, rgba(15, 23, 42, 0.08)); border-radius: 16px; padding: 1.5rem; text-decoration: none; transition: border-color 0.2s, transform 0.2s; }
+        .gh-card:hover { border-color: #2563EB; transform: translateY(-4px); }
+        .gh-card-cat { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: #4338CA; font-weight: 700; }
         .gh-card-title { font-size: 1.1rem; font-weight: 700; color: var(--color-text-primary); line-height: 1.35; }
         .gh-card-excerpt { font-size: 0.88rem; color: var(--color-text-secondary); line-height: 1.6; flex: 1; }
-        .gh-card-read { font-size: 0.82rem; color: #0AFF9D; font-weight: 600; }
+        .gh-card-read { font-size: 0.82rem; color: #2563EB; font-weight: 600; }
       `}</style>
     </>
   );

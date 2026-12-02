@@ -350,8 +350,8 @@ export function LeadImportModal({ open, onClose, token, backendUrl, onSuccess }:
             <div className="lim-done-area">
               <div className="lim-done-icon">
                 {result.ok > 0
-                  ? <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0AFF9D" strokeWidth="2"><circle cx="12" cy="12" r="10" /><polyline points="9 12 11 14 15 10" /></svg>
-                  : <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FF3CAC" strokeWidth="2"><circle cx="12" cy="12" r="10" /><line x1="15" y1="9" x2="9" y2="15" /><line x1="9" y1="9" x2="15" y2="15" /></svg>}
+                  ? <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2"><circle cx="12" cy="12" r="10" /><polyline points="9 12 11 14 15 10" /></svg>
+                  : <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" strokeWidth="2"><circle cx="12" cy="12" r="10" /><line x1="15" y1="9" x2="9" y2="15" /><line x1="9" y1="9" x2="15" y2="15" /></svg>}
               </div>
               <div className="lim-done-title">
                 {result.ok > 0 ? "Import complete!" : "Import failed"}
@@ -396,7 +396,7 @@ export function LeadImportModal({ open, onClose, token, backendUrl, onSuccess }:
         .lim-header{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 1.5rem;border-bottom:1px solid var(--color-border)}
         .lim-header-left{display:flex;align-items:center;gap:0.75rem}
         .lim-title{font-size:1rem;font-weight:700;margin:0}
-        .lim-badge{font-size:0.65rem;font-weight:700;padding:0.15rem 0.5rem;border-radius:100px;background:rgba(10,255,157,0.1);color:#0AFF9D}
+        .lim-badge{font-size:0.65rem;font-weight:700;padding:0.15rem 0.5rem;border-radius:100px;background:rgba(37,99,235,0.1);color:#2563EB}
         .lim-close{background:transparent;border:none;cursor:pointer;color:var(--color-text-muted);font-size:1.1rem;line-height:1;padding:0.25rem;border-radius:var(--radius-sm);transition:color 0.15s}
         .lim-close:hover{color:var(--color-text-primary)}
 
@@ -404,12 +404,12 @@ export function LeadImportModal({ open, onClose, token, backendUrl, onSuccess }:
         .lim-steps{display:flex;align-items:center;padding:1rem 1.5rem;border-bottom:1px solid var(--color-border);gap:0}
         .lim-step-wrap{display:flex;align-items:center;gap:0.5rem}
         .lim-step-dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--color-border);background:transparent;display:flex;align-items:center;justify-content:center;font-size:0.62rem;font-weight:800;color:var(--color-text-muted);flex-shrink:0;transition:all 0.2s}
-        .lim-step-dot.done{background:rgba(10,255,157,0.15);border-color:#0AFF9D;color:#0AFF9D}
+        .lim-step-dot.done{background:rgba(37,99,235,0.15);border-color:#2563EB;color:#2563EB}
         .lim-step-dot.current{background:var(--color-mint);border-color:var(--color-mint);color:#000}
         .lim-step-label{font-size:0.72rem;font-weight:600;color:var(--color-text-muted);white-space:nowrap}
         .lim-step-label.cur{color:var(--color-text-primary)}
         .lim-step-line{flex:1;height:1px;background:var(--color-border);margin:0 0.75rem;min-width:30px;transition:background 0.3s}
-        .lim-step-line.done{background:#0AFF9D;opacity:0.4}
+        .lim-step-line.done{background:#2563EB;opacity:0.4}
 
         /* Body */
         .lim-body{flex:1;overflow-y:auto;padding:1.5rem}
@@ -419,7 +419,7 @@ export function LeadImportModal({ open, onClose, token, backendUrl, onSuccess }:
         /* Upload step */
         .lim-upload-area{display:flex;flex-direction:column;gap:1rem}
         .lim-dropzone{border:2px dashed var(--color-border);border-radius:var(--radius-lg);padding:2rem;display:flex;flex-direction:column;align-items:center;gap:0.5rem;cursor:pointer;transition:all 0.2s;text-align:center}
-        .lim-dropzone:hover,.lim-dropzone.drag{border-color:var(--color-mint);background:rgba(10,255,157,0.04)}
+        .lim-dropzone:hover,.lim-dropzone.drag{border-color:var(--color-mint);background:rgba(37,99,235,0.04)}
         .lim-drop-title{font-size:0.9rem;font-weight:600;color:var(--color-text-primary);margin-top:0.25rem}
         .lim-drop-sub{font-size:0.78rem;color:var(--color-text-muted)}
         .lim-drop-ext{font-size:0.65rem;font-weight:700;padding:0.15rem 0.5rem;border-radius:100px;background:var(--color-bg);border:1px solid var(--color-border);color:var(--color-text-muted);margin-top:0.25rem}
@@ -428,7 +428,7 @@ export function LeadImportModal({ open, onClose, token, backendUrl, onSuccess }:
         .lim-paste-area{width:100%;padding:0.75rem;background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-md);color:var(--color-text-primary);font-size:0.78rem;font-family:var(--font-mono);resize:vertical;outline:none;line-height:1.5;box-sizing:border-box;transition:border-color 0.2s}
         .lim-paste-area:focus{border-color:var(--color-mint)}
         .lim-upload-hint{display:flex;align-items:flex-start;gap:0.5rem;font-size:0.72rem;color:var(--color-text-muted);background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:0.65rem 0.75rem}
-        .lim-error{font-size:0.78rem;color:#FF3CAC;background:rgba(255,60,172,0.08);border:1px solid rgba(255,60,172,0.25);border-radius:var(--radius-md);padding:0.6rem 0.75rem}
+        .lim-error{font-size:0.78rem;color:#7C3AED;background:rgba(124,58,237,0.08);border:1px solid rgba(124,58,237,0.25);border-radius:var(--radius-md);padding:0.6rem 0.75rem}
 
         /* Map step */
         .lim-map-area{display:flex;flex-direction:column;gap:1.25rem}
@@ -453,12 +453,12 @@ export function LeadImportModal({ open, onClose, token, backendUrl, onSuccess }:
 
         .lim-map-footer{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-top:0.25rem;border-top:1px solid var(--color-border)}
         .lim-map-count{font-size:0.75rem;color:var(--color-text-muted)}
-        .lim-map-warn{color:#FF3CAC}
+        .lim-map-warn{color:#7C3AED}
 
         /* Importing step */
         .lim-progress-area{display:flex;flex-direction:column;align-items:center;gap:1.25rem;padding:2rem 0}
-        .lim-progress-icon{width:56px;height:56px;border-radius:50%;background:rgba(10,255,157,0.1);display:flex;align-items:center;justify-content:center}
-        .lim-spinner{width:28px;height:28px;border:3px solid rgba(10,255,157,0.2);border-top-color:#0AFF9D;border-radius:50%;animation:limSpin 0.7s linear infinite}
+        .lim-progress-icon{width:56px;height:56px;border-radius:50%;background:rgba(37,99,235,0.1);display:flex;align-items:center;justify-content:center}
+        .lim-spinner{width:28px;height:28px;border:3px solid rgba(37,99,235,0.2);border-top-color:#2563EB;border-radius:50%;animation:limSpin 0.7s linear infinite}
         @keyframes limSpin{to{transform:rotate(360deg)}}
         .lim-progress-title{font-size:1rem;font-weight:700;color:var(--color-text-primary)}
         .lim-progress-bar-bg{width:100%;max-width:300px;height:6px;background:var(--color-bg);border-radius:100px;overflow:hidden}
@@ -467,14 +467,14 @@ export function LeadImportModal({ open, onClose, token, backendUrl, onSuccess }:
 
         /* Done step */
         .lim-done-area{display:flex;flex-direction:column;align-items:center;gap:1rem;padding:1.5rem 0;text-align:center}
-        .lim-done-icon{width:64px;height:64px;border-radius:50%;background:rgba(10,255,157,0.08);display:flex;align-items:center;justify-content:center}
+        .lim-done-icon{width:64px;height:64px;border-radius:50%;background:rgba(37,99,235,0.08);display:flex;align-items:center;justify-content:center}
         .lim-done-title{font-size:1.15rem;font-weight:800;color:var(--color-text-primary)}
         .lim-done-stats{display:flex;gap:1.5rem}
         .lim-done-stat{display:flex;flex-direction:column;align-items:center;gap:0.2rem}
         .lim-done-stat strong{font-size:2rem;font-weight:800;line-height:1}
         .lim-done-stat span{font-size:0.72rem;color:var(--color-text-muted);text-transform:uppercase;letter-spacing:0.08em}
-        .lim-done-stat.ok strong{color:#0AFF9D}
-        .lim-done-stat.fail strong{color:#FF3CAC}
+        .lim-done-stat.ok strong{color:#2563EB}
+        .lim-done-stat.fail strong{color:#7C3AED}
         .lim-done-note{font-size:0.75rem;color:var(--color-text-muted);max-width:320px;line-height:1.5;margin:0}
 
         @media(max-width:600px){.lim-panel{max-height:96vh}.lim-map-row{grid-template-columns:1fr}.lim-step-label{display:none}}

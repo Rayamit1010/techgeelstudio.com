@@ -69,10 +69,11 @@ export default function SubscribersPage() {
     if (!token || !confirm("Mark this subscriber as unsubscribed? They will stop receiving emails.")) return;
     setBusyId(id);
     try {
-      await fetch(`${BACKEND}/api/dashboard/subscribers/${id}/unsubscribe`, {
+      const res = await fetch(`${BACKEND}/api/dashboard/subscribers/${id}/unsubscribe`, {
         method: "POST",
         headers: { Authorization: `Bearer ${token}` },
       });
+      if (!res.ok) { alert("Couldn't unsubscribe that person - please try again."); await fetchAll(); return; }
       await fetchAll();
     } finally {
       setBusyId(null);
@@ -115,9 +116,9 @@ export default function SubscribersPage() {
       {/* Stats */}
       <div className="sb-stats">
         <div className="sb-stat"><span className="sb-stat__v">{stats?.total ?? "—"}</span><span className="sb-stat__l">Total</span></div>
-        <div className="sb-stat"><span className="sb-stat__v" style={{ color: "#0AFF9D" }}>{stats?.active ?? "—"}</span><span className="sb-stat__l">Active</span></div>
-        <div className="sb-stat"><span className="sb-stat__v" style={{ color: "#FF3CAC" }}>{stats?.unsubscribed ?? "—"}</span><span className="sb-stat__l">Unsubscribed</span></div>
-        <div className="sb-stat"><span className="sb-stat__v" style={{ color: "#7B2FFF" }}>{stats?.this_week ?? "—"}</span><span className="sb-stat__l">New this week</span></div>
+        <div className="sb-stat"><span className="sb-stat__v" style={{ color: "#2563EB" }}>{stats?.active ?? "—"}</span><span className="sb-stat__l">Active</span></div>
+        <div className="sb-stat"><span className="sb-stat__v" style={{ color: "#7C3AED" }}>{stats?.unsubscribed ?? "—"}</span><span className="sb-stat__l">Unsubscribed</span></div>
+        <div className="sb-stat"><span className="sb-stat__v" style={{ color: "#4338CA" }}>{stats?.this_week ?? "—"}</span><span className="sb-stat__l">New this week</span></div>
       </div>
 
       {/* Controls */}
@@ -159,8 +160,8 @@ export default function SubscribersPage() {
                     <td>{fmtDate(s.created_at)}</td>
                     <td>
                       <span className="sb-badge" style={active
-                        ? { color: "#0AFF9D", background: "rgba(10,255,157,0.12)" }
-                        : { color: "#FF3CAC", background: "rgba(255,60,172,0.12)" }}>
+                        ? { color: "#2563EB", background: "rgba(37,99,235,0.12)" }
+                        : { color: "#7C3AED", background: "rgba(124,58,237,0.12)" }}>
                         {active ? "active" : "unsubscribed"}
                       </span>
                     </td>
@@ -185,7 +186,7 @@ export default function SubscribersPage() {
         .sb-head h1 { font-size: 1.5rem; font-weight: 800; margin: 0; }
         .sb-head p { color: var(--color-text-secondary); font-size: 0.875rem; margin: 0.25rem 0 0; }
         .sb-head__actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-        .sb-btn { background: rgba(255,255,255,0.05); border: 1px solid var(--color-border); color: var(--color-text-primary); border-radius: 8px; padding: 0.5rem 1rem; font-size: 0.85rem; cursor: pointer; }
+        .sb-btn { background: rgba(15, 23, 42, 0.05); border: 1px solid var(--color-border); color: var(--color-text-primary); border-radius: 8px; padding: 0.5rem 1rem; font-size: 0.85rem; cursor: pointer; }
         .sb-btn:hover:not(:disabled) { border-color: var(--color-mint); }
         .sb-btn:disabled { opacity: 0.5; cursor: default; }
         .sb-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
@@ -196,7 +197,7 @@ export default function SubscribersPage() {
         .sb-filters { display: flex; gap: 0.5rem; flex-wrap: wrap; }
         .sb-fbtn { padding: 0.4rem 1rem; border-radius: 100px; border: 1px solid var(--color-border); background: transparent; color: var(--color-text-secondary); cursor: pointer; font-size: 0.8rem; }
         .sb-fbtn.active { background: var(--color-mint); color: #000; border-color: var(--color-mint); font-weight: 700; }
-        .sb-search { flex: 1; min-width: 200px; max-width: 320px; background: rgba(255,255,255,0.05); border: 1px solid var(--color-border); border-radius: 8px; padding: 0.5rem 0.85rem; color: var(--color-text-primary); font-size: 0.85rem; outline: none; }
+        .sb-search { flex: 1; min-width: 200px; max-width: 320px; background: rgba(15, 23, 42, 0.05); border: 1px solid var(--color-border); border-radius: 8px; padding: 0.5rem 0.85rem; color: var(--color-text-primary); font-size: 0.85rem; outline: none; }
         .sb-search:focus { border-color: var(--color-mint); }
         .sb-table-wrap { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: 12px; overflow-x: auto; }
         .sb-empty { padding: 3rem; text-align: center; color: var(--color-text-secondary); font-size: 0.9rem; }
@@ -207,8 +208,8 @@ export default function SubscribersPage() {
         .sb-mono { font-family: var(--font-mono); color: var(--color-text-muted); }
         .sb-email { font-weight: 600; color: var(--color-text-primary); }
         .sb-badge { font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 100px; }
-        .sb-unsub { background: transparent; border: 1px solid rgba(255,60,172,0.25); color: #FF3CAC; border-radius: 8px; padding: 0.35rem 0.75rem; font-size: 0.75rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
-        .sb-unsub:hover:not(:disabled) { background: rgba(255,60,172,0.1); }
+        .sb-unsub { background: transparent; border: 1px solid rgba(124,58,237,0.25); color: #7C3AED; border-radius: 8px; padding: 0.35rem 0.75rem; font-size: 0.75rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+        .sb-unsub:hover:not(:disabled) { background: rgba(124,58,237,0.1); }
         .sb-unsub:disabled { opacity: 0.5; cursor: default; }
       `}</style>
     </div>

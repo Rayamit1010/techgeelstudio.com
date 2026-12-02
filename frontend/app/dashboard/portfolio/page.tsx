@@ -90,16 +90,18 @@ export default function PortfolioManagerPage() {
 
   const handleDelete = async (id: number) => {
     if (!confirm("Delete this portfolio item?")) return;
-    await fetch(`${BACKEND}/api/dashboard/portfolio/${id}`, { method: "DELETE", headers: { Authorization: `Bearer ${token}` } });
+    const res = await fetch(`${BACKEND}/api/dashboard/portfolio/${id}`, { method: "DELETE", headers: { Authorization: `Bearer ${token}` } });
+    // Only drop it from the grid if the server actually deleted it.
+    if (!res.ok) { setToast({ msg: "Couldn't delete that item", ok: false }); return; }
     setItems((prev) => prev.filter((i) => i.id !== id));
   };
 
-  const categoryColors: Record<string, string> = { SEO: "#0AFF9D", PPC: "#7B2FFF", "Social Media": "#FF3CAC", "Web Design": "#0AFF9D", "Content Marketing": "#7B2FFF" };
+  const categoryColors: Record<string, string> = { SEO: "#2563EB", PPC: "#4338CA", "Social Media": "#7C3AED", "Web Design": "#2563EB", "Content Marketing": "#4338CA" };
 
   return (
     <div className="dash-page">
       {toast && (
-        <div style={{ position:"fixed",bottom:"1.5rem",right:"1.5rem",zIndex:9000,padding:"0.75rem 1.25rem",borderRadius:10,fontSize:"0.82rem",fontWeight:600,backdropFilter:"blur(8px)",border:`1px solid ${toast.ok?"rgba(10,255,157,0.4)":"rgba(255,60,172,0.4)"}`,background:toast.ok?"rgba(10,255,157,0.15)":"rgba(255,60,172,0.15)",color:toast.ok?"#0AFF9D":"#FF3CAC",animation:"fadeUp .2s ease" }}>
+        <div style={{ position:"fixed",bottom:"1.5rem",right:"1.5rem",zIndex:9000,padding:"0.75rem 1.25rem",borderRadius:10,fontSize:"0.82rem",fontWeight:600,backdropFilter:"blur(8px)",border:`1px solid ${toast.ok?"rgba(37,99,235,0.4)":"rgba(124,58,237,0.4)"}`,background:toast.ok?"rgba(37,99,235,0.15)":"rgba(124,58,237,0.15)",color:toast.ok?"#2563EB":"#7C3AED",animation:"fadeUp .2s ease" }}>
           {toast.msg}
         </div>
       )}
@@ -124,7 +126,7 @@ export default function PortfolioManagerPage() {
           items.map((item) => (
             <div key={item.id} className="pf-mgr-card card">
               <div className="pf-mgr-card__top">
-                <span className="pf-cat" style={{ color: categoryColors[item.category] || "#0AFF9D", background: `${categoryColors[item.category] || "#0AFF9D"}18` }}>
+                <span className="pf-cat" style={{ color: categoryColors[item.category] || "#2563EB", background: `${categoryColors[item.category] || "#2563EB"}18` }}>
                   {item.category}
                 </span>
                 {item.is_featured && <span className="featured-badge">⭐ Featured</span>}
@@ -208,7 +210,7 @@ export default function PortfolioManagerPage() {
         .form-group input,.form-group select,.form-group textarea{padding:0.6rem 0.875rem;background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-md);color:var(--color-text-primary);font-size:0.875rem;font-family:var(--font-body);outline:none;transition:border-color 0.2s}
         .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--color-mint)}
         .table-action-btn{width:32px;height:32px;border-radius:var(--radius-sm);border:1px solid var(--color-border);background:transparent;cursor:pointer;color:var(--color-text-secondary);display:flex;align-items:center;justify-content:center}
-        .table-action-btn.danger:hover{border-color:#FF3CAC;color:#FF3CAC;background:rgba(255,60,172,0.08)}
+        .table-action-btn.danger:hover{border-color:#7C3AED;color:#7C3AED;background:rgba(124,58,237,0.08)}
         @keyframes shimmer{0%,100%{opacity:.4}50%{opacity:.8}}
         @media(max-width:900px){.portfolio-mgr-grid{grid-template-columns:1fr 1fr}}
         @media(max-width:600px){.portfolio-mgr-grid{grid-template-columns:1fr}.form-row-2{grid-template-columns:1fr}}

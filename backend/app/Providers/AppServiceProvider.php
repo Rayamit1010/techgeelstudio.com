@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Listeners\DkimSigningListener;
+use App\Listeners\ThrottleOutgoingMail;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Mail\Events\MessageSending;
 use Illuminate\Support\Facades\Event;
@@ -20,7 +21,12 @@ class AppServiceProvider extends ServiceProvider
             return "{$frontend}/reset-password?token={$token}&email=" . urlencode($user->email);
         });
 
-        // DKIM-sign every outgoing email so it passes spam filters
+        // Optional app signing; the SMTP provider normally signs after processing
         Event::listen(MessageSending::class, DkimSigningListener::class);
+
+        // Space out sends. 17 agents mail independently, and a burst in one
+        // agents:run cycle earned a "421 4.4.2 timeout exceeded" from
+        // Hostinger that silently lost a report. See ThrottleOutgoingMail.
+        Event::listen(MessageSending::class, ThrottleOutgoingMail::class);
     }
 }

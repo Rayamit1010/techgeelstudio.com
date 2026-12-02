@@ -6,6 +6,7 @@ use App\Models\Client;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use App\Models\Task;
 use Tests\TestCase;
 
 /**
@@ -98,5 +99,18 @@ class ClientPortalTest extends TestCase
         $token = $client->createToken('portal-token', ['client'])->plainTextToken;
 
         $this->withToken($token)->getJson('/api/dashboard/leads')->assertStatus(403);
+    }
+
+    public function test_legacy_unassigned_task_remains_visible_only_by_client_name(): void
+    {
+        $client = $this->makeClient('legacy@example.com', 'Legacy Co');
+        Task::create(['title'=>'Legacy task','client_name'=>'Legacy Co','status'=>'todo']);
+        Task::create(['title'=>'Other task','client_name'=>'Other Co','status'=>'todo']);
+        $token = $client->createToken('portal-token', ['client'])->plainTextToken;
+
+        $this->withToken($token)->getJson('/api/client/overview')
+            ->assertOk()
+            ->assertJsonCount(1, 'projects')
+            ->assertJsonPath('projects.0.title', 'Legacy task');
     }
 }

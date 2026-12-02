@@ -31,10 +31,7 @@ const COMMANDS: Command[] = [
 ];
 
 export function CommandPalette() {
-  const router = useRouter();
   const [open, setOpen] = useState(false);
-  const [query, setQuery] = useState('');
-  const [active, setActive] = useState(0);
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -48,9 +45,13 @@ export function CommandPalette() {
     return () => window.removeEventListener('keydown', handler);
   }, []);
 
-  useEffect(() => {
-    if (!open) { setQuery(''); setActive(0); }
-  }, [open]);
+  return open ? <CommandPalettePanel onClose={() => setOpen(false)} /> : null;
+}
+
+function CommandPalettePanel({ onClose }: { onClose: () => void }) {
+  const router = useRouter();
+  const [query, setQuery] = useState('');
+  const [active, setActive] = useState(0);
 
   const filtered = useMemo(() => {
     const q = query.toLowerCase().trim();
@@ -60,7 +61,7 @@ export function CommandPalette() {
     );
   }, [query]);
 
-  const go = (href: string) => { router.push(href); setOpen(false); };
+  const go = (href: string) => { router.push(href); onClose(); };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'ArrowDown') { e.preventDefault(); setActive((a) => Math.min(a + 1, filtered.length - 1)); }
@@ -68,10 +69,8 @@ export function CommandPalette() {
     if (e.key === 'Enter' && filtered[active]) { e.preventDefault(); go(filtered[active].href); }
   };
 
-  if (!open) return null;
-
   return (
-    <div className="fixed inset-0 z-[100] flex items-start justify-center pt-[15vh] px-4" onClick={() => setOpen(false)}>
+    <div className="fixed inset-0 z-[100] flex items-start justify-center pt-[15vh] px-4" onClick={onClose}>
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
       <div
         className="relative w-full max-w-lg bg-gray-900 border border-white/10 rounded-2xl shadow-2xl overflow-hidden animate-fade-in"

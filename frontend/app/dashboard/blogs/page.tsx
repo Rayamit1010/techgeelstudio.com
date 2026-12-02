@@ -16,22 +16,22 @@ interface Blog {
 }
 
 const STATUS_COLORS: Record<string, string> = {
-  published: "#0AFF9D",
-  draft: "#7B2FFF",
+  published: "#2563EB",
+  draft: "#4338CA",
   archived: "#666",
   ai_review: "#FFB800",
 };
 const STATUS_BG: Record<string, string> = {
-  published: "rgba(10,255,157,0.12)",
-  draft: "rgba(123,47,255,0.12)",
+  published: "rgba(37,99,235,0.12)",
+  draft: "rgba(67,56,202,0.12)",
   archived: "rgba(102,102,102,0.12)",
   ai_review: "rgba(255,184,0,0.12)",
 };
 
 function toneColor(score: number) {
-  if (score >= 70) return "#0AFF9D";
+  if (score >= 70) return "#2563EB";
   if (score >= 40) return "#FFB800";
-  return "#FF3CAC";
+  return "#7C3AED";
 }
 
 export default function BlogManagerPage() {
@@ -69,7 +69,8 @@ export default function BlogManagerPage() {
     if (!confirm("Delete this blog post? This cannot be undone.")) return;
     setDeleting(id);
     try {
-      await fetch(`${BACKEND}/api/dashboard/blogs/${id}`, { method: "DELETE", headers: { Authorization: `Bearer ${token}` } });
+      const res = await fetch(`${BACKEND}/api/dashboard/blogs/${id}`, { method: "DELETE", headers: { Authorization: `Bearer ${token}` } });
+      if (!res.ok) { showToast("Couldn't delete that post", false); return; }
       setBlogs(prev => prev.filter(b => b.id !== id));
     } finally {
       setDeleting(null);
@@ -79,11 +80,13 @@ export default function BlogManagerPage() {
   const handleToggleStatus = async (blog: Blog) => {
     const newStatus = blog.status === "published" ? "draft" : "published";
     try {
-      await fetch(`${BACKEND}/api/dashboard/blogs/${blog.id}`, {
+      const res = await fetch(`${BACKEND}/api/dashboard/blogs/${blog.id}`, {
         method: "PUT",
         headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
         body: JSON.stringify({ status: newStatus }),
       });
+      // The existing catch only fires on a network error; a 4xx sailed past it.
+      if (!res.ok) { showToast("Couldn't change that post's status", false); return; }
       setBlogs(prev => prev.map(b => b.id === blog.id ? { ...b, status: newStatus } : b));
     } catch { showToast("Failed to update status", false); }
   };
@@ -99,7 +102,7 @@ export default function BlogManagerPage() {
   return (
     <div className="dash-page">
       {toast && (
-        <div style={{ position:"fixed",bottom:"1.5rem",right:"1.5rem",zIndex:9000,padding:"0.75rem 1.25rem",borderRadius:10,fontSize:"0.82rem",fontWeight:600,backdropFilter:"blur(8px)",border:`1px solid ${toast.ok?"rgba(10,255,157,0.4)":"rgba(255,60,172,0.4)"}`,background:toast.ok?"rgba(10,255,157,0.15)":"rgba(255,60,172,0.15)",color:toast.ok?"#0AFF9D":"#FF3CAC" }}>
+        <div style={{ position:"fixed",bottom:"1.5rem",right:"1.5rem",zIndex:9000,padding:"0.75rem 1.25rem",borderRadius:10,fontSize:"0.82rem",fontWeight:600,backdropFilter:"blur(8px)",border:`1px solid ${toast.ok?"rgba(37,99,235,0.4)":"rgba(124,58,237,0.4)"}`,background:toast.ok?"rgba(37,99,235,0.15)":"rgba(124,58,237,0.15)",color:toast.ok?"#2563EB":"#7C3AED" }}>
           {toast.msg}
         </div>
       )}
@@ -118,8 +121,8 @@ export default function BlogManagerPage() {
       <div className="bm-stats-row">
         {[
           { label: "All Posts", key: "all", color: "var(--color-text-primary)", bg: "var(--color-bg)", icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg> },
-          { label: "Published", key: "published", color: "#0AFF9D", bg: "rgba(10,255,157,0.1)", icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> },
-          { label: "Drafts", key: "draft", color: "#7B2FFF", bg: "rgba(123,47,255,0.1)", icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> },
+          { label: "Published", key: "published", color: "#2563EB", bg: "rgba(37,99,235,0.1)", icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> },
+          { label: "Drafts", key: "draft", color: "#4338CA", bg: "rgba(67,56,202,0.1)", icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> },
           { label: "AI Review", key: "ai_review", color: "#FFB800", bg: "rgba(255,184,0,0.1)", icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> },
           { label: "Archived", key: "archived", color: "#888", bg: "rgba(136,136,136,0.1)", icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg> },
         ].map(s => (
@@ -281,7 +284,7 @@ export default function BlogManagerPage() {
         .bm-filters{display:flex;gap:0.4rem;flex-wrap:wrap}
         .filter-btn{display:flex;align-items:center;gap:0.4rem;padding:0.4rem 0.875rem;border-radius:100px;border:1px solid var(--color-border);background:transparent;color:var(--color-text-secondary);cursor:pointer;font-size:0.78rem;font-weight:500;transition:all 0.2s}
         .filter-btn.active{background:var(--color-mint);color:#000;border-color:var(--color-mint);font-weight:700}
-        .filter-count{background:rgba(255,255,255,0.15);border-radius:100px;padding:0 6px;font-size:0.68rem;min-width:18px;text-align:center;font-weight:700}
+        .filter-count{background:rgba(15, 23, 42, 0.15);border-radius:100px;padding:0 6px;font-size:0.68rem;min-width:18px;text-align:center;font-weight:700}
         .dash-search{display:flex;align-items:center;gap:0.5rem;background:var(--color-bg-card);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:0.5rem 0.875rem;transition:border-color 0.2s}
         .dash-search:focus-within{border-color:var(--color-mint)}
         .dash-search svg{color:var(--color-text-muted);flex-shrink:0}
@@ -293,7 +296,7 @@ export default function BlogManagerPage() {
         .bm-table th{padding:0.875rem 1rem;text-align:left;font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--color-text-muted);border-bottom:1px solid var(--color-border);white-space:nowrap}
         .bm-table td{padding:0.875rem 1rem;border-bottom:1px solid var(--color-border);vertical-align:middle}
         .bm-table tr:last-child td{border-bottom:none}
-        .bm-row:hover td{background:rgba(255,255,255,0.02)}
+        .bm-row:hover td{background:rgba(15, 23, 42, 0.02)}
         .bm-title-cell{max-width:260px}
         .bm-title{font-weight:600;color:var(--color-text-primary);text-decoration:none;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color 0.15s}
         .bm-title:hover{color:var(--color-mint)}
@@ -308,10 +311,10 @@ export default function BlogManagerPage() {
         .bm-date-cell{font-size:0.78rem;color:var(--color-text-muted);white-space:nowrap}
         .tbl-actions{display:flex;gap:0.4rem;justify-content:flex-end}
         .tbl-btn{width:28px;height:28px;border-radius:var(--radius-sm);border:1px solid var(--color-border);background:transparent;cursor:pointer;color:var(--color-text-secondary);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:all 0.2s}
-        .tbl-btn:hover{border-color:var(--color-mint);color:var(--color-mint);background:rgba(10,255,157,0.08)}
-        .tbl-btn.danger:hover{border-color:#FF3CAC;color:#FF3CAC;background:rgba(255,60,172,0.08)}
+        .tbl-btn:hover{border-color:var(--color-mint);color:var(--color-mint);background:rgba(37,99,235,0.08)}
+        .tbl-btn.danger:hover{border-color:#7C3AED;color:#7C3AED;background:rgba(124,58,237,0.08)}
         .tbl-btn:disabled{opacity:0.4;cursor:not-allowed}
-        .mini-spin{width:11px;height:11px;border:2px solid rgba(255,255,255,0.2);border-top-color:currentColor;border-radius:50%;animation:spin 0.6s linear infinite}
+        .mini-spin{width:11px;height:11px;border:2px solid rgba(15, 23, 42, 0.2);border-top-color:currentColor;border-radius:50%;animation:spin 0.6s linear infinite}
         @keyframes spin{to{transform:rotate(360deg)}}
         .tbl-skel{height:13px;background:var(--color-bg);border-radius:4px;animation:shimmer 1.5s infinite}
         @keyframes shimmer{0%,100%{opacity:.4}50%{opacity:.8}}

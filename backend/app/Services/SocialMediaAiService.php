@@ -57,6 +57,24 @@ class SocialMediaAiService
                 'best_time' => 'Tue-Thu 8:00-10:00 AM IST or 5:00-7:00 PM IST',
                 'extra_rules' => 'No emojis (or very sparingly). First line MUST stop scroll. Use line breaks for rhythm.',
             ],
+            'youtube' => [
+                'name' => 'YouTube Shorts',
+                'tone' => 'Clear, useful, specific. One problem and one practical lesson.',
+                'length' => 'A 30-60 second spoken script, approximately 75-130 words.',
+                'cta' => 'One relevant next step. No guaranteed outcomes.',
+                'format' => 'Opening hook, three short scenes, closing takeaway. Include a concise title and description in the post body.',
+                'best_time' => 'Use channel analytics when available; otherwise test a consistent slot.',
+                'extra_rules' => 'No fabricated statistics, testimonials or client results. Identify unverified claims as suggestions.',
+            ],
+            'threads' => [
+                'name' => 'Threads',
+                'tone' => 'Conversational and specific.',
+                'length' => 'Under 450 characters, including links.',
+                'cta' => 'Ask one useful question.',
+                'format' => 'Short text post. No hashtag stuffing.',
+                'best_time' => 'Use measured account results when available.',
+                'extra_rules' => 'No invented statistics or client outcomes.',
+            ],
             'gmb' => [
                 'name' => 'Google My Business',
                 'tone' => 'Local, helpful, factual. SEO-friendly.',
@@ -120,7 +138,7 @@ Extra Rules: {$spec['extra_rules']}
 {$toneOverride}
 
 You MUST output ONLY valid minified JSON. No prose, no code fences, no commentary.
-Use psychological triggers (curiosity, FOMO, social proof, contrast). Avoid clichés and AI-flavor phrases.
+Use a specific customer problem, a useful example and one clear next step. Never invent statistics, client outcomes, testimonials, quotes, holiday dates or popularity claims. Avoid hype and generic marketing clichés.
 SYS;
 
         $nicheClause = $niche ? "Niche/Industry: {$niche}\n" : '';
@@ -211,7 +229,8 @@ SYS;
     public function suggestTrendingTopics(string $niche, string $region = 'India', int $count = 8): array
     {
         $systemPrompt = "You are a trend analyst for Indian businesses. Output ONLY a JSON array of topic strings — no prose, no code fences.";
-        $userPrompt = "Suggest {$count} trending, high-engagement, conversion-friendly content topics for the '{$niche}' niche in {$region}, May 2026. Avoid generic/oversaturated angles. Each topic should be actionable (e.g., 'How to recover abandoned carts in Indian D2C') not vague (e.g., 'Marketing tips'). Return a JSON array of strings only.";
+        $today = now()->timezone('Asia/Kolkata')->toDateString();
+        $userPrompt = "Suggest {$count} useful content ideas for the '{$niche}' niche in {$region} as of {$today}. These are AI suggestions, not verified live trends. Do not invent news, holiday dates, statistics or popularity claims. Avoid generic/oversaturated angles. Each topic should be actionable (e.g., 'How to recover abandoned carts in Indian D2C') not vague (e.g., 'Marketing tips'). Return a JSON array of strings only.";
 
         $raw = $this->ai->chat($userPrompt, $systemPrompt, [], 800);
         $clean = $this->stripCodeFences($raw);
@@ -230,8 +249,8 @@ SYS;
     private function getVariationAngle(int $variation): string
     {
         return match ($variation % 3) {
-            0 => 'Educational / How-to angle. Lead with a surprising stat or mistake to fix. Build trust through expertise.',
-            1 => 'Story / Case-study angle. Lead with a specific client or scenario. Show transformation through narrative.',
+            0 => 'Educational / How-to angle. Lead with a concrete mistake to fix. Build trust through expertise.',
+            1 => 'Worked-example angle. Use a clearly hypothetical scenario or supplied verified facts. Never invent client results.',
             2 => 'Contrarian / Bold opinion angle. Challenge a common belief in the niche. Spark debate while staying respectful.',
             default => 'Standard educational angle.',
         };
@@ -282,3 +301,4 @@ SYS;
         return trim($text);
     }
 }
+

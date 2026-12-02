@@ -29,7 +29,7 @@ export default function NewChatPage() {
           </div>
           <h2 className="text-2xl font-bold text-white mb-2">TechGeekStudio AI</h2>
           <p className="text-gray-400 text-sm">
-            Ask anything. I'll automatically route your request to the best AI model —
+            Ask anything. I&apos;ll automatically route your request to the best AI model —
             Claude for code, GPT-4o for business, Gemini for images.
           </p>
 

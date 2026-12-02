@@ -1,6 +1,6 @@
 import 'dotenv/config';
 import bcrypt from 'bcryptjs';
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from 'node:crypto';
 import { pool } from '../config/database';
 
 /**
@@ -9,8 +9,12 @@ import { pool } from '../config/database';
  * Idempotent: safe to run multiple times.
  */
 async function seed(): Promise<void> {
-  const email = process.env.ADMIN_EMAIL || 'admin@techgeekstudio.com';
-  const password = process.env.ADMIN_PASSWORD || 'ChangeMe123!';
+  const email = process.env.ADMIN_EMAIL?.trim();
+  const password = process.env.ADMIN_PASSWORD;
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !password
+    || Buffer.byteLength(password, 'utf8') < 16 || Buffer.byteLength(password, 'utf8') > 72) {
+    throw new Error('Set ADMIN_EMAIL and a unique ADMIN_PASSWORD between 16 and 72 UTF-8 bytes before seeding.');
+  }
   const name = 'Amit Ray';
 
   const existing = await pool.query('SELECT id FROM users WHERE email = $1', [email]);
@@ -20,7 +24,7 @@ async function seed(): Promise<void> {
     return;
   }
 
-  const id = uuidv4();
+  const id = randomUUID();
   const hash = await bcrypt.hash(password, parseInt(process.env.BCRYPT_ROUNDS || '10'));
 
   await pool.query(
@@ -32,11 +36,10 @@ async function seed(): Promise<void> {
   await pool.query(
     `INSERT INTO credits (id, user_id, balance, total_purchased, total_used)
      VALUES ($1, $2, 999999, 999999, 0)`,
-    [uuidv4(), id]
+    [randomUUID(), id]
   );
 
-  console.log(`✓ Created admin user: ${email}`);
-  console.log(`  Password: ${password === 'ChangeMe123!' ? 'ChangeMe123!  ← CHANGE THIS IMMEDIATELY' : '(from ADMIN_PASSWORD env)'}`);
+  console.log('Created the initial admin user.');
   await pool.end();
 }
 

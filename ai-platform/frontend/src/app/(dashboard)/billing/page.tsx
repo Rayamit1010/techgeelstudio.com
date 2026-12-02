@@ -32,7 +32,7 @@ export default function BillingPage() {
     if (planSlug === 'free') return;
     try {
       const { data } = await api.post('/billing/subscribe', { planSlug });
-      window.location.href = data.url;
+      window.location.assign(data.url);
     } catch {
       toast.error('Failed to start checkout');
     }

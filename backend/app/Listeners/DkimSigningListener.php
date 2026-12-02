@@ -9,8 +9,9 @@ use Symfony\Component\Mime\Crypto\DkimSigner;
 /**
  * DkimSigningListener
  *
- * Signs every outgoing email with DKIM so it passes email authentication
- * checks and doesn't land in spam.
+ * Optional application signing for a separately verified mail transport.
+ * Hostinger signs at the relay; pre-relay signatures can be invalidated by
+ * MIME changes. Authentication does not guarantee recipient inbox placement.
  *
  * DNS record required (add in Hostinger hPanel → DNS Zone):
  *   Type : TXT
@@ -21,6 +22,12 @@ class DkimSigningListener
 {
     public function handle(MessageSending $event): void
     {
+        // Use the provider's aligned signature unless application signing was
+        // explicitly enabled for a transport whose final MIME is verified.
+        if (! config('mail.dkim.enabled', false)) {
+            return;
+        }
+
         $keyPath = storage_path('dkim/private.pem');
 
         if (!file_exists($keyPath)) {

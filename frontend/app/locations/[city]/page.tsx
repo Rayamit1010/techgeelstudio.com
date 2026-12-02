@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getCityData, getAllCitySlugs } from "@/lib/location-data";
-import { PROG_SERVICES } from "@/lib/programmatic-data";
+import { PROG_SERVICES, isIndexedPair } from "@/lib/programmatic-data";
 import FAQSection from "@/components/sections/FAQSection";
 import CtaBanner from "@/components/sections/CtaBanner";
 
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: `Digital Marketing Agency in ${data.name}`,
-    description: `${data.heroSubline} Trusted by businesses in ${data.name}. Get a free digital marketing consultation today.`,
+    description: `${data.heroSubline} Get a free digital marketing consultation today.`,
     keywords: [
       `digital marketing agency ${data.name}`,
       `SEO company ${data.name}`,
@@ -73,16 +73,6 @@ export default async function LocationPage({ params }: Props) {
     email: "hello@techgeekstudio.com",
     description: data.heroSubline,
     serviceType: `Digital Marketing Services in ${data.name}`,
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: data.lat,
-      longitude: data.lng,
-    },
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: data.name,
-      addressCountry: data.countryCode,
-    },
     areaServed: [
       { "@type": "City", name: data.name },
       { "@type": "Country", name: data.country },
@@ -117,13 +107,13 @@ export default async function LocationPage({ params }: Props) {
   };
 
   const regionColors: Record<string, string> = {
-    india: "#0AFF9D",
-    "middle-east": "#7B2FFF",
-    "usa-canada": "#FF3CAC",
-    europe: "#0AFF9D",
-    "asia-pacific": "#7B2FFF",
+    india: "#2563EB",
+    "middle-east": "#4338CA",
+    "usa-canada": "#7C3AED",
+    europe: "#2563EB",
+    "asia-pacific": "#4338CA",
   };
-  const accentColor = regionColors[data.region] || "#0AFF9D";
+  const accentColor = regionColors[data.region] || "#2563EB";
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -141,7 +131,7 @@ export default async function LocationPage({ params }: Props) {
     mainEntity: (data.faqs ?? [
       { question: `How does TechGeekStudio help businesses in ${data.name}?`, answer: `We provide full-stack digital marketing services tailored to the ${data.name} market including SEO, PPC, social media, and web design.` },
       { question: `What digital marketing services do you offer in ${data.name}?`, answer: `We offer SEO, Google Ads & PPC, Social Media Marketing, Web Design & Development, Content Marketing, Graphic Design, and AI-powered marketing automation in ${data.name}.` },
-      { question: `How much does digital marketing cost for ${data.name} businesses?`, answer: `Our pricing starts from ₹15,000/month for starter packages. Contact us for a custom quote tailored to your ${data.name} business.` },
+      { question: `How much does digital marketing cost for ${data.name} businesses?`, answer: `Our plans start at ₹25,000/month (₹20,000/month billed annually) with no setup fees. Contact us for a custom quote tailored to your ${data.name} business.` },
     ]).map((item) => ({
       "@type": "Question",
       name: item.question,
@@ -347,6 +337,52 @@ export default async function LocationPage({ params }: Props) {
         </section>
       )}
 
+      {(data.officeNote || (data.localProof && data.localProof.length > 0)) && (
+        <section style={{ padding: "clamp(48px,7vw,72px) 0", borderTop: "1px solid var(--color-border)" }}>
+          <div className="container">
+            <span className="section-label">Local Presence</span>
+            <h2 style={{ fontSize: "clamp(1.5rem,3vw,2.1rem)", fontWeight: 800, margin: "1rem 0 1rem", maxWidth: 680 }}>
+              Working with {data.name} businesses
+            </h2>
+            {data.officeNote && (
+              <p style={{ color: "var(--color-text-secondary)", lineHeight: 1.7, margin: "0 0 1.75rem", maxWidth: 720 }}>
+                {data.officeNote}
+              </p>
+            )}
+            {data.localProof && data.localProof.length > 0 && (
+              <>
+                <div style={{ fontSize: "0.85rem", fontWeight: 700, color: "var(--color-text-primary)", marginBottom: "1rem" }}>
+                  Client sites we&apos;ve built in the region
+                </div>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: "1rem" }}>
+                  {data.localProof.map((p) => (
+                    <a
+                      key={p.href}
+                      href={p.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        display: "flex", flexDirection: "column", gap: "0.35rem",
+                        padding: "1.1rem 1.25rem", borderRadius: "var(--radius-lg)",
+                        border: `1px solid ${accentColor}22`, background: `${accentColor}08`,
+                        textDecoration: "none", color: "var(--color-text-primary)",
+                      }}
+                    >
+                      <span style={{ fontWeight: 700, fontSize: "0.95rem" }}>{p.name}</span>
+                      <span style={{ fontSize: "0.85rem", color: "var(--color-text-secondary)", lineHeight: 1.5 }}>{p.note}</span>
+                      <span style={{ fontSize: "0.8rem", color: accentColor, fontWeight: 600, marginTop: "0.1rem" }}>Visit the live site ↗</span>
+                    </a>
+                  ))}
+                </div>
+                <p style={{ fontSize: "0.85rem", color: "var(--color-text-muted)", margin: "1rem 0 0" }}>
+                  More client sites are in our <Link href="/portfolio/" style={{ color: accentColor }}>portfolio</Link>.
+                </p>
+              </>
+            )}
+          </div>
+        </section>
+      )}
+
       {/* ─── MARKET INSIGHT ──────────────────────────────────────────────────── */}
       <section
         style={{
@@ -446,7 +482,7 @@ export default async function LocationPage({ params }: Props) {
             {PROG_SERVICES.map((svc) => (
               <Link
                 key={svc.slug}
-                href={`/services/${svc.slug}/${data.slug}`}
+                href={isIndexedPair(svc.slug, data.slug) ? `/services/${svc.slug}/${data.slug}` : `/services/${svc.slug}`}
                 style={{
                   display: "flex",
                   alignItems: "center",
@@ -460,7 +496,7 @@ export default async function LocationPage({ params }: Props) {
                 }}
               >
                 <span style={{ fontSize: "1.4rem" }}>{svc.emoji}</span>
-                <span style={{ fontWeight: 600, fontSize: "0.92rem" }}>{svc.label} in {data.name}</span>
+                <span style={{ fontWeight: 600, fontSize: "0.92rem" }}>{isIndexedPair(svc.slug, data.slug) ? `${svc.label} in ${data.name}` : svc.label}</span>
               </Link>
             ))}
           </div>
@@ -549,52 +585,23 @@ export default async function LocationPage({ params }: Props) {
               </div>
             </div>
 
-            {/* Testimonial */}
+            {/* Proof: live client sites, not quotes we cannot verify */}
             <div
               style={{
-                background: `linear-gradient(135deg, ${accentColor}08, rgba(123,47,255,0.05))`,
+                background: `linear-gradient(135deg, ${accentColor}08, rgba(67,56,202,0.05))`,
                 border: `1px solid ${accentColor}20`,
                 borderRadius: "var(--radius-xl)",
                 padding: "2.5rem",
               }}
             >
-              <div style={{ fontSize: "3rem", color: accentColor, lineHeight: 1, marginBottom: "1rem", opacity: 0.6 }}>&ldquo;</div>
-              <p
-                style={{
-                  fontSize: "1.05rem",
-                  lineHeight: 1.7,
-                  color: "var(--color-text-primary)",
-                  fontStyle: "italic",
-                  marginBottom: "1.5rem",
-                }}
-              >
-                {data.testimonial.quote}
+              <span className="section-label">Proof, Not Promises</span>
+              <p style={{ fontSize: "1.05rem", lineHeight: 1.7, color: "var(--color-text-primary)", margin: "1rem 0 1.5rem" }}>
+                We&apos;d rather show you live client sites than quote numbers you can&apos;t check. Open the sites
+                we&apos;ve designed and built, then ask us for a reference in your industry.
               </p>
-              <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
-                <div
-                  style={{
-                    width: 44,
-                    height: 44,
-                    borderRadius: "50%",
-                    background: `${accentColor}20`,
-                    border: `2px solid ${accentColor}40`,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    fontSize: "1.1rem",
-                    flexShrink: 0,
-                  }}
-                >
-                  {data.testimonial.author.charAt(0)}
-                </div>
-                <div>
-                  <div style={{ fontWeight: 700, fontSize: "0.9rem", color: "var(--color-text-primary)" }}>
-                    {data.testimonial.author}
-                  </div>
-                  <div style={{ fontSize: "0.8rem", color: accentColor }}>
-                    {data.testimonial.company}
-                  </div>
-                </div>
+              <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
+                <Link href="/portfolio/" className="btn btn-primary">See the live client sites</Link>
+                <Link href="/contact/" className="btn btn-outline">Request a reference</Link>
               </div>
             </div>
           </div>
@@ -650,13 +657,54 @@ export default async function LocationPage({ params }: Props) {
         </div>
       </section>
 
+      {/* ─── FREE TOOLS & GUIDES (planning resources + internal links) ─────────── */}
+      <section style={{ padding: "clamp(48px,7vw,72px) 0", borderBottom: "1px solid var(--color-border)" }}>
+        <div className="container">
+          <span className="section-label">Free Resources</span>
+          <h2 style={{ fontSize: "clamp(1.5rem,3vw,2.1rem)", fontWeight: 800, margin: "1rem 0 0.5rem", maxWidth: 640 }}>
+            Plan your {data.name} growth with free tools
+          </h2>
+          <p style={{ color: "var(--color-text-secondary)", lineHeight: 1.7, margin: "0 0 1.75rem", maxWidth: 620 }}>
+            Practical calculators and guides to size the opportunity before you spend a rupee — no signup required.
+          </p>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: "1rem" }}>
+            {[
+              { href: "/tools/seo-roi-calculator", label: "SEO ROI Calculator", note: "Estimate returns on organic search" },
+              { href: "/tools/cost-per-lead-calculator", label: "Cost Per Lead Calculator", note: "Your CPL, CAC and ROAS" },
+              { href: "/tools/ad-budget-calculator", label: "Ad Budget Calculator", note: "Split Google vs Meta spend" },
+              { href: "/free-local-seo-audit", label: "Local SEO Audit Scorecard", note: "Check your Google profile, reviews and listings" },
+              { href: "/guides/how-much-does-seo-cost-in-india", label: "How Much Does SEO Cost?", note: "Honest 2026 India pricing guide" },
+              { href: "/guides/seo-vs-ppc", label: "SEO vs PPC", note: "Which is right for your business" },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                style={{
+                  display: "flex", flexDirection: "column", gap: "0.35rem",
+                  padding: "1.1rem 1.25rem", borderRadius: "var(--radius-lg)",
+                  border: `1px solid ${accentColor}22`, background: `${accentColor}08`,
+                  textDecoration: "none", color: "var(--color-text-primary)",
+                }}
+              >
+                <span style={{ fontWeight: 700, fontSize: "0.95rem" }}>{item.label}</span>
+                <span style={{ fontSize: "0.8rem", color: "var(--color-text-secondary)" }}>{item.note}</span>
+                <span style={{ fontSize: "0.8rem", color: accentColor, fontWeight: 600, marginTop: "0.1rem" }}>Open →</span>
+              </Link>
+            ))}
+          </div>
+          <div style={{ display: "flex", gap: "1.25rem", flexWrap: "wrap", marginTop: "1.5rem" }}>
+            <Link href="/tools" style={{ color: accentColor, fontWeight: 600, fontSize: "0.9rem", textDecoration: "none" }}>All free tools →</Link>
+            <Link href="/guides" style={{ color: accentColor, fontWeight: 600, fontSize: "0.9rem", textDecoration: "none" }}>All guides →</Link>
+          </div>
+        </div>
+      </section>
+
       {/* ─── FAQ ───────────────────────────────────────────────────────────────── */}
       <FAQSection
         faqs={data.faqs ?? [
           { question: `How does TechGeekStudio help businesses in ${data.name}?`, answer: `We provide full-stack digital marketing services tailored to the ${data.name} market — including SEO targeting ${data.name}-specific keywords, PPC campaigns optimized for ${data.currency} ad spend, social media strategies aligned with ${data.name}'s audience culture, and web design built for local conversion patterns. ${data.whyUs}` },
-          { question: `Do you have clients in ${data.name}?`, answer: `Yes, we have worked with ${data.stats[0].value} ${data.name} clients across multiple industries including ${data.industries.slice(0, 3).join(", ")}. Our ${data.name} results include ${data.stats[1].value} campaign ROI and ${data.stats[2].value} traffic growth.` },
           { question: `What digital marketing services do you offer in ${data.name}?`, answer: `We offer all core digital marketing services in ${data.name}: SEO, Google Ads & PPC, Social Media Marketing (${data.services.slice(0, 2).map(s => s.name).join(", ")}), Web Design & Development, Content Marketing, Graphic Design, and AI-powered marketing automation.` },
-          { question: `How much does digital marketing cost for ${data.name} businesses?`, answer: `Our pricing for ${data.name} businesses starts from ₹15,000/month (approx. ${data.currency === 'AED' ? 'AED 650' : data.currency === 'USD' ? '$180' : data.currency === 'GBP' ? '£140' : data.currency === 'EUR' ? '€165' : data.currency === 'AUD' ? 'AUD 270' : data.currency === 'SGD' ? 'SGD 240' : data.currency === 'CAD' ? 'CAD 225' : '₹15,000'}/month) for starter packages. Pricing depends on the services and scope required. Contact us for a custom quote tailored to your ${data.name} business.` },
+          { question: `How much does digital marketing cost for ${data.name} businesses?`, answer: `Our plans start at ₹25,000/month (₹20,000/month billed annually) with no setup fees. Pricing depends on the services and scope required. Contact us for a custom quote tailored to your ${data.name} business.` },
           { question: `How soon can I see results in ${data.name}?`, answer: `Results timelines for ${data.name} businesses: PPC campaigns show leads within 48–72 hours of launch. Social media engagement grows within 30 days. SEO results are typically visible in 90–120 days. We share weekly progress reports so you always know exactly how your ${data.name} campaigns are performing.` },
         ]}
         title={`Digital Marketing ${data.name} — FAQs`}

@@ -1,3 +1,5 @@
+> Standalone preview only. This pull request does not deploy the platform, enable Vercel Git deployments, or provide production database/provider configuration. Use an isolated service if you choose to deploy it manually.
+
 # Get TechGeekStudio AI Fully Working
 
 The code is complete and verified: **frontend builds (21 routes), backend compiles (0 errors).**
@@ -29,10 +31,10 @@ to OpenAI / Anthropic / Gemini. No backend = UI shows but no AI responses.
 
 ## Step 2 — Deploy the backend (Render, ~5 min)
 
-The repo has `ai-platform/render.yaml` — a blueprint that provisions the API + Postgres + Redis together.
+The repo has `ai-platform/deployment/render.example.yaml` — a blueprint that provisions the API + Postgres + Redis together.
 
 1. Go to **render.com** → **New** → **Blueprint**
-2. Connect this GitHub repo, point it at **`ai-platform/render.yaml`**
+2. Connect this GitHub repo, point it at **`ai-platform/deployment/render.example.yaml`**
 3. Render creates the web service, Postgres, and Redis automatically
 4. In the backend service → **Environment**, paste your API keys (the `sync:false` ones)
 5. Set `CORS_ORIGIN` and `FRONTEND_URL` to your Vercel URL (e.g. `https://tgs-ai-....vercel.app`)

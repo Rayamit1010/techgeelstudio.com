@@ -69,7 +69,7 @@ class GoogleOAuthController extends Controller
             'response_type' => 'code',
             'scope'         => self::OAUTH_SCOPE,
             'access_type'   => 'offline',   // required to get a refresh token
-            'prompt'        => 'consent',   // force consent screen so refresh token is always issued
+            'prompt'        => 'select_account consent',   // force consent screen so refresh token is always issued
             'state'         => $state,
         ]);
 
@@ -90,7 +90,7 @@ class GoogleOAuthController extends Controller
     public function callback(Request $request): RedirectResponse
     {
         $frontendBase = rtrim(config('app.frontend_url', env('FRONTEND_URL', 'http://localhost:3001')), '/');
-        $dashboardUrl = $frontendBase . '/dashboard/settings?tab=api-keys';
+        $dashboardUrl = $frontendBase . '/dashboard/gsc?oauth=1';
 
         // ── Handle user-declined authorization ────────────────────────────────
         if ($request->has('error')) {
@@ -139,6 +139,22 @@ class GoogleOAuthController extends Controller
                 // No refresh token returned — usually means consent was already granted and prompt=consent wasn't used
                 Log::warning('[GSC OAuth] No refresh token in response — re-auth required');
                 return redirect($dashboardUrl . '&gsc=error&reason=no_refresh_token');
+            }
+
+            $site = (string) config('services.google.gsc_site');
+            $sites = Http::withToken($accessToken)
+                ->acceptJson()
+                ->timeout(15)
+                ->get('https://www.googleapis.com/webmasters/v3/sites');
+
+            $canReadProperty = $sites->successful()
+                && collect($sites->json('siteEntry', []))->contains(
+                    fn ($entry) => ($entry['siteUrl'] ?? null) === $site
+                        && in_array($entry['permissionLevel'] ?? null, ['siteOwner', 'siteFullUser', 'siteRestrictedUser'], true),
+                );
+
+            if (! $canReadProperty) {
+                return redirect($dashboardUrl . '&gsc=error&reason=property_access');
             }
 
             // ── Persist the refresh token via EnvironmentManager ──────────────
@@ -273,19 +289,28 @@ class GoogleOAuthController extends Controller
             }
         }
 
-        // Clear from .env and runtime cache
-        $this->envManager->update(
-            ['GSC_REFRESH_TOKEN' => ' '],   // space forces a write; EnvironmentManager will trim
+        // Remove the token everywhere it is readable.
+        //
+        // This replaces two attempts that between them did not disconnect
+        // anything. The update([... => ' ']) call could not work: update()
+        // trims first, so the space became '' and hit the empty-value skip.
+        // The raw preg_replace that followed did blank .env, but left
+        // .env.production untouched — and production runs cached, so the next
+        // config:cache rebuilt the token straight back from that file. It also
+        // never refreshed the cache, so the revoked token kept being served for
+        // the life of the cached config, and it wrote back whatever
+        // file_get_contents returned: had that read failed, .env would have
+        // been truncated to nothing.
+        $this->envManager->clear(
+            'GSC_REFRESH_TOKEN',
             ['GSC_REFRESH_TOKEN'],
-            []
+            // The path every consumer actually reads (SearchConsoleService,
+            // GscController, AnalyticsController) — not the gsc_refresh_token
+            // alias.
+            ['GSC_REFRESH_TOKEN' => 'services.google.gsc_refresh'],
         );
-        // Directly clear the .env value to empty string
-        file_put_contents(
-            base_path('.env'),
-            preg_replace('/^GSC_REFRESH_TOKEN=.*/m', 'GSC_REFRESH_TOKEN=', file_get_contents(base_path('.env')))
-        );
+
         Cache::forget('gsc_access_token');
-        config(['services.google.gsc_refresh' => null]);
 
         return response()->json([
             'success' => true,

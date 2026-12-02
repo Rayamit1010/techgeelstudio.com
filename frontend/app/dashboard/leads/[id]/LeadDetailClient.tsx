@@ -1,8 +1,14 @@
 "use client";
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useSyncExternalStore } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/contexts/AuthContext";
+import { leadIdFromPath } from "@/lib/lead-route";
+
+function subscribeLocation(change: () => void) {
+  window.addEventListener("popstate", change);
+  return () => window.removeEventListener("popstate", change);
+}
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -14,6 +20,7 @@ interface TimelineEvent {
 
 interface LeadDetail {
   id: number;
+  is_test?: boolean;
   name: string;
   email: string;
   phone: string | null;
@@ -23,7 +30,18 @@ interface LeadDetail {
   message: string | null;
   source_type: string;
   source_page: string | null;
-  status: "new" | "contacted" | "qualified" | "converted" | "lost";
+  status: "new" | "contacted" | "qualified" | "meeting_booked" | "proposal_sent" | "negotiation" | "won" | "lost";
+  website?: string | null;
+  goal?: string | null;
+  channel?: string | null;
+  utm_source?: string | null;
+  utm_medium?: string | null;
+  utm_campaign?: string | null;
+  landing_page?: string | null;
+  first_landing_page?: string | null;
+  referrer?: string | null;
+  deal_value?: string | number | null;
+  won_at?: string | null;
   notes: string | null;
   score: number;
   priority: "urgent" | "high" | "normal" | "low";
@@ -36,24 +54,24 @@ interface LeadDetail {
 
 // ─── Constants ───────────────────────────────────────────────────────────────
 
-const STATUS_FLOW = ["new", "contacted", "qualified", "converted"] as const;
+const STATUS_FLOW = ["new", "contacted", "qualified", "meeting_booked", "proposal_sent", "negotiation", "won"] as const;
 
 const STATUS_COLOR: Record<string, string> = {
-  new: "#0AFF9D", contacted: "#7B2FFF", qualified: "#FFB800",
-  converted: "#0AFF9D", lost: "#FF3CAC",
+  new: "#2563EB", contacted: "#4338CA", qualified: "#B45309", meeting_booked: "#0E7490",
+  proposal_sent: "#7C3AED", negotiation: "#C2410C", won: "#047857", lost: "#6B7280",
 };
 const STATUS_BG: Record<string, string> = {
-  new: "rgba(10,255,157,0.12)", contacted: "rgba(123,47,255,0.12)",
-  qualified: "rgba(255,184,0,0.12)", converted: "rgba(10,255,157,0.12)",
-  lost: "rgba(255,60,172,0.12)",
+  new: "rgba(37,99,235,0.12)", contacted: "rgba(67,56,202,0.12)", qualified: "rgba(180,83,9,0.12)",
+  meeting_booked: "rgba(14,116,144,0.12)", proposal_sent: "rgba(124,58,237,0.12)",
+  negotiation: "rgba(194,65,12,0.12)", won: "rgba(4,120,87,0.12)", lost: "rgba(107,114,128,0.12)",
 };
 
 const PRIORITY_COLOR: Record<string, string> = {
-  urgent: "#FF3CAC", high: "#FFB800", normal: "#7B2FFF", low: "#555577",
+  urgent: "#7C3AED", high: "#FFB800", normal: "#4338CA", low: "#555577",
 };
 const PRIORITY_BG: Record<string, string> = {
-  urgent: "rgba(255,60,172,0.14)", high: "rgba(255,184,0,0.14)",
-  normal: "rgba(123,47,255,0.14)", low: "rgba(85,85,119,0.14)",
+  urgent: "rgba(124,58,237,0.14)", high: "rgba(255,184,0,0.14)",
+  normal: "rgba(67,56,202,0.14)", low: "rgba(85,85,119,0.14)",
 };
 
 const SOURCE_LABELS: Record<string, string> = {
@@ -69,11 +87,11 @@ const TIMELINE_ICON: Record<string, string> = {
   invoice_escalation: "🚨",
 };
 const TIMELINE_COLOR: Record<string, string> = {
-  nurture: "#7B2FFF",
-  reactivation: "#0AFF9D",
+  nurture: "#4338CA",
+  reactivation: "#2563EB",
   invoice_reminder: "#FFB800",
-  invoice_firm: "#FF3CAC",
-  invoice_escalation: "#FF3CAC",
+  invoice_firm: "#7C3AED",
+  invoice_escalation: "#7C3AED",
 };
 
 function getInitials(name: string) {
@@ -102,12 +120,12 @@ function ScoreRing({ score, priority }: { score: number; priority: string }) {
   const r = 38;
   const circ = 2 * Math.PI * r;
   const fill = circ * (1 - score / 100);
-  const color = PRIORITY_COLOR[priority] ?? "#7B2FFF";
+  const color = PRIORITY_COLOR[priority] ?? "#4338CA";
 
   return (
     <div className="score-ring-wrap">
       <svg width="104" height="104" viewBox="0 0 104 104">
-        <circle cx="52" cy="52" r={r} fill="none" stroke="rgba(255,255,255,0.07)" strokeWidth="8" />
+        <circle cx="52" cy="52" r={r} fill="none" stroke="rgba(15, 23, 42, 0.07)" strokeWidth="8" />
         <circle
           cx="52" cy="52" r={r} fill="none"
           stroke={color} strokeWidth="8"
@@ -150,7 +168,7 @@ function PipelineSteps({
                 style={isActive ? { background: STATUS_BG[s], borderColor: STATUS_COLOR[s], color: STATUS_COLOR[s] } : {}}
               >
                 <span className="pip-dot" style={isActive || isPast ? { background: STATUS_COLOR[s] } : {}} />
-                {s.charAt(0).toUpperCase() + s.slice(1)}
+                {s.replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase())}
               </button>
               {i < STATUS_FLOW.length - 1 && (
                 <div className="pip-connector" style={{ background: isPast && i < idx ? STATUS_COLOR[s] : "var(--color-border)" }} />
@@ -173,14 +191,18 @@ function PipelineSteps({
 // ─── Main Page ────────────────────────────────────────────────────────────────
 
 export default function LeadDetailClient() {
-  const { id } = useParams<{ id: string }>();
+  const { id: templateId } = useParams<{ id: string }>();
+  const pathname = useSyncExternalStore(subscribeLocation, () => window.location.pathname, () => "");
+  const id = leadIdFromPath(pathname) ?? (/^[1-9]\d*$/.test(templateId) ? templateId : null);
   const router = useRouter();
   const { token } = useAuth();
   const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "";
 
   const [lead, setLead] = useState<LeadDetail | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loadedId, setLoadedId] = useState<string | null>(null);
+  const loading = !pathname || (id !== null && loadedId !== id);
   const [notFound, setNotFound] = useState(false);
+  const [loadError, setLoadError] = useState(false);
 
   // Edit state
   const [notes, setNotes] = useState("");
@@ -195,26 +217,36 @@ export default function LeadDetailClient() {
     setTimeout(() => setToast(null), 3000);
   };
 
-  const fetchLead = useCallback(async () => {
+  const fetchLead = useCallback((signal?: AbortSignal) => {
     if (!token || !id) return;
-    setLoading(true);
-    try {
-      const res = await fetch(`${BACKEND}/api/dashboard/leads/${id}`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      if (res.status === 404) { setNotFound(true); return; }
+    return fetch(`${BACKEND}/api/dashboard/leads/${id}`, {
+      signal,
+      headers: { Authorization: `Bearer ${token}` },
+    }).then(async res => {
+      if (signal?.aborted) return;
+      setNotFound(res.status === 404);
+      setLoadError(false);
+      if (res.status === 404) { setLead(null); return; }
+      if (!res.ok) throw new Error("Unable to load lead");
       const json = await res.json();
+      if (signal?.aborted) return;
       const l: LeadDetail = json.data ?? json;
       setLead(l);
       setNotes(l.notes ?? "");
       setPriority(l.priority ?? "normal");
       setFollowUp(l.follow_up_at ? l.follow_up_at.split("T")[0] : "");
-    } finally {
-      setLoading(false);
-    }
+    }).catch(() => {
+      if (!signal?.aborted) setLoadError(true);
+    }).finally(() => {
+      if (!signal?.aborted) setLoadedId(id);
+    });
   }, [token, id, BACKEND]);
 
-  useEffect(() => { fetchLead(); }, [fetchLead]);
+  useEffect(() => {
+    const controller = new AbortController();
+    void fetchLead(controller.signal);
+    return () => controller.abort();
+  }, [fetchLead]);
 
   const saveField = async (field: string, value: unknown) => {
     if (!lead) return;
@@ -240,13 +272,21 @@ export default function LeadDetailClient() {
     if (!lead) return;
     setSavingField("status");
     try {
-      await fetch(`${BACKEND}/api/dashboard/leads/${lead.id}`, {
+      const res = await fetch(`${BACKEND}/api/dashboard/leads/${lead.id}`, {
         method: "PUT",
         headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
         body: JSON.stringify({ status: s }),
       });
+      // Don't report a status change the server rejected.
+      if (!res.ok) {
+        showToast("Couldn't update status — please try again", false);
+        return;
+      }
+
       setLead(prev => prev ? { ...prev, status: s as LeadDetail["status"] } : prev);
       showToast(`Status → ${s}`);
+    } catch {
+      showToast("Couldn't update status — please try again", false);
     } finally {
       setSavingField(null);
     }
@@ -256,10 +296,19 @@ export default function LeadDetailClient() {
     if (!lead || !confirm(`Delete lead from ${lead.name}? This cannot be undone.`)) return;
     setDeleting(true);
     try {
-      await fetch(`${BACKEND}/api/dashboard/leads/${lead.id}`, {
+      const res = await fetch(`${BACKEND}/api/dashboard/leads/${lead.id}`, {
         method: "DELETE", headers: { Authorization: `Bearer ${token}` },
       });
+      // This used to navigate back to the list regardless, so a failed delete
+      // left the operator believing the lead was gone.
+      if (!res.ok) {
+        showToast("Couldn't delete this lead — please try again", false);
+        return;
+      }
+
       router.push("/dashboard/leads");
+    } catch {
+      showToast("Couldn't delete this lead — please try again", false);
     } finally {
       setDeleting(false);
     }
@@ -267,7 +316,7 @@ export default function LeadDetailClient() {
 
   // ── Render ─────────────────────────────────────────────────────────────────
 
-  if (loading) return (
+  if (loading && !(pathname && !id)) return (
     <div className="dash-page ld-loading">
       <div className="ld-skel-header" />
       <div className="ld-skel-body">
@@ -275,6 +324,12 @@ export default function LeadDetailClient() {
       </div>
     </div>
   );
+
+  if (loadError && loadedId === id) return <div className="dash-page"><p>Unable to load this lead. Check your connection or sign in again.</p><button onClick={() => {
+    setLoadedId(null);
+    setLoadError(false);
+    void fetchLead();
+  }}>Retry</button></div>;
 
   if (notFound || !lead) return (
     <div className="dash-page ld-not-found">
@@ -371,6 +426,14 @@ export default function LeadDetailClient() {
                 { label: "Service Interest", value: lead.service_interest ?? "General" },
                 { label: "Budget Range", value: lead.budget_range ?? "Not specified" },
                 { label: "Lead Source", value: SOURCE_LABELS[lead.source_type] ?? lead.source_type },
+                { label: "Website", value: lead.website ?? "—" },
+                { label: "Goal", value: lead.goal ?? "—" },
+                { label: "Channel", value: (lead.channel ?? "unknown").replace(/_/g, " ") },
+                { label: "Campaign", value: [lead.utm_source, lead.utm_medium, lead.utm_campaign].filter(Boolean).join(" / ") || "—" },
+                { label: "First Landing Page", value: lead.first_landing_page ?? "—" },
+                { label: "Converting Page", value: lead.landing_page ?? "—" },
+                { label: "Referrer", value: lead.referrer ?? "—" },
+                { label: "Deal Value (₹)", value: lead.deal_value != null ? Number(lead.deal_value).toLocaleString("en-IN") : "—" },
                 { label: "Source Page", value: lead.source_page ?? "—" },
                 { label: "Created", value: fmtDate(lead.created_at) },
               ].map(({ label, value, href }) => (
@@ -416,7 +479,7 @@ export default function LeadDetailClient() {
                 {lead.timeline.map((evt, i) => (
                   <div key={i} className="ld-tl-row">
                     <div className="ld-tl-line">
-                      <div className="ld-tl-dot" style={{ background: TIMELINE_COLOR[evt.type] ?? "#7B2FFF" }} />
+                      <div className="ld-tl-dot" style={{ background: TIMELINE_COLOR[evt.type] ?? "#4338CA" }} />
                       {i < lead.timeline.length - 1 && <div className="ld-tl-vert" />}
                     </div>
                     <div className="ld-tl-content">
@@ -430,7 +493,7 @@ export default function LeadDetailClient() {
                 ))}
                 <div className="ld-tl-row ld-tl-origin">
                   <div className="ld-tl-line">
-                    <div className="ld-tl-dot" style={{ background: "#0AFF9D" }} />
+                    <div className="ld-tl-dot" style={{ background: "#2563EB" }} />
                   </div>
                   <div className="ld-tl-content">
                     <span className="ld-tl-icon">🟢</span>
@@ -464,9 +527,9 @@ export default function LeadDetailClient() {
                 { label: "High-value service", done: ["ai agent","ai automation","app development","crm","shopify"].some(s => (lead.service_interest ?? "").toLowerCase().includes(s)), pts: "+15" },
               ].map(h => (
                 <div key={h.label} className="ld-score-hint-row">
-                  <span className="ld-hint-dot" style={{ background: h.done ? "#0AFF9D" : "rgba(255,255,255,0.15)" }} />
+                  <span className="ld-hint-dot" style={{ background: h.done ? "#2563EB" : "rgba(15, 23, 42, 0.15)" }} />
                   <span className="ld-hint-label" style={{ opacity: h.done ? 1 : 0.45 }}>{h.label}</span>
-                  <span className="ld-hint-pts" style={{ color: h.done ? "#0AFF9D" : "rgba(255,255,255,0.2)" }}>{h.pts}</span>
+                  <span className="ld-hint-pts" style={{ color: h.done ? "#2563EB" : "rgba(15, 23, 42, 0.2)" }}>{h.pts}</span>
                 </div>
               ))}
             </div>
@@ -546,7 +609,7 @@ export default function LeadDetailClient() {
 
           {/* Danger Zone */}
           <div className="ld-card ld-danger card">
-            <h3 className="ld-card-title" style={{ color: "#FF3CAC" }}>Danger Zone</h3>
+            <h3 className="ld-card-title" style={{ color: "#7C3AED" }}>Danger Zone</h3>
             <p className="ld-danger-text">Permanently delete this lead and all associated data. This action cannot be undone.</p>
             <button className="ld-delete-btn" onClick={handleDelete} disabled={deleting}>
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>
@@ -560,8 +623,8 @@ export default function LeadDetailClient() {
       {/* ── Styles ─────────────────────────────────────────────────────────── */}
       <style>{`
         .ld-root{position:relative;padding-bottom:3rem}
-        .ld-toast{position:fixed;bottom:2rem;right:2rem;background:#0AFF9D;color:#000;font-weight:700;font-size:0.8rem;padding:0.6rem 1.2rem;border-radius:var(--radius-md);z-index:999;animation:fadeUp 0.2s ease}
-        .ld-toast-err{background:#FF3CAC;color:#fff}
+        .ld-toast{position:fixed;bottom:2rem;right:2rem;background:#2563EB;color:#000;font-weight:700;font-size:0.8rem;padding:0.6rem 1.2rem;border-radius:var(--radius-md);z-index:999;animation:fadeUp 0.2s ease}
+        .ld-toast-err{background:#7C3AED;color:#fff}
         @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 
         /* Loading skeletons */
@@ -585,7 +648,7 @@ export default function LeadDetailClient() {
         /* Hero */
         .ld-hero{display:flex;justify-content:space-between;align-items:flex-start;gap:1.5rem;margin-bottom:2rem;flex-wrap:wrap}
         .ld-hero-left{display:flex;align-items:flex-start;gap:1.25rem}
-        .ld-avatar{width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#7B2FFF,#FF3CAC);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.2rem;color:#fff;flex-shrink:0;font-family:var(--font-display)}
+        .ld-avatar{width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#4338CA,#7C3AED);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.2rem;color:#fff;flex-shrink:0;font-family:var(--font-display)}
         .ld-hero-info{display:flex;flex-direction:column;gap:0.4rem}
         .ld-name{font-size:1.6rem;font-weight:800;font-family:var(--font-display);margin:0;line-height:1.1}
         .ld-hero-meta{display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap}
@@ -626,8 +689,8 @@ export default function LeadDetailClient() {
         .pip-step.pip-past{opacity:0.7}
         .pip-dot{width:6px;height:6px;border-radius:50%;background:var(--color-border);flex-shrink:0;transition:background 0.2s}
         .pip-connector{height:2px;flex:1;min-width:8px;margin:0 2px;transition:background 0.3s}
-        .pip-lost-btn{padding:0.45rem 0.9rem;border-radius:var(--radius-sm);border:1px solid rgba(255,60,172,0.25);background:transparent;color:#FF3CAC;cursor:pointer;font-size:0.75rem;font-weight:700;transition:all 0.2s;white-space:nowrap}
-        .pip-lost-btn:hover,.pip-lost-btn.active{background:rgba(255,60,172,0.1);border-color:#FF3CAC}
+        .pip-lost-btn{padding:0.45rem 0.9rem;border-radius:var(--radius-sm);border:1px solid rgba(124,58,237,0.25);background:transparent;color:#7C3AED;cursor:pointer;font-size:0.75rem;font-weight:700;transition:all 0.2s;white-space:nowrap}
+        .pip-lost-btn:hover,.pip-lost-btn.active{background:rgba(124,58,237,0.1);border-color:#7C3AED}
 
         /* Message */
         .ld-message{font-size:0.85rem;color:var(--color-text-secondary);line-height:1.7;background:var(--color-bg);padding:1rem;border-radius:var(--radius-md);border:1px solid var(--color-border);margin:0}
@@ -675,8 +738,8 @@ export default function LeadDetailClient() {
 
         /* Danger */
         .ld-danger-text{font-size:0.78rem;color:var(--color-text-muted);line-height:1.5;margin:0 0 0.75rem}
-        .ld-delete-btn{width:100%;padding:0.6rem;border-radius:var(--radius-md);border:1px solid rgba(255,60,172,0.3);background:transparent;color:#FF3CAC;cursor:pointer;font-size:0.8rem;font-weight:600;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:0.4rem}
-        .ld-delete-btn:hover{background:rgba(255,60,172,0.1);border-color:#FF3CAC}
+        .ld-delete-btn{width:100%;padding:0.6rem;border-radius:var(--radius-md);border:1px solid rgba(124,58,237,0.3);background:transparent;color:#7C3AED;cursor:pointer;font-size:0.8rem;font-weight:600;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:0.4rem}
+        .ld-delete-btn:hover{background:rgba(124,58,237,0.1);border-color:#7C3AED}
         .ld-delete-btn:disabled{opacity:0.4;cursor:not-allowed}
 
         @media(max-width:1100px){.ld-grid{grid-template-columns:1fr 280px}}

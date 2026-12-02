@@ -12,12 +12,16 @@ export default function SettingsPage() {
   const [openaiKey, setOpenaiKey] = useState("");
   const [geminiKey, setGeminiKey] = useState("");
   const [grokKey, setGrokKey] = useState("");
+  const [groqKey, setGroqKey] = useState("");
   const [openrouterKey, setOpenrouterKey] = useState("");
+  const [litellmKey, setLitellmKey] = useState("");
   const [claudeModel, setClaudeModel] = useState("claude-sonnet-4-6");
   const [openaiModel, setOpenaiModel] = useState("gpt-4o");
   const [geminiModel, setGeminiModel] = useState("gemini-2.0-flash");
   const [grokModel, setGrokModel] = useState("grok-3");
+  const [groqModel, setGroqModel] = useState("openai/gpt-oss-120b");
   const [openrouterModel, setOpenrouterModel] = useState("openai/gpt-4o");
+  const [litellmModel, setLitellmModel] = useState("techgeek-reasoning");
   const [savingAi, setSavingAi] = useState(false);
   const [aiSaveStatus, setAiSaveStatus] = useState<"" | "saved" | "error">("");
 
@@ -46,7 +50,9 @@ export default function SettingsPage() {
           if (data.openai_model) setOpenaiModel(data.openai_model);
           if (data.gemini_model) setGeminiModel(data.gemini_model);
           if (data.grok_model) setGrokModel(data.grok_model);
+          if (data.groq_model) setGroqModel(data.groq_model);
           if (data.openrouter_model) setOpenrouterModel(data.openrouter_model);
+          if (data.litellm_model) setLitellmModel(data.litellm_model);
           // Keys are masked — don't prefill for security
         }
       } catch { /* ignore */ }
@@ -56,6 +62,9 @@ export default function SettingsPage() {
 
   // Sync profile fields when user loads
   useEffect(() => {
+    // Auth state arrives asynchronously; these controlled fields must mirror
+    // it once, while remaining editable after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (user) { setName(user.name || ""); setEmail(user.email || ""); }
   }, [user]);
 
@@ -69,13 +78,17 @@ export default function SettingsPage() {
         openai_model: openaiModel,
         gemini_model: geminiModel,
         grok_model: grokModel,
+        groq_model: groqModel,
         openrouter_model: openrouterModel,
+        litellm_model: litellmModel,
       };
       if (claudeKey.trim()) body.claude_api_key = claudeKey;
       if (openaiKey.trim()) body.openai_api_key = openaiKey;
       if (geminiKey.trim()) body.gemini_api_key = geminiKey;
       if (grokKey.trim()) body.grok_api_key = grokKey;
+      if (groqKey.trim()) body.groq_api_key = groqKey;
       if (openrouterKey.trim()) body.openrouter_api_key = openrouterKey;
+      if (litellmKey.trim()) body.litellm_api_key = litellmKey;
 
       const res = await fetch(`${BACKEND}/api/dashboard/settings/ai`, {
         method: "PUT",
@@ -149,7 +162,7 @@ export default function SettingsPage() {
           <div className="settings-card__header">
             <div>
               <h3>🤖 AI Provider Configuration</h3>
-              <p>Switch between Claude, OpenAI, Gemini, Grok, or OpenRouter. Manage models and API keys. For full key management, visit the <a href="/dashboard/api-keys" style={{ color: "var(--color-mint)" }}>API Keys page</a>.</p>
+              <p>Switch between LiteLLM, Claude, OpenAI, Gemini, Grok, GroqCloud, or OpenRouter. Manage models and API keys. For full key management, visit the <a href="/dashboard/api-keys" style={{ color: "var(--color-mint)" }}>API Keys page</a>.</p>
             </div>
           </div>
 
@@ -188,6 +201,14 @@ export default function SettingsPage() {
                 </div>
                 {aiProvider === "grok" && <span className="provider-active-badge grok">Active</span>}
               </button>
+              <button className={`provider-btn ${aiProvider === "groq" ? "active groq" : ""}`} onClick={() => setAiProvider("groq")}>
+                <div className="provider-logo">⚡</div>
+                <div>
+                  <div className="provider-name">GroqCloud</div>
+                  <div className="provider-sub">GPT OSS 120B, GPT OSS 20B · Fast</div>
+                </div>
+                {aiProvider === "groq" && <span className="provider-active-badge groq">Active</span>}
+              </button>
               <button className={`provider-btn ${aiProvider === "openrouter" ? "active openrouter" : ""}`} onClick={() => setAiProvider("openrouter")}>
                 <div className="provider-logo">🔀</div>
                 <div>
@@ -195,6 +216,14 @@ export default function SettingsPage() {
                   <div className="provider-sub">GPT-4o, Claude, Gemini, Llama & more</div>
                 </div>
                 {aiProvider === "openrouter" && <span className="provider-active-badge openrouter">Active</span>}
+              </button>
+              <button className={`provider-btn ${aiProvider === "litellm" ? "active litellm" : ""}`} onClick={() => setAiProvider("litellm")}>
+                <div className="provider-logo">🧭</div>
+                <div>
+                  <div className="provider-name">LiteLLM Gateway</div>
+                  <div className="provider-sub">DeepSeek V4 Pro + controlled fallbacks</div>
+                </div>
+                {aiProvider === "litellm" && <span className="provider-active-badge litellm">Active</span>}
               </button>
             </div>
           </div>
@@ -272,6 +301,23 @@ export default function SettingsPage() {
               </div>
             </div>
             <div className="settings-section">
+              <h4 className={aiProvider !== "groq" ? "section-dim" : ""}>GroqCloud</h4>
+              <div className="form-row-2">
+                <div className="form-group">
+                  <label>API Key (leave blank to keep existing)</label>
+                  <input type="password" value={groqKey} onChange={(e) => setGroqKey(e.target.value)}
+                    placeholder="gsk_•••• (blank = keep current)" disabled={aiProvider !== "groq"} />
+                </div>
+                <div className="form-group">
+                  <label>Model</label>
+                  <select value={groqModel} onChange={(e) => setGroqModel(e.target.value)} disabled={aiProvider !== "groq"}>
+                    <option value="openai/gpt-oss-120b">GPT OSS 120B (Recommended)</option>
+                    <option value="openai/gpt-oss-20b">GPT OSS 20B (Fast)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div className="settings-section">
               <h4 className={aiProvider !== "openrouter" ? "section-dim" : ""}>OpenRouter</h4>
               <div className="form-row-2">
                 <div className="form-group">
@@ -292,6 +338,22 @@ export default function SettingsPage() {
                 </div>
               </div>
             </div>
+            <div className="settings-section">
+              <h4 className={aiProvider !== "litellm" ? "section-dim" : ""}>LiteLLM Gateway</h4>
+              <div className="form-row-2">
+                <div className="form-group">
+                  <label>Gateway key (leave blank to keep existing)</label>
+                  <input type="password" value={litellmKey} onChange={(e) => setLitellmKey(e.target.value)}
+                    placeholder="sk-tgs-•••• (blank = keep current)" disabled={aiProvider !== "litellm"} />
+                </div>
+                <div className="form-group">
+                  <label>Model alias</label>
+                  <input value={litellmModel} onChange={(e) => setLitellmModel(e.target.value)}
+                    placeholder="techgeek-reasoning" disabled={aiProvider !== "litellm"} />
+                </div>
+              </div>
+              <p className="form-help">Staging only until the gateway health check and contract tests pass.</p>
+            </div>
           </div>
 
           <div className="settings-footer">
@@ -301,7 +363,7 @@ export default function SettingsPage() {
           </div>
 
           <div className="info-box">
-            <strong>💡 Tip:</strong> You can also change the provider in your server <code>.env</code>: <code>AI_PROVIDER=claude</code> | <code>openai</code> | <code>gemini</code> | <code>grok</code> | <code>openrouter</code>. No redeploy needed. OpenRouter gives access to 200+ models with a single key — <strong>including free models</strong>.
+            <strong>💡 Tip:</strong> You can also change the provider in your server <code>.env</code>: <code>AI_PROVIDER=litellm</code> | <code>claude</code> | <code>openai</code> | <code>gemini</code> | <code>grok</code> | <code>openrouter</code>. Keep LiteLLM disabled until staging verification passes.
           </div>
         </div>
 
@@ -360,9 +422,10 @@ export default function SettingsPage() {
               { label: "Database", value: "MySQL 8.0" },
               { label: "Auth", value: "Laravel Sanctum (Bearer Token)" },
               { label: "Deployment", value: "Hostinger PHP + Vercel (Next.js)" },
-              { label: "AI Stack", value: `Claude / OpenAI / Gemini / Grok / OpenRouter (${aiProvider} active)` },
-              { label: "Admin Login", value: "admin@techgeekstudio.com" },
-              { label: "Admin Password", value: "TechGeek@2025!" },
+              { label: "AI Stack", value: `LiteLLM / DeepSeek / Claude / OpenAI / Gemini / Grok / GroqCloud / OpenRouter (${aiProvider} active)` },
+              // Never render credentials into a public static bundle. The
+              // previous value was compiled into every deployed JS asset.
+              { label: "Admin Login", value: "Managed by secure authentication" },
             ].map(({ label, value }) => (
               <div key={label} className="sysinfo-item">
                 <span className="sysinfo-label">{label}</span>
@@ -392,14 +455,16 @@ export default function SettingsPage() {
         .provider-logo{font-size:1.5rem;flex-shrink:0}
         .provider-name{font-weight:700;font-size:0.9rem;color:var(--color-text-primary)}
         .provider-sub{font-size:0.7rem;color:var(--color-text-muted);margin-top:0.15rem}
-        .provider-active-badge{position:absolute;top:0.5rem;right:0.75rem;font-size:0.65rem;font-weight:700;background:#0AFF9D;color:#000;padding:0.15rem 0.5rem;border-radius:100px}
+        .provider-active-badge{position:absolute;top:0.5rem;right:0.75rem;font-size:0.65rem;font-weight:700;background:#2563EB;color:#000;padding:0.15rem 0.5rem;border-radius:100px}
         .provider-active-badge.openai{background:#19C37D}
         .provider-btn.active.gemini{border-color:#4285F4;background:rgba(66,133,244,0.05)}
         .provider-active-badge.gemini{background:#4285F4}
         .provider-btn.active.grok{border-color:#FF6B35;background:rgba(255,107,53,0.05)}
         .provider-active-badge.grok{background:#FF6B35}
-        .provider-btn.active.openrouter{border-color:#7B2FFF;background:rgba(123,47,255,0.05)}
-        .provider-active-badge.openrouter{background:#7B2FFF}
+        .provider-btn.active.openrouter{border-color:#4338CA;background:rgba(67,56,202,0.05)}
+        .provider-active-badge.openrouter{background:#4338CA}
+        .provider-btn.active.litellm{border-color:#0EA5E9;background:rgba(14,165,233,0.05)}
+        .provider-active-badge.litellm{background:#0EA5E9}
         .settings-fields{display:flex;flex-direction:column;gap:1.5rem}
         .settings-section h4{font-weight:700;font-size:0.9rem;margin-bottom:1rem;color:var(--color-text-primary)}
         .settings-section h4.section-dim{opacity:0.4}
@@ -411,10 +476,10 @@ export default function SettingsPage() {
         .form-group input:focus,.form-group select:focus{border-color:var(--color-mint)}
         .form-group input:disabled,.form-group select:disabled{opacity:0.4;cursor:not-allowed}
         .settings-footer{display:flex;justify-content:flex-end;align-items:center;gap:1rem;padding-top:1.5rem;border-top:1px solid var(--color-border);margin-top:1.5rem}
-        .status-saved{font-size:0.8rem;color:#0AFF9D;font-weight:600}
-        .status-error{font-size:0.8rem;color:#FF3CAC;font-weight:600}
-        .info-box{margin-top:1.25rem;padding:1rem 1.25rem;background:rgba(10,255,157,0.05);border:1px solid rgba(10,255,157,0.2);border-radius:var(--radius-md);font-size:0.8rem;color:var(--color-text-secondary);line-height:1.6}
-        .info-box code{background:var(--color-bg-card);padding:0.1em 0.4em;border-radius:4px;font-family:var(--font-mono);font-size:0.85em;color:#0AFF9D}
+        .status-saved{font-size:0.8rem;color:#2563EB;font-weight:600}
+        .status-error{font-size:0.8rem;color:#7C3AED;font-weight:600}
+        .info-box{margin-top:1.25rem;padding:1rem 1.25rem;background:rgba(37,99,235,0.05);border:1px solid rgba(37,99,235,0.2);border-radius:var(--radius-md);font-size:0.8rem;color:var(--color-text-secondary);line-height:1.6}
+        .info-box code{background:var(--color-bg-card);padding:0.1em 0.4em;border-radius:4px;font-family:var(--font-mono);font-size:0.85em;color:#2563EB}
         .sysinfo-grid{display:grid;grid-template-columns:1fr;gap:0}
         .sysinfo-item{display:flex;justify-content:space-between;align-items:center;padding:0.625rem 0;border-bottom:1px solid var(--color-border)}
         .sysinfo-item:last-child{border-bottom:none}

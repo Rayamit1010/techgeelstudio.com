@@ -10,14 +10,14 @@ export const metadata: Metadata = {
   keywords: "whatsapp marketing india, whatsapp business api india, whatsapp automation india, whatsapp marketing agency india, whatsapp campaigns india",
   openGraph: {
     title: "WhatsApp Marketing Services India | TechGeekStudio",
-    description: "WhatsApp Business API campaigns, automation, and broadcast marketing for Indian businesses. 98% open rate — no other channel comes close.",
+    description: "WhatsApp Business API campaigns, automation, and broadcast marketing for Indian businesses, on the app your customers already open every day.",
     url: "https://techgeekstudio.com/services/whatsapp-marketing",
     images: [{ url: "https://techgeekstudio.com/og/social-media.png", width: 1200, height: 630, alt: "WhatsApp Marketing Services India" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "WhatsApp Marketing Services India | TechGeekStudio",
-    description: "98% open rate. WhatsApp Business API campaigns and automation for Indian businesses.",
+    description: "WhatsApp Business API campaigns and automation for Indian businesses.",
     images: ["https://techgeekstudio.com/og/social-media.png"],
   },
 };
@@ -30,7 +30,6 @@ const serviceJsonLd = {
   url: "https://techgeekstudio.com/services/whatsapp-marketing",
   provider: { "@type": "Organization", "@id": "https://techgeekstudio.com/#organization", name: "TechGeekStudio" },
   areaServed: { "@type": "Country", name: "India" },
-  offers: { "@type": "Offer", price: "15000", priceCurrency: "INR", availability: "https://schema.org/InStock" },
 };
 
 const breadcrumbJsonLd = {
@@ -52,12 +51,12 @@ export default function WhatsAppMarketingPage() {
         hideSchemas={true}
         color="#25D366"
         badge="WhatsApp Marketing"
-        title="98% Open Rate."
-        titleHighlight="No Other Channel Beats It."
-        subtitle="500 million Indians use WhatsApp daily. Your customers are already there — they just need to hear from you in the right way, at the right time."
+        title="Messages People Actually Read."
+        titleHighlight="On the App They Open Every Day."
+        subtitle="Your customers already use WhatsApp every day. They're already there — they just need to hear from you in the right way, at the right time."
         heroStats={[
-          { value: "98%", label: "Open Rate" },
-          { value: "45%", label: "Response Rate" },
+          { value: "Broadcasts", label: "Opt-In Lists" },
+          { value: "Flows", label: "Automated Replies" },
           { value: "API", label: "Business Platform" },
         ]}
         services={[
@@ -67,7 +66,7 @@ export default function WhatsAppMarketingPage() {
           { title: "Cart & Lead Abandonment Recovery", desc: "Automated sequences that recover visitors who didn't complete a purchase or inquiry — triggered by website behaviour." },
           { title: "Post-Purchase Sequences", desc: "Order confirmations, delivery updates, review requests, and upsell offers — all automated via WhatsApp." },
           { title: "Lead Nurturing Drips", desc: "Multi-step WhatsApp sequences that warm up cold leads with relevant content and offers over 7–21 days." },
-          { title: "Customer Support Automation", desc: "Handle 80% of common support queries automatically, freeing your team for complex issues only." },
+          { title: "Customer Support Automation", desc: "Answer common support queries automatically, freeing your team for complex issues only." },
           { title: "WhatsApp Ads via Click-to-Chat", desc: "Facebook and Instagram ads that open a WhatsApp conversation directly — the highest-converting ad format in India." },
         ]}
         process={[

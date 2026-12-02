@@ -30,6 +30,9 @@ class SettingsController extends Controller
         'GROQ_API_KEY',
         'GROQ_MODEL',
         'OPENROUTER_API_KEY',
+        'LITELLM_API_KEY',
+        'LITELLM_BASE_URL',
+        'LITELLM_MODEL',
         'AI_PROVIDER',
 
         // ── Social Media ──────────────────────────────────────────────────────
@@ -48,11 +51,14 @@ class SettingsController extends Controller
         'REDDIT_USERNAME',
         'REDDIT_PASSWORD',
         'GMB_LOCATION_ID',
+        'GOOGLE_PLACES_API_KEY',
+        'GOOGLE_PLACE_ID',
 
         // ── WhatsApp ──────────────────────────────────────────────────────────
         'WHATSAPP_TOKEN',
         'WHATSAPP_PHONE_ID',
         'WHATSAPP_VERIFY_TOKEN',
+        'WHATSAPP_APP_SECRET',
 
         // ── Analytics & SEO ───────────────────────────────────────────────────
         'GOOGLE_SEARCH_CONSOLE_SITE',
@@ -76,6 +82,20 @@ class SettingsController extends Controller
         'MAIL_ENCRYPTION',
         'MAIL_FROM_ADDRESS',
         'ADMIN_EMAIL',
+        'MAIL_IMAP_HOST',
+        'MAIL_IMAP_PORT',
+        'MAIL_IMAP_USERNAME',
+        'MAIL_IMAP_PASSWORD',
+        'MAIL_IMAP_ENCRYPTION',
+
+        // Creative Studio runtime (safe to manage from the admin dashboard)
+        'CREATIVE_STUDIO_ENABLED',
+        'CREATIVE_DEFAULT_COMPANY',
+        'CREATIVE_NODE_BINARY',
+        'CREATIVE_RENDER_SCRIPT',
+        'CREATIVE_MONTHLY_BUDGET_USD',
+        'CREATIVE_RENDER_TIMEOUT_SECONDS',
+        'QUEUE_CONNECTION',
 
         // ── Payments ──────────────────────────────────────────────────────────
         'RAZORPAY_KEY_ID',
@@ -87,6 +107,9 @@ class SettingsController extends Controller
         // ── Marketing / Conversions API ───────────────────────────────────────
         'META_PIXEL_ID',
         'META_CAPI_TOKEN',
+        'META_GRAPH_URL',
+        'META_APP_ID',
+        'META_APP_SECRET',
 
         // ── Security / CAPTCHA ────────────────────────────────────────────────
         'CLOUDFLARE_TURNSTILE_SITE_KEY',
@@ -132,8 +155,36 @@ class SettingsController extends Controller
         'DATAFORSEO_LOGIN'        => 'services.dataforseo.login',
         'DATAFORSEO_PASSWORD'     => 'services.dataforseo.password',
         'PAGESPEED_API_KEY'       => 'services.pagespeed.key',
-        'GSC_REFRESH_TOKEN'       => 'services.google.gsc_refresh_token',
+        // The path the readers use. It had pointed at the gsc_refresh_token
+        // alias, which nothing reads, so a saved token only took effect once
+        // config:cache happened to rebuild.
+        'GSC_REFRESH_TOKEN'       => 'services.google.gsc_refresh',
         'FILESYSTEM_DISK'         => 'filesystems.default',
+        'CREATIVE_STUDIO_ENABLED' => 'creative.enabled',
+        'CREATIVE_DEFAULT_COMPANY' => 'creative.default_company',
+        'CREATIVE_NODE_BINARY'    => 'creative.node_binary',
+        'CREATIVE_RENDER_SCRIPT'  => 'creative.render_script',
+        'CREATIVE_MONTHLY_BUDGET_USD' => 'creative.monthly_budget_usd',
+        'META_GRAPH_URL' => 'services.meta.graph_url',
+        'META_APP_ID' => 'services.meta.app_id',
+        'META_APP_SECRET' => 'services.meta.app_secret',
+        'CREATIVE_RENDER_TIMEOUT_SECONDS' => 'creative.render_timeout_seconds',
+        'QUEUE_CONNECTION'        => 'queue.default',
+        'FACEBOOK_PAGE_ACCESS_TOKEN' => 'services.facebook.page_token',
+        'FACEBOOK_PAGE_ID' => 'services.facebook.page_id',
+        'INSTAGRAM_ACCESS_TOKEN' => 'services.instagram.token',
+        'INSTAGRAM_BUSINESS_ID' => 'services.instagram.business_id',
+        'GOOGLE_PLACES_API_KEY' => 'services.google_places.key',
+        'GOOGLE_PLACE_ID' => 'services.google_places.place_id',
+        'WHATSAPP_TOKEN' => 'services.whatsapp.token',
+        'WHATSAPP_PHONE_ID' => 'services.whatsapp.phone_id',
+        'WHATSAPP_VERIFY_TOKEN' => 'services.whatsapp.verify_token',
+        'WHATSAPP_APP_SECRET' => 'services.whatsapp.app_secret',
+        'MAIL_IMAP_HOST' => 'mail.imap.host',
+        'MAIL_IMAP_PORT' => 'mail.imap.port',
+        'MAIL_IMAP_USERNAME' => 'mail.imap.username',
+        'MAIL_IMAP_PASSWORD' => 'mail.imap.password',
+        'MAIL_IMAP_ENCRYPTION' => 'mail.imap.encryption',
     ];
 
     /** GET /api/dashboard/settings/api-keys */
@@ -178,23 +229,41 @@ class SettingsController extends Controller
         ]);
     }
 
-    /** DELETE /api/dashboard/settings/api-keys/{key} — clear a single key */
+    /**
+     * DELETE /api/dashboard/settings/api-keys/{key} — revoke a single credential.
+     *
+     * This used to call update([$key => '']) and report success. update()
+     * deliberately skips empty values — that is what lets the dashboard PUT a
+     * masked value back without clobbering the real one — so the delete wrote
+     * nothing. The endpoint answered "Key cleared" while the secret sat
+     * untouched in .env, which meant a leaked credential could not be revoked
+     * from the dashboard at all.
+     *
+     * clear() removes the key from every environment file, purges it from the
+     * running process, and rebuilds the config cache the app serves from.
+     */
     public function deleteApiKey(string $key): JsonResponse
     {
         $key = strtoupper(trim($key));
 
-        if (!in_array($key, self::ALLOWED_KEYS)) {
+        if (!in_array($key, self::ALLOWED_KEYS, true)) {
             return response()->json(['message' => 'Key not in allowlist.'], 403);
         }
 
-        // Set to empty string — EnvironmentManager will write KEY="" to .env
-        $this->environmentManager->update(
-            [$key => ''],
+        $removed = $this->environmentManager->clear(
+            $key,
             self::ALLOWED_KEYS,
-            []
+            self::CONFIG_MAP,
         );
 
-        return response()->json(['message' => "Key {$key} cleared."]);
+        // Report what actually happened. "Cleared" for a key that was never set
+        // reads as a successful revocation of something that was still live.
+        return response()->json([
+            'message' => $removed
+                ? "{$key} removed from every environment file and the config cache rebuilt."
+                : "{$key} was not set — nothing to remove.",
+            'removed' => $removed,
+        ]);
     }
 
     /** GET /api/dashboard/settings/api-keys/list — list all allowed key names (no values) */

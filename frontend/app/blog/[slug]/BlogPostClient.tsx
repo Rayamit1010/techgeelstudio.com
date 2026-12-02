@@ -1,10 +1,15 @@
 "use client";
+import { correctedArticleContent } from "@/lib/editorial-corrections";
+import { contentText, summaryPoints, hasArticleFaq, tocLabel } from "@/lib/content-text";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { marked } from "marked";
 import DOMPurify from "isomorphic-dompurify";
 import CtaBanner from "@/components/sections/CtaBanner";
+import CalculatorPromo from "@/components/tools/CalculatorPromo";
+import { SERVICE_CTAS } from "@/lib/cta";
+import { serviceSlugForPost } from "@/lib/topics";
 import { useReadingProgress } from "@/hooks/useScrollAnimation";
 
 // Convert markdown to HTML on the client (mirrors server-side mdToHtml in page.tsx).
@@ -21,7 +26,9 @@ function clientMdToHtml(content: string): string {
 }
 
 // ─── Types ────────────────────────────────────────────────────────────────────
-interface BlogPost {
+/** Exported so the server component (page.tsx) types its fetch against the
+ *  same shape instead of falling back to `any`. */
+export interface BlogPost {
   id: number;
   slug: string;
   title: string;
@@ -54,6 +61,11 @@ interface BlogPost {
   tools?: { name: string; description: string; url: string }[] | null;
   tldr?: string[] | null;
   word_count?: number;
+  /** Set when a near-duplicate has been consolidated onto a pillar article;
+   *  page.tsx honours it instead of self-canonicalising. */
+  canonical_url?: string | null;
+  target_keyword?: string | null;
+  updated_at?: string | null;
 }
 
 interface TocItem { id: string; text: string; level: number; }
@@ -67,8 +79,8 @@ interface RelatedPost {
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 const categoryColors: Record<string, string> = {
-  SEO: "#0AFF9D", PPC: "#7B2FFF", "Social Media": "#FF3CAC",
-  "Web Design": "#0AFF9D", "Content Marketing": "#7B2FFF",
+  SEO: "#2563EB", PPC: "#4338CA", "Social Media": "#7C3AED",
+  "Web Design": "#2563EB", "Content Marketing": "#4338CA",
 };
 
 const SKELETON_WIDTHS = ["72%", "84%", "66%", "91%", "77%", "69%", "88%", "74%"];
@@ -121,9 +133,8 @@ function splitAtMidpoint(html: string): [string, string] {
 }
 
 // Extract TLDR bullet points
-function extractTldr(excerpt: string, tldr?: string[] | null): string[] {
-  if (tldr && tldr.length > 0) return tldr.slice(0, 6);
-  return excerpt.split(/(?<=[.!?])\s+/).filter(s => s.trim().length > 25).slice(0, 5);
+function extractTldr(excerpt: string, tldr: string[] | null | undefined, title: string): string[] {
+  return summaryPoints(excerpt, tldr, title);
 }
 
 function extractFaqsFromSchema(schemaMarkup?: BlogPost["schema_markup"]): { question: string; answer: string }[] {
@@ -210,7 +221,7 @@ function TableOfContents({ toc }: { toc: TocItem[] }) {
                   onClick={e => { e.preventDefault(); document.getElementById(item.id)?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
                 >
                   <span className="toc-num">{i + 1}.</span>
-                  {item.text}
+                  {tocLabel(item.text)}
                 </a>
               </li>
             ))}
@@ -312,17 +323,14 @@ function FaqSection({ faqs }: { faqs: { question: string; answer: string }[] }) 
               className="faq-q"
               onClick={() => setOpenIdx(openIdx === i ? null : i)}
               aria-expanded={openIdx === i}
+              aria-controls={`article-faq-answer-${i}`}
             >
               <span>{faq.question}</span>
               <svg className="faq-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
-            <>
-              {openIdx === i && (
-                <div style={{ overflow: "hidden" }}>
-                  <div className="faq-a">{faq.answer}</div>
-                </div>
-              )}
-            </>
+            <div id={`article-faq-answer-${i}`} hidden={openIdx !== i}>
+              <div className="faq-a">{contentText(faq.answer)}</div>
+            </div>
           </div>
         ))}
       </div>
@@ -373,10 +381,10 @@ function RelatedPosts({ posts, color }: { posts: RelatedPost[]; color: string })
               <div className="related-card-body">
                 {post.category && <span className="related-cat" style={{ color }}>{post.category.name}</span>}
                 <h3 className="related-card-title">{post.title}</h3>
-                <p className="related-card-excerpt">{post.excerpt?.slice(0, 90)}…</p>
+                <p className="related-card-excerpt">{contentText(post.excerpt).slice(0, 90)}…</p>
                 <div className="related-card-meta">
                   <span>📖 {post.reading_time} min read</span>
-                  <span>{new Date(post.published_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</span>
+                  <span>{new Date(post.published_at).toLocaleDateString("en-US", { timeZone: "Asia/Kolkata", month: "short", day: "numeric", year: "numeric" })}</span>
                 </div>
               </div>
             </Link>
@@ -505,6 +513,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
   // Re-derive slug + page URL on the client (covers SPA fallback case)
   useEffect(() => {
     const rs = getRealSlug();
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setRealSlug(rs);
     if (typeof window !== "undefined") setPageUrl(window.location.href);
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -513,6 +522,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
   useEffect(() => {
     // If we already have a valid initial post AND the slug matches the URL, skip fetch
     if (initialPost && (initialPost.id || initialPost.title) && (slug === realSlug)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setLoading(false);
       return;
     }
@@ -521,6 +531,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
       return;
     }
     const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "";
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLoading(true);
     fetch(`${BACKEND}/api/blogs/${realSlug}`)
       .then(r => (r.ok ? r.json() : null))
@@ -529,7 +540,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
         if (p && (p.id || p.title)) {
           // Content comes from API as markdown (or HTML) — convert to HTML for rendering.
           // This matches server-side mdToHtml() in page.tsx for pre-built blogs.
-          setPost({ ...p, content: clientMdToHtml(p.content || "") });
+          setPost({ ...p, content: clientMdToHtml(correctedArticleContent(p.slug, p.content || "")) });
         } else {
           setPost(null);
         }
@@ -579,7 +590,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
   useEffect(() => {
     if (!post) return;
     const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "";
-    fetch(`${BACKEND}/api/blogs?per_page=6&status=published`)
+    fetch(`${BACKEND}/api/blogs?per_page=6&status=published&fields=card`)
       .then(r => r.json())
       .then(data => {
         const all: RelatedPost[] = data?.data || data?.posts || [];
@@ -611,10 +622,14 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
     );
   }
 
-  const color = categoryColors[post.category?.name || ""] || "#0AFF9D";
-  const { processed, toc } = processContent(post.content || `<p>${post.excerpt}</p>`);
+  const color = categoryColors[post.category?.name || ""] || "#2563EB";
+  // Every post links to the service it is about and asks for that service's
+  // next step; before, all posts showed the same generic "Book Free Call".
+  const postServiceSlug = serviceSlugForPost(post.title, post.target_keyword);
+  const postService = postServiceSlug ? SERVICE_CTAS[postServiceSlug] : null;
+  const { processed, toc } = processContent(post.content || `<p>${contentText(post.excerpt)}</p>`);
   const [part1, part2] = splitAtMidpoint(processed);
-  const tldrPoints = extractTldr(post.excerpt, post.tldr);
+  const tldrPoints = extractTldr(post.excerpt, post.tldr, post.title);
   const schemaFaqs = extractFaqsFromSchema(post.schema_markup);
   const faqs =
     (post.faq && post.faq.length > 0)
@@ -648,13 +663,13 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
                 {post.category?.name || "General"}
               </span>
               <span className="blog-meta-item">📖 {post.reading_time} min read</span>
-              {post.word_count && <span className="blog-meta-item">📝 {post.word_count.toLocaleString()} words</span>}
+              {post.word_count && <span className="blog-meta-item">📝 {post.word_count.toLocaleString("en-IN")} words</span>}
               <span className="blog-meta-item">
-                {new Date(post.published_at).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+                {new Date(post.published_at).toLocaleDateString("en-US", { timeZone: "Asia/Kolkata", year: "numeric", month: "long", day: "numeric" })}
               </span>
             </div>
             <h1 className="blog-hero-title">{post.title}</h1>
-            <p className="blog-hero-excerpt">{post.excerpt}</p>
+            <p className="blog-hero-excerpt">{contentText(post.excerpt)}</p>
             {post.author?.name && (
               <div className="blog-author-row">
                 <div className="blog-author-avatar" style={{ background: `${color}20`, color }}>
@@ -700,7 +715,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
               )}
 
               {/* FAQ */}
-              <FaqSection faqs={faqs} />
+              {!hasArticleFaq(processed) && <FaqSection faqs={faqs} />}
 
               {/* Author Bio */}
               {post.author?.name && <AuthorBio name={post.author?.name} color={color} />}
@@ -717,11 +732,25 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
 
               {/* CTA card */}
               <div className="sidebar-card card">
-                <h4>🚀 Ready to Grow?</h4>
-                <p>Book a free strategy session and get a custom growth roadmap for your business.</p>
-                <Link href="/contact" className="btn btn-primary" style={{ width: "100%", textAlign: "center", marginTop: "1rem" }}>
-                  Book Free Call →
-                </Link>
+                {postService && postServiceSlug ? (
+                  <>
+                    <h4>Need help with this?</h4>
+                    <p>
+                      This is the kind of work our <Link href={`/services/${postServiceSlug}/`}>{postService.h1}</Link> team does every week.
+                    </p>
+                    <Link href={postService.href} className="btn btn-primary" style={{ width: "100%", textAlign: "center", marginTop: "1rem" }}>
+                      {postService.label} →
+                    </Link>
+                  </>
+                ) : (
+                  <>
+                    <h4>🚀 Ready to Grow?</h4>
+                    <p>Book a free strategy session and get a custom growth roadmap for your business.</p>
+                    <Link href="/contact" className="btn btn-primary" style={{ width: "100%", textAlign: "center", marginTop: "1rem" }}>
+                      Book Free Call →
+                    </Link>
+                  </>
+                )}
               </div>
 
               {/* Sidebar share */}
@@ -761,11 +790,11 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
               <div className="card be-sidebar-card" style={{ padding: "1.5rem", marginTop: 0 }}>
                 <h4>Our Services</h4>
                 {[
-                  { name: "SEO Services", href: "/services/seo", color: "#0AFF9D" },
-                  { name: "PPC Advertising", href: "/services/ppc", color: "#7B2FFF" },
-                  { name: "Social Media", href: "/services/social-media", color: "#FF3CAC" },
-                  { name: "Web Design", href: "/services/web-design", color: "#0AFF9D" },
-                  { name: "Content Marketing", href: "/services/content-marketing", color: "#7B2FFF" },
+                  { name: "SEO Services", href: "/services/seo", color: "#2563EB" },
+                  { name: "PPC Advertising", href: "/services/ppc", color: "#4338CA" },
+                  { name: "Social Media", href: "/services/social-media", color: "#7C3AED" },
+                  { name: "Web Design", href: "/services/web-design", color: "#2563EB" },
+                  { name: "Content Marketing", href: "/services/content-marketing", color: "#4338CA" },
                 ].map(s => (
                   <Link key={s.name} href={s.href} className="sidebar-service-link">
                     <span style={{ color: s.color }}>→</span> {s.name}
@@ -780,14 +809,16 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
       {/* Related Posts */}
       <RelatedPosts posts={relatedPosts} color={color} />
 
-      <CtaBanner />
+      <CalculatorPromo service={postServiceSlug ?? undefined} heading="Plan it with a free calculator" />
+
+      <CtaBanner serviceSlug={postServiceSlug} />
 
       <style>{`
         /* ── Hero ── */
         .blog-hero { position: relative; background: var(--color-bg-dark); overflow: hidden; }
         .blog-hero-img { position: relative; width: 100%; height: 420px; overflow: hidden; }
         .blog-hero-img img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-        .blog-hero-img__overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(5,5,16,.2) 0%, rgba(5,5,16,.87) 100%); }
+        .blog-hero-img__overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(248,249,250,.2) 0%, rgba(248,249,250,.87) 100%); }
         .blog-hero-content { padding: 4rem 0 3rem; max-width: 860px; }
         .blog-hero-content--over-img { position: relative; margin-top: -180px; z-index: 2; padding-top: 2rem; }
         .back-link { color: var(--color-text-muted); font-size: .875rem; text-decoration: none; transition: color .2s; display: inline-flex; align-items: center; gap: .3rem; }
@@ -804,7 +835,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
 
         /* ── Body layout ── */
         .blog-body-section { background: var(--color-bg); padding: 4rem 0; }
-        .blog-body-layout { display: grid; grid-template-columns: 1fr 300px; gap: 4rem; align-items: start; max-width: 1200px; }
+        .blog-body-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 4rem; align-items: start; max-width: 1200px; }
         .blog-article { min-width: 0; }
 
         /* ── Content typography ── */
@@ -815,18 +846,18 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
         .blog-post-content ul, .blog-post-content ol { padding-left: 1.5rem; margin-bottom: 1.5rem; }
         .blog-post-content li { margin-bottom: .6rem; }
         .blog-post-content a { color: var(--color-mint); text-decoration: underline; }
-        .blog-post-content blockquote { border-left: 3px solid var(--color-mint); padding: 1rem 1.5rem; margin: 2rem 0; background: rgba(10,255,157,.05); border-radius: 0 var(--radius-md) var(--radius-md) 0; font-style: italic; }
+        .blog-post-content blockquote { border-left: 3px solid var(--color-mint); padding: 1rem 1.5rem; margin: 2rem 0; background: rgba(37,99,235,.05); border-radius: 0 var(--radius-md) var(--radius-md) 0; font-style: italic; }
         .blog-post-content code { background: var(--color-bg-card); padding: .2em .4em; border-radius: 4px; font-family: var(--font-mono); font-size: .875em; }
         .blog-post-content pre { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 1.5rem; overflow-x: auto; margin: 1.5rem 0; }
         .blog-post-content img { max-width: 100%; border-radius: var(--radius-md); margin: 1.5rem 0; }
         .blog-post-content strong { color: var(--color-text-primary); font-weight: 700; }
         /* Visual content block helpers — use these class names in your editor HTML */
-        .blog-post-content .tip-box { background: rgba(10,255,157,.06); border: 1px solid rgba(10,255,157,.25); border-radius: var(--radius-md); padding: 1rem 1.25rem; margin: 1.5rem 0; }
-        .blog-post-content .tip-box::before { content: "💡 Tip:"; display: block; color: #0AFF9D; font-weight: 700; font-size: .8rem; margin-bottom: .5rem; }
-        .blog-post-content .highlight-box { background: rgba(123,47,255,.07); border: 1px solid rgba(123,47,255,.25); border-radius: var(--radius-md); padding: 1rem 1.25rem; margin: 1.5rem 0; }
-        .blog-post-content .highlight-box::before { content: "⭐ Key Insight:"; display: block; color: #7B2FFF; font-weight: 700; font-size: .8rem; margin-bottom: .5rem; }
-        .blog-post-content .warn-box { background: rgba(255,60,172,.06); border: 1px solid rgba(255,60,172,.25); border-radius: var(--radius-md); padding: 1rem 1.25rem; margin: 1.5rem 0; }
-        .blog-post-content .warn-box::before { content: "⚠️ Note:"; display: block; color: #FF3CAC; font-weight: 700; font-size: .8rem; margin-bottom: .5rem; }
+        .blog-post-content .tip-box { background: rgba(37,99,235,.06); border: 1px solid rgba(37,99,235,.25); border-radius: var(--radius-md); padding: 1rem 1.25rem; margin: 1.5rem 0; }
+        .blog-post-content .tip-box::before { content: "💡 Tip:"; display: block; color: #2563EB; font-weight: 700; font-size: .8rem; margin-bottom: .5rem; }
+        .blog-post-content .highlight-box { background: rgba(67,56,202,.07); border: 1px solid rgba(67,56,202,.25); border-radius: var(--radius-md); padding: 1rem 1.25rem; margin: 1.5rem 0; }
+        .blog-post-content .highlight-box::before { content: "⭐ Key Insight:"; display: block; color: #4338CA; font-weight: 700; font-size: .8rem; margin-bottom: .5rem; }
+        .blog-post-content .warn-box { background: rgba(124,58,237,.06); border: 1px solid rgba(124,58,237,.25); border-radius: var(--radius-md); padding: 1rem 1.25rem; margin: 1.5rem 0; }
+        .blog-post-content .warn-box::before { content: "⚠️ Note:"; display: block; color: #7C3AED; font-weight: 700; font-size: .8rem; margin-bottom: .5rem; }
         .blog-post-content .example-box { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 1rem 1.25rem; margin: 1.5rem 0; }
         .blog-post-content .example-box::before { content: "📌 Example:"; display: block; color: var(--color-text-muted); font-weight: 700; font-size: .8rem; margin-bottom: .5rem; }
         .blog-post-content .step-box { counter-increment: step; background: var(--color-bg-card); border-left: 3px solid var(--color-mint); border-radius: 0 var(--radius-md) var(--radius-md) 0; padding: 1rem 1.25rem; margin: 1rem 0; }
@@ -839,9 +870,9 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
         .tldr-bullet { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; margin-top: .45rem; }
 
         /* ── Mid-content CTA ── */
-        .mid-cta { position: relative; background: linear-gradient(135deg, rgba(10,255,157,.07) 0%, rgba(123,47,255,.07) 100%); border: 1px solid rgba(10,255,157,.2); border-radius: var(--radius-xl); padding: 2rem 2.25rem; margin: 3rem 0; overflow: hidden; text-align: center; }
-        .mid-cta-glow { position: absolute; width: 300px; height: 300px; background: radial-gradient(circle, rgba(10,255,157,.12) 0%, transparent 70%); top: -100px; right: -100px; pointer-events: none; }
-        .mid-cta-badge { display: inline-block; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--color-mint); background: rgba(10,255,157,.12); border: 1px solid rgba(10,255,157,.25); border-radius: 100px; padding: .25rem .75rem; margin-bottom: .75rem; }
+        .mid-cta { position: relative; background: linear-gradient(135deg, rgba(37,99,235,.07) 0%, rgba(67,56,202,.07) 100%); border: 1px solid rgba(37,99,235,.2); border-radius: var(--radius-xl); padding: 2rem 2.25rem; margin: 3rem 0; overflow: hidden; text-align: center; }
+        .mid-cta-glow { position: absolute; width: 300px; height: 300px; background: radial-gradient(circle, rgba(37,99,235,.12) 0%, transparent 70%); top: -100px; right: -100px; pointer-events: none; }
+        .mid-cta-badge { display: inline-block; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--color-mint); background: rgba(37,99,235,.12); border: 1px solid rgba(37,99,235,.25); border-radius: 100px; padding: .25rem .75rem; margin-bottom: .75rem; }
         .mid-cta-title { font-size: 1.35rem; font-weight: 800; color: var(--color-text-primary); margin-bottom: .75rem; }
         .mid-cta-desc { font-size: .925rem; color: var(--color-text-secondary); line-height: 1.7; max-width: 520px; margin: 0 auto 1.5rem; }
         .mid-cta-actions { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; }
@@ -853,7 +884,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
 
         /* ── Tools section ── */
         .tools-section { margin: 2.5rem 0; }
-        .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+        .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 1rem; }
         .tool-card { display: flex; align-items: flex-start; gap: .875rem; padding: 1rem 1.25rem; text-decoration: none; transition: border-color .2s, transform .2s; }
         .tool-card:hover { border-color: var(--color-mint); transform: translateY(-2px); }
         .tool-icon { font-size: 1.25rem; flex-shrink: 0; }
@@ -864,9 +895,9 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
         .faq-section { margin: 3rem 0; }
         .faq-list { display: flex; flex-direction: column; gap: .5rem; }
         .faq-item { border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; transition: border-color .2s; }
-        .faq-item.faq-open { border-color: rgba(10,255,157,.35); }
+        .faq-item.faq-open { border-color: rgba(37,99,235,.35); }
         .faq-q { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.25rem; background: transparent; border: none; cursor: pointer; color: var(--color-text-primary); font-size: .925rem; font-weight: 600; text-align: left; transition: background .2s; }
-        .faq-q:hover { background: rgba(255,255,255,.03); }
+        .faq-q:hover { background: rgba(15, 23, 42, .03); }
         .faq-chevron { flex-shrink: 0; transition: transform .22s ease; }
         .faq-open .faq-chevron { transform: rotate(180deg); }
         .faq-a { padding: 0 1.25rem 1rem; font-size: .9rem; color: var(--color-text-secondary); line-height: 1.75; }
@@ -909,7 +940,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
         .ai-btn--chatgpt { background: rgba(16,163,127,.12); border-color: rgba(16,163,127,.35); color: #10a37f; }
         .ai-btn--gemini { background: rgba(66,133,244,.12); border-color: rgba(66,133,244,.35); color: #4285f4; }
         .ai-btn--perplexity { background: rgba(32,178,170,.12); border-color: rgba(32,178,170,.35); color: #20b2aa; }
-        .ai-btn--grok { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.18); color: var(--color-text-primary); }
+        .ai-btn--grok { background: rgba(15, 23, 42, .07); border-color: rgba(15, 23, 42, .18); color: var(--color-text-primary); }
 
         /* ── TOC ── */
         .toc-card { padding: 0; overflow: hidden; }
@@ -920,9 +951,9 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
         .toc-list { list-style: none; padding: .25rem 0 .75rem; margin: 0; }
         .toc-item { padding: 0; }
         .toc-link { display: flex; align-items: flex-start; gap: .5rem; padding: .3rem 1.25rem; font-size: .8rem; color: var(--color-text-muted); text-decoration: none; transition: color .2s, background .2s; line-height: 1.45; border-left: 2px solid transparent; margin-left: 0; }
-        .toc-link:hover { color: var(--color-text-primary); background: rgba(255,255,255,.03); }
+        .toc-link:hover { color: var(--color-text-primary); background: rgba(15, 23, 42, .03); }
         .toc-h3 .toc-link { padding-left: 2rem; font-size: .78rem; }
-        .toc-active .toc-link { color: var(--color-mint); border-left-color: var(--color-mint); background: rgba(10,255,157,.04); }
+        .toc-active .toc-link { color: var(--color-mint); border-left-color: var(--color-mint); background: rgba(37,99,235,.04); }
         .toc-num { font-variant-numeric: tabular-nums; color: var(--color-text-muted); flex-shrink: 0; font-size: .7rem; margin-top: .1rem; }
 
         /* ── Sidebar ── */
@@ -949,7 +980,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
         .sidebar-ai-btn--chatgpt { background: rgba(16,163,127,.1); border-color: rgba(16,163,127,.3); color: #10a37f; }
         .sidebar-ai-btn--gemini { background: rgba(66,133,244,.1); border-color: rgba(66,133,244,.3); color: #4285f4; }
         .sidebar-ai-btn--perplexity { background: rgba(32,178,170,.1); border-color: rgba(32,178,170,.3); color: #20b2aa; }
-        .sidebar-ai-btn--grok { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.15); color: var(--color-text-primary); }
+        .sidebar-ai-btn--grok { background: rgba(15, 23, 42, .06); border-color: rgba(15, 23, 42, .15); color: var(--color-text-primary); }
 
         /* ── Floating Share Rail ── */
         .fl-share { display: none; }

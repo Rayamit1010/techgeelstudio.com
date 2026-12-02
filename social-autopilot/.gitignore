@@ -1,0 +1,8 @@
+node_modules/
+*.jpg
+*.png
+sample.*
+_*.js
+__pycache__/
+logs/
+.env*

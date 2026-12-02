@@ -19,7 +19,23 @@ interface Agent {
   run_count: number;
   success_count: number;
   fail_count: number;
+  fail_streak?: number;
+  retry_limit?: number;
+  health_status?: string;
+  success_rate?: number | null;
   config: Record<string, unknown>;
+  autonomy?: "A" | "B" | "C";
+  capabilities?: string[];
+  capability_profile?: {
+    permissions?: string[];
+    autonomy?: "A" | "B" | "C";
+    handles_tasks?: boolean;
+    event_driven?: boolean;
+    role?: string | null;
+    department?: string | null;
+    retry_limit?: number;
+  } | null;
+  health?: "healthy" | "attention" | "disabled";
 }
 
 interface LogEntry {
@@ -35,6 +51,7 @@ interface LogEntry {
 
 const SCHEDULE_LABELS: Record<string, string> = {
   every_5min:  "Every 5 min",
+  every_15min: "Every 15 min",
   every_30min: "Every 30 min",
   hourly:      "Hourly",
   every_6h:    "Every 6h",
@@ -43,17 +60,17 @@ const SCHEDULE_LABELS: Record<string, string> = {
 };
 
 const STATUS_COLOR: Record<string, string> = {
-  success: "#0AFF9D",
-  failed:  "#FF3CAC",
-  running: "#7B2FFF",
+  success: "#2563EB",
+  failed:  "#7C3AED",
+  running: "#4338CA",
   skipped: "#8888AA",
 };
 
 const LEVEL_COLOR: Record<string, string> = {
   info:    "#8888AA",
-  success: "#0AFF9D",
+  success: "#2563EB",
   warning: "#FF9D00",
-  error:   "#FF3CAC",
+  error:   "#7C3AED",
 };
 
 const CATEGORY_ICON: Record<string, string> = {
@@ -249,6 +266,10 @@ export default function AgentsPage() {
   const [togglingKeys, setTogglingKeys] = useState<Set<string>>(new Set());
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const [logsFilter, setLogsFilter] = useState<string>("all");
+  const [agentQuery, setAgentQuery] = useState("");
+  const [agentStatusFilter, setAgentStatusFilter] = useState<"all" | "healthy" | "attention" | "disabled">("all");
+  const [agentCategoryFilter, setAgentCategoryFilter] = useState("all");
+  const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
   const [toast, setToast] = useState<{ msg: string; type: "success" | "error" } | null>(null);
   const [configDraft, setConfigDraft] = useState<Record<string, string | number | boolean>>({});
   const [configSaving, setConfigSaving] = useState(false);
@@ -270,6 +291,7 @@ export default function AgentsPage() {
       if (!res.ok) throw new Error("Failed to fetch agents");
       const json = await res.json();
       setAgents(json.data || []);
+      setLastUpdated(new Date());
       setError(null);
     } catch (e: unknown) {
       setError((e as Error).message);
@@ -299,7 +321,10 @@ export default function AgentsPage() {
 
   useEffect(() => {
     fetchAgents();
-    fetchLogs();
+    // fetchLogs() deliberately NOT called here: the
+    // [selectedKey, logsFilter] effect below also runs on mount and
+    // fetches them. Calling it in both meant logs/all?limit=80 fired
+    // TWICE on every visit to this page.
 
     // Poll every 20s so running status reflects reality
     pollRef.current = setInterval(() => {
@@ -327,6 +352,8 @@ export default function AgentsPage() {
         method: "PATCH",
         headers: authHeaders,
       });
+      // On a 4xx, json.enabled is undefined and the toggle rendered an undefined state.
+      if (!res.ok) { showToast("Couldn't change that agent"); return; }
       const json = await res.json();
       setAgents((prev) => prev.map((a) => a.agent_key === key ? { ...a, enabled: json.enabled } : a));
       showToast(json.message);
@@ -413,7 +440,16 @@ export default function AgentsPage() {
 
   // ── Derived ──────────────────────────────────────────────────────────────────
 
-  const grouped = agents.reduce((acc, agent) => {
+  const filteredAgents = agents.filter((agent) => {
+    const query = agentQuery.trim().toLowerCase();
+    const matchesQuery = !query || [agent.name, agent.agent_key, agent.description, agent.category, ...(agent.capabilities || [])]
+      .some((value) => value.toLowerCase().includes(query));
+    const matchesStatus = agentStatusFilter === "all" || agent.health === agentStatusFilter;
+    const matchesCategory = agentCategoryFilter === "all" || agent.category === agentCategoryFilter;
+    return matchesQuery && matchesStatus && matchesCategory;
+  });
+
+  const grouped = filteredAgents.reduce((acc, agent) => {
     const cat = agent.category || "other";
     if (!acc[cat]) acc[cat] = [];
     acc[cat].push(agent);
@@ -425,6 +461,9 @@ export default function AgentsPage() {
     enabled: agents.filter((a) => a.enabled).length,
     running: agents.filter((a) => a.last_status === "running").length,
     failed: agents.filter((a) => a.last_status === "failed").length,
+    attention: agents.filter((a) => a.health === "attention").length,
+    successRate: agents.reduce((sum, agent) => sum + (agent.run_count > 0 ? (agent.success_count / agent.run_count) * 100 : 0), 0) / Math.max(1, agents.filter((a) => a.run_count > 0).length),
+    eventDriven: agents.filter((a) => a.capability_profile?.event_driven).length,
   };
 
   // ── Render helpers ────────────────────────────────────────────────────────────
@@ -442,10 +481,20 @@ export default function AgentsPage() {
       <div
         className={`agent-card${isSelected ? " selected" : ""}${!agent.enabled ? " disabled" : ""}`}
         onClick={() => setSelectedKey(isSelected ? null : agent.agent_key)}
+        onKeyDown={(event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            setSelectedKey(isSelected ? null : agent.agent_key);
+          }
+        }}
+        role="button"
+        tabIndex={0}
+        aria-pressed={isSelected}
+        aria-label={`${agent.name}. ${isSelected ? "Close details" : "View details"}`}
       >
         <div className="agent-card__header">
           <div className="agent-card__title-row">
-            <span className="agent-category-icon">{CATEGORY_ICON[agent.category] || "🤖"}</span>
+            <span className="agent-category-icon" aria-hidden="true">{CATEGORY_ICON[agent.category] || "🤖"}</span>
             <div>
               <div className="agent-name">{agent.name}</div>
               <div className="agent-schedule">{SCHEDULE_LABELS[agent.schedule] || agent.schedule}</div>
@@ -453,10 +502,12 @@ export default function AgentsPage() {
           </div>
           <div className="agent-card__controls" onClick={(e) => e.stopPropagation()}>
             <button
+              type="button"
               className={`agent-run-btn${isRunning ? " spinning" : ""}`}
               onClick={() => runAgent(agent.agent_key)}
               disabled={isRunning}
-              title="Run now"
+              title={isRunning ? "Agent is running" : "Run now"}
+              aria-label={isRunning ? `Agent ${agent.name} is running` : `Run ${agent.name} now`}
             >
               {isRunning ? (
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
@@ -465,13 +516,19 @@ export default function AgentsPage() {
               )}
             </button>
             <label className={`toggle-switch${isToggling ? " toggling" : ""}`} title={agent.enabled ? "Disable agent" : "Enable agent"}>
-              <input type="checkbox" checked={agent.enabled} onChange={() => toggleAgent(agent.agent_key)} disabled={isToggling} />
+              <input type="checkbox" checked={agent.enabled} onChange={() => toggleAgent(agent.agent_key)} disabled={isToggling} aria-label={`${agent.enabled ? "Disable" : "Enable"} ${agent.name}`} />
               <span className="toggle-track"><span className="toggle-thumb" /></span>
             </label>
           </div>
         </div>
 
         <div className="agent-card__desc">{agent.description}</div>
+
+        <div className="agent-card__badges" aria-label="Agent safety and capability summary">
+          <span className={`agent-badge autonomy-${(agent.autonomy || "A").toLowerCase()}`}>Autonomy {agent.autonomy || "A"}</span>
+          <span className="agent-badge">{agent.capabilities?.length || 0} capabilities</span>
+          {(agent.fail_streak || 0) > 0 && <span className="agent-badge agent-badge-warning">{agent.fail_streak} failure streak</span>}
+        </div>
 
         <div className="agent-card__stats">
           <div className="agent-stat">
@@ -489,7 +546,7 @@ export default function AgentsPage() {
             <span className="agent-stat__label">Total runs</span>
           </div>
           <div className="agent-stat">
-            <span className="agent-stat__val" style={{ color: successRate >= 80 ? "#0AFF9D" : successRate >= 50 ? "#FF9D00" : "#FF3CAC" }}>
+            <span className="agent-stat__val" style={{ color: successRate >= 80 ? "#2563EB" : successRate >= 50 ? "#FF9D00" : "#7C3AED" }}>
               {successRate}%
             </span>
             <span className="agent-stat__label">Success rate</span>
@@ -541,7 +598,7 @@ export default function AgentsPage() {
   if (error) {
     return (
       <div className="card" style={{ padding: "2rem", textAlign: "center" }}>
-        <p style={{ color: "#FF3CAC" }}>⚠️ {error}</p>
+        <p style={{ color: "#7C3AED" }}>⚠️ {error}</p>
         <button className="btn-primary" onClick={fetchAgents} style={{ marginTop: "1rem" }}>Retry</button>
       </div>
     );
@@ -551,8 +608,8 @@ export default function AgentsPage() {
     <div className="agents-page">
       {/* Toast */}
       {toast && (
-        <div className="agents-toast" style={{ background: toast.type === "success" ? "rgba(10,255,157,0.15)" : "rgba(255,60,172,0.15)", borderColor: toast.type === "success" ? "rgba(10,255,157,0.4)" : "rgba(255,60,172,0.4)" }}>
-          <span style={{ color: toast.type === "success" ? "#0AFF9D" : "#FF3CAC" }}>{toast.msg}</span>
+        <div className="agents-toast" style={{ background: toast.type === "success" ? "rgba(37,99,235,0.15)" : "rgba(124,58,237,0.15)", borderColor: toast.type === "success" ? "rgba(37,99,235,0.4)" : "rgba(124,58,237,0.4)" }}>
+          <span style={{ color: toast.type === "success" ? "#2563EB" : "#7C3AED" }}>{toast.msg}</span>
         </div>
       )}
 
@@ -560,9 +617,9 @@ export default function AgentsPage() {
       <div className="agents-header">
         <div>
           <h1 className="agents-title">
-            <span style={{ color: "#0AFF9D" }}>AI</span> Agents
+            <span style={{ color: "#2563EB" }}>AI</span> Agents
           </h1>
-          <p className="agents-subtitle">26 autonomous agents running 24/7 — sales, marketing, finance, SEO, content, support &amp; operations</p>
+          <p className="agents-subtitle">{stats.total} registered agents · {stats.enabled} enabled · monitored across sales, marketing, finance, SEO, content, support &amp; operations</p>
         </div>
         <button className="btn-secondary" onClick={() => { fetchAgents(); fetchLogs(selectedKey ?? undefined); }} style={{ gap: "0.5rem", display: "flex", alignItems: "center" }}>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
@@ -570,13 +627,43 @@ export default function AgentsPage() {
         </button>
       </div>
 
+      <div className="agents-toolbar" aria-label="Filter agents">
+        <label className="agents-search">
+          <span className="sr-only">Search agents</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input value={agentQuery} onChange={(event) => setAgentQuery(event.target.value)} placeholder="Search agents, departments, or capabilities" />
+        </label>
+        <label className="agents-filter">
+          <span className="sr-only">Filter agent status</span>
+          <select value={agentStatusFilter} onChange={(event) => setAgentStatusFilter(event.target.value as typeof agentStatusFilter)}>
+            <option value="all">All agents</option>
+            <option value="healthy">Healthy / enabled</option>
+            <option value="attention">Needs attention</option>
+            <option value="disabled">Disabled</option>
+          </select>
+        </label>
+        <label className="agents-filter">
+          <span className="sr-only">Filter agent department</span>
+          <select value={agentCategoryFilter} onChange={(event) => setAgentCategoryFilter(event.target.value)}>
+            <option value="all">All departments</option>
+            {[...new Set(agents.map((agent) => agent.category).filter(Boolean))].sort().map((category) => (
+              <option key={category} value={category}>{category.split("_").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ")}</option>
+            ))}
+          </select>
+        </label>
+        {(agentQuery || agentStatusFilter !== "all" || agentCategoryFilter !== "all") && <span className="agents-filter-count">Showing {filteredAgents.length} of {agents.length}</span>}
+        {lastUpdated && <span className="agents-last-updated" aria-live="polite">Updated {lastUpdated.toLocaleTimeString()}</span>}
+      </div>
+
       {/* Stats row */}
       <div className="agents-stats">
         {[
-          { label: "Total Agents", val: stats.total, color: "#F0F0FF" },
-          { label: "Enabled", val: stats.enabled, color: "#0AFF9D" },
-          { label: "Currently Running", val: stats.running, color: "#7B2FFF" },
-          { label: "Last Run Failed", val: stats.failed, color: stats.failed > 0 ? "#FF3CAC" : "#8888AA" },
+          { label: "Total Agents", val: stats.total, color: "#0F172A" },
+          { label: "Enabled", val: stats.enabled, color: "#2563EB" },
+          { label: "Currently Running", val: stats.running, color: "#4338CA" },
+          { label: "Needs Attention", val: stats.attention, color: stats.attention > 0 ? "#7C3AED" : "#8888AA" },
+          { label: "Fleet Success", val: `${Math.round(stats.successRate)}%`, color: stats.successRate >= 80 ? "#2563EB" : "#FF9D00" },
+          { label: "Event Driven", val: stats.eventDriven, color: "#0F766E" },
         ].map(({ label, val, color }) => (
           <div key={label} className="agents-stat-card">
             <div className="agents-stat-val" style={{ color }}>{val}</div>
@@ -602,6 +689,13 @@ export default function AgentsPage() {
               </div>
             </div>
           ))}
+          {filteredAgents.length === 0 && (
+            <div className="agents-empty">
+              <strong>No agents match these filters.</strong>
+              <span>Try a broader search or reset the status filter.</span>
+              <button type="button" className="btn-secondary" onClick={() => { setAgentQuery(""); setAgentStatusFilter("all"); setAgentCategoryFilter("all"); }}>Reset filters</button>
+            </div>
+          )}
         </div>
 
         {/* Right: config editor + live logs panel */}
@@ -611,9 +705,22 @@ export default function AgentsPage() {
             if (!selectedKey) return null;
             const selectedAgent = agents.find((a) => a.agent_key === selectedKey);
             const fields = AGENT_CONFIG_SCHEMA[selectedKey] ?? [];
-            if (!selectedAgent || fields.length === 0) return null;
+            if (!selectedAgent) return null;
             return (
-              <div className="cfg-section">
+              <>
+              <div className="agent-detail-section">
+                <div className="cfg-header"><span>Capability profile</span><span className="cfg-agent-name">{selectedAgent.name}</span></div>
+                <div className="agent-detail-grid">
+                  <span><b>Autonomy</b>{selectedAgent.autonomy || "A"}</span>
+                  <span><b>Role</b>{selectedAgent.capability_profile?.role || "Specialist"}</span>
+                  <span><b>Trigger</b>{selectedAgent.capability_profile?.event_driven ? "Event + schedule" : "Schedule"}</span>
+                  <span><b>Retries</b>{selectedAgent.capability_profile?.retry_limit ?? selectedAgent.retry_limit ?? 0}</span>
+                </div>
+                <div className="agent-permission-list">
+                  {(selectedAgent.capability_profile?.permissions || selectedAgent.capabilities || []).map((permission) => <span key={permission}>{permission}</span>)}
+                </div>
+              </div>
+              {fields.length > 0 && <div className="cfg-section">
                 <div className="cfg-header">
                   <span>
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ verticalAlign: "middle", marginRight: "0.35rem" }}>
@@ -675,16 +782,17 @@ export default function AgentsPage() {
                     )}
                   </button>
                 </div>
-              </div>
+              </div>}
+              </>
             );
           })()}
 
           <div className="logs-panel__header">
             <div className="logs-panel__title">
               {selectedKey ? (
-                <><span style={{ color: "#0AFF9D" }}>●</span> {selectedKey}</>
+                <><span style={{ color: "#2563EB" }}>●</span> {selectedKey}</>
               ) : (
-                <><span style={{ color: "#7B2FFF" }}>●</span> Live Log Stream</>
+                <><span style={{ color: "#4338CA" }}>●</span> Live Log Stream</>
               )}
             </div>
             <div style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
@@ -731,11 +839,24 @@ export default function AgentsPage() {
         .agents-title { font-size: 1.75rem; font-weight: 800; color: var(--color-text-primary); margin: 0 0 0.35rem; }
         .agents-subtitle { color: var(--color-text-muted); font-size: 0.85rem; margin: 0; }
 
+        .agents-toolbar { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+        .agents-search { display: flex; align-items: center; gap: 0.55rem; flex: 1 1 280px; min-width: 220px; color: var(--color-text-muted); background: rgba(255,255,255,0.58); border: 1px solid rgba(255,255,255,0.86); border-radius: 11px; padding: 0.55rem 0.75rem; box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 8px 20px rgba(67,56,202,0.06); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+        .agents-search input { border: 0; outline: 0; background: transparent; color: var(--color-text-primary); width: 100%; font-size: 0.8rem; }
+        .agents-search:focus-within { border-color: rgba(37,99,235,0.55); box-shadow: 0 0 0 3px rgba(37,99,235,0.08); }
+        .agents-filter select { appearance: auto; border: 1px solid rgba(255,255,255,0.86); border-radius: 11px; background: rgba(255,255,255,0.58); color: var(--color-text-secondary); padding: 0.58rem 0.7rem; font-size: 0.78rem; box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 8px 20px rgba(67,56,202,0.06); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+        .agents-filter-count { color: var(--color-text-muted); font-size: 0.72rem; }
+        .agents-last-updated { color: var(--color-text-muted); font-size: 0.68rem; margin-left: auto; }
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+        .agents-empty { display: flex; flex-direction: column; align-items: center; gap: 0.45rem; padding: 3rem 1rem; border: 1px dashed var(--color-border); border-radius: 14px; color: var(--color-text-muted); text-align: center; }
+        .agents-empty strong { color: var(--color-text-primary); }
+        .agents-empty .btn-secondary { margin-top: 0.5rem; }
+
         /* Stats */
-        .agents-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+        .agents-stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; }
         .agents-stat-card {
-          background: var(--color-bg-card); border: 1px solid var(--color-border);
-          border-radius: 12px; padding: 1.1rem 1.25rem;
+          background: linear-gradient(145deg, rgba(255,255,255,0.7), rgba(245,247,255,0.46)); border: 1px solid rgba(255,255,255,0.88);
+          border-radius: 14px; padding: 1.1rem 1.25rem; box-shadow: 0 10px 26px rgba(67,56,202,0.07), inset 0 1px 0 rgba(255,255,255,0.8);
+          backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
         }
         .agents-stat-val { font-size: 1.8rem; font-weight: 800; line-height: 1; }
         .agents-stat-label { font-size: 0.72rem; color: var(--color-text-muted); margin-top: 0.35rem; text-transform: uppercase; letter-spacing: 0.06em; }
@@ -753,21 +874,29 @@ export default function AgentsPage() {
 
         /* Agent card */
         .agent-card {
-          background: var(--color-bg-card); border: 1px solid var(--color-border);
-          border-radius: 14px; padding: 1.1rem 1.2rem;
-          cursor: pointer; transition: border-color 0.2s, transform 0.15s;
+          background: linear-gradient(145deg, rgba(255,255,255,0.72), rgba(245,247,255,0.48));
+          border: 1px solid rgba(255,255,255,0.9); border-radius: 16px; padding: 1.1rem 1.2rem;
+          box-shadow: 0 12px 30px rgba(67,56,202,0.08), inset 0 1px 0 rgba(255,255,255,0.78);
+          backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+          cursor: pointer; transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
           position: relative;
         }
-        .agent-card:hover { border-color: rgba(123,47,255,0.4); transform: translateY(-1px); }
-        .agent-card.selected { border-color: rgba(10,255,157,0.5); background: rgba(10,255,157,0.03); }
+        .agent-card:hover { border-color: rgba(37,99,235,0.45); transform: translateY(-2px); box-shadow: 0 16px 34px rgba(67,56,202,0.14), inset 0 1px 0 rgba(255,255,255,0.92); }
+        .agent-card:focus-visible { outline: 3px solid rgba(37,99,235,0.35); outline-offset: 2px; }
+        .agent-card.selected { border-color: rgba(37,99,235,0.55); background: linear-gradient(145deg, rgba(219,234,254,0.72), rgba(238,242,255,0.58)); box-shadow: 0 16px 34px rgba(37,99,235,0.14), inset 0 1px 0 rgba(255,255,255,0.9); }
         .agent-card.disabled { opacity: 0.55; }
         .agent-card__header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 0.65rem; gap: 0.5rem; }
         .agent-card__title-row { display: flex; align-items: flex-start; gap: 0.65rem; }
-        .agent-category-icon { font-size: 1.4rem; line-height: 1; flex-shrink: 0; margin-top: 1px; }
+        .agent-category-icon { display: inline-flex; width: 1.65rem; height: 1.65rem; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; font-size: 1.4rem; line-height: 1; }
         .agent-name { font-size: 0.88rem; font-weight: 700; color: var(--color-text-primary); line-height: 1.2; }
         .agent-schedule { font-size: 0.7rem; color: var(--color-text-muted); margin-top: 0.2rem; }
         .agent-card__controls { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
         .agent-card__desc { font-size: 0.78rem; color: var(--color-text-muted); line-height: 1.5; margin-bottom: 0.9rem; }
+        .agent-card__badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: -0.3rem 0 0.8rem; }
+        .agent-badge { display: inline-flex; align-items: center; border: 1px solid var(--color-border); border-radius: 999px; padding: 0.18rem 0.45rem; color: var(--color-text-muted); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.02em; }
+        .agent-badge.autonomy-a { color: #2563EB; border-color: rgba(37,99,235,0.25); background: rgba(37,99,235,0.06); }
+        .agent-badge.autonomy-b { color: #FF9D00; border-color: rgba(255,157,0,0.25); background: rgba(255,157,0,0.06); }
+        .agent-badge.autonomy-c { color: #7C3AED; border-color: rgba(124,58,237,0.25); background: rgba(124,58,237,0.06); }
 
         /* Stats row inside card */
         .agent-card__stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin-bottom: 0.75rem; }
@@ -775,7 +904,7 @@ export default function AgentsPage() {
         .agent-stat__val { font-size: 0.82rem; font-weight: 700; color: var(--color-text-primary); white-space: nowrap; }
         .agent-stat__label { font-size: 0.6rem; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 0.15rem; text-align: center; }
         .agent-card__summary {
-          font-size: 0.73rem; color: var(--color-text-muted); background: rgba(255,255,255,0.03);
+          font-size: 0.73rem; color: var(--color-text-muted); background: rgba(15, 23, 42, 0.03);
           border-radius: 6px; padding: 0.4rem 0.6rem; line-height: 1.4;
           white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
@@ -791,11 +920,11 @@ export default function AgentsPage() {
         /* Run button */
         .agent-run-btn {
           width: 28px; height: 28px; border-radius: 50%;
-          background: rgba(123,47,255,0.15); border: 1px solid rgba(123,47,255,0.3);
-          cursor: pointer; color: #7B2FFF; display: flex; align-items: center; justify-content: center;
+          background: rgba(67,56,202,0.15); border: 1px solid rgba(67,56,202,0.3);
+          cursor: pointer; color: #4338CA; display: flex; align-items: center; justify-content: center;
           transition: all 0.15s; flex-shrink: 0;
         }
-        .agent-run-btn:hover:not(:disabled) { background: rgba(10,255,157,0.15); border-color: rgba(10,255,157,0.5); color: #0AFF9D; }
+        .agent-run-btn:hover:not(:disabled) { background: rgba(37,99,235,0.15); border-color: rgba(37,99,235,0.5); color: #2563EB; }
         .agent-run-btn:disabled { opacity: 0.6; cursor: not-allowed; }
         .agent-run-btn.spinning svg { animation: spin 0.6s linear infinite; }
 
@@ -803,38 +932,44 @@ export default function AgentsPage() {
         .toggle-switch { position: relative; display: inline-flex; align-items: center; cursor: pointer; }
         .toggle-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
         .toggle-track {
-          width: 34px; height: 18px; background: rgba(255,255,255,0.1); border-radius: 9px;
+          width: 34px; height: 18px; background: rgba(15, 23, 42, 0.1); border-radius: 9px;
           transition: background 0.2s; position: relative;
-          border: 1px solid rgba(255,255,255,0.1);
+          border: 1px solid rgba(15, 23, 42, 0.1);
         }
-        .toggle-switch input:checked + .toggle-track { background: rgba(10,255,157,0.3); border-color: rgba(10,255,157,0.5); }
+        .toggle-switch input:checked + .toggle-track { background: rgba(37,99,235,0.3); border-color: rgba(37,99,235,0.5); }
         .toggle-thumb {
           position: absolute; top: 2px; left: 2px;
           width: 12px; height: 12px; border-radius: 50%;
           background: rgba(255,255,255,0.5); transition: transform 0.2s, background 0.2s;
         }
         .toggle-switch input:checked + .toggle-track .toggle-thumb {
-          transform: translateX(16px); background: #0AFF9D;
+          transform: translateX(16px); background: #2563EB;
         }
         .toggle-switch.toggling { opacity: 0.6; pointer-events: none; }
 
         /* Config editor panel */
         .cfg-section {
           border-bottom: 1px solid var(--color-border);
-          background: rgba(10,255,157,0.02);
+          background: rgba(37,99,235,0.02);
           flex-shrink: 0;
         }
         .cfg-header {
           display: flex; align-items: center; justify-content: space-between;
           padding: 0.75rem 1rem;
           font-size: 0.75rem; font-weight: 700; color: var(--color-mint);
-          border-bottom: 1px solid rgba(10,255,157,0.1);
+          border-bottom: 1px solid rgba(37,99,235,0.1);
         }
         .cfg-agent-name {
           font-size: 0.68rem; font-weight: 600; color: var(--color-text-muted);
           background: var(--color-bg); padding: 0.15rem 0.6rem; border-radius: 100px;
           border: 1px solid var(--color-border);
         }
+        .agent-detail-section { border-bottom: 1px solid var(--color-border); background: rgba(15,118,110,0.035); }
+        .agent-detail-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.55rem; padding: 0.75rem 1rem; }
+        .agent-detail-grid span { display: flex; flex-direction: column; gap: 0.15rem; color: var(--color-text-secondary); font-size: 0.72rem; }
+        .agent-detail-grid b { color: var(--color-text-muted); font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.06em; }
+        .agent-permission-list { display: flex; flex-wrap: wrap; gap: 0.35rem; padding: 0 1rem 0.85rem; }
+        .agent-permission-list span { border: 1px solid rgba(15,118,110,0.2); background: rgba(15,118,110,0.06); color: #0F766E; border-radius: 999px; padding: 0.2rem 0.45rem; font-size: 0.62rem; }
         .cfg-fields {
           display: flex; flex-direction: column; gap: 0.625rem; padding: 0.875rem 1rem 1rem;
         }
@@ -850,7 +985,7 @@ export default function AgentsPage() {
           transition: border-color 0.15s;
           width: 100%; box-sizing: border-box;
         }
-        .cfg-input:focus { outline: none; border-color: rgba(10,255,157,0.5); box-shadow: 0 0 0 3px rgba(10,255,157,0.08); }
+        .cfg-input:focus { outline: none; border-color: rgba(37,99,235,0.5); box-shadow: 0 0 0 3px rgba(37,99,235,0.08); }
         .cfg-hint {
           font-size: 0.64rem; color: var(--color-text-muted); line-height: 1.4;
         }
@@ -862,33 +997,35 @@ export default function AgentsPage() {
         .cfg-bool-track {
           position: relative; display: inline-flex; align-items: center;
           width: 38px; height: 20px; border-radius: 10px; flex-shrink: 0;
-          background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+          background: rgba(15, 23, 42, 0.08); border: 1px solid rgba(15, 23, 42, 0.12);
           transition: background 0.2s, border-color 0.2s;
         }
-        .cfg-bool-track.on { background: rgba(10,255,157,0.25); border-color: rgba(10,255,157,0.5); }
+        .cfg-bool-track.on { background: rgba(37,99,235,0.25); border-color: rgba(37,99,235,0.5); }
         .cfg-bool-thumb {
           position: absolute; left: 2px; top: 2px;
           width: 14px; height: 14px; border-radius: 50%;
           background: rgba(255,255,255,0.45); transition: transform 0.2s, background 0.2s;
           pointer-events: none;
         }
-        .cfg-bool-track.on .cfg-bool-thumb { transform: translateX(18px); background: #0AFF9D; }
+        .cfg-bool-track.on .cfg-bool-thumb { transform: translateX(18px); background: #2563EB; }
         .cfg-bool-label { font-size: 0.78rem; color: var(--color-text-secondary); }
         .cfg-save-btn {
           display: flex; align-items: center; justify-content: center; gap: 0.4rem;
           margin-top: 0.25rem; padding: 0.55rem 1rem;
-          background: rgba(10,255,157,0.12); border: 1px solid rgba(10,255,157,0.3);
-          border-radius: 8px; color: #0AFF9D; font-size: 0.78rem; font-weight: 700;
+          background: rgba(37,99,235,0.12); border: 1px solid rgba(37,99,235,0.3);
+          border-radius: 8px; color: #2563EB; font-size: 0.78rem; font-weight: 700;
           cursor: pointer; transition: all 0.15s; width: 100%;
         }
-        .cfg-save-btn:hover:not(:disabled) { background: rgba(10,255,157,0.2); border-color: rgba(10,255,157,0.6); }
+        .cfg-save-btn:hover:not(:disabled) { background: rgba(37,99,235,0.2); border-color: rgba(37,99,235,0.6); }
         .cfg-save-btn:disabled { opacity: 0.6; cursor: not-allowed; }
         .cfg-save-btn.saving { opacity: 0.7; }
 
         /* Logs panel */
         .agents-logs-panel {
-          background: var(--color-bg-card); border: 1px solid var(--color-border);
-          border-radius: 14px; overflow: hidden; position: sticky; top: 80px;
+          background: linear-gradient(145deg, rgba(255,255,255,0.68), rgba(245,247,255,0.44)); border: 1px solid rgba(255,255,255,0.88);
+          border-radius: 16px; overflow: hidden; position: sticky; top: 80px;
+          box-shadow: 0 14px 32px rgba(67,56,202,0.09), inset 0 1px 0 rgba(255,255,255,0.82);
+          backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
           max-height: calc(100vh - 140px); display: flex; flex-direction: column;
         }
         .logs-panel__header {
@@ -906,10 +1043,10 @@ export default function AgentsPage() {
           padding: 0.3rem 0.5rem; border-radius: 4px;
           font-size: 0.7rem; line-height: 1.4; transition: background 0.1s;
         }
-        .log-row:hover { background: rgba(255,255,255,0.03); }
+        .log-row:hover { background: rgba(15, 23, 42, 0.03); }
         .log-level { font-weight: 700; font-size: 0.62rem; letter-spacing: 0.04em; flex-shrink: 0; width: 52px; }
         .log-body { flex: 1; min-width: 0; color: var(--color-text-secondary); word-break: break-word; }
-        .log-key { color: #7B2FFF; font-size: 0.65rem; }
+        .log-key { color: #4338CA; font-size: 0.65rem; }
         .log-msg { }
         .log-time { color: var(--color-text-muted); white-space: nowrap; font-size: 0.62rem; flex-shrink: 0; }
 
@@ -928,7 +1065,7 @@ export default function AgentsPage() {
         /* Toast */
         .agents-toast {
           position: fixed; bottom: 1.5rem; right: 1.5rem;
-          background: rgba(10,255,157,0.15); border: 1px solid rgba(10,255,157,0.4);
+          background: rgba(37,99,235,0.15); border: 1px solid rgba(37,99,235,0.4);
           border-radius: 10px; padding: 0.75rem 1.25rem;
           font-size: 0.82rem; font-weight: 600;
           z-index: 1000; animation: fadeUp 0.2s ease;
@@ -943,7 +1080,8 @@ export default function AgentsPage() {
           .agents-logs-panel { position: static; max-height: 420px; }
         }
         @media (max-width: 768px) {
-          .agents-stats { grid-template-columns: repeat(2, 1fr); }
+          .agents-stats { grid-template-columns: repeat(3, 1fr); }
+          .agents-last-updated { width: 100%; margin-left: 0; }
         }
         @media (max-width: 480px) {
           .agents-stats { grid-template-columns: 1fr 1fr; }

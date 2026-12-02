@@ -1206,11 +1206,13 @@ MSG;
             'gemini_model'        => config('services.ai.gemini_model', 'gemini-2.0-flash'),
             'grok_model'          => config('services.ai.grok_model', 'grok-3'),
             'openrouter_model'    => config('services.ai.openrouter_model', 'openai/gpt-4o'),
+            'litellm_model'       => config('services.ai.litellm_model', 'techgeek-reasoning'),
             'claude_key_set'      => filled(config('services.ai.claude_key')),
             'openai_key_set'      => filled(config('services.ai.openai_key')),
             'gemini_key_set'      => filled(config('services.ai.gemini_key')),
             'grok_key_set'        => filled(config('services.ai.grok_key')),
             'openrouter_key_set'  => filled(config('services.ai.openrouter_key')),
+            'litellm_key_set'     => filled(config('services.ai.litellm_key')),
         ]);
     }
 
@@ -1218,12 +1220,15 @@ MSG;
     public function updateAiSettings(Request $request)
     {
         $request->validate([
-            'ai_provider'        => 'required|in:claude,openai,gemini,grok,groq,openrouter',
+            'ai_provider'        => 'required|in:litellm,claude,openai,gemini,grok,groq,openrouter',
             'claude_api_key'     => 'nullable|string',
             'openai_api_key'     => 'nullable|string',
             'gemini_api_key'     => 'nullable|string',
             'grok_api_key'       => 'nullable|string',
             'openrouter_api_key' => 'nullable|string',
+            'litellm_api_key'    => 'nullable|string',
+            'litellm_base_url'   => 'nullable|url',
+            'litellm_model'      => 'nullable|string',
             'claude_model'       => 'nullable|string',
             'openai_model'       => 'nullable|string',
             'gemini_model'       => 'nullable|string',
@@ -1238,11 +1243,15 @@ MSG;
             'GEMINI_MODEL'       => $request->filled('gemini_model') ? $request->gemini_model : null,
             'GROK_MODEL'         => $request->filled('grok_model') ? $request->grok_model : null,
             'OPENROUTER_MODEL'   => $request->filled('openrouter_model') ? $request->openrouter_model : null,
+            'LITELLM_MODEL'      => $request->filled('litellm_model') ? $request->litellm_model : null,
             'CLAUDE_API_KEY'     => $request->filled('claude_api_key') ? $request->claude_api_key : null,
             'OPENAI_API_KEY'     => $request->filled('openai_api_key') ? $request->openai_api_key : null,
             'GEMINI_API_KEY'     => $request->filled('gemini_api_key') ? $request->gemini_api_key : null,
             'GROK_API_KEY'       => $request->filled('grok_api_key') ? $request->grok_api_key : null,
             'OPENROUTER_API_KEY' => $request->filled('openrouter_api_key') ? $request->openrouter_api_key : null,
+            'LITELLM_API_KEY'    => $request->filled('litellm_api_key') ? $request->litellm_api_key : null,
+            'LITELLM_BASE_URL'   => $request->filled('litellm_base_url') ? $request->litellm_base_url : null,
+            'LITELLM_MODEL'      => $request->filled('litellm_model') ? $request->litellm_model : null,
         ];
 
         $configMap = [
@@ -1252,6 +1261,9 @@ MSG;
             'GEMINI_API_KEY'     => 'services.ai.gemini_key',
             'GROK_API_KEY'       => 'services.ai.grok_key',
             'OPENROUTER_API_KEY' => 'services.ai.openrouter_key',
+            'LITELLM_API_KEY'    => 'services.ai.litellm_key',
+            'LITELLM_BASE_URL'   => 'services.ai.litellm_base_url',
+            'LITELLM_MODEL'      => 'services.ai.litellm_model',
             'CLAUDE_MODEL'       => 'services.ai.claude_model',
             'OPENAI_MODEL'       => 'services.ai.openai_model',
             'GEMINI_MODEL'       => 'services.ai.gemini_model',
@@ -1599,6 +1611,7 @@ MD;
             'data' => [
                 'enabled'              => $config->enabled,
                 'blogs_per_day'        => $config->blogs_per_day,
+                'publish_days'         => $config->publish_days,
                 'auto_publish'         => $config->auto_publish,
                 'content_tone'         => $config->content_tone,
                 'seed_keyword'         => $config->seed_keyword,
@@ -1618,6 +1631,8 @@ MD;
         $request->validate([
             'enabled'       => 'required|boolean',
             'blogs_per_day' => 'integer|min:1|max:5',
+            'publish_days' => 'nullable|array',
+            'publish_days.*' => 'integer|min:1|max:7',
             'auto_publish'  => 'boolean',
             'content_tone'  => 'string|in:professional,casual,technical',
             'seed_keyword'  => 'nullable|string|max:255',
@@ -1625,7 +1640,7 @@ MD;
 
         $config = SeoAutopilotConfig::updateOrCreate(
             ['user_id' => auth()->id()],
-            $request->only(['enabled', 'blogs_per_day', 'auto_publish', 'content_tone', 'seed_keyword'])
+            $request->only(['enabled', 'blogs_per_day', 'auto_publish', 'content_tone', 'seed_keyword', 'publish_days'])
         );
 
         return response()->json(['data' => $config, 'message' => 'Autopilot configuration saved.']);
@@ -1767,7 +1782,7 @@ MD;
     {
         try {
             $agent = new \App\Agents\OnPageSeoFixAgent();
-            $result = $agent->execute();
+            $result = $agent->execute(true);
 
             return response()->json([
                 'status'  => $result->success ? 'success' : 'failed',
@@ -1783,6 +1798,9 @@ MD;
     public function runTechnicalAudit(Request $request)
     {
         try {
+            // A manual audit is an explicit operator action and must not be
+            // silently swallowed by the scheduled cooldown guard.
+            \App\Models\AgentRun::where('agent_key', 'technical_seo')->update(['last_run_at' => null]);
             $agent  = new \App\Agents\TechnicalSeoAgent();
             $result = $agent->execute();
 

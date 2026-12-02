@@ -11,32 +11,31 @@ const tabs = [
       { label: "PPC Advertising", href: "/services/ppc" },
       { label: "Social Media Marketing", href: "/services/social-media" },
       { label: "Content Marketing", href: "/services/content-marketing" },
-      { label: "Web Design & Dev", href: "/services/web-design" },
-      { label: "Email Marketing", href: "/services/seo#email" },
-      { label: "Conversion Optimization", href: "/services/ppc#cro" },
-      { label: "Brand Strategy", href: "/about" },
-      { label: "Video Marketing", href: "/services/social-media#video" },
-      { label: "Marketing Automation", href: "/services/seo#automation" },
-      { label: "Analytics & Reporting", href: "/services/seo#analytics" },
-      { label: "Influencer Marketing", href: "/services/social-media#influencer" },
+      { label: "Lead Generation", href: "/services/lead-generation/" },
+      { label: "Conversion Rate Optimisation", href: "/services/conversion-rate-optimization/" },
+      { label: "Web Design", href: "/services/web-design/" },
+      { label: "Web Development", href: "/services/web-development/" },
+      { label: "Email Marketing", href: "/services/email-marketing/" },
+      { label: "Website Conversion Audit", href: "/free-website-audit/" },
+      { label: "Marketing Automation", href: "/services/marketing-automation/" },
     ],
   },
   {
     label: "SEO Services",
     links: [
-      { label: "Local SEO", href: "/services/seo#local" },
-      { label: "Technical SEO", href: "/services/seo#technical" },
+      { label: "Local SEO", href: "/services/local-seo/" },
+      { label: "Technical SEO", href: "/services/technical-seo/" },
       { label: "On-Page SEO", href: "/services/seo#onpage" },
       { label: "Off-Page SEO", href: "/services/seo#offpage" },
       { label: "Link Building", href: "/services/seo#links" },
       { label: "National SEO", href: "/services/seo#national" },
-      { label: "E-commerce SEO", href: "/services/seo#ecommerce" },
+      { label: "E-commerce SEO", href: "/services/ecommerce-seo/" },
       { label: "International SEO", href: "/services/seo#international" },
       { label: "Voice Search SEO", href: "/services/seo#voice" },
       { label: "Mobile SEO", href: "/services/seo#mobile" },
       { label: "WordPress SEO", href: "/services/seo#wordpress" },
-      { label: "Shopify SEO", href: "/services/seo#shopify" },
-      { label: "GMB Optimization", href: "/services/seo#gmb" },
+      { label: "Shopify SEO", href: "/services/shopify/" },
+      { label: "Google Business Profile", href: "/services/local-seo/" },
       { label: "Schema Markup", href: "/services/seo#schema" },
       { label: "Core Web Vitals", href: "/services/seo#cwv" },
     ],
@@ -44,7 +43,7 @@ const tabs = [
   {
     label: "PPC & Ads",
     links: [
-      { label: "Google Ads", href: "/services/ppc#google" },
+      { label: "Google Ads", href: "/services/google-ads/" },
       { label: "Facebook Ads", href: "/services/ppc#facebook" },
       { label: "Instagram Ads", href: "/services/ppc#instagram" },
       { label: "LinkedIn Ads", href: "/services/ppc#linkedin" },
@@ -100,25 +99,20 @@ const tabs = [
     links: [
       { label: "Mumbai", href: "/locations/mumbai" },
       { label: "Delhi", href: "/locations/delhi" },
+      { label: "Noida", href: "/locations/noida" },
+      { label: "Gurugram", href: "/locations/gurugram" },
       { label: "Bangalore", href: "/locations/bangalore" },
       { label: "Hyderabad", href: "/locations/hyderabad" },
       { label: "Chennai", href: "/locations/chennai" },
       { label: "Pune", href: "/locations/pune" },
       { label: "Ahmedabad", href: "/locations/ahmedabad" },
       { label: "Kolkata", href: "/locations/kolkata" },
-      { label: "Dubai", href: "/locations/dubai" },
-      { label: "London", href: "/locations/london" },
-      { label: "New York", href: "/locations/new-york" },
-      { label: "Toronto", href: "/locations/toronto" },
-      { label: "Sydney", href: "/locations/sydney" },
-      { label: "Singapore", href: "/locations/singapore" },
-      { label: "Frankfurt", href: "/locations/frankfurt" },
     ],
   },
   {
     label: "Web Design",
     links: [
-      { label: "WordPress Development", href: "/services/web-design#wordpress" },
+      { label: "WordPress Development", href: "/services/wordpress-development/" },
       { label: "Shopify Development", href: "/services/web-design#shopify" },
       { label: "Custom Web Design", href: "/services/web-design#custom" },
       { label: "Landing Page Design", href: "/services/web-design#landing" },
@@ -134,7 +128,7 @@ const tabs = [
   },
 ];
 
-const HIDDEN_ON = ["/dashboard", "/login", "/forgot-password", "/reset-password"];
+const HIDDEN_ON = ["/dashboard", "/portal", "/embed", "/login", "/forgot-password", "/reset-password"];
 
 export default function QuickLinksSection() {
   const pathname = usePathname();
@@ -159,7 +153,7 @@ export default function QuickLinksSection() {
             style={{
               width: 3,
               height: 20,
-              background: "linear-gradient(180deg, #0AFF9D, #7B2FFF)",
+              background: "linear-gradient(180deg, #2563EB, #4338CA)",
               borderRadius: 2,
               flexShrink: 0,
             }}
@@ -194,10 +188,10 @@ export default function QuickLinksSection() {
                 padding: "7px 16px",
                 borderRadius: "var(--radius-sm)",
                 border: active === i
-                  ? "1px solid rgba(10,255,157,0.5)"
+                  ? "1px solid rgba(37,99,235,0.5)"
                   : "1px solid var(--color-border)",
                 background: active === i
-                  ? "rgba(10,255,157,0.08)"
+                  ? "rgba(37,99,235,0.08)"
                   : "transparent",
                 color: active === i
                   ? "var(--color-primary)"
@@ -213,7 +207,7 @@ export default function QuickLinksSection() {
               onMouseEnter={(e) => {
                 if (active !== i) {
                   (e.currentTarget as HTMLButtonElement).style.borderColor =
-                    "rgba(123,47,255,0.5)";
+                    "rgba(67,56,202,0.5)";
                   (e.currentTarget as HTMLButtonElement).style.color =
                     "var(--color-text-primary)";
                 }
@@ -237,7 +231,7 @@ export default function QuickLinksSection() {
           style={{
             height: 1,
             background:
-              "linear-gradient(90deg, rgba(10,255,157,0.3), rgba(123,47,255,0.2), transparent)",
+              "linear-gradient(90deg, rgba(37,99,235,0.3), rgba(67,56,202,0.2), transparent)",
             marginBottom: 20,
           }}
         />
@@ -269,7 +263,7 @@ export default function QuickLinksSection() {
               {i < tabs[active].links.length - 1 && (
                 <span
                   style={{
-                    color: "rgba(123,47,255,0.4)",
+                    color: "rgba(67,56,202,0.4)",
                     margin: "0 10px",
                     fontSize: "0.7rem",
                     userSelect: "none",
