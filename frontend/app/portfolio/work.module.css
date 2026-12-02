@@ -1,0 +1,46 @@
+.work { background: #f8f9fb; color: #101828; --work-action: #1747bc; --work-line: #d0d5dd; --work-copy: #475467; }
+.shell { margin-inline: auto; inline-size: min(calc(100% - 40px),1240px); }
+.intro { padding-block: clamp(120px, 14vw, 172px) clamp(40px, 6vw, 72px); }
+.work .eyebrow { color: var(--work-copy); font-size: 12px; font-weight: 650; letter-spacing: .11em; text-transform: uppercase; margin: 0; }
+.work h1 { font: 650 clamp(40px, 6vw, 72px)/1.03 var(--font-body, sans-serif); letter-spacing: -.055em; margin: 16px 0 20px; }
+.work h2 { font: 650 clamp(27px, 3.5vw, 42px)/1.12 var(--font-body, sans-serif); letter-spacing: -.035em; margin: 0; }
+.work h3 { font: 650 clamp(21px, 2.1vw, 29px)/1.15 var(--font-body, sans-serif); letter-spacing: -.026em; margin: 0; overflow-wrap: anywhere; }
+.work p { color: var(--work-copy); line-height: 1.6; }
+.intro > p:last-child { font-size: clamp(16px, 1.4vw, 18px); max-width: 61ch; }
+.tabs { display:flex; gap: 24px; border-block-end:1px solid var(--work-line); }
+.tabs > button { color: var(--work-copy); background: transparent; padding: 12px 0; border:0; border-block-end:3px solid transparent; cursor:pointer; min-block-size:44px; font:650 15px/1.35 var(--font-body,sans-serif); }
+.tabs > button[aria-selected="true"] { color:var(--work-action); border-block-end-color:var(--work-action); }
+.panel { padding-block: 36px 64px; }
+.panel[hidden] { display: none; }
+.tools, .end { display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+.tools { margin-block-end: 24px; }
+.muted { margin: 8px 0 0; font-size: 14px; }
+.filters { display:flex; flex-wrap:wrap; gap:12px; }
+.filters label { display:grid; gap:6px; font-size:13px; font-weight:650; color:#101828; min-width: min(164px, 100%); }
+.filters select { min-height:44px; border:1px solid #8b96a8; color:#101828; background:#fff; border-radius:5px; padding: 0 26px 0 10px; }
+.grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap: clamp(18px,2.5vw,28px); }
+.card { border:1px solid var(--work-line); background:#fff; display:flex; flex-direction:column; min-width:0; scroll-margin-block-start: 130px; }
+.cover, .fallback { aspect-ratio: 16/9; background:#eaecf0; min-width:0; display:grid; border-block-end:1px solid var(--work-line); }
+.cover > img { display:block; width:100%; height:100%; object-fit:cover; object-position:center top; }
+.fallback { padding:15px; place-content:center; align-content:center; gap:6px; text-align:center; color:#344054; font-size:13px; overflow-wrap:anywhere; }
+.fallback > span:last-child { font-weight:700; }
+.cardBody { min-width:0; flex:1; padding:clamp(16px,2vw,24px); display:flex; flex-direction:column; gap:10px; }
+.cardBody > p:not(.eyebrow) { margin:0; }
+.actions { margin-top:auto; display:flex; flex-wrap:wrap; gap:2px 16px; }
+.action, .primary { display:inline-flex; align-items:center; gap:7px; min-height:44px; line-height:1.3; font-size:15px; font-weight:650; }
+.action { color:var(--work-action); text-underline-offset:4px; background:transparent; border:0; padding:0; cursor:pointer; }
+.action:hover { text-decoration-thickness:2px; }
+.primary { color:#fff; background:var(--work-action); padding:10px 16px; border-radius:5px; text-decoration:none; }
+.primary:hover { color:#fff; background:#12378f; }
+.work :is(button,a,select,[tabindex]):focus-visible { outline:2px solid var(--work-action); outline-offset:4px; }
+.empty { background:#fff; border:1px solid var(--work-line); padding:24px; }
+.empty > p { margin:8px 0; }
+.caseList { margin-block:38px 0; }
+.caseRow { border-block-start:1px solid var(--work-line); padding:20px 0; }
+.caseRow h3 > .action { font-size:inherit; }
+.caseRow > p { margin:0; }
+.guide { max-width:62ch; margin-block:12px 0; }
+.end { padding: 32px 0 60px; border-block-start:1px solid var(--work-line); }
+.end p { margin:8px 0 0; }
+@media (max-width:970px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:600px) { .grid { grid-template-columns:minmax(0,1fr); } .titleBreak { display:none; } .intro { padding-block-start: 116px; } .tabs { gap:16px; } .tabs > button { font-size:14px; } .panel { padding-block-end:46px; } .filters { gap:8px; width:100%; } .filters label { min-width:0; flex:1 1 128px; } .filters select { min-width:0; width:100%; } }

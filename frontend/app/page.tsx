@@ -1,20 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import HeroSection from "@/components/sections/HeroSection";
-import TrustedBySection from "@/components/sections/TrustedBySection";
-import ServicesGrid from "@/components/sections/ServicesGrid";
-import WhyUsSection from "@/components/sections/WhyUsSection";
-import ProcessSection from "@/components/sections/ProcessSection";
-import StatsSection from "@/components/sections/StatsSection";
-import PricingTeaser from "@/components/sections/PricingTeaser";
-import PortfolioPreview from "@/components/sections/PortfolioPreview";
-import GoogleReviews from "@/components/sections/GoogleReviews";
-import TestimonialsSection from "@/components/sections/TestimonialsSection";
-import BlogPreview from "@/components/sections/BlogPreview";
-import ServiceAreasSection from "@/components/sections/ServiceAreasSection";
+import EditorialProjectLink from "@/components/sections/EditorialProjectLink";
 import FAQSection from "@/components/sections/FAQSection";
-import CtaBanner from "@/components/sections/CtaBanner";
-import NewsletterSection from "@/components/sections/NewsletterSection";
-import MidPageCta from "@/components/sections/MidPageCta";
+import { publishedHomeProjects } from "@/lib/home-redesign";
+import styles from "./StudioHome.module.css";
 
 export const metadata: Metadata = {
   title: {
@@ -41,18 +32,6 @@ export const metadata: Metadata = {
     images: ["https://techgeekstudio.com/og/home.png"],
   },
 };
-
-interface HomePreviewPost {
-  id: number;
-  slug: string;
-  title: string;
-  excerpt: string;
-  featured_image: string | null;
-  category: { name: string; slug: string } | null;
-  reading_time: number;
-  published_at: string;
-  author_name?: string;
-}
 
 const localBusinessSchema = {
   "@context": "https://schema.org",
@@ -91,73 +70,98 @@ const localBusinessSchema = {
   ],
 };
 
-async function getHomePreviewPosts(): Promise<HomePreviewPost[]> {
-  const backend =
-    process.env.NEXT_PUBLIC_BACKEND_URL ||
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    "https://techgeekstudio.com";
+const capabilities = [
+  { name: "Websites & Commerce", detail: "Marketing sites, landing pages and Shopify storefronts built around what buyers need to find and do.", links: [
+    { href: "/services/web-design/", label: "Website design" },
+    { href: "/services/shopify/", label: "Shopify development" },
+  ] },
+  { name: "SEO & Paid Media", detail: "Help the right people find you through organic search and Google Ads, then tie their visits to real enquiries.", links: [
+    { href: "/services/seo/", label: "SEO services" },
+    { href: "/services/google-ads/", label: "Google Ads" },
+  ] },
+  { name: "Automation & Follow-up", detail: "Connect enquiry forms to the team that handles follow-up. Keep a person in charge of exceptions and important decisions.", links: [
+    { href: "/services/ai-automation/", label: "Workflow automation" },
+    { href: "/services/crm/", label: "CRM integration" },
+  ] },
+] as const;
 
-  try {
-    const response = await fetch(`${backend}/api/blogs?status=published&limit=3`, {
-      next: { revalidate: 300 },
-    });
+const process = [
+  { title: "Understand", detail: "Agree on the audience, the job the site needs to do, and what a useful enquiry looks like." },
+  { title: "Design & build", detail: "Review a prototype, then develop the pages and check the experience on mobile." },
+  { title: "Launch & measure", detail: "Verify that links and enquiry delivery work. Review what visitors do after launch." },
+] as const;
 
-    if (!response.ok) return [];
-
-    const data = await response.json();
-    const list = data?.data || data?.blogs || data;
-    return Array.isArray(list) ? list.slice(0, 3) : [];
-  } catch {
-    return [];
-  }
-}
-
-export default async function HomePage() {
-  const previewPosts = await getHomePreviewPosts();
-
+export default function HomePage() {
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
-      />
-      {/* Reading-progress rail: CSS scroll timeline, no listener. */}
-      <div className="tgs-progress" aria-hidden="true" />
-
+    <div className={styles.home}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
       <HeroSection />
-      <TrustedBySection />
-      <ServicesGrid />
-      {/* Proof, then price. A buyer asks "can you do this?" before "what does it
-          cost?", and the work is the strongest thing we have. One mid-page CTA,
-          not three: the page already ends with CtaBanner. */}
-      <div className="motion-rise">
-        <PortfolioPreview />
+      <section className={styles.section} aria-labelledby="selected-work">
+        <div className={styles.container}>
+          <header className={styles.sectionHeader}>
+            <div><p className={styles.kicker}>02 / Selected work</p><h2 id="selected-work">Selected websites</h2></div>
+            <Link className={styles.textLink} href="/portfolio/">View all work <span aria-hidden="true">↗</span></Link>
+          </header>
+          <div className={styles.work}>
+            {publishedHomeProjects.map((project) => (
+              <article key={project.slug} className={styles.workCard}>
+                <EditorialProjectLink project={project} className={styles.cardLink}>
+                  <div className={styles.projectImage}><Image src={project.image} alt={project.imageAlt}
+                    width={640} height={400} sizes="(max-width: 640px) 90vw, 32vw" unoptimized /></div>
+                  <p className={styles.kicker}>{project.sector} / {project.role}</p>
+                  <h3>{project.name}</h3>
+                  <p>{project.scope}</p>
+                </EditorialProjectLink>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className={styles.section} aria-labelledby="capabilities">
+        <div className={styles.container}>
+          <p className={styles.kicker}>03 / Capabilities</p>
+          <h2 id="capabilities">How we can help</h2>
+          <div className={styles.capabilities}>
+            {capabilities.map((group) => (
+              <article key={group.name}>
+                <h3>{group.name}</h3>
+                <p>{group.detail}</p>
+                <ul>{group.links.map((link) => <li key={link.href}><Link className={styles.textLink} href={link.href}>{link.label} <span aria-hidden="true">↗</span></Link></li>)}</ul>
+              </article>
+            ))}
+          </div>
+          <Link href="/services/" className={styles.textLink}>Explore all services <span aria-hidden="true">↗</span></Link>
+        </div>
+      </section>
+      <section className={styles.section} aria-labelledby="process">
+        <div className={styles.container}>
+          <div className={styles.process}>
+            <div>
+              <p className={styles.kicker}>04 / Process &amp; people</p>
+              <h2 id="process">From brief to launch</h2>
+              <p>TechGeekStudio is a Delhi-based studio led by founder Amit Ray. When we use AI in a project, the team reviews the work before it goes to a customer.</p>
+              <Link href="/about/" className={styles.textLink}>Meet the studio <span aria-hidden="true">↗</span></Link>
+            </div>
+            <ol>{process.map((step) => <li key={step.title}><h3>{step.title}</h3><p>{step.detail}</p></li>)}</ol>
+          </div>
+        </div>
+      </section>
+      <section className={styles.enquiry} aria-labelledby="start-project">
+        <div className={styles.container}>
+          <p className={styles.kicker}>05 / Enquiry</p>
+          <h2 id="start-project">Tell us what you’re working on.</h2>
+          <p>Start with what you need and what you want to improve. The team will review your message and get back to you about the next step.</p>
+          <div className={styles.finalActions}>
+            <Link href="/contact/#enquiry" className={styles.primary}>Discuss your project</Link>
+            <Link href="/pricing/" className={styles.textLink}>Review pricing</Link>
+            <Link href="/free-website-audit/" className={styles.textLink}>Run the instant audit</Link>
+          </div>
+        </div>
+      </section>
+      <div className={styles.afterword} aria-label="More from TechGeekStudio">
+        <div className={styles.container}><Link href="/blog/" className={styles.textLink}>Insights</Link><Link href="/resources/" className={styles.textLink}>Resources &amp; tools</Link><Link href="/locations/" className={styles.textLink}>Where we work</Link></div>
       </div>
-      <div className="aurora motion-rise">
-        <PricingTeaser />
-      </div>
-      <WhyUsSection />
-      <div className="motion-rise">
-        <StatsSection />
-      </div>
-      <div className="motion-rise">
-        <ProcessSection />
-      </div>
-      <MidPageCta
-        heading="See what your site is missing"
-        sub="Run the free audit on your own website. It checks the basics in about a minute, on screen, with no signup."
-        primaryLabel="Audit my website"
-        primaryHref="/free-website-audit/"
-        waText="Hi, I want a free audit of my website."
-      />
-      {/* Real Google reviews — renders nothing until the GBP has reviews */}
-      <GoogleReviews />
-      <TestimonialsSection />
-      <BlogPreview initialPosts={previewPosts} />
-      <ServiceAreasSection />
       <FAQSection pageSlug="home" />
-      <NewsletterSection />
-      <CtaBanner />
-    </>
+    </div>
   );
 }

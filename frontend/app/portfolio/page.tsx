@@ -1,4 +1,4 @@
-import { contentText } from "@/lib/content-text";
+import { normalizeWorkCases } from "./work-cases";
 import type { Metadata } from "next";
 import PortfolioClient from "./PortfolioClient";
 import FAQSection from "@/components/sections/FAQSection";
@@ -8,11 +8,11 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://techgeekstudio.com
 const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || SITE_URL;
 
 export const metadata: Metadata = {
-  title: "Portfolio & Results | Client Growth Stories",
-  description: "Browse TechGeekStudio's portfolio: live client websites you can open, plus SEO, PPC, social media and web design project stories.",
+  title: "Portfolio | Selected Website Projects",
+  description: "Explore selected websites from TechGeekStudio’s portfolio, with live links and separately labelled methodology examples.",
   alternates: { canonical: "https://techgeekstudio.com/portfolio" },
   openGraph: {
-    title: "Portfolio & Case Studies | TechGeekStudio Results",
+    title: "Portfolio & Website Projects | TechGeekStudio",
     description: "Selected website, SEO, PPC, and growth work you can inspect without inflated proof claims.",
     url: "https://techgeekstudio.com/portfolio",
     images: [{ url: "https://techgeekstudio.com/og/portfolio.png", width: 1200, height: 630, alt: "TechGeekStudio Case Studies" }],
@@ -25,30 +25,6 @@ export const metadata: Metadata = {
   },
 };
 
-/* Map the raw API item onto the card shape at build time so real case studies
-   land in the crawlable static HTML (and internally link the 8 detail pages). */
-const SERVICE_TYPE_MAP: Record<string, string> = {
-  seo: "SEO", ppc: "PPC", "social-media": "Social Media", "web-design": "Web Design",
-  "content-marketing": "Content Marketing", "graphic-design": "Web Design", shopify: "Shopify",
-  "app-development": "App Development", crm: "AI & Automation", "cms-development": "Web Design",
-  "ui-ux": "Web Design", "ai-agents": "AI & Automation", "ai-automation": "AI & Automation", "ai-marketing": "SEO",
-};
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function normalizeItem(raw: any) {
-  const serviceType = raw.service_type || raw.category || "";
-  return {
-    id: raw.id,
-    is_illustrative: raw.is_illustrative === true,
-    slug: raw.slug,
-    title: contentText(raw.title),
-    short_description: contentText(raw.short_description || raw.challenge).slice(0, 130),
-    category: SERVICE_TYPE_MAP[serviceType] || raw.category || "SEO",
-    featured_image: raw.featured_image || raw.thumbnail || raw.hero_image || null,
-    results_summary: contentText(raw.results_summary) || null,
-    tags: raw.tags || [],
-  };
-}
-
 async function getInitialCases() {
   try {
     // Must be build-resolvable for the static export (no-store stays empty at
@@ -58,12 +34,12 @@ async function getInitialCases() {
     const res = await fetch(`${BACKEND}/api/portfolio?per_page=50`, {
       next: { revalidate: 3600 },
     });
-    if (!res.ok) return null;
+    if (!res.ok) return [];
     const data = await res.json();
     const list = data?.data || data;
-    return Array.isArray(list) && list.length ? list.map(normalizeItem) : null;
+    return normalizeWorkCases(list);
   } catch {
-    return null;
+    return [];
   }
 }
 

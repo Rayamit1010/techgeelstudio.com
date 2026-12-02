@@ -29,16 +29,16 @@ const services = [
 
 const quickLinks = [
   { href: "/about", label: "About Us" },
-  { href: "/portfolio", label: "Our Portfolio" },
-  { href: "/blog", label: "Blog & Insights" },
+  { href: "/portfolio", label: "Work" },
+  { href: "/blog", label: "Insights" },
   { href: "/guides", label: "Guides 📚" },
   { href: "/research", label: "Research 📊" },
   { href: "/uk", label: "For UK Businesses 🇬🇧" },
   { href: "/australia", label: "For Australian Businesses 🇦🇺" },
   { href: "/uae", label: "For UAE Businesses 🇦🇪" },
   { href: "/pricing", label: "Pricing" },
-  { href: "/free-audit", label: "Free Website Audit 🎯" },
-  { href: "/free-website-audit", label: "Instant Audit Tool ⚡" },
+  { href: "/free-audit", label: "Request an audit" },
+  { href: "/free-website-audit", label: "Run the instant audit" },
   { href: "/free-seo-checklist", label: "Free SEO Checklist 📋" },
   { href: "/free-ppc-budget-template", label: "Free PPC Calculator 🧮" },
   { href: "/free-google-ads-audit", label: "Free Google Ads Audit 📋" },
@@ -51,7 +51,7 @@ const quickLinks = [
   { href: "/careers", label: "Careers" },
   { href: "/partners", label: "Partner Program" },
   { href: "/portal/login", label: "Client Login 🔐" },
-  { href: "/contact", label: "Contact Us" },
+  { href: "/contact/#enquiry", label: "Discuss your project" },
 ];
 
 const social = [
@@ -109,7 +109,7 @@ export default function Footer() {
               <BrandLogo className="footer__logo-image" />
             </Link>
             <p className="footer__desc">
-              AI-assisted SEO, PPC, content, and conversion support for Indian brands that need cleaner pipeline and sharper reporting.
+              A Delhi-based studio for websites, SEO, Google Ads and workflow automation.
             </p>
             <div className="footer__social">
               {social.map((s) => (

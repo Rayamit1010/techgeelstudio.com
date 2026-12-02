@@ -3,7 +3,7 @@ import { contentText } from "@/lib/content-text";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import CtaBanner from "@/components/sections/CtaBanner";
+import { projectContactHref } from "@/lib/work-proof";
 
 /* Shape of /api/portfolio/{slug} → { item: {...} } */
 export interface PortfolioItem {
@@ -123,15 +123,16 @@ export default function PortfolioDetailClient({ slug, initialItem = null }: Prop
 
   const svc = SERVICE_TYPE_MAP[item.service_type || ""] || { name: item.service_type || "Digital Marketing", color: "#2563EB" };
   const color = svc.color;
-  const metrics = parseMetrics(item.results_metrics);
-  const testimonial = parseTestimonial(item.testimonial);
+  const canPresentAsClient = item.is_illustrative === false;
+  const metrics = canPresentAsClient ? parseMetrics(item.results_metrics) : [];
+  const testimonial = canPresentAsClient ? parseTestimonial(item.testimonial) : null;
   const image = item.hero_image || item.thumbnail;
 
   const sections: { heading: string; body: string | null }[] = [
     { heading: "The Challenge", body: item.challenge },
     { heading: "Our Strategy", body: item.strategy },
     { heading: "Execution", body: item.execution },
-    { heading: "The Results", body: item.results_detail },
+    { heading: "The Results", body: canPresentAsClient ? item.results_detail : null },
   ];
 
   return (
@@ -149,9 +150,15 @@ export default function PortfolioDetailClient({ slug, initialItem = null }: Prop
           </div>
           <h1 style={{ fontSize: "clamp(1.75rem,3.5vw,2.75rem)", fontWeight: 800, lineHeight: 1.2 }}>{item.title}</h1>
 
+          {!canPresentAsClient && (
+            <aside className="pf-illustrative" role="note">
+              <strong>Methodology example.</strong> This page describes a sample approach and is not presented as proof of client results.
+            </aside>
+          )}
+
           {/* Client / industry / duration meta */}
           <div className="pf-detail-meta">
-            {item.client_name && <div><span className="pf-detail-meta__label">Client</span><span>{item.client_name}</span></div>}
+            {canPresentAsClient && item.client_name && <div><span className="pf-detail-meta__label">Client</span><span>{item.client_name}</span></div>}
             {item.industry && <div><span className="pf-detail-meta__label">Industry</span><span>{item.industry}</span></div>}
             {item.duration && <div><span className="pf-detail-meta__label">Timeline</span><span>{item.duration}</span></div>}
           </div>
@@ -187,22 +194,12 @@ export default function PortfolioDetailClient({ slug, initialItem = null }: Prop
             ))}
           </div>
 
-          {item.is_illustrative && (
-            <aside className="pf-illustrative" role="note">
-              <strong>Illustrative example.</strong> This case study shows the approach we take
-              and the kind of outcome it is designed to produce. It is not a record of a specific
-              client engagement, and the company name, quote and figures are not real.{" "}
-              <Link href="/portfolio">See the real client sites we have built</Link>.
-            </aside>
-          )}
-
           {testimonial && (
             <blockquote className="pf-detail-quote" style={{ borderColor: `${color}40` }}>
               <p>&ldquo;{testimonial.text}&rdquo;</p>
               {testimonial.author && (
                 <footer>
                   — {testimonial.author}
-                  {item.is_illustrative && <span className="pf-quote-tag">illustrative, not a real quote</span>}
                 </footer>
               )}
             </blockquote>
@@ -210,7 +207,12 @@ export default function PortfolioDetailClient({ slug, initialItem = null }: Prop
         </div>
       </section>
 
-      <CtaBanner />
+      <section className="section-padding">
+        <div className="container" style={{ maxWidth: 900 }}>
+          <h2 style={{ marginBottom: "1rem" }}>Planning similar work?</h2>
+          <Link href={projectContactHref(slug)} className="btn btn-primary">Discuss your project →</Link>
+        </div>
+      </section>
 
       <style>{`
         /* Illustrative-case notice. Deliberately prominent: a disclaimer a

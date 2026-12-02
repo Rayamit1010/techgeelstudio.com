@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PortfolioDetailClient, { type PortfolioItem } from "./PortfolioDetailClient";
 import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
+import { illustrativeCases } from "../work-cases";
 
 const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:8000";
 
@@ -8,16 +9,34 @@ const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:8000";
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
+  const slugs = new Set(illustrativeCases.map(({ slug }) => slug));
   try {
     const res = await fetch(`${BACKEND}/api/portfolio?per_page=200`);
-    if (!res.ok) return [{ slug: "_placeholder" }];
-    const data = await res.json();
-    const items = data?.data || data?.items || [];
-    if (!items.length) return [{ slug: "_placeholder" }];
-    return items.map((p: { slug: string }) => ({ slug: p.slug }));
+    if (res.ok) {
+      const data = await res.json();
+      const items = data?.data || data?.items || [];
+      if (Array.isArray(items)) {
+        for (const item of items) {
+          if (typeof item?.slug === "string" && /^[a-zA-Z0-9][a-zA-Z0-9-]{0,119}$/.test(item.slug)) slugs.add(item.slug);
+        }
+      }
+    }
   } catch {
-    return [{ slug: "_placeholder" }];
+    // Permanently keep the known illustrative URLs even if the API is down.
   }
+  return Array.from(slugs, (slug) => ({ slug }));
+}
+
+function illustrativeFallback(slug: string): PortfolioItem | null {
+  const example = illustrativeCases.find((item) => item.slug === slug);
+  if (!example) return null;
+  return {
+    id: example.id, slug, title: example.title, client_name: null, industry: null,
+    service_type: example.category, duration: null, results_metrics: null, thumbnail: null,
+    hero_image: null, challenge: example.short_description, strategy: null, execution: null,
+    results_detail: null, testimonial: null, is_illustrative: true, tags: null,
+    created_at: "", seo_description: `Illustrative methodology example: ${example.short_description}`,
+  };
 }
 
 // Must be build-resolvable for the static export (no-store stays empty at
@@ -28,11 +47,11 @@ async function fetchItem(slug: string): Promise<PortfolioItem | null> {
     const res = await fetch(`${BACKEND}/api/portfolio/${slug}`, {
       next: { revalidate: 3600 },
     });
-    if (!res.ok) return null;
+    if (!res.ok) return illustrativeFallback(slug);
     const data = await res.json();
-    return data?.item || data?.data || null;
+    return data?.item || data?.data || illustrativeFallback(slug);
   } catch {
-    return null;
+    return illustrativeFallback(slug);
   }
 }
 
@@ -41,10 +60,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const item = await fetchItem(slug);
   // Root layout template appends "| TechGeekStudio" — don't double-brand here.
   const title = item?.seo_title || item?.title || "Case Study";
-  const description =
-    item?.seo_description ||
+  const description = item?.is_illustrative
+    ? `Illustrative methodology example, not a client engagement: ${item.challenge?.slice(0, 100) || title}`
+    : item?.seo_description ||
     item?.challenge?.slice(0, 155) ||
-    "Detailed case study showing real results delivered by TechGeekStudio.";
+    "Explore a TechGeekStudio project or an illustrative methodology example.";
   const image = item?.hero_image || item?.thumbnail || "https://techgeekstudio.com/og/portfolio.png";
   return {
     title,
@@ -70,7 +90,7 @@ export default async function PortfolioDetailPage({ params }: { params: Promise<
   const { slug } = await params;
   const item = await fetchItem(slug);
 
-  const articleSchema = item
+  const articleSchema = item && item.is_illustrative === false
     ? {
         "@context": "https://schema.org",
         "@type": "Article",
@@ -92,7 +112,7 @@ export default async function PortfolioDetailPage({ params }: { params: Promise<
   return (
     <>
       {articleSchema && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema).replace(/</g, "\\u003c") }} />
       )}
       <BreadcrumbSchema items={[
         { name: "Home", url: "https://techgeekstudio.com" },

@@ -15,7 +15,11 @@ declare global {
 
 function track(eventName: string, params?: Record<string, string | number | boolean>) {
   if (typeof window !== "undefined" && typeof window.gtag === "function") {
-    window.gtag("event", eventName, params ?? {});
+    window.gtag("event", eventName, {
+      ...params,
+      page_location: window.location.origin + window.location.pathname,
+      page_referrer: "",
+    });
   }
 }
 
@@ -193,4 +197,13 @@ export function initScrollDepthTracking() {
 
   window.addEventListener("scroll", handler, { passive: true });
   return () => window.removeEventListener("scroll", handler);
+}
+
+/** Stable, public identifiers only. Do not pass URLs, input values or free text. */
+export function trackWorkProjectOpen(project: "opulent-echoes" | "monk-mei" | "lets-blujam", placement: "homepage" | "work"): void {
+  track("work_project_open", { project, placement });
+}
+
+export function trackPublicAuditStart(): void {
+  track("audit_start", { surface: "instant_website_audit" });
 }

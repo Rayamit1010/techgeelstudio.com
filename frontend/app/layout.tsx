@@ -5,14 +5,8 @@ import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import QuickLinksSection from "@/components/sections/QuickLinksSection";
-import SmoothScroll from "@/components/common/SmoothScroll";
 import ChatWidget from "@/components/chatbot/ChatWidget";
-import ExitIntentPopup from "@/components/common/ExitIntentPopup";
-import StickyCtaBar from "@/components/common/StickyCtaBar";
-import ProgressBar from "@/components/common/ProgressBar";
-import MobileBottomNav from "@/components/common/MobileBottomNav";
 import { AuthProvider } from "@/contexts/AuthContext";
-import WhatsAppButton from "@/components/common/WhatsAppButton";
 import ScrollTracker from "@/components/common/ScrollTracker";
 import PageViewBeacon from "@/components/common/PageViewBeacon";
 import ConversionTracking from "@/components/common/ConversionTracking";
@@ -206,7 +200,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={fontClasses}>
       <head>
-        <meta name="theme-color" content="#F8F9FA" />
+        <meta name="theme-color" content="#F8F9FB" />
         {/* ── JSON-LD Structured Data ── */}
         <script
           type="application/ld+json"
@@ -217,21 +211,14 @@ export default function RootLayout({
         {/* Skip navigation for keyboard/screen-reader users */}
         <a href="#main-content" className="skip-nav">Skip to main content</a>
         <AuthProvider>
-          <SmoothScroll>
-            <ProgressBar />
-            <StickyCtaBar />
             <Navbar />
             <main id="main-content">{children}</main>
             <QuickLinksSection />
             <Footer />
             <ChatWidget />
-            <ExitIntentPopup />
-            <MobileBottomNav />
-            <WhatsAppButton />
             <ScrollTracker />
             <PageViewBeacon />
             <ConversionTracking />
-          </SmoothScroll>
         </AuthProvider>
         {/* ── Google Analytics 4 — loaded after interactive for performance ── */}
         {/*
@@ -256,7 +243,7 @@ export default function RootLayout({
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
-          gtag('config', '${GA_ID}', { page_path: window.location.pathname });
+          gtag('config', '${GA_ID}', { page_path: window.location.pathname, page_location: window.location.origin + window.location.pathname });
         `}</Script>
         {/* Marketing / conversion pixels — each env-gated, renders nothing until configured */}
         <MarketingTags />

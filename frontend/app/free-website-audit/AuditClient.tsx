@@ -4,7 +4,7 @@ import studyData from "@/lib/research/website-seo-basics-2026.json";
 import { getAttribution } from "@/lib/attribution";
 import TurnstileWidget from "@/components/common/TurnstileWidget";
 import { useExperiment } from "@/components/common/Experiment";
-import { trackExperimentClick } from "@/lib/analytics";
+import { trackExperimentClick, trackPublicAuditStart } from "@/lib/analytics";
 
 interface Check { category: string; label: string; status: "pass" | "warn" | "fail"; detail: string }
 interface Report {
@@ -48,6 +48,7 @@ export default function AuditClient() {
 
   const doAudit = async (target: string) => {
     if (!target.trim()) return;
+    trackPublicAuditStart();
     setPhase("loading"); setError(""); setReport(null); setUnlocked(false);
     try {
       const res = await fetch(`${BACKEND}/api/audit`, {
@@ -71,8 +72,7 @@ export default function AuditClient() {
 
   const runAudit = (e: React.FormEvent) => { e.preventDefault(); void doAudit(url); };
 
-  // The homepage hero captures the URL and sends the visitor here with ?url=,
-  // so the audit starts on arrival instead of asking them to type it twice.
+  // Existing links with ?url= still start the audit once the page loads.
   useEffect(() => {
     const handed = new URLSearchParams(window.location.search).get("url");
     if (!handed) return;

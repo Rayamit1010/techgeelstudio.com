@@ -1,303 +1,284 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
-import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
+
+import Link from "next/link";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { trackLeadFormSubmit } from "@/lib/analytics";
+import { getAttribution } from "@/lib/attribution";
+import { BookCallLink } from "@/lib/booking";
 import TurnstileWidget from "@/components/common/TurnstileWidget";
 import LeadDetailsStep from "@/components/common/LeadDetailsStep";
-import { getAttribution } from "@/lib/attribution";
-import { LEAD_GOALS, leadServiceFromParam } from "@/lib/cta";
-import { BookCallLink } from "@/lib/booking";
+import {
+  cleanFields, emptyContext, emptyFields, enquiryAnalytics, enquiryMessage, enquiryReceipt, getContext,
+  MAX_BRIEF, validateFields, type Context, type EnquiryEvent, type Errors, type Failure, type Field,
+} from "./enquiry";
+import styles from "./contact.module.css";
 
-interface FormData {
-  name: string;
-  email: string;
-  website: string;
-  goal: string;
-  service_interest: string;
+const whatsapp = "https://wa.me/919354223369";
+const email = "hello@techgeekstudio.com";
+const hasTurnstile = Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY);
+const fieldLabels: Record<Field, string> = {
+  name: "Name", email: "Email address", website: "Website", brief: "Project brief",
+};
+const id = (key: Field) => `contact-${key}`;
+
+function recordEnquiry(event: EnquiryEvent, context: Context, failure?: Failure) {
+  try {
+    window.gtag?.("event", event, enquiryAnalytics(context, failure));
+  } catch {
+    // Analytics failures must not prevent or invalidate a submitted enquiry.
+  }
+}
+
+function FieldControl({ field, error, required = false, children }: {
+  field: Field; error?: string; required?: boolean; children: ReactNode;
+}) {
+  return (
+    <div className={styles.field}>
+      <label htmlFor={id(field)}>
+        {fieldLabels[field]} <span className={styles.optional}>{required ? "(required)" : "(optional)"}</span>
+      </label>
+      {children}
+      {error && <p className={styles.fieldError} id={`${id(field)}-error`}>{error}</p>}
+    </div>
+  );
 }
 
 export default function ContactClient() {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const [form, setForm] = useState<FormData>({ name: "", email: "", website: "", goal: "", service_interest: "" });
-  const [selectedPlan, setSelectedPlan] = useState("");
-  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [fields, setFields] = useState(emptyFields);
+  const [context, setContext] = useState(emptyContext);
+  const [errors, setErrors] = useState<Errors>({});
   const [error, setError] = useState("");
-  const [turnstileToken, setTurnstileToken] = useState("");
-  const [savedLead, setSavedLead] = useState<{ id: number; token: string } | null>(null);
-  const [detailsDone, setDetailsDone] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [receipt, setReceipt] = useState<{ id: number; token: string } | null>(null);
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  const [detailsFinished, setDetailsFinished] = useState(false);
+  const [errorFocus, setErrorFocus] = useState(0);
+  const [token, setToken] = useState("");
+  const [challengeKey, setChallengeKey] = useState(0);
+  const sentRef = useRef(false);
+  const busy = useRef(false);
+  const viewed = useRef(false);
+  const started = useRef(false);
+  const successRef = useRef<HTMLHeadingElement>(null);
+  const errorRef = useRef<HTMLDivElement>(null);
 
-  useGSAPWithRef(() => {
-    gsap.from(".contact-form-col", {
-      opacity: 0,
-      x: -40,
-      duration: 0.6,
-      ease: "power3.out",
-      scrollTrigger: {
-        trigger: sectionRef.current!,
-        start: "top 80%",
-        toggleActions: "play none none none",
-      },
-    });
-    gsap.from(".contact-info", {
-      opacity: 0,
-      x: 40,
-      duration: 0.6,
-      delay: 0.15,
-      ease: "power3.out",
-      scrollTrigger: {
-        trigger: sectionRef.current!,
-        start: "top 80%",
-        toggleActions: "play none none none",
-      },
-    });
-  }, sectionRef, []);
-
-  // Service CTAs link here as /contact/?service=SEO; pre-select it. Read in an
-  // effect, not during render, so the static HTML and first paint match.
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const preset = leadServiceFromParam(params.get("service"));
-    const plan = params.get("plan");
-    if (preset) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setForm((f) => ({ ...f, service_interest: f.service_interest || preset }));
+    const origin = getContext(window.location.search);
+    // Static markup remains identical during hydration. Only known route values
+    // are applied once the client has the URL.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setContext(origin);
+    if (!viewed.current) {
+      viewed.current = true;
+      recordEnquiry("project_enquiry_view", origin);
     }
-    if (plan) setSelectedPlan(plan);
   }, []);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
-  };
+  useEffect(() => {
+    if (receipt) successRef.current?.focus();
+  }, [receipt]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setStatus("sending");
+  useEffect(() => {
+    if (errorFocus) errorRef.current?.focus();
+  }, [errorFocus]);
+
+  function start() {
+    if (started.current) return;
+    started.current = true;
+    recordEnquiry("project_enquiry_start", getContext(window.location.search));
+  }
+
+  function update(field: Field, value: string) {
+    start();
+    setFields((old) => ({ ...old, [field]: value }));
+    if (errors[field]) setErrors((old) => Object.fromEntries(Object.entries(old).filter(([key]) => key !== field)));
+    if (error) setError("");
+  }
+
+  const invalid = (field: Field) => ({
+    "aria-invalid": errors[field] ? (true as const) : undefined,
+    "aria-describedby": [field === "website" ? "contact-website-help" : "", errors[field] ? `${id(field)}-error` : ""]
+      .filter(Boolean).join(" ") || undefined,
+  });
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (busy.current || sentRef.current) return;
+    start();
+    const values = cleanFields(fields);
+    const validation = validateFields(values);
+    setErrors(validation);
     setError("");
-    try {
-      const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "";
-      const res = await fetch(`${BACKEND}/api/leads`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ source_type: "contact_form", turnstile_token: turnstileToken, name: form.name, email: form.email, service_interest: form.service_interest || "Not sure yet", message: [`Website: ${form.website}`, `Primary goal: ${form.goal}`, selectedPlan ? `Plan of interest: ${selectedPlan}` : ""].filter(Boolean).join("\n"), ...getAttribution() }),
-      });
-      if (!res.ok) {
-        const body = await res.json().catch(() => null);
-        const fieldError = body?.errors ? Object.values(body.errors as Record<string, string[]>)[0]?.[0] : null;
-        throw new Error(fieldError || body?.message || "Failed to submit");
-      }
-      const saved = await res.json().catch(() => null);
-      if (saved?.lead_id && saved?.details_token) {
-        setSavedLead({ id: saved.lead_id, token: saved.details_token });
-      }
-      setStatus("success");
-      // Track conversion in GA4
-      trackLeadFormSubmit("contact_page", form.service_interest);
-    } catch (err) {
-      setStatus("error");
-      const reason = err instanceof Error && err.message !== "Failed to submit" ? err.message : "";
-      setError(reason || "Something went wrong. Please try again, WhatsApp us, or email hello@techgeekstudio.com.");
+    const origin = getContext(window.location.search);
+
+    const fail = (reason: Failure, message: string) => {
+      setError(message);
+      setErrorFocus((old) => old + 1);
+      recordEnquiry("project_enquiry_error", origin, reason);
+    };
+
+    if (Object.keys(validation).length) {
+      setErrorFocus((old) => old + 1);
+      recordEnquiry("project_enquiry_error", origin, "validation");
+      return;
     }
-  };
+    if (hasTurnstile && !token) {
+      fail("verification", "Complete the security check and try again.");
+      return;
+    }
 
-  const contactInfo = [
-    { icon: "📧", label: "Email", value: "hello@techgeekstudio.com", href: "mailto:hello@techgeekstudio.com", onClick: undefined },
-    { icon: "📱", label: "Phone / WhatsApp", value: "+91 93542 23369", href: "tel:+919354223369", onClick: undefined },
-    { icon: "📍", label: "Location", value: "Delhi, India (Remote-first)", href: "#", onClick: undefined },
-    { icon: "🕐", label: "Response Time", value: "Within 1 business day", href: "#", onClick: undefined },
-  ];
+    // State updates are asynchronous; the ref prevents double requests even
+    // when Enter or a repeat tap occurs before the button becomes disabled.
+    busy.current = true;
+    setSending(true);
+    const request = new AbortController();
+    const timeout = window.setTimeout(() => request.abort(), 20000);
+    try {
+      // Private storage can be blocked in some browsers. Continue without
+      // optional attribution rather than losing the actual enquiry.
+      let attribution: ReturnType<typeof getAttribution> = {};
+      try { attribution = getAttribution(); } catch { /* optional */ }
 
-  return (
-    <>
-      <section className="section-padding contact-hero" style={{ background: "var(--color-bg-dark)" }}>
-        <div className="container">
-          <div>
-            <span className="section-label">Get in Touch</span>
-            <h1>Let&apos;s Grow Your <span className="gradient-text-mint">Business</span></h1>
-            <p className="contact-lead">
-              Fill the form for a free 30-minute strategy session — or WhatsApp us directly if you prefer a chat.
-            </p>
-            {/* Instant booking strip */}
-            <div style={{ display:"flex", gap:"12px", flexWrap:"wrap", marginTop:"24px" }}>
-              <a
-                href="https://wa.me/919354223369?text=Hi%20Amit%2C%20I%20want%20to%20book%20a%20free%20strategy%20call%20for%20my%20business."
-                target="_blank" rel="noopener noreferrer"
-                style={{ display:"inline-flex", alignItems:"center", gap:"8px", background:"#25D366", color:"#fff", padding:"12px 20px", borderRadius:"8px", textDecoration:"none", fontWeight:600, fontSize:"0.95rem" }}
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                WhatsApp — Instant Reply
-              </a>
-              <a
-                href="tel:+919354223369"
-                style={{ display:"inline-flex", alignItems:"center", gap:"8px", border:"1.5px solid #2563EB", color:"#2563EB", padding:"12px 20px", borderRadius:"8px", textDecoration:"none", fontWeight:600, fontSize:"0.95rem" }}
-              >
-                📞 +91 93542 23369
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section-padding" ref={sectionRef} style={{ background: "var(--color-bg)" }}>
-        <div className="container">
-          <div className="contact-grid">
-            {/* Form */}
-            <div className="contact-form-col">
-              {status === "success" && savedLead && !detailsDone ? (
-                <div className="contact-form">
-                  <LeadDetailsStep leadId={savedLead.id} token={savedLead.token} idPrefix="contact-details" onDone={() => setDetailsDone(true)} />
-                </div>
-              ) : status === "success" ? (
-                <div className="contact-success">
-                  <div className="success-icon">✅</div>
-                  <h3>Got it! We&apos;ll reply within 1 business day.</h3>
-                  <p>Check your WhatsApp and email — we&apos;ll confirm your free 30-min strategy session shortly.</p>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="contact-form">
-                  <h2>Get Your Free Strategy Call</h2>
-                  {selectedPlan && <p className="form-note" style={{ textAlign: "left", color: "#2563EB" }}>Planning for the <strong>{selectedPlan}</strong> plan. We&apos;ll confirm fit on the call.</p>}
-                  <div className="form-row">
-                    <div className="form-group">
-                      <label htmlFor="contact-name">Your Name *</label>
-                      <input id="contact-name" autoComplete="name" name="name" value={form.name} onChange={handleChange} required placeholder="Rahul Sharma" />
-                    </div>
-                    <div className="form-group">
-                      <label htmlFor="contact-email">Email Address *</label>
-                      <input id="contact-email" autoComplete="email" name="email" type="email" value={form.email} onChange={handleChange} required placeholder="rahul@mybusiness.com" />
-                    </div>
-                  </div>
-                  <div className="form-group">
-                    <label htmlFor="contact-website">Website URL</label>
-                    <input id="contact-website" type="url" autoComplete="url" name="website" value={form.website} onChange={handleChange} placeholder="https://yourwebsite.com" />
-                  </div>
-                  <div className="form-group">
-                    <label htmlFor="contact-goal">What should improve first?</label>
-                    <select id="contact-goal" name="goal" value={form.goal} onChange={handleChange} required>
-                      <option value="">Choose one goal</option>
-                      {LEAD_GOALS.map((goal) => <option key={goal}>{goal}</option>)}
-                    </select>
-                  </div>
-                  <TurnstileWidget onToken={setTurnstileToken} />
-                  {error && <div className="form-error">{error}</div>}
-                  <button type="submit" className="btn btn-primary" disabled={status === "sending"} style={{ width: "100%" }}>
-                    {status === "sending" ? "Sending..." : "Request My Free Strategy Call →"}
-                  </button>
-                  <BookCallLink className="btn btn-ghost" >Or book a 20-minute call directly</BookCallLink>
-                  <p className="form-note">🔒 Your information is secure. We never share or sell your data.</p>
-                </form>
-              )}
-            </div>
-
-            {/* Info sidebar */}
-            <div className="contact-info">
-              <div className="info-card card">
-                <h3>What Happens Next?</h3>
-                <div className="steps">
-                  {["We review your submission within 1 business day", "A senior strategist contacts you to schedule a call", "Free 30-min strategy session — we audit your presence", "You get a custom 90-day growth roadmap"].map((step, i) => (
-                    <div key={i} className="step">
-                      <div className="step-num">{i + 1}</div>
-                      <div className="step-text">{step}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="info-card card" style={{ marginTop: "1.5rem" }}>
-                <h4>Contact Details</h4>
-                {contactInfo.map((c) => (
-                  <a key={c.label} href={c.href} className="contact-detail">
-                    <span className="detail-icon">{c.icon}</span>
-                    <div>
-                      <div className="detail-label">{c.label}</div>
-                      <div className="detail-value">{c.value}</div>
-                    </div>
-                  </a>
-                ))}
-              </div>
-
-              <div className="info-card trust-badge card" style={{ marginTop: "1.5rem", textAlign: "center" }}>
-                <div className="trust-big">90</div>
-                <div className="trust-text">day roadmap built around search, ads, conversion, and follow-up priorities</div>
-              </div>
-
-              <div className="info-card card" style={{ marginTop: "1.5rem" }}>
-                <h4>⚡ Quick Connect</h4>
-                <div className="quick-connect-links">
-                  <a href="https://wa.me/919354223369?text=Hi%20TechGeekStudio%2C%20I%20want%20to%20discuss%20my%20project." target="_blank" rel="noopener noreferrer" className="quick-link quick-link--whatsapp">
-                    <span>💬</span>
-                    <div>
-                      <strong>WhatsApp Us</strong>
-                      <span>Response target — within 1 business day</span>
-                    </div>
-                  </a>
-                  <a href="https://calendly.com/techgeekstudio/strategy-call" target="_blank" rel="noopener noreferrer" className="quick-link quick-link--calendly">
-                    <span>📅</span>
-                    <div>
-                      <strong>Book a Call</strong>
-                      <span>30-min free strategy session</span>
-                    </div>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <style>{`
-        .contact-hero { padding-bottom: 4rem; }
-        .contact-hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; margin: 1rem 0; }
-        .contact-lead { font-size: 1.1rem; color: var(--color-text-secondary); max-width: 600px; line-height: 1.7; }
-        .contact-grid { display: grid; grid-template-columns: 1fr 380px; gap: 4rem; align-items: start; }
-        .contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
-        .contact-form h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; }
-        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-        .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
-        .form-group label { font-size: 0.8rem; font-weight: 600; color: var(--color-text-secondary); }
-        .form-group input, .form-group select, .form-group textarea {
-          padding: 0.75rem 1rem;
-          background: var(--color-bg-card);
-          border: 1px solid var(--color-border);
-          border-radius: var(--radius-md);
-          color: var(--color-text-primary);
-          font-size: 0.9rem;
-          font-family: var(--font-body);
-          transition: border-color 0.2s;
-          outline: none;
+      const res = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL || ""}/api/leads`, {
+        method: "POST",
+        signal: request.signal,
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          ...attribution,
+          source_type: "contact_form",
+          turnstile_token: token,
+          name: values.name,
+          email: values.email,
+          website: values.website || null,
+          service_interest: origin.service || "Not sure yet",
+          message: enquiryMessage(values, origin),
+        }),
+      });
+      const body = await res.json().catch(() => null);
+      if (res.status === 422) {
+        const serverErrors: Errors = {};
+        const reported = body?.errors;
+        if (reported?.name) serverErrors.name = "Check your name and try again.";
+        if (reported?.email) serverErrors.email = "Check your email address and try again.";
+        if (reported?.website) serverErrors.website = "Check the website address and try again.";
+        if (reported?.message) serverErrors.brief = "Check the project brief and try again.";
+        if (Object.keys(serverErrors).length > 0) {
+          setErrors(serverErrors);
+          setErrorFocus((old) => old + 1);
+          recordEnquiry("project_enquiry_error", origin, "validation");
+        } else {
+          fail("verification", "We couldn’t complete the submission. Try the security check again or email us.");
         }
-        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--color-mint); }
-        .form-group textarea { resize: vertical; }
-        .form-error { background: rgba(255,60,60,0.1); border: 1px solid rgba(255,60,60,0.3); padding: 0.75rem 1rem; border-radius: var(--radius-md); font-size: 0.875rem; color: #ff6060; }
-        .form-note { font-size: 0.75rem; color: var(--color-text-muted); text-align: center; }
-        .contact-success { text-align: center; padding: 4rem 2rem; background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-xl); }
-        .success-icon { font-size: 4rem; margin-bottom: 1rem; }
-        .contact-success h3 { font-size: 1.5rem; margin-bottom: 0.75rem; }
-        .contact-success p { color: var(--color-text-secondary); }
-        .info-card { padding: 1.5rem; }
-        .info-card h3, .info-card h4 { font-weight: 700; margin-bottom: 1.25rem; }
-        .steps { display: flex; flex-direction: column; gap: 1rem; }
-        .step { display: flex; gap: 1rem; align-items: flex-start; }
-        .step-num { width: 28px; height: 28px; min-width: 28px; border-radius: 50%; background: rgba(37,99,235,0.15); color: #2563EB; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; }
-        .step-text { font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.5; padding-top: 0.3rem; }
-        .contact-detail { display: flex; gap: 1rem; align-items: flex-start; padding: 0.75rem 0; border-bottom: 1px solid var(--color-border); text-decoration: none; }
-        .contact-detail:last-child { border-bottom: none; }
-        .detail-icon { font-size: 1.2rem; flex-shrink: 0; }
-        .detail-label { font-size: 0.7rem; color: var(--color-text-muted); }
-        .detail-value { font-size: 0.875rem; color: var(--color-text-primary); margin-top: 0.1rem; }
-        .trust-big { font-family: var(--font-display); font-size: 3rem; font-weight: 800; color: #2563EB; line-height: 1; }
-        .trust-text { font-size: 0.875rem; color: var(--color-text-secondary); margin-top: 0.5rem; }
-        .quick-connect-links { display: flex; flex-direction: column; gap: 0.75rem; }
-        .quick-link { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; text-decoration: none; border: 1px solid; transition: background 0.2s; }
-        .quick-link span:first-child { font-size: 1.4rem; flex-shrink: 0; }
-        .quick-link strong { display: block; font-size: 0.875rem; color: var(--color-text-primary); margin-bottom: 2px; }
-        .quick-link > div span { font-size: 0.75rem; color: var(--color-text-secondary); }
-        .quick-link--whatsapp { border-color: rgba(37,211,102,0.25); background: rgba(37,211,102,0.05); }
-        .quick-link--whatsapp:hover { background: rgba(37,211,102,0.1); }
-        .quick-link--calendly { border-color: rgba(37,99,235,0.2); background: rgba(37,99,235,0.04); }
-        .quick-link--calendly:hover { background: rgba(37,99,235,0.08); }
-        @media(max-width: 1024px) { .contact-grid { grid-template-columns: 1fr; } }
-        @media(max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
-      `}</style>
-    </>
+        return;
+      }
+      if (res.status === 429) {
+        fail("rate_limit", "Please wait a minute before trying again.");
+        return;
+      }
+      const accepted = res.ok ? enquiryReceipt(body) : null;
+      if (!accepted) {
+        fail("server", "We couldn’t confirm receipt. Your details are still here. Try again or email us.");
+        return;
+      }
+
+      sentRef.current = true;
+      setReceipt(accepted);
+      recordEnquiry("project_enquiry_success", origin);
+      // Preserve the existing marketing conversion, once, only after the API
+      // returns the saved lead. Never supply name, email, URL, or brief.
+      try {
+        trackLeadFormSubmit("contact_page", origin.service || undefined);
+      } catch {
+        // Already accepted by the server; a tracking failure is not a form error.
+      }
+    } catch {
+      fail("network", "We couldn’t confirm receipt. Check your connection, then try again or email us.");
+    } finally {
+      window.clearTimeout(timeout);
+      if (!sentRef.current && hasTurnstile) {
+        setToken("");
+        setChallengeKey((key) => key + 1);
+      }
+      busy.current = false;
+      setSending(false);
+    }
+  }
+
+  const errorFields = (Object.keys(errors) as Field[]).filter((field) => errors[field]);
+  return (
+    <section className={styles.contact} aria-labelledby="contact-title">
+      <div className={styles.grid}>
+        <div className={styles.intro}>
+          <p className={styles.eyebrow}>Project enquiries</p>
+          <h1 id="contact-title">Tell us what you’re working on.</h1>
+          <p>Share what you want to build or improve. A member of the studio will review your enquiry and reply by email to discuss the next step.</p>
+        </div>
+
+        <section id="enquiry" className={styles.panel} aria-labelledby="enquiry-title" data-track-location="project-enquiry">
+          {receipt ? (
+            <div>
+              <h2 id="enquiry-title" ref={successRef} tabIndex={-1}>Your enquiry is in.</h2>
+              <p role="status">The studio will reply to the email address you provided.</p>
+              {receipt.token && !detailsFinished && (detailsOpen ? (
+                <LeadDetailsStep leadId={receipt.id} token={receipt.token} idPrefix="contact-details" onDone={() => setDetailsFinished(true)} />
+              ) : (
+                <button type="button" className={styles.secondary} onClick={() => setDetailsOpen(true)}>Add more details (optional)</button>
+              ))}
+            </div>
+          ) : (
+            <form onSubmit={submit} noValidate onFocus={start} aria-busy={sending}>
+              <h2 id="enquiry-title">Discuss your project</h2>
+              {(context.service || context.plan || context.projectLabel) && (
+                <p className={styles.context}>Starting from: {[context.service, context.plan && `${context.plan} plan`, context.projectLabel].filter(Boolean).join(" · ")}</p>
+              )}
+              {(error || errorFields.length > 0) && (
+                <div ref={errorRef} tabIndex={-1} className={styles.summary} role="alert">
+                  {error && <p>{error}</p>}
+                  {errorFields.length > 0 && (
+                    <>
+                      <p>Check the following fields:</p>
+                      <ul>{errorFields.map((field) => (
+                        <li key={field}><a href={`#${id(field)}`} onClick={(e) => { e.preventDefault(); document.getElementById(id(field))?.focus(); }}>{fieldLabels[field]}: {errors[field]}</a></li>
+                      ))}</ul>
+                    </>
+                  )}
+                </div>
+              )}
+              <div className={styles.fields}>
+                <FieldControl field="name" error={errors.name} required>
+                  <input id={id("name")} name="name" autoComplete="name" maxLength={255} value={fields.name} onChange={(e) => update("name", e.target.value)} required {...invalid("name")} />
+                </FieldControl>
+                <FieldControl field="email" error={errors.email} required>
+                  <input id={id("email")} name="email" type="email" autoComplete="email" maxLength={255} value={fields.email} onChange={(e) => update("email", e.target.value)} required {...invalid("email")} />
+                </FieldControl>
+                <FieldControl field="website" error={errors.website}>
+                  <input id={id("website")} name="website" inputMode="url" autoComplete="url" maxLength={500} value={fields.website} onChange={(e) => update("website", e.target.value)} {...invalid("website")} />
+                  <p className={styles.hint} id="contact-website-help">Leave this blank if you don’t have a site yet.</p>
+                </FieldControl>
+                <FieldControl field="brief" error={errors.brief}>
+                  <textarea id={id("brief")} name="brief" rows={4} maxLength={MAX_BRIEF} value={fields.brief} onChange={(e) => update("brief", e.target.value)} {...invalid("brief")} />
+                </FieldControl>
+              </div>
+              <TurnstileWidget key={challengeKey} onToken={setToken} />
+              <button type="submit" className={styles.submit} disabled={sending}>{sending ? "Sending…" : "Send enquiry"}</button>
+              <p className={styles.hint}>We use your details to respond to this enquiry.</p>
+            </form>
+          )}
+        </section>
+
+        <aside className={styles.alternatives} aria-label="Other ways to contact TechGeekStudio" data-track-location="contact-alternative">
+          <h2>Other ways to reach us</h2>
+          <ul>
+            <li><a href={`mailto:${email}`}>{email}</a></li>
+            <li><a href={whatsapp} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a></li>
+            <li><a href="tel:+919354223369">Call +91 93542 23369</a></li>
+          </ul>
+          <div className={styles.secondaryLinks}>
+            <BookCallLink className={styles.secondary}>Book a call</BookCallLink>
+            <Link href="/free-website-audit/" className={styles.secondary}>Run the instant audit</Link>
+          </div>
+        </aside>
+      </div>
+    </section>
   );
 }

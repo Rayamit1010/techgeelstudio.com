@@ -978,3 +978,13 @@ body {
   .calc-result__big { font-size: clamp(1.6rem, 8vw, 2.4rem); }
   .dashboard-card { padding: 1rem; }
 }
+
+/* Shared website redesign tokens. Other routes keep their existing tokens. */
+:root {
+  --studio-canvas: #F8F9FB;
+  --studio-ink: #101828;
+  --studio-body: #475467;
+  --studio-action: #1747BC;
+  --studio-line: #D0D5DD;
+}
+html { scroll-padding-block-start: 86px; }

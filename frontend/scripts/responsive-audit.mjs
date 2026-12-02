@@ -139,9 +139,9 @@ async function inspect(browser, task, engine) {
       const toggle=page.locator(".navbar__hamburger");
       if(await toggle.count() && await toggle.isVisible()){
         await toggle.click();
-        await page.locator(".mobile-menu--open").waitFor({state:"visible",timeout:5000});
+        await page.locator("#editorial-navigation").waitFor({state:"visible",timeout:5000});
         await page.keyboard.press("Escape");
-        await page.locator(".mobile-menu--open").waitFor({state:"detached",timeout:5000});
+        await page.locator("#editorial-navigation").waitFor({state:"hidden",timeout:5000});
       }else failures.push("mobile navigation unavailable");
     }
     return {route,actual,engine,viewport,scope:protectedPage?"protected-shell-only":"public",...result,failures};

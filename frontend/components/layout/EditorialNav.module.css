@@ -1,0 +1,21 @@
+.header { position: sticky; top: 0; z-index: 1000; background: #fff; border-bottom: 1px solid var(--studio-line, #D0D5DD); }
+.inner { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 32px; width: min(100%, 1280px); min-height: 76px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 40px); }
+.brand { display: flex; align-items: center; min-height: 44px; flex: 0 0 auto; }
+.logo { display: block; width: 185px; height: auto; }
+.links, .links ul { display: flex; align-items: center; gap: clamp(18px, 3vw, 36px); }
+.links ul { margin: 0; padding: 0; list-style: none; }
+.header .links a, .header .toggle { min-height: 44px; display: inline-flex; align-items: center; color: #101828; font: 600 15px/1.3 var(--font-body, sans-serif); text-decoration: none; }
+.header .links a[aria-current="page"], .header .links a:not(.project):hover { color: #1747BC; text-decoration: underline; text-underline-offset: 0.28em; }
+.header .links .project { background: #1747BC; color: #fff; padding: 0 16px; border-radius: 6px; }
+.header .links .project:hover { background: #103896; }
+.header :is(a, button):focus-visible { outline: 3px solid #1747BC; outline-offset: 3px; }
+.header .toggle { display: none; background: transparent; border: 1px solid #D0D5DD; padding-inline: 12px; border-radius: 6px; cursor: pointer; gap: 8px; }
+@media (max-width: 760px) {
+  .inner { min-height: 68px; gap: 12px; }
+  .logo { width: 162px; max-width: 100%; }
+  .header .toggle { display: inline-flex; }
+  .links { display: none; position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid #D0D5DD; max-height: calc(100dvh - 68px); overflow-y: auto; padding: 16px 20px 22px; }
+  .links.open, .links ul { display: grid; gap: 8px; }
+  .header .links li > a { display: flex; }
+  .header .links .project { margin-top: 8px; justify-content: center; }
+}

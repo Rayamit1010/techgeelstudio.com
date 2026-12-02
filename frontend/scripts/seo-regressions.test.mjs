@@ -51,11 +51,14 @@ test("homepage hero keeps the accessible title and real lead paths", () => {
   assert.equal((source.match(/<h1\b/g) || []).length, 1);
   assert.match(source, /aria-labelledby="home-hero-title"/);
   assert.match(source, /id="home-hero-title"/);
-  assert.match(source, /href="\/free-website-audit\/"/);
-  assert.match(source, /href="\/contact\/"/);
-  assert.match(source, /trackBookCall\("home_hero"\)/);
-  for (const match of source.matchAll(/href[=:]\s*"(\/[^"]+)"/g)) {
-    assert.ok(existsSync(new URL("../app" + match[1] + "page.tsx", import.meta.url)), match[1]);
+  assert.match(source, /href="\/contact\/#enquiry"/);
+  assert.match(source, /href="\/portfolio\/"/);
+  assert.doesNotMatch(source, /trackBookCall/);
+  const home = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
+  assert.match(home, /href="\/free-website-audit\/"/);
+  for (const match of (source + home).matchAll(/href[=:]\s*"(\/[^"]+)"/g)) {
+    const pathname = match[1].split("#")[0];
+    assert.ok(existsSync(new URL("../app" + pathname + "page.tsx", import.meta.url)), pathname);
   }
 });
 

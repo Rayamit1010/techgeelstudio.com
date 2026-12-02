@@ -80,11 +80,15 @@ export default function PageViewBeacon() {
     if (typeof navigator !== "undefined" && navigator.doNotTrack === "1") return;
 
     const backend = process.env.NEXT_PUBLIC_BACKEND_URL || "https://techgeekstudio.com";
+    let ref = "";
+    try {
+      if (document.referrer) ref = new URL(document.referrer).origin;
+    } catch { /* invalid or unavailable referrer */ }
     const body = JSON.stringify({
       path: pathname,
       // Only the first referrer of the session is meaningful; internal
       // navigation referrers are discarded server-side anyway.
-      ref: typeof document !== "undefined" ? document.referrer || "" : "",
+      ref,
     });
 
     // keepalive so the request still completes if the visitor navigates away
