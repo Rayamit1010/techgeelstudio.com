@@ -1,7 +1,7 @@
 "use client";
 import React, { useRef, useEffect } from "react";
 import Link from "next/link";
-import { useGSAPWithRef, gsap, SplitText } from "@/hooks/useGSAP";
+import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
 
 
 const services = [
@@ -80,24 +80,6 @@ export default function ServicesGrid() {
   useGSAPWithRef(
     () => {
       if (!sectionRef.current) return;
-
-      /* ── Heading SplitText ──────────────────────────────────── */
-      const heading = sectionRef.current.querySelector<HTMLElement>(".sg-heading");
-      if (heading) {
-        const split = new SplitText(heading, { type: "lines,words" });
-        split.lines.forEach((l) => {
-          (l as HTMLElement).style.overflow = "hidden";
-        });
-        gsap.fromTo(
-          split.words,
-          { yPercent: 120, opacity: 0 },
-          {
-            yPercent: 0, opacity: 1,
-            stagger: 0.04, duration: 0.7, ease: "power3.out",
-            scrollTrigger: { trigger: heading, start: "top 88%", toggleActions: "play none none none" },
-          }
-        );
-      }
 
       /* ── Cards stagger ──────────────────────────────────────── */
       const cards = sectionRef.current.querySelectorAll<HTMLElement>(".sg-wrap");

@@ -429,3 +429,10 @@ body:has(#main-content > div > :is(#hero,.pf-hero,.contact-hero,.atlas-services-
 body:has(#main-content > div > :is(#hero,.pf-hero,.contact-hero,.atlas-services-hero)) .navbar .navbar__link--active {
   color:#235640 !important;
 }
+body:has(#main-content > div > :is(#hero,.pf-hero,.contact-hero,.atlas-services-hero)) .chat-toggle {
+  background:#214536 !important;
+  box-shadow:0 3px 14px #17382c33 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  body:has(#main-content > div > :is(#hero,.pf-hero,.contact-hero,.atlas-services-hero)) .chat-toggle { animation:none !important; }
+}
