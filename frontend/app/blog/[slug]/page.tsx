@@ -1,3 +1,4 @@
+import { correctedArticleContent } from "@/lib/editorial-corrections";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { marked } from "marked";
@@ -293,7 +294,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   // Convert markdown content to HTML server-side to avoid hydration issues.
   // For the SPA shell, pass null so BlogPostClient enters loading state and fetches by URL pathname.
-  const initialPost = post ? { ...post, content: mdToHtml(post.content || "") } : null;
+  const initialPost = post ? { ...post, content: mdToHtml(correctedArticleContent(post.slug, post.content || "")) } : null;
 
   return (
     <>

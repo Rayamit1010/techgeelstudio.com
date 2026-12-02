@@ -1,0 +1,338 @@
+1:"$Sreact.fragment"
+11:"/_next/static/chunks/27e2u1-8g6zqk.js"
+12:"/_next/static/chunks/2b_pyui685_v_.js"
+13:"/_next/static/chunks/1cd5iye1yir9o.js"
+14:I[68027,["$11","$12","$13"],"default",1]
+:HL["/_next/static/chunks/30sz5mu6j0eq_.css","style"]
+:HL["/_next/static/media/Inter-s.p.0gsaq8ukbf34m.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/JetBrainsMono-s.p.2rmhnsrc80fag.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSans-s.p.1nsast9qgxif8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSansItalic-s.p.3ay2isny9j-bi.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/Syne-s.p.0q5yk5_7q8isg.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2:Ta03,{"@context":"https://schema.org","@graph":[{"@type":["Organization","LocalBusiness","ProfessionalService"],"@id":"https://techgeekstudio.com/#organization","name":"TechGeekStudio","url":"https://techgeekstudio.com","logo":{"@type":"ImageObject","url":"https://techgeekstudio.com/favicon-192x192.png","width":192,"height":192},"image":"https://techgeekstudio.com/og/home.png","description":"Delhi-based digital marketing agency specialising in SEO, Google Ads, social media, conversion-focused websites and AI automation for businesses in India, the US, the UK, the Middle East and Australia.","telephone":"+919354223369","email":"hello@techgeekstudio.com","address":{"@type":"PostalAddress","streetAddress":"E-23, Harijan Basti","addressLocality":"Delhi","addressRegion":"Delhi","postalCode":"110096","addressCountry":"IN"},"geo":{"@type":"GeoCoordinates","latitude":28.6063,"longitude":77.3152},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"19:00"}],"priceRange":"₹₹","currenciesAccepted":"INR","paymentAccepted":"Cash, Credit Card, UPI, Bank Transfer","areaServed":["India","United States","United Kingdom","United Arab Emirates","Saudi Arabia","Australia"],"knowsAbout":["Search engine optimization","Local SEO","Google Ads","Pay-per-click advertising","Social media marketing","Content marketing","Email marketing","WhatsApp marketing","Conversion rate optimization","Lead generation","Web design","Shopify development","AI automation","AI agents","CRM development","Mobile app development"],"serviceType":["SEO Services","PPC Advertising","Social Media Marketing","Web Design","AI Automation","Content Marketing","Graphic Design","Mobile App Development","CRM Development"],"founder":{"@type":"Person","name":"Amit Ray","jobTitle":"Founder & CEO"},"sameAs":["https://www.linkedin.com/company/techgeekstudio","https://www.instagram.com/techgeekstudio","https://twitter.com/techgeekstudio","https://www.facebook.com/profile.php?id=61591901880669","https://in.pinterest.com/techgeekstudio/"]},{"@type":"WebSite","@id":"https://techgeekstudio.com/#website","url":"https://techgeekstudio.com","name":"TechGeekStudio","description":"India's AI-Powered Digital Marketing Agency","publisher":{"@id":"https://techgeekstudio.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://techgeekstudio.com/blog?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}9:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$Lf","p":false,"v":null}}]]
+c:[["children",{"s":"measuring-ai-visibility","h":512,"d":{"r":"$Ld","p":false,"v":"$9"},"c":"$Qe"}]]
+a:[["children",{"s":"ai-search-visibility","h":512,"d":{"r":"$Lb","p":false,"v":"$9"},"c":"$Qc"}]]
+7:[["children",{"s":"guides","h":512,"d":{"r":"$L8","p":false,"v":"$9"},"c":"$Qa"}]]
+0:{"P":null,"c":["","guides","ai-search-visibility","measuring-ai-visibility",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/27e2u1-8g6zqk.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/2b_pyui685_v_.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/1cd5iye1yir9o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"kIn5da_variable p5xfBG_variable _6jmlyq_variable SUfubq_variable","children":[["$","head",null,{"children":[["$","meta",null,{"name":"theme-color","content":"#F8F9FA"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"children":[["$","a",null,{"href":"#main-content","className":"skip-nav","children":"Skip to main content"}],"$L3","$L4","$L5","$L6"]}]]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":"$L10","p":false,"v":null}},"m":"$undefined","G":["$14",["$L15"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"mifCgTJLuS64tUfUnybv5"}
+16:I[83642,["$11","$12","$13"],"AuthProvider"]
+17:I[65898,["$11","$12","$13"],"default"]
+18:I[57201,["$11","$12","$13"],"default"]
+19:I[14434,["$11","$12","$13"],"default"]
+1a:I[7988,["$11","$12","$13"],"default"]
+1b:I[39756,["$11","$12","$13"],"default"]
+1c:"/_next/static/chunks/06wsb2315vvly.js"
+1d:I[98168,["$11","$12","$13","$1c"],"default"]
+1e:I[37457,["$11","$12","$13"],"default"]
+2a:I[79520,["$11","$12","$13"],""]
+2b:I[22016,["$11","$12","$13"],""]
+2c:I[97367,["$11","$12","$13"],"OutletBoundary"]
+2d:"$Sreact.suspense"
+2f:"ViewportBoundary"
+30:I[97367,["$11","$12","$13"],"$2f"]
+32:"MetadataBoundary"
+33:I[97367,["$11","$12","$13"],"$32"]
+1f:T2126,
+        @keyframes floatUp {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-18px); }
+        }
+        @keyframes glowPulse {
+          0%, 100% { text-shadow: 0 0 20px #2563EB, 0 0 40px #2563EB, 0 0 80px #2563EB33; }
+          50% { text-shadow: 0 0 40px #4338CA, 0 0 80px #4338CA, 0 0 120px #4338CA55; }
+        }
+        @keyframes scanLine {
+          0% { top: -2px; }
+          100% { top: 100%; }
+        }
+        @keyframes fadeInUp {
+          from { opacity: 0; transform: translateY(30px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes borderGlow {
+          0%, 100% { border-color: #2563EB44; box-shadow: 0 0 12px #2563EB22; }
+          50% { border-color: #4338CA66; box-shadow: 0 0 20px #4338CA33; }
+        }
+        @keyframes spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+        @keyframes counterSpin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(-360deg); }
+        }
+        @keyframes particleFloat {
+          0% { opacity: 0; transform: translateY(0) scale(0); }
+          20% { opacity: 1; transform: translateY(-20px) scale(1); }
+          80% { opacity: 1; }
+          100% { opacity: 0; transform: translateY(-80px) scale(0.5); }
+        }
+
+        .not-found-wrap {
+          min-height: 100vh;
+          background: #F8F9FA;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding: 2rem 1.5rem;
+          position: relative;
+          overflow: hidden;
+          font-family: system-ui, -apple-system, sans-serif;
+        }
+        .not-found-wrap::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background:
+            radial-gradient(ellipse 60% 40% at 30% 20%, #4338CA18 0%, transparent 60%),
+            radial-gradient(ellipse 50% 35% at 75% 75%, #7C3AED14 0%, transparent 55%),
+            radial-gradient(ellipse 40% 30% at 60% 10%, #2563EB10 0%, transparent 50%);
+          pointer-events: none;
+        }
+        .grid-bg {
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(#2563EB08 1px, transparent 1px),
+            linear-gradient(90deg, #2563EB08 1px, transparent 1px);
+          background-size: 60px 60px;
+          pointer-events: none;
+        }
+        .four-o-four {
+          font-size: clamp(7rem, 22vw, 16rem);
+          font-weight: 700;
+          line-height: 1;
+          letter-spacing: -0.04em;
+          color: transparent;
+          -webkit-text-stroke: 2px #2563EB;
+          animation: floatUp 4s ease-in-out infinite, glowPulse 3s ease-in-out infinite;
+          position: relative;
+          user-select: none;
+        }
+        .four-o-four::after {
+          content: '404';
+          position: absolute;
+          inset: 0;
+          color: #2563EB;
+          opacity: 0.05;
+          filter: blur(12px);
+          transform: scale(1.02);
+        }
+        .scanner-box {
+          position: relative;
+          display: inline-block;
+          overflow: hidden;
+        }
+        .scan-line {
+          position: absolute;
+          left: 0;
+          right: 0;
+          height: 2px;
+          background: linear-gradient(90deg, transparent, #2563EB, transparent);
+          animation: scanLine 2.5s linear infinite;
+          pointer-events: none;
+        }
+        .orbit-ring {
+          position: absolute;
+          border-radius: 50%;
+          border: 1px solid #4338CA33;
+          pointer-events: none;
+        }
+        .orbit-ring-1 {
+          width: 400px; height: 400px;
+          top: 50%; left: 50%;
+          margin-top: -200px; margin-left: -200px;
+          animation: spin 20s linear infinite;
+        }
+        .orbit-ring-2 {
+          width: 600px; height: 600px;
+          top: 50%; left: 50%;
+          margin-top: -300px; margin-left: -300px;
+          border-color: #7C3AED18;
+          animation: counterSpin 30s linear infinite;
+        }
+        .orbit-dot {
+          position: absolute;
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          top: -3px;
+          left: 50%;
+          margin-left: -3px;
+          box-shadow: 0 0 8px #2563EB;
+        }
+        .content-block {
+          text-align: center;
+          z-index: 10;
+          animation: fadeInUp 0.7s ease-out both;
+        }
+        .badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: #2563EB15;
+          border: 1px solid #2563EB40;
+          border-radius: 50px;
+          padding: 6px 16px;
+          font-size: 0.78rem;
+          color: #2563EB;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          margin-bottom: 1.5rem;
+        }
+        .badge-dot {
+          width: 6px; height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          display: inline-block;
+          box-shadow: 0 0 6px #2563EB;
+        }
+        .headline {
+          font-size: clamp(1.5rem, 4vw, 2.25rem);
+          font-weight: 700;
+          color: #fff;
+          margin: 1rem 0 0.75rem;
+          line-height: 1.2;
+          animation: fadeInUp 0.7s ease-out 0.1s both;
+        }
+        .sub {
+          color: #6b7280;
+          font-size: 1rem;
+          max-width: 480px;
+          margin: 0 auto 2.5rem;
+          line-height: 1.6;
+          animation: fadeInUp 0.7s ease-out 0.2s both;
+        }
+        .cta-row {
+          display: flex;
+          gap: 1rem;
+          justify-content: center;
+          flex-wrap: wrap;
+          margin-bottom: 3rem;
+          animation: fadeInUp 0.7s ease-out 0.3s both;
+        }
+        .btn-primary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: linear-gradient(135deg, #2563EB, #00cc7a);
+          color: #F8F9FA;
+          font-weight: 700;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          text-decoration: none;
+          transition: transform 0.2s, box-shadow 0.2s;
+          box-shadow: 0 4px 20px #2563EB44;
+        }
+        .btn-primary:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 30px #2563EB66;
+        }
+        .btn-secondary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: transparent;
+          color: #e5e7eb;
+          font-weight: 600;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          border: 1px solid #374151;
+          text-decoration: none;
+          transition: border-color 0.2s, color 0.2s, transform 0.2s;
+        }
+        .btn-secondary:hover {
+          border-color: #4338CA88;
+          color: #c084fc;
+          transform: translateY(-2px);
+        }
+        .quick-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 0.75rem;
+          max-width: 560px;
+          width: 100%;
+          margin: 0 auto;
+          animation: fadeInUp 0.7s ease-out 0.4s both;
+        }
+        @media (max-width: 480px) {
+          .quick-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        .quick-card {
+          background: #F1F5F9;
+          border: 1px solid #1f2937;
+          border-radius: 12px;
+          padding: 14px 12px;
+          text-decoration: none;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 4px;
+          transition: border-color 0.25s, transform 0.2s, background 0.25s;
+          text-align: center;
+        }
+        .quick-card:hover {
+          border-color: #2563EB55;
+          background: #2563EB08;
+          transform: translateY(-3px);
+          animation: borderGlow 2s ease-in-out infinite;
+        }
+        .quick-icon {
+          font-size: 1.4rem;
+          line-height: 1;
+          margin-bottom: 2px;
+        }
+        .quick-label {
+          font-size: 0.85rem;
+          font-weight: 600;
+          color: #e5e7eb;
+        }
+        .quick-desc {
+          font-size: 0.7rem;
+          color: #4b5563;
+        }
+        .error-code {
+          margin-top: 3rem;
+          font-family: monospace;
+          font-size: 0.72rem;
+          color: #1f2937;
+          animation: fadeInUp 0.7s ease-out 0.5s both;
+        }
+      3:["$","$L16",null,{"children":["$","$L17",null,{"children":[["$","$L18",null,{}],["$","$L19",null,{}],["$","$L1a",null,{}],["$","main",null,{"id":"main-content","children":["$","$L1b",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1d",null,{"children":["$","$L1e",null,{}]}],"templateStyles":[],"templateScripts":[["$","script","script-0",{"src":"/_next/static/chunks/06wsb2315vvly.js","async":true,"nonce":"$undefined"}]],"notFound":[[["$","style",null,{"children":"$1f"}],"$L20"],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],"$L21","$L22","$L23","$L24","$L25","$L26","$L27","$L28","$L29"]}]}]
+4:["$","$L2a",null,{"id":"ga4-gtm","strategy":"lazyOnload","src":"https://www.googletagmanager.com/gtag/js?id=G-2EWTKRB03K"}]
+5:["$","$L2a",null,{"id":"ga4-config","strategy":"afterInteractive","children":"\n          window.dataLayer = window.dataLayer || [];\n          function gtag(){dataLayer.push(arguments);}\n          gtag('js', new Date());\n          gtag('config', 'G-2EWTKRB03K', { page_path: window.location.pathname });\n        "}]
+6:["","","","",["$","$L2a",null,{"id":"ms-clarity","strategy":"lazyOnload","children":"\n          (function(c,l,a,r,i,t,y){\n            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};\n            t=l.createElement(r);t.async=1;t.src=\"https://www.clarity.ms/tag/\"+i;\n            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);\n          })(window, document, \"clarity\", \"script\", \"xm6bumnalq\");\n        "}]]
+8:["$","$1","c",{"children":[null,["$","$L1b",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1e",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+b:["$","$1","c",{"children":[null,["$","$L1b",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1e",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+d:["$","$1","c",{"children":[null,["$","$L1b",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1e",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+f:["$","$1","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"How to Measure Brand Visibility in AI Answers\",\"description\":\"A useful measurement system records what was asked, what was answered, which sources appeared, and what changed over time.\",\"datePublished\":\"2026-10-26\",\"dateModified\":\"2026-10-26\",\"author\":{\"@type\":\"Organization\",\"name\":\"TechGeekStudio\",\"url\":\"https://techgeekstudio.com/about/\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"TechGeekStudio\",\"url\":\"https://techgeekstudio.com\"},\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"https://techgeekstudio.com/guides/ai-search-visibility/measuring-ai-visibility/\"}}"}}],["$","main",null,{"className":"container","style":{"maxWidth":840,"padding":"7rem 1.25rem 4rem"},"children":[["$","nav",null,{"aria-label":"Breadcrumb","style":{"fontSize":".8rem","color":"var(--color-text-muted)","marginBottom":"2rem"},"children":[["$","$L2b",null,{"href":"/","children":"Home"}]," / ",["$","$L2b",null,{"href":"/guides/","children":"Guides"}]," / AI search visibility"]}],["$","span",null,{"className":"section-label","children":"AI search visibility guide"}],["$","h1",null,{"style":{"fontSize":"clamp(2rem, 5vw, 3.4rem)","lineHeight":1.1,"margin":".75rem 0 1rem"},"children":"How to Measure Brand Visibility in AI Answers"}],["$","p",null,{"style":{"color":"var(--color-text-secondary)","fontSize":"1.1rem","lineHeight":1.7,"maxWidth":680},"children":"A useful measurement system records what was asked, what was answered, which sources appeared, and what changed over time."}],["$","p",null,{"style":{"color":"var(--color-text-muted)","fontSize":".8rem","marginTop":"1rem"},"children":"Published 26 October 2026 · Practical guide, not a promise of rankings or inclusion."}],["$","div",null,{"style":{"display":"grid","gap":"2rem","marginTop":"3rem"},"children":[["$","section","Define a small prompt set",{"children":[["$","h2",null,{"style":{"fontSize":"1.5rem","marginBottom":".65rem"},"children":"Define a small prompt set"}],["$","p",null,{"style":{"color":"var(--color-text-secondary)","lineHeight":1.8},"children":"Choose a bounded set of buyer questions across discovery, comparison, and problem-solving intent. Keep the wording, location, language, and date with every observation so results are comparable."}]]}],["$","section","Record the full answer context",{"children":[["$","h2",null,{"style":{"fontSize":"1.5rem","marginBottom":".65rem"},"children":"Record the full answer context"}],["$","p",null,{"style":{"color":"var(--color-text-secondary)","lineHeight":1.8},"children":"Save the prompt, answer, cited links, whether your organisation appeared, and whether the answer was accurate. A mention without a useful or correct source is not the same as qualified visibility."}]]}],["$","section","Report direction, not certainty",{"children":[["$","h2",null,{"style":{"fontSize":"1.5rem","marginBottom":".65rem"},"children":"Report direction, not certainty"}],["$","p",null,{"style":{"color":"var(--color-text-secondary)","lineHeight":1.8},"children":"Look for repeated patterns across prompts and dates. Treat the data as directional because answers vary by model, account, location, retrieval context, and system updates. Use the findings to choose tests, then measure again."}]]}]]}],["$","aside",null,{"className":"card","style":{"marginTop":"3rem","padding":"1.5rem"},"children":[["$","h2",null,{"style":{"fontSize":"1.2rem"},"children":"Want this checked on your site?"}],["$","p",null,{"style":{"color":"var(--color-text-secondary)","lineHeight":1.6},"children":"Our AI search visibility audit maps what is observable today, what evidence is missing, and which fixes are worth testing first."}],["$","$L2b",null,{"href":"/services/ai-search-visibility/","className":"btn btn-primary","children":"Explore the audit →"}]]}]]}]],null,["$","$L2c",null,{"children":["$","$2d",null,{"name":"Next.MetadataOutlet","children":"$@2e"}]}]]}]
+10:["$","$1","h",{"children":[null,["$","$L30",null,{"children":"$L31"}],["$","$L33",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$2d",null,{"name":"Next.Metadata","children":"$L34"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+15:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+35:I[95051,["$11","$12","$13"],"default"]
+36:I[87392,["$11","$12","$13"],"default"]
+37:I[2247,["$11","$12","$13"],"default"]
+38:I[32754,["$11","$12","$13"],"default"]
+39:I[64925,["$11","$12","$13"],"default"]
+3a:I[53202,["$11","$12","$13"],"default"]
+3b:I[89283,["$11","$12","$13"],"default"]
+3c:I[4345,["$11","$12","$13"],"default"]
+3d:I[46420,["$11","$12","$13"],"default"]
+9:C
+20:["$","div",null,{"className":"not-found-wrap","children":[["$","div",null,{"className":"grid-bg"}],["$","div",null,{"className":"orbit-ring orbit-ring-1","children":["$","div",null,{"className":"orbit-dot"}]}],["$","div",null,{"className":"orbit-ring orbit-ring-2"}],["$","div",null,{"className":"content-block","children":[["$","div",null,{"className":"badge","children":[["$","span",null,{"className":"badge-dot"}],"Error 404"]}],["$","div",null,{"className":"scanner-box","children":[["$","div",null,{"className":"scan-line"}],["$","div",null,{"className":"four-o-four","aria-hidden":"true","children":"404"}]]}],["$","h1",null,{"className":"headline","children":["Lost in the"," ",["$","span",null,{"style":{"color":"#2563EB"},"children":"Digital Space?"}]]}],["$","p",null,{"className":"sub","children":"The page you're looking for doesn't exist or may have been moved. Let us guide you back to something useful."}],["$","div",null,{"className":"cta-row","children":[["$","$L2b",null,{"href":"/","className":"btn-primary","children":"⌂ Go Home"}],["$","$L2b",null,{"href":"/contact/","className":"btn-secondary","children":"✉ Contact Us"}]]}],["$","nav",null,{"aria-label":"Quick navigation","children":["$","div",null,{"className":"quick-grid","children":[["$","$L2b","/",{"href":"/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⌂"}],["$","span",null,{"className":"quick-label","children":"Home"}],["$","span",null,{"className":"quick-desc","children":"Back to start"}]]}],["$","$L2b","/services/",{"href":"/services/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⚡"}],["$","span",null,{"className":"quick-label","children":"Services"}],["$","span",null,{"className":"quick-desc","children":"What we do"}]]}],["$","$L2b","/blog/",{"href":"/blog/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✍"}],["$","span",null,{"className":"quick-label","children":"Blog"}],["$","span",null,{"className":"quick-desc","children":"Expert insights"}]]}],["$","$L2b","/portfolio/",{"href":"/portfolio/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◈"}],["$","span",null,{"className":"quick-label","children":"Portfolio"}],["$","span",null,{"className":"quick-desc","children":"Our work"}]]}],["$","$L2b","/about/",{"href":"/about/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◎"}],["$","span",null,{"className":"quick-label","children":"About"}],["$","span",null,{"className":"quick-desc","children":"Our story"}]]}],["$","$L2b","/contact/",{"href":"/contact/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✉"}],["$","span",null,{"className":"quick-label","children":"Contact"}],["$","span",null,{"className":"quick-desc","children":"Get in touch"}]]}]]}]}],["$","p",null,{"className":"error-code","children":"TechGeekStudio · HTTP 404 · Page not found"}]]}]]}]
+21:["$","$L35",null,{}]
+22:["$","$L36",null,{}]
+23:["$","$L37",null,{}]
+24:["$","$L38",null,{}]
+25:["$","$L39",null,{}]
+26:["$","$L3a",null,{}]
+27:["$","$L3b",null,{}]
+28:["$","$L3c",null,{}]
+29:["$","$L3d",null,{}]
+31:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+3e:I[27201,["$11","$12","$13"],"IconMark"]
+2e:null
+34:[["$","title","0",{"children":"How to Measure AI Search Visibility | TechGeekStudio"}],["$","meta","1",{"name":"description","content":"A cautious measurement framework for recording brand mentions, source citations, and answer quality in AI-assisted search."}],["$","meta","2",{"name":"author","content":"TechGeekStudio"}],["$","meta","3",{"name":"creator","content":"TechGeekStudio"}],["$","meta","4",{"name":"robots","content":"index, follow"}],["$","meta","5",{"name":"googlebot","content":"index, follow"}],["$","link","6",{"rel":"canonical","href":"https://techgeekstudio.com/guides/ai-search-visibility/measuring-ai-visibility/"}],["$","meta","7",{"property":"og:title","content":"TechGeekStudio — AI-Powered Digital Marketing Agency"}],["$","meta","8",{"property":"og:description","content":"AI-assisted SEO, PPC, content, and conversion strategy for growing Indian brands."}],["$","meta","9",{"property":"og:url","content":"https://techgeekstudio.com/"}],["$","meta","10",{"property":"og:site_name","content":"TechGeekStudio"}],["$","meta","11",{"property":"og:locale","content":"en_IN"}],["$","meta","12",{"property":"og:image","content":"https://techgeekstudio.com/og/home.png"}],["$","meta","13",{"property":"og:image:width","content":"1200"}],["$","meta","14",{"property":"og:image:height","content":"630"}],["$","meta","15",{"property":"og:image:alt","content":"TechGeekStudio"}],["$","meta","16",{"property":"og:type","content":"website"}],["$","meta","17",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","18",{"name":"twitter:creator","content":"@techgeekstudio"}],["$","meta","19",{"name":"twitter:title","content":"TechGeekStudio — AI-Powered Digital Marketing"}],["$","meta","20",{"name":"twitter:description","content":"AI-assisted SEO, PPC, content, and conversion strategy."}],["$","meta","21",{"name":"twitter:image","content":"https://techgeekstudio.com/og/home.png"}],["$","link","22",{"rel":"icon","href":"/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","link","23",{"rel":"icon","href":"/favicon.svg","type":"image/svg+xml"}],["$","link","24",{"rel":"icon","href":"/favicon-32x32.png","type":"image/png","sizes":"32x32"}],["$","link","25",{"rel":"icon","href":"/favicon-16x16.png","type":"image/png","sizes":"16x16"}],["$","link","26",{"rel":"icon","href":"/favicon.ico","type":"image/x-icon"}],["$","link","27",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png","sizes":"180x180"}],["$","link","28",{"rel":"icon","href":"/favicon-192x192.png","sizes":"192x192"}],["$","$L3e","29",{}]]

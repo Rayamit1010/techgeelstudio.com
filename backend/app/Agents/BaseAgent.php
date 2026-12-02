@@ -7,6 +7,7 @@ use App\Models\AgentRun;
 use App\Models\AgentTask;
 use App\Services\AiProviderService;
 use App\Services\TaskEngine;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 
 /**
@@ -52,6 +53,75 @@ abstract class BaseAgent
     public function keyName(): string
     {
         return $this->key();
+    }
+
+    /**
+     * Return the agent's effective runtime contract for dashboards and audits.
+     *
+     * This deliberately reports capability names and lifecycle flags only —
+     * never secrets or provider credentials. Reading from AgentRun first means
+     * an operator can safely narrow a single agent without changing the global
+     * registry configuration.
+     */
+    public function capabilityProfile(): array
+    {
+        $record = $this->getRecord();
+
+        return [
+            'agent_key'        => $this->key(),
+            'department'       => $record->department,
+            'role'             => $record->role,
+            'autonomy'         => $record->autonomy ?? config("agents.autonomy.{$this->key()}", 'A'),
+            'permissions'      => $record->permissions ?? config("agents.permissions.{$this->key()}", []),
+            'handles_tasks'    => $this->handlesTasks(),
+            'event_driven'     => $this->wakesOnEvents(),
+            'schedule'         => $record->schedule,
+            'retry_limit'      => (int) $record->retry_limit,
+            'health_status'    => $record->health_status,
+            'kpis'             => $record->kpis ?? [],
+            'execution_mode'   => $this->wakesOnEvents() ? 'event+schedule' : 'schedule',
+            'health_score'     => $this->healthScore($record),
+            'guardrails'       => [
+                'approval_required_for_outbound' => in_array(($record->autonomy ?? config("agents.autonomy.{$this->key()}", 'A')), ['B', 'C'], true),
+                'least_privilege' => true,
+                'concurrency_lock' => true,
+                'evidence_required' => $this->handlesTasks(),
+            ],
+            'budget'           => [
+                'daily_calls' => $record->config['ai_daily_calls'] ?? config('ai.budget.per_agent_daily_calls'),
+                'daily_usd'   => $record->cost_limit_usd ?: config('ai.budget.per_agent_daily_usd'),
+            ],
+        ];
+    }
+
+    /** A stable 0-100 operational score used by the dashboard and reports. */
+    private function healthScore(AgentRun $record): int
+    {
+        if (! $record->enabled) return 0;
+        if ((int) $record->fail_streak >= 3 || $record->health_status === 'failing') return 25;
+        if ((int) $record->run_count === 0) return 70;
+
+        $successRate = ((int) $record->success_count / max(1, (int) $record->run_count)) * 100;
+        $penalty = min(30, (int) $record->fail_streak * 10);
+
+        return (int) max(40, min(100, round($successRate - $penalty)));
+    }
+
+    /** Runtime metadata every advanced agent can attach to an outbound call or log. */
+    protected function executionContext(array $extra = []): array
+    {
+        return array_merge([
+            'agent_key' => $this->key(),
+            'run_id'    => $this->runId ?? null,
+            'trigger'   => $this->wakeResult !== null ? 'event' : 'schedule',
+            'started_at'=> now()->toIso8601String(),
+        ], $extra);
+    }
+
+    /** Deterministic key for idempotent external side effects. */
+    protected function idempotencyKey(string $operation, string|int $subject): string
+    {
+        return hash('sha256', implode(':', [$this->key(), $operation, (string) $subject]));
     }
 
     /**
@@ -143,6 +213,8 @@ abstract class BaseAgent
     /** Result of this tick's event-triggered sweep, so several events cost one sweep. */
     private ?AgentResult $wakeResult = null;
 
+    private int $taskFailures = 0;
+
     /**
      * Perform one delegated task. Only called when handlesTasks() is true.
      *
@@ -180,13 +252,13 @@ abstract class BaseAgent
 
         return $this->wakeResult->success
             ? AgentResult::success("{$event}: " . $this->wakeResult->summary, $this->wakeResult->metrics + ['woken_by' => $event])
-            : AgentResult::failure("{$event}: " . $this->wakeResult->summary, ['woken_by' => $event]);
+            : AgentResult::failure("{$event}: " . $this->wakeResult->summary, $this->wakeResult->metrics + ['woken_by' => $event]);
     }
 
     /** An event-triggered sweep was this tick's run: record it like one. */
-    private function recordWake(AgentResult $result, int $tasks): AgentResult
+    private function recordWake(AgentResult $result, int $tasks, bool $eventTriggered = true): AgentResult
     {
-        $summary = "woken by {$tasks} event task(s): " . $result->summary;
+        $summary = ($eventTriggered ? "woken by {$tasks} event task(s): " : "processed {$tasks} queued task(s): ") . $result->summary;
 
         $this->record->increment('run_count');
         $this->record->increment($result->success ? 'success_count' : 'fail_count');
@@ -223,9 +295,12 @@ abstract class BaseAgent
                     );
                     $this->info("task completed: {$task->task_uid}", ['objective' => $task->objective]);
                 } else {
+                    $task->update(['output' => $result->metrics, 'evidence' => $result->metrics]);
                     $engine->fail($task, $result->summary);
+                    $this->taskFailures++;
                 }
             } catch (\Throwable $e) {
+                $this->taskFailures++;
                 $engine->fail($task, $e->getMessage());
                 $this->warning("task failed: {$task->task_uid} - " . $e->getMessage());
             }
@@ -238,11 +313,48 @@ abstract class BaseAgent
 
     // ── Public entry point ─────────────────────────────────────────────────
 
-    public function execute(): AgentResult
+    /** Agents with no safe unlocked mode can opt out of the legacy fallback. */
+    protected function requiresRunLock(): bool
+    {
+        return false;
+    }
+
+    public function execute(bool $force = false): AgentResult
+    {
+        // V2 fleet guard: prevent overlapping cron ticks, manual runs, and
+        // event wakes from executing the same agent concurrently. A lock
+        // failure is treated as a quiet skip; the next scheduled tick can
+        // safely retry without creating duplicate sends or publishes.
+        $lock = null;
+        try {
+            $lock = Cache::lock('agent:v2:run:' . $this->key(), 900);
+            if (! $lock->get()) {
+                return AgentResult::skipped('another run is already in progress');
+            }
+        } catch (\Throwable) {
+            if ($this->requiresRunLock()) {
+                return AgentResult::failure('Concurrency lock unavailable; no work attempted.');
+            }
+            // Some local test stores do not implement atomic locks. Preserve
+            // existing execution behavior there; production stores do.
+            $lock = null;
+        }
+
+        try {
+            return $this->executeUnlocked($force);
+        } finally {
+            if ($lock) {
+                try { $lock->release(); } catch (\Throwable) { /* best effort */ }
+            }
+        }
+    }
+
+    private function executeUnlocked(bool $force = false): AgentResult
     {
         $this->runId      = Str::uuid()->toString();
         $this->record     = AgentRun::firstOrCreate(['agent_key' => $this->key()]);
         $this->wakeResult = null;
+        $this->taskFailures = 0;
 
         // Emergency stop for the whole fleet. Set AGENTS_ENABLED=false rather
         // than editing 21 rows or ripping out the cron entry under pressure.
@@ -270,10 +382,23 @@ abstract class BaseAgent
         }
 
         if ($this->wakeResult !== null) {
+            if ($this->taskFailures > 0 && $this->wakeResult->success) {
+                $this->wakeResult = AgentResult::failure(
+                    "{$this->taskFailures} event task(s) could not be completed",
+                    $this->wakeResult->metrics + ['tasks_failed' => $this->taskFailures],
+                );
+            }
             return $this->recordWake($this->wakeResult, $tasksDone);
         }
 
-        if (!$this->record->isDue()) {
+        if ($this->taskFailures > 0) {
+            return $this->recordWake(AgentResult::failure(
+                "{$this->taskFailures} queued task(s) failed; successful task results are retained",
+                ['tasks_failed' => $this->taskFailures, 'tasks_completed' => $tasksDone - $this->taskFailures],
+            ), $tasksDone, false);
+        }
+
+        if (!$force && !$this->record->isDue()) {
             return $tasksDone > 0
                 ? AgentResult::success("processed {$tasksDone} queued task(s)", ['tasks' => $tasksDone])
                 : AgentResult::skipped('cooldown not elapsed');

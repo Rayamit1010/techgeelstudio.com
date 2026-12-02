@@ -1,0 +1,412 @@
+1:"$Sreact.fragment"
+f:"/_next/static/chunks/27e2u1-8g6zqk.js"
+10:"/_next/static/chunks/2b_pyui685_v_.js"
+11:"/_next/static/chunks/1cd5iye1yir9o.js"
+12:I[68027,["$f","$10","$11"],"default",1]
+:HL["/_next/static/chunks/30sz5mu6j0eq_.css","style"]
+:HL["/_next/static/media/Inter-s.p.0gsaq8ukbf34m.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/JetBrainsMono-s.p.2rmhnsrc80fag.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSans-s.p.1nsast9qgxif8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSansItalic-s.p.3ay2isny9j-bi.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/Syne-s.p.0q5yk5_7q8isg.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2:Ta03,{"@context":"https://schema.org","@graph":[{"@type":["Organization","LocalBusiness","ProfessionalService"],"@id":"https://techgeekstudio.com/#organization","name":"TechGeekStudio","url":"https://techgeekstudio.com","logo":{"@type":"ImageObject","url":"https://techgeekstudio.com/favicon-192x192.png","width":192,"height":192},"image":"https://techgeekstudio.com/og/home.png","description":"Delhi-based digital marketing agency specialising in SEO, Google Ads, social media, conversion-focused websites and AI automation for businesses in India, the US, the UK, the Middle East and Australia.","telephone":"+919354223369","email":"hello@techgeekstudio.com","address":{"@type":"PostalAddress","streetAddress":"E-23, Harijan Basti","addressLocality":"Delhi","addressRegion":"Delhi","postalCode":"110096","addressCountry":"IN"},"geo":{"@type":"GeoCoordinates","latitude":28.6063,"longitude":77.3152},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"19:00"}],"priceRange":"₹₹","currenciesAccepted":"INR","paymentAccepted":"Cash, Credit Card, UPI, Bank Transfer","areaServed":["India","United States","United Kingdom","United Arab Emirates","Saudi Arabia","Australia"],"knowsAbout":["Search engine optimization","Local SEO","Google Ads","Pay-per-click advertising","Social media marketing","Content marketing","Email marketing","WhatsApp marketing","Conversion rate optimization","Lead generation","Web design","Shopify development","AI automation","AI agents","CRM development","Mobile app development"],"serviceType":["SEO Services","PPC Advertising","Social Media Marketing","Web Design","AI Automation","Content Marketing","Graphic Design","Mobile App Development","CRM Development"],"founder":{"@type":"Person","name":"Amit Ray","jobTitle":"Founder & CEO"},"sameAs":["https://www.linkedin.com/company/techgeekstudio","https://www.instagram.com/techgeekstudio","https://twitter.com/techgeekstudio","https://www.facebook.com/profile.php?id=61591901880669","https://in.pinterest.com/techgeekstudio/"]},{"@type":"WebSite","@id":"https://techgeekstudio.com/#website","url":"https://techgeekstudio.com","name":"TechGeekStudio","description":"India's AI-Powered Digital Marketing Agency","publisher":{"@id":"https://techgeekstudio.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://techgeekstudio.com/blog?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}9:X
+c:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$Ld","p":false,"v":null}}]]
+a:[["children",{"s":{"n":"slug","t":"d","k":"best-india-app-developers-aiBH","s":[]},"h":66048,"d":{"r":"$Lb","p":false,"v":"$9"},"c":"$Qc"}]]
+7:[["children",{"s":"blog","h":131584,"d":{"r":"$L8","p":false,"v":"$9"},"c":"$Qa"}]]
+0:{"P":null,"c":["","blog","best-india-app-developers-aiBH",""],"q":"","i":false,"t":{"t":{"s":"","h":131600,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/27e2u1-8g6zqk.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/2b_pyui685_v_.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/1cd5iye1yir9o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"kIn5da_variable p5xfBG_variable _6jmlyq_variable SUfubq_variable","children":[["$","head",null,{"children":[["$","meta",null,{"name":"theme-color","content":"#F8F9FA"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"children":[["$","a",null,{"href":"#main-content","className":"skip-nav","children":"Skip to main content"}],"$L3","$L4","$L5","$L6"]}]]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":"$Le","p":false,"v":null}},"m":"$undefined","G":["$12",["$L13"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"mifCgTJLuS64tUfUnybv5"}
+14:I[83642,["$f","$10","$11"],"AuthProvider"]
+15:I[65898,["$f","$10","$11"],"default"]
+16:I[57201,["$f","$10","$11"],"default"]
+17:I[14434,["$f","$10","$11"],"default"]
+18:I[7988,["$f","$10","$11"],"default"]
+19:I[39756,["$f","$10","$11"],"default"]
+1a:"/_next/static/chunks/06wsb2315vvly.js"
+1b:I[98168,["$f","$10","$11","$1a"],"default"]
+1c:I[37457,["$f","$10","$11"],"default"]
+28:I[79520,["$f","$10","$11"],""]
+2a:I[97367,["$f","$10","$11"],"OutletBoundary"]
+2b:"$Sreact.suspense"
+2d:"ViewportBoundary"
+2e:I[97367,["$f","$10","$11"],"$2d"]
+30:"MetadataBoundary"
+31:I[97367,["$f","$10","$11"],"$30"]
+1d:T2126,
+        @keyframes floatUp {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-18px); }
+        }
+        @keyframes glowPulse {
+          0%, 100% { text-shadow: 0 0 20px #2563EB, 0 0 40px #2563EB, 0 0 80px #2563EB33; }
+          50% { text-shadow: 0 0 40px #4338CA, 0 0 80px #4338CA, 0 0 120px #4338CA55; }
+        }
+        @keyframes scanLine {
+          0% { top: -2px; }
+          100% { top: 100%; }
+        }
+        @keyframes fadeInUp {
+          from { opacity: 0; transform: translateY(30px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes borderGlow {
+          0%, 100% { border-color: #2563EB44; box-shadow: 0 0 12px #2563EB22; }
+          50% { border-color: #4338CA66; box-shadow: 0 0 20px #4338CA33; }
+        }
+        @keyframes spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+        @keyframes counterSpin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(-360deg); }
+        }
+        @keyframes particleFloat {
+          0% { opacity: 0; transform: translateY(0) scale(0); }
+          20% { opacity: 1; transform: translateY(-20px) scale(1); }
+          80% { opacity: 1; }
+          100% { opacity: 0; transform: translateY(-80px) scale(0.5); }
+        }
+
+        .not-found-wrap {
+          min-height: 100vh;
+          background: #F8F9FA;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding: 2rem 1.5rem;
+          position: relative;
+          overflow: hidden;
+          font-family: system-ui, -apple-system, sans-serif;
+        }
+        .not-found-wrap::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background:
+            radial-gradient(ellipse 60% 40% at 30% 20%, #4338CA18 0%, transparent 60%),
+            radial-gradient(ellipse 50% 35% at 75% 75%, #7C3AED14 0%, transparent 55%),
+            radial-gradient(ellipse 40% 30% at 60% 10%, #2563EB10 0%, transparent 50%);
+          pointer-events: none;
+        }
+        .grid-bg {
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(#2563EB08 1px, transparent 1px),
+            linear-gradient(90deg, #2563EB08 1px, transparent 1px);
+          background-size: 60px 60px;
+          pointer-events: none;
+        }
+        .four-o-four {
+          font-size: clamp(7rem, 22vw, 16rem);
+          font-weight: 700;
+          line-height: 1;
+          letter-spacing: -0.04em;
+          color: transparent;
+          -webkit-text-stroke: 2px #2563EB;
+          animation: floatUp 4s ease-in-out infinite, glowPulse 3s ease-in-out infinite;
+          position: relative;
+          user-select: none;
+        }
+        .four-o-four::after {
+          content: '404';
+          position: absolute;
+          inset: 0;
+          color: #2563EB;
+          opacity: 0.05;
+          filter: blur(12px);
+          transform: scale(1.02);
+        }
+        .scanner-box {
+          position: relative;
+          display: inline-block;
+          overflow: hidden;
+        }
+        .scan-line {
+          position: absolute;
+          left: 0;
+          right: 0;
+          height: 2px;
+          background: linear-gradient(90deg, transparent, #2563EB, transparent);
+          animation: scanLine 2.5s linear infinite;
+          pointer-events: none;
+        }
+        .orbit-ring {
+          position: absolute;
+          border-radius: 50%;
+          border: 1px solid #4338CA33;
+          pointer-events: none;
+        }
+        .orbit-ring-1 {
+          width: 400px; height: 400px;
+          top: 50%; left: 50%;
+          margin-top: -200px; margin-left: -200px;
+          animation: spin 20s linear infinite;
+        }
+        .orbit-ring-2 {
+          width: 600px; height: 600px;
+          top: 50%; left: 50%;
+          margin-top: -300px; margin-left: -300px;
+          border-color: #7C3AED18;
+          animation: counterSpin 30s linear infinite;
+        }
+        .orbit-dot {
+          position: absolute;
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          top: -3px;
+          left: 50%;
+          margin-left: -3px;
+          box-shadow: 0 0 8px #2563EB;
+        }
+        .content-block {
+          text-align: center;
+          z-index: 10;
+          animation: fadeInUp 0.7s ease-out both;
+        }
+        .badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: #2563EB15;
+          border: 1px solid #2563EB40;
+          border-radius: 50px;
+          padding: 6px 16px;
+          font-size: 0.78rem;
+          color: #2563EB;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          margin-bottom: 1.5rem;
+        }
+        .badge-dot {
+          width: 6px; height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          display: inline-block;
+          box-shadow: 0 0 6px #2563EB;
+        }
+        .headline {
+          font-size: clamp(1.5rem, 4vw, 2.25rem);
+          font-weight: 700;
+          color: #fff;
+          margin: 1rem 0 0.75rem;
+          line-height: 1.2;
+          animation: fadeInUp 0.7s ease-out 0.1s both;
+        }
+        .sub {
+          color: #6b7280;
+          font-size: 1rem;
+          max-width: 480px;
+          margin: 0 auto 2.5rem;
+          line-height: 1.6;
+          animation: fadeInUp 0.7s ease-out 0.2s both;
+        }
+        .cta-row {
+          display: flex;
+          gap: 1rem;
+          justify-content: center;
+          flex-wrap: wrap;
+          margin-bottom: 3rem;
+          animation: fadeInUp 0.7s ease-out 0.3s both;
+        }
+        .btn-primary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: linear-gradient(135deg, #2563EB, #00cc7a);
+          color: #F8F9FA;
+          font-weight: 700;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          text-decoration: none;
+          transition: transform 0.2s, box-shadow 0.2s;
+          box-shadow: 0 4px 20px #2563EB44;
+        }
+        .btn-primary:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 30px #2563EB66;
+        }
+        .btn-secondary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: transparent;
+          color: #e5e7eb;
+          font-weight: 600;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          border: 1px solid #374151;
+          text-decoration: none;
+          transition: border-color 0.2s, color 0.2s, transform 0.2s;
+        }
+        .btn-secondary:hover {
+          border-color: #4338CA88;
+          color: #c084fc;
+          transform: translateY(-2px);
+        }
+        .quick-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 0.75rem;
+          max-width: 560px;
+          width: 100%;
+          margin: 0 auto;
+          animation: fadeInUp 0.7s ease-out 0.4s both;
+        }
+        @media (max-width: 480px) {
+          .quick-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        .quick-card {
+          background: #F1F5F9;
+          border: 1px solid #1f2937;
+          border-radius: 12px;
+          padding: 14px 12px;
+          text-decoration: none;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 4px;
+          transition: border-color 0.25s, transform 0.2s, background 0.25s;
+          text-align: center;
+        }
+        .quick-card:hover {
+          border-color: #2563EB55;
+          background: #2563EB08;
+          transform: translateY(-3px);
+          animation: borderGlow 2s ease-in-out infinite;
+        }
+        .quick-icon {
+          font-size: 1.4rem;
+          line-height: 1;
+          margin-bottom: 2px;
+        }
+        .quick-label {
+          font-size: 0.85rem;
+          font-weight: 600;
+          color: #e5e7eb;
+        }
+        .quick-desc {
+          font-size: 0.7rem;
+          color: #4b5563;
+        }
+        .error-code {
+          margin-top: 3rem;
+          font-family: monospace;
+          font-size: 0.72rem;
+          color: #1f2937;
+          animation: fadeInUp 0.7s ease-out 0.5s both;
+        }
+      3:["$","$L14",null,{"children":["$","$L15",null,{"children":[["$","$L16",null,{}],["$","$L17",null,{}],["$","$L18",null,{}],["$","main",null,{"id":"main-content","children":["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1b",null,{"children":["$","$L1c",null,{}]}],"templateStyles":[],"templateScripts":[["$","script","script-0",{"src":"/_next/static/chunks/06wsb2315vvly.js","async":true,"nonce":"$undefined"}]],"notFound":[[["$","style",null,{"children":"$1d"}],"$L1e"],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],"$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27"]}]}]
+4:["$","$L28",null,{"id":"ga4-gtm","strategy":"lazyOnload","src":"https://www.googletagmanager.com/gtag/js?id=G-2EWTKRB03K"}]
+5:["$","$L28",null,{"id":"ga4-config","strategy":"afterInteractive","children":"\n          window.dataLayer = window.dataLayer || [];\n          function gtag(){dataLayer.push(arguments);}\n          gtag('js', new Date());\n          gtag('config', 'G-2EWTKRB03K', { page_path: window.location.pathname });\n        "}]
+6:["","","","",["$","$L28",null,{"id":"ms-clarity","strategy":"lazyOnload","children":"\n          (function(c,l,a,r,i,t,y){\n            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};\n            t=l.createElement(r);t.async=1;t.src=\"https://www.clarity.ms/tag/\"+i;\n            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);\n          })(window, document, \"clarity\", \"script\", \"xm6bumnalq\");\n        "}]]
+8:["$","$1","c",{"children":[null,["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1c",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+b:["$","$1","c",{"children":[null,["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1c",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+d:["$","$1","c",{"children":["$L29",[["$","script","script-0",{"src":"/_next/static/chunks/0mxq6-3hn43o_.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/0nbnatazw8puf.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/1bgv85uso87od.js","async":true,"nonce":"$undefined"}]],["$","$L2a",null,{"children":["$","$2b",null,{"name":"Next.MetadataOutlet","children":"$@2c"}]}]]}]
+e:["$","$1","h",{"children":[null,["$","$L2e",null,{"children":"$L2f"}],["$","$L31",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$2b",null,{"name":"Next.Metadata","children":"$L32"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+13:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+33:I[22016,["$f","$10","$11"],""]
+34:I[95051,["$f","$10","$11"],"default"]
+35:I[87392,["$f","$10","$11"],"default"]
+36:I[2247,["$f","$10","$11"],"default"]
+37:I[32754,["$f","$10","$11"],"default"]
+38:I[64925,["$f","$10","$11"],"default"]
+39:I[53202,["$f","$10","$11"],"default"]
+3a:I[89283,["$f","$10","$11"],"default"]
+3b:I[4345,["$f","$10","$11"],"default"]
+3c:I[46420,["$f","$10","$11"],"default"]
+9:C
+1e:["$","div",null,{"className":"not-found-wrap","children":[["$","div",null,{"className":"grid-bg"}],["$","div",null,{"className":"orbit-ring orbit-ring-1","children":["$","div",null,{"className":"orbit-dot"}]}],["$","div",null,{"className":"orbit-ring orbit-ring-2"}],["$","div",null,{"className":"content-block","children":[["$","div",null,{"className":"badge","children":[["$","span",null,{"className":"badge-dot"}],"Error 404"]}],["$","div",null,{"className":"scanner-box","children":[["$","div",null,{"className":"scan-line"}],["$","div",null,{"className":"four-o-four","aria-hidden":"true","children":"404"}]]}],["$","h1",null,{"className":"headline","children":["Lost in the"," ",["$","span",null,{"style":{"color":"#2563EB"},"children":"Digital Space?"}]]}],["$","p",null,{"className":"sub","children":"The page you're looking for doesn't exist or may have been moved. Let us guide you back to something useful."}],["$","div",null,{"className":"cta-row","children":[["$","$L33",null,{"href":"/","className":"btn-primary","children":"⌂ Go Home"}],["$","$L33",null,{"href":"/contact/","className":"btn-secondary","children":"✉ Contact Us"}]]}],["$","nav",null,{"aria-label":"Quick navigation","children":["$","div",null,{"className":"quick-grid","children":[["$","$L33","/",{"href":"/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⌂"}],["$","span",null,{"className":"quick-label","children":"Home"}],["$","span",null,{"className":"quick-desc","children":"Back to start"}]]}],["$","$L33","/services/",{"href":"/services/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⚡"}],["$","span",null,{"className":"quick-label","children":"Services"}],["$","span",null,{"className":"quick-desc","children":"What we do"}]]}],["$","$L33","/blog/",{"href":"/blog/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✍"}],["$","span",null,{"className":"quick-label","children":"Blog"}],["$","span",null,{"className":"quick-desc","children":"Expert insights"}]]}],["$","$L33","/portfolio/",{"href":"/portfolio/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◈"}],["$","span",null,{"className":"quick-label","children":"Portfolio"}],["$","span",null,{"className":"quick-desc","children":"Our work"}]]}],["$","$L33","/about/",{"href":"/about/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◎"}],["$","span",null,{"className":"quick-label","children":"About"}],["$","span",null,{"className":"quick-desc","children":"Our story"}]]}],["$","$L33","/contact/",{"href":"/contact/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✉"}],["$","span",null,{"className":"quick-label","children":"Contact"}],["$","span",null,{"className":"quick-desc","children":"Get in touch"}]]}]]}]}],["$","p",null,{"className":"error-code","children":"TechGeekStudio · HTTP 404 · Page not found"}]]}]]}]
+1f:["$","$L34",null,{}]
+20:["$","$L35",null,{}]
+21:["$","$L36",null,{}]
+22:["$","$L37",null,{}]
+23:["$","$L38",null,{}]
+24:["$","$L39",null,{}]
+25:["$","$L3a",null,{}]
+26:["$","$L3b",null,{}]
+27:["$","$L3c",null,{}]
+2f:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+3d:"/_next/static/chunks/0mxq6-3hn43o_.js"
+3e:"/_next/static/chunks/0nbnatazw8puf.js"
+3f:"/_next/static/chunks/1bgv85uso87od.js"
+40:I[19404,["$f","$10","$11","$3d","$3e","$3f"],"default"]
+42:I[27201,["$f","$10","$11"],"IconMark"]
+41:T443a,<h2>Finding the Best India App Developers for Your Next Project in 2026</h2>
+<p>If you&#39;re looking for the best India app developers, you&#39;ll find plenty of options - but it&#39;s not just about finding any developer, it&#39;s about finding the right one for your project. The best app development companies can make all the difference. You&#39;ll save time, money, and a whole lot of hassle if you choose wisely. Here&#39;s the thing: India has a very large pool of app developers, so the hard part is choosing well rather than finding someone.</p>
+<h2>Introduction to Indian App Development</h2>
+<p>Indian app developers have been making waves in the global market for years now, and it&#39;s easy to see why. With a huge pool of talented developers, competitive pricing (you can expect to pay anywhere from ₹500 to ₹5,000 per hour, depending on the technology and experience), and a strong focus on innovation, Indian app development companies are an attractive option for businesses of all sizes. Honestly, I&#39;ve seen some amazing work come out of India - from simple e-commerce apps to complex enterprise software solutions. The best India app developers are those that specialize in specific technologies, such as React Native or Flutter, and have a strong portfolio of previous work.</p>
+<h3>What to Look for in an Indian App Development Company</h3>
+<p>When searching for the best India app developers, there are a few key things to look for. Firstly, you want to check their portfolio - have they worked on projects similar to yours? Do they have experience with the technologies you need? Secondly, you want to look at their reviews and ratings - what do previous clients have to say about their work? And finally, you want to consider their pricing - are they competitive, or are they going to break the bank? It&#39;s also worth looking into their approach to app development - do they follow agile methodologies, or do they take a more traditional approach?</p>
+<h3>Indian App Development Pricing Models</h3>
+<p>One of the main advantages of working with Indian app developers is the cost - it&#39;s significantly lower than what you&#39;d pay in the US or Europe. However, it&#39;s not just about finding the cheapest option - you want to make sure you&#39;re getting value for money. There are several pricing models to choose from, including hourly, project-based, and dedicated team. Hourly pricing is great for small projects or those that require a lot of flexibility - you&#39;ll typically pay between ₹500 to ₹2,000 per hour. Project-based pricing is better for larger projects - you&#39;ll pay a fixed fee for the entire project, which can range from ₹50,000 to ₹5,00,000 or more. And dedicated team pricing is ideal for long-term projects - you&#39;ll pay a monthly fee for a team of developers, which can range from ₹1,00,000 to ₹5,00,000 or more per month.</p>
+<h2>How to Choose the Best India App Developers</h2>
+<p><img src="https://images.pexels.com/photos/48606/pexels-photo-48606.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="How to Choose the Best India App Developers — Coding setup with laptop displaying code and smartphone on a wooden table,">
+<em>Photo by <a href="https://www.pexels.com/@negativespace">Negative Space</a> on Pexels</em></p>
+<p>Choosing the best India app developers for your project can be a daunting task - there are so many options to choose from, and it&#39;s hard to know where to start. Here&#39;s what I recommend: start by defining your project requirements - what do you need the app to do, and what technologies do you need to use? Once you have a clear idea of what you need, you can start searching for developers. Look for companies that specialize in your required technologies, and check their portfolio and reviews. You should also consider their communication style - do they respond quickly to emails and messages, or do they take days to get back to you? And finally, you should consider their pricing - are they competitive, or are they going to break the bank? It&#39;s also worth asking about their approach to app development - do they follow agile methodologies, or do they take a more traditional approach?</p>
+<h3>Top Indian App Development Technologies</h3>
+<p>When it comes to app development, there are many technologies to choose from - and the best India app developers will have expertise in at least a few of them. Some of the most popular technologies include React Native, Flutter, and native iOS and Android development. React Native is great for cross-platform development - it allows you to build apps for both iOS and Android using a single codebase. Flutter is also great for cross-platform development - it&#39;s a relatively new technology, but it&#39;s quickly gaining popularity. And native iOS and Android development is ideal for apps that require direct access to device hardware - such as cameras, GPS, and accelerometers.</p>
+<h3>Indian App Development Trends for 2026</h3>
+<p>So, what are the latest trends in Indian app development? Well, for starters, there&#39;s a big focus on artificial intelligence and machine learning - many Indian app development companies are now offering AI and ML services, including <a href="/services/ai-agents/">chatbots</a>, predictive analytics, and image recognition. There&#39;s also a growing demand for Internet of Things (IoT) development - with the increasing popularity of smart home devices and wearables, there&#39;s a need for apps that can communicate with these devices. And finally, there&#39;s a big focus on security - with the increasing number of cyber attacks and data breaches, it&#39;s more important than ever to ensure that your app is secure. Many Indian app development companies now offer security services, including penetration testing, vulnerability assessment and secure coding practices, so ask how they test.</p>
+<h2>Best India App Developers for Different Projects</h2>
+<p>So, who are the best India app developers for different types of projects? Well, it really depends on what you need - but here are a few examples. For e-commerce apps, you might consider companies like Infosys or Wipro - they have a strong track record of delivering high-quality e-commerce solutions. For enterprise software development, you might consider companies like TCS or HCL - they have a strong focus on innovation and have worked with many large enterprises. And for startup app development, you might consider companies like Toptal or Gun.io - they specialize in working with startups and have a strong track record of delivering high-quality apps on time and on budget.</p>
+<h2>Common Questions</h2>
+<p>Here are a few common questions that people ask when looking for the best India app developers:</p>
+<ul>
+<li>Q: How much does it cost to hire an Indian app development company?
+A: The cost of hiring an Indian app development company can vary widely, depending on the technology, experience, and location. However, on average, you can expect to pay between ₹500 to ₹5,000 per hour.</li>
+<li>Q: What is the best way to communicate with Indian app developers?
+A: The best way to communicate with Indian app developers is through a combination of email, phone, and project management tools like Trello or Asana. It&#39;s also a good idea to use video conferencing tools like Zoom or Skype to facilitate face-to-face communication.</li>
+<li>Q: How long does it take to develop an app in India?
+A: The time it takes to develop an app in India can vary widely, depending on the complexity of the app and the experience of the developers. However, on average, you can expect to wait around 3-6 months for a simple app, and up to a year or more for a complex app.</li>
+<li>Q: What are the benefits of hiring an Indian app development company?
+A: The benefits of hiring an Indian app development company include cost savings, access to a large pool of talented developers, and a strong focus on innovation. Indian app development companies are also known for their flexibility and ability to adapt to changing project requirements.</li>
+<li>Q: How do I ensure the quality of the app developed by an Indian company?
+A: To ensure the quality of the app developed by an Indian company, you should carefully review their portfolio and check their reviews and ratings. You should also make sure to define your project requirements clearly, and establish a clear communication channel with the development team.</li>
+</ul>
+<h2>India App Development Market Size and Growth</h2>
+<p><img src="https://images.pexels.com/photos/40739/mobile-phone-smartphone-tablet-white-40739.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="India App Development Market Size and Growth — A white smartphone and tablet placed on a wooden table, showcasing techno">
+<em>Photo by <a href="https://www.pexels.com/@pixabay">Pixabay</a> on Pexels</em></p>
+<p>The Indian app development market is huge - and it&#39;s growing rapidly. The main drivers of this growth are the increasing demand for mobile apps, the growing number of startups and entrepreneurs, and the increasing adoption of digital technologies in India. The best India app developers are those that are able to capitalize on these trends - by offering innovative solutions, competitive pricing, and a strong focus on customer service.</p>
+<h2>Future of Indian App Development</h2>
+<p>So, what does the future hold for Indian app development? Well, it&#39;s looking bright - with the increasing demand for mobile apps, the growing number of startups and entrepreneurs, and the increasing adoption of digital technologies in India. We&#39;re expecting to see a lot of growth in the area of artificial intelligence and machine learning - as well as a increasing focus on security and data protection. It&#39;s also worth noting that the Indian government is actively promoting the growth of the IT industry - through initiatives like the Digital India program and the Startup India initiative. ## Best Practices for Working with Indian App Developers
+Here are a few best practices for working with Indian app developers:</p>
+<ul>
+<li>Define your project requirements clearly - this will help to avoid misunderstandings and ensure that the developers deliver what you need.</li>
+<li>Establish a clear communication channel - this will help to ensure that you&#39;re always up-to-date with the latest developments, and that any issues are addressed quickly.</li>
+<li>Set realistic deadlines and expectations - this will help to avoid disappointments and ensure that the developers are able to deliver high-quality work.</li>
+<li>Monitor progress regularly - this will help to identify any issues early on, and ensure that the developers are on track to meet your deadlines.</li>
+<li>Be open to feedback and suggestions - this will help to ensure that the developers are able to deliver the best possible solution for your needs. By following these best practices, you&#39;ll be able to get the most out of your Indian app development team - and ensure that your project is a success. Remember, finding the best India app developers is just the first step - it&#39;s how you work with them that really matters.</li>
+</ul>
+<section class="faq-section">
+<h2>Frequently Asked Questions</h2>
+<div class="faq-item"><h3>How to find the best app developers in India</h3><p>To find the best app developers in India, research online, check portfolios, and read reviews. You can also ask for referrals from friends or business networks. Look for developers with experience in your required technology stack and a strong track record of delivering successful projects.</p></div>
+<div class="faq-item"><h3>What is the cost of hiring an app developer in India</h3><p>The cost of hiring an app developer in India can range from ₹500 to ₹2,500 per hour, depending on the technology, experience, and location. For a full-time developer, the monthly salary can range from ₹50,000 to ₹200,000.</p></div>
+<div class="faq-item"><h3>How to choose between native and cross-platform app development</h3><p>Choose native app development for high-performance, platform-specific features, and a smooth user experience. Opt for cross-platform development for faster development, cost-effectiveness, and code reuse. Consider factors like project complexity, budget, and target audience to make an informed decision.</p></div>
+<div class="faq-item"><h3>What are the benefits of outsourcing app development to India</h3><p>Outsourcing app development to India offers benefits like cost savings, access to a large talent pool, and faster time-to-market. Indian developers are known for their technical expertise, strong work ethic, and excellent communication skills.</p></div>
+<div class="faq-item"><h3>How to ensure data security when outsourcing app development</h3><p>To ensure data security when outsourcing app development, sign a non-disclosure agreement, use secure communication channels, and implement solid testing and quality assurance processes. Also, ensure the developer follows international security standards and best practices.</p></div>
+<div class="faq-item"><h3>What is the difference between Android and iOS app development</h3><p>Android app development involves creating apps for the Android operating system, using languages like Java or Kotlin. iOS app development involves creating apps for Apple devices, using languages like Swift or Objective-C. The development process, design guidelines, and testing requirements differ significantly between the two platforms.</p></div>
+<div class="faq-item"><h3>How long does it take to develop a mobile app in India</h3><p>The time it takes to develop a mobile app in India can range from a few weeks to several months, depending on the complexity of the project, the technology used, and the experience of the developer. On average, a basic app can take 2-3 months, while a complex app can take 6-12 months.</p></div>
+<div class="faq-item"><h3>What are the latest trends in [mobile app development](/services/app-development/) in India</h3><p>The latest trends in mobile app development in India include the use of artificial intelligence, machine learning, and the Internet of Things. There is also a growing focus on cloud-based services, augmented reality, and virtual reality. Indian developers are adopting these technologies to create innovative and engaging user experiences.</p></div>
+<div class="faq-item"><h3>How to troubleshoot common issues in mobile app development</h3><p>To troubleshoot common issues in mobile app development, identify the problem, gather logs and data, and reproduce the issue. Use tools like debuggers, profilers, and crash reporting services to diagnose and fix the problem. Collaborate with the development team and conduct thorough testing to ensure the issue is resolved.</p></div>
+<div class="faq-item"><h3>What is the role of QA in mobile app development</h3><p>The role of QA in mobile app development involves testing the app for functionality, performance, and usability. QA engineers ensure the app meets the required standards, identify and report defects, and collaborate with the development team to resolve issues. They also conduct testing for security, compatibility, and localization.</p></div>
+<div class="faq-item"><h3>Can I hire a dedicated app developer in India</h3><p>Yes, you can hire a dedicated app developer in India. Many Indian development companies offer dedicated hiring models, where you can hire a developer for a specific period, often with a minimum commitment of 3-6 months. This model offers flexibility, cost-effectiveness, and direct communication with the developer.</p></div>
+<div class="faq-item"><h3>How to measure the success of a mobile app in India</h3><p>To measure the success of a mobile app in India, track key performance indicators like downloads, user engagement, retention rate, and revenue. Use analytics tools to monitor user behavior, identify trends, and make data-driven decisions to improve the app&#039;s performance and user experience.</p></div>
+<div class="faq-item"><h3>What are the most popular programming languages used in India</h3><p>The most popular programming languages used in India include Java, Python, JavaScript, and Kotlin. Indian developers also use frameworks like React Native, Flutter, and Angular to build mobile and web applications.</p></div>
+<div class="faq-item"><h3>How to protect my app idea when outsourcing development to India</h3><p>To protect your app idea when outsourcing development to India, sign a non-disclosure agreement, use secure communication channels, and only share necessary information with the developer. You can also file for a provisional patent or trademark to safeguard your intellectual property.</p></div>
+<div class="faq-item"><h3>What are the advantages of using Indian app developers for startup projects</h3><p>The advantages of using Indian app developers for startup projects include cost savings, access to a large talent pool, and faster time-to-market. Indian developers are also flexible, adaptable, and willing to work with startups to bring their ideas to life. They offer a range of services, from development to testing and deployment.</p></div>
+</section>
+
+<h2>Related reading</h2>
+<ul>
+<li>Best Mobile App Devs India</li>
+<li>Bangalore App Dev</li>
+<li>Best Mobile App Developers in India: How to Vet Them Without Getting Burned</li>
+</ul>
+29:[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"Best India App Developers\",\"description\":\"# Finding the Best India App Developers for Your Next Project in 2026\\nIf you're looking for the best India app developers, you'll find plenty of options - but it's not just about finding any developer, it's about finding...\",\"image\":\"https://techgeekstudio.com/storage/blog-images/best-india-app-developers-Sd0B0TPe.jpg\",\"author\":{\"@type\":\"Person\",\"name\":\"Amit Ray\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"TechGeekStudio\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://techgeekstudio.com/logo.png\"}},\"datePublished\":\"2026-06-16T06:00:15.000000Z\",\"dateModified\":\"2026-09-19T16:13:52.000000Z\",\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"https://techgeekstudio.com/blog/best-india-app-developers-aiBH\"},\"keywords\":\"best india app developers\",\"wordCount\":2581,\"timeRequired\":\"PT13M\"}"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://techgeekstudio.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Blog\",\"item\":\"https://techgeekstudio.com/blog\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Best India App Developers\",\"item\":\"https://techgeekstudio.com/blog/best-india-app-developers-aiBH\"}]}"}}],["$","$L40",null,{"slug":"best-india-app-developers-aiBH","initialPost":{"id":114,"title":"Best India App Developers","slug":"best-india-app-developers-aiBH","excerpt":"# Finding the Best India App Developers for Your Next Project in 2026\nIf you're looking for the best India app developers, you'll find plenty of options - but it's not just about finding any developer, it's about finding...","content":"$41","featured_image":"https://techgeekstudio.com/storage/blog-images/best-india-app-developers-Sd0B0TPe.jpg","seo_title":"Hire Best India App Developers for Mobile & Web","seo_description":"Find and hire the best India app developers for your next project. Get expert mobile and web development services at affordable prices, starting from ₹500/","canonical_url":null,"schema_markup":{"article":{"@context":"https://schema.org","@type":"Article","headline":"Best India App Developers","description":"Find and hire the best India app developers for your next project. Get expert mobile and web development services at affordable prices, starting from ₹500/hour. Contact us today!","author":{"@type":"Organization","name":"TechGeekStudio"},"publisher":{"@type":"Organization","name":"TechGeekStudio","logo":{"@type":"ImageObject","url":"https://techgeekstudio.com/logo.png"}},"datePublished":"2026-06-16T06:00:15.835750Z","dateModified":"2026-06-16T06:00:15.835876Z"},"faq":{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How to find the best app developers in India","acceptedAnswer":{"@type":"Answer","text":"To find the best app developers in India, research online, check portfolios, and read reviews. You can also ask for referrals from friends or business networks. Look for developers with experience in your required technology stack and a strong track record of delivering successful projects."}},{"@type":"Question","name":"What is the cost of hiring an app developer in India","acceptedAnswer":{"@type":"Answer","text":"The cost of hiring an app developer in India can range from ₹500 to ₹2,500 per hour, depending on the technology, experience, and location. For a full-time developer, the monthly salary can range from ₹50,000 to ₹200,000."}},{"@type":"Question","name":"How to choose between native and cross-platform app development","acceptedAnswer":{"@type":"Answer","text":"Choose native app development for high-performance, platform-specific features, and a seamless user experience. Opt for cross-platform development for faster development, cost-effectiveness, and code reuse. Consider factors like project complexity, budget, and target audience to make an informed decision."}},{"@type":"Question","name":"What are the benefits of outsourcing app development to India","acceptedAnswer":{"@type":"Answer","text":"Outsourcing app development to India offers benefits like cost savings, access to a large talent pool, and faster time-to-market. Indian developers are known for their technical expertise, strong work ethic, and excellent communication skills."}},{"@type":"Question","name":"How to ensure data security when outsourcing app development","acceptedAnswer":{"@type":"Answer","text":"To ensure data security when outsourcing app development, sign a non-disclosure agreement, use secure communication channels, and implement robust testing and quality assurance processes. Also, ensure the developer follows international security standards and best practices."}},{"@type":"Question","name":"What is the difference between Android and iOS app development","acceptedAnswer":{"@type":"Answer","text":"Android app development involves creating apps for the Android operating system, using languages like Java or Kotlin. iOS app development involves creating apps for Apple devices, using languages like Swift or Objective-C. The development process, design guidelines, and testing requirements differ significantly between the two platforms."}},{"@type":"Question","name":"How long does it take to develop a mobile app in India","acceptedAnswer":{"@type":"Answer","text":"The time it takes to develop a mobile app in India can range from a few weeks to several months, depending on the complexity of the project, the technology used, and the experience of the developer. On average, a basic app can take 2-3 months, while a complex app can take 6-12 months."}},{"@type":"Question","name":"What are the latest trends in mobile app development in India","acceptedAnswer":{"@type":"Answer","text":"The latest trends in mobile app development in India include the use of artificial intelligence, machine learning, and the Internet of Things. There is also a growing focus on cloud-based services, augmented reality, and virtual reality. Indian developers are adopting these technologies to create innovative and engaging user experiences."}},{"@type":"Question","name":"How to troubleshoot common issues in mobile app development","acceptedAnswer":{"@type":"Answer","text":"To troubleshoot common issues in mobile app development, identify the problem, gather logs and data, and reproduce the issue. Use tools like debuggers, profilers, and crash reporting services to diagnose and fix the problem. Collaborate with the development team and conduct thorough testing to ensure the issue is resolved."}},{"@type":"Question","name":"What is the role of QA in mobile app development","acceptedAnswer":{"@type":"Answer","text":"The role of QA in mobile app development involves testing the app for functionality, performance, and usability. QA engineers ensure the app meets the required standards, identify and report defects, and collaborate with the development team to resolve issues. They also conduct testing for security, compatibility, and localization."}},{"@type":"Question","name":"Can I hire a dedicated app developer in India","acceptedAnswer":{"@type":"Answer","text":"Yes, you can hire a dedicated app developer in India. Many Indian development companies offer dedicated hiring models, where you can hire a developer for a specific period, often with a minimum commitment of 3-6 months. This model offers flexibility, cost-effectiveness, and direct communication with the developer."}},{"@type":"Question","name":"How to measure the success of a mobile app in India","acceptedAnswer":{"@type":"Answer","text":"To measure the success of a mobile app in India, track key performance indicators like downloads, user engagement, retention rate, and revenue. Use analytics tools to monitor user behavior, identify trends, and make data-driven decisions to improve the app's performance and user experience."}},{"@type":"Question","name":"What are the most popular programming languages used in India","acceptedAnswer":{"@type":"Answer","text":"The most popular programming languages used in India include Java, Python, JavaScript, and Kotlin. Indian developers also use frameworks like React Native, Flutter, and Angular to build mobile and web applications."}},{"@type":"Question","name":"How to protect my app idea when outsourcing development to India","acceptedAnswer":{"@type":"Answer","text":"To protect your app idea when outsourcing development to India, sign a non-disclosure agreement, use secure communication channels, and only share necessary information with the developer. You can also file for a provisional patent or trademark to safeguard your intellectual property."}},{"@type":"Question","name":"What are the advantages of using Indian app developers for startup projects","acceptedAnswer":{"@type":"Answer","text":"The advantages of using Indian app developers for startup projects include cost savings, access to a large talent pool, and faster time-to-market. Indian developers are also flexible, adaptable, and willing to work with startups to bring their ideas to life. They offer a range of services, from development to testing and deployment."}}]},"imageAlt":"Team of best India app developers collaborating over code on laptop","imageSuggestedName":"best-india-app-developers-featured.webp","ImageObject":{"@type":"ImageObject","url":"https://techgeekstudio.com/storage/blog-images/best-india-app-developers-Sd0B0TPe.jpg","description":"Team of best India app developers collaborating over code on laptop","name":"Best India App Developers","contentUrl":"https://techgeekstudio.com/storage/blog-images/best-india-app-developers-Sd0B0TPe.jpg","encodingFormat":"image/webp","caption":"Team of best India app developers collaborating over code on laptop"},"imageSeoAt":"2026-08-22T13:48:53+00:00"},"published_at":"2026-06-16T06:00:15.000000Z","reading_time":13,"word_count":2581,"author_id":1,"category_id":null,"status":"published","tags":["India app developers","Mobile app development","Web development companies","Best app development companies","Indian app developers","Android app development","iOS app development","Custom app development"],"target_keyword":"best india app developers","ai_generated":true,"created_at":"2026-06-16T06:00:15.000000Z","updated_at":"2026-09-19T16:13:52.000000Z","author":{"id":1,"name":"Amit Ray"},"category":null}}]]
+2c:null
+32:[["$","title","0",{"children":"Hire Best India App Developers for Mobile & Web | TechGeekStudio"}],["$","meta","1",{"name":"description","content":"Find and hire the best India app developers for your next project. Get expert mobile and web development services at affordable prices, starting from ₹500/"}],["$","meta","2",{"name":"author","content":"Amit Ray"}],["$","meta","3",{"name":"keywords","content":"best india app developers"}],["$","meta","4",{"name":"creator","content":"TechGeekStudio"}],["$","meta","5",{"name":"robots","content":"index, follow"}],["$","meta","6",{"name":"googlebot","content":"index, follow"}],["$","link","7",{"rel":"canonical","href":"https://techgeekstudio.com/blog/best-india-app-developers-aiBH/"}],["$","meta","8",{"property":"og:title","content":"Hire Best India App Developers for Mobile & Web"}],["$","meta","9",{"property":"og:description","content":"Find and hire the best India app developers for your next project. Get expert mobile and web development services at affordable prices, starting from ₹500/"}],["$","meta","10",{"property":"og:url","content":"https://techgeekstudio.com/blog/best-india-app-developers-aiBH/"}],["$","meta","11",{"property":"og:image","content":"https://techgeekstudio.com/storage/blog-images/best-india-app-developers-Sd0B0TPe.jpg"}],["$","meta","12",{"property":"og:image:width","content":"1200"}],["$","meta","13",{"property":"og:image:height","content":"630"}],["$","meta","14",{"property":"og:image:alt","content":"Best India App Developers"}],["$","meta","15",{"property":"og:type","content":"article"}],["$","meta","16",{"property":"article:published_time","content":"2026-06-16T06:00:15.000000Z"}],["$","meta","17",{"property":"article:modified_time","content":"2026-09-19T16:13:52.000000Z"}],["$","meta","18",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","19",{"name":"twitter:title","content":"Hire Best India App Developers for Mobile & Web"}],["$","meta","20",{"name":"twitter:description","content":"Find and hire the best India app developers for your next project. Get expert mobile and web development services at affordable prices, starting from ₹500/"}],["$","meta","21",{"name":"twitter:image","content":"https://techgeekstudio.com/storage/blog-images/best-india-app-developers-Sd0B0TPe.jpg"}],["$","link","22",{"rel":"icon","href":"/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","link","23",{"rel":"icon","href":"/favicon.svg","type":"image/svg+xml"}],["$","link","24",{"rel":"icon","href":"/favicon-32x32.png","type":"image/png","sizes":"32x32"}],["$","link","25",{"rel":"icon","href":"/favicon-16x16.png","type":"image/png","sizes":"16x16"}],["$","link","26",{"rel":"icon","href":"/favicon.ico","type":"image/x-icon"}],["$","link","27",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png","sizes":"180x180"}],["$","link","28",{"rel":"icon","href":"/favicon-192x192.png","sizes":"192x192"}],["$","$L42","29",{}]]

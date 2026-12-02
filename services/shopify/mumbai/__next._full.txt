@@ -1,0 +1,401 @@
+1:"$Sreact.fragment"
+11:"/_next/static/chunks/27e2u1-8g6zqk.js"
+12:"/_next/static/chunks/2b_pyui685_v_.js"
+13:"/_next/static/chunks/1cd5iye1yir9o.js"
+14:I[68027,["$11","$12","$13"],"default",1]
+:HL["/_next/static/chunks/30sz5mu6j0eq_.css","style"]
+:HL["/_next/static/media/Inter-s.p.0gsaq8ukbf34m.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/JetBrainsMono-s.p.2rmhnsrc80fag.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSans-s.p.1nsast9qgxif8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSansItalic-s.p.3ay2isny9j-bi.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/Syne-s.p.0q5yk5_7q8isg.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2:Ta03,{"@context":"https://schema.org","@graph":[{"@type":["Organization","LocalBusiness","ProfessionalService"],"@id":"https://techgeekstudio.com/#organization","name":"TechGeekStudio","url":"https://techgeekstudio.com","logo":{"@type":"ImageObject","url":"https://techgeekstudio.com/favicon-192x192.png","width":192,"height":192},"image":"https://techgeekstudio.com/og/home.png","description":"Delhi-based digital marketing agency specialising in SEO, Google Ads, social media, conversion-focused websites and AI automation for businesses in India, the US, the UK, the Middle East and Australia.","telephone":"+919354223369","email":"hello@techgeekstudio.com","address":{"@type":"PostalAddress","streetAddress":"E-23, Harijan Basti","addressLocality":"Delhi","addressRegion":"Delhi","postalCode":"110096","addressCountry":"IN"},"geo":{"@type":"GeoCoordinates","latitude":28.6063,"longitude":77.3152},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"19:00"}],"priceRange":"₹₹","currenciesAccepted":"INR","paymentAccepted":"Cash, Credit Card, UPI, Bank Transfer","areaServed":["India","United States","United Kingdom","United Arab Emirates","Saudi Arabia","Australia"],"knowsAbout":["Search engine optimization","Local SEO","Google Ads","Pay-per-click advertising","Social media marketing","Content marketing","Email marketing","WhatsApp marketing","Conversion rate optimization","Lead generation","Web design","Shopify development","AI automation","AI agents","CRM development","Mobile app development"],"serviceType":["SEO Services","PPC Advertising","Social Media Marketing","Web Design","AI Automation","Content Marketing","Graphic Design","Mobile App Development","CRM Development"],"founder":{"@type":"Person","name":"Amit Ray","jobTitle":"Founder & CEO"},"sameAs":["https://www.linkedin.com/company/techgeekstudio","https://www.instagram.com/techgeekstudio","https://twitter.com/techgeekstudio","https://www.facebook.com/profile.php?id=61591901880669","https://in.pinterest.com/techgeekstudio/"]},{"@type":"WebSite","@id":"https://techgeekstudio.com/#website","url":"https://techgeekstudio.com","name":"TechGeekStudio","description":"India's AI-Powered Digital Marketing Agency","publisher":{"@id":"https://techgeekstudio.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://techgeekstudio.com/blog?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}9:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$Lf","p":false,"v":null}}]]
+c:[["children",{"s":{"n":"city","t":"d","k":"mumbai","s":[]},"h":66048,"d":{"r":"$Ld","p":false,"v":"$9"},"c":"$Qe"}]]
+a:[["children",{"s":{"n":"service","t":"d","k":"shopify","s":["ai-agents","ai-automation","ai-marketing","ai-search-visibility","app-development","cms-development","content-marketing","conversion-rate-optimization","crm","ecommerce-seo","email-marketing","google-ads","graphic-design","lead-generation","local-seo","marketing-automation","ppc","seo","shopify","social-media","technical-seo","ui-ux","web-design","web-development","whatsapp-marketing","white-label","wordpress-development"]},"h":197120,"d":{"r":"$Lb","p":false,"v":"$9"},"c":"$Qc"}]]
+7:[["children",{"s":"services","h":131584,"d":{"r":"$L8","p":false,"v":"$9"},"c":"$Qa"}]]
+0:{"P":null,"c":["","services","shopify","mumbai",""],"q":"","i":false,"t":{"t":{"s":"","h":131600,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/27e2u1-8g6zqk.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/2b_pyui685_v_.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/1cd5iye1yir9o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"kIn5da_variable p5xfBG_variable _6jmlyq_variable SUfubq_variable","children":[["$","head",null,{"children":[["$","meta",null,{"name":"theme-color","content":"#F8F9FA"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"children":[["$","a",null,{"href":"#main-content","className":"skip-nav","children":"Skip to main content"}],"$L3","$L4","$L5","$L6"]}]]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":"$L10","p":false,"v":null}},"m":"$undefined","G":["$14",["$L15"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"mifCgTJLuS64tUfUnybv5"}
+16:I[83642,["$11","$12","$13"],"AuthProvider"]
+17:I[65898,["$11","$12","$13"],"default"]
+18:I[57201,["$11","$12","$13"],"default"]
+19:I[14434,["$11","$12","$13"],"default"]
+1a:I[7988,["$11","$12","$13"],"default"]
+1b:I[39756,["$11","$12","$13"],"default"]
+1c:"/_next/static/chunks/06wsb2315vvly.js"
+1d:I[98168,["$11","$12","$13","$1c"],"default"]
+1e:I[37457,["$11","$12","$13"],"default"]
+2a:I[79520,["$11","$12","$13"],""]
+2c:I[97367,["$11","$12","$13"],"OutletBoundary"]
+2d:"$Sreact.suspense"
+2f:"ViewportBoundary"
+30:I[97367,["$11","$12","$13"],"$2f"]
+32:"MetadataBoundary"
+33:I[97367,["$11","$12","$13"],"$32"]
+1f:T2126,
+        @keyframes floatUp {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-18px); }
+        }
+        @keyframes glowPulse {
+          0%, 100% { text-shadow: 0 0 20px #2563EB, 0 0 40px #2563EB, 0 0 80px #2563EB33; }
+          50% { text-shadow: 0 0 40px #4338CA, 0 0 80px #4338CA, 0 0 120px #4338CA55; }
+        }
+        @keyframes scanLine {
+          0% { top: -2px; }
+          100% { top: 100%; }
+        }
+        @keyframes fadeInUp {
+          from { opacity: 0; transform: translateY(30px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes borderGlow {
+          0%, 100% { border-color: #2563EB44; box-shadow: 0 0 12px #2563EB22; }
+          50% { border-color: #4338CA66; box-shadow: 0 0 20px #4338CA33; }
+        }
+        @keyframes spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+        @keyframes counterSpin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(-360deg); }
+        }
+        @keyframes particleFloat {
+          0% { opacity: 0; transform: translateY(0) scale(0); }
+          20% { opacity: 1; transform: translateY(-20px) scale(1); }
+          80% { opacity: 1; }
+          100% { opacity: 0; transform: translateY(-80px) scale(0.5); }
+        }
+
+        .not-found-wrap {
+          min-height: 100vh;
+          background: #F8F9FA;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding: 2rem 1.5rem;
+          position: relative;
+          overflow: hidden;
+          font-family: system-ui, -apple-system, sans-serif;
+        }
+        .not-found-wrap::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background:
+            radial-gradient(ellipse 60% 40% at 30% 20%, #4338CA18 0%, transparent 60%),
+            radial-gradient(ellipse 50% 35% at 75% 75%, #7C3AED14 0%, transparent 55%),
+            radial-gradient(ellipse 40% 30% at 60% 10%, #2563EB10 0%, transparent 50%);
+          pointer-events: none;
+        }
+        .grid-bg {
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(#2563EB08 1px, transparent 1px),
+            linear-gradient(90deg, #2563EB08 1px, transparent 1px);
+          background-size: 60px 60px;
+          pointer-events: none;
+        }
+        .four-o-four {
+          font-size: clamp(7rem, 22vw, 16rem);
+          font-weight: 700;
+          line-height: 1;
+          letter-spacing: -0.04em;
+          color: transparent;
+          -webkit-text-stroke: 2px #2563EB;
+          animation: floatUp 4s ease-in-out infinite, glowPulse 3s ease-in-out infinite;
+          position: relative;
+          user-select: none;
+        }
+        .four-o-four::after {
+          content: '404';
+          position: absolute;
+          inset: 0;
+          color: #2563EB;
+          opacity: 0.05;
+          filter: blur(12px);
+          transform: scale(1.02);
+        }
+        .scanner-box {
+          position: relative;
+          display: inline-block;
+          overflow: hidden;
+        }
+        .scan-line {
+          position: absolute;
+          left: 0;
+          right: 0;
+          height: 2px;
+          background: linear-gradient(90deg, transparent, #2563EB, transparent);
+          animation: scanLine 2.5s linear infinite;
+          pointer-events: none;
+        }
+        .orbit-ring {
+          position: absolute;
+          border-radius: 50%;
+          border: 1px solid #4338CA33;
+          pointer-events: none;
+        }
+        .orbit-ring-1 {
+          width: 400px; height: 400px;
+          top: 50%; left: 50%;
+          margin-top: -200px; margin-left: -200px;
+          animation: spin 20s linear infinite;
+        }
+        .orbit-ring-2 {
+          width: 600px; height: 600px;
+          top: 50%; left: 50%;
+          margin-top: -300px; margin-left: -300px;
+          border-color: #7C3AED18;
+          animation: counterSpin 30s linear infinite;
+        }
+        .orbit-dot {
+          position: absolute;
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          top: -3px;
+          left: 50%;
+          margin-left: -3px;
+          box-shadow: 0 0 8px #2563EB;
+        }
+        .content-block {
+          text-align: center;
+          z-index: 10;
+          animation: fadeInUp 0.7s ease-out both;
+        }
+        .badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: #2563EB15;
+          border: 1px solid #2563EB40;
+          border-radius: 50px;
+          padding: 6px 16px;
+          font-size: 0.78rem;
+          color: #2563EB;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          margin-bottom: 1.5rem;
+        }
+        .badge-dot {
+          width: 6px; height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          display: inline-block;
+          box-shadow: 0 0 6px #2563EB;
+        }
+        .headline {
+          font-size: clamp(1.5rem, 4vw, 2.25rem);
+          font-weight: 700;
+          color: #fff;
+          margin: 1rem 0 0.75rem;
+          line-height: 1.2;
+          animation: fadeInUp 0.7s ease-out 0.1s both;
+        }
+        .sub {
+          color: #6b7280;
+          font-size: 1rem;
+          max-width: 480px;
+          margin: 0 auto 2.5rem;
+          line-height: 1.6;
+          animation: fadeInUp 0.7s ease-out 0.2s both;
+        }
+        .cta-row {
+          display: flex;
+          gap: 1rem;
+          justify-content: center;
+          flex-wrap: wrap;
+          margin-bottom: 3rem;
+          animation: fadeInUp 0.7s ease-out 0.3s both;
+        }
+        .btn-primary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: linear-gradient(135deg, #2563EB, #00cc7a);
+          color: #F8F9FA;
+          font-weight: 700;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          text-decoration: none;
+          transition: transform 0.2s, box-shadow 0.2s;
+          box-shadow: 0 4px 20px #2563EB44;
+        }
+        .btn-primary:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 30px #2563EB66;
+        }
+        .btn-secondary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: transparent;
+          color: #e5e7eb;
+          font-weight: 600;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          border: 1px solid #374151;
+          text-decoration: none;
+          transition: border-color 0.2s, color 0.2s, transform 0.2s;
+        }
+        .btn-secondary:hover {
+          border-color: #4338CA88;
+          color: #c084fc;
+          transform: translateY(-2px);
+        }
+        .quick-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 0.75rem;
+          max-width: 560px;
+          width: 100%;
+          margin: 0 auto;
+          animation: fadeInUp 0.7s ease-out 0.4s both;
+        }
+        @media (max-width: 480px) {
+          .quick-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        .quick-card {
+          background: #F1F5F9;
+          border: 1px solid #1f2937;
+          border-radius: 12px;
+          padding: 14px 12px;
+          text-decoration: none;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 4px;
+          transition: border-color 0.25s, transform 0.2s, background 0.25s;
+          text-align: center;
+        }
+        .quick-card:hover {
+          border-color: #2563EB55;
+          background: #2563EB08;
+          transform: translateY(-3px);
+          animation: borderGlow 2s ease-in-out infinite;
+        }
+        .quick-icon {
+          font-size: 1.4rem;
+          line-height: 1;
+          margin-bottom: 2px;
+        }
+        .quick-label {
+          font-size: 0.85rem;
+          font-weight: 600;
+          color: #e5e7eb;
+        }
+        .quick-desc {
+          font-size: 0.7rem;
+          color: #4b5563;
+        }
+        .error-code {
+          margin-top: 3rem;
+          font-family: monospace;
+          font-size: 0.72rem;
+          color: #1f2937;
+          animation: fadeInUp 0.7s ease-out 0.5s both;
+        }
+      3:["$","$L16",null,{"children":["$","$L17",null,{"children":[["$","$L18",null,{}],["$","$L19",null,{}],["$","$L1a",null,{}],["$","main",null,{"id":"main-content","children":["$","$L1b",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1d",null,{"children":["$","$L1e",null,{}]}],"templateStyles":[],"templateScripts":[["$","script","script-0",{"src":"/_next/static/chunks/06wsb2315vvly.js","async":true,"nonce":"$undefined"}]],"notFound":[[["$","style",null,{"children":"$1f"}],"$L20"],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],"$L21","$L22","$L23","$L24","$L25","$L26","$L27","$L28","$L29"]}]}]
+4:["$","$L2a",null,{"id":"ga4-gtm","strategy":"lazyOnload","src":"https://www.googletagmanager.com/gtag/js?id=G-2EWTKRB03K"}]
+5:["$","$L2a",null,{"id":"ga4-config","strategy":"afterInteractive","children":"\n          window.dataLayer = window.dataLayer || [];\n          function gtag(){dataLayer.push(arguments);}\n          gtag('js', new Date());\n          gtag('config', 'G-2EWTKRB03K', { page_path: window.location.pathname });\n        "}]
+6:["","","","",["$","$L2a",null,{"id":"ms-clarity","strategy":"lazyOnload","children":"\n          (function(c,l,a,r,i,t,y){\n            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};\n            t=l.createElement(r);t.async=1;t.src=\"https://www.clarity.ms/tag/\"+i;\n            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);\n          })(window, document, \"clarity\", \"script\", \"xm6bumnalq\");\n        "}]]
+8:["$","$1","c",{"children":[null,["$","$L1b",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1e",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+b:["$","$1","c",{"children":[null,["$","$L1b",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1e",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+d:["$","$1","c",{"children":[null,["$","$L1b",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1e",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+f:["$","$1","c",{"children":["$L2b",[["$","script","script-0",{"src":"/_next/static/chunks/1rl3_qp-kn8lx.js","async":true,"nonce":"$undefined"}]],["$","$L2c",null,{"children":["$","$2d",null,{"name":"Next.MetadataOutlet","children":"$@2e"}]}]]}]
+10:["$","$1","h",{"children":[null,["$","$L30",null,{"children":"$L31"}],["$","$L33",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$2d",null,{"name":"Next.Metadata","children":"$L34"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+15:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+35:"/_next/static/chunks/1rl3_qp-kn8lx.js"
+36:I[22016,["$11","$12","$13","$35"],""]
+37:I[95051,["$11","$12","$13"],"default"]
+38:I[87392,["$11","$12","$13"],"default"]
+39:I[2247,["$11","$12","$13"],"default"]
+3a:I[32754,["$11","$12","$13"],"default"]
+3b:I[64925,["$11","$12","$13"],"default"]
+3c:I[53202,["$11","$12","$13"],"default"]
+3d:I[89283,["$11","$12","$13"],"default"]
+3e:I[4345,["$11","$12","$13"],"default"]
+3f:I[46420,["$11","$12","$13"],"default"]
+9:C
+20:["$","div",null,{"className":"not-found-wrap","children":[["$","div",null,{"className":"grid-bg"}],["$","div",null,{"className":"orbit-ring orbit-ring-1","children":["$","div",null,{"className":"orbit-dot"}]}],["$","div",null,{"className":"orbit-ring orbit-ring-2"}],["$","div",null,{"className":"content-block","children":[["$","div",null,{"className":"badge","children":[["$","span",null,{"className":"badge-dot"}],"Error 404"]}],["$","div",null,{"className":"scanner-box","children":[["$","div",null,{"className":"scan-line"}],["$","div",null,{"className":"four-o-four","aria-hidden":"true","children":"404"}]]}],["$","h1",null,{"className":"headline","children":["Lost in the"," ",["$","span",null,{"style":{"color":"#2563EB"},"children":"Digital Space?"}]]}],["$","p",null,{"className":"sub","children":"The page you're looking for doesn't exist or may have been moved. Let us guide you back to something useful."}],["$","div",null,{"className":"cta-row","children":[["$","$L36",null,{"href":"/","className":"btn-primary","children":"⌂ Go Home"}],["$","$L36",null,{"href":"/contact/","className":"btn-secondary","children":"✉ Contact Us"}]]}],["$","nav",null,{"aria-label":"Quick navigation","children":["$","div",null,{"className":"quick-grid","children":[["$","$L36","/",{"href":"/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⌂"}],["$","span",null,{"className":"quick-label","children":"Home"}],["$","span",null,{"className":"quick-desc","children":"Back to start"}]]}],["$","$L36","/services/",{"href":"/services/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⚡"}],["$","span",null,{"className":"quick-label","children":"Services"}],["$","span",null,{"className":"quick-desc","children":"What we do"}]]}],["$","$L36","/blog/",{"href":"/blog/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✍"}],["$","span",null,{"className":"quick-label","children":"Blog"}],["$","span",null,{"className":"quick-desc","children":"Expert insights"}]]}],["$","$L36","/portfolio/",{"href":"/portfolio/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◈"}],["$","span",null,{"className":"quick-label","children":"Portfolio"}],["$","span",null,{"className":"quick-desc","children":"Our work"}]]}],["$","$L36","/about/",{"href":"/about/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◎"}],["$","span",null,{"className":"quick-label","children":"About"}],["$","span",null,{"className":"quick-desc","children":"Our story"}]]}],["$","$L36","/contact/",{"href":"/contact/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✉"}],["$","span",null,{"className":"quick-label","children":"Contact"}],["$","span",null,{"className":"quick-desc","children":"Get in touch"}]]}]]}]}],["$","p",null,{"className":"error-code","children":"TechGeekStudio · HTTP 404 · Page not found"}]]}]]}]
+21:["$","$L37",null,{}]
+22:["$","$L38",null,{}]
+23:["$","$L39",null,{}]
+24:["$","$L3a",null,{}]
+25:["$","$L3b",null,{}]
+26:["$","$L3c",null,{}]
+27:["$","$L3d",null,{}]
+28:["$","$L3e",null,{}]
+29:["$","$L3f",null,{}]
+40:Ta1c,{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much do Shopify development cost in Mumbai?","acceptedAnswer":{"@type":"Answer","text":"We quote shopify & e-commerce development in Mumbai per project rather than from a price list. The right investment depends on your goals, competition and timeline — we'll recommend a scope and budget after a free consultation, with no obligation."}},{"@type":"Question","name":"Why choose TechGeekStudio for Shopify development in Mumbai?","acceptedAnswer":{"@type":"Answer","text":"We pair shopify store design & development expertise with a real understanding of the Mumbai market — its Finance & Banking, Real Estate, E-commerce sectors and buyer behaviour. You get a senior team, transparent reporting, and a focus on the leads and revenue that matter, not vanity metrics."}},{"@type":"Question","name":"How soon will we see results from Shopify development?","acceptedAnswer":{"@type":"Answer","text":"Paid channels can drive enquiries within days, while SEO and content compound over 3–6 months. We set clear expectations up front and report progress against agreed goals every month so you always know where things stand."}},{"@type":"Question","name":"Do you work with Mumbai businesses of our size?","acceptedAnswer":{"@type":"Answer","text":"Yes. We work with startups, SMEs and established brands across Mumbai and beyond. Scope and budget are tailored to your stage — book a free consultation and we'll show you exactly what's possible."}},{"@type":"Question","name":"Do you build campaigns for specific Mumbai localities?","acceptedAnswer":{"@type":"Answer","text":"Yes. We regularly shape SEO content and ad targeting around areas like BKC, Andheri, Powai, Thane, Navi Mumbai, and Lower Parel so the messaging matches local intent instead of sounding generic city-wide."}},{"@type":"Question","name":"How much should a Mumbai business budget for SEO or Google Ads?","acceptedAnswer":{"@type":"Answer","text":"Most Mumbai SMEs start between ₹15,000 and ₹60,000 per month depending on competition, website readiness, and lead value. High-CPC sectors often need stronger landing pages before they need bigger budgets."}},{"@type":"Question","name":"Can TechGeekStudio help if our current agency is generating poor-quality leads?","acceptedAnswer":{"@type":"Answer","text":"Yes. One of our first fixes is to audit lead quality by keyword, ad set, geography, and landing page. In Mumbai, that usually reveals budget being wasted on broad targeting or weak conversion journeys."}}]}2b:[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"@id\":\"https://techgeekstudio.com/services/shopify/mumbai#service\",\"name\":\"Shopify & E-commerce Development in Mumbai\",\"serviceType\":\"Shopify Store Design & Development\",\"description\":\"High-converting Shopify stores built to sell, scale and run themselves.\",\"provider\":{\"@type\":\"Organization\",\"name\":\"TechGeekStudio\",\"url\":\"https://techgeekstudio.com\",\"telephone\":\"+91-93542-23369\",\"email\":\"hello@techgeekstudio.com\"},\"areaServed\":[{\"@type\":\"City\",\"name\":\"Mumbai\"},{\"@type\":\"Country\",\"name\":\"India\"}]}"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://techgeekstudio.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Services\",\"item\":\"https://techgeekstudio.com/services\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Shopify & E-commerce Development\",\"item\":\"https://techgeekstudio.com/services/shopify\"},{\"@type\":\"ListItem\",\"position\":4,\"name\":\"Mumbai\",\"item\":\"https://techgeekstudio.com/services/shopify/mumbai\"}]}"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$40"}}],"$L41","$L42"]
+41:["$","main",null,{"className":"pg-wrap","children":[["$","nav",null,{"className":"pg-crumbs","aria-label":"Breadcrumb","children":[["$","$L36",null,{"href":"/","children":"Home"}],["$","span",null,{"children":"/"}],["$","$L36",null,{"href":"/services","children":"Services"}],["$","span",null,{"children":"/"}],["$","$L36",null,{"href":"/services/shopify","children":"Shopify Development"}],["$","span",null,{"children":"/"}],["$","span",null,{"className":"pg-crumb-current","children":"Mumbai"}]]}],["$","header",null,{"className":"pg-hero","children":[["$","span",null,{"className":"pg-badge","children":["🛍️"," ","Shopify Development"," · ","Mumbai"]}],["$","h1",null,{"children":["Shopify & E-commerce Development"," in ",["$","span",null,{"className":"pg-grad","children":"Mumbai"}]]}],["$","p",null,{"className":"pg-sub","children":"High-converting Shopify stores built to sell, scale and run themselves."}],["$","div",null,{"className":"pg-cta-row","children":[["$","$L36",null,{"href":"/contact","className":"pg-btn pg-btn-primary","children":"Get a free consultation →"}],["$","$L36",null,{"href":"/pricing","className":"pg-btn pg-btn-outline","children":"See pricing"}]]}],["$","p",null,{"className":"pg-price","children":["Custom quote"," · Tailored to your goals · No long lock-ins"]}]]}],["$","section",null,{"className":"pg-section","children":[["$","p",null,{"className":"pg-lead","children":"Your store is your storefront, salesperson and checkout in one. We design and build fast, conversion-focused Shopify stores — and the marketing engine around them — so you turn browsers into buyers and one-time shoppers into repeat customers."}],["$","p",null,{"className":"pg-body","children":["In Mumbai, the opportunity is real. ","Mumbai is India's financial and media capital, so search and ad auctions for finance, real estate, retail and professional services are among the most contested in the country. Neighbourhood intent matters too: buyers in Andheri, Powai or Navi Mumbai often search differently from buyers in South Mumbai."]}]]}],["$","section",null,{"className":"pg-section","children":[["$","h2",null,{"children":"What our Shopify & E-commerce Development in Mumbai include"}],["$","div",null,{"className":"pg-grid","children":[["$","div","Custom Store Design",{"className":"pg-card","children":[["$","h3",null,{"children":"Custom Store Design"}],["$","p",null,{"children":"On-brand, mobile-first storefronts designed to build trust and drive add-to-carts."}]]}],["$","div","Theme & Custom Development",{"className":"pg-card","children":[["$","h3",null,{"children":"Theme & Custom Development"}],["$","p",null,{"children":"Custom themes, sections and Liquid work tailored to how your products actually sell."}]]}],["$","div","Conversion Rate Optimisation",{"className":"pg-card","children":[["$","h3",null,{"children":"Conversion Rate Optimisation"}],["$","p",null,{"children":"Product pages, cart and checkout tuned to lift conversion and average order value."}]]}],["$","div","App & Payment Integration",{"className":"pg-card","children":[["$","h3",null,{"children":"App & Payment Integration"}],["$","p",null,{"children":"Reviews, subscriptions, upsells, and Razorpay/Stripe/COD set up cleanly."}]]}],["$","div","Migration & Setup",{"className":"pg-card","children":[["$","h3",null,{"children":"Migration & Setup"}],["$","p",null,{"children":"Smooth migration from WooCommerce, Magento or a legacy store with no data loss."}]]}],["$","div","Store Marketing",{"className":"pg-card","children":[["$","h3",null,{"children":"Store Marketing"}],["$","p",null,{"children":"Email flows, Meta/Google Shopping and SEO so the store actually gets traffic."}]]}]]}]]}],["$","section",null,{"className":"pg-section","children":[["$","h2",null,{"children":"Our Shopify Development process"}],["$","div",null,{"className":"pg-steps","children":[["$","div","Discovery & Plan",{"className":"pg-step","children":[["$","div",null,{"className":"pg-step-num","children":1}],["$","div",null,{"children":[["$","h3",null,{"children":"Discovery & Plan"}],["$","p",null,{"children":"We map your catalogue, customers and goals into a store blueprint."}]]}]]}],["$","div","Design & Build",{"className":"pg-step","children":[["$","div",null,{"className":"pg-step-num","children":2}],"$L43"]}],"$L44","$L45"]}]]}],"$L46","$L47","$L48","$L49","$L4a"]}]
+4b:T149b,
+        .pg-wrap { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1.25rem 0; color: var(--color-text-primary); }
+        .pg-crumbs { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; font-size: 0.8rem; color: var(--color-text-muted); padding: 1rem 0; }
+        .pg-crumbs a { color: var(--color-text-secondary); text-decoration: none; }
+        .pg-crumbs a:hover { color: var(--color-mint, #2563EB); }
+        .pg-crumb-current { color: var(--color-text-primary); }
+        .pg-hero { padding: 1.5rem 0 2.5rem; }
+        .pg-badge { display: inline-block; background: rgba(37,99,235,0.1); color: #2563EB; border: 1px solid rgba(37,99,235,0.25); border-radius: 100px; padding: 0.3rem 0.9rem; font-size: 0.78rem; font-weight: 700; margin-bottom: 1rem; }
+        .pg-hero h1 { font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.1; margin: 0 0 1rem; }
+        .pg-grad { background: linear-gradient(135deg, #4338CA, #2563EB); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .pg-sub { font-size: clamp(1rem, 2vw, 1.2rem); color: var(--color-text-secondary); max-width: 680px; line-height: 1.6; margin: 0 0 1.5rem; }
+        .pg-cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
+        .pg-btn { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 10px; font-weight: 700; font-size: 0.92rem; text-decoration: none; }
+        .pg-btn-primary { background: linear-gradient(135deg, #4338CA, #2563EB); color: #fff; }
+        .pg-btn-outline { border: 1px solid var(--color-border, rgba(15, 23, 42, 0.15)); color: var(--color-text-primary); }
+        .pg-price { font-size: 0.82rem; color: var(--color-text-muted); margin: 0; }
+        .pg-price strong { color: #2563EB; }
+        .pg-section { padding: 2rem 0; border-top: 1px solid var(--color-border, rgba(15, 23, 42, 0.08)); }
+        .pg-section h2 { font-size: clamp(1.4rem, 3vw, 2rem); margin: 0 0 1.25rem; }
+        .pg-lead { font-size: 1.05rem; line-height: 1.7; color: var(--color-text-secondary); margin: 0 0 1rem; }
+        .pg-body { font-size: 0.95rem; line-height: 1.8; color: var(--color-text-secondary); margin: 0 0 0.5rem; }
+        .pg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+        .pg-grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+        .pg-card { background: var(--color-bg-card, rgba(15, 23, 42, 0.03)); border: 1px solid var(--color-border, rgba(15, 23, 42, 0.08)); border-radius: 14px; padding: 1.25rem; }
+        .pg-card h3 { font-size: 1rem; margin: 0 0 0.5rem; color: var(--color-text-primary); }
+        .pg-card p { font-size: 0.86rem; line-height: 1.6; color: var(--color-text-secondary); margin: 0; }
+        .pg-steps { display: grid; gap: 1rem; }
+        .pg-step { display: flex; gap: 1rem; align-items: flex-start; }
+        .pg-step-num { flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #4338CA, #2563EB); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+        .pg-step h3 { font-size: 1rem; margin: 0 0 0.25rem; }
+        .pg-step p { font-size: 0.88rem; color: var(--color-text-secondary); line-height: 1.6; margin: 0; }
+        .pg-why { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.6rem; }
+        .pg-why li { position: relative; padding-left: 1.6rem; font-size: 0.92rem; color: var(--color-text-secondary); line-height: 1.5; }
+        .pg-why li::before { content: "✓"; position: absolute; left: 0; color: #2563EB; font-weight: 800; }
+        .pg-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; }
+        .pg-stat { background: var(--color-bg-card, rgba(15, 23, 42, 0.03)); border: 1px solid var(--color-border, rgba(15, 23, 42, 0.08)); border-radius: 14px; padding: 1.25rem; text-align: center; }
+        .pg-stat-v { font-size: 1.6rem; font-weight: 800; color: #2563EB; }
+        .pg-stat-l { font-size: 0.78rem; color: var(--color-text-secondary); margin-top: 0.25rem; }
+        .pg-faq { display: grid; gap: 0.75rem; }
+        .pg-faq-item { background: var(--color-bg-card, rgba(15, 23, 42, 0.03)); border: 1px solid var(--color-border, rgba(15, 23, 42, 0.08)); border-radius: 12px; padding: 0.5rem 1.1rem; }
+        .pg-faq-item summary { cursor: pointer; font-weight: 600; padding: 0.7rem 0; font-size: 0.95rem; list-style: none; }
+        .pg-faq-item summary::-webkit-details-marker { display: none; }
+        .pg-faq-item summary::after { content: "+"; float: right; color: #2563EB; font-weight: 800; }
+        .pg-faq-item[open] summary::after { content: "−"; }
+        .pg-faq-item p { font-size: 0.9rem; line-height: 1.7; color: var(--color-text-secondary); margin: 0 0 0.8rem; }
+        .pg-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; }
+        .pg-links h3 { font-size: 1rem; margin: 0 0 0.75rem; }
+        .pg-links ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+        .pg-links a { color: var(--color-text-secondary); text-decoration: none; font-size: 0.88rem; }
+        .pg-links a:hover { color: #2563EB; }
+      4c:I[93977,["$11","$12","$13","$35"],"default"]
+4d:I[27201,["$11","$12","$13"],"IconMark"]
+42:["$","style",null,{"children":"$4b"}]
+43:["$","div",null,{"children":[["$","h3",null,{"children":"Design & Build"}],["$","p",null,{"children":"We design and develop a fast, on-brand store optimised to convert."}]]}]
+44:["$","div","Integrate & QA",{"className":"pg-step","children":[["$","div",null,{"className":"pg-step-num","children":3}],["$","div",null,{"children":[["$","h3",null,{"children":"Integrate & QA"}],["$","p",null,{"children":"Payments, apps and shipping wired up and tested end to end."}]]}]]}]
+45:["$","div","Launch & Grow",{"className":"pg-step","children":[["$","div",null,{"className":"pg-step-num","children":4}],["$","div",null,{"children":[["$","h3",null,{"children":"Launch & Grow"}],["$","p",null,{"children":"We launch, track conversion, and layer on marketing to scale sales."}]]}]]}]
+46:["$","section",null,{"className":"pg-section","children":[["$","h2",null,{"children":"Why Mumbai businesses choose TechGeekStudio"}],["$","p",null,{"className":"pg-body","children":"From Bandra startups to BKC teams, we build practical search, paid media, and conversion systems around Mumbai's competitive demand patterns."}],["$","ul",null,{"className":"pg-why","children":[["$","li","Design, development and store marketing under one roof",{"children":"Design, development and store marketing under one roof"}],["$","li","Built for conversion and speed, not just a pretty theme",{"children":"Built for conversion and speed, not just a pretty theme"}],["$","li","Experience across fashion, D2C, beauty and electronics catalogues",{"children":"Experience across fashion, D2C, beauty and electronics catalogues"}]]}],["$","div",null,{"className":"pg-grid pg-grid-2","style":{"marginTop":"1.5rem"},"children":[["$","div","High CPCs in finance, property, and healthcare",{"className":"pg-card","children":[["$","h3",null,{"children":"High CPCs in finance, property, and healthcare"}],["$","p",null,{"children":"Mumbai clicks get expensive fast. We narrow campaigns by locality, intent, and funnel stage so brands stop paying premium rates for unqualified traffic."}]]}],["$","div","Crowded SERPs in commercial districts",{"className":"pg-card","children":[["$","h3",null,{"children":"Crowded SERPs in commercial districts"}],["$","p",null,{"children":"From BKC to Andheri, most categories already have established advertisers. We win by building service pages, city pages, and bottom-funnel content around local demand patterns."}]]}],["$","div","Lead quality drops when scale increases",{"className":"pg-card","children":[["$","h3",null,{"children":"Lead quality drops when scale increases"}],["$","p",null,{"children":"Mumbai campaigns often look healthy on volume but weak on sales readiness. We track booked calls, site visits, and deal quality instead of celebrating cheap leads."}]]}]]}],["$","p",null,{"className":"pg-body","style":{"marginTop":"1.25rem"},"children":["We work with businesses across Mumbai — including ","BKC, Andheri, Powai, Lower Parel, Navi Mumbai, Thane"," — and the Finance & Banking, Real Estate, E-commerce, Fashion sectors."]}]]}]
+47:["$","section",null,{"className":"pg-section","children":["$","div",null,{"className":"pg-stats","children":[["$","div","Search Demand",{"className":"pg-stat","children":[["$","div",null,{"className":"pg-stat-v","children":"SEO"}],["$","div",null,{"className":"pg-stat-l","children":"Search Demand"}]]}],["$","div","Paid Media",{"className":"pg-stat","children":[["$","div",null,{"className":"pg-stat-v","children":"PPC"}],["$","div",null,{"className":"pg-stat-l","children":"Paid Media"}]]}],["$","div","Lead Flow",{"className":"pg-stat","children":[["$","div",null,{"className":"pg-stat-v","children":"CRO"}],["$","div",null,{"className":"pg-stat-l","children":"Lead Flow"}]]}],["$","div","City Context",{"className":"pg-stat","children":[["$","div",null,{"className":"pg-stat-v","children":"Local"}],["$","div",null,{"className":"pg-stat-l","children":"City Context"}]]}]]}]}]
+48:["$","section",null,{"className":"pg-section","children":[["$","h2",null,{"children":"Shopify Development in Mumbai — FAQs"}],["$","div",null,{"className":"pg-faq","children":[["$","details","How much do Shopify development cost in Mumbai?",{"className":"pg-faq-item","children":[["$","summary",null,{"children":"How much do Shopify development cost in Mumbai?"}],["$","p",null,{"children":"We quote shopify & e-commerce development in Mumbai per project rather than from a price list. The right investment depends on your goals, competition and timeline — we'll recommend a scope and budget after a free consultation, with no obligation."}]]}],["$","details","Why choose TechGeekStudio for Shopify development in Mumbai?",{"className":"pg-faq-item","children":[["$","summary",null,{"children":"Why choose TechGeekStudio for Shopify development in Mumbai?"}],["$","p",null,{"children":"We pair shopify store design & development expertise with a real understanding of the Mumbai market — its Finance & Banking, Real Estate, E-commerce sectors and buyer behaviour. You get a senior team, transparent reporting, and a focus on the leads and revenue that matter, not vanity metrics."}]]}],["$","details","How soon will we see results from Shopify development?",{"className":"pg-faq-item","children":[["$","summary",null,{"children":"How soon will we see results from Shopify development?"}],["$","p",null,{"children":"Paid channels can drive enquiries within days, while SEO and content compound over 3–6 months. We set clear expectations up front and report progress against agreed goals every month so you always know where things stand."}]]}],["$","details","Do you work with Mumbai businesses of our size?",{"className":"pg-faq-item","children":[["$","summary",null,{"children":"Do you work with Mumbai businesses of our size?"}],["$","p",null,{"children":"Yes. We work with startups, SMEs and established brands across Mumbai and beyond. Scope and budget are tailored to your stage — book a free consultation and we'll show you exactly what's possible."}]]}],["$","details","Do you build campaigns for specific Mumbai localities?",{"className":"pg-faq-item","children":[["$","summary",null,{"children":"Do you build campaigns for specific Mumbai localities?"}],["$","p",null,{"children":"Yes. We regularly shape SEO content and ad targeting around areas like BKC, Andheri, Powai, Thane, Navi Mumbai, and Lower Parel so the messaging matches local intent instead of sounding generic city-wide."}]]}],["$","details","How much should a Mumbai business budget for SEO or Google Ads?",{"className":"pg-faq-item","children":[["$","summary",null,{"children":"How much should a Mumbai business budget for SEO or Google Ads?"}],["$","p",null,{"children":"Most Mumbai SMEs start between ₹15,000 and ₹60,000 per month depending on competition, website readiness, and lead value. High-CPC sectors often need stronger landing pages before they need bigger budgets."}]]}],["$","details","Can TechGeekStudio help if our current agency is generating poor-quality leads?",{"className":"pg-faq-item","children":[["$","summary",null,{"children":"Can TechGeekStudio help if our current agency is generating poor-quality leads?"}],["$","p",null,{"children":"Yes. One of our first fixes is to audit lead quality by keyword, ad set, geography, and landing page. In Mumbai, that usually reveals budget being wasted on broad targeting or weak conversion journeys."}]]}]]}]]}]
+49:["$","section",null,{"className":"pg-section pg-links","children":[["$","div",null,{"children":[["$","h3",null,{"children":"Other services in Mumbai"}],["$","ul",null,{"children":[[["$","li","seo",{"children":["$","$L36",null,{"href":"/services/seo/mumbai","children":"SEO Services in Mumbai"}]}],["$","li","ppc",{"children":["$","$L36",null,{"href":"/services/ppc","children":"PPC & Google Ads Management"}]}],["$","li","social-media",{"children":["$","$L36",null,{"href":"/services/social-media","children":"Social Media Marketing"}]}],["$","li","web-design",{"children":["$","$L36",null,{"href":"/services/web-design","children":"Web Design & Development"}]}],["$","li","content-marketing",{"children":["$","$L36",null,{"href":"/services/content-marketing","children":"Content Marketing Services"}]}],["$","li","app-development",{"children":["$","$L36",null,{"href":"/services/app-development/mumbai","children":"Mobile App Development in Mumbai"}]}],["$","li","graphic-design",{"children":["$","$L36",null,{"href":"/services/graphic-design/mumbai","children":"Graphic Design Services in Mumbai"}]}]],["$","li",null,{"children":["$","$L36",null,{"href":"/locations/mumbai","children":"Digital marketing in Mumbai"}]}]]}]]}],["$","div",null,{"children":[["$","h3",null,{"children":"Shopify & E-commerce Development in other cities"}],["$","ul",null,{"children":[[["$","li","delhi",{"children":["$","$L36",null,{"href":"/services/shopify/delhi","children":"Shopify & E-commerce Development in Delhi"}]}],["$","li","bangalore",{"children":["$","$L36",null,{"href":"/services/shopify/bangalore","children":"Shopify & E-commerce Development in Bangalore"}]}],["$","li","hyderabad",{"children":["$","$L36",null,{"href":"/services/shopify/hyderabad","children":"Shopify & E-commerce Development in Hyderabad"}]}],["$","li","kolkata",{"children":["$","$L36",null,{"href":"/services/shopify/kolkata","children":"Shopify & E-commerce Development in Kolkata"}]}],["$","li","noida",{"children":["$","$L36",null,{"href":"/services/shopify/noida","children":"Shopify & E-commerce Development in Noida"}]}]],["$","li",null,{"children":["$","$L36",null,{"href":"/services/shopify","children":"All Shopify Development services →"}]}]]}]]}]]}]
+4a:["$","$L4c",null,{}]
+31:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+2e:null
+34:[["$","title","0",{"children":"Shopify & E-commerce Development in Mumbai | TechGeekStudio"}],["$","meta","1",{"name":"description","content":"High-converting Shopify stores built to sell, scale and run themselves. Looking for Shopify development in Mumbai? TechGeekStudio helps Mumbai businesses grow. Book a free consultation."}],["$","meta","2",{"name":"author","content":"TechGeekStudio"}],["$","meta","3",{"name":"keywords","content":"Shopify development Mumbai,Shopify Development company Mumbai,Shopify Development agency Mumbai,best Shopify development in Mumbai,Shopify Development services Mumbai India"}],["$","meta","4",{"name":"creator","content":"TechGeekStudio"}],["$","meta","5",{"name":"robots","content":"index, follow"}],["$","meta","6",{"name":"googlebot","content":"index, follow"}],["$","link","7",{"rel":"canonical","href":"https://techgeekstudio.com/services/shopify/mumbai/"}],["$","meta","8",{"property":"og:title","content":"Shopify & E-commerce Development in Mumbai | TechGeekStudio"}],["$","meta","9",{"property":"og:description","content":"High-converting Shopify stores built to sell, scale and run themselves. For businesses in Mumbai."}],["$","meta","10",{"property":"og:url","content":"https://techgeekstudio.com/services/shopify/mumbai/"}],["$","meta","11",{"property":"og:image","content":"https://techgeekstudio.com/og/shopify.png"}],["$","meta","12",{"property":"og:image:width","content":"1200"}],["$","meta","13",{"property":"og:image:height","content":"630"}],["$","meta","14",{"property":"og:image:alt","content":"Shopify & E-commerce Development in Mumbai"}],["$","meta","15",{"property":"og:type","content":"website"}],["$","meta","16",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","17",{"name":"twitter:title","content":"Shopify & E-commerce Development in Mumbai | TechGeekStudio"}],["$","meta","18",{"name":"twitter:description","content":"High-converting Shopify stores built to sell, scale and run themselves. For businesses in Mumbai."}],["$","meta","19",{"name":"twitter:image","content":"https://techgeekstudio.com/og/shopify.png"}],["$","link","20",{"rel":"icon","href":"/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","link","21",{"rel":"icon","href":"/favicon.svg","type":"image/svg+xml"}],["$","link","22",{"rel":"icon","href":"/favicon-32x32.png","type":"image/png","sizes":"32x32"}],["$","link","23",{"rel":"icon","href":"/favicon-16x16.png","type":"image/png","sizes":"16x16"}],["$","link","24",{"rel":"icon","href":"/favicon.ico","type":"image/x-icon"}],["$","link","25",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png","sizes":"180x180"}],["$","link","26",{"rel":"icon","href":"/favicon-192x192.png","sizes":"192x192"}],["$","$L4d","27",{}]]

@@ -44,7 +44,7 @@ class ThrottleOutgoingMail
         // the end. Returning false cancels this send. Deliberately scoped to
         // the runner so a lead notification from an HTTP request is never
         // swallowed into a digest that arrives hours later.
-        if (AgentMailDigest::isCollecting()) {
+        if (AgentMailDigest::isCollecting() && $this->isInternalReport($event)) {
             $msg  = $event->message;
             $body = $msg->getHtmlBody() ?: $msg->getTextBody() ?: '';
             AgentMailDigest::capture((string) $msg->getSubject(), (string) $body);
@@ -96,7 +96,9 @@ class ThrottleOutgoingMail
         }
 
         $external = array_values(array_filter(
-            array_map(fn ($a) => strtolower($a->getAddress()), $event->message->getTo() ?: []),
+            array_map(fn ($a) => strtolower($a->getAddress()), array_merge(
+                $event->message->getTo(), $event->message->getCc(), $event->message->getBcc(),
+            )),
             fn ($addr) => ! $this->isInternal($addr),
         ));
 
@@ -134,4 +136,18 @@ class ThrottleOutgoingMail
 
         return in_array($address, $ours, true) || str_ends_with($address, '@techgeekstudio.com');
     }
+
+    private function isInternalReport(MessageSending $event): bool
+    {
+        $message = $event->message;
+        // A customer touchpoint is never a report, even if its recipient is
+        // our own address during a controlled delivery check.
+        if ($message->getHeaders()->has('X-TGS-Lead-Id')) {
+            return false;
+        }
+        $recipients = array_merge($message->getTo(), $message->getCc(), $message->getBcc());
+        return $recipients !== [] && collect($recipients)
+            ->every(fn ($address) => $this->isInternal($address->getAddress()));
+    }
 }
+

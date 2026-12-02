@@ -28,7 +28,7 @@ class LeadQualifierAgent extends BaseAgent
         $maxPerRun = (int) $this->cfg('max_per_run', 15);
 
         // Leads created in last 24h, not yet AI-qualified, with enough data
-        $leads = Lead::whereNotNull('email')
+        $leads = Lead::prospects()->whereNotNull('email')
             ->where('created_at', '<=', now()->subMinutes($delayMin))
             ->where('created_at', '>=', now()->subHours(24))
             ->where(function ($q) {
@@ -132,7 +132,7 @@ class LeadQualifierAgent extends BaseAgent
         $this->requirePermission('db.write.leads');
 
         $leadId = $task->inputs['lead_id'] ?? null;
-        $lead   = $leadId ? Lead::find($leadId) : null;
+        $lead   = $leadId ? Lead::prospects()->find($leadId) : null;
 
         if (! $lead) {
             // Retrying will not bring back a deleted lead.
@@ -267,3 +267,4 @@ PROMPT;
     }
 
 }
+

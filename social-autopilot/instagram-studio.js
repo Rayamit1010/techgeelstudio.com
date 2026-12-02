@@ -8,7 +8,7 @@ if (require.main === module) {
     console.error('Usage: node instagram-studio.js brief.json NEW_OUTPUT_DIRECTORY [--stills-only] [--allow-stale-preview]');
     process.exitCode = 2;
   } else {
-    renderBundle(JSON.parse(fs.readFileSync(input, 'utf8')), output, { stillsOnly: flags.includes('--stills-only'), allowStale: flags.includes('--allow-stale-preview') })
+    Promise.resolve().then(() => renderBundle(JSON.parse(fs.readFileSync(input, 'utf8')), output, { stillsOnly: flags.includes('--stills-only'), allowStale: flags.includes('--allow-stale-preview') }))
       .then(manifest => console.log(JSON.stringify({ output, ...manifest }, null, 2)))
       .catch(error => { console.error(error.message); process.exitCode = 1; });
   }

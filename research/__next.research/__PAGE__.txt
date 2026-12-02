@@ -1,0 +1,39 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/27e2u1-8g6zqk.js"
+4:"/_next/static/chunks/2b_pyui685_v_.js"
+5:"/_next/static/chunks/1cd5iye1yir9o.js"
+6:I[39756,["$3","$4","$5"],"default"]
+7:I[37457,["$3","$4","$5"],"default"]
+c:I[22016,["$3","$4","$5"],""]
+e:I[97367,["$3","$4","$5"],"OutletBoundary"]
+f:"$Sreact.suspense"
+12:"ViewportBoundary"
+13:I[97367,["$3","$4","$5"],"$12"]
+14:"MetadataBoundary"
+15:I[97367,["$3","$4","$5"],"$14"]
+16:I[27201,["$3","$4","$5"],"IconMark"]
+9:X
+9:C
+a:X
+d:T4a8,
+        .rsi-hero { padding: clamp(90px, 11vw, 124px) 0 clamp(24px, 4vw, 40px); background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-dark) 100%); }
+        .rsi-hero h1 { font-size: clamp(2rem, 4.2vw, 2.9rem); margin: 0.75rem 0 1rem; }
+        .rsi-hero p { color: var(--color-text-secondary); line-height: 1.7; max-width: 64ch; margin: 0; font-size: 1.05rem; }
+        .rsi-list { padding-top: clamp(32px, 5vw, 48px); padding-bottom: clamp(56px, 8vw, 96px); display: grid; gap: 1rem; }
+        .rsi-card { display: flex; flex-direction: column; gap: 0.4rem; padding: 1.4rem 1.5rem; border: 1px solid var(--color-border); border-radius: 16px; background: var(--color-bg-card); text-decoration: none; color: var(--color-text-primary); }
+        .rsi-card:hover, .rsi-card:focus-visible { border-color: #2563EB; }
+        .rsi-date { font-size: 0.8rem; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.06em; }
+        .rsi-title { font-size: 1.2rem; font-weight: 700; line-height: 1.35; }
+        .rsi-sum { color: var(--color-text-secondary); line-height: 1.6; }
+        .rsi-go { color: #2563EB; font-weight: 600; font-size: 0.9rem; }
+      b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://techgeekstudio.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Research\",\"item\":\"https://techgeekstudio.com/research\"}]}"}}],["$","main",null,{"children":[["$","section",null,{"className":"rsi-hero","children":["$","div",null,{"className":"container","style":{"maxWidth":820},"children":[["$","span",null,{"className":"section-label","children":"Research"}],["$","h1",null,{"children":"Original research"}],["$","p",null,{"children":"Studies we run with the same checks as our free audit tools. Each one explains how the sample was chosen, what was measured and where it falls short, and publishes the aggregate data."}]]}]}],["$","section",null,{"className":"container rsi-list","style":{"maxWidth":820},"children":[["$","$Lc","/research/website-seo-basics-india-2026/",{"href":"/research/website-seo-basics-india-2026/","className":"rsi-card","children":[["$","span",null,{"className":"rsi-date","children":"17 September 2026"}],["$","span",null,{"className":"rsi-title","children":"SEO Basics on India's Most-Visited Business Websites (2026 Study)"}],["$","span",null,{"className":"rsi-sum","children":"On-page checks on the homepages of the 1,000 most-visited commercial .in domains. Only 34.9% passed all five basics."}],["$","span",null,{"className":"rsi-go","children":"Read the study →"}]]}]]}]]}],["$","style",null,{"children":"$d"}]],null,["$","$Le",null,{"children":["$","$f",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":"$@11","v":null,"s":"$a"}}]]
+1:[["children",{"s":"research","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@8","v":"$9","s":"$a"},"c":"$Qb"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L13",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Research: Original Data on SEO and Websites in India | TechGeekStudio"}],["$","meta","1",{"name":"description","content":"Original studies from TechGeekStudio, built from the same checks as our free audit tools, with the method and data published for each."}],["$","meta","2",{"name":"author","content":"TechGeekStudio"}],["$","meta","3",{"name":"creator","content":"TechGeekStudio"}],["$","meta","4",{"name":"robots","content":"index, follow"}],["$","meta","5",{"name":"googlebot","content":"index, follow"}],["$","link","6",{"rel":"canonical","href":"https://techgeekstudio.com/research/"}],["$","meta","7",{"property":"og:title","content":"Research — TechGeekStudio"}],["$","meta","8",{"property":"og:description","content":"Original studies on SEO and websites in India, with the method and data published."}],["$","meta","9",{"property":"og:url","content":"https://techgeekstudio.com/research/"}],["$","meta","10",{"property":"og:image","content":"https://techgeekstudio.com/og/research-website-seo-basics.png"}],["$","meta","11",{"property":"og:image:width","content":"1200"}],["$","meta","12",{"property":"og:image:height","content":"630"}],["$","meta","13",{"property":"og:image:alt","content":"TechGeekStudio Research"}],["$","meta","14",{"property":"og:type","content":"website"}],["$","meta","15",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","16",{"name":"twitter:creator","content":"@techgeekstudio"}],["$","meta","17",{"name":"twitter:title","content":"TechGeekStudio — AI-Powered Digital Marketing"}],["$","meta","18",{"name":"twitter:description","content":"AI-assisted SEO, PPC, content, and conversion strategy."}],["$","meta","19",{"name":"twitter:image","content":"https://techgeekstudio.com/og/home.png"}],["$","link","20",{"rel":"icon","href":"/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","link","21",{"rel":"icon","href":"/favicon.svg","type":"image/svg+xml"}],["$","link","22",{"rel":"icon","href":"/favicon-32x32.png","type":"image/png","sizes":"32x32"}],["$","link","23",{"rel":"icon","href":"/favicon-16x16.png","type":"image/png","sizes":"16x16"}],["$","link","24",{"rel":"icon","href":"/favicon.ico","type":"image/x-icon"}],["$","link","25",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png","sizes":"180x180"}],["$","link","26",{"rel":"icon","href":"/favicon-192x192.png","sizes":"192x192"}],["$","$L16","27",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@17","v":null,"s":"$a"}},"a":"$@18","u":"$@19","b":"mifCgTJLuS64tUfUnybv5"}
+10:null
+19:true
+a:300
+a:C
+18:0
+8:"$undefined"
+17:"$undefined"
+11:"$undefined"

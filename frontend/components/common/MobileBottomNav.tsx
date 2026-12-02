@@ -53,7 +53,7 @@ const NAV_ITEMS = [
   },
 ];
 
-const HIDDEN_ON = ["/dashboard", "/login", "/forgot-password", "/reset-password"];
+const HIDDEN_ON = ["/dashboard", "/portal", "/embed", "/login", "/forgot-password", "/reset-password"];
 
 export default function MobileBottomNav() {
   const pathname = usePathname();
@@ -115,7 +115,7 @@ export default function MobileBottomNav() {
             left: 0;
             right: 0;
             z-index: 9990;
-            height: 64px;
+            height: calc(64px + env(safe-area-inset-bottom, 0px));
             background: rgba(248, 249, 250, 0.97);
             border-top: 1px solid rgba(67, 56, 202, 0.2);
             backdrop-filter: blur(20px);
@@ -127,7 +127,7 @@ export default function MobileBottomNav() {
           }
 
           /* Spacer so page content isn't hidden under the bar */
-          body { padding-bottom: max(64px, calc(64px + env(safe-area-inset-bottom, 0px))); }
+          body:has(.mob-nav) { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
         }
 
         .mob-nav__item {

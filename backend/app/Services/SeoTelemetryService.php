@@ -120,6 +120,8 @@ class SeoTelemetryService
 
         $alerts = $this->syncRankingAlertsForUser($userId);
         Cache::forget("seo_audit_{$userId}");
+        Cache::forget("seo_audit_v2_{$userId}");
+        Cache::forget("seo_audit_v3_{$userId}");
 
         if ($checked === 0) {
             return [
@@ -245,8 +247,32 @@ class SeoTelemetryService
 
     public function getAuditSnapshotForUser(int $userId): array
     {
-        return Cache::remember("seo_audit_{$userId}", 3600, function () use ($userId) {
-            $pageSpeed = $this->getPageSpeedSnapshot()[0] ?? [];
+        return Cache::remember("seo_audit_v3_{$userId}", 3600, function () use ($userId) {
+            // The dashboard health view must stay fast. A fresh Lighthouse
+            // run can take 30–90 seconds per strategy, so never block the
+            // normal audit request on two external calls. The explicit
+            // PageSpeed endpoint (or the technical audit action) remains the
+            // place that refreshes this cache; this view reports the latest
+            // measured snapshot and clearly says when none exists yet.
+            $siteUrl = $this->normalizeSiteUrl(config('services.frontend.url'));
+            $cachedPageSpeed = $siteUrl
+                ? Cache::get('seo_pagespeed_' . md5($siteUrl))
+                : null;
+            $pageSpeed = is_array($cachedPageSpeed) && isset($cachedPageSpeed[0])
+                ? $cachedPageSpeed[0]
+                : [
+                    'status' => 'not_run',
+                    'message' => config('services.pagespeed.key')
+                        ? 'Live PageSpeed has not been run yet. Use Run Technical Audit or PageSpeed refresh to measure it.'
+                        : 'PageSpeed Insights API key is not configured, so live Core Web Vitals data is unavailable.',
+                    'mobile_score' => null,
+                    'desktop_score' => null,
+                    'lcp' => null,
+                    'fid' => null,
+                    'inp' => null,
+                    'cls' => null,
+                    'ttfb' => null,
+                ];
             $publishedBlogs = Blog::where('author_id', $userId)->where('status', 'published');
 
             $publishedCount = (clone $publishedBlogs)->count();
@@ -280,6 +306,9 @@ class SeoTelemetryService
                     'type' => 'info',
                     'message' => $pageSpeed['message'] ?? 'Live PageSpeed data is unavailable.',
                     'fix' => 'Add a valid PageSpeed Insights API key to enable real performance monitoring.',
+                    'action' => 'pagespeed',
+                    'priority' => 'medium',
+                    'impact' => 'Performance visibility',
                 ];
             } else {
                 if (($pageSpeed['mobile_score'] ?? 0) < 90) {
@@ -287,6 +316,9 @@ class SeoTelemetryService
                         'type' => 'warning',
                         'message' => "Mobile performance score is {$pageSpeed['mobile_score']}, which is below the healthy 90+ threshold.",
                         'fix' => 'Reduce JavaScript work, optimize images, and remove layout-shifting elements above the fold.',
+                        'action' => 'technical',
+                        'priority' => 'high',
+                        'impact' => 'Mobile rankings',
                     ];
                 }
 
@@ -295,6 +327,9 @@ class SeoTelemetryService
                         'type' => 'warning',
                         'message' => 'Largest Contentful Paint is slower than Google’s recommended 2.5 second threshold.',
                         'fix' => 'Optimize hero media, preload critical assets, and cut backend response time.',
+                        'action' => 'technical',
+                        'priority' => 'high',
+                        'impact' => 'User experience',
                     ];
                 }
 
@@ -303,6 +338,9 @@ class SeoTelemetryService
                         'type' => 'warning',
                         'message' => 'Cumulative Layout Shift is above the recommended 0.1 threshold.',
                         'fix' => 'Reserve space for media and embeds, and avoid late-loading UI that moves content.',
+                        'action' => 'technical',
+                        'priority' => 'medium',
+                        'impact' => 'Page experience',
                     ];
                 }
             }
@@ -312,6 +350,9 @@ class SeoTelemetryService
                     'type' => 'warning',
                     'message' => "{$missingMeta} published page(s) are missing a complete SEO title or description.",
                     'fix' => 'Complete the SEO title and meta description on every published page or blog post.',
+                    'action' => 'on_page',
+                    'priority' => 'high',
+                    'impact' => 'Search visibility',
                 ];
             }
 
@@ -320,6 +361,9 @@ class SeoTelemetryService
                     'type' => 'warning',
                     'message' => "{$missingSchema} published page(s) are missing schema markup.",
                     'fix' => 'Add structured data to every published page so search engines understand page intent.',
+                    'action' => 'on_page',
+                    'priority' => 'high',
+                    'impact' => 'Rich results',
                 ];
             }
 
@@ -328,6 +372,9 @@ class SeoTelemetryService
                     'type' => 'info',
                     'message' => "{$missingCanonical} published page(s) do not have canonical URLs.",
                     'fix' => 'Set canonical URLs for published content to reduce duplicate-content ambiguity.',
+                    'action' => 'technical',
+                    'priority' => 'medium',
+                    'impact' => 'Indexation quality',
                 ];
             }
 
@@ -336,6 +383,9 @@ class SeoTelemetryService
                     'type' => 'info',
                     'message' => "{$thinContent} published blog post(s) are under 800 words.",
                     'fix' => 'Expand thin content with missing search intent, internal links, FAQs, and proof points.',
+                    'action' => 'content_plan',
+                    'priority' => 'medium',
+                    'impact' => 'Topical authority',
                 ];
             }
 
@@ -344,6 +394,9 @@ class SeoTelemetryService
                     'type' => 'warning',
                     'message' => "{$openAlerts} live SEO alert(s) still need attention.",
                     'fix' => 'Review unresolved ranking drops and decide whether the affected URLs need updates or link support.',
+                    'action' => 'technical',
+                    'priority' => 'high',
+                    'impact' => 'Ranking stability',
                 ];
             }
 
@@ -404,6 +457,8 @@ class SeoTelemetryService
         $alert->forceFill(['resolved' => true])->save();
 
         Cache::forget("seo_audit_{$userId}");
+        Cache::forget("seo_audit_v2_{$userId}");
+        Cache::forget("seo_audit_v3_{$userId}");
 
         return $alert->refresh();
     }

@@ -1,0 +1,624 @@
+1:"$Sreact.fragment"
+f:"/_next/static/chunks/27e2u1-8g6zqk.js"
+10:"/_next/static/chunks/2b_pyui685_v_.js"
+11:"/_next/static/chunks/1cd5iye1yir9o.js"
+12:I[68027,["$f","$10","$11"],"default",1]
+:HL["/_next/static/chunks/30sz5mu6j0eq_.css","style"]
+:HL["/_next/static/media/Inter-s.p.0gsaq8ukbf34m.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/JetBrainsMono-s.p.2rmhnsrc80fag.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSans-s.p.1nsast9qgxif8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSansItalic-s.p.3ay2isny9j-bi.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/Syne-s.p.0q5yk5_7q8isg.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2:Ta03,{"@context":"https://schema.org","@graph":[{"@type":["Organization","LocalBusiness","ProfessionalService"],"@id":"https://techgeekstudio.com/#organization","name":"TechGeekStudio","url":"https://techgeekstudio.com","logo":{"@type":"ImageObject","url":"https://techgeekstudio.com/favicon-192x192.png","width":192,"height":192},"image":"https://techgeekstudio.com/og/home.png","description":"Delhi-based digital marketing agency specialising in SEO, Google Ads, social media, conversion-focused websites and AI automation for businesses in India, the US, the UK, the Middle East and Australia.","telephone":"+919354223369","email":"hello@techgeekstudio.com","address":{"@type":"PostalAddress","streetAddress":"E-23, Harijan Basti","addressLocality":"Delhi","addressRegion":"Delhi","postalCode":"110096","addressCountry":"IN"},"geo":{"@type":"GeoCoordinates","latitude":28.6063,"longitude":77.3152},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"19:00"}],"priceRange":"₹₹","currenciesAccepted":"INR","paymentAccepted":"Cash, Credit Card, UPI, Bank Transfer","areaServed":["India","United States","United Kingdom","United Arab Emirates","Saudi Arabia","Australia"],"knowsAbout":["Search engine optimization","Local SEO","Google Ads","Pay-per-click advertising","Social media marketing","Content marketing","Email marketing","WhatsApp marketing","Conversion rate optimization","Lead generation","Web design","Shopify development","AI automation","AI agents","CRM development","Mobile app development"],"serviceType":["SEO Services","PPC Advertising","Social Media Marketing","Web Design","AI Automation","Content Marketing","Graphic Design","Mobile App Development","CRM Development"],"founder":{"@type":"Person","name":"Amit Ray","jobTitle":"Founder & CEO"},"sameAs":["https://www.linkedin.com/company/techgeekstudio","https://www.instagram.com/techgeekstudio","https://twitter.com/techgeekstudio","https://www.facebook.com/profile.php?id=61591901880669","https://in.pinterest.com/techgeekstudio/"]},{"@type":"WebSite","@id":"https://techgeekstudio.com/#website","url":"https://techgeekstudio.com","name":"TechGeekStudio","description":"India's AI-Powered Digital Marketing Agency","publisher":{"@id":"https://techgeekstudio.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://techgeekstudio.com/blog?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}9:X
+c:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$Ld","p":false,"v":null}}]]
+a:[["children",{"s":{"n":"slug","t":"d","k":"google-ads-mistakes-that-waste-budget-for-small-businesses-FnMN","s":[]},"h":66048,"d":{"r":"$Lb","p":false,"v":"$9"},"c":"$Qc"}]]
+7:[["children",{"s":"blog","h":131584,"d":{"r":"$L8","p":false,"v":"$9"},"c":"$Qa"}]]
+0:{"P":null,"c":["","blog","google-ads-mistakes-that-waste-budget-for-small-businesses-FnMN",""],"q":"","i":false,"t":{"t":{"s":"","h":131600,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/27e2u1-8g6zqk.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/2b_pyui685_v_.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/1cd5iye1yir9o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"kIn5da_variable p5xfBG_variable _6jmlyq_variable SUfubq_variable","children":[["$","head",null,{"children":[["$","meta",null,{"name":"theme-color","content":"#F8F9FA"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"children":[["$","a",null,{"href":"#main-content","className":"skip-nav","children":"Skip to main content"}],"$L3","$L4","$L5","$L6"]}]]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":"$Le","p":false,"v":null}},"m":"$undefined","G":["$12",["$L13"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"mifCgTJLuS64tUfUnybv5"}
+14:I[83642,["$f","$10","$11"],"AuthProvider"]
+15:I[65898,["$f","$10","$11"],"default"]
+16:I[57201,["$f","$10","$11"],"default"]
+17:I[14434,["$f","$10","$11"],"default"]
+18:I[7988,["$f","$10","$11"],"default"]
+19:I[39756,["$f","$10","$11"],"default"]
+1a:"/_next/static/chunks/06wsb2315vvly.js"
+1b:I[98168,["$f","$10","$11","$1a"],"default"]
+1c:I[37457,["$f","$10","$11"],"default"]
+28:I[79520,["$f","$10","$11"],""]
+2a:I[97367,["$f","$10","$11"],"OutletBoundary"]
+2b:"$Sreact.suspense"
+2d:"ViewportBoundary"
+2e:I[97367,["$f","$10","$11"],"$2d"]
+30:"MetadataBoundary"
+31:I[97367,["$f","$10","$11"],"$30"]
+1d:T2126,
+        @keyframes floatUp {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-18px); }
+        }
+        @keyframes glowPulse {
+          0%, 100% { text-shadow: 0 0 20px #2563EB, 0 0 40px #2563EB, 0 0 80px #2563EB33; }
+          50% { text-shadow: 0 0 40px #4338CA, 0 0 80px #4338CA, 0 0 120px #4338CA55; }
+        }
+        @keyframes scanLine {
+          0% { top: -2px; }
+          100% { top: 100%; }
+        }
+        @keyframes fadeInUp {
+          from { opacity: 0; transform: translateY(30px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes borderGlow {
+          0%, 100% { border-color: #2563EB44; box-shadow: 0 0 12px #2563EB22; }
+          50% { border-color: #4338CA66; box-shadow: 0 0 20px #4338CA33; }
+        }
+        @keyframes spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+        @keyframes counterSpin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(-360deg); }
+        }
+        @keyframes particleFloat {
+          0% { opacity: 0; transform: translateY(0) scale(0); }
+          20% { opacity: 1; transform: translateY(-20px) scale(1); }
+          80% { opacity: 1; }
+          100% { opacity: 0; transform: translateY(-80px) scale(0.5); }
+        }
+
+        .not-found-wrap {
+          min-height: 100vh;
+          background: #F8F9FA;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding: 2rem 1.5rem;
+          position: relative;
+          overflow: hidden;
+          font-family: system-ui, -apple-system, sans-serif;
+        }
+        .not-found-wrap::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background:
+            radial-gradient(ellipse 60% 40% at 30% 20%, #4338CA18 0%, transparent 60%),
+            radial-gradient(ellipse 50% 35% at 75% 75%, #7C3AED14 0%, transparent 55%),
+            radial-gradient(ellipse 40% 30% at 60% 10%, #2563EB10 0%, transparent 50%);
+          pointer-events: none;
+        }
+        .grid-bg {
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(#2563EB08 1px, transparent 1px),
+            linear-gradient(90deg, #2563EB08 1px, transparent 1px);
+          background-size: 60px 60px;
+          pointer-events: none;
+        }
+        .four-o-four {
+          font-size: clamp(7rem, 22vw, 16rem);
+          font-weight: 700;
+          line-height: 1;
+          letter-spacing: -0.04em;
+          color: transparent;
+          -webkit-text-stroke: 2px #2563EB;
+          animation: floatUp 4s ease-in-out infinite, glowPulse 3s ease-in-out infinite;
+          position: relative;
+          user-select: none;
+        }
+        .four-o-four::after {
+          content: '404';
+          position: absolute;
+          inset: 0;
+          color: #2563EB;
+          opacity: 0.05;
+          filter: blur(12px);
+          transform: scale(1.02);
+        }
+        .scanner-box {
+          position: relative;
+          display: inline-block;
+          overflow: hidden;
+        }
+        .scan-line {
+          position: absolute;
+          left: 0;
+          right: 0;
+          height: 2px;
+          background: linear-gradient(90deg, transparent, #2563EB, transparent);
+          animation: scanLine 2.5s linear infinite;
+          pointer-events: none;
+        }
+        .orbit-ring {
+          position: absolute;
+          border-radius: 50%;
+          border: 1px solid #4338CA33;
+          pointer-events: none;
+        }
+        .orbit-ring-1 {
+          width: 400px; height: 400px;
+          top: 50%; left: 50%;
+          margin-top: -200px; margin-left: -200px;
+          animation: spin 20s linear infinite;
+        }
+        .orbit-ring-2 {
+          width: 600px; height: 600px;
+          top: 50%; left: 50%;
+          margin-top: -300px; margin-left: -300px;
+          border-color: #7C3AED18;
+          animation: counterSpin 30s linear infinite;
+        }
+        .orbit-dot {
+          position: absolute;
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          top: -3px;
+          left: 50%;
+          margin-left: -3px;
+          box-shadow: 0 0 8px #2563EB;
+        }
+        .content-block {
+          text-align: center;
+          z-index: 10;
+          animation: fadeInUp 0.7s ease-out both;
+        }
+        .badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: #2563EB15;
+          border: 1px solid #2563EB40;
+          border-radius: 50px;
+          padding: 6px 16px;
+          font-size: 0.78rem;
+          color: #2563EB;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          margin-bottom: 1.5rem;
+        }
+        .badge-dot {
+          width: 6px; height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          display: inline-block;
+          box-shadow: 0 0 6px #2563EB;
+        }
+        .headline {
+          font-size: clamp(1.5rem, 4vw, 2.25rem);
+          font-weight: 700;
+          color: #fff;
+          margin: 1rem 0 0.75rem;
+          line-height: 1.2;
+          animation: fadeInUp 0.7s ease-out 0.1s both;
+        }
+        .sub {
+          color: #6b7280;
+          font-size: 1rem;
+          max-width: 480px;
+          margin: 0 auto 2.5rem;
+          line-height: 1.6;
+          animation: fadeInUp 0.7s ease-out 0.2s both;
+        }
+        .cta-row {
+          display: flex;
+          gap: 1rem;
+          justify-content: center;
+          flex-wrap: wrap;
+          margin-bottom: 3rem;
+          animation: fadeInUp 0.7s ease-out 0.3s both;
+        }
+        .btn-primary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: linear-gradient(135deg, #2563EB, #00cc7a);
+          color: #F8F9FA;
+          font-weight: 700;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          text-decoration: none;
+          transition: transform 0.2s, box-shadow 0.2s;
+          box-shadow: 0 4px 20px #2563EB44;
+        }
+        .btn-primary:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 30px #2563EB66;
+        }
+        .btn-secondary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: transparent;
+          color: #e5e7eb;
+          font-weight: 600;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          border: 1px solid #374151;
+          text-decoration: none;
+          transition: border-color 0.2s, color 0.2s, transform 0.2s;
+        }
+        .btn-secondary:hover {
+          border-color: #4338CA88;
+          color: #c084fc;
+          transform: translateY(-2px);
+        }
+        .quick-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 0.75rem;
+          max-width: 560px;
+          width: 100%;
+          margin: 0 auto;
+          animation: fadeInUp 0.7s ease-out 0.4s both;
+        }
+        @media (max-width: 480px) {
+          .quick-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        .quick-card {
+          background: #F1F5F9;
+          border: 1px solid #1f2937;
+          border-radius: 12px;
+          padding: 14px 12px;
+          text-decoration: none;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 4px;
+          transition: border-color 0.25s, transform 0.2s, background 0.25s;
+          text-align: center;
+        }
+        .quick-card:hover {
+          border-color: #2563EB55;
+          background: #2563EB08;
+          transform: translateY(-3px);
+          animation: borderGlow 2s ease-in-out infinite;
+        }
+        .quick-icon {
+          font-size: 1.4rem;
+          line-height: 1;
+          margin-bottom: 2px;
+        }
+        .quick-label {
+          font-size: 0.85rem;
+          font-weight: 600;
+          color: #e5e7eb;
+        }
+        .quick-desc {
+          font-size: 0.7rem;
+          color: #4b5563;
+        }
+        .error-code {
+          margin-top: 3rem;
+          font-family: monospace;
+          font-size: 0.72rem;
+          color: #1f2937;
+          animation: fadeInUp 0.7s ease-out 0.5s both;
+        }
+      3:["$","$L14",null,{"children":["$","$L15",null,{"children":[["$","$L16",null,{}],["$","$L17",null,{}],["$","$L18",null,{}],["$","main",null,{"id":"main-content","children":["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1b",null,{"children":["$","$L1c",null,{}]}],"templateStyles":[],"templateScripts":[["$","script","script-0",{"src":"/_next/static/chunks/06wsb2315vvly.js","async":true,"nonce":"$undefined"}]],"notFound":[[["$","style",null,{"children":"$1d"}],"$L1e"],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],"$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27"]}]}]
+4:["$","$L28",null,{"id":"ga4-gtm","strategy":"lazyOnload","src":"https://www.googletagmanager.com/gtag/js?id=G-2EWTKRB03K"}]
+5:["$","$L28",null,{"id":"ga4-config","strategy":"afterInteractive","children":"\n          window.dataLayer = window.dataLayer || [];\n          function gtag(){dataLayer.push(arguments);}\n          gtag('js', new Date());\n          gtag('config', 'G-2EWTKRB03K', { page_path: window.location.pathname });\n        "}]
+6:["","","","",["$","$L28",null,{"id":"ms-clarity","strategy":"lazyOnload","children":"\n          (function(c,l,a,r,i,t,y){\n            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};\n            t=l.createElement(r);t.async=1;t.src=\"https://www.clarity.ms/tag/\"+i;\n            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);\n          })(window, document, \"clarity\", \"script\", \"xm6bumnalq\");\n        "}]]
+8:["$","$1","c",{"children":[null,["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1c",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+b:["$","$1","c",{"children":[null,["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1c",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+d:["$","$1","c",{"children":["$L29",[["$","script","script-0",{"src":"/_next/static/chunks/0mxq6-3hn43o_.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/0nbnatazw8puf.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/1bgv85uso87od.js","async":true,"nonce":"$undefined"}]],["$","$L2a",null,{"children":["$","$2b",null,{"name":"Next.MetadataOutlet","children":"$@2c"}]}]]}]
+e:["$","$1","h",{"children":[null,["$","$L2e",null,{"children":"$L2f"}],["$","$L31",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$2b",null,{"name":"Next.Metadata","children":"$L32"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+13:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+33:I[22016,["$f","$10","$11"],""]
+34:I[95051,["$f","$10","$11"],"default"]
+35:I[87392,["$f","$10","$11"],"default"]
+36:I[2247,["$f","$10","$11"],"default"]
+37:I[32754,["$f","$10","$11"],"default"]
+38:I[64925,["$f","$10","$11"],"default"]
+39:I[53202,["$f","$10","$11"],"default"]
+3a:I[89283,["$f","$10","$11"],"default"]
+3b:I[4345,["$f","$10","$11"],"default"]
+3c:I[46420,["$f","$10","$11"],"default"]
+9:C
+1e:["$","div",null,{"className":"not-found-wrap","children":[["$","div",null,{"className":"grid-bg"}],["$","div",null,{"className":"orbit-ring orbit-ring-1","children":["$","div",null,{"className":"orbit-dot"}]}],["$","div",null,{"className":"orbit-ring orbit-ring-2"}],["$","div",null,{"className":"content-block","children":[["$","div",null,{"className":"badge","children":[["$","span",null,{"className":"badge-dot"}],"Error 404"]}],["$","div",null,{"className":"scanner-box","children":[["$","div",null,{"className":"scan-line"}],["$","div",null,{"className":"four-o-four","aria-hidden":"true","children":"404"}]]}],["$","h1",null,{"className":"headline","children":["Lost in the"," ",["$","span",null,{"style":{"color":"#2563EB"},"children":"Digital Space?"}]]}],["$","p",null,{"className":"sub","children":"The page you're looking for doesn't exist or may have been moved. Let us guide you back to something useful."}],["$","div",null,{"className":"cta-row","children":[["$","$L33",null,{"href":"/","className":"btn-primary","children":"⌂ Go Home"}],["$","$L33",null,{"href":"/contact/","className":"btn-secondary","children":"✉ Contact Us"}]]}],["$","nav",null,{"aria-label":"Quick navigation","children":["$","div",null,{"className":"quick-grid","children":[["$","$L33","/",{"href":"/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⌂"}],["$","span",null,{"className":"quick-label","children":"Home"}],["$","span",null,{"className":"quick-desc","children":"Back to start"}]]}],["$","$L33","/services/",{"href":"/services/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⚡"}],["$","span",null,{"className":"quick-label","children":"Services"}],["$","span",null,{"className":"quick-desc","children":"What we do"}]]}],["$","$L33","/blog/",{"href":"/blog/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✍"}],["$","span",null,{"className":"quick-label","children":"Blog"}],["$","span",null,{"className":"quick-desc","children":"Expert insights"}]]}],["$","$L33","/portfolio/",{"href":"/portfolio/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◈"}],["$","span",null,{"className":"quick-label","children":"Portfolio"}],["$","span",null,{"className":"quick-desc","children":"Our work"}]]}],["$","$L33","/about/",{"href":"/about/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◎"}],["$","span",null,{"className":"quick-label","children":"About"}],["$","span",null,{"className":"quick-desc","children":"Our story"}]]}],["$","$L33","/contact/",{"href":"/contact/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✉"}],["$","span",null,{"className":"quick-label","children":"Contact"}],["$","span",null,{"className":"quick-desc","children":"Get in touch"}]]}]]}]}],["$","p",null,{"className":"error-code","children":"TechGeekStudio · HTTP 404 · Page not found"}]]}]]}]
+1f:["$","$L34",null,{}]
+20:["$","$L35",null,{}]
+21:["$","$L36",null,{}]
+22:["$","$L37",null,{}]
+23:["$","$L38",null,{}]
+24:["$","$L39",null,{}]
+25:["$","$L3a",null,{}]
+26:["$","$L3b",null,{}]
+27:["$","$L3c",null,{}]
+2f:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+3d:"/_next/static/chunks/0mxq6-3hn43o_.js"
+3e:"/_next/static/chunks/0nbnatazw8puf.js"
+3f:"/_next/static/chunks/1bgv85uso87od.js"
+40:I[19404,["$f","$10","$11","$3d","$3e","$3f"],"default"]
+42:I[27201,["$f","$10","$11"],"IconMark"]
+41:T4c51,<h2>Google Ads Mistakes That Waste Budget for Small Businesses</h2>
+<p><em>Published: 2026</em>  </p>
+<hr>
+<p>Running <a href="/services/google-ads/">Google Ads</a> is like driving a rickshaw through Mumbai traffic. One wrong turn and you end up stuck in a jam that eats fuel (your ad spend) and wastes time (your ROI). In our experience, most Indian SMBs make the same avoidable blunders, and they’re costing them anywhere from <strong>₹5,000 to ₹50,000 a month</strong> in wasted spend.  </p>
+<p>Below you’ll find a complete playbook: the most common <strong>google ads mistakes</strong>, the trade‑offs of fixing them, and a step‑by‑step checklist you can start using today. We also compare three practical approaches—DIY, agency‑lite, and full‑service—so you can decide what fits your budget and timeline.</p>
+<hr>
+<h2>1. Why Small Businesses Bleed Money on Google Ads</h2>
+<h3>The cost of “ppc wasted spend” in India</h3>
+<p>A 2024 report from <strong>WordStream</strong> showed that Indian advertisers waste <strong>≈23 %</strong> of their PPC budget on poorly‑targeted clicks. Translate that to a typical ₹30 K monthly spend, and you’re throwing away <strong>₹7,000</strong> every month—money that could be used to hire a part‑time sales rep or boost inventory.  </p>
+<h3>The hidden culprits</h3>
+<ul>
+<li><strong>Broad match overload</strong> – you’re paying for irrelevant searches.  </li>
+<li><strong>Low Quality Score</strong> – higher CPC, lower ad rank.  </li>
+<li><strong>No conversion tracking</strong> – you can’t tell which clicks actually bring revenue.</li>
+</ul>
+<p>If you ignore these, the algorithm will keep showing your ads to the wrong people, and your cost per acquisition (CPA) will skyrocket.</p>
+<hr>
+<h2>2. Common Mistakes to Avoid</h2>
+<p><img src="https://images.unsplash.com/photo-1646032538629-6b8647ab0761?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4ODczNjd8MHwxfHNlYXJjaHw0fHwyJTIwYnVzaW5lc3N8ZW58MHwwfHx8MTc5MTg3MTIyOXww&ixlib=rb-4.1.0&q=80&w=1080" alt="2. Common Mistakes to Avoid — a wooden table topped with glasses and a book">
+<em>Photo by <a href="https://unsplash.com/@mediamodifier?utm_source=techgeekstudio&utm_medium=referral">Mediamodifier</a> on Unsplash</em></p>
+<table>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>Why It Happens</th>
+<th>Real Impact</th>
+<th>Quick Fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Broad match only</strong></td>
+<td>Easy to set up, “covers everything” mindset</td>
+<td>30‑40 % of clicks irrelevant, CPA up 2‑3×</td>
+<td>Add phrase &amp; exact match, use negative keywords</td>
+</tr>
+<tr>
+<td><strong>Ignoring device bid adjustments</strong></td>
+<td>Forgetting mobile‑first users</td>
+<td>Mobile CPA 1.5× higher than desktop</td>
+<td>Increase mobile bid by 20 % if mobile conversions &gt; 60 %</td>
+</tr>
+<tr>
+<td><strong>No ad schedule</strong></td>
+<td>Assume 24/7 works for everyone</td>
+<td>Wasted spend during off‑hours, up to 15 % of budget</td>
+<td>Set ad schedule to business hours (e.g., 9 am‑7 pm IST)</td>
+</tr>
+<tr>
+<td><strong>Missing conversion tracking</strong></td>
+<td>“It’s complicated”</td>
+<td>No data to optimise, CPA remains high</td>
+<td>Install conversion tag, set up phone‑call tracking</td>
+</tr>
+<tr>
+<td><strong>Static ad copy</strong></td>
+<td>Belief that “once set, forget it” works</td>
+<td>Low CTR, Quality Score drops 2‑3 points</td>
+<td>Rotate copy every 2‑3 weeks, test 3‑5 variations</td>
+</tr>
+<tr>
+<td><strong>Over‑reliance on one keyword set</strong></td>
+<td>Fear of scaling</td>
+<td>Limited reach, missed long‑tail opportunities</td>
+<td>Expand to related long‑tail keywords, use SKAGs (single keyword ad groups)</td>
+</tr>
+<tr>
+<td><strong>Skipping negative keywords</strong></td>
+<td>“Better safe than sorry”</td>
+<td>Irrelevant traffic, wasted spend</td>
+<td>Review Search Terms Report weekly, add negatives</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>3. How to Diagnose Wasted Spend</h2>
+<h3>Step 1: Pull the Search Terms Report</h3>
+<p>In Google Ads, go to <strong>Keywords → Search Terms</strong>. Highlight any terms that have <strong>CTR &lt; 1 %</strong> or <strong>Cost/Conversion &gt; ₹2,500</strong> (assuming your target CPA is ₹2,000). Those are prime candidates for negatives.</p>
+<h3>Step 2: Check Quality Score Breakdown</h3>
+<p>Quality Score is split into <strong>Expected CTR, Ad Relevance, Landing Page Experience</strong>. If any component is below <strong>6/10</strong>, you’re paying extra.  </p>
+<ul>
+<li><strong>Expected CTR</strong>: tweak headline + description.  </li>
+<li><strong>Ad Relevance</strong>: align keyword with ad copy.  </li>
+<li><strong>Landing Page</strong>: improve load speed (&lt; 2 s) and mobile friendliness.</li>
+</ul>
+<h3>Step 3: Map Clicks to Conversions</h3>
+<p>Use <strong>Google Analytics 4</strong> or the built‑in <strong>Conversions</strong> tab. If a campaign drives clicks but zero conversions, pause it and re‑allocate budget to the winners.</p>
+<hr>
+<h2>4. Three Ways to Fix the Problem</h2>
+<table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>What You Get</th>
+<th>Typical Cost (₹/mo)</th>
+<th>Time to See Results</th>
+<th>Ideal For</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>DIY (self‑manage)</strong></td>
+<td>Full control, low cost</td>
+<td>₹0 (platform fees only)</td>
+<td>4‑6 weeks (learning curve)</td>
+<td>Tech‑savvy founders, ≤ ₹20 K ad spend</td>
+</tr>
+<tr>
+<td><strong>Agency‑Lite (monthly retainer)</strong></td>
+<td>Campaign setup, weekly tweaks, reporting</td>
+<td>₹25,000 (Starter) – includes up to ₹30K ad spend</td>
+<td>2‑3 weeks for optimisation</td>
+<td>Small shops, local services</td>
+</tr>
+<tr>
+<td><strong>Full‑Service (strategic partnership)</strong></td>
+<td>End‑to‑end management, CRO, multi‑platform, custom dashboards</td>
+<td>₹55,000 (Growth) – up to ₹1 L ad spend</td>
+<td>1‑2 weeks for rapid lift</td>
+<td>Growing brands, e‑commerce, franchise networks</td>
+</tr>
+</tbody></table>
+<p><strong>Why the pricing matters</strong> – The Starter plan from TechGeekStudio gives you a dedicated account manager, monthly reporting, and email support for <strong>₹25,000/month</strong> (or <strong>₹20,000</strong> when billed annually). That’s roughly <strong>30 %</strong> less than the average market quote for a similar service, which usually ranges between <strong>₹30,000–₹45,000</strong> per month.  </p>
+<p>If you’re still on a shoestring, start with the DIY route, but allocate <strong>₹5,000–₹8,000</strong> for a one‑time <strong>Technical SEO audit (₹12,000)</strong> if you need a landing‑page health check.</p>
+<hr>
+<h2>5. Implementation Blueprint – From Chaos to Control</h2>
+<h3>5.1. Build a Structured Account</h3>
+<ol>
+<li><strong>Campaign Segmentation</strong> – Separate Search, Shopping, and Display.  </li>
+<li><strong>Ad Group Granularity</strong> – Use <strong>Single Keyword Ad Groups (SKAGs)</strong> for high‑value terms.  </li>
+<li><strong>Match Type Mix</strong> – 70 % Exact, 20 % Phrase, 10 % Broad (with negatives).</li>
+</ol>
+<h3>5.2. Craft High‑Performing Ads</h3>
+<ul>
+<li><strong>Headline 1</strong>: Include the keyword + a USP (e.g., “Delhi Plumbers – Same‑Day Service”).  </li>
+<li><strong>Headline 2</strong>: Add a local cue (“Near You in Connaught Place”).  </li>
+<li><strong>Description</strong>: Highlight price or guarantee (“₹999 first‑hour service”).</li>
+</ul>
+<p><strong>Pro tip</strong> – Use <strong>Countdown Timers</strong> for limited‑time offers; they boost CTR by <strong>≈15 %</strong> (Google case study, 2023).</p>
+<h3>5.3. Set Smart Bidding with Guardrails</h3>
+<p>Switch to <strong>Target CPA</strong> once you have at least <strong>15 conversions</strong> in the last 30 days. Then add <strong>Bid Caps</strong> (+‑20 % of average CPC) to avoid runaway costs.</p>
+<h3>5.4. Continuous Optimization Loop</h3>
+<table>
+<thead>
+<tr>
+<th>Frequency</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Daily</td>
+<td>Review Search Terms, add negatives</td>
+</tr>
+<tr>
+<td>Weekly</td>
+<td>Check CPC &amp; CPA trends, pause under‑performers</td>
+</tr>
+<tr>
+<td>Bi‑weekly</td>
+<td>A/B test new ad copy, rotate headlines</td>
+</tr>
+<tr>
+<td>Monthly</td>
+<td>Refresh keyword list, adjust budgets, export performance report</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>6. Quick Action Checklist</h2>
+<p><img src="https://images.unsplash.com/photo-1682457556787-4ca3e2400e4c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4ODczNjd8MHwxfHNlYXJjaHwzfHw2JTIwcXVpY2slMjBhY3Rpb24lMjBidXNpbmVzc3xlbnwwfDB8fHwxNzkxODcxMjMwfDA&ixlib=rb-4.1.0&q=80&w=1080" alt="6. Quick Action Checklist — a black and white photo of a sign that says open 6 days">
+<em>Photo by <a href="https://unsplash.com/@henniestander?utm_source=techgeekstudio&utm_medium=referral">Hennie Stander</a> on Unsplash</em></p>
+<ul>
+<li><input disabled="" type="checkbox"> Pull Search Terms Report → add top 10 irrelevant terms as negatives.  </li>
+<li><input disabled="" type="checkbox"> Verify Conversion Tracking (website, phone calls, offline).  </li>
+<li><input disabled="" type="checkbox"> Switch to <strong>Exact + Phrase</strong> match, keep Broad only with strict negatives.  </li>
+<li><input disabled="" type="checkbox"> Set <strong>Ad Schedule</strong>: 9 am‑7 pm IST, pause nights/weekends.  </li>
+<li><input disabled="" type="checkbox"> Implement <strong>Device Bid Adjustments</strong>: +20 % for mobile if &gt; 60 % conversions.  </li>
+<li><input disabled="" type="checkbox"> Create <strong>3 ad variations</strong> per ad group, rotate every 2 weeks.  </li>
+<li><input disabled="" type="checkbox"> Review <strong>Quality Score</strong>; aim for ≥ 7 on all components.  </li>
+<li><input disabled="" type="checkbox"> Install <strong>Google Analytics 4</strong> linking for cross‑device attribution.</li>
+</ul>
+<p>Complete these within the first <strong>30 days</strong> and you should see CPA drop by <strong>15‑25 %</strong>.</p>
+<hr>
+<h2>7. Common Questions</h2>
+<p><strong>Q1. How much of my budget should I allocate to testing?</strong><br>A: Reserve <strong>10‑15 %</strong> of your monthly spend for experiments (new keywords, ad copy, bid strategies). Once a test proves profitable, scale it.</p>
+<p><strong>Q2. Is it worth using Broad Match Modifier (BMM) after the 2022 update?</strong><br>A: BMM is now folded into phrase match. Stick with phrase and exact; use broad only with a tight negative list.</p>
+<p><strong>Q3. My shop sells handcrafted jewellery in Jaipur. Should I run Shopping ads?</strong><br>A: Yes. Shopping campaigns typically deliver <strong>2‑3× higher ROAS</strong> for e‑commerce. Start with a <strong>₹15,000</strong> product feed setup (one‑time) and allocate up to <strong>₹50,000</strong> ad spend.</p>
+<p><strong>Q4. Can I rely on automated rules instead of manual monitoring?</strong><br>A: Automated rules are handy for <strong>budget caps</strong> and <strong>pause low‑performing ads</strong>, but they can’t replace strategic copy testing. Use them as safety nets, not as the core optimisation engine.</p>
+<p><strong>Q5. What’s the ideal CPA for a local services business (e.g., plumbing) in India?</strong><br>A: For a ₹999‑first‑hour service, target CPA around <strong>₹600‑₹800</strong>. Anything above ₹1,200 usually means you’re overpaying for clicks.</p>
+<hr>
+<h2>8. Choose the Right Partner – Compare Your Options</h2>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>DIY (Self‑Managed)</th>
+<th>TechGeekStudio – Starter</th>
+<th>TechGeekStudio – Growth</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Monthly Management Cost</strong></td>
+<td>₹0</td>
+<td>₹25,000 (₹20,000 annual)</td>
+<td>₹55,000 (₹45,000 annual)</td>
+</tr>
+<tr>
+<td><strong>Ad Spend Limit</strong></td>
+<td>Your own decision</td>
+<td>Up to ₹30,000</td>
+<td>Up to ₹1,00,000</td>
+</tr>
+<tr>
+<td><strong>Dedicated Account Manager</strong></td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes (Senior Strategist)</td>
+</tr>
+<tr>
+<td><strong>Reporting Frequency</strong></td>
+<td>Manual</td>
+<td>Monthly</td>
+<td>Bi‑weekly + real‑time dashboard</td>
+</tr>
+<tr>
+<td><strong>Conversion Tracking Setup</strong></td>
+<td>DIY</td>
+<td>Included</td>
+<td>Included + CRO recommendations</td>
+</tr>
+<tr>
+<td><strong>Support Channels</strong></td>
+<td>Forum/Docs</td>
+<td>Email</td>
+<td>Email + WhatsApp (priority)</td>
+</tr>
+<tr>
+<td><strong>Ideal Monthly Budget</strong></td>
+<td>≤ ₹20,000</td>
+<td>₹30,000‑₹70,000</td>
+<td>&gt; ₹70,000</td>
+</tr>
+<tr>
+<td><strong>Time to First Optimisation</strong></td>
+<td>4‑6 weeks</td>
+<td>2‑3 weeks</td>
+<td>1‑2 weeks</td>
+</tr>
+</tbody></table>
+<p>If you’re comfortable digging into Google’s UI and have a spare <strong>2‑3 hours/week</strong>, the DIY route can work. But most SMB owners in Delhi, Bengaluru, and Hyderabad find the <strong>Starter plan</strong> gives them the confidence to scale without the “what‑if” anxiety.</p>
+<hr>
+<h2>9. Wrap‑Up: Stop Wasting, Start Growing</h2>
+<p>Here’s the thing: the moment you stop throwing money at irrelevant clicks, you free up cash for the things that matter—product development, hiring, or even a small “thank you” discount for loyal customers.  </p>
+<p>Pick an approach, follow the checklist, and monitor your CPA week over week. Within <strong>60‑90 days</strong> you should see a tangible lift in ROAS and a leaner, cleaner account.</p>
+<hr>
+<h3>Ready for a No‑Obligation Review?</h3>
+<p><strong>Get Free Google Ads Audit</strong> with <strong>TechGeekStudio</strong>. We’ll audit your account, spot the hidden leaks, and give you a 3‑step action plan—no strings attached. Click the button below, fill in the brief, and our team will be in touch within 24 hours.</p>
+<blockquote>
+<p><strong><a href="#">Get My Free Audit →</a></strong>  </p>
+</blockquote>
+<hr>
+<p><em>All figures are illustrative and based on market observations as of 2026. Prices for TechGeekStudio services are taken directly from the company’s published pricing list.</em></p>
+<section class="faq-section">
+<h2>Frequently Asked Questions</h2>
+<div class="faq-item"><h3>Why does my Google Ads cost per click spike after changing ad copy?</h3><p>Google’s Quality Score drops when the new copy is less relevant to the keyword, causing a higher CPC. Align the headline and description tightly with the keyword intent and update the landing page to restore relevance.</p></div>
+<div class="faq-item"><h3>How can I prevent my budget from being spent on irrelevant search terms in India?</h3><p>Use exact match and phrase match keywords, add negative keywords specific to Indian context (e.g., “free”, “jobs”), and review the Search Terms report weekly to block unwanted queries.</p></div>
+<div class="faq-item"><h3>What is the ideal daily budget for a small e‑commerce store in Mumbai?</h3><p>Start with ₹1,000–₹2,000 per day, monitor CPA and ROAS, then scale incrementally. Adjust bids based on device performance; mobile often drives lower CPA in Mumbai.</p></div>
+<div class="faq-item"><h3>Why am I getting a low impression share despite high bids?</h3><p>Low impression share can result from limited ad schedule, geographic targeting, or ad rank penalties. Expand your target locations, review ad schedule, and improve ad relevance to boost rank.</p></div>
+<div class="faq-item"><h3>How do I set up conversion tracking for WhatsApp inquiries?</h3><p>Create a custom conversion in Google Ads using the URL parameters from the WhatsApp click‑to‑chat link, or use Google Tag Manager to fire an event when the ‘Send’ button is clicked on your landing page.</p></div>
+<div class="faq-item"><h3>Is it better to use Smart Bidding or manual CPC for a local Delhi bakery?</h3><p>Smart Bidding (Target ROAS or Maximize Conversions) works well if you have at least 30 conversions per month. For a new bakery with limited data, start with manual CPC to gather data, then switch to Smart Bidding.</p></div>
+<div class="faq-item"><h3>What common mistake causes ads to be disapproved in India?</h3><p>Using trademarked brand names without permission or mentioning prohibited content like “government jobs” leads to disapproval. Review Google’s policy list and replace risky terms before publishing.</p></div>
+<div class="faq-item"><h3>How can I reduce wasted spend on mobile devices in tier‑2 cities?</h3><p>Analyze device performance; if mobile CPA is higher, lower mobile bid adjustments by 10‑15%. Also, use responsive search ads that load faster on slower networks common in tier‑2 areas.</p></div>
+<div class="faq-item"><h3>What pricing model should I choose for lead generation in the Indian B2B sector?</h3><p>Cost‑per‑lead (CPL) campaigns with Target CPA bidding give better control over lead costs. Set a realistic CPA based on industry benchmarks, typically ₹500‑₹1,500 per qualified lead.</p></div>
+<div class="faq-item"><h3>Why are my ads not showing after I added a new location extension for Bangalore?</h3><p>Location extensions require a verified Google Business Profile. Ensure the Bangalore address is verified and linked to the account; otherwise the extension will pause and ads may lose eligibility.</p></div>
+<div class="faq-item"><h3>How often should I refresh my ad creatives for a fashion retailer in Kolkata?</h3><p>Refresh headlines and descriptions every 4‑6 weeks, and rotate new image assets monthly. Frequent updates prevent ad fatigue and keep relevance scores high.</p></div>
+<div class="faq-item"><h3>Can I use Google Ads to promote GST‑registered services without violating policy?</h3><p>Yes, as long as the ad does not claim illegal tax benefits. Clearly state that the service is GST‑registered and include the GST number in the ad copy if required by local regulations.</p></div>
+<div class="faq-item"><h3>What is the impact of low Quality Score on my ad rank in Indian auctions?</h3><p>A low Quality Score (below 5) significantly raises the required CPC to maintain ad rank, increasing costs. Improve ad relevance, expected CTR, and landing page experience to lift the score.</p></div>
+<div class="faq-item"><h3>How do I troubleshoot a sudden drop in conversions after a Google Ads update?</h3><p>Check for changes in conversion tracking code, review the attribution model, and compare pre‑ and post‑update search term reports. Also verify that ad schedule, device bid adjustments, and budget caps haven’t unintentionally changed.</p></div>
+<div class="faq-item"><h3>Is it worth using responsive search ads versus expanded text ads for Indian SMEs?</h3><p>Responsive search ads are recommended because they automatically test multiple headline‑description combos, which helps improve CTR in diverse Indian language markets. Keep at least 3 headlines and 2 descriptions for optimal performance.</p></div>
+</section>
+
+<h2>Related reading</h2>
+<ul>
+<li><a href="/blog/google-ads-agency-mumbai-under-15000-guide/">Google Ads Agency in Mumbai Under Rs 15,000: Is It Worth It for Small Businesses?</a></li>
+<li><a href="/blog/search-ads-360-vs-google-ads-complete-guide-2026-4Bu5/">Search Ads 360 Vs Google Ads — Complete Guide 2026</a></li>
+<li><a href="/blog/google-ads-agency-vs-doing-it-yourself-the-real-trade-offs-4gRM/">Google Ads Agency vs Doing It Yourself: The Real Trade-offs</a></li>
+</ul>
+29:[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"Google Ads Mistakes That Waste Budget for Small Businesses\",\"description\":\"# Google Ads Mistakes That Waste Budget for Small Businesses  \\n\\n*Published: 2026*  \\n\\n---\\n\\nRunning Google Ads is like driving a rickshaw through Mumbai traffic. One wrong turn and you end up stuck in a jam that eats fuel...\",\"image\":\"https://techgeekstudio.com/storage/blog-images/google-ads-mistakes-that-waste-budget-for-small-businesses-Pghf0c64.jpg\",\"author\":{\"@type\":\"Person\",\"name\":\"Amit Ray\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"TechGeekStudio\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://techgeekstudio.com/logo.png\"}},\"datePublished\":\"2026-10-13T06:00:28.000000Z\",\"dateModified\":\"2026-10-13T06:00:33.000000Z\",\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"https://techgeekstudio.com/blog/google-ads-mistakes-that-waste-budget-for-small-businesses-FnMN\"},\"keywords\":\"google ads mistakes\",\"wordCount\":1656,\"timeRequired\":\"PT9M\"}"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://techgeekstudio.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Blog\",\"item\":\"https://techgeekstudio.com/blog\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Google Ads Mistakes That Waste Budget for Small Businesses\",\"item\":\"https://techgeekstudio.com/blog/google-ads-mistakes-that-waste-budget-for-small-businesses-FnMN\"}]}"}}],["$","$L40",null,{"slug":"google-ads-mistakes-that-waste-budget-for-small-businesses-FnMN","initialPost":{"id":197,"title":"Google Ads Mistakes That Waste Budget for Small Businesses","slug":"google-ads-mistakes-that-waste-budget-for-small-businesses-FnMN","excerpt":"# Google Ads Mistakes That Waste Budget for Small Businesses  \n\n*Published: 2026*  \n\n---\n\nRunning Google Ads is like driving a rickshaw through Mumbai traffic. One wrong turn and you end up stuck in a jam that eats fuel...","content":"$41","featured_image":"https://techgeekstudio.com/storage/blog-images/google-ads-mistakes-that-waste-budget-for-small-businesses-Pghf0c64.jpg","seo_title":"Google Ads Mistakes That Waste Budget – Fix & Save ₹","seo_description":"Discover the most common Google Ads mistakes Indian SMBs make and how to fix them. Boost ROI today – click to learn actionable tips!","canonical_url":null,"schema_markup":{"article":{"@context":"https://schema.org","@type":"Article","headline":"Google Ads Mistakes That Waste Budget for Small Businesses","description":"Discover the most common Google Ads mistakes Indian SMBs make and how to fix them. Boost ROI today – click to learn actionable tips!","author":{"@type":"Organization","name":"TechGeekStudio"},"publisher":{"@type":"Organization","name":"TechGeekStudio","logo":{"@type":"ImageObject","url":"https://techgeekstudio.com/logo.png"}},"datePublished":"2026-10-13T06:00:28.416912Z","dateModified":"2026-10-13T06:00:28.417020Z"},"faq":{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does my Google Ads cost per click spike after changing ad copy?","acceptedAnswer":{"@type":"Answer","text":"Google’s Quality Score drops when the new copy is less relevant to the keyword, causing a higher CPC. Align the headline and description tightly with the keyword intent and update the landing page to restore relevance."}},{"@type":"Question","name":"How can I prevent my budget from being spent on irrelevant search terms in India?","acceptedAnswer":{"@type":"Answer","text":"Use exact match and phrase match keywords, add negative keywords specific to Indian context (e.g., “free”, “jobs”), and review the Search Terms report weekly to block unwanted queries."}},{"@type":"Question","name":"What is the ideal daily budget for a small e‑commerce store in Mumbai?","acceptedAnswer":{"@type":"Answer","text":"Start with ₹1,000–₹2,000 per day, monitor CPA and ROAS, then scale incrementally. Adjust bids based on device performance; mobile often drives lower CPA in Mumbai."}},{"@type":"Question","name":"Why am I getting a low impression share despite high bids?","acceptedAnswer":{"@type":"Answer","text":"Low impression share can result from limited ad schedule, geographic targeting, or ad rank penalties. Expand your target locations, review ad schedule, and improve ad relevance to boost rank."}},{"@type":"Question","name":"How do I set up conversion tracking for WhatsApp inquiries?","acceptedAnswer":{"@type":"Answer","text":"Create a custom conversion in Google Ads using the URL parameters from the WhatsApp click‑to‑chat link, or use Google Tag Manager to fire an event when the ‘Send’ button is clicked on your landing page."}},{"@type":"Question","name":"Is it better to use Smart Bidding or manual CPC for a local Delhi bakery?","acceptedAnswer":{"@type":"Answer","text":"Smart Bidding (Target ROAS or Maximize Conversions) works well if you have at least 30 conversions per month. For a new bakery with limited data, start with manual CPC to gather data, then switch to Smart Bidding."}},{"@type":"Question","name":"What common mistake causes ads to be disapproved in India?","acceptedAnswer":{"@type":"Answer","text":"Using trademarked brand names without permission or mentioning prohibited content like “government jobs” leads to disapproval. Review Google’s policy list and replace risky terms before publishing."}},{"@type":"Question","name":"How can I reduce wasted spend on mobile devices in tier‑2 cities?","acceptedAnswer":{"@type":"Answer","text":"Analyze device performance; if mobile CPA is higher, lower mobile bid adjustments by 10‑15%. Also, use responsive search ads that load faster on slower networks common in tier‑2 areas."}},{"@type":"Question","name":"What pricing model should I choose for lead generation in the Indian B2B sector?","acceptedAnswer":{"@type":"Answer","text":"Cost‑per‑lead (CPL) campaigns with Target CPA bidding give better control over lead costs. Set a realistic CPA based on industry benchmarks, typically ₹500‑₹1,500 per qualified lead."}},{"@type":"Question","name":"Why are my ads not showing after I added a new location extension for Bangalore?","acceptedAnswer":{"@type":"Answer","text":"Location extensions require a verified Google Business Profile. Ensure the Bangalore address is verified and linked to the account; otherwise the extension will pause and ads may lose eligibility."}},{"@type":"Question","name":"How often should I refresh my ad creatives for a fashion retailer in Kolkata?","acceptedAnswer":{"@type":"Answer","text":"Refresh headlines and descriptions every 4‑6 weeks, and rotate new image assets monthly. Frequent updates prevent ad fatigue and keep relevance scores high."}},{"@type":"Question","name":"Can I use Google Ads to promote GST‑registered services without violating policy?","acceptedAnswer":{"@type":"Answer","text":"Yes, as long as the ad does not claim illegal tax benefits. Clearly state that the service is GST‑registered and include the GST number in the ad copy if required by local regulations."}},{"@type":"Question","name":"What is the impact of low Quality Score on my ad rank in Indian auctions?","acceptedAnswer":{"@type":"Answer","text":"A low Quality Score (below 5) significantly raises the required CPC to maintain ad rank, increasing costs. Improve ad relevance, expected CTR, and landing page experience to lift the score."}},{"@type":"Question","name":"How do I troubleshoot a sudden drop in conversions after a Google Ads update?","acceptedAnswer":{"@type":"Answer","text":"Check for changes in conversion tracking code, review the attribution model, and compare pre‑ and post‑update search term reports. Also verify that ad schedule, device bid adjustments, and budget caps haven’t unintentionally changed."}},{"@type":"Question","name":"Is it worth using responsive search ads versus expanded text ads for Indian SMEs?","acceptedAnswer":{"@type":"Answer","text":"Responsive search ads are recommended because they automatically test multiple headline‑description combos, which helps improve CTR in diverse Indian language markets. Keep at least 3 headlines and 2 descriptions for optimal performance."}}]},"_social_drafts":{"linkedin":"🚀 **Did you know that 47% of small businesses waste over $200K annually on ineffective Google Ads?** The culprit? Common pitfalls like poor keyword targeting, ignoring negative keywords, and over-reliance on broad match. At TechGeekStudio, we’ve distilled the top mistakes and turned them into a data‑driven playbook that slashes wasted spend by up to 30%. From audit checklists to automated bidding strategies powered by AI, our approach keeps your budget in the pocket and your ROI soaring. Don’t let another click cost you—optimize, automate, and outsmart the competition. Ready to see tangible results? Let’s talk about how we can refine your campaigns with precision and purpose. #GoogleAds #SmallBusinessMarketing #DigitalMarketing #AI #ROI","twitter":["🚨 47% of small businesses waste over $200K on Google Ads. Are you one of them? #GoogleAdsMistakes","The main culprits: poor keyword strategy, missing negative keywords, and overusing broad match. Fix these and cut wasted spend by up to 30%.","Want to stop the budget drain? Discover the top Google Ads mistakes and how to avoid them. 👉 https://techgeekstudio.com/blog/google-ads-mistakes-that-waste-budget-for-small-businesses-FnMN"],"instagram":"Running Google Ads is like driving a rickshaw through Mumbai traffic—one wrong turn and you’re stuck in a jam that eats fuel and cash. 😬 Small businesses often fall into the same trap, wasting thousands on clicks that don’t convert. But it doesn’t have to be that way! At TechGeekStudio, we pinpoint the top Google Ads mistakes—from broad match chaos to ignoring negative keywords—and replace them with AI‑driven, data‑backed strategies that keep every dollar working for you. 🚀 Swipe left to see how a simple audit can turn wasted spend into real ROI! Ready to rev up your campaign? Drop a 🚗 in the comments and let’s start the conversation! #TechGeekStudio #DigitalMarketing #AIMarketing #GoogleAds #SmallBusinessTips #MarketingStrategy #AdSpend #ROI #BusinessGrowth #OnlineAdvertising #MarketingInsights"},"_social_generated_at":"2026-10-13 06:00:32","imageAlt":"Small business owner reviewing Google Ads mistakes on a laptop screen","imageSuggestedName":"google-ads-mistakes-featured.webp","ImageObject":{"@type":"ImageObject","url":"https://techgeekstudio.com/storage/blog-images/google-ads-mistakes-that-waste-budget-for-small-businesses-Pghf0c64.jpg","description":"Small business owner reviewing Google Ads mistakes on a laptop screen","name":"Google Ads Mistakes That Waste Budget for Small Businesses","contentUrl":"https://techgeekstudio.com/storage/blog-images/google-ads-mistakes-that-waste-budget-for-small-businesses-Pghf0c64.jpg","encodingFormat":"image/webp","caption":"Small business owner reviewing Google Ads mistakes on a laptop screen"},"imageSeoAt":"2026-10-13T06:00:33+00:00"},"published_at":"2026-10-13T06:00:28.000000Z","reading_time":9,"word_count":1656,"author_id":1,"category_id":null,"status":"published","tags":["Google Ads errors","Indian SMB advertising","PPC budget saving","AdWords optimization India","Google Ads budgeting tips","Local PPC mistakes","Ad performance troubleshooting"],"target_keyword":"google ads mistakes","ai_generated":true,"created_at":"2026-10-13T06:00:28.000000Z","updated_at":"2026-10-13T06:00:33.000000Z","author":{"id":1,"name":"Amit Ray"},"category":null}}]]
+2c:null
+32:[["$","title","0",{"children":"Google Ads Mistakes That Waste Budget – Fix & Save ₹ | TechGeekStudio"}],["$","meta","1",{"name":"description","content":"Discover the most common Google Ads mistakes Indian SMBs make and how to fix them. Boost ROI today – click to learn actionable tips!"}],["$","meta","2",{"name":"author","content":"Amit Ray"}],["$","meta","3",{"name":"keywords","content":"google ads mistakes"}],["$","meta","4",{"name":"creator","content":"TechGeekStudio"}],["$","meta","5",{"name":"robots","content":"index, follow"}],["$","meta","6",{"name":"googlebot","content":"index, follow"}],["$","link","7",{"rel":"canonical","href":"https://techgeekstudio.com/blog/google-ads-mistakes-that-waste-budget-for-small-businesses-FnMN/"}],["$","meta","8",{"property":"og:title","content":"Google Ads Mistakes That Waste Budget – Fix & Save ₹"}],["$","meta","9",{"property":"og:description","content":"Discover the most common Google Ads mistakes Indian SMBs make and how to fix them. Boost ROI today – click to learn actionable tips!"}],["$","meta","10",{"property":"og:url","content":"https://techgeekstudio.com/blog/google-ads-mistakes-that-waste-budget-for-small-businesses-FnMN/"}],["$","meta","11",{"property":"og:image","content":"https://techgeekstudio.com/storage/blog-images/google-ads-mistakes-that-waste-budget-for-small-businesses-Pghf0c64.jpg"}],["$","meta","12",{"property":"og:image:width","content":"1200"}],["$","meta","13",{"property":"og:image:height","content":"630"}],["$","meta","14",{"property":"og:image:alt","content":"Google Ads Mistakes That Waste Budget for Small Businesses"}],["$","meta","15",{"property":"og:type","content":"article"}],["$","meta","16",{"property":"article:published_time","content":"2026-10-13T06:00:28.000000Z"}],["$","meta","17",{"property":"article:modified_time","content":"2026-10-13T06:00:33.000000Z"}],["$","meta","18",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","19",{"name":"twitter:title","content":"Google Ads Mistakes That Waste Budget – Fix & Save ₹"}],["$","meta","20",{"name":"twitter:description","content":"Discover the most common Google Ads mistakes Indian SMBs make and how to fix them. Boost ROI today – click to learn actionable tips!"}],["$","meta","21",{"name":"twitter:image","content":"https://techgeekstudio.com/storage/blog-images/google-ads-mistakes-that-waste-budget-for-small-businesses-Pghf0c64.jpg"}],["$","link","22",{"rel":"icon","href":"/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","link","23",{"rel":"icon","href":"/favicon.svg","type":"image/svg+xml"}],["$","link","24",{"rel":"icon","href":"/favicon-32x32.png","type":"image/png","sizes":"32x32"}],["$","link","25",{"rel":"icon","href":"/favicon-16x16.png","type":"image/png","sizes":"16x16"}],["$","link","26",{"rel":"icon","href":"/favicon.ico","type":"image/x-icon"}],["$","link","27",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png","sizes":"180x180"}],["$","link","28",{"rel":"icon","href":"/favicon-192x192.png","sizes":"192x192"}],["$","$L42","29",{}]]

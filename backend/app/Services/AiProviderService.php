@@ -34,6 +34,7 @@ class AiProviderService
      * reintroduce it.
      */
     private const MAX_OUTPUT_TOKENS = [
+        'litellm'    => 8192,
         'groq'       => 3000,   // 8k TPM shared with the prompt; leave room for it
         'openrouter' => 4096,
         'gemini'     => 8192,
@@ -47,6 +48,7 @@ class AiProviderService
 
     /** Provider => config key holding its API key. Order is the failover order. */
     private const KEYS = [
+        'litellm'    => 'services.ai.litellm_key',
         'openrouter' => 'services.ai.openrouter_key',
         'gemini'     => 'services.ai.gemini_key',
         'groq'       => 'services.ai.groq_key',
@@ -388,6 +390,7 @@ class AiProviderService
         }
 
         return match ($provider) {
+            'litellm'    => $this->chatLiteLlm($userMessage, $systemPrompt, $history, $maxTokens),
             'openai'      => $this->chatOpenAi($userMessage, $systemPrompt, $history, $maxTokens),
             'gemini'      => $this->chatGemini($userMessage, $systemPrompt, $history, $maxTokens),
             'grok'        => $this->chatGrok($userMessage, $systemPrompt, $history, $maxTokens),
@@ -405,6 +408,61 @@ class AiProviderService
     public function getProvider(): string
     {
         return $this->provider;
+    }
+
+    /**
+     * Optional OpenAI-compatible LiteLLM gateway.
+     *
+     * This path is deliberately opt-in: when LITELLM_API_KEY is absent the
+     * existing direct-provider chain is unchanged, making rollback a config
+     * change rather than a code rollback.
+     */
+    private function chatLiteLlm(
+        string $userMessage,
+        string $systemPrompt,
+        array $history,
+        int $maxTokens
+    ): string {
+        $apiKey = config('services.ai.litellm_key');
+        $base   = rtrim((string) config('services.ai.litellm_base_url', 'http://127.0.0.1:4000/v1'), '/');
+        $model  = (string) config('services.ai.litellm_model', 'techgeek-reasoning');
+
+        if (! $apiKey) {
+            throw new \RuntimeException('LiteLLM API key missing.');
+        }
+
+        $messages = [];
+        if ($systemPrompt !== '') {
+            $messages[] = ['role' => 'system', 'content' => $systemPrompt];
+        }
+        foreach ($history as $h) {
+            $messages[] = ['role' => $h['role'], 'content' => $h['content']];
+        }
+        $messages[] = ['role' => 'user', 'content' => $userMessage];
+
+        $response = Http::withOptions([
+            'verify' => base_path('cacert.pem'),
+        ])->withToken($apiKey)
+          ->acceptJson()
+          ->timeout(90)
+          ->post($base . '/chat/completions', [
+              'model' => $model,
+              'max_tokens' => $maxTokens,
+              'messages' => $messages,
+          ]);
+
+        if ($response->failed()) {
+            $errorBody = $response->json('error.message', $response->body());
+            Log::error('LiteLLM gateway error', [
+                'status' => $response->status(),
+                'body'   => $response->body(),
+            ]);
+            throw new \RuntimeException('LiteLLM gateway error: ' . $errorBody);
+        }
+
+        $this->captureUsage($model, $response);
+
+        return (string) $response->json('choices.0.message.content', '');
     }
 
     /**

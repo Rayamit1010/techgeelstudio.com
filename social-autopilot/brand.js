@@ -53,11 +53,10 @@ const BRAND = {
     "marketing that runs itself while they run the business",
   ],
 
-  // Why us (all true / defensible)
+  // Service scope; commercial terms require a separately approved offer.
   usp: [
-    "AI-first: we build systems that respond, qualify and follow up 24/7",
-    "outcome-focused, not vanity metrics",
-    "no lock-in contracts, transparent reporting, 24-hour response",
+    "Define the workflow, human handoff and measurement before automation",
+    "Review enquiries and business outcomes alongside activity metrics",
     "one team across SEO, ads, web, and automation",
   ],
 
@@ -66,23 +65,13 @@ const BRAND = {
     "Concrete, credible, plain-spoken. Confident but never hypey. Teaches something real. " +
     "Sounds like a sharp practitioner, not a marketer. No jargon, no clichés, no clickbait.",
 
-  // The ONLY proof the agent may cite (honest, verifiable). No invented numbers/quotes.
-  proof: {
-    projects: "20+ projects delivered",
-    cities: "16 cities across India",
-    industries: "12+ industries",
-    realClients:
-      "Real client brands we've built for include Opulent Echoes, Monk & Mei, AutoNexus, " +
-      "Montrose Pet Clinic and others (live sites in our portfolio).",
-    terms: "90-day roadmap, no lock-in, 24-hour response, free audit included",
-  },
+  // Client proof was set aside; no public-reuse approvals are configured.
+  proof: {},
 
   // Standard CTAs the agent can rotate
   ctas: [
-    "Get a free website & SEO audit",
-    "Book a free 30-min strategy call",
-    "DM us 'AUDIT' for a free teardown",
-    "Message us on WhatsApp",
+    "Discuss your service goals",
+    "Ask about the scope and next step",
   ],
 };
 
@@ -94,12 +83,15 @@ function brandBrief() {
     `Audience: ${BRAND.audience}`,
     `Their pains: ${BRAND.painPoints.join("; ")}.`,
     `Their goals: ${BRAND.dreams.join("; ")}.`,
-    `Why us (all true): ${BRAND.usp.join("; ")}.`,
+    "Positioning: one team across SEO, advertising, websites, content and automation. " +
+      "Discuss scope and measurement before making a service commitment.",
     `Voice: ${BRAND.voice}`,
-    `Proof you may cite (ONLY this — never invent clients, quotes or numbers): ` +
-      `${BRAND.proof.projects}, ${BRAND.proof.cities}, ${BRAND.proof.industries}. ${BRAND.proof.realClients} ${BRAND.proof.terms}.`,
-    `Free audit URL: ${BRAND.audit}. WhatsApp: ${BRAND.whatsapp}.`,
+    "Public proof policy: no client names, testimonials, numerical business claims, " +
+      "contract terms or response-time promises are approved for this agent. " +
+      "Use clearly labelled sample workflows and practical educational advice.",
+    `Contact: ${BRAND.url}/contact/. Do not promise a free offer or turnaround time.`,
   ].join("\n");
 }
 
 module.exports = { BRAND, brandBrief };
+

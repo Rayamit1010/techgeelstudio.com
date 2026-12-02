@@ -5,9 +5,10 @@ const os = require('node:os');
 const { promisify } = require('node:util');
 const execFile = promisify(require('node:child_process').execFile);
 const sharp = require('sharp');
+const { brandLogo } = require('./brand-logo');
 const { typography: { tp, measure, wrapByWidth } } = require('./render');
 const { validateBrief, subtitles, captionFor, FPS } = require('./instagram-plan');
-const C = { ink: '#101B35', accent: '#5146FF', soft: '#EEEDFF', paper: '#F8FAFF', gray: '#52617B', line: '#DCE3F0', white: '#FFFFFF' };
+const C = { ink: '#09271D', accent: '#087344', soft: '#ECF8EF', paper: '#F9FCF9', gray: '#53695C', line: '#D7E9DE', white: '#FFFFFF' };
 const rect = (x, y, w, h, fill, radius = 24) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${radius}" fill="${fill}"/>`;
 const svg = (height, body) => `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="${height}" viewBox="0 0 1080 ${height}">${body}</svg>`;
 
@@ -23,26 +24,26 @@ function frameLayers(plan, index, format = 'reel') {
   // Conservative working safe area; review against the actual Instagram UI before publishing.
   const top = reel ? 270 : 105, bottom = reel ? 1500 : 1240;
   const dark = s.role === 'hook' || s.role === 'cta';
-  const ink = dark ? C.white : C.ink, muted = dark ? '#C5CCE6' : C.gray;
+  const ink = dark ? C.white : C.ink, muted = dark ? '#CBDFD3' : C.gray;
   let background = rect(0, 0, 1080, height, dark ? C.ink : C.paper, 0);
-  background += `<circle cx="1020" cy="${top + 100}" r="370" fill="${dark ? '#232C62' : '#EEEDFF'}"/>`;
-  background += `<circle cx="-80" cy="${height - 100}" r="340" fill="${dark ? '#171F43' : '#EFF4FC'}"/>`;
-  background += tp('sb', '< TechGeek / >', 80, top, 36, ink) + tp('md', 'Studio', 400, top, 32, dark ? '#B5B0FF' : C.accent);
+  background += `<circle cx="1020" cy="${top + 100}" r="370" fill="${dark ? '#163B30' : '#ECF8EF'}"/>`;
+  background += `<circle cx="-80" cy="${height - 100}" r="340" fill="${dark ? '#112E25' : '#EAF4ED'}"/>`;
+  background += brandLogo(80, top - 55, 208, dark).svg;
   background += tp('md', `${String(index + 1).padStart(2, '0')} / ${String(plan.scenes.length).padStart(2, '0')}`, 910, top, 25, muted, { anchor: 'end' });
-  background += rect(80, top + 48, 830, 2, dark ? '#394363' : C.line, 0);
-  background += tp('sb', plan.category.toUpperCase(), 80, top + 108, 27, dark ? '#B5B0FF' : C.accent);
+  background += rect(80, top + 48, 830, 2, dark ? '#30594A' : C.line, 0);
+  background += tp('sb', plan.category.toUpperCase(), 80, top + 108, 27, dark ? '#A8E4B5' : C.accent);
   const label = s.role === 'hook' ? 'THE PLAYBOOK' : s.role === 'cta' ? 'YOUR NEXT MOVE' : s.role.toUpperCase();
   background += tp('sb', label, 80, bottom - 44, 22, muted);
   background += tp('md', 'techgeekstudio.com', 80, bottom, 25, muted);
   const segmentWidth = 830 / plan.scenes.length;
-  for (let i = 0; i < plan.scenes.length; i++) background += rect(80 + i * segmentWidth, bottom + 35, segmentWidth - 8, 6, i <= index ? (dark ? '#ABA5FF' : C.accent) : (dark ? '#394363' : C.line), 3);
+  for (let i = 0; i < plan.scenes.length; i++) background += rect(80 + i * segmentWidth, bottom + 35, segmentWidth - 8, 6, i <= index ? (dark ? '#A8E4B5' : C.accent) : (dark ? '#30594A' : C.line), 3);
 
   let foreground = textBlock(s.headline, 'xb', reel ? 83 : 78, 80, top + 235, 830, 3, ink);
   foreground += textBlock(s.detail, 'md', 35, 80, top + (reel ? 555 : 520), 800, 3, muted);
   const visualY = top + (reel ? 745 : 665), gap = reel ? 110 : 95;
   s.visual.items.forEach((item, i) => {
     const y = visualY + i * gap;
-    const fill = dark ? '#2B3455' : (i === 0 ? C.soft : C.white);
+    const fill = dark ? '#204536' : (i === 0 ? C.soft : C.white);
     foreground += rect(80, y, 830, gap - 14, fill, 18);
     foreground += rect(100, y + 17, 54, 54, C.accent, 14);
     foreground += tp('sb', String(i + 1).padStart(2, '0'), 127, y + 53, 25, C.white, { anchor: 'middle' });

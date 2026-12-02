@@ -53,7 +53,7 @@ class AutomationControlTest extends TestCase
 
     public function test_the_owner_can_send_or_discard_a_draft_once(): void
     {
-        Mail::fake();
+        config(['mail.default' => 'array']);
         Sanctum::actingAs(User::factory()->create(['email' => 'owner@techgeekstudio.com']));
 
         $draft = AgentOutbox::create(['agent_key' => 'lead_nurture', 'to' => ['priya@example.com'], 'subject' => 'Hi',

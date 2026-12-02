@@ -198,8 +198,8 @@ export default function MarketPageTemplate({ market: m }: { market: MarketData }
         .mk-section--alt { background: var(--color-bg-card); border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
         .mk-section h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 800; margin: 0.75rem 0 1.75rem; text-wrap: balance; }
         .mk-narrow { max-width: 780px; }
-        .mk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
-        .mk-grid--2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+        .mk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem; }
+        .mk-grid--2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
         .mk-card { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 16px; padding: 1.35rem 1.45rem; }
         .mk-section--alt .mk-card { background: var(--color-bg-card); }
         .mk-icon { font-size: 1.6rem; display: block; margin-bottom: 0.5rem; }
