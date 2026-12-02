@@ -25,6 +25,10 @@ MARKETING_PREVIEW_ENABLED=true MARKETING_PREVIEW_PYTHON=/tmp/tgs-marketing-previ
 
 The Laravel command checks the existing registry for the owner and passes no business credentials to the companion. It is a manual command, not part of the scheduler. The original publishing, outreach, and SEO workflows have no dependency on it. If the companion cannot run, it reports an error and leaves those workflows alone. Every successful result is review-only. No payload in this repository is authorization to publish or send.
 
+### Automated verification
+
+`bash scripts/ci-portable.sh marketing-preview-test` runs the offline companion checks and the genuine local Crawl4AI test in separate temporary environments. GitHub CI selects this job for companion and agent changes. Azure's manual validation pipeline uses the same command and requires the exact reviewed commit before running. Neither job uses provider credentials, publishes posts, sends outreach, or deploys.
+
 ## Research with actual Crawl4AI
 
 Use the separate dependency lock and run only on public HTML that an existing agent already fetched or an operator explicitly approves. The companion does not fetch the URL. If no snapshot is passed, it uses a built-in synthetic page. A source URL is a provenance label, not an independently verified claim.

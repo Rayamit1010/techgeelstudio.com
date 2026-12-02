@@ -12,16 +12,20 @@ spec.loader.exec_module(module)
 
 class ScopeTests(unittest.TestCase):
     def test_app_changes_keep_api_and_frontend_together(self):
-        for path in ("backend/routes/api.php", "frontend/app/page.tsx"):
-            self.assertEqual(module.select([path]), {"app": True, "social": False})
+        self.assertEqual(module.select(["backend/routes/api.php"]), {"app": True, "social": False, "marketing": True})
+        self.assertEqual(module.select(["frontend/app/page.tsx"]), {"app": True, "social": False, "marketing": False})
 
     def test_social_only_changes(self):
-        self.assertEqual(module.select(["social-autopilot/index.js"]), {"app": False, "social": True})
+        self.assertEqual(module.select(["social-autopilot/index.js"]), {"app": False, "social": True, "marketing": True})
+
+    def test_marketing_preview_only_runs_its_own_suite(self):
+        self.assertEqual(module.select(["integrations/marketing-preview/extension_preview.py"]),
+                         {"app": False, "social": False, "marketing": True})
 
     def test_mixed_shared_unknown_and_empty_changes(self):
         for paths in (["frontend/a", "social-autopilot/b"], ["scripts/ci-portable.sh"],
                       [".github/workflows/ci.yml"], ["docs/readme.md"], ["new-module/a"], []):
-            self.assertEqual(module.select(paths), {"app": True, "social": True})
+            self.assertEqual(module.select(paths), {"app": True, "social": True, "marketing": True})
 
     def test_invalid_or_unavailable_base_runs_all(self):
         self.assertEqual(module.scope("--output=bad"), module.select([]))
@@ -48,7 +52,7 @@ class ScopeTests(unittest.TestCase):
             with patch.object(module.subprocess, "run", wraps=original) as run:
                 # Supply the disposable repository explicitly, preserving production args.
                 run.side_effect = lambda args, **kwargs: original(args, cwd=directory, **kwargs)
-                self.assertEqual(module.scope(base), {"app": True, "social": True})
+                self.assertEqual(module.scope(base), {"app": True, "social": True, "marketing": True})
 
 
 if __name__ == "__main__":
