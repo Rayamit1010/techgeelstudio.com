@@ -1,8 +1,6 @@
 "use client";
-import React, { useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
 import { homeSelectedWork } from "@/lib/proof-data";
 
 const projectCovers: Record<string, string> = {
@@ -12,36 +10,9 @@ const projectCovers: Record<string, string> = {
 };
 
 export default function PortfolioPreview() {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useGSAPWithRef(
-    () => {
-      gsap.from(".portfolio-header", {
-        opacity: 0, y: 30, duration: 0.6, ease: "power3.out",
-        scrollTrigger: {
-          trigger: sectionRef.current!,
-          start: "top 80%",
-          toggleActions: "play none none none",
-        },
-      });
-      gsap.from(".case-study-card", {
-        opacity: 0, y: 50, duration: 0.55, ease: "power3.out",
-        stagger: { amount: 0.35 },
-        scrollTrigger: {
-          trigger: sectionRef.current!,
-          start: "top 72%",
-          toggleActions: "play none none none",
-        },
-      });
-    },
-    sectionRef,
-    []
-  );
-
   return (
     <section
       className="section-padding atlas-work"
-      ref={sectionRef}
       style={{ background: "var(--color-bg-dark)" }}
     >
       <div className="container">

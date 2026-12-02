@@ -49,6 +49,19 @@ export default function HeroSection() {
 
           <div className={styles.visual}>
             <div className={styles.panel}>
+              <div className={styles.motionArt} data-studio-hero-art aria-hidden="true">
+                <svg viewBox="0 0 420 510" fill="none" preserveAspectRatio="xMidYMid slice">
+                  <g data-studio-radar stroke="#d2ecb0">
+                    <circle cx="267" cy="125" r="76" opacity=".37" />
+                    <circle cx="267" cy="125" r="96" strokeDasharray="2 7" opacity=".46" />
+                    <path d="M267 27v196m-98-98h196" strokeDasharray="3 8" opacity=".38" />
+                    <path d="M267 125l61-46" opacity=".68" />
+                    <circle cx="328" cy="79" r="4" fill="#e5f2aa" />
+                  </g>
+                  <path data-studio-trace d="M407 72H379l-54 66h-55l-78 88v67l-82 95H30"
+                    pathLength="1" stroke="#dcf09c" strokeWidth="1.6" strokeDasharray="1" opacity=".6" />
+                </svg>
+              </div>
               <div className={styles.panelHeader}>
                 <BrandLogo className={styles.panelBrand} surface="dark" alt="TechGeekStudio" />
                 <span className={styles.panelTag}>OUR APPROACH</span>

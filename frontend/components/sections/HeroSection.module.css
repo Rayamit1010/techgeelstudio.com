@@ -191,3 +191,18 @@
   .hero .panelTitle { font-size: 32px; }
   .hero .panelTag { max-width: 100%; }
 }
+
+/* Independent instrument layer; it never changes the foreground layout. */
+.hero .panel { isolation: isolate; }
+.hero .motionArt {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .77;
+}
+.hero .motionArt svg { width: 100%; height: 100%; display:block; overflow:visible; }
+.hero .motionArt [data-studio-radar] { transform-box: fill-box; }
+@media(max-width: 899px) {
+  .hero .motionArt { opacity:.56; }
+}

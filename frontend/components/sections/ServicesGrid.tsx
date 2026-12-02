@@ -1,7 +1,7 @@
 "use client";
-import React, { useRef, useEffect } from "react";
+import type { CSSProperties } from "react";
 import Link from "next/link";
-import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
+
 
 
 const services = [
@@ -22,100 +22,12 @@ const icons = [
   <svg key="analytics" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg>,
 ];
 
-/* ─────────────────────────────────────────────────────────────
-   Magnetic card — GSAP moves the inner content towards cursor
-───────────────────────────────────────────────────────────── */
-function MagneticCard({ children, color }: { children: React.ReactNode; color: string; index: number }) {
-  const wrapRef  = useRef<HTMLDivElement>(null);
-  const innerRef = useRef<HTMLAnchorElement>(null);
-
-  useEffect(() => {
-    const wrap  = wrapRef.current;
-    const inner = innerRef.current;
-    if (!wrap || !inner) return;
-
-    const handleMove = (e: MouseEvent) => {
-      // GSAP loads on demand; a mousemove can beat the chunk. Skipping a frame
-      // of the magnetic effect is fine — throwing on every early move is not.
-      if (!gsap) return;
-      const { left, top, width, height } = wrap.getBoundingClientRect();
-      const nx = ((e.clientX - left) / width  - 0.5) * 2;  // -1 to 1
-      const ny = ((e.clientY - top)  / height - 0.5) * 2;
-      gsap.to(inner, {
-        x: nx * 16, y: ny * 10,
-        rotateY: nx * 10, rotateX: -ny * 6,
-        duration: 0.25, ease: "power2.out",
-        overwrite: "auto",
-      });
-    };
-
-    const handleLeave = () => {
-      if (!gsap) return;
-      gsap.to(inner, {
-        x: 0, y: 0, rotateY: 0, rotateX: 0,
-        duration: 0.55, ease: "elastic.out(1, 0.5)",
-        overwrite: "auto",
-      });
-    };
-
-    wrap.addEventListener("mousemove", handleMove);
-    wrap.addEventListener("mouseleave", handleLeave);
-    return () => {
-      wrap.removeEventListener("mousemove", handleMove);
-      wrap.removeEventListener("mouseleave", handleLeave);
-    };
-  }, []);
-
-  return (
-    <div ref={wrapRef} className="sg-wrap" style={{ "--service-color": color } as React.CSSProperties}>
-      {/* @ts-expect-error ref types */}
-      {React.cloneElement(children as React.ReactElement, { ref: innerRef })}
-    </div>
-  );
-}
+const nodes = [[207,24], [336,97], [336,216], [207,290], [78,216], [78,97]];
 
 export default function ServicesGrid() {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useGSAPWithRef(
-    () => {
-      if (!sectionRef.current) return;
-
-      /* ── Cards stagger ──────────────────────────────────────── */
-      const cards = sectionRef.current.querySelectorAll<HTMLElement>(".sg-wrap");
-      gsap.fromTo(
-        cards,
-        { opacity: 0, y: 60, scale: 0.92 },
-        {
-          opacity: 1, y: 0, scale: 1,
-          stagger: { amount: 0.45, grid: "auto", from: "start" },
-          duration: 0.65, ease: "power3.out",
-          scrollTrigger: { trigger: cards[0], start: "top 80%", toggleActions: "play none none none" },
-        }
-      );
-
-      /* ── Label + subtitle fade ──────────────────────────────── */
-      gsap.fromTo(
-        [
-          sectionRef.current.querySelector(".sg-label"),
-          sectionRef.current.querySelector(".section-subtitle"),
-        ],
-        { opacity: 0, y: 20 },
-        {
-          opacity: 1, y: 0, stagger: 0.1, duration: 0.55,
-          ease: "power2.out",
-          scrollTrigger: { trigger: sectionRef.current, start: "top 85%", toggleActions: "play none none none" },
-        }
-      );
-    },
-    sectionRef,
-    []
-  );
-
   return (
     <section
       className="sg-section section-padding"
-      ref={sectionRef}
       style={{ background: "var(--color-bg-dark)" }}
     >
       <div className="container">
@@ -127,11 +39,22 @@ export default function ServicesGrid() {
           <p className="section-subtitle">
             Six core disciplines. One integrated strategy. Measurable results.
           </p>
+          <svg className="studio-service-map" viewBox="0 0 420 315" fill="none" aria-hidden="true">
+            <path className="studio-map-guide" d="m207 24 129 73v119l-129 74-129-74V97zM207 54l101 59v88l-101 59-101-59v-88zM207 90l70 39v56l-70 40-70-40v-56zM78 97l129 71 129-71m-129 71v122" />
+            <line className="studio-map-signal" data-studio-service-signal x1="207" y1="158" x2="207" y2="48" />
+            <circle cx="207" cy="158" r="10" className="studio-map-center" />
+            {nodes.map(([x, y], i) => (
+              <g key={i} data-studio-node className="studio-map-node">
+                <circle cx={x} cy={y} r="11" />
+                <circle cx={x} cy={y} r="4" />
+              </g>
+            ))}
+          </svg>
         </div>
 
         <div className="sg-grid">
           {services.map((s, i) => (
-            <MagneticCard key={s.title} color={s.color} index={i}>
+            <div key={s.title} className="sg-wrap" style={{ "--service-color": s.color } as CSSProperties}>
               <Link href={s.href} className="sg-card sheen lift">
                 {/* Number */}
                 <span className="sg-card-num" style={{ color: s.color }}>{s.num}</span>
@@ -161,7 +84,7 @@ export default function ServicesGrid() {
                 <div className="sg-card-glow" style={{ background: `radial-gradient(circle at 30% 30%, ${s.color}18, transparent 60%)` }} />
                 <div className="sg-card-border-top" style={{ background: `linear-gradient(90deg, ${s.color}90, transparent)` }} />
               </Link>
-            </MagneticCard>
+            </div>
           ))}
         </div>
 
