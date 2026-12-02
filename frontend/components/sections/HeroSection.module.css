@@ -79,3 +79,130 @@
 @media (prefers-reduced-motion: reduce) {
   .hero a { transition: none; }
 }
+
+/* Brand-led presentation. Keep every existing hero item and link. */
+.hero { background: #f1f5ed; color: #142b23; }
+.hero .eyebrow { color: #315b48; }
+.eyebrow > span { border-radius: 2px; background: #407d5e; box-shadow: 0 0 0 4px #dce9df; transform: rotate(45deg); }
+.hero .title { color: #142b23; }
+.title > span { color: #32684e; }
+.hero .intro,.hero .reassurance { color: #435b50; }
+.hero .primary { background: #20523e; box-shadow: 0 6px 18px #1b3a2722; }
+.hero .primary:hover { background: #153d2d; }
+.hero .secondary { color: #204c39; border-color: #a5b9ab; background: #f9fbf6; }
+.hero .secondary:hover { color: #204c39; border-color: #335d49; }
+.reassurance > svg { color: #32684e; }
+.hero .panel {
+  border-radius: 16px;
+  background: linear-gradient(90deg,#17392df5,#17392d7c),url("/studio-graphics/signal-map.svg") right center / cover,#17392d;
+  border-color: #325f4c;
+  box-shadow: 0 24px 46px -22px #17382c9c;
+}
+.hero .panelTag,.hero .panelIntro,.hero .serviceDetail { color: #d4e6db; }
+.hero .service { background: #1f4438dc; border-color: #527366; }
+.hero .service:hover { border-color: #a5d7bd; background: #2e5948; }
+.hero .icon { color: #c8edda; background: #355e4e; }
+.hero .step { color: #d0e4d9; }
+.hero .measure { background: #214c3a; border-color: #62927a; }
+.hero .measureIcon { color: #c8edda; }
+.hero .proof,.hero .proofLink + .proofLink { border-color: #c9d8ce; }
+.hero .proofLink,.hero .proofLink:hover strong { color: #24513d; }
+.hero .proofLink strong { color: #19382a; }
+.hero .proofLink small { color: #435b50; }
+
+/* Atlas direction: a print-like introduction beside a functional signal diagram. */
+.hero {
+  background:
+    linear-gradient(90deg,transparent calc(50% - .5px),#d5dbcb 50%,transparent calc(50% + .5px)) no-repeat,
+    #f6f3e9;
+}
+.hero .wrap { max-width: 1360px; }
+.hero .layout { grid-template-columns: minmax(0,1.13fr) minmax(0,.87fr); gap: clamp(44px, 7.15vw, 110px); }
+.hero .eyebrow { margin-bottom: 27px; color: #395545; font-size: 11px; letter-spacing: .095em; }
+.eyebrow > span { width: 7px; height: 7px; flex-basis: 7px; background:#32634c; box-shadow:0 0 0 4px #dbe5d1; }
+.hero .title {
+  font-size: clamp(47px,5.05vw,77px);
+  letter-spacing: -.066em;
+  line-height: 1.035;
+  color: #142c24;
+}
+.hero .title > span { color:#3b6853; }
+.hero .intro { max-width: 490px; line-height: 1.7; color: #435b4d; }
+.hero .primary,.hero .secondary { border-radius: 4px; min-height: 55px; }
+.hero .primary { box-shadow: none; background:#204636; }
+.hero .secondary { background: transparent; border-color:#92a897; }
+.hero .reassurance { margin-top: 19px; }
+.hero .panel {
+  padding: clamp(23px, 2.65vw, 40px);
+  border: 1px solid #213e31;
+  border-radius: 5px;
+  background:
+    linear-gradient(90deg,#152f25 1%,#152f25ed 30%,#152f2580 100%),
+    url("/studio-studies/signal-instrument.svg") right top / auto 95% no-repeat,
+    #152f25;
+  box-shadow: 9px 9px 0 #d9e1cd, 10px 10px 0 #a9b39f;
+}
+.hero .panelHeader { padding-bottom: 19px; }
+.hero .panelBrand { width: 137px; }
+.hero .panelTag { color: #d9eb9d; letter-spacing: .17em; }
+.hero .panelTitle { margin-top: 22px; font-size: clamp(28px,2.8vw,42px); line-height: 1.04; max-width: 9em; }
+.hero .panelIntro { color:#e1ebe1; max-width: 235px; }
+.hero .services { gap: 0; margin-top: 24px; border-top: 1px solid #668275; }
+.hero .service {
+  border: 0;
+  border-bottom: 1px solid #668275;
+  background: #152f25c9;
+  border-radius: 0;
+  min-height: 60px;
+  padding: 7px 4px;
+}
+.hero .service:hover { background:#26513c; border-color:#cce596; }
+.hero .icon { flex-basis:36px; height:36px; color:#def2a7; background:none; }
+.hero .serviceText { padding-left: 3px; }
+.hero .serviceDetail,.hero .step { color:#e0eadf; }
+.hero .service > svg { color:#ddefa6; }
+.hero .measure {
+  margin-top: 20px;
+  background:#dfedab;
+  border-color:#dfedab;
+  color:#244334;
+  border-radius:3px;
+  min-height: 53px;
+}
+.hero .measure strong,.hero .measureIcon { color:#17382a; }
+.hero .proof { border-top:1px solid #a4b1a0; }
+.hero .proofLink + .proofLink { border-color:#b7c1af; }
+.hero .proofLink:hover { background: #e7ebdb80; }
+@media(max-width: 1050px) {
+  .hero .layout { gap: 44px; }
+}
+@media(max-width: 900px) {
+  .hero { background: #f6f3e9; }
+  .hero .layout { grid-template-columns: minmax(0,1fr); gap: 31px; }
+  .hero .title { font-size: clamp(41px,7vw,67px); }
+  .hero .panel { max-width: none; }
+}
+@media(max-width: 560px) {
+  .hero .title { font-size: clamp(34px,9.2vw,48px); }
+  .hero .eyebrow { margin-bottom: 17px; font-size: 9.5px; letter-spacing:.065em; }
+  .hero .intro { margin-top: 16px; }
+  .hero .primary,.hero .secondary { min-height: 49px; }
+  .hero .panel { box-shadow: 5px 5px 0 #d9e1cd,6px 6px 0 #a9b39f; background-size:auto,auto 74%,auto; }
+  .hero .panelTitle { font-size: 32px; }
+  .hero .panelTag { max-width: 100%; }
+}
+
+/* Independent instrument layer; it never changes the foreground layout. */
+.hero .panel { isolation: isolate; }
+.hero .motionArt {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .77;
+}
+.hero .motionArt svg { width: 100%; height: 100%; display:block; overflow:visible; }
+.hero .motionArt [data-studio-radar] { transform-box: fill-box; }
+@media(max-width: 899px) {
+  .hero .motionArt { opacity:.56; }
+}

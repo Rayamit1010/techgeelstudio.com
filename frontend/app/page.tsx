@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import StudioInteractions from "@/components/sections/StudioInteractions";
 import HeroSection from "@/components/sections/HeroSection";
 import TrustedBySection from "@/components/sections/TrustedBySection";
 import ServicesGrid from "@/components/sections/ServicesGrid";
@@ -124,6 +125,7 @@ export default async function HomePage() {
       {/* Reading-progress rail: CSS scroll timeline, no listener. */}
       <div className="tgs-progress" aria-hidden="true" />
 
+      <StudioInteractions />
       <HeroSection />
       <TrustedBySection />
       <ServicesGrid />

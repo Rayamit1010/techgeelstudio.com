@@ -15,7 +15,7 @@ export default function MidPageCta({ heading, sub, primaryLabel, primaryHref, wa
     : `https://wa.me/919354223369?text=${encodeURIComponent("Hi Amit, I want to grow my business with digital marketing.")}`;
 
   return (
-    <section style={{
+    <section className="studio-audit-strip" style={{
       background: "linear-gradient(135deg, rgba(37,99,235,0.06) 0%, rgba(67,56,202,0.06) 100%)",
       borderTop: "1px solid rgba(37,99,235,0.12)",
       borderBottom: "1px solid rgba(37,99,235,0.12)",

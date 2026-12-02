@@ -1,40 +1,18 @@
 "use client";
-import React, { useRef } from "react";
 import Link from "next/link";
-import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
+import Image from "next/image";
 import { homeSelectedWork } from "@/lib/proof-data";
 
+const projectCovers: Record<string, string> = {
+  "Opulent Echoes": "/clients/opulent-echoes.webp",
+  "Monk & Mei": "/clients/monk-mei.webp",
+  "Let's Blujam": "/clients/let-s-blujam.webp",
+};
+
 export default function PortfolioPreview() {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useGSAPWithRef(
-    () => {
-      gsap.from(".portfolio-header", {
-        opacity: 0, y: 30, duration: 0.6, ease: "power3.out",
-        scrollTrigger: {
-          trigger: sectionRef.current!,
-          start: "top 80%",
-          toggleActions: "play none none none",
-        },
-      });
-      gsap.from(".case-study-card", {
-        opacity: 0, y: 50, duration: 0.55, ease: "power3.out",
-        stagger: { amount: 0.35 },
-        scrollTrigger: {
-          trigger: sectionRef.current!,
-          start: "top 72%",
-          toggleActions: "play none none none",
-        },
-      });
-    },
-    sectionRef,
-    []
-  );
-
   return (
     <section
-      className="section-padding"
-      ref={sectionRef}
+      className="section-padding atlas-work"
       style={{ background: "var(--color-bg-dark)" }}
     >
       <div className="container">
@@ -64,6 +42,17 @@ export default function PortfolioPreview() {
                   className="case-study-bg"
                   style={{ background: `linear-gradient(135deg, ${item.accent}20 0%, transparent 60%)` }}
                 />
+                {projectCovers[item.name] && (
+                  <div className="atlas-work-cover" aria-hidden="true">
+                    <Image
+                      src={projectCovers[item.name]}
+                      alt=""
+                      width={640}
+                      height={400}
+                      sizes="(max-width: 680px) 90vw, (max-width: 1024px) 45vw, 29vw"
+                    />
+                  </div>
+                )}
                 <div className="case-study-top">
                   <span className="case-tag" style={{ color: item.accent, background: `${item.accent}18` }}>{item.service}</span>
                   <span className="case-industry">{item.sector}</span>

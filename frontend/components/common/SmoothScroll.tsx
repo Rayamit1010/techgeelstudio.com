@@ -1,33 +1,47 @@
 "use client";
-import { useEffect, ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 
-interface SmoothScrollProps {
-  children: ReactNode;
-}
-
-export default function SmoothScroll({ children }: SmoothScrollProps) {
+export default function SmoothScroll({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
   useEffect(() => {
-    // Only on desktop — skip on mobile for performance
-    if (window.matchMedia("(hover: none)").matches) return;
-    if (typeof window === "undefined") return;
+    // Studio effects follow real scroll, and reduced motion should use native scrolling.
+    if (pathname === "/") return;
+    const allowed = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+    let cancel = false;
+    let id = 0;
+    let runner: { raf: (time: number) => void; destroy: () => void } | null = null;
+    let generation = 0;
 
-    let lenis: { raf: (time: number) => void; destroy: () => void } | null = null;
-
-    const initLenis = async () => {
-      const Lenis = (await import("lenis")).default;
-      lenis = new Lenis({ lerp: 0.1, duration: 1.2, smoothWheel: true });
-
-      const animate = (time: number) => {
-        lenis?.raf(time);
-        requestAnimationFrame(animate);
-      };
-
-      requestAnimationFrame(animate);
+    const stop = () => {
+      generation += 1;
+      if (id) cancelAnimationFrame(id);
+      id = 0;
+      runner?.destroy();
+      runner = null;
     };
-
-    initLenis();
-    return () => lenis?.destroy();
-  }, []);
-
+    const start = () => {
+      stop();
+      if (!allowed.matches) return;
+      const current = generation;
+      void import("lenis").then(({ default: Lenis }) => {
+        if (cancel || generation !== current || !allowed.matches) return;
+        runner = new Lenis({ lerp: 0.1, duration: 1.2, smoothWheel: true });
+        const tick = (t: number) => {
+          if (!runner) return;
+          runner.raf(t);
+          id = requestAnimationFrame(tick);
+        };
+        id = requestAnimationFrame(tick);
+      }).catch(() => {});
+    };
+    start();
+    allowed.addEventListener("change", start);
+    return () => {
+      cancel = true;
+      allowed.removeEventListener("change", start);
+      stop();
+    };
+  }, [pathname]);
   return <>{children}</>;
 }

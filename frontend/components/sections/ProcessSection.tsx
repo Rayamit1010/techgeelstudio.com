@@ -1,6 +1,5 @@
 "use client";
-import { useRef } from "react";
-import { useGSAPWithRef, gsap, SplitText } from "@/hooks/useGSAP";
+import type { CSSProperties } from "react";
 
 
 const steps = [
@@ -35,130 +34,8 @@ const steps = [
 ];
 
 export default function ProcessSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useGSAPWithRef(
-    () => {
-      if (!sectionRef.current) return;
-
-      /* ── Heading SplitText reveal ───────────────────────────── */
-      const heading = sectionRef.current.querySelector<HTMLElement>(".process-heading");
-      if (heading) {
-        const split = new SplitText(heading, { type: "lines,words" });
-        split.lines.forEach((l) => {
-          (l as HTMLElement).style.overflow = "hidden";
-        });
-        gsap.fromTo(
-          split.words,
-          { yPercent: 120, opacity: 0 },
-          {
-            yPercent: 0, opacity: 1,
-            stagger: 0.035, duration: 0.7, ease: "power3.out",
-            scrollTrigger: { trigger: heading, start: "top 88%", toggleActions: "play none none none" },
-          }
-        );
-      }
-
-      /* ── Section label + subhead ────────────────────────────── */
-      gsap.fromTo(
-        [
-          sectionRef.current.querySelector(".process-label"),
-          sectionRef.current.querySelector(".process-subhead"),
-        ],
-        { opacity: 0, y: 20 },
-        {
-          opacity: 1, y: 0, stagger: 0.1, duration: 0.6, ease: "power2.out",
-          scrollTrigger: { trigger: sectionRef.current, start: "top 85%", toggleActions: "play none none none" },
-        }
-      );
-
-      /* ── Steps stagger from alternating sides ───────────────── */
-      const stepCards = sectionRef.current.querySelectorAll<HTMLElement>(".ps-card");
-      stepCards.forEach((card, i) => {
-        const fromX = i % 2 === 0 ? -60 : 60;
-        gsap.fromTo(
-          card,
-          { opacity: 0, x: fromX, rotateY: i % 2 === 0 ? -10 : 10 },
-          {
-            opacity: 1, x: 0, rotateY: 0,
-            duration: 0.75,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: card,
-              start: "top 80%",
-              toggleActions: "play none none none",
-            },
-          }
-        );
-
-        /* Deliverables stagger inside card */
-        const delivs = card.querySelectorAll<HTMLElement>(".ps-deliverable");
-        gsap.fromTo(
-          delivs,
-          { opacity: 0, x: -12 },
-          {
-            opacity: 1, x: 0,
-            stagger: 0.06,
-            duration: 0.45,
-            ease: "power2.out",
-            scrollTrigger: { trigger: card, start: "top 72%", toggleActions: "play none none none" },
-          }
-        );
-      });
-
-      /* ── Step number "flip" entrance ────────────────────────── */
-      const stepNums = sectionRef.current.querySelectorAll<HTMLElement>(".ps-step-num");
-      stepNums.forEach((num, i) => {
-        gsap.fromTo(
-          num,
-          { opacity: 0, scale: 0.5, rotateY: 90 },
-          {
-            opacity: 1, scale: 1, rotateY: 0,
-            duration: 0.7,
-            ease: "back.out(1.7)",
-            delay: i * 0.1,
-            scrollTrigger: { trigger: num, start: "top 85%", toggleActions: "play none none none" },
-          }
-        );
-      });
-
-      /* ── Vertical timeline line draw via GSAP scaleY ────────── */
-      const lines = sectionRef.current.querySelectorAll<HTMLElement>(".ps-connector-line");
-      lines.forEach((line) => {
-        gsap.fromTo(
-          line,
-          { scaleY: 0, transformOrigin: "top center" },
-          {
-            scaleY: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: line,
-              start: "top 80%",
-              end: "bottom 20%",
-              scrub: 0.8,
-            },
-          }
-        );
-      });
-
-      /* ── Background orb parallax ────────────────────────────── */
-      gsap.to(sectionRef.current.querySelector(".process-orb"), {
-        y: -80,
-        ease: "none",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
-    },
-    sectionRef,
-    []
-  );
-
   return (
-    <section className="process-section-v2 section-padding" ref={sectionRef}>
+    <section className="process-section-v2 section-padding">
       {/* Background */}
       <div className="process-orb" aria-hidden="true" />
 
@@ -174,10 +51,15 @@ export default function ProcessSection() {
           </p>
         </div>
 
+        <div className="studio-process-meter" aria-hidden="true">
+          <span className="studio-process-fill" data-studio-process-gauge />
+          <span className="studio-process-ticks"><b /><b /><b /><b /></span>
+        </div>
+
         {/* Timeline */}
         <div className="ps-timeline">
           {steps.map((step, i) => (
-            <div key={step.num} className="ps-row" style={{ "--step-color": step.color } as React.CSSProperties}>
+            <div key={step.num} className="ps-row" style={{ "--step-color": step.color } as CSSProperties}>
 
               {/* Connector column */}
               <div className="ps-connector">
