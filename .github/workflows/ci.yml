@@ -22,6 +22,7 @@ jobs:
     outputs:
       app: ${{ steps.scope.outputs.app }}
       social: ${{ steps.scope.outputs.social }}
+      marketing: ${{ steps.scope.outputs.marketing }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -72,6 +73,31 @@ jobs:
         run: bash ../scripts/ci-portable.sh social-test
       - name: Verify runtime dependencies
         run: bash ../scripts/ci-portable.sh social-health
+
+  marketing-preview:
+    needs: changes
+    if: ${{ !cancelled() && (github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.marketing == 'true') }}
+    name: Marketing agents (offline previews)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: integrations/marketing-preview/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            integrations/marketing-preview/requirements.lock
+            integrations/marketing-preview/requirements-crawl4ai.lock
+      - name: Verify preview workflows and real local extraction
+        run: bash scripts/ci-portable.sh marketing-preview-test
 
   # ─────────────────────────────────────────
   # Frontend — TypeScript check + build

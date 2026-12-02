@@ -7,17 +7,22 @@ import subprocess
 def select(paths):
     paths = list(paths)
     if not paths:
-        return {"app": True, "social": True}
-    result = {"app": False, "social": False}
+        return {"app": True, "social": True, "marketing": True}
+    result = {"app": False, "social": False, "marketing": False}
     for path in paths:
         if path.startswith(("backend/", "frontend/")):
             # Keep both API and frontend checks for changes to either app.
             result["app"] = True
+            if path.startswith("backend/"):
+                result["marketing"] = True
         elif path.startswith("social-autopilot/"):
             result["social"] = True
+            result["marketing"] = True
+        elif path.startswith("integrations/marketing-preview/"):
+            result["marketing"] = True
         else:
             # Includes workflows, shared scripts, deployment guards and docs.
-            return {"app": True, "social": True}
+            return {"app": True, "social": True, "marketing": True}
     return result
 
 

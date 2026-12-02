@@ -151,6 +151,8 @@ async function generateWithAI(trends, pillar, avoid = [], perf = null, context =
             `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_KEY}`,
             {
               method: "POST",
+              signal: AbortSignal.timeout(30_000),
+              redirect: "error",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({
                 systemInstruction: { parts: [{ text: system }] },
@@ -167,22 +169,19 @@ async function generateWithAI(trends, pillar, avoid = [], perf = null, context =
               }),
             }
           );
-        } catch (netErr) {
-          console.warn(`Gemini attempt ${attempt}/3 network error:`, netErr.message);
-          if (attempt < 3) { await new Promise((r) => setTimeout(r, attempt * 4000)); continue; }
-          break;
-        }
-
-        if (res.ok) {
-          const data = await res.json();
-          raw = data?.candidates?.[0]?.content?.parts?.map((p) => p.text).join("") || null;
-          if (raw) break;
-          console.warn(`Gemini attempt ${attempt}/3 returned an empty completion`);
-        } else {
-          const body = (await res.text()).slice(0, 160);
-          console.warn(`Gemini attempt ${attempt}/3 failed: ${res.status} ${body}`);
-          // A bad key or malformed request will never succeed — don't burn time.
-          if (!RETRYABLE.has(res.status)) break;
+          if (res.ok) {
+            const data = await res.json();
+            raw = data?.candidates?.[0]?.content?.parts?.map((p) => p.text).join("") || null;
+            if (raw) break;
+            console.warn(`Gemini attempt ${attempt}/3 returned an empty completion`);
+          } else {
+            console.warn(`Gemini attempt ${attempt}/3 failed: HTTP ${res.status}`);
+            // Never log provider payloads: they can contain credential-bearing URLs.
+            try { await res.body?.cancel(); } catch { /* discarded response */ }
+            if (!RETRYABLE.has(res.status)) break;
+          }
+        } catch (error) {
+          console.warn(`Gemini attempt ${attempt}/3 ${error.name === "TimeoutError" ? "timed out" : "request or response failed"}`);
         }
         if (attempt < 3) await new Promise((r) => setTimeout(r, attempt * 4000));
       }
@@ -191,6 +190,8 @@ async function generateWithAI(trends, pillar, avoid = [], perf = null, context =
     if (!raw && AI_KEY) {
       const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
         method: "POST",
+        signal: AbortSignal.timeout(30_000),
+        redirect: "error",
         headers: {
           Authorization: `Bearer ${AI_KEY}`,
           "Content-Type": "application/json",
@@ -212,7 +213,8 @@ async function generateWithAI(trends, pillar, avoid = [], perf = null, context =
         }),
       });
       if (!res.ok) {
-        console.warn("AI call failed:", res.status, (await res.text()).slice(0, 200));
+        console.warn("OpenRouter generation failed: HTTP", res.status);
+        try { await res.body?.cancel(); } catch { /* discarded response */ }
         return null;
       }
       const data = await res.json();
@@ -246,7 +248,7 @@ async function generateWithAI(trends, pillar, avoid = [], perf = null, context =
     obj._pillar = pillar.label;
     return obj;
   } catch (e) {
-    console.warn("AI generation error:", e.message);
+    console.warn(e.name === "TimeoutError" ? "OpenRouter generation timed out" : "AI generation or response parsing failed");
     return null;
   }
 }
@@ -293,7 +295,7 @@ const LINK_RE = /(https?:\/\/\S+|\bwa\.me\/\S+|\b[a-z0-9-]+\.(?:com|in|co|io|net
  * were trying to remove.
  */
 function stripLinks(text) {
-  const MASK = " LINK ";          // no dots, so sentence splitting is safe
+  const MASK = "\x00LINK\x00";          // no dots, so sentence splitting is safe
   const linkRe = new RegExp(LINK_RE.source, "gi");
   const kept = [];
 

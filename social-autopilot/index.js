@@ -111,8 +111,10 @@ async function runLocked({ env, now, deps }) {
     await persist();
     let targets = null, hosting = null, setupError = null;
     if (pending.some(p => p === "facebook" || p === "instagram" || p === "threads")) {
+      let stage = "meta_account_lookup";
       try {
         if (pending.includes("facebook") || pending.includes("instagram")) targets = await deps.resolveTargets(env.FB_TOKEN, env.FB_PAGE_NAME || "techgeekstudio");
+        stage = "media_hosting";
         const hostedSlides = [];
         if (slides) for (let i = 0; i < slides.length; i++) hostedSlides.push(await deps.uploadImage(slides[i], `daily-${date}-s${i + 1}.jpg`));
         const hostedImage = await deps.uploadImage(image, `daily-${date}.jpg`);
@@ -122,7 +124,13 @@ async function runLocked({ env, now, deps }) {
           catch { log("Reel hosting unavailable; using the carousel."); hostedReel = null; }
         }
         hosting = { image: hostedImage, slides: hostedSlides, reel: hostedReel, cover: hostedCover };
-      } catch { setupError = "Meta/Threads account or media hosting setup failed"; }
+      } catch {
+        setupError = stage === "meta_account_lookup"
+          ? "Meta account lookup failed before publishing"
+          : "Media hosting failed before publishing";
+        // Log only known stages, not provider errors, URLs or credentials.
+        log("Social preflight failed:", stage);
+      }
     }
     const requireHosted = () => { if (!hosting) throw new PublishError(setupError || "Media hosting unavailable"); };
     const metaCall = async fn => {

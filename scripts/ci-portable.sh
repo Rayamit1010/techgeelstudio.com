@@ -7,6 +7,20 @@ case "${1:-}" in
   social-install) cd social-autopilot; npm ci ;;
   social-test) cd social-autopilot; npm test ;;
   social-health) cd social-autopilot; npm run health ;;
+  marketing-preview-test)
+    base="${RUNNER_TEMP:-${AGENT_TEMPDIRECTORY:-${TMPDIR:-/tmp}}}"
+    isolated="$(mktemp -d "$base/tgs-marketing-ci.XXXXXXXX")"
+    trap 'rm -rf -- "$isolated"' EXIT
+    preview="$root/integrations/marketing-preview"
+    python3 -m venv "$isolated/core"
+    python3 -m venv "$isolated/crawl"
+    "$isolated/core/bin/python" -m pip install --disable-pip-version-check -r "$preview/requirements.lock"
+    "$isolated/crawl/bin/python" -m pip install --disable-pip-version-check -r "$preview/requirements-crawl4ai.lock"
+    npm ci --ignore-scripts --prefix "$preview"
+    "$isolated/core/bin/python" -B -m unittest discover -s "$preview" -v
+    "$isolated/crawl/bin/python" -c 'import importlib.util, sys; sys.exit(importlib.util.find_spec("crawl4ai") is None)'
+    "$isolated/crawl/bin/python" -B -m unittest discover -s "$preview" -p 'test_research_capabilities.py' -v
+    ;;
   frontend-install) cd frontend; npm ci ;;
   frontend-test) cd frontend; node --experimental-strip-types --test scripts/content-text.test.mjs scripts/lead-route.test.mjs scripts/mailbox-connection.test.mjs scripts/mailbox-recovery.test.mjs scripts/production-smoke.test.mjs scripts/seo-regressions.test.mjs ;;
   frontend-typecheck) cd frontend; npx tsc --noEmit ;;

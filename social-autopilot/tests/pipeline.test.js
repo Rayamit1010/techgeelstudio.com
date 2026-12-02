@@ -93,6 +93,16 @@ test("Meta setup failure cannot suppress an independently configured YouTube upl
   await assert.rejects(run({ env: { FB_TOKEN: "meta", YOUTUBE_ENABLED: "1" }, now: new Date("2026-11-04T05:30:00Z"), deps: f.deps }), /Some platforms/);
   assert.equal(f.hist[0].youtubeId, "yt1");
   assert.equal(f.hist[0].platformResults.facebook.status, "failed");
+  assert.equal(f.hist[0].platformResults.facebook.error, "Meta account lookup failed before publishing");
+});
+
+test("a media hosting failure is distinguished from account lookup and never calls Meta publishing", async () => {
+  const f = metaFixture();
+  f.deps.uploadImage = async () => { throw new Error("fixture-secret"); };
+  await assert.rejects(run({ env: { FB_TOKEN: "fake" }, now: new Date("2026-11-04T05:30:00Z"), deps: f.deps }), /Some platforms/);
+  assert.equal(f.hist[0].platformResults.facebook.error, "Media hosting failed before publishing");
+  assert.equal(f.hist[0].platformResults.instagram.error, "Media hosting failed before publishing");
+  assert.deepEqual(f.calls, ["cover"]);
 });
 
 test("legacy records never have their old content silently replaced when adding a platform", async () => {

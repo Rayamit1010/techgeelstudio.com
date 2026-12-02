@@ -115,3 +115,27 @@ jobs:
       failTaskOnFailedTests: true
       failTaskOnMissingResultsFile: true
 
+
+- job: MarketingPreview
+  displayName: Marketing agents (offline previews)
+  timeoutInMinutes: 15
+  steps:
+  - checkout: self
+    clean: true
+    persistCredentials: false
+  - bash: |
+      set -euo pipefail
+      [[ "$BUILD_REPOSITORY_NAME" == "Rayamit1010/techgeelstudio.com" ]]
+      [[ "${BUILD_SOURCEVERSION:-}" == "$REVIEWED_COMMIT" ]] || { echo "Azure source version differs from reviewed commit" >&2; exit 65; }
+      bash scripts/ci-verify-source.sh "$REVIEWED_COMMIT"
+    displayName: Require exact reviewed website source
+    env:
+      REVIEWED_COMMIT: ${{ parameters.reviewedCommit }}
+  - task: UseNode@1
+    inputs:
+      version: '22.x'
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: '3.12'
+  - bash: bash scripts/ci-portable.sh marketing-preview-test
+    displayName: Verify preview workflows and local extraction
