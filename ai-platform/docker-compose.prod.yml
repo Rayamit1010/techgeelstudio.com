@@ -1,0 +1,257 @@
+# =============================================================================
+# TechGeekStudio AI Platform — Production Docker Compose Override
+#
+# Usage (always layer on top of the base file):
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+#
+# What this file changes vs. development:
+#   - All services built from optimised multi-stage "production" targets
+#   - No source-code volume mounts (immutable images)
+#   - No host-exposed database / Redis ports
+#   - Nginx adds SSL (certbot-managed certs mounted from host)
+#   - restart: always for automatic recovery
+#   - Resource limits to prevent a runaway container starving the host
+#   - Explicit image tags (set DOCKER_TAG via CI env or .env)
+# =============================================================================
+
+version: "3.9"
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+  certbot_certs:
+    driver: local
+  certbot_www:
+    driver: local
+
+networks:
+  app_network:
+    driver: bridge
+
+services:
+
+  # -------------------------------------------------------------------------
+  # PostgreSQL — production (no host port binding)
+  # -------------------------------------------------------------------------
+  postgres:
+    image: postgres:16-alpine
+    container_name: techgeek_postgres_prod
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    # No ports: block — DB must NOT be reachable from outside the Docker network
+    networks:
+      - app_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1G
+        reservations:
+          cpus: "0.25"
+          memory: 256M
+
+  # -------------------------------------------------------------------------
+  # Redis — production (no host port binding)
+  # -------------------------------------------------------------------------
+  redis:
+    image: redis:7-alpine
+    container_name: techgeek_redis_prod
+    restart: always
+    command: >
+      redis-server
+      --save 60 1
+      --loglevel warning
+      --requirepass ${REDIS_PASSWORD}
+    volumes:
+      - redis_data:/data
+    # No ports: block
+    networks:
+      - app_network
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 512M
+        reservations:
+          cpus: "0.1"
+          memory: 64M
+
+  # -------------------------------------------------------------------------
+  # Backend — production image (no dev volumes, no debugger port)
+  # -------------------------------------------------------------------------
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      target: production
+      args:
+        DOCKER_TAG: ${DOCKER_TAG:-latest}
+    image: techgeekstudio/ai-backend:${DOCKER_TAG:-latest}
+    container_name: techgeek_backend_prod
+    restart: always
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: ${PORT:-4000}
+    # No volume mounts — code is baked into the image
+    # No ports: exposed to host — Nginx proxies internally
+    networks:
+      - app_network
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: ["node", "dist/main.js"]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:${PORT:-4000}/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    deploy:
+      replicas: 1
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2G
+        reservations:
+          cpus: "0.5"
+          memory: 512M
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+        window: 60s
+
+  # -------------------------------------------------------------------------
+  # Frontend — Next.js production build (standalone output)
+  # -------------------------------------------------------------------------
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      target: production
+      args:
+        DOCKER_TAG: ${DOCKER_TAG:-latest}
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
+        NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: ${NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY}
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL}
+        NEXT_PUBLIC_GA_MEASUREMENT_ID: ${NEXT_PUBLIC_GA_MEASUREMENT_ID}
+    image: techgeekstudio/ai-frontend:${DOCKER_TAG:-latest}
+    container_name: techgeek_frontend_prod
+    restart: always
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+    networks:
+      - app_network
+    depends_on:
+      backend:
+        condition: service_healthy
+    command: ["node", "server.js"]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/ || exit 1"]
+      interval: 20s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    deploy:
+      replicas: 1
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1G
+        reservations:
+          cpus: "0.25"
+          memory: 256M
+
+  # -------------------------------------------------------------------------
+  # Nginx — production with SSL
+  # -------------------------------------------------------------------------
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    image: techgeekstudio/ai-nginx:${DOCKER_TAG:-latest}
+    container_name: techgeek_nginx_prod
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      # TLS certificates managed by Certbot on the host
+      - certbot_certs:/etc/letsencrypt:ro
+      - certbot_www:/var/www/certbot:ro
+    networks:
+      - app_network
+    depends_on:
+      frontend:
+        condition: service_healthy
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "nginx -t 2>/dev/null && wget -qO- http://localhost/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+        reservations:
+          cpus: "0.1"
+          memory: 64M
+
+  # -------------------------------------------------------------------------
+  # Certbot — one-shot certificate renewal (run on schedule via cron)
+  # Usage:  docker compose ... run --rm certbot
+  # -------------------------------------------------------------------------
+  certbot:
+    image: certbot/certbot:latest
+    container_name: techgeek_certbot
+    volumes:
+      - certbot_certs:/etc/letsencrypt
+      - certbot_www:/var/www/certbot
+    # Replace YOUR_EMAIL and YOUR_DOMAIN before first use
+    command: >
+      certonly
+      --webroot
+      --webroot-path=/var/www/certbot
+      --email ${CERTBOT_EMAIL:-hello@techgeekstudio.com}
+      --agree-tos
+      --no-eff-email
+      --keep-until-expiring
+      -d ${CERTBOT_DOMAIN:-techgeekstudio.com}
+      -d www.${CERTBOT_DOMAIN:-techgeekstudio.com}
+    networks:
+      - app_network
+    profiles:
+      # Only runs when explicitly requested:  docker compose --profile ssl ...
+      - ssl
