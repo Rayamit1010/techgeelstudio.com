@@ -1,4 +1,4 @@
-name: Daily Social Post (FB + Instagram)
+name: Daily Social Post (multi-platform)
 
 # Trending-topic post to Facebook + Instagram, every day.
 # 05:30 UTC = 11:00 AM IST. Also runnable on demand (with a dry-run option).
@@ -53,6 +53,16 @@ jobs:
           THREADS_USER_ID: ${{ vars.THREADS_USER_ID }}
           LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
           LINKEDIN_ORG_ID: ${{ vars.LINKEDIN_ORG_ID }}
+          X_ENABLED: ${{ vars.SOCIAL_X_ENABLED }}
+          X_USER_ACCESS_TOKEN: ${{ secrets.X_USER_ACCESS_TOKEN }}
+          YOUTUBE_ENABLED: ${{ vars.SOCIAL_YOUTUBE_ENABLED }}
+          YOUTUBE_ACCESS_TOKEN: ${{ secrets.YOUTUBE_ACCESS_TOKEN }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_PRIVACY: ${{ vars.YOUTUBE_PRIVACY || 'private' }}
+          SOCIAL_TIMEZONE: Asia/Kolkata
+          SOCIAL_TREND_FEEDS: ${{ vars.SOCIAL_TREND_FEEDS }}
           PYTHON_BIN: python3
           # Gemini is preferred (Google AI Studio free tier); OpenRouter is the
           # fallback. Without these two lines the runner never sees the key and
@@ -62,6 +72,7 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
           FB_PAGE_NAME: ${{ vars.FB_PAGE_NAME }}
+          FACEBOOK_REELS_ENABLED: ${{ vars.SOCIAL_FACEBOOK_REELS_ENABLED || '1' }}
           SFTP_HOST: ${{ secrets.SFTP_HOST }}
           SFTP_PORT: ${{ secrets.SFTP_PORT }}
           SFTP_USER: ${{ secrets.SFTP_USER }}
@@ -70,3 +81,5 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
           SKIP_INSTAGRAM: ${{ inputs.skip_instagram && '1' || '' }}
         run: node index.js
+
+

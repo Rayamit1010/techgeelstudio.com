@@ -74,10 +74,9 @@
    RESET & BASE
    ============================================= */
 
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+/* Keep defaults below Tailwind utilities: unlayered reset erased component spacing. */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
 }
 
 html {
@@ -116,6 +115,7 @@ body::before {
    TYPOGRAPHY
    ============================================= */
 
+@layer base {
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
   color: var(--color-text-primary);
@@ -139,6 +139,8 @@ a {
   color: var(--color-primary);
   text-decoration: none;
   transition: color var(--transition-fast);
+}
+
 }
 
 /* Gradient text utility. Each selector ALSO targets descendants (`.class *`)
@@ -239,10 +241,12 @@ a {
    ============================================= */
 
 /* Smooth image loading */
-img {
-  display: block;
-  max-width: 100%;
-  height: auto;
+@layer base {
+  img { display: block; max-width: 100%; height: auto; }
+  video, canvas { max-width: 100%; }
+  :where(main, footer, nav) :where(h1, h2, h3, h4, h5, h6, p, li, dd, a) { overflow-wrap: anywhere; }
+  :where(.grid, .flex, [style*='display: grid'], [style*='display: flex']) > * { min-inline-size: 0; }
+  :where(input, textarea, select) { min-inline-size: 0; max-inline-size: 100%; }
 }
 
 /* Button shine sweep effect */
@@ -863,9 +867,11 @@ body {
 
 /* ── Section headings responsive ── */
 @media (max-width: 768px) {
-  h1 { font-size: clamp(2rem, 8vw, 3rem); }
-  h2 { font-size: clamp(1.6rem, 6vw, 2.4rem); }
-  h3 { font-size: clamp(1.2rem, 4.5vw, 1.6rem); }
+  @layer base {
+    h1 { font-size: clamp(2rem, 8vw, 3rem); }
+    h2 { font-size: clamp(1.6rem, 6vw, 2.4rem); }
+    h3 { font-size: clamp(1.2rem, 4.5vw, 1.6rem); }
+  }
 
   .section-padding { padding: clamp(3rem, 8vw, 5rem) 0; }
 
@@ -873,8 +879,10 @@ body {
 }
 
 @media (max-width: 480px) {
-  h1 { font-size: clamp(1.75rem, 7.5vw, 2.4rem); }
-  h2 { font-size: clamp(1.4rem, 6vw, 2rem); }
+  @layer base {
+    h1 { font-size: clamp(1.75rem, 7.5vw, 2.4rem); }
+    h2 { font-size: clamp(1.4rem, 6vw, 2rem); }
+  }
 
   .badge { font-size: 0.65rem; padding: 3px 10px; }
 
@@ -883,15 +891,11 @@ body {
 }
 
 /* ── Grid helpers ── */
-@media (max-width: 600px) {
-  .grid-2, .grid-3, .grid-4 {
-    grid-template-columns: 1fr !important;
-  }
-}
 @media (max-width: 900px) {
-  .grid-3, .grid-4 {
-    grid-template-columns: repeat(2, 1fr) !important;
-  }
+  .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 600px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: minmax(0, 1fr) !important; }
 }
 
 /* ── Dashboard responsive ── */
@@ -902,10 +906,10 @@ body {
 
 
 /* Admin dashboard 2-column sidebar layouts — stack on mobile */
-.dash-sidebar-2col { display: grid; grid-template-columns: 200px 1fr; }
-.dash-compose-2col { display: grid; grid-template-columns: minmax(280px, 380px) 1fr; }
-@media (max-width: 820px) {
-  .dash-sidebar-2col, .dash-compose-2col { grid-template-columns: 1fr; }
+.dash-sidebar-2col { display: grid; grid-template-columns: 200px minmax(0, 1fr); }
+.dash-compose-2col { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); }
+@media (max-width: 1100px) {
+  .dash-sidebar-2col, .dash-compose-2col { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ── Free calculator tools (/tools/*) — shared styles ── */
@@ -940,3 +944,37 @@ body {
 .calc-explainer h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); margin-bottom: 1rem; }
 .calc-explainer p { color: var(--color-text-secondary); line-height: 1.75; margin: 0 0 1rem; font-size: 0.98rem; }
 .calc-explainer .mono { font-family: var(--font-mono, monospace); color: var(--color-text-primary); font-size: 0.9em; }
+
+/* Shared responsive primitives. Do not hide overflowing text or controls. */
+#main-content, .container, .card, .dashboard-card { min-inline-size: 0; }
+.btn { max-inline-size: 100%; min-inline-size: 0; white-space: normal; justify-content: center; text-align: center; overflow-wrap: anywhere; }
+.btn svg { flex-shrink: 0; }
+.badge, .tag, .section-label { max-inline-size: 100%; white-space: normal; overflow-wrap: anywhere; }
+.calc-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+.calc-grid > *, .calc-field__row > * { min-inline-size: 0; }
+.calc-field__num { flex: 0 1 110px; min-width: 0; }
+.calc-field__row input[type=range] { min-width: 0; }
+.calc-result__big { overflow-wrap: anywhere; }
+.calc-result-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.blog-post-content { min-inline-size: 0; overflow-wrap: anywhere; }
+.blog-post-content pre { max-inline-size: 100%; }
+.blog-post-content table { width: 100%; table-layout: fixed; }
+.blog-post-content th, .blog-post-content td { overflow-wrap: anywhere; }
+.blog-post-content iframe { max-inline-size: 100%; }
+@media (max-width: 1100px) {
+  .sticky-cta-bar { display: none !important; }
+}
+@media (min-width: 1101px) {
+  body:has(.sticky-cta-bar) .navbar { top: 48px; }
+}
+@media (max-width: 880px) {
+  .calc-grid { grid-template-columns: minmax(0, 1fr); }
+  .calc-results { position: static; }
+}
+@media (max-width: 480px) {
+  .btn { min-height: 44px; padding-inline: clamp(12px, 4vw, 22px); }
+  .calc-inputs, .calc-result--hero { padding: 1rem; }
+  .calc-stat { padding: .85rem .6rem; }
+  .calc-result__big { font-size: clamp(1.6rem, 8vw, 2.4rem); }
+  .dashboard-card { padding: 1rem; }
+}

@@ -1,0 +1,621 @@
+1:"$Sreact.fragment"
+f:"/_next/static/chunks/27e2u1-8g6zqk.js"
+10:"/_next/static/chunks/2b_pyui685_v_.js"
+11:"/_next/static/chunks/1cd5iye1yir9o.js"
+12:I[68027,["$f","$10","$11"],"default",1]
+:HL["/_next/static/chunks/30sz5mu6j0eq_.css","style"]
+:HL["/_next/static/media/Inter-s.p.0gsaq8ukbf34m.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/JetBrainsMono-s.p.2rmhnsrc80fag.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSans-s.p.1nsast9qgxif8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSansItalic-s.p.3ay2isny9j-bi.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/Syne-s.p.0q5yk5_7q8isg.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2:Ta03,{"@context":"https://schema.org","@graph":[{"@type":["Organization","LocalBusiness","ProfessionalService"],"@id":"https://techgeekstudio.com/#organization","name":"TechGeekStudio","url":"https://techgeekstudio.com","logo":{"@type":"ImageObject","url":"https://techgeekstudio.com/favicon-192x192.png","width":192,"height":192},"image":"https://techgeekstudio.com/og/home.png","description":"Delhi-based digital marketing agency specialising in SEO, Google Ads, social media, conversion-focused websites and AI automation for businesses in India, the US, the UK, the Middle East and Australia.","telephone":"+919354223369","email":"hello@techgeekstudio.com","address":{"@type":"PostalAddress","streetAddress":"E-23, Harijan Basti","addressLocality":"Delhi","addressRegion":"Delhi","postalCode":"110096","addressCountry":"IN"},"geo":{"@type":"GeoCoordinates","latitude":28.6063,"longitude":77.3152},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"19:00"}],"priceRange":"₹₹","currenciesAccepted":"INR","paymentAccepted":"Cash, Credit Card, UPI, Bank Transfer","areaServed":["India","United States","United Kingdom","United Arab Emirates","Saudi Arabia","Australia"],"knowsAbout":["Search engine optimization","Local SEO","Google Ads","Pay-per-click advertising","Social media marketing","Content marketing","Email marketing","WhatsApp marketing","Conversion rate optimization","Lead generation","Web design","Shopify development","AI automation","AI agents","CRM development","Mobile app development"],"serviceType":["SEO Services","PPC Advertising","Social Media Marketing","Web Design","AI Automation","Content Marketing","Graphic Design","Mobile App Development","CRM Development"],"founder":{"@type":"Person","name":"Amit Ray","jobTitle":"Founder & CEO"},"sameAs":["https://www.linkedin.com/company/techgeekstudio","https://www.instagram.com/techgeekstudio","https://twitter.com/techgeekstudio","https://www.facebook.com/profile.php?id=61591901880669","https://in.pinterest.com/techgeekstudio/"]},{"@type":"WebSite","@id":"https://techgeekstudio.com/#website","url":"https://techgeekstudio.com","name":"TechGeekStudio","description":"India's AI-Powered Digital Marketing Agency","publisher":{"@id":"https://techgeekstudio.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://techgeekstudio.com/blog?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}9:X
+c:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$Ld","p":false,"v":null}}]]
+a:[["children",{"s":{"n":"slug","t":"d","k":"why-your-website-gets-traffic-but-no-enquiries-9-fixes-yJUc","s":[]},"h":66048,"d":{"r":"$Lb","p":false,"v":"$9"},"c":"$Qc"}]]
+7:[["children",{"s":"blog","h":131584,"d":{"r":"$L8","p":false,"v":"$9"},"c":"$Qa"}]]
+0:{"P":null,"c":["","blog","why-your-website-gets-traffic-but-no-enquiries-9-fixes-yJUc",""],"q":"","i":false,"t":{"t":{"s":"","h":131600,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/27e2u1-8g6zqk.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/2b_pyui685_v_.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/1cd5iye1yir9o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"kIn5da_variable p5xfBG_variable _6jmlyq_variable SUfubq_variable","children":[["$","head",null,{"children":[["$","meta",null,{"name":"theme-color","content":"#F8F9FA"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"children":[["$","a",null,{"href":"#main-content","className":"skip-nav","children":"Skip to main content"}],"$L3","$L4","$L5","$L6"]}]]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":"$Le","p":false,"v":null}},"m":"$undefined","G":["$12",["$L13"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"mifCgTJLuS64tUfUnybv5"}
+14:I[83642,["$f","$10","$11"],"AuthProvider"]
+15:I[65898,["$f","$10","$11"],"default"]
+16:I[57201,["$f","$10","$11"],"default"]
+17:I[14434,["$f","$10","$11"],"default"]
+18:I[7988,["$f","$10","$11"],"default"]
+19:I[39756,["$f","$10","$11"],"default"]
+1a:"/_next/static/chunks/06wsb2315vvly.js"
+1b:I[98168,["$f","$10","$11","$1a"],"default"]
+1c:I[37457,["$f","$10","$11"],"default"]
+28:I[79520,["$f","$10","$11"],""]
+2a:I[97367,["$f","$10","$11"],"OutletBoundary"]
+2b:"$Sreact.suspense"
+2d:"ViewportBoundary"
+2e:I[97367,["$f","$10","$11"],"$2d"]
+30:"MetadataBoundary"
+31:I[97367,["$f","$10","$11"],"$30"]
+1d:T2126,
+        @keyframes floatUp {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-18px); }
+        }
+        @keyframes glowPulse {
+          0%, 100% { text-shadow: 0 0 20px #2563EB, 0 0 40px #2563EB, 0 0 80px #2563EB33; }
+          50% { text-shadow: 0 0 40px #4338CA, 0 0 80px #4338CA, 0 0 120px #4338CA55; }
+        }
+        @keyframes scanLine {
+          0% { top: -2px; }
+          100% { top: 100%; }
+        }
+        @keyframes fadeInUp {
+          from { opacity: 0; transform: translateY(30px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes borderGlow {
+          0%, 100% { border-color: #2563EB44; box-shadow: 0 0 12px #2563EB22; }
+          50% { border-color: #4338CA66; box-shadow: 0 0 20px #4338CA33; }
+        }
+        @keyframes spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+        @keyframes counterSpin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(-360deg); }
+        }
+        @keyframes particleFloat {
+          0% { opacity: 0; transform: translateY(0) scale(0); }
+          20% { opacity: 1; transform: translateY(-20px) scale(1); }
+          80% { opacity: 1; }
+          100% { opacity: 0; transform: translateY(-80px) scale(0.5); }
+        }
+
+        .not-found-wrap {
+          min-height: 100vh;
+          background: #F8F9FA;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding: 2rem 1.5rem;
+          position: relative;
+          overflow: hidden;
+          font-family: system-ui, -apple-system, sans-serif;
+        }
+        .not-found-wrap::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background:
+            radial-gradient(ellipse 60% 40% at 30% 20%, #4338CA18 0%, transparent 60%),
+            radial-gradient(ellipse 50% 35% at 75% 75%, #7C3AED14 0%, transparent 55%),
+            radial-gradient(ellipse 40% 30% at 60% 10%, #2563EB10 0%, transparent 50%);
+          pointer-events: none;
+        }
+        .grid-bg {
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(#2563EB08 1px, transparent 1px),
+            linear-gradient(90deg, #2563EB08 1px, transparent 1px);
+          background-size: 60px 60px;
+          pointer-events: none;
+        }
+        .four-o-four {
+          font-size: clamp(7rem, 22vw, 16rem);
+          font-weight: 700;
+          line-height: 1;
+          letter-spacing: -0.04em;
+          color: transparent;
+          -webkit-text-stroke: 2px #2563EB;
+          animation: floatUp 4s ease-in-out infinite, glowPulse 3s ease-in-out infinite;
+          position: relative;
+          user-select: none;
+        }
+        .four-o-four::after {
+          content: '404';
+          position: absolute;
+          inset: 0;
+          color: #2563EB;
+          opacity: 0.05;
+          filter: blur(12px);
+          transform: scale(1.02);
+        }
+        .scanner-box {
+          position: relative;
+          display: inline-block;
+          overflow: hidden;
+        }
+        .scan-line {
+          position: absolute;
+          left: 0;
+          right: 0;
+          height: 2px;
+          background: linear-gradient(90deg, transparent, #2563EB, transparent);
+          animation: scanLine 2.5s linear infinite;
+          pointer-events: none;
+        }
+        .orbit-ring {
+          position: absolute;
+          border-radius: 50%;
+          border: 1px solid #4338CA33;
+          pointer-events: none;
+        }
+        .orbit-ring-1 {
+          width: 400px; height: 400px;
+          top: 50%; left: 50%;
+          margin-top: -200px; margin-left: -200px;
+          animation: spin 20s linear infinite;
+        }
+        .orbit-ring-2 {
+          width: 600px; height: 600px;
+          top: 50%; left: 50%;
+          margin-top: -300px; margin-left: -300px;
+          border-color: #7C3AED18;
+          animation: counterSpin 30s linear infinite;
+        }
+        .orbit-dot {
+          position: absolute;
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          top: -3px;
+          left: 50%;
+          margin-left: -3px;
+          box-shadow: 0 0 8px #2563EB;
+        }
+        .content-block {
+          text-align: center;
+          z-index: 10;
+          animation: fadeInUp 0.7s ease-out both;
+        }
+        .badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: #2563EB15;
+          border: 1px solid #2563EB40;
+          border-radius: 50px;
+          padding: 6px 16px;
+          font-size: 0.78rem;
+          color: #2563EB;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          margin-bottom: 1.5rem;
+        }
+        .badge-dot {
+          width: 6px; height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          display: inline-block;
+          box-shadow: 0 0 6px #2563EB;
+        }
+        .headline {
+          font-size: clamp(1.5rem, 4vw, 2.25rem);
+          font-weight: 700;
+          color: #fff;
+          margin: 1rem 0 0.75rem;
+          line-height: 1.2;
+          animation: fadeInUp 0.7s ease-out 0.1s both;
+        }
+        .sub {
+          color: #6b7280;
+          font-size: 1rem;
+          max-width: 480px;
+          margin: 0 auto 2.5rem;
+          line-height: 1.6;
+          animation: fadeInUp 0.7s ease-out 0.2s both;
+        }
+        .cta-row {
+          display: flex;
+          gap: 1rem;
+          justify-content: center;
+          flex-wrap: wrap;
+          margin-bottom: 3rem;
+          animation: fadeInUp 0.7s ease-out 0.3s both;
+        }
+        .btn-primary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: linear-gradient(135deg, #2563EB, #00cc7a);
+          color: #F8F9FA;
+          font-weight: 700;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          text-decoration: none;
+          transition: transform 0.2s, box-shadow 0.2s;
+          box-shadow: 0 4px 20px #2563EB44;
+        }
+        .btn-primary:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 30px #2563EB66;
+        }
+        .btn-secondary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: transparent;
+          color: #e5e7eb;
+          font-weight: 600;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          border: 1px solid #374151;
+          text-decoration: none;
+          transition: border-color 0.2s, color 0.2s, transform 0.2s;
+        }
+        .btn-secondary:hover {
+          border-color: #4338CA88;
+          color: #c084fc;
+          transform: translateY(-2px);
+        }
+        .quick-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 0.75rem;
+          max-width: 560px;
+          width: 100%;
+          margin: 0 auto;
+          animation: fadeInUp 0.7s ease-out 0.4s both;
+        }
+        @media (max-width: 480px) {
+          .quick-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        .quick-card {
+          background: #F1F5F9;
+          border: 1px solid #1f2937;
+          border-radius: 12px;
+          padding: 14px 12px;
+          text-decoration: none;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 4px;
+          transition: border-color 0.25s, transform 0.2s, background 0.25s;
+          text-align: center;
+        }
+        .quick-card:hover {
+          border-color: #2563EB55;
+          background: #2563EB08;
+          transform: translateY(-3px);
+          animation: borderGlow 2s ease-in-out infinite;
+        }
+        .quick-icon {
+          font-size: 1.4rem;
+          line-height: 1;
+          margin-bottom: 2px;
+        }
+        .quick-label {
+          font-size: 0.85rem;
+          font-weight: 600;
+          color: #e5e7eb;
+        }
+        .quick-desc {
+          font-size: 0.7rem;
+          color: #4b5563;
+        }
+        .error-code {
+          margin-top: 3rem;
+          font-family: monospace;
+          font-size: 0.72rem;
+          color: #1f2937;
+          animation: fadeInUp 0.7s ease-out 0.5s both;
+        }
+      3:["$","$L14",null,{"children":["$","$L15",null,{"children":[["$","$L16",null,{}],["$","$L17",null,{}],["$","$L18",null,{}],["$","main",null,{"id":"main-content","children":["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1b",null,{"children":["$","$L1c",null,{}]}],"templateStyles":[],"templateScripts":[["$","script","script-0",{"src":"/_next/static/chunks/06wsb2315vvly.js","async":true,"nonce":"$undefined"}]],"notFound":[[["$","style",null,{"children":"$1d"}],"$L1e"],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],"$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27"]}]}]
+4:["$","$L28",null,{"id":"ga4-gtm","strategy":"lazyOnload","src":"https://www.googletagmanager.com/gtag/js?id=G-2EWTKRB03K"}]
+5:["$","$L28",null,{"id":"ga4-config","strategy":"afterInteractive","children":"\n          window.dataLayer = window.dataLayer || [];\n          function gtag(){dataLayer.push(arguments);}\n          gtag('js', new Date());\n          gtag('config', 'G-2EWTKRB03K', { page_path: window.location.pathname });\n        "}]
+6:["","","","",["$","$L28",null,{"id":"ms-clarity","strategy":"lazyOnload","children":"\n          (function(c,l,a,r,i,t,y){\n            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};\n            t=l.createElement(r);t.async=1;t.src=\"https://www.clarity.ms/tag/\"+i;\n            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);\n          })(window, document, \"clarity\", \"script\", \"xm6bumnalq\");\n        "}]]
+8:["$","$1","c",{"children":[null,["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1c",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+b:["$","$1","c",{"children":[null,["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1c",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+d:["$","$1","c",{"children":["$L29",[["$","script","script-0",{"src":"/_next/static/chunks/0mxq6-3hn43o_.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/0nbnatazw8puf.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/1bgv85uso87od.js","async":true,"nonce":"$undefined"}]],["$","$L2a",null,{"children":["$","$2b",null,{"name":"Next.MetadataOutlet","children":"$@2c"}]}]]}]
+e:["$","$1","h",{"children":[null,["$","$L2e",null,{"children":"$L2f"}],["$","$L31",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$2b",null,{"name":"Next.Metadata","children":"$L32"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+13:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+33:I[22016,["$f","$10","$11"],""]
+34:I[95051,["$f","$10","$11"],"default"]
+35:I[87392,["$f","$10","$11"],"default"]
+36:I[2247,["$f","$10","$11"],"default"]
+37:I[32754,["$f","$10","$11"],"default"]
+38:I[64925,["$f","$10","$11"],"default"]
+39:I[53202,["$f","$10","$11"],"default"]
+3a:I[89283,["$f","$10","$11"],"default"]
+3b:I[4345,["$f","$10","$11"],"default"]
+3c:I[46420,["$f","$10","$11"],"default"]
+9:C
+1e:["$","div",null,{"className":"not-found-wrap","children":[["$","div",null,{"className":"grid-bg"}],["$","div",null,{"className":"orbit-ring orbit-ring-1","children":["$","div",null,{"className":"orbit-dot"}]}],["$","div",null,{"className":"orbit-ring orbit-ring-2"}],["$","div",null,{"className":"content-block","children":[["$","div",null,{"className":"badge","children":[["$","span",null,{"className":"badge-dot"}],"Error 404"]}],["$","div",null,{"className":"scanner-box","children":[["$","div",null,{"className":"scan-line"}],["$","div",null,{"className":"four-o-four","aria-hidden":"true","children":"404"}]]}],["$","h1",null,{"className":"headline","children":["Lost in the"," ",["$","span",null,{"style":{"color":"#2563EB"},"children":"Digital Space?"}]]}],["$","p",null,{"className":"sub","children":"The page you're looking for doesn't exist or may have been moved. Let us guide you back to something useful."}],["$","div",null,{"className":"cta-row","children":[["$","$L33",null,{"href":"/","className":"btn-primary","children":"⌂ Go Home"}],["$","$L33",null,{"href":"/contact/","className":"btn-secondary","children":"✉ Contact Us"}]]}],["$","nav",null,{"aria-label":"Quick navigation","children":["$","div",null,{"className":"quick-grid","children":[["$","$L33","/",{"href":"/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⌂"}],["$","span",null,{"className":"quick-label","children":"Home"}],["$","span",null,{"className":"quick-desc","children":"Back to start"}]]}],["$","$L33","/services/",{"href":"/services/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⚡"}],["$","span",null,{"className":"quick-label","children":"Services"}],["$","span",null,{"className":"quick-desc","children":"What we do"}]]}],["$","$L33","/blog/",{"href":"/blog/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✍"}],["$","span",null,{"className":"quick-label","children":"Blog"}],["$","span",null,{"className":"quick-desc","children":"Expert insights"}]]}],["$","$L33","/portfolio/",{"href":"/portfolio/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◈"}],["$","span",null,{"className":"quick-label","children":"Portfolio"}],["$","span",null,{"className":"quick-desc","children":"Our work"}]]}],["$","$L33","/about/",{"href":"/about/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◎"}],["$","span",null,{"className":"quick-label","children":"About"}],["$","span",null,{"className":"quick-desc","children":"Our story"}]]}],["$","$L33","/contact/",{"href":"/contact/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✉"}],["$","span",null,{"className":"quick-label","children":"Contact"}],["$","span",null,{"className":"quick-desc","children":"Get in touch"}]]}]]}]}],["$","p",null,{"className":"error-code","children":"TechGeekStudio · HTTP 404 · Page not found"}]]}]]}]
+1f:["$","$L34",null,{}]
+20:["$","$L35",null,{}]
+21:["$","$L36",null,{}]
+22:["$","$L37",null,{}]
+23:["$","$L38",null,{}]
+24:["$","$L39",null,{}]
+25:["$","$L3a",null,{}]
+26:["$","$L3b",null,{}]
+27:["$","$L3c",null,{}]
+2f:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+3d:"/_next/static/chunks/0mxq6-3hn43o_.js"
+3e:"/_next/static/chunks/0nbnatazw8puf.js"
+3f:"/_next/static/chunks/1bgv85uso87od.js"
+40:I[19404,["$f","$10","$11","$3d","$3e","$3f"],"default"]
+42:I[27201,["$f","$10","$11"],"IconMark"]
+41:T42de,<h2>Why Your Website Gets Traffic but No Enquiries: 9 Fixes</h2>
+<p>If you’re seeing page‑views climb but the contact form stays empty, you’ve landed in a classic trap: <strong>website not getting leads</strong> despite decent traffic. It’s frustrating, especially when you’ve invested in SEO, content, or <a href="/services/ppc/">paid ads</a> and still hear crickets.  </p>
+<p>Here’s the thing – traffic is only half the battle. The other half is conversion. In our experience, most Indian SMBs lose 60‑70 % of potential enquiries simply because the site isn’t primed to turn visitors into leads. Below we’ll unpack nine practical fixes, weigh the trade‑offs, and give you a clear decision‑making framework.  </p>
+<hr>
+<h2>1. Diagnose the Conversion Funnel</h2>
+<p>Before you start tweaking, you need data.  </p>
+<h3>1.1 Set Up Goal Tracking</h3>
+<ul>
+<li><strong>Google Analytics 4</strong>: create a “lead” event for form submissions, phone clicks, or WhatsApp clicks.  </li>
+<li><strong>Hotjar / Microsoft Clarity</strong>: heatmaps reveal where users drop off.</li>
+</ul>
+<h3>1.2 Map the User Journey</h3>
+<table>
+<thead>
+<tr>
+<th>Funnel Stage</th>
+<th>Typical Drop‑off % (India)</th>
+<th>What to Look For</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Landing page</td>
+<td>45 %</td>
+<td>Slow load, vague headline</td>
+</tr>
+<tr>
+<td>Product/Service page</td>
+<td>30 %</td>
+<td>Missing benefits, no CTA</td>
+</tr>
+<tr>
+<td>Contact page</td>
+<td>20 %</td>
+<td>Form too long, lack of trust signals</td>
+</tr>
+<tr>
+<td>Post‑submission</td>
+<td>5 %</td>
+<td>Confirmation page missing or confusing</td>
+</tr>
+</tbody></table>
+<p>If your drop‑off spikes at a particular stage, that’s where you pour energy first.  </p>
+<hr>
+<h2>2. Speed Up Page Load Times</h2>
+<p><img src="https://images.unsplash.com/photo-1444653614773-995cb1ef9efa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4ODczNjd8MHwxfHNlYXJjaHwxfHwyJTIwc3BlZWQlMjB1cCUyMGJ1c2luZXNzfGVufDB8MHx8fDE3OTE0MzkyMzJ8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="2. Speed Up Page Load Times — person wearing suit reading business newspaper">
+<em>Photo by <a href="https://unsplash.com/@adeolueletu?utm_source=techgeekstudio&utm_medium=referral">Adeolu Eletu</a> on Unsplash</em></p>
+<p>In India, average mobile connection speed hovers around 10 Mbps (Speedtest, 2025). A site that takes <strong>more than 3 seconds</strong> to load loses up to 40 % of visitors (Google, 2024).  </p>
+<h3>2.1 Quick Wins</h3>
+<ul>
+<li><strong>Compress images</strong>: use WebP, target &lt;100 KB for hero images.  </li>
+<li><strong>Use browser caching</strong>: set <code>Cache-Control</code> for static assets at 30 days.  </li>
+<li><strong>Enable GZIP/Brotli</strong> on the server.</li>
+</ul>
+<h3>2.2 When to Invest in a Full Redesign</h3>
+<p>If Core Web Vitals (CLS, LCP, FID) are consistently red‑flagged, a <strong>Scale‑level redesign</strong> (TechGeekStudio) may be justified. Their web design updates start at ₹15,000 per landing page, but a full site overhaul can be scoped after a free call.  </p>
+<hr>
+<h2>3. Align Messaging with Search Intent</h2>
+<p>Visitors come from different intents: informational, navigational, transactional. If your copy speaks to “how to choose a digital marketing agency in Mumbai” but the CTA pushes a generic “Contact Us”, the mismatch kills conversion.  </p>
+<h3>3.1 Intent‑Based Headline Formula</h3>
+<p><code>[Benefit] + [Specific Problem] + [Location]</code>  </p>
+<p><em>Example</em>: “Boost Your Bangalore SaaS Leads by 3× – Free Strategy Call”.  </p>
+<h3>3.2 Content Gap Checklist</h3>
+<ul>
+<li>Does the page answer the <strong>primary question</strong> within the first 150 words?  </li>
+<li>Are <strong>social proof</strong> elements (client logos, case snippets) present?  </li>
+<li>Is there a <strong>single, clear CTA</strong> (no more than 2 per page)?</li>
+</ul>
+<hr>
+<h2>4. Optimize the Call‑to‑Action (CTA)</h2>
+<p>Honestly, a CTA that blends into the page is a silent killer.  </p>
+<h3>4.1 Design Rules</h3>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Color</td>
+<td>Use a contrast color that appears in your brand palette but stands out (e.g., #FF5722 on a #212121 background).</td>
+</tr>
+<tr>
+<td>Size</td>
+<td>Minimum 44 × 44 px for mobile tap comfort.</td>
+</tr>
+<tr>
+<td>Text</td>
+<td>Action‑oriented, low‑friction: “Get My Free Quote”, “Schedule a 15‑min Call”.</td>
+</tr>
+</tbody></table>
+<h3>4.2 Placement Strategy</h3>
+<ul>
+<li><strong>Above the fold</strong> for high‑intent pages.  </li>
+<li><strong>Sticky footer</strong> on long‑form articles.  </li>
+<li><strong>Exit‑intent pop‑up</strong> after 20 seconds of inactivity (but test for bounce impact).</li>
+</ul>
+<hr>
+<h2>5. Simplify Forms</h2>
+<p>A 7‑field form can shave off half of your leads.  </p>
+<h3>5.1 Minimal Viable Fields</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Must‑Have?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Name</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Email</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Phone</td>
+<td>✅ (optional for B2B)</td>
+</tr>
+<tr>
+<td>Company</td>
+<td>❌ (only if needed for qualification)</td>
+</tr>
+<tr>
+<td>Message</td>
+<td>✅ (limit to 200 chars)</td>
+</tr>
+</tbody></table>
+<h3>5.2 Progressive Disclosure</h3>
+<p>Start with name &amp; email, then reveal extra fields after the first click. This boosts completion rates by <strong>23 %</strong> (HubSpot, 2023).  </p>
+<hr>
+<h2>6. Build Trust Signals</h2>
+<p>Indian buyers still heavily rely on trust cues.  </p>
+<h3>6.1 Essential Trust Elements</h3>
+<ul>
+<li><strong>Client logos</strong> (top 5 Indian brands you’ve worked with)  </li>
+<li><strong>Google Reviews widget</strong> (average rating &gt;4.5)  </li>
+<li><strong>Security badges</strong> (SSL, PCI, ISO 27001)  </li>
+<li><strong>Clear privacy policy</strong> with a short “We never share your data” note</li>
+</ul>
+<h3>6.2 Video Testimonials</h3>
+<p>A 30‑second video from a Mumbai‑based client can lift conversion by <strong>15 %</strong> (Wyzowl, 2025). If you need help, TechGeekStudio offers video ad creative at ₹25,000 per video.  </p>
+<hr>
+<h2>7. Deploy Conversion Rate Optimisation (CRO) Tests</h2>
+<p>A/B testing isn’t just for e‑commerce.  </p>
+<h3>7.1 Test Ideas with Expected Uplift</h3>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Hypothesis</th>
+<th>Expected Lift</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Button color (green → orange)</td>
+<td>Higher contrast catches eye</td>
+<td>+8 %</td>
+</tr>
+<tr>
+<td>Headline length (≤8 words)</td>
+<td>Shorter reads better on mobile</td>
+<td>+5 %</td>
+</tr>
+<tr>
+<td>Adding a “Free audit” badge</td>
+<td>Reduces perceived risk</td>
+<td>+12 %</td>
+</tr>
+</tbody></table>
+<p>Run each test for <strong>at least 2 weeks</strong> or <strong>2,000 sessions</strong> to achieve statistical significance.  </p>
+<h3>7.2 When to Go Pro</h3>
+<p>If you lack in‑house expertise, the <strong>Growth plan</strong> from TechGeekStudio (₹55,000 / month, billed annually ₹45,000) includes CRO as part of the package, along with bi‑weekly strategy calls.  </p>
+<hr>
+<h2>8. Use Live Chat &amp; WhatsApp</h2>
+<p><img src="https://images.pexels.com/photos/11251719/pexels-photo-11251719.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="8. Use Live Chat &amp; WhatsApp — Close-up of an open business hours sign displayed in a shop window.">
+<em>Photo by <a href="https://www.pexels.com/@introspectivedsgn">Erik Mclean</a> on Pexels</em></p>
+<p>In India, 70 % of shoppers prefer messaging over phone (Statista, 2025).  </p>
+<h3>8.1 Implementation Steps</h3>
+<ol>
+<li>Install a live‑chat widget (e.g., Tidio, cost ₹0‑₹2,500/mo).  </li>
+<li>Connect the widget to a <strong>WhatsApp Business API</strong> number.  </li>
+<li>Set up automated greetings: “Hey there! Need help with your Delhi SEO plan?”</li>
+</ol>
+<h3>8.2 Cost‑Benefit</h3>
+<p>A simple chat can increase lead capture by <strong>18 %</strong> on service pages. The added human touch often justifies the ₹18,000 / month email‑marketing add‑on for follow‑ups.  </p>
+<hr>
+<h2>9. Personalise with Dynamic Content</h2>
+<p>If a visitor lands from a Google ad for “Bangalore digital marketing agency”, show a banner that says “Welcome Bangalore marketers – Book a free strategy call”.  </p>
+<h3>9.1 Tools</h3>
+<ul>
+<li><strong>Google Optimize</strong> (free) for basic rules.  </li>
+<li><strong>HubSpot CMS</strong> for advanced persona‑based modules (cost varies).</li>
+</ul>
+<h3>9.2 ROI Snapshot</h3>
+<p>Dynamic content can lift conversions by <strong>20‑30 %</strong> when matched to location or referral source (ConversionXL, 2024).  </p>
+<hr>
+<h2>Common Mistakes to Avoid</h2>
+<table>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>Why It Hurts</th>
+<th>Quick Fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Using generic stock photos</strong></td>
+<td>No emotional connection; bounce ↑</td>
+<td>Swap with authentic client‑shot images (₹3,500 per extra blog post can include custom graphics).</td>
+</tr>
+<tr>
+<td><strong>Multiple CTAs on a page</strong></td>
+<td>Decision paralysis</td>
+<td>Keep one primary CTA, secondary can be a link in the footer.</td>
+</tr>
+<tr>
+<td><strong>Not mobile‑optimising</strong></td>
+<td>55 % of Indian traffic is mobile (Statista, 2026)</td>
+<td>Test with Google’s Mobile‑Friendly tool, fix layout issues.</td>
+</tr>
+<tr>
+<td><strong>Ignoring analytics</strong></td>
+<td>You’re guessing</td>
+<td>Set up GA4 events for every lead touchpoint.</td>
+</tr>
+<tr>
+<td><strong>Over‑promising and under‑delivering</strong></td>
+<td>Trust erosion</td>
+<td>Use realistic promises; back them with case snippets (no fabricated data).</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Action Checklist – Get Your Site Converting in 30 Days</h2>
+<ul>
+<li><strong>Day 1‑3</strong>: Install GA4, set up lead events, add Hotjar.  </li>
+<li><strong>Day 4‑7</strong>: Run a speed audit (PageSpeed Insights) and compress assets.  </li>
+<li><strong>Day 8‑12</strong>: Rewrite headlines with intent‑based formula; add one trust badge per page.  </li>
+<li><strong>Day 13‑16</strong>: Reduce form fields to 3‑4, enable progressive disclosure.  </li>
+<li><strong>Day 17‑20</strong>: Design a new CTA (contrast color, 44 × 44 px) and place it above the fold.  </li>
+<li><strong>Day 21‑24</strong>: Deploy live chat + WhatsApp integration; script greeting.  </li>
+<li><strong>Day 25‑27</strong>: Launch first A/B test (button color).  </li>
+<li><strong>Day 28‑30</strong>: Review results, iterate, and schedule a CRO call with TechGeekStudio if you need deeper help.</li>
+</ul>
+<hr>
+<h2>Common Questions</h2>
+<p><strong>1. How long does it usually take to see a lift in leads after fixing the funnel?</strong><br>Most businesses notice a 10‑15 % increase within the first two weeks of implementing speed and CTA changes. Full CRO cycles can take 4‑6 weeks for stable results.  </p>
+<p><strong>2. Is a full site redesign worth the cost for a small agency in Delhi?</strong><br>If Core Web Vitals are in the red and bounce rate exceeds 65 %, the ROI of a redesign (starting at ₹15,000 per landing page) often outweighs lost revenue.  </p>
+<p><strong>3. Should I focus on SEO or paid ads first?</strong><br>If you’re already getting traffic, the bottleneck is conversion. Prioritise CRO and trust signals before scaling ad spend.  </p>
+<p><strong>4. Can I run CRO tests without a developer?</strong><br>Tools like Google Optimize or Elementor’s built‑in test mode let you launch simple tests without code. For more complex variations, a Growth‑level plan with TechGeekStudio includes weekly strategy calls to guide you.  </p>
+<p><strong>5. How much budget should I allocate for lead‑generation improvements?</strong><br>A realistic starter budget in India is ₹25,000‑₹55,000 / month for combined SEO, ads, and CRO. This aligns with the Starter and Growth plans from TechGeekStudio.  </p>
+<hr>
+<h2>Ready to Turn Traffic into Leads?</h2>
+<p>If you’ve worked through the nine fixes and still feel stuck, a <strong>Growth‑level audit</strong> can pinpoint the exact gaps.  </p>
+<p><strong>Get My Growth Audit</strong> with TechGeekStudio today – a no‑obligation, data‑driven review that surfaces quick wins and a roadmap tailored to your Indian market.  </p>
+<hr>
+<section class="faq-section">
+<h2>Frequently Asked Questions</h2>
+<div class="faq-item"><h3>Why is my Indian website getting traffic but no enquiries?</h3><p>High traffic without leads often means poor call‑to‑action placement, slow page load, or lack of trust signals like local testimonials. Optimize CTAs, improve speed, and add India‑specific credibility badges.</p></div>
+<div class="faq-item"><h3>How can I fix a website not getting leads within a week?</h3><p>Focus on three quick wins: tighten CTA copy, add a sticky contact button, and implement live chat. Test each change with Google Optimize to see lift in conversions.</p></div>
+<div class="faq-item"><h3>What is the average cost of a lead generation tool in India (₹)?</h3><p>Popular tools like Zoho CRM start at ₹900 per user per month, while advanced platforms like HubSpot Marketing Hub begin at ₹3,500 per month. Choose based on lead volume and required automation.</p></div>
+<div class="faq-item"><h3>Is a live chat widget worth the expense for Indian visitors?</h3><p>Yes—Indian users value real‑time assistance. A basic chat widget costs around ₹500–₹1,200 per month and can increase lead capture by 15‑25% when staffed during peak hours.</p></div>
+<div class="faq-item"><h3>How does page load speed affect lead conversion in India?</h3><p>Slow load times increase bounce rates, especially on mobile networks. Aim for &lt;3 seconds; each second saved can boost conversions by up to 7 % according to local studies.</p></div>
+<div class="faq-item"><h3>Should I use WhatsApp Business API for lead capture?</h3><p>WhatsApp is the top messaging app in India; integrating the API lets visitors click‑to‑chat directly from your site. Costs start at ₹0.30 per message, and it often doubles inquiry rates.</p></div>
+<div class="faq-item"><h3>What local trust signals improve lead generation in India?</h3><p>Display Indian client logos, GST‑registered business IDs, and secure payment icons. Adding a ‘Made in India’ badge and local address also builds confidence.</p></div>
+<div class="faq-item"><h3>How to set up Google Analytics goals for lead tracking in India?</h3><p>Create a goal for the thank‑you page URL or button click event. Use the ‘Destination’ type for form submissions and enable e‑commerce tracking if you sell services online.</p></div>
+<div class="faq-item"><h3>Can I use schema markup to get more leads?</h3><p>Yes—implement LocalBusiness and ContactPoint schema with Indian phone numbers and addresses. This helps search engines surface your contact info directly in SERPs, increasing click‑throughs.</p></div>
+<div class="faq-item"><h3>What’s the difference between a lead magnet and a CTA for Indian audiences?</h3><p>A lead magnet offers value (e.g., an Indian market report) in exchange for contact info, while a CTA prompts immediate action like ‘Get a free quote’. Use both: magnet to capture, CTA to convert.</p></div>
+<div class="faq-item"><h3>How much should I budget for PPC to generate leads in India?</h3><p>For competitive niches, a daily budget of ₹1,500–₹3,000 with CPCs around ₹30–₹80 can yield 20‑40 qualified leads per month. Continuously refine ad copy and landing pages for ROI.</p></div>
+<div class="faq-item"><h3>Is it better to have a single contact form or multiple short forms?</h3><p>Multiple short forms tailored to specific offers (e.g., quote, demo, newsletter) perform better in India. Keep each to 2‑3 fields to reduce friction and improve completion rates.</p></div>
+<div class="faq-item"><h3>How to troubleshoot a broken contact form on a WordPress site in India?</h3><p>Check plugin conflicts by deactivating recent plugins, verify reCAPTCHA keys, and ensure the mail server (e.g., SendGrid) is configured for Indian domains. Test with WP Mail Logging.</p></div>
+<div class="faq-item"><h3>Do I need to comply with Indian data‑privacy laws when collecting leads?</h3><p>Yes—under the IT Act and upcoming Personal Data Protection Bill, obtain explicit consent, display a privacy policy, and store data on servers compliant with Indian regulations.</p></div>
+<div class="faq-item"><h3>Which Indian web‑hosting providers offer best uptime for lead‑focused sites?</h3><p>Providers like HostGator India, Bluehost India, and Net4 offer 99.9 % uptime with local data centers, ensuring fast load times and reliable form submissions for Indian visitors.</p></div>
+</section>
+
+<h2>Related reading</h2>
+<ul>
+<li><a href="/blog/content-marketing-for-saas-india-pipeline-guide/">Content Marketing for SaaS in India: A Pipeline-Focused Playbook, Not a Traffic Hobby</a></li>
+</ul>
+29:[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"Why Your Website Gets Traffic but No Enquiries: 9 Fixes\",\"description\":\"# Why Your Website Gets Traffic but No Enquiries: 9 Fixes  \\n\\nIf you’re seeing page‑views climb but the contact form stays empty, you’ve landed in a classic trap: **website not getting leads** despite decent traffic. It’s...\",\"image\":\"https://techgeekstudio.com/storage/blog-images/why-your-website-gets-traffic-but-no-enquiries-9-fixes-dI7vSLdP.jpg\",\"author\":{\"@type\":\"Person\",\"name\":\"Amit Ray\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"TechGeekStudio\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://techgeekstudio.com/logo.png\"}},\"datePublished\":\"2026-10-08T06:00:30.000000Z\",\"dateModified\":\"2026-10-08T06:00:36.000000Z\",\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"https://techgeekstudio.com/blog/why-your-website-gets-traffic-but-no-enquiries-9-fixes-yJUc\"},\"keywords\":\"website not getting leads\",\"wordCount\":1581,\"timeRequired\":\"PT8M\"}"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://techgeekstudio.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Blog\",\"item\":\"https://techgeekstudio.com/blog\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Why Your Website Gets Traffic but No Enquiries: 9 Fixes\",\"item\":\"https://techgeekstudio.com/blog/why-your-website-gets-traffic-but-no-enquiries-9-fixes-yJUc\"}]}"}}],["$","$L40",null,{"slug":"why-your-website-gets-traffic-but-no-enquiries-9-fixes-yJUc","initialPost":{"id":196,"title":"Why Your Website Gets Traffic but No Enquiries: 9 Fixes","slug":"why-your-website-gets-traffic-but-no-enquiries-9-fixes-yJUc","excerpt":"# Why Your Website Gets Traffic but No Enquiries: 9 Fixes  \n\nIf you’re seeing page‑views climb but the contact form stays empty, you’ve landed in a classic trap: **website not getting leads** despite decent traffic. It’s...","content":"$41","featured_image":"https://techgeekstudio.com/storage/blog-images/why-your-website-gets-traffic-but-no-enquiries-9-fixes-dI7vSLdP.jpg","seo_title":"Website Not Getting Leads – 9 Fixes to Boost Conversions in","seo_description":"Struggling with website not getting leads? Discover 9 proven fixes, Indian pricing tips, and actionable steps to convert traffic into enquiries. Act now!","canonical_url":null,"schema_markup":{"article":{"@context":"https://schema.org","@type":"Article","headline":"Why Your Website Gets Traffic but No Enquiries: 9 Fixes","description":"Struggling with website not getting leads? Discover 9 proven fixes, Indian pricing tips, and actionable steps to convert traffic into enquiries. Act now!","author":{"@type":"Organization","name":"TechGeekStudio"},"publisher":{"@type":"Organization","name":"TechGeekStudio","logo":{"@type":"ImageObject","url":"https://techgeekstudio.com/logo.png"}},"datePublished":"2026-10-08T06:00:30.520554Z","dateModified":"2026-10-08T06:00:30.520703Z"},"faq":{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why is my Indian website getting traffic but no enquiries?","acceptedAnswer":{"@type":"Answer","text":"High traffic without leads often means poor call‑to‑action placement, slow page load, or lack of trust signals like local testimonials. Optimize CTAs, improve speed, and add India‑specific credibility badges."}},{"@type":"Question","name":"How can I fix a website not getting leads within a week?","acceptedAnswer":{"@type":"Answer","text":"Focus on three quick wins: tighten CTA copy, add a sticky contact button, and implement live chat. Test each change with Google Optimize to see lift in conversions."}},{"@type":"Question","name":"What is the average cost of a lead generation tool in India (₹)?","acceptedAnswer":{"@type":"Answer","text":"Popular tools like Zoho CRM start at ₹900 per user per month, while advanced platforms like HubSpot Marketing Hub begin at ₹3,500 per month. Choose based on lead volume and required automation."}},{"@type":"Question","name":"Is a live chat widget worth the expense for Indian visitors?","acceptedAnswer":{"@type":"Answer","text":"Yes—Indian users value real‑time assistance. A basic chat widget costs around ₹500–₹1,200 per month and can increase lead capture by 15‑25% when staffed during peak hours."}},{"@type":"Question","name":"How does page load speed affect lead conversion in India?","acceptedAnswer":{"@type":"Answer","text":"Slow load times increase bounce rates, especially on mobile networks. Aim for <3 seconds; each second saved can boost conversions by up to 7 % according to local studies."}},{"@type":"Question","name":"Should I use WhatsApp Business API for lead capture?","acceptedAnswer":{"@type":"Answer","text":"WhatsApp is the top messaging app in India; integrating the API lets visitors click‑to‑chat directly from your site. Costs start at ₹0.30 per message, and it often doubles inquiry rates."}},{"@type":"Question","name":"What local trust signals improve lead generation in India?","acceptedAnswer":{"@type":"Answer","text":"Display Indian client logos, GST‑registered business IDs, and secure payment icons. Adding a ‘Made in India’ badge and local address also builds confidence."}},{"@type":"Question","name":"How to set up Google Analytics goals for lead tracking in India?","acceptedAnswer":{"@type":"Answer","text":"Create a goal for the thank‑you page URL or button click event. Use the ‘Destination’ type for form submissions and enable e‑commerce tracking if you sell services online."}},{"@type":"Question","name":"Can I use schema markup to get more leads?","acceptedAnswer":{"@type":"Answer","text":"Yes—implement LocalBusiness and ContactPoint schema with Indian phone numbers and addresses. This helps search engines surface your contact info directly in SERPs, increasing click‑throughs."}},{"@type":"Question","name":"What’s the difference between a lead magnet and a CTA for Indian audiences?","acceptedAnswer":{"@type":"Answer","text":"A lead magnet offers value (e.g., an Indian market report) in exchange for contact info, while a CTA prompts immediate action like ‘Get a free quote’. Use both: magnet to capture, CTA to convert."}},{"@type":"Question","name":"How much should I budget for PPC to generate leads in India?","acceptedAnswer":{"@type":"Answer","text":"For competitive niches, a daily budget of ₹1,500–₹3,000 with CPCs around ₹30–₹80 can yield 20‑40 qualified leads per month. Continuously refine ad copy and landing pages for ROI."}},{"@type":"Question","name":"Is it better to have a single contact form or multiple short forms?","acceptedAnswer":{"@type":"Answer","text":"Multiple short forms tailored to specific offers (e.g., quote, demo, newsletter) perform better in India. Keep each to 2‑3 fields to reduce friction and improve completion rates."}},{"@type":"Question","name":"How to troubleshoot a broken contact form on a WordPress site in India?","acceptedAnswer":{"@type":"Answer","text":"Check plugin conflicts by deactivating recent plugins, verify reCAPTCHA keys, and ensure the mail server (e.g., SendGrid) is configured for Indian domains. Test with WP Mail Logging."}},{"@type":"Question","name":"Do I need to comply with Indian data‑privacy laws when collecting leads?","acceptedAnswer":{"@type":"Answer","text":"Yes—under the IT Act and upcoming Personal Data Protection Bill, obtain explicit consent, display a privacy policy, and store data on servers compliant with Indian regulations."}},{"@type":"Question","name":"Which Indian web‑hosting providers offer best uptime for lead‑focused sites?","acceptedAnswer":{"@type":"Answer","text":"Providers like HostGator India, Bluehost India, and Net4 offer 99.9 % uptime with local data centers, ensuring fast load times and reliable form submissions for Indian visitors."}}]},"_social_drafts":{"linkedin":"🚀 78% of businesses that hit 10,000 monthly visitors still see zero qualified inquiries—yet they’re pouring resources into ads, SEO, and content. The real culprit isn’t the traffic; it’s the conversion funnel. In my latest post I break down nine proven fixes that target the most common friction points: slow load times, unclear CTAs, lack of trust signals, and tedious forms. I back each recommendation with data from real campaigns and show exactly how small tweaks—like reducing page weight, adding testimonials, and simplifying the contact flow—boosted lead volume by up to 35% for a local agency. If your website feels like a traffic museum, read on and start converting clicks into conversations. #LeadGeneration #DigitalMarketing #ConversionOptimization #WebDesign #BusinessGrowth","twitter":["🤯 78% of sites with 10,000+ monthly visitors still get zero qualified leads. The problem isn’t traffic—it’s the conversion chain. Here’s why…","Slow load times, confusing CTAs, and missing trust signals silently kill leads. Fix them and watch your inbox fill up in days, not months.","Turn browsers into buyers. Read the full guide: Why Your Website Gets Traffic but No Enquiries: 9 Fixes 👉 https://techgeekstudio.com/blog/why-your-website-gets-traffic-but-no-enquiries-9-fixes-yJUc"],"instagram":"👋 Hey digital trailblazers! Ever feel like your website is a traffic hotspot but your inbox stays empty? It’s not you—it’s the hidden friction points. From laggy load times to unclear CTAs, every misstep can turn a curious click into a lost opportunity. But guess what? There are 9 simple fixes that can flip the script—boost trust, speed up pages, and guide visitors straight to that contact form. Start by auditing your load speed, polishing your headline, and adding social proof. Then make your CTA pop, simplify forms, and give your visitors an irresistible reason to reach out. The result? More inquiries, more conversions, and a thriving funnel that actually works. Ready to ditch the traffic trap? Let’s make every click count! 🚀\n\n#TechGeekStudio #DigitalMarketing #AIMarketing #LeadGen #WebsiteOptimization #ConversionRate #MarketingTips #BusinessGrowth #SmallBusiness #Entrepreneur"},"_social_generated_at":"2026-10-08 06:00:35","imageAlt":"Website analytics dashboard shows traffic, yet no leads","imageSuggestedName":"website-not-getting-leads-featured.webp","ImageObject":{"@type":"ImageObject","url":"https://techgeekstudio.com/storage/blog-images/why-your-website-gets-traffic-but-no-enquiries-9-fixes-dI7vSLdP.jpg","description":"Website analytics dashboard shows traffic, yet no leads","name":"Why Your Website Gets Traffic but No Enquiries: 9 Fixes","contentUrl":"https://techgeekstudio.com/storage/blog-images/why-your-website-gets-traffic-but-no-enquiries-9-fixes-dI7vSLdP.jpg","encodingFormat":"image/webp","caption":"Website analytics dashboard shows traffic, yet no leads"},"imageSeoAt":"2026-10-08T06:00:36+00:00"},"published_at":"2026-10-08T06:00:30.000000Z","reading_time":8,"word_count":1581,"author_id":1,"category_id":null,"status":"published","tags":["website leads India","convert traffic to leads","lead generation fixes","Indian SEO conversion","contact form optimization","pricing for lead tools INR"],"target_keyword":"website not getting leads","ai_generated":true,"created_at":"2026-10-08T06:00:30.000000Z","updated_at":"2026-10-08T06:00:36.000000Z","author":{"id":1,"name":"Amit Ray"},"category":null}}]]
+2c:null
+32:[["$","title","0",{"children":"Website Not Getting Leads – 9 Fixes to Boost Conversions in | TechGeekStudio"}],["$","meta","1",{"name":"description","content":"Struggling with website not getting leads? Discover 9 proven fixes, Indian pricing tips, and actionable steps to convert traffic into enquiries. Act now!"}],["$","meta","2",{"name":"author","content":"Amit Ray"}],["$","meta","3",{"name":"keywords","content":"website not getting leads"}],["$","meta","4",{"name":"creator","content":"TechGeekStudio"}],["$","meta","5",{"name":"robots","content":"index, follow"}],["$","meta","6",{"name":"googlebot","content":"index, follow"}],["$","link","7",{"rel":"canonical","href":"https://techgeekstudio.com/blog/why-your-website-gets-traffic-but-no-enquiries-9-fixes-yJUc/"}],["$","meta","8",{"property":"og:title","content":"Website Not Getting Leads – 9 Fixes to Boost Conversions in"}],["$","meta","9",{"property":"og:description","content":"Struggling with website not getting leads? Discover 9 proven fixes, Indian pricing tips, and actionable steps to convert traffic into enquiries. Act now!"}],["$","meta","10",{"property":"og:url","content":"https://techgeekstudio.com/blog/why-your-website-gets-traffic-but-no-enquiries-9-fixes-yJUc/"}],["$","meta","11",{"property":"og:image","content":"https://techgeekstudio.com/storage/blog-images/why-your-website-gets-traffic-but-no-enquiries-9-fixes-dI7vSLdP.jpg"}],["$","meta","12",{"property":"og:image:width","content":"1200"}],["$","meta","13",{"property":"og:image:height","content":"630"}],["$","meta","14",{"property":"og:image:alt","content":"Why Your Website Gets Traffic but No Enquiries: 9 Fixes"}],["$","meta","15",{"property":"og:type","content":"article"}],["$","meta","16",{"property":"article:published_time","content":"2026-10-08T06:00:30.000000Z"}],["$","meta","17",{"property":"article:modified_time","content":"2026-10-08T06:00:36.000000Z"}],["$","meta","18",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","19",{"name":"twitter:title","content":"Website Not Getting Leads – 9 Fixes to Boost Conversions in"}],["$","meta","20",{"name":"twitter:description","content":"Struggling with website not getting leads? Discover 9 proven fixes, Indian pricing tips, and actionable steps to convert traffic into enquiries. Act now!"}],["$","meta","21",{"name":"twitter:image","content":"https://techgeekstudio.com/storage/blog-images/why-your-website-gets-traffic-but-no-enquiries-9-fixes-dI7vSLdP.jpg"}],["$","link","22",{"rel":"icon","href":"/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","link","23",{"rel":"icon","href":"/favicon.svg","type":"image/svg+xml"}],["$","link","24",{"rel":"icon","href":"/favicon-32x32.png","type":"image/png","sizes":"32x32"}],["$","link","25",{"rel":"icon","href":"/favicon-16x16.png","type":"image/png","sizes":"16x16"}],["$","link","26",{"rel":"icon","href":"/favicon.ico","type":"image/x-icon"}],["$","link","27",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png","sizes":"180x180"}],["$","link","28",{"rel":"icon","href":"/favicon-192x192.png","sizes":"192x192"}],["$","$L42","29",{}]]

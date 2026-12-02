@@ -21,7 +21,7 @@ class AppServiceProvider extends ServiceProvider
             return "{$frontend}/reset-password?token={$token}&email=" . urlencode($user->email);
         });
 
-        // DKIM-sign every outgoing email so it passes spam filters
+        // Optional app signing; the SMTP provider normally signs after processing
         Event::listen(MessageSending::class, DkimSigningListener::class);
 
         // Space out sends. 17 agents mail independently, and a burst in one

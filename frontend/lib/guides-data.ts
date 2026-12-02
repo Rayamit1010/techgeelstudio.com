@@ -685,6 +685,11 @@ export const GUIDES: Guide[] = [
       "\"How much does SEO cost?\" is the first question every business owner asks — and most agencies dodge it. This guide gives you honest market ranges for India in 2026, explains what you're actually paying for, and shows you how to tell a fair quote from a waste of money. SEO is an investment with a lag, not a switch you flip, so understanding the pricing helps you budget for results rather than disappointment.",
     sections: [
       {
+        id: "compare-seo-quotes",
+        heading: "What should you compare in an SEO quote?",
+        body: ["Ask each agency to separate the audit, ongoing implementation, content production, and reporting. Find out who implements fixes, which pages are in scope, who approves content, and how enquiries are attributed. If the quote includes Google Ads, confirm the management fee and media spend separately."],
+      },
+      {
         id: "short-answer",
         heading: "The short answer",
         body: [
@@ -750,7 +755,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "seo-vs-ppc",
-    title: "SEO vs PPC: Which Is Right for Your Business?",
+    title: "SEO vs Google Ads for Small Businesses: Where to Put Your Budget",
     category: "SEO",
     excerpt: "Organic search or paid ads? A clear-eyed comparison of speed, cost, longevity and risk — and why the smartest businesses rarely choose just one.",
     readingTime: 8,
@@ -758,6 +763,12 @@ export const GUIDES: Guide[] = [
     intro:
       "SEO and PPC both put you in front of people searching on Google — but they work very differently, cost very differently, and suit different moments in a business's life. This guide compares them honestly so you can decide where your next rupee should go, rather than following whoever shouted loudest in your inbox.",
     sections: [
+      {
+        id: "where-to-start",
+        heading: "What should a small business start with?",
+        body: ["If you need to test demand quickly and can track qualified enquiries, Google Ads can help you learn which offers and landing pages convert. If buyers already search for your service and your organic pages are weak, improve those pages through SEO. If neither channel can produce measurable enquiries, fix tracking or the landing page first."],
+        list: ["Testing a new service: measure cost per qualified enquiry from a narrow campaign.", "Improving an established service: measure qualified organic enquiries by landing page.", "Running both: use the same qualification criteria for both channels and compare cost per qualified lead."],
+      },
       {
         id: "difference",
         heading: "The core difference",

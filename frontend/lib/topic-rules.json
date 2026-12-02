@@ -2,6 +2,29 @@
   "_comment": "Which service a blog post belongs to, by words in its title or target keyword. First matching rule wins, so specific services come before broad ones. Used at build time (scripts/generate-topic-reads.mjs) and by blog posts (lib/topics.ts).",
   "rules": [
     {
+      "service": "website-maintenance",
+      "label": "Website care",
+      "terms": [
+        "website maintenance",
+        "wordpress maintenance",
+        "woocommerce maintenance",
+        "next.js maintenance",
+        "website care"
+      ]
+    },
+    {
+      "service": "conversion-tracking",
+      "label": "Measurement",
+      "terms": [
+        "conversion tracking",
+        "ga4 setup",
+        "google tag manager",
+        "enhanced conversions",
+        "conversions api",
+        "revenue per marketing channel"
+      ]
+    },
+    {
       "service": "marketing-automation",
       "label": "Marketing automation",
       "terms": [
@@ -51,6 +74,17 @@
         "product page seo",
         "category page seo",
         "store seo"
+      ]
+    },
+    {
+      "service": "google-shopping",
+      "label": "Shopping & Performance Max",
+      "terms": [
+        "google shopping",
+        "performance max",
+        "merchant center",
+        "product feed",
+        "google ads for ecommerce"
       ]
     },
     {
@@ -165,7 +199,8 @@
         "generative engine",
         "ai seo",
         "artificial intelligence",
-        " ai "
+        " ai ",
+        "n8n"
       ]
     },
     {

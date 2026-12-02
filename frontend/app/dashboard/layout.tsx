@@ -32,6 +32,8 @@ const navItems = [
     items: [
       { href: "/dashboard/leads", label: "Leads & CRM", exact: false, icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> },
       { href: "/dashboard/email", label: "Email Campaigns", exact: false, icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> },
+      { href: "/dashboard/mailbox", label: "Unified Mailbox", exact: false, icon: <span aria-hidden="true">▣</span> },
+      { href: "/dashboard/mailbox/rules", label: "Mailbox Rules", exact: false, icon: <span aria-hidden="true">⚙</span> },
       { href: "/dashboard/subscribers", label: "Subscribers", exact: false, icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 6l-6 4-3-2"/></svg> },
       { href: "/dashboard/clients", label: "Client Portal", exact: false, icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="10" r="2.5"/><path d="M8 17a4 4 0 0 1 8 0"/></svg> },
       { href: "/dashboard/chatbot", label: "Chatbot Inbox", exact: false, icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> },
@@ -76,6 +78,8 @@ const PAGE_TITLES: Record<string, string> = {
   "/dashboard/gsc": "Search Console",
   "/dashboard/leads": "Leads & CRM",
   "/dashboard/email": "Email Campaigns",
+  "/dashboard/mailbox": "Unified Mailbox",
+  "/dashboard/mailbox/rules": "Mailbox Rules",
   "/dashboard/subscribers": "Newsletter Subscribers",
   "/dashboard/clients": "Client Portal Accounts",
   "/dashboard/chatbot": "Chatbot Inbox",
@@ -632,7 +636,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         .dash-site-link:hover { border-color: var(--color-mint); color: var(--color-mint); }
 
         /* ─── Content ─── */
-        .dash-content { flex: 1; padding: 2rem; overflow-x: hidden; }
+        .dash-content { flex: 1; width: 100%; min-width: 0; box-sizing: border-box; padding: 2rem; overflow-x: hidden; }
+        .dash-content img, .dash-content video, .dash-content canvas { max-width: 100%; height: auto; }
+        .dash-content table { max-width: 100%; }
 
         /* ─── Mobile overlay ─── */
         .dash-overlay { display: none; }
@@ -651,7 +657,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         /* ─── Responsive ─── */
         @media (max-width: 960px) {
           .dash-sidebar {
-            position: fixed; left: -280px; top: 0; height: 100%;
+            position: fixed; left: -280px; top: 0; height: 100dvh;
             transition: left 0.3s cubic-bezier(.4,0,.2,1); width: 260px !important; min-width: 260px !important;
           }
           .dash-sidebar.open { left: 0; }
@@ -670,13 +676,24 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           .dash-topbar { padding: 0 1rem; }
           .bc-link { display: none; }
           .bc-sep { display: none; }
+          .dash-content { padding: 1rem 0.75rem 5.5rem; }
+          .dash-topbar__right { gap: 0.35rem; }
+          .dash-site-link { padding: 0.35rem 0.5rem; }
+          .notifs-dropdown { position: fixed; top: 64px; left: 0.75rem; right: 0.75rem; width: auto; }
+        }
+
+        @media (max-width: 420px) {
+          .dash-topbar { padding: 0 0.7rem; gap: 0.5rem; }
+          .dash-topbar__left { gap: 0.45rem; }
+          .dash-topbar__right .dash-site-link { display: none; }
+          .bc-current { max-width: 42vw; }
         }
 
         /* ─── Bottom Nav ─── */
         .dash-bottom-nav {
           position: fixed; bottom: 0; left: 0; right: 0;
           background: var(--color-bg-card); border-top: 1px solid var(--color-border);
-          padding: 0.5rem 0; z-index: 50;
+          padding: 0.5rem 0 calc(0.5rem + env(safe-area-inset-bottom, 0px)); z-index: 50;
           align-items: center; justify-content: space-around;
           backdrop-filter: blur(12px);
         }
@@ -685,12 +702,13 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           padding: 0.35rem 0.75rem; border-radius: var(--radius-md);
           color: var(--color-text-muted); text-decoration: none;
           font-size: 0.6rem; font-weight: 500; transition: all 0.15s;
-          min-width: 52px;
+          min-width: 0;
+          flex: 1;
         }
         .bnav-item.active { color: var(--color-mint); }
         .bnav-item.bnav-fab {
           background: var(--color-mint); color: #000 !important;
-          border-radius: 50%; width: 48px; height: 48px; margin-top: -12px;
+          border-radius: 50%; width: 48px; height: 48px; flex: 0 0 48px; margin-top: -12px;
           padding: 0; justify-content: center; box-shadow: 0 4px 16px rgba(37,99,235,0.4);
         }
         .bnav-item.bnav-fab span { display: none; }

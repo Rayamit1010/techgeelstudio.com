@@ -1,83 +1,62 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { runSmoke, paths } from './production-smoke.mjs';
+import { probe, runSmoke } from './production-smoke.mjs';
 
-function response(path, health = '{ "status": "ok", "db": "connected" }') {
-  return { status: 200, text: async () => path === '/api/health' ? health : 'public content' };
-}
-function options(overrides = {}) {
-  return { fetchImpl: async url => response(url.pathname), log: () => {}, ...overrides };
-}
-test('all original public endpoints are checked', async () => {
-  const result = await runSmoke(options());
-  assert.equal(result.ok, true);
-  assert.deepEqual(result.results.map(r => r.path), paths);
+const base = { baseUrl: 'https://example.invalid', maxMs: 5000, pause: async () => {} };
+const response = (status, body = '') => ({ status, text: async () => body });
+
+test('health JSON accepts ordinary formatting', async () => {
+  assert.equal((await probe('/api/health', { ...base, fetchImpl: async () => response(200, '{ "status": "ok" }') })).ok, true);
 });
-test('formatted health JSON is valid', async () => {
-  assert.equal((await runSmoke(options())).ok, true);
-});
-test('embedded status text is not a valid health object', async () => {
-  const result = await runSmoke(options({ fetchImpl: async url => response(url.pathname, '<p>"status":"ok"</p>') }));
-  assert.equal(result.ok, false);
-});
-test('unhealthy, array, and null health payloads fail', async () => {
-  for (const health of ['{"status":"error"}', '[]', 'null']) {
-    assert.equal((await runSmoke(options({ fetchImpl: async url => response(url.pathname, health) }))).ok, false);
+test('200 with broken or non-health payload fails', async () => {
+  for (const body of ['<html>error</html>', '{}', '{"status":"error"}']) {
+    assert.equal((await probe('/api/health', { ...base, fetchImpl: async () => response(200, body) })).reason, 'invalid_health_payload');
   }
 });
-test('HTTP errors and redirects fail', async () => {
-  for (const status of [301, 403, 500]) {
-    const result = await runSmoke(options({ fetchImpl: async url => ({ ...response(url.pathname), status }) }));
-    assert.equal(result.ok, false);
-  }
-});
-test('network errors do not skip remaining endpoints or leak details', async () => {
-  const messages = [];
+test('transient server errors retry once', async () => {
   let calls = 0;
-  const result = await runSmoke(options({
-    fetchImpl: async () => { calls++; throw new Error('private-token'); },
-    log: message => messages.push(message),
-  }));
-  assert.equal(calls, paths.length);
-  assert.equal(result.ok, false);
-  assert.equal(messages.join('').includes('private-token'), false);
+  const result = await probe('/', { ...base, fetchImpl: async () => response(++calls === 1 ? 503 : 200) });
+  assert.equal(result.ok, true); assert.equal(result.attempts, 2);
 });
-test('timeout signal and redirect policy are supplied', async () => {
-  await runSmoke(options({ fetchImpl: async (url, init) => {
-    assert.ok(init.signal instanceof AbortSignal);
-    assert.equal(init.redirect, 'manual');
-    return response(url.pathname);
-  }}));
-});
-test('aborted response bodies fail', async () => {
-  const result = await runSmoke(options({ fetchImpl: async () => ({
-    status: 200, text: async () => { throw new Error('AbortError'); },
-  }) }));
-  assert.equal(result.ok, false);
-});
-test('body download time is included in latency threshold', async () => {
-  let clock = 0;
-  const result = await runSmoke(options({
-    maxMs: 10, now: () => clock,
-    fetchImpl: async url => ({ status: 200, text: async () => {
-      clock += 20; return url.pathname === '/api/health' ? '{"status":"ok"}' : 'content';
-    }}),
-  }));
-  assert.equal(result.ok, false);
-  assert.equal(result.results[0].elapsed, 20);
-});
-test('invalid timeout prevents all network requests', async () => {
-  for (const maxMs of [0, -1, NaN, Infinity, 1.5, 60001]) {
-    await assert.rejects(runSmoke(options({ maxMs })), /SMOKE_MAX_MS/);
+test('404 and redirects do not become success or retry', async () => {
+  for (const status of [404, 302]) {
+    let calls = 0;
+    const result = await probe('/', { ...base, fetchImpl: async () => { calls++; return response(status); } });
+    assert.equal(result.ok, false); assert.equal(calls, 1);
   }
 });
-test('URLs with secrets, query strings or non-HTTP schemes fail', async () => {
-  for (const baseUrl of ['https://user:pass@example.com', 'file:///tmp/file', 'https://example.com/?token=x', 'https://example.com/private', 'https://example.com/#x']) {
-    await assert.rejects(runSmoke(options({ baseUrl })), /SMOKE_BASE_URL/);
+test('transport errors retry with bounded count and no exception details', async () => {
+  const result = await probe('/', { ...base, fetchImpl: async () => { throw new Error('private network detail'); } });
+  assert.equal(result.attempts, 2); assert.equal(result.reason, 'network_error');
+  assert.equal(JSON.stringify(result).includes('private'), false);
+});
+test('requests receive an actual timeout signal', async () => {
+  const result = await probe('/', { ...base, fetchImpl: async (_url, options) => {
+    assert.ok(options.signal instanceof AbortSignal);
+    assert.equal(options.redirect, 'manual');
+    return response(200);
+  }});
+  assert.equal(result.ok, true);
+});
+test('a stalled request is aborted rather than hanging the monitor', async () => {
+  const result = await probe('/', { ...base, maxMs: 5, fetchImpl: async (_url, { signal }) => new Promise((_, reject) => {
+    const fallback = setTimeout(() => reject(new Error('timeout signal did not fire')), 1000);
+    signal.addEventListener('abort', () => { clearTimeout(fallback); reject(signal.reason); }, { once: true });
+  }) });
+  assert.equal(result.reason, 'deadline_exceeded'); assert.equal(result.attempts, 2);
+});
+test('whole monitor fails if any required endpoint fails', async () => {
+  const result = await runSmoke({ ...base, fetchImpl: async url => response(url.endsWith('sitemap.xml') ? 503 : 200, '{"status":"ok"}') });
+  assert.equal(result.healthy, false); assert.equal(result.results.length, 4);
+});
+test('unsafe or unbounded configuration fails before requests', async () => {
+  for (const options of [{ maxMs: NaN }, { maxMs: 0 }, { maxMs: 45001 }, { baseUrl: 'https://user:pass@example.invalid' }]) {
+    await assert.rejects(runSmoke({ ...base, ...options, fetchImpl: async () => { throw new Error('must not request'); } }));
   }
 });
-test('site origin override works without changing paths', async () => {
-  await runSmoke(options({ baseUrl: 'https://example.com/', fetchImpl: async url => {
-    assert.equal(url.origin, 'https://example.com'); return response(url.pathname);
-  }}));
+
+test('smoke URL must be an origin, not a path prefix', async () => {
+  let calls = 0;
+  await assert.rejects(runSmoke({ ...base, baseUrl: 'https://example.invalid/prefix', fetchImpl: async () => { calls++; return response(200); } }), /Invalid smoke origin/);
+  assert.equal(calls, 0);
 });

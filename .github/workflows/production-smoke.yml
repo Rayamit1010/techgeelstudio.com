@@ -1,8 +1,8 @@
 name: Production Smoke Monitor
 
 on:
-  schedule:
-    - cron: '*/15 * * * *'
+  # Automatic monitoring moved to verified Azure definition 4.
+  # Full check remains available here after GitHub runner billing is restored.
   workflow_dispatch:
 
 permissions:
@@ -28,3 +28,4 @@ jobs:
         env:
           SMOKE_BASE_URL: https://techgeekstudio.com
           SMOKE_MAX_MS: '5000'
+

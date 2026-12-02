@@ -27,10 +27,10 @@ class AnalyticsController extends Controller
         $thisMonth = Carbon::now()->startOfMonth();
         $lastMonth = Carbon::now()->subMonth()->startOfMonth();
 
-        $totalLeads      = Lead::count();
-        $leadsThisMonth  = Lead::where('created_at', '>=', $thisMonth)->count();
-        $leadsLastMonth  = Lead::whereBetween('created_at', [$lastMonth, $thisMonth])->count();
-        $leadsToday      = Lead::where('created_at', '>=', $today)->count();
+        $totalLeads      = Lead::prospects()->count();
+        $leadsThisMonth  = Lead::prospects()->where('created_at', '>=', $thisMonth)->count();
+        $leadsLastMonth  = Lead::prospects()->whereBetween('created_at', [$lastMonth, $thisMonth])->count();
+        $leadsToday      = Lead::prospects()->where('created_at', '>=', $today)->count();
 
         $totalBlogs     = Blog::count();
         $publishedBlogs = Blog::where('status', 'published')->count();
@@ -38,16 +38,16 @@ class AnalyticsController extends Controller
 
         $totalPortfolio = PortfolioItem::count();
         $chatSessions   = ChatbotConversation::count();
-        $newLeadSources = Lead::select('source_type', DB::raw('count(*) as total'))
+        $newLeadSources = Lead::prospects()->select('source_type', DB::raw('count(*) as total'))
             ->groupBy('source_type')
             ->get()
             ->pluck('total', 'source_type');
 
         $conversionRate = $totalLeads > 0
-            ? round((Lead::where('status', 'won')->count() / $totalLeads) * 100, 1)
+            ? round((Lead::prospects()->where('status', 'won')->count() / $totalLeads) * 100, 1)
             : 0;
 
-        $leadTrend = Lead::select(
+        $leadTrend = Lead::prospects()->select(
             DB::raw('DATE(created_at) as date'),
             DB::raw('count(*) as total')
         )
@@ -85,7 +85,7 @@ class AnalyticsController extends Controller
     {
         $days = (int) $request->get('days', 30);
 
-        $trend = Lead::select(
+        $trend = Lead::prospects()->select(
             DB::raw('DATE(created_at) as date'),
             DB::raw('count(*) as total'),
             'status'
@@ -95,13 +95,13 @@ class AnalyticsController extends Controller
             ->orderBy('date')
             ->get();
 
-        $byService = Lead::select('service_interest', DB::raw('count(*) as total'))
+        $byService = Lead::prospects()->select('service_interest', DB::raw('count(*) as total'))
             ->whereNotNull('service_interest')
             ->groupBy('service_interest')
             ->orderByDesc('total')
             ->get();
 
-        $byBudget = Lead::select('budget_range', DB::raw('count(*) as total'))
+        $byBudget = Lead::prospects()->select('budget_range', DB::raw('count(*) as total'))
             ->whereNotNull('budget_range')
             ->groupBy('budget_range')
             ->orderByDesc('total')
@@ -708,3 +708,4 @@ class AnalyticsController extends Controller
         }
     }
 }
+

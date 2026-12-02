@@ -1,6 +1,6 @@
 # Hostinger workflow migration preparation
 
-Status: prepared and locally tested, NOT activated on Hostinger.
+Status: reconciled against current main; NOT activated on Hostinger. Fresh CI required.
 Date: 28 October 2026. Source baseline: 2c1b98b26cf7f9f3101d95579f3da880fb6f4263.
 
 ## What is ready
@@ -10,12 +10,10 @@ Date: 28 October 2026. Source baseline: 2c1b98b26cf7f9f3101d95579f3da880fb6f4263
 - A cron wrapper with a private lock file, overlap protection and a 60-second
   outer deadline. It preserves failure exit codes.
 - A read-only runtime inventory for PHP/Composer, Node and system tools.
-- Twelve Node tests and nine Python wrapper tests, all offline.
+- Existing retry-aware Node smoke tests plus additional origin validation and nine Python wrapper tests, all offline.
 - No change to existing workflow triggers; no production credentials or cron edits.
 
-This is not the completed backend deployment migration. PR #24 separately fixes
-the existing SFTP deployer's failure handling; it remains unmerged unless its
-GitHub status says otherwise.
+This is not the completed backend deployment migration. The current shared release deployer remains unchanged. PR #24 requires separate reconciliation.
 
 ## Architecture decision pending host inventory
 
@@ -98,9 +96,9 @@ and distinguish code rollback from schema/data restoration.
 ## Verification commands
 
 ```bash
-node --test --test-isolation=none --test-reporter=spec frontend/scripts/production-smoke.test.mjs
+node --test frontend/scripts/production-smoke.test.mjs
 python3 -m unittest discover -s tests -p 'test_hostinger_smoke_wrapper.py' -v
-bash -n scripts/hostinger/preflight.sh scripts/hostinger/run-smoke.sh
+bash -n scripts/hostinger/preflight.sh && bash -n scripts/hostinger/run-smoke.sh
 ```
 
 Remaining blocker: no callable Hostinger hosting/browser session or authorized

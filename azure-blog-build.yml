@@ -1,0 +1,48 @@
+# Build-only recovery artifact. This pipeline NEVER uploads to production.
+trigger: none
+pr: none
+parameters:
+- name: reviewedCommit
+  type: string
+  displayName: Full reviewed source SHA
+  default: REQUIRED
+pool:
+  vmImage: ubuntu-24.04
+jobs:
+- job: PrepareBlogFrontend
+  timeoutInMinutes: 30
+  steps:
+  - checkout: self
+    clean: true
+    persistCredentials: false
+  - bash: |
+      set -euo pipefail
+      [[ "$REVIEWED_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+      [[ "$(git rev-parse HEAD)" == "$REVIEWED_COMMIT" ]]
+      [[ "$BUILD_REPOSITORY_NAME" == "Rayamit1010/techgeelstudio.com" ]]
+    displayName: Require reviewed website source
+    env:
+      REVIEWED_COMMIT: ${{ parameters.reviewedCommit }}
+  - task: UseNode@1
+    inputs:
+      version: '22.x'
+  - bash: |
+      set -euo pipefail
+      npm ci --no-audit --no-fund
+      node --experimental-strip-types --test scripts/content-text.test.mjs scripts/lead-route.test.mjs scripts/production-smoke.test.mjs
+      npm run build
+      node scripts/verify-build.mjs out
+      printf '%s\n' "$REVIEWED_COMMIT" > out/azure-build-source.txt
+    workingDirectory: frontend
+    displayName: Build and verify real published blog content
+    env:
+      REVIEWED_COMMIT: ${{ parameters.reviewedCommit }}
+      NEXT_EXPORT: 'true'
+      NEXT_PUBLIC_BACKEND_URL: https://techgeekstudio.com
+      NEXT_PUBLIC_SITE_URL: https://techgeekstudio.com
+      MIN_BLOG_PAGES: '20'
+  - task: PublishPipelineArtifact@1
+    inputs:
+      targetPath: frontend/out
+      artifact: verified-frontend-candidate
+

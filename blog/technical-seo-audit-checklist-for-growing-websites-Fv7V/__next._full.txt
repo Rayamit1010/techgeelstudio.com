@@ -1,0 +1,607 @@
+1:"$Sreact.fragment"
+f:"/_next/static/chunks/27e2u1-8g6zqk.js"
+10:"/_next/static/chunks/2b_pyui685_v_.js"
+11:"/_next/static/chunks/1cd5iye1yir9o.js"
+12:I[68027,["$f","$10","$11"],"default",1]
+:HL["/_next/static/chunks/30sz5mu6j0eq_.css","style"]
+:HL["/_next/static/media/Inter-s.p.0gsaq8ukbf34m.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/JetBrainsMono-s.p.2rmhnsrc80fag.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSans-s.p.1nsast9qgxif8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/PlusJakartaSansItalic-s.p.3ay2isny9j-bi.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/Syne-s.p.0q5yk5_7q8isg.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2:Ta03,{"@context":"https://schema.org","@graph":[{"@type":["Organization","LocalBusiness","ProfessionalService"],"@id":"https://techgeekstudio.com/#organization","name":"TechGeekStudio","url":"https://techgeekstudio.com","logo":{"@type":"ImageObject","url":"https://techgeekstudio.com/favicon-192x192.png","width":192,"height":192},"image":"https://techgeekstudio.com/og/home.png","description":"Delhi-based digital marketing agency specialising in SEO, Google Ads, social media, conversion-focused websites and AI automation for businesses in India, the US, the UK, the Middle East and Australia.","telephone":"+919354223369","email":"hello@techgeekstudio.com","address":{"@type":"PostalAddress","streetAddress":"E-23, Harijan Basti","addressLocality":"Delhi","addressRegion":"Delhi","postalCode":"110096","addressCountry":"IN"},"geo":{"@type":"GeoCoordinates","latitude":28.6063,"longitude":77.3152},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"19:00"}],"priceRange":"₹₹","currenciesAccepted":"INR","paymentAccepted":"Cash, Credit Card, UPI, Bank Transfer","areaServed":["India","United States","United Kingdom","United Arab Emirates","Saudi Arabia","Australia"],"knowsAbout":["Search engine optimization","Local SEO","Google Ads","Pay-per-click advertising","Social media marketing","Content marketing","Email marketing","WhatsApp marketing","Conversion rate optimization","Lead generation","Web design","Shopify development","AI automation","AI agents","CRM development","Mobile app development"],"serviceType":["SEO Services","PPC Advertising","Social Media Marketing","Web Design","AI Automation","Content Marketing","Graphic Design","Mobile App Development","CRM Development"],"founder":{"@type":"Person","name":"Amit Ray","jobTitle":"Founder & CEO"},"sameAs":["https://www.linkedin.com/company/techgeekstudio","https://www.instagram.com/techgeekstudio","https://twitter.com/techgeekstudio","https://www.facebook.com/profile.php?id=61591901880669","https://in.pinterest.com/techgeekstudio/"]},{"@type":"WebSite","@id":"https://techgeekstudio.com/#website","url":"https://techgeekstudio.com","name":"TechGeekStudio","description":"India's AI-Powered Digital Marketing Agency","publisher":{"@id":"https://techgeekstudio.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://techgeekstudio.com/blog?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}9:X
+c:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$Ld","p":false,"v":null}}]]
+a:[["children",{"s":{"n":"slug","t":"d","k":"technical-seo-audit-checklist-for-growing-websites-Fv7V","s":[]},"h":66048,"d":{"r":"$Lb","p":false,"v":"$9"},"c":"$Qc"}]]
+7:[["children",{"s":"blog","h":131584,"d":{"r":"$L8","p":false,"v":"$9"},"c":"$Qa"}]]
+0:{"P":null,"c":["","blog","technical-seo-audit-checklist-for-growing-websites-Fv7V",""],"q":"","i":false,"t":{"t":{"s":"","h":131600,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/27e2u1-8g6zqk.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/2b_pyui685_v_.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/1cd5iye1yir9o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"kIn5da_variable p5xfBG_variable _6jmlyq_variable SUfubq_variable","children":[["$","head",null,{"children":[["$","meta",null,{"name":"theme-color","content":"#F8F9FA"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"children":[["$","a",null,{"href":"#main-content","className":"skip-nav","children":"Skip to main content"}],"$L3","$L4","$L5","$L6"]}]]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":"$Le","p":false,"v":null}},"m":"$undefined","G":["$12",["$L13"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"mifCgTJLuS64tUfUnybv5"}
+14:I[83642,["$f","$10","$11"],"AuthProvider"]
+15:I[65898,["$f","$10","$11"],"default"]
+16:I[57201,["$f","$10","$11"],"default"]
+17:I[14434,["$f","$10","$11"],"default"]
+18:I[7988,["$f","$10","$11"],"default"]
+19:I[39756,["$f","$10","$11"],"default"]
+1a:"/_next/static/chunks/06wsb2315vvly.js"
+1b:I[98168,["$f","$10","$11","$1a"],"default"]
+1c:I[37457,["$f","$10","$11"],"default"]
+28:I[79520,["$f","$10","$11"],""]
+2a:I[97367,["$f","$10","$11"],"OutletBoundary"]
+2b:"$Sreact.suspense"
+2d:"ViewportBoundary"
+2e:I[97367,["$f","$10","$11"],"$2d"]
+30:"MetadataBoundary"
+31:I[97367,["$f","$10","$11"],"$30"]
+1d:T2126,
+        @keyframes floatUp {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-18px); }
+        }
+        @keyframes glowPulse {
+          0%, 100% { text-shadow: 0 0 20px #2563EB, 0 0 40px #2563EB, 0 0 80px #2563EB33; }
+          50% { text-shadow: 0 0 40px #4338CA, 0 0 80px #4338CA, 0 0 120px #4338CA55; }
+        }
+        @keyframes scanLine {
+          0% { top: -2px; }
+          100% { top: 100%; }
+        }
+        @keyframes fadeInUp {
+          from { opacity: 0; transform: translateY(30px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes borderGlow {
+          0%, 100% { border-color: #2563EB44; box-shadow: 0 0 12px #2563EB22; }
+          50% { border-color: #4338CA66; box-shadow: 0 0 20px #4338CA33; }
+        }
+        @keyframes spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+        @keyframes counterSpin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(-360deg); }
+        }
+        @keyframes particleFloat {
+          0% { opacity: 0; transform: translateY(0) scale(0); }
+          20% { opacity: 1; transform: translateY(-20px) scale(1); }
+          80% { opacity: 1; }
+          100% { opacity: 0; transform: translateY(-80px) scale(0.5); }
+        }
+
+        .not-found-wrap {
+          min-height: 100vh;
+          background: #F8F9FA;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding: 2rem 1.5rem;
+          position: relative;
+          overflow: hidden;
+          font-family: system-ui, -apple-system, sans-serif;
+        }
+        .not-found-wrap::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background:
+            radial-gradient(ellipse 60% 40% at 30% 20%, #4338CA18 0%, transparent 60%),
+            radial-gradient(ellipse 50% 35% at 75% 75%, #7C3AED14 0%, transparent 55%),
+            radial-gradient(ellipse 40% 30% at 60% 10%, #2563EB10 0%, transparent 50%);
+          pointer-events: none;
+        }
+        .grid-bg {
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(#2563EB08 1px, transparent 1px),
+            linear-gradient(90deg, #2563EB08 1px, transparent 1px);
+          background-size: 60px 60px;
+          pointer-events: none;
+        }
+        .four-o-four {
+          font-size: clamp(7rem, 22vw, 16rem);
+          font-weight: 700;
+          line-height: 1;
+          letter-spacing: -0.04em;
+          color: transparent;
+          -webkit-text-stroke: 2px #2563EB;
+          animation: floatUp 4s ease-in-out infinite, glowPulse 3s ease-in-out infinite;
+          position: relative;
+          user-select: none;
+        }
+        .four-o-four::after {
+          content: '404';
+          position: absolute;
+          inset: 0;
+          color: #2563EB;
+          opacity: 0.05;
+          filter: blur(12px);
+          transform: scale(1.02);
+        }
+        .scanner-box {
+          position: relative;
+          display: inline-block;
+          overflow: hidden;
+        }
+        .scan-line {
+          position: absolute;
+          left: 0;
+          right: 0;
+          height: 2px;
+          background: linear-gradient(90deg, transparent, #2563EB, transparent);
+          animation: scanLine 2.5s linear infinite;
+          pointer-events: none;
+        }
+        .orbit-ring {
+          position: absolute;
+          border-radius: 50%;
+          border: 1px solid #4338CA33;
+          pointer-events: none;
+        }
+        .orbit-ring-1 {
+          width: 400px; height: 400px;
+          top: 50%; left: 50%;
+          margin-top: -200px; margin-left: -200px;
+          animation: spin 20s linear infinite;
+        }
+        .orbit-ring-2 {
+          width: 600px; height: 600px;
+          top: 50%; left: 50%;
+          margin-top: -300px; margin-left: -300px;
+          border-color: #7C3AED18;
+          animation: counterSpin 30s linear infinite;
+        }
+        .orbit-dot {
+          position: absolute;
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          top: -3px;
+          left: 50%;
+          margin-left: -3px;
+          box-shadow: 0 0 8px #2563EB;
+        }
+        .content-block {
+          text-align: center;
+          z-index: 10;
+          animation: fadeInUp 0.7s ease-out both;
+        }
+        .badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: #2563EB15;
+          border: 1px solid #2563EB40;
+          border-radius: 50px;
+          padding: 6px 16px;
+          font-size: 0.78rem;
+          color: #2563EB;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          margin-bottom: 1.5rem;
+        }
+        .badge-dot {
+          width: 6px; height: 6px;
+          border-radius: 50%;
+          background: #2563EB;
+          display: inline-block;
+          box-shadow: 0 0 6px #2563EB;
+        }
+        .headline {
+          font-size: clamp(1.5rem, 4vw, 2.25rem);
+          font-weight: 700;
+          color: #fff;
+          margin: 1rem 0 0.75rem;
+          line-height: 1.2;
+          animation: fadeInUp 0.7s ease-out 0.1s both;
+        }
+        .sub {
+          color: #6b7280;
+          font-size: 1rem;
+          max-width: 480px;
+          margin: 0 auto 2.5rem;
+          line-height: 1.6;
+          animation: fadeInUp 0.7s ease-out 0.2s both;
+        }
+        .cta-row {
+          display: flex;
+          gap: 1rem;
+          justify-content: center;
+          flex-wrap: wrap;
+          margin-bottom: 3rem;
+          animation: fadeInUp 0.7s ease-out 0.3s both;
+        }
+        .btn-primary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: linear-gradient(135deg, #2563EB, #00cc7a);
+          color: #F8F9FA;
+          font-weight: 700;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          text-decoration: none;
+          transition: transform 0.2s, box-shadow 0.2s;
+          box-shadow: 0 4px 20px #2563EB44;
+        }
+        .btn-primary:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 30px #2563EB66;
+        }
+        .btn-secondary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: transparent;
+          color: #e5e7eb;
+          font-weight: 600;
+          font-size: 0.95rem;
+          padding: 12px 28px;
+          border-radius: 10px;
+          border: 1px solid #374151;
+          text-decoration: none;
+          transition: border-color 0.2s, color 0.2s, transform 0.2s;
+        }
+        .btn-secondary:hover {
+          border-color: #4338CA88;
+          color: #c084fc;
+          transform: translateY(-2px);
+        }
+        .quick-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 0.75rem;
+          max-width: 560px;
+          width: 100%;
+          margin: 0 auto;
+          animation: fadeInUp 0.7s ease-out 0.4s both;
+        }
+        @media (max-width: 480px) {
+          .quick-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        .quick-card {
+          background: #F1F5F9;
+          border: 1px solid #1f2937;
+          border-radius: 12px;
+          padding: 14px 12px;
+          text-decoration: none;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 4px;
+          transition: border-color 0.25s, transform 0.2s, background 0.25s;
+          text-align: center;
+        }
+        .quick-card:hover {
+          border-color: #2563EB55;
+          background: #2563EB08;
+          transform: translateY(-3px);
+          animation: borderGlow 2s ease-in-out infinite;
+        }
+        .quick-icon {
+          font-size: 1.4rem;
+          line-height: 1;
+          margin-bottom: 2px;
+        }
+        .quick-label {
+          font-size: 0.85rem;
+          font-weight: 600;
+          color: #e5e7eb;
+        }
+        .quick-desc {
+          font-size: 0.7rem;
+          color: #4b5563;
+        }
+        .error-code {
+          margin-top: 3rem;
+          font-family: monospace;
+          font-size: 0.72rem;
+          color: #1f2937;
+          animation: fadeInUp 0.7s ease-out 0.5s both;
+        }
+      3:["$","$L14",null,{"children":["$","$L15",null,{"children":[["$","$L16",null,{}],["$","$L17",null,{}],["$","$L18",null,{}],["$","main",null,{"id":"main-content","children":["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1b",null,{"children":["$","$L1c",null,{}]}],"templateStyles":[],"templateScripts":[["$","script","script-0",{"src":"/_next/static/chunks/06wsb2315vvly.js","async":true,"nonce":"$undefined"}]],"notFound":[[["$","style",null,{"children":"$1d"}],"$L1e"],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],"$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27"]}]}]
+4:["$","$L28",null,{"id":"ga4-gtm","strategy":"lazyOnload","src":"https://www.googletagmanager.com/gtag/js?id=G-2EWTKRB03K"}]
+5:["$","$L28",null,{"id":"ga4-config","strategy":"afterInteractive","children":"\n          window.dataLayer = window.dataLayer || [];\n          function gtag(){dataLayer.push(arguments);}\n          gtag('js', new Date());\n          gtag('config', 'G-2EWTKRB03K', { page_path: window.location.pathname });\n        "}]
+6:["","","","",["$","$L28",null,{"id":"ms-clarity","strategy":"lazyOnload","children":"\n          (function(c,l,a,r,i,t,y){\n            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};\n            t=l.createElement(r);t.async=1;t.src=\"https://www.clarity.ms/tag/\"+i;\n            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);\n          })(window, document, \"clarity\", \"script\", \"xm6bumnalq\");\n        "}]]
+8:["$","$1","c",{"children":[null,["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1c",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+b:["$","$1","c",{"children":[null,["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1c",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+d:["$","$1","c",{"children":["$L29",[["$","script","script-0",{"src":"/_next/static/chunks/0mxq6-3hn43o_.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/0nbnatazw8puf.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/1bgv85uso87od.js","async":true,"nonce":"$undefined"}]],["$","$L2a",null,{"children":["$","$2b",null,{"name":"Next.MetadataOutlet","children":"$@2c"}]}]]}]
+e:["$","$1","h",{"children":[null,["$","$L2e",null,{"children":"$L2f"}],["$","$L31",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$2b",null,{"name":"Next.Metadata","children":"$L32"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+13:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/30sz5mu6j0eq_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+33:I[22016,["$f","$10","$11"],""]
+34:I[95051,["$f","$10","$11"],"default"]
+35:I[87392,["$f","$10","$11"],"default"]
+36:I[2247,["$f","$10","$11"],"default"]
+37:I[32754,["$f","$10","$11"],"default"]
+38:I[64925,["$f","$10","$11"],"default"]
+39:I[53202,["$f","$10","$11"],"default"]
+3a:I[89283,["$f","$10","$11"],"default"]
+3b:I[4345,["$f","$10","$11"],"default"]
+3c:I[46420,["$f","$10","$11"],"default"]
+9:C
+1e:["$","div",null,{"className":"not-found-wrap","children":[["$","div",null,{"className":"grid-bg"}],["$","div",null,{"className":"orbit-ring orbit-ring-1","children":["$","div",null,{"className":"orbit-dot"}]}],["$","div",null,{"className":"orbit-ring orbit-ring-2"}],["$","div",null,{"className":"content-block","children":[["$","div",null,{"className":"badge","children":[["$","span",null,{"className":"badge-dot"}],"Error 404"]}],["$","div",null,{"className":"scanner-box","children":[["$","div",null,{"className":"scan-line"}],["$","div",null,{"className":"four-o-four","aria-hidden":"true","children":"404"}]]}],["$","h1",null,{"className":"headline","children":["Lost in the"," ",["$","span",null,{"style":{"color":"#2563EB"},"children":"Digital Space?"}]]}],["$","p",null,{"className":"sub","children":"The page you're looking for doesn't exist or may have been moved. Let us guide you back to something useful."}],["$","div",null,{"className":"cta-row","children":[["$","$L33",null,{"href":"/","className":"btn-primary","children":"⌂ Go Home"}],["$","$L33",null,{"href":"/contact/","className":"btn-secondary","children":"✉ Contact Us"}]]}],["$","nav",null,{"aria-label":"Quick navigation","children":["$","div",null,{"className":"quick-grid","children":[["$","$L33","/",{"href":"/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⌂"}],["$","span",null,{"className":"quick-label","children":"Home"}],["$","span",null,{"className":"quick-desc","children":"Back to start"}]]}],["$","$L33","/services/",{"href":"/services/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"⚡"}],["$","span",null,{"className":"quick-label","children":"Services"}],["$","span",null,{"className":"quick-desc","children":"What we do"}]]}],["$","$L33","/blog/",{"href":"/blog/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✍"}],["$","span",null,{"className":"quick-label","children":"Blog"}],["$","span",null,{"className":"quick-desc","children":"Expert insights"}]]}],["$","$L33","/portfolio/",{"href":"/portfolio/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◈"}],["$","span",null,{"className":"quick-label","children":"Portfolio"}],["$","span",null,{"className":"quick-desc","children":"Our work"}]]}],["$","$L33","/about/",{"href":"/about/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"◎"}],["$","span",null,{"className":"quick-label","children":"About"}],["$","span",null,{"className":"quick-desc","children":"Our story"}]]}],["$","$L33","/contact/",{"href":"/contact/","className":"quick-card","children":[["$","span",null,{"className":"quick-icon","aria-hidden":"true","children":"✉"}],["$","span",null,{"className":"quick-label","children":"Contact"}],["$","span",null,{"className":"quick-desc","children":"Get in touch"}]]}]]}]}],["$","p",null,{"className":"error-code","children":"TechGeekStudio · HTTP 404 · Page not found"}]]}]]}]
+1f:["$","$L34",null,{}]
+20:["$","$L35",null,{}]
+21:["$","$L36",null,{}]
+22:["$","$L37",null,{}]
+23:["$","$L38",null,{}]
+24:["$","$L39",null,{}]
+25:["$","$L3a",null,{}]
+26:["$","$L3b",null,{}]
+27:["$","$L3c",null,{}]
+2f:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+3d:"/_next/static/chunks/0mxq6-3hn43o_.js"
+3e:"/_next/static/chunks/0nbnatazw8puf.js"
+3f:"/_next/static/chunks/1bgv85uso87od.js"
+40:I[19404,["$f","$10","$11","$3d","$3e","$3f"],"default"]
+42:I[27201,["$f","$10","$11"],"IconMark"]
+41:T37b8,<h2>Technical SEO Audit Checklist for Growing Websites</h2>
+<p>When a site starts pulling in real traffic, the buzz about rankings turns into a panic about crawl errors, slow load times, and lost conversions. If you’ve ever typed <em>technical seo audit checklist</em> into Google, you know the results are a mix of PDFs, videos, and endless blog posts. Here’s the thing: most of those lists are either too high‑level for a growing Indian business or they drown you in jargon you’ll never need.</p>
+<p>In this guide we’ll walk through every item you need to verify, show you how to prioritize, compare a DIY approach with a professional service, and give you a ready‑to‑run checklist you can copy‑paste today. By the end you’ll know exactly what to audit, what tools to use, and how to decide whether to do it in‑house or hand it off to a partner like TechGeekStudio.</p>
+<hr>
+<h2>Table of Contents</h2>
+<ol>
+<li><a href="/#why-audit">Why a Technical SEO Audit Matters Now</a>  </li>
+<li><a href="/#core-checklist">The Core Technical SEO Audit Checklist</a>  <ul>
+<li>2.1 Site Crawl &amp; Indexation  </li>
+<li>2.2 Site Speed &amp; Core Web Vitals  </li>
+<li>2.3 Structured Data &amp; Rich Snippets  </li>
+<li>2.4 Mobile‑First &amp; Responsive Design  </li>
+<li>2.5 Security &amp; HTTPS  </li>
+<li>2.6 Duplicate Content &amp; Canonicals  </li>
+<li>2.7 Crawl Budget &amp; Server Log Analysis</li>
+</ul>
+</li>
+<li><a href="/#compare">DIY vs. Professional Audit – Trade‑offs</a>  </li>
+<li><a href="/#mistakes">Common Mistakes to Avoid</a>  </li>
+<li><a href="/#quick-checklist">Quick Action Checklist</a>  </li>
+<li><a href="/#pricing">Pricing Snapshot – What You’ll Pay in India</a>  </li>
+<li><a href="/#faq">Common Questions</a>  </li>
+<li><a href="/#cta">Get My Free SEO Audit</a></li>
+</ol>
+<hr>
+<h2>Why a Technical SEO Audit Matters Now {#why-audit}</h2>
+<p><img src="https://images.unsplash.com/photo-1684835609103-57dc56e07433?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4ODczNjd8MHwxfHNlYXJjaHwzfHx0ZWNobmljYWwlMjBzZW8lMjBhdWRpdCUyMGJ1c2luZXNzfGVufDB8MHx8fDE3OTI2NDg4OTN8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Why a Technical SEO Audit Matters Now {#why-audit} — a red sign with a blue arrow pointing to the word search">
+<em>Photo by <a href="https://unsplash.com/@sumaidsingh?utm_source=techgeekstudio&utm_medium=referral">Sumaid pal Singh Bakshi</a> on Unsplash</em></p>
+<p>India’s e‑commerce sector grew <strong>23% YoY in 2025</strong>, according to the Ministry of Commerce (2026). More users mean more competition, and Google’s algorithms are getting stricter about site health. A single 0.5‑second drop in page load can shave <strong>12% off conversion rates</strong> (Google, 2025).  </p>
+<p>If your site is missing a robots.txt rule or serving a 404 on a high‑value product page, you’re literally leaving money on the table. A thorough audit catches those leaks before they affect rankings, traffic, or revenue.</p>
+<hr>
+<h2>The Core Technical SEO Audit Checklist {#core-checklist}</h2>
+<p>Below is the master list we use for every site larger than 10,000 pages or handling &gt;₹5 million in monthly ad spend. Feel free to cherry‑pick; the structure stays the same.</p>
+<h3>1. Site Crawl &amp; Indexation</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Tool</th>
+<th>What to Look For</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Crawl errors (404, 500)</td>
+<td>Screaming Frog / Google Search Console</td>
+<td>&gt; 0 critical errors</td>
+<td>Fix URLs or add 301 redirects</td>
+</tr>
+<tr>
+<td>Orphan pages</td>
+<td>Sitebulb</td>
+<td>Pages with no internal links</td>
+<td>Add contextual links or remove</td>
+</tr>
+<tr>
+<td>Index coverage</td>
+<td>GSC “Coverage” report</td>
+<td>“Excluded” &gt; 10% of total</td>
+<td>Review noindex tags, canonical issues</td>
+</tr>
+<tr>
+<td>XML sitemap health</td>
+<td>XML‑Sitemaps.com</td>
+<td>Missing pages, &gt;50 KB limit</td>
+<td>Regenerate, split into multiple sitemaps</td>
+</tr>
+</tbody></table>
+<p><strong>Pro tip:</strong> Run a crawl at least once a month if you add &gt; 100 pages.  </p>
+<h3>2. Site Speed &amp; Core Web Vitals</h3>
+<ol>
+<li><strong>Measure</strong> – Use PageSpeed Insights, GTmetrix, or Lighthouse. Target <strong>LCP &lt; 2.5 s</strong>, <strong>CLS &lt; 0.1</strong>, <strong>FID &lt; 100 ms</strong>.  </li>
+<li><strong>Compress</strong> – Enable GZIP/Brotli on your server (most Indian hosting providers support it for ~₹1,000/month).  </li>
+<li><strong>Image optimization</strong> – Convert to WebP, serve responsive sizes via <code>srcset</code>.  </li>
+<li><strong>Cache</strong> – Set <code>Cache‑Control</code> headers, use Cloudflare free tier or a local CDN (e.g., Netmagic).</li>
+</ol>
+<h3>3. Structured Data &amp; Rich Snippets</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Recommended Markup</th>
+<th>Testing Tool</th>
+<th>Typical Impact</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Product</td>
+<td>JSON‑LD <code>Product</code> schema</td>
+<td>Rich Results Test</td>
+<td>↑ CTR by 15‑20%</td>
+</tr>
+<tr>
+<td>FAQ</td>
+<td><code>FAQPage</code></td>
+<td>Rich Results Test</td>
+<td>Better position in SERP features</td>
+</tr>
+<tr>
+<td>Breadcrumb</td>
+<td><code>BreadcrumbList</code></td>
+<td>Structured Data Testing Tool</td>
+<td>Improves site hierarchy visibility</td>
+</tr>
+</tbody></table>
+<p>Make sure <code>@type</code> matches Google’s current list (check the <strong>Google Developers</strong> page, 2026).  </p>
+<h3>4. Mobile‑First &amp; Responsive Design</h3>
+<ul>
+<li>Verify <strong>viewport meta tag</strong> (<code>width=device-width, initial-scale=1</code>).  </li>
+<li>Run Google’s Mobile-Friendly Test on 10 random URLs; aim for <strong>100% pass</strong>.  </li>
+<li>Check tap target size (≥48 dp) – Indian users on low‑end smartphones often struggle with small buttons.</li>
+</ul>
+<h3>5. Security &amp; HTTPS</h3>
+<ul>
+<li>Confirm <strong>HTTPS</strong> on every page (including sub‑domains).  </li>
+<li>Check for mixed content warnings (Chrome DevTools → Security).  </li>
+<li>Enable <strong>HSTS</strong> with a max‑age of at least 31536000 seconds (1 year).</li>
+</ul>
+<h3>6. Duplicate Content &amp; Canonicals</h3>
+<ul>
+<li>Crawl for duplicate <code>&lt;title&gt;</code> and <code>&lt;meta description&gt;</code> (Screaming Frog flag).  </li>
+<li>Verify <strong>rel=canonical</strong> points to the preferred URL.  </li>
+<li>For pagination, use <code>rel=&quot;next&quot;</code> / <code>rel=&quot;prev&quot;</code> (Google still reads them).</li>
+</ul>
+<h3>7. Crawl Budget &amp; Server Log Analysis</h3>
+<ul>
+<li>Look at <strong>Googlebot</strong> request patterns in server logs (use AWStats or GoAccess).  </li>
+<li>Identify high‑frequency 404s; they waste crawl budget.  </li>
+<li>For sites &gt; 500,000 pages, consider <strong>parameter handling</strong> in GSC and <strong>lazy loading</strong> for low‑value assets.</li>
+</ul>
+<hr>
+<h2>DIY vs. Professional Audit – Trade‑offs {#compare}</h2>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>DIY (In‑house)</th>
+<th>Professional (e.g., TechGeekStudio)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Cost</strong></td>
+<td>Tools: Screaming Frog (£200/yr ≈ ₹18,000). Time: 30‑40 hrs → ₹30,000‑₹50,000 (salary)</td>
+<td>One‑off audit: <strong>₹12,000</strong>. No hidden time cost</td>
+</tr>
+<tr>
+<td><strong>Depth</strong></td>
+<td>Basic crawl, speed, mobile. Limited log analysis.</td>
+<td>Full log analysis, custom Core Web Vitals roadmap, schema audit, competitor benchmark</td>
+</tr>
+<tr>
+<td><strong>Speed</strong></td>
+<td>2‑3 weeks (learning curve).</td>
+<td>5‑7 business days</td>
+</tr>
+<tr>
+<td><strong>Actionability</strong></td>
+<td>You get a raw spreadsheet, must interpret.</td>
+<td>Turnkey report with prioritized tasks, implementation guide</td>
+</tr>
+<tr>
+<td><strong>Scalability</strong></td>
+<td>Hard to repeat monthly for &gt; 10 k pages.</td>
+<td>Ongoing monitoring option (add‑on)</td>
+</tr>
+</tbody></table>
+<p><strong>Honestly</strong>, if your team already has a senior dev and a part‑time analyst, DIY can work for a one‑off audit. But most growing Indian businesses find the <strong>₹12,000</strong> professional audit worth the speed and expertise, especially when you factor in the cost of a missed ranking drop.</p>
+<hr>
+<h2>Common Mistakes to Avoid {#mistakes}</h2>
+<ol>
+<li><strong>Skipping robots.txt verification</strong> – A stray <code>Disallow: /</code> can block the whole site.  </li>
+<li><strong>Focusing only on desktop speed</strong> – Mobile Core Web Vitals drive 65% of Google’s ranking signals in 2026 (Search Engine Journal, 2026).  </li>
+<li><strong>Over‑optimizing redirects</strong> – Chaining more than 3 redirects harms LCP.  </li>
+<li><strong>Ignoring server response codes</strong> – 403 or 401 pages still appear in XML sitemaps and cause crawl waste.  </li>
+<li><strong>Treating schema as optional</strong> – Rich results now account for <strong>12% of all SERP clicks</strong> in India (Statista, 2025).  </li>
+<li><strong>Setting a blanket <code>noindex</code></strong> on pagination – This can strip valuable internal link equity.</li>
+</ol>
+<hr>
+<h2>Quick Action Checklist {#quick-checklist}</h2>
+<p><img src="https://images.unsplash.com/photo-1586281380117-5a60ae2050cc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4ODczNjd8MHwxfHNlYXJjaHw0fHxxdWljayUyMGFjdGlvbiUyMGNoZWNrbGlzdCUyMGJ1c2luZXNzfGVufDB8MHx8fDE3OTI2NDg4OTN8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Quick Action Checklist {#quick-checklist} — white printer paper beside silver laptop computer">
+<em>Photo by <a href="https://unsplash.com/@markuswinkler?utm_source=techgeekstudio&utm_medium=referral">Markus Winkler</a> on Unsplash</em></p>
+<ul>
+<li><input disabled="" type="checkbox"> Run a full crawl with Screaming Frog (max 500 k URLs).  </li>
+<li><input disabled="" type="checkbox"> Export and fix all 404/500 errors.  </li>
+<li><input disabled="" type="checkbox"> Validate XML sitemaps in GSC; resubmit if errors.  </li>
+<li><input disabled="" type="checkbox"> Test 5 random pages in PageSpeed Insights; implement recommendations for any LCP &gt; 2.5 s.  </li>
+<li><input disabled="" type="checkbox"> Add missing <code>viewport</code> meta tag to all templates.  </li>
+<li><input disabled="" type="checkbox"> Implement JSON‑LD for Products on top‑selling pages.  </li>
+<li><input disabled="" type="checkbox"> Check HTTPS on every sub‑domain; enable HSTS.  </li>
+<li><input disabled="" type="checkbox"> Review canonical tags on paginated category pages.  </li>
+<li><input disabled="" type="checkbox"> Analyse server logs for &gt; 5 % of crawl budget wasted on 404s.  </li>
+<li><input disabled="" type="checkbox"> Document all findings in a Google Sheet; assign owners with deadlines.</li>
+</ul>
+<hr>
+<h2>Pricing Snapshot – What You’ll Pay in India {#pricing}</h2>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>One‑time Cost</th>
+<th>Monthly (billed monthly)</th>
+<th>Monthly (billed annually)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Technical SEO audit (stand‑alone)</td>
+<td><strong>₹12,000</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Starter SEO package</td>
+<td>—</td>
+<td>₹25,000</td>
+<td>₹20,000</td>
+</tr>
+<tr>
+<td>Growth SEO package</td>
+<td>—</td>
+<td>₹55,000</td>
+<td>₹45,000</td>
+</tr>
+<tr>
+<td>Scale SEO package</td>
+<td>—</td>
+<td>₹1,20,000</td>
+<td>₹99,000</td>
+</tr>
+<tr>
+<td>Add‑on: Extra blog post</td>
+<td>₹3,500 each</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Add‑on: Landing page design</td>
+<td>₹15,000 one‑time</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Add‑on: Google Shopping setup</td>
+<td>₹20,000 one‑time</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<p><em>Typical market rates</em> for a comparable technical audit from agencies in Mumbai or Bangalore range from <strong>₹15,000‑₹30,000</strong>. The variance depends on the size of the site, depth of log analysis, and whether the agency includes post‑audit implementation support.  </p>
+<hr>
+<h2>Common Questions {#faq}</h2>
+<p><strong>1. How often should I run a technical SEO audit?</strong><br>At least <strong>quarterly</strong> for a stable site. If you add &gt; 100 pages or launch a new CMS, audit within two weeks of the change.  </p>
+<p><strong>2. Does a technical audit guarantee higher rankings?</strong><br>No guarantee, but fixing crawl errors, speed issues, and schema typically yields a <strong>5‑15% traffic uplift</strong> within 4‑6 weeks (Moz, 2025).  </p>
+<p><strong>3. Can I automate the checklist?</strong><br>Yes. Tools like Sitebulb allow you to schedule crawls and email reports. However, human review of log data and schema is still essential.  </p>
+<p><strong>4. What’s the difference between a site audit and a technical audit?</strong><br>A <em>site audit</em> covers content, backlinks, and on‑page factors. A <em>technical audit</em> zeroes in on crawlability, performance, and security. Both are needed for a full health check.  </p>
+<p><strong>5. Will the audit include recommendations for my Indian audience?</strong><br>Professional audits (including TechGeekStudio’s) factor in regional nuances—mobile network speeds, local hosting latency, and Hindi/Regional language schema.  </p>
+<hr>
+<h2>Get My Free SEO Audit {#cta}</h2>
+<p>Ready to stop guessing and start fixing? TechGeekStudio offers a <strong>no‑obligation free SEO audit</strong> that surfaces the top 10 technical issues on your site within 48 hours.  </p>
+<p><a href="https://techgeekstudio.com/free-audit"><strong>Get My Free SEO Audit</strong></a>  </p>
+<p><em>Take the first step toward a faster, safer, and more searchable website today.</em></p>
+<h2>Related reading</h2>
+<ul>
+<li><a href="/blog/seo-services-delhi-ncr-complete-guide-2026-ZsHH/">Seo Services Delhi Ncr — Complete Guide 2026</a></li>
+<li><a href="/blog/how-to-choose-an-seo-agency-12-questions-to-ask-before-you-sign-UuD9/">How to Choose an SEO Agency: 12 Questions to Ask Before You Sign</a></li>
+<li><a href="/blog/white-label-seo-from-india-how-agencies-abroad-outsource-safely-zN3p/">White-Label SEO from India: How Agencies Abroad Outsource Safely</a></li>
+</ul>
+29:[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"Technical SEO Audit Checklist for Growing Websites\",\"description\":\"# Technical SEO Audit Checklist for Growing Websites  \\n\\nWhen a site starts pulling in real traffic, the buzz about rankings turns into a panic about crawl errors, slow load times, and lost conversions. If you’ve ever typ...\",\"image\":\"https://techgeekstudio.com/storage/blog-images/technical-seo-audit-checklist-for-growing-websites-F8FfkNAF.jpg\",\"author\":{\"@type\":\"Person\",\"name\":\"Amit Ray\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"TechGeekStudio\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://techgeekstudio.com/logo.png\"}},\"datePublished\":\"2026-10-22T06:01:28.000000Z\",\"dateModified\":\"2026-10-23T06:05:02.000000Z\",\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"https://techgeekstudio.com/blog/technical-seo-audit-checklist-for-growing-websites-Fv7V\"},\"keywords\":\"technical seo audit checklist\",\"wordCount\":1357,\"timeRequired\":\"PT7M\"}"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://techgeekstudio.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Blog\",\"item\":\"https://techgeekstudio.com/blog\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Technical SEO Audit Checklist for Growing Websites\",\"item\":\"https://techgeekstudio.com/blog/technical-seo-audit-checklist-for-growing-websites-Fv7V\"}]}"}}],["$","$L40",null,{"slug":"technical-seo-audit-checklist-for-growing-websites-Fv7V","initialPost":{"id":200,"title":"Technical SEO Audit Checklist for Growing Websites","slug":"technical-seo-audit-checklist-for-growing-websites-Fv7V","excerpt":"# Technical SEO Audit Checklist for Growing Websites  \n\nWhen a site starts pulling in real traffic, the buzz about rankings turns into a panic about crawl errors, slow load times, and lost conversions. If you’ve ever typ...","content":"$41","featured_image":"https://techgeekstudio.com/storage/blog-images/technical-seo-audit-checklist-for-growing-websites-F8FfkNAF.jpg","seo_title":"Technical Seo Audit Checklist Guide | TechGeekStudio","seo_description":"A practical guide to technical seo audit checklist for businesses in India, from TechGeekStudio.","canonical_url":null,"schema_markup":{"article":{"@context":"https://schema.org","@type":"Article","headline":"Technical SEO Audit Checklist for Growing Websites","description":"A practical guide to technical seo audit checklist for businesses in India, from TechGeekStudio.","author":{"@type":"Organization","name":"TechGeekStudio"},"publisher":{"@type":"Organization","name":"TechGeekStudio","logo":{"@type":"ImageObject","url":"https://techgeekstudio.com/logo.png"}},"datePublished":"2026-10-22T06:01:28.097571Z","dateModified":"2026-10-22T06:01:28.097678Z"},"imageAlt":"Team reviews a technical seo audit checklist on a laptop screen","imageSuggestedName":"technical-seo-audit-checklist-featured.webp","ImageObject":{"@type":"ImageObject","url":"https://techgeekstudio.com/storage/blog-images/technical-seo-audit-checklist-for-growing-websites-F8FfkNAF.jpg","description":"Team reviews a technical seo audit checklist on a laptop screen","name":"Technical SEO Audit Checklist for Growing Websites","contentUrl":"https://techgeekstudio.com/storage/blog-images/technical-seo-audit-checklist-for-growing-websites-F8FfkNAF.jpg","encodingFormat":"image/webp","caption":"Team reviews a technical seo audit checklist on a laptop screen"},"imageSeoAt":"2026-10-22T12:05:02+00:00","_social_drafts":{"linkedin":"🔍 78% of organic traffic loss is tied to technical SEO issues—especially as sites scale. Our latest guide walks you through a step‑by‑step Technical SEO Audit Checklist that pinpoints crawl errors, fixes page speed bottlenecks, and safeguards conversion funnels. Learn how to audit indexability, structured data, mobile‑first readiness, and core web vitals in a single, repeatable process. Equip your growth team with the data they need to keep rankings climbing while you focus on content and campaigns. 🚀\n\n#TechnicalSEO #SEAAudit #GrowthMarketing #DigitalStrategy #WebPerformance","twitter":["🚨 Growing traffic? Your site might be silently losing rankings. Let’s fix that with a Technical SEO Audit Checklist! #SEO #GrowthHacking","🔧 From crawl errors to Core Web Vitals, our checklist covers every technical snag that can hurt conversions. Data‑driven steps you can implement today.","Ready to audit like a pro? Dive into the full checklist 👉 https://techgeekstudio.com/blog/technical-seo-audit-checklist-for-growing-websites-Fv7V"],"instagram":"Your site just hit 10K visitors a month—time to make sure the tech behind it isn’t holding you back! 🌐💡 Our Technical SEO Audit Checklist breaks down crawl errors, page speed, mobile‑first indexing, and more, so you can keep that growth momentum rolling. Swipe left for the top 5 quick wins and tap the link in bio for the full guide. 🚀 Which technical issue has haunted your site the most? Drop a comment below! \n#TechGeekStudio #DigitalMarketing #AIMarketing #TechnicalSEO #SEAAudit #GrowthHacking #WebPerformance #CoreWebVitals #SEOTips #MarketingStrategy #OnlineGrowth #SEOChecklist #WebsiteAudit #ContentMarketing #DataDriven"},"_social_generated_at":"2026-10-23 06:05:02"},"published_at":"2026-10-22T06:01:28.000000Z","reading_time":7,"word_count":1357,"author_id":1,"category_id":null,"status":"published","tags":["technical","seo","audit","checklist"],"target_keyword":"technical seo audit checklist","ai_generated":true,"created_at":"2026-10-22T06:01:28.000000Z","updated_at":"2026-10-23T06:05:02.000000Z","author":{"id":1,"name":"Amit Ray"},"category":null}}]]
+2c:null
+32:[["$","title","0",{"children":"Technical Seo Audit Checklist Guide | TechGeekStudio"}],["$","meta","1",{"name":"description","content":"A practical guide to technical seo audit checklist for businesses in India, from TechGeekStudio."}],["$","meta","2",{"name":"author","content":"Amit Ray"}],["$","meta","3",{"name":"keywords","content":"technical seo audit checklist"}],["$","meta","4",{"name":"creator","content":"TechGeekStudio"}],["$","meta","5",{"name":"robots","content":"index, follow"}],["$","meta","6",{"name":"googlebot","content":"index, follow"}],["$","link","7",{"rel":"canonical","href":"https://techgeekstudio.com/blog/technical-seo-audit-checklist-for-growing-websites-Fv7V/"}],["$","meta","8",{"property":"og:title","content":"Technical Seo Audit Checklist Guide"}],["$","meta","9",{"property":"og:description","content":"A practical guide to technical seo audit checklist for businesses in India, from TechGeekStudio."}],["$","meta","10",{"property":"og:url","content":"https://techgeekstudio.com/blog/technical-seo-audit-checklist-for-growing-websites-Fv7V/"}],["$","meta","11",{"property":"og:image","content":"https://techgeekstudio.com/storage/blog-images/technical-seo-audit-checklist-for-growing-websites-F8FfkNAF.jpg"}],["$","meta","12",{"property":"og:image:width","content":"1200"}],["$","meta","13",{"property":"og:image:height","content":"630"}],["$","meta","14",{"property":"og:image:alt","content":"Technical SEO Audit Checklist for Growing Websites"}],["$","meta","15",{"property":"og:type","content":"article"}],["$","meta","16",{"property":"article:published_time","content":"2026-10-22T06:01:28.000000Z"}],["$","meta","17",{"property":"article:modified_time","content":"2026-10-23T06:05:02.000000Z"}],["$","meta","18",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","19",{"name":"twitter:title","content":"Technical Seo Audit Checklist Guide"}],["$","meta","20",{"name":"twitter:description","content":"A practical guide to technical seo audit checklist for businesses in India, from TechGeekStudio."}],["$","meta","21",{"name":"twitter:image","content":"https://techgeekstudio.com/storage/blog-images/technical-seo-audit-checklist-for-growing-websites-F8FfkNAF.jpg"}],["$","link","22",{"rel":"icon","href":"/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","link","23",{"rel":"icon","href":"/favicon.svg","type":"image/svg+xml"}],["$","link","24",{"rel":"icon","href":"/favicon-32x32.png","type":"image/png","sizes":"32x32"}],["$","link","25",{"rel":"icon","href":"/favicon-16x16.png","type":"image/png","sizes":"16x16"}],["$","link","26",{"rel":"icon","href":"/favicon.ico","type":"image/x-icon"}],["$","link","27",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png","sizes":"180x180"}],["$","link","28",{"rel":"icon","href":"/favicon-192x192.png","sizes":"192x192"}],["$","$L42","29",{}]]

@@ -1,0 +1,117 @@
+# TechGeekStudio
+
+> TechGeekStudio is a digital marketing, SEO and AI automation agency based in Delhi, India. It helps businesses in India and abroad get more qualified leads through SEO, Google Ads, social media, conversion-focused websites and AI automation.
+
+- Address: E-23, Harijan Basti, Delhi 110096, India
+- Email: hello@techgeekstudio.com
+- Phone / WhatsApp: +91 93542 23369
+- Works remotely with clients outside India
+- Official Hostinger partner (hosting for client websites)
+- Published plans start at ₹25,000 per month (Starter: SEO, Google Ads and social media), month-to-month with no setup fees
+
+## Services
+
+- [White label SEO & PPC for agencies](https://techgeekstudio.com/services/white-label/): SEO, Google Ads, content and builds delivered under an agency's brand; NDA first, reports in their branding, no contact with their clients, non-solicitation in writing, quoted per account
+- [SEO services](https://techgeekstudio.com/services/seo/): technical, on-page and content SEO
+- [Technical SEO](https://techgeekstudio.com/services/technical-seo/): crawl and indexing fixes, Core Web Vitals, structured data, migrations; audits from ₹12,000
+- [Ecommerce SEO](https://techgeekstudio.com/services/ecommerce-seo/): category and product page SEO for Shopify, WooCommerce and custom stores
+- [Local SEO](https://techgeekstudio.com/services/local-seo/): Google Business Profile and map pack visibility
+- [Google Ads management](https://techgeekstudio.com/services/google-ads/): search, shopping and Performance Max campaigns
+- [PPC management](https://techgeekstudio.com/services/ppc/): paid search and paid social
+- [Social media marketing](https://techgeekstudio.com/services/social-media/)
+- [Content marketing](https://techgeekstudio.com/services/content-marketing/)
+- [Conversion rate optimisation](https://techgeekstudio.com/services/conversion-rate-optimization/): research, landing page and form improvements, A/B testing
+- [Marketing automation](https://techgeekstudio.com/services/marketing-automation/): CRM lead routing, scoring, email and WhatsApp follow-up
+- [Lead generation services](https://techgeekstudio.com/services/lead-generation/): channels, landing pages, qualification, follow-up and leads tracked by source
+- [Website design](https://techgeekstudio.com/services/web-design/): conversion-focused websites and landing pages
+- [WordPress development](https://techgeekstudio.com/services/wordpress-development/): custom themes and blocks, WooCommerce, speed, security and maintenance
+- [Website development](https://techgeekstudio.com/services/web-development/): Next.js, WordPress and Laravel builds, web apps, integrations and migrations
+- [Shopify development](https://techgeekstudio.com/services/shopify/)
+- [AI automation](https://techgeekstudio.com/services/ai-automation/): chatbots, lead qualification and workflow automation
+- [AI agent development](https://techgeekstudio.com/services/ai-agents/)
+- [WhatsApp marketing and automation](https://techgeekstudio.com/services/whatsapp-marketing/)
+- [Email marketing](https://techgeekstudio.com/services/email-marketing/)
+- [CRM development](https://techgeekstudio.com/services/crm/)
+- [Mobile app development](https://techgeekstudio.com/services/app-development/)
+
+## Free tools
+
+- [Free AI Website Audit Tool](https://techgeekstudio.com/free-website-audit/): Automated tool to analyze website SEO, site speed, mobile usability, and technical health in seconds.
+- [Free Website SEO Audit Request](https://techgeekstudio.com/free-audit/): Get a manual 24-hour in-depth review of website SEO, performance, and conversion bottlenecks.
+- [Free Marketing Tools & Calculators](https://techgeekstudio.com/tools/): Directory of free calculators (marketing ROI, website cost, SEO ROI, cost per lead, AI savings, ad budget split) and audit scorecards.
+- [Marketing ROI Calculator](https://techgeekstudio.com/tools/marketing-roi-calculator/): Return on investment, cost per customer, break-even customers and lifetime value, counting agency fees (with TechGeekStudio's published plan prices), ad spend and other costs
+- [Website Cost Calculator](https://techgeekstudio.com/tools/website-cost-calculator/): Scopes a website (type, platform, page designs, content, features) and lists cost drivers, applicable published prices and one-time vs recurring costs; full websites are quoted per project
+- [SEO ROI Calculator](https://techgeekstudio.com/tools/seo-roi-calculator/): Calculate estimated leads, customers, revenue, and ROI based on search volume and conversion rates.
+- [Cost Per Lead Calculator](https://techgeekstudio.com/tools/cost-per-lead-calculator/): Input ad budget, clicks, and conversion rates to determine CPL, CAC, and ROAS metrics.
+- [AI Automation Savings Calculator](https://techgeekstudio.com/tools/ai-agent-savings-calculator/): Estimate hours saved, payback period, and 1-year ROI from automating manual tasks with AI agents.
+- [Ad Budget Split Calculator](https://techgeekstudio.com/tools/ad-budget-calculator/): Compare projected leads, clicks, and CPL across Google Ads and Meta Ads channel allocations.
+- [Free 50-Point SEO Checklist (PDF)](https://techgeekstudio.com/free-seo-checklist/): Downloadable audit framework covering technical SEO, on-page optimization, backlink health, and local search.
+- [Free Google Ads Audit Scorecard](https://techgeekstudio.com/free-google-ads-audit/): 16-question self-audit of tracking, targeting, search terms, landing pages and bidding, with a fix list
+- [Free Local SEO Audit Scorecard](https://techgeekstudio.com/free-local-seo-audit/): 16-question self-audit of a Google Business Profile, reviews, listings, website and tracking, with a fix list
+- [Free PPC Budget Calculator & Template](https://techgeekstudio.com/free-ppc-budget-template/): Downloadable budget planner to map out ad spend, CPC, conversion rates, and expected CPL.
+
+## Research
+- [SEO Basics on India's Most-Visited Business Websites (2026 Study)](https://techgeekstudio.com/research/website-seo-basics-india-2026/): on-page checks on the homepages of the top 1000 commercial .in domains in the Tranco list; 760 audited, 34.9% passed all five basics (title, meta description, one H1, viewport, canonical). Method, limits and aggregate data (CC BY 4.0) on the page.
+
+## Guides
+
+- [Guides Directory](https://techgeekstudio.com/guides/): Comprehensive playbooks on SEO, paid search, conversion optimization, and AI marketing.
+- [How Much Does SEO Cost in India? (2026 Guide)](https://techgeekstudio.com/guides/how-much-does-seo-cost-in-india/): Transparent pricing guide covering freelancer, agency, and enterprise SEO costs in India.
+- [SEO vs PPC: Which Is Right for Your Business?](https://techgeekstudio.com/guides/seo-vs-ppc/): Strategic comparison evaluating organic rankings vs. paid search ads for speed, cost, and long-term ROI.
+- [Google Ads vs Meta Ads Budget Allocation](https://techgeekstudio.com/guides/google-ads-vs-meta-ads/): How to split marketing budgets between Google Search intent and Meta social discovery ads.
+- [Local SEO Complete Guide for Small Businesses](https://techgeekstudio.com/guides/local-seo-guide/): Step-by-step framework to optimize Google Business Profiles and rank higher on Google Maps.
+- [Google Ads for Beginners](https://techgeekstudio.com/guides/google-ads-for-beginners/): Guide to launching profitable ad campaigns, choosing match types, setting budgets, and avoiding ad spend waste.
+- [Step-by-Step Keyword Research Guide](https://techgeekstudio.com/guides/how-to-do-keyword-research/): Practical process for uncovering high-intent transactional keywords and organizing search clusters.
+- [Building a High-Converting Landing Page](https://techgeekstudio.com/guides/high-converting-landing-page/): Structural breakdown of landing page copywriting, CTA placement, and design patterns that boost conversions.
+- [How to Improve Website Conversion Rates](https://techgeekstudio.com/guides/improve-website-conversion-rate/): Practical CRO techniques to turn existing web traffic into qualified leads and sales.
+- [How to Lower Cost Per Click (CPC)](https://techgeekstudio.com/guides/reduce-cost-per-click/): Tactics for improving Google Ads Quality Scores and reducing CPCs without losing impression volume.
+- [Retargeting Ads Setup & Strategy](https://techgeekstudio.com/guides/retargeting-ads-guide/): Re-engaging lost web visitors across Google, Meta, and LinkedIn without ad fatigue.
+- [Content Marketing Strategy Framework](https://techgeekstudio.com/guides/content-marketing-strategy/): Turn blogging into an acquisition engine that attracts, educates, and converts target accounts.
+- [Technical SEO Basics for Beginners](https://techgeekstudio.com/guides/technical-seo-basics/): Non-technical overview of crawling, indexing, XML sitemaps, canonicals, and Core Web Vitals.
+- [Email Marketing & List Building Guide](https://techgeekstudio.com/guides/email-marketing-guide/): List segmentation strategies, opt-in mechanics, and automated nurture flows that drive sales.
+- [AI Agents for Business Explained](https://techgeekstudio.com/guides/ai-agents-for-business/): Plain-English introduction to business AI agents, operational use cases, and ROI expectations.
+- [AI Automation for Small Businesses](https://techgeekstudio.com/guides/ai-automation-for-small-business/): Low-code and AI workflow wins for small businesses looking to streamline repetitive admin work.
+- [How AI Is Changing Digital Marketing](https://techgeekstudio.com/guides/ai-in-digital-marketing/): Adapting search, content, and paid ad strategies for AI search engines, ChatGPT, and AI Overviews.
+
+## Industries
+
+- [Industry Solutions Directory](https://techgeekstudio.com/industries/): Digital marketing and technology solutions tailored to specific business verticals.
+- [Digital Marketing for E-Commerce & D2C](https://techgeekstudio.com/industries/ecommerce/): Shopify development, performance SEO, Google/Meta Ads, and WhatsApp/Email retention flows.
+- [Digital Marketing for Real Estate](https://techgeekstudio.com/industries/real-estate/): Local SEO, paid lead generation, CRM tracking, and automated lead scoring for property developers.
+- [Digital Marketing for SaaS & Tech Startups](https://techgeekstudio.com/industries/saas/): Product-led SEO, demand generation campaigns, trial acquisition strategies, and CAC reduction.
+- [Digital Marketing for Education & EdTech](https://techgeekstudio.com/industries/education/): Student lead generation, search ads, landing page CRO, and automated WhatsApp enrollment sequences.
+- [Digital Marketing for Healthcare & Clinics](https://techgeekstudio.com/industries/healthcare/): Local search optimization, Google Maps ranking, reputation management, and automated patient booking.
+- [Digital Marketing for Manufacturing & B2B](https://techgeekstudio.com/industries/manufacturing/): Technical SEO, LinkedIn ABM ads, lead generation, and website builds tailored for procurement buyers.
+- [Digital Marketing for Hospitality & Travel](https://techgeekstudio.com/industries/hospitality/): Direct booking strategies, travel SEO, Meta ad campaigns, and automated follow-ups for hotels and resorts.
+- [Digital Marketing for Local Businesses](https://techgeekstudio.com/industries/local-businesses/): Google Business Profile, reviews, local search ads and tracked calls for clinics, salons, restaurants and home services.
+- [Digital Marketing for Automotive & Detailing](https://techgeekstudio.com/industries/automotive/): Local SEO, Google Ads, and landing pages designed for auto detailing studios, dealerships, and service hubs.
+
+## Markets served from India (remote)
+- [Digital marketing for UK businesses](https://techgeekstudio.com/uk/): what a Delhi-based team means in practice for a UK company — hour overlap (IST is 4.5h ahead in BST, 5.5h in winter), UK GDPR transfer safeguards, account ownership, invoicing. No UK office.
+- [Digital marketing for UAE businesses](https://techgeekstudio.com/uae/): Dubai and Abu Dhabi from India — IST is only 1.5h ahead of GST, honest position on Arabic content (native writer, never machine translation), PDPL and DIFC/ADGM data rules, VAT reverse charge. No Dubai office.
+- [Digital marketing for Australian businesses](https://techgeekstudio.com/australia/): hour overlap (AEST is 4.5h ahead of IST, AWST 2.5h), Privacy Act APP 8, Shopify focus, account ownership. No Australian office.
+- [How to outsource digital marketing to India](https://techgeekstudio.com/guides/outsource-digital-marketing-to-india/): buyer's guide — what travels well offshore, vetting questions, red flags, account ownership, data protection, contract terms, first 90 days.
+
+## Locations served
+
+The office is in Delhi; these pages cover clients in other Indian cities, served remotely.
+
+- [Digital marketing in Delhi](https://techgeekstudio.com/locations/delhi/)
+- [Digital marketing in Mumbai](https://techgeekstudio.com/locations/mumbai/)
+- [Digital marketing in Bangalore](https://techgeekstudio.com/locations/bangalore/)
+- [Digital marketing in Hyderabad](https://techgeekstudio.com/locations/hyderabad/)
+- [Digital marketing in Pune](https://techgeekstudio.com/locations/pune/)
+- [Digital marketing in Chennai](https://techgeekstudio.com/locations/chennai/)
+- [Digital marketing in Noida](https://techgeekstudio.com/locations/noida/)
+- [Digital marketing in Gurugram](https://techgeekstudio.com/locations/gurugram/)
+- [Digital marketing in Kolkata](https://techgeekstudio.com/locations/kolkata/)
+- [Digital marketing in Ahmedabad](https://techgeekstudio.com/locations/ahmedabad/)
+
+## Key pages
+
+- [Pricing](https://techgeekstudio.com/pricing/)
+- [Portfolio](https://techgeekstudio.com/portfolio/)
+- [About](https://techgeekstudio.com/about/)
+- [Contact](https://techgeekstudio.com/contact/)
+- [Blog](https://techgeekstudio.com/blog/)
+- [Guides](https://techgeekstudio.com/guides/)

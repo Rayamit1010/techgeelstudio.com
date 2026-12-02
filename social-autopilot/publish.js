@@ -16,8 +16,8 @@ const GRAPH = "https://graph.facebook.com/v21.0";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /* ------------------------------------------------------------ Graph helper -
-   Retries transient Meta failures (which mean the request did not complete, so
-   re-issuing is safe — no double-post) with a short backoff. */
+   Read requests can retry transient failures. Publishing requests never retry
+   automatically: a lost confirmation can still represent a successful post. */
 
 // Meta reports throttling as an ERROR CODE IN THE BODY, not as a 5xx, so a
 // status-only check sails straight past it and loses the day's post over a
@@ -32,7 +32,7 @@ const TRANSIENT_CODES = new Set([1, 2, 4, 17, 32, 613]);
 async function graph(pathname, params, method = "GET", attempt = 1) {
   const url = new URL(GRAPH + pathname);
   const body = new URLSearchParams(params);
-  const opts = { method };
+  const opts = { method, signal: AbortSignal.timeout(120000), redirect: "error" };
   if (method === "GET") url.search = body.toString();
   else opts.body = body;
 
@@ -41,8 +41,8 @@ async function graph(pathname, params, method = "GET", attempt = 1) {
     res = await fetch(url, opts);
     json = await res.json().catch(() => ({}));
   } catch (netErr) {
-    // Socket/DNS failure — the request never landed, so retrying is safe.
-    if (attempt < 3) {
+    // A network failure cannot establish whether a write reached the provider.
+    if (method === "GET" && attempt < 3) {
       await sleep(attempt * 4000);
       return graph(pathname, params, method, attempt + 1);
     }
@@ -52,7 +52,7 @@ async function graph(pathname, params, method = "GET", attempt = 1) {
   if (!res.ok || json.error) {
     const e = json.error || {};
     const retryable = res.status >= 500 || TRANSIENT_CODES.has(e.code);
-    if (retryable && attempt < 3) {
+    if (method === "GET" && retryable && attempt < 3) {
       await sleep(attempt * 4000);
       return graph(pathname, params, method, attempt + 1);
     }
@@ -191,13 +191,13 @@ const THREADS = "https://graph.threads.net/v1.0";
 async function threadsCall(pathname, params, method = "GET", attempt = 1) {
   const url = new URL(THREADS + pathname);
   const body = new URLSearchParams(params);
-  const opts = { method };
+  const opts = { method, signal: AbortSignal.timeout(120000), redirect: "error" };
   if (method === "GET") url.search = body.toString();
   else opts.body = body;
   const res = await fetch(url, opts);
   const json = await res.json().catch(() => ({}));
   if (!res.ok || json.error) {
-    if (res.status >= 500 && attempt < 3) {
+    if (method === "GET" && res.status >= 500 && attempt < 3) {
       await sleep(attempt * 4000);
       return threadsCall(pathname, params, method, attempt + 1);
     }
@@ -231,7 +231,10 @@ async function postThreads(imageUrl, text) {
 // token with w_organization_social + the numeric org id. Env-gated.
 // Flow: initialize image upload → PUT the bytes → create the post.
 const LI_BASE = "https://api.linkedin.com/rest";
-const LI_VERSION = process.env.LINKEDIN_VERSION || "202405";
+// Keep this overrideable because LinkedIn sunsets marketing versions; the
+// January 2026 release is current for this deployment and remains supported
+// longer than the older 2025 defaults.
+const LI_VERSION = process.env.LINKEDIN_VERSION || "202601";
 
 // LinkedIn "commentary" is Little-Text-Format: escape reserved chars that would
 // 422 the request or trigger accidental formatting. Leave # and @ for tags.
@@ -243,6 +246,7 @@ async function postLinkedIn(localPath, text) {
   const token = process.env.LINKEDIN_TOKEN;
   const orgId = process.env.LINKEDIN_ORG_ID;
   if (!token || !orgId) return null; // not configured → skip
+  if (!/^\d{3,30}$/.test(String(orgId))) throw new Error("LinkedIn organization ID must be numeric.");
   const author = `urn:li:organization:${orgId}`;
   const base = { Authorization: `Bearer ${token}`, "LinkedIn-Version": LI_VERSION, "X-Restli-Protocol-Version": "2.0.0" };
 
@@ -411,7 +415,10 @@ async function postInstagramReel({ igUserId, pageToken }, videoUrl, caption, cov
 }
 
 module.exports = {
+  postFacebookReel: (targets, videoUrl, caption, onVideoId) => require("./facebook-reels").postFacebookReel(targets, videoUrl, caption, { graph, onVideoId }),
   resolveTargets, uploadImage, postFacebook, postInstagram,
   postInstagramCarousel, postFacebookAlbum, postInstagramReel,
   postThreads, postLinkedIn,
 };
+
+

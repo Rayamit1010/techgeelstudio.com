@@ -1,21 +1,19 @@
 {
-  "technical-seo": [
+  "conversion-tracking": [
     {
-      "title": "Technical SEO Audit Checklist for Growing Websites",
-      "href": "/blog/technical-seo-audit-checklist-for-growing-websites-Fv7V/",
-      "category": "Technical SEO",
-      "summary": "When a site starts pulling in real traffic, the buzz about rankings turns into a panic about crawl errors, slow load times, and lost conversions.…"
-    }
-  ],
-  "lead-generation": [
-    {
-      "title": "AI Chatbot vs Live Chat: Which Captures More Leads?",
-      "href": "/blog/ai-chatbot-vs-live-chat-which-captures-more-leads-DJIi/",
-      "category": "Lead generation",
-      "summary": "In the Indian digital landscape, every marketer asks the same question: ai chatbot vs live chat—which tool will actually turn a visitor into a…"
+      "title": "How to Measure Revenue per Marketing Channel (Not Just Traffic)",
+      "href": "/blog/how-to-measure-revenue-per-marketing-channel-not-just-traffic-aRG5/",
+      "category": "Measurement",
+      "summary": "When you hear marketing ROI by channel, the first thing most marketers think of is “clicks, impressions, leads.” Sure, those numbers matter, but…"
     }
   ],
   "marketing-automation": [
+    {
+      "title": "Marketing Automation vs CRM: What Each Does and When You Need Both",
+      "href": "/blog/marketing-automation-vs-crm-what-each-does-and-when-you-need-both-WLGa/",
+      "category": "Marketing automation",
+      "summary": "If you’ve been scrolling through endless blog posts trying to decide whether a marketing automation platform or a CRM is the right investment for y..."
+    },
     {
       "title": "Best CRM Automation for Small Businesses in India",
       "href": "/blog/best-crm-automation-for-small-businesses-in-india-PKDB/",
@@ -33,6 +31,92 @@
       "href": "/blog/ai-marketing-automation-for-real-estate-india-guide/",
       "category": "Marketing automation",
       "summary": "A practical guide to AI marketing automation for Indian real-estate teams covering lead routing, follow-up, nurture, CRM handoff, and where…"
+    }
+  ],
+  "technical-seo": [
+    {
+      "title": "Website Speed and Conversions: How Much Does a Second Cost?",
+      "href": "/blog/website-speed-and-conversions-how-much-does-a-second-cost-u6WH/",
+      "category": "Technical SEO",
+      "summary": "When you stare at a loading bar that crawls slower than a Mumbai local train at rush hour, you already know the problem: website speed conversion…"
+    },
+    {
+      "title": "Technical SEO Audit Checklist for Growing Websites",
+      "href": "/blog/technical-seo-audit-checklist-for-growing-websites-Fv7V/",
+      "category": "Technical SEO",
+      "summary": "When a site starts pulling in real traffic, the buzz about rankings turns into a panic about crawl errors, slow load times, and lost conversions.…"
+    }
+  ],
+  "lead-generation": [
+    {
+      "title": "How B2B Companies Build a Predictable Lead Pipeline",
+      "href": "/blog/how-b2b-companies-build-a-predictable-lead-pipeline-q0aa/",
+      "category": "Lead generation",
+      "summary": "Published: 2026 If you’re reading this, you already know b2b lead generation is the lifeblood of any B2B organization. You’ve tried a few tactics,…"
+    },
+    {
+      "title": "Lead Generation for Local Businesses: Channels Ranked by Cost",
+      "href": "/blog/lead-generation-for-local-businesses-channels-ranked-by-cost-8WM3/",
+      "category": "Lead generation",
+      "summary": "If you run a coffee shop in Pune, a boutique in Delhi, or a plumbing service in Hyderabad, you already know that “lead generation for local…"
+    },
+    {
+      "title": "How Real Estate Developers in India Generate Qualified Leads Online",
+      "href": "/blog/how-real-estate-developers-in-india-generate-qualified-leads-online-dmfO/",
+      "category": "Lead generation",
+      "summary": "Real estate lead generation India is a phrase you’ll see on almost every digital‑marketing forum these days. If you’re a developer, you already kno..."
+    },
+    {
+      "title": "AI Chatbot vs Live Chat: Which Captures More Leads?",
+      "href": "/blog/ai-chatbot-vs-live-chat-which-captures-more-leads-DJIi/",
+      "category": "Lead generation",
+      "summary": "In the Indian digital landscape, every marketer asks the same question: ai chatbot vs live chat—which tool will actually turn a visitor into a…"
+    }
+  ],
+  "google-shopping": [
+    {
+      "title": "Google Ads for Ecommerce: Shopping, Performance Max and Search",
+      "href": "/blog/google-ads-for-ecommerce-shopping-performance-max-and-search-hQ7G/",
+      "category": "Shopping & Performance Max",
+      "summary": "If you run an online store in India, you already know that Google Ads for ecommerce can be the difference between a cart‑abandonment nightmare and…"
+    }
+  ],
+  "seo": [
+    {
+      "title": "SEO for SaaS Startups: From First Page to Pipeline",
+      "href": "/blog/seo-for-saas-startups-from-first-page-to-pipeline-4Q6Q/",
+      "category": "SEO",
+      "summary": "Getting seo for saas right can be the difference between a product that trickles leads and one that fills the sales pipeline every month. In our…"
+    },
+    {
+      "title": "White-Label SEO from India: How Agencies Abroad Outsource Safely",
+      "href": "/blog/white-label-seo-from-india-how-agencies-abroad-outsource-safely-zN3p/",
+      "category": "SEO",
+      "summary": "In today’s hyper‑connected market, agencies in the US, UK, Australia and the UAE are turning to white label SEO India to keep their billable hours..."
+    },
+    {
+      "title": "How to Choose an SEO Agency: 12 Questions to Ask Before You Sign",
+      "href": "/blog/how-to-choose-an-seo-agency-12-questions-to-ask-before-you-sign-UuD9/",
+      "category": "SEO",
+      "summary": "If you’re reading this, you’re probably at the stage where “how to choose an SEO agency” is the question on everyone’s mind. You’ve compared a…"
+    },
+    {
+      "title": "SEO Agency vs Freelancer: Which Is Right for Your Business?",
+      "href": "/blog/seo-agency-vs-freelancer-which-is-right-for-your-business-7Irw/",
+      "category": "SEO",
+      "summary": "When you sit down to boost your site’s visibility, the first fork in the road is often seo agency vs freelancer. Both promise higher rankings,…"
+    },
+    {
+      "title": "Seo Services Delhi Ncr — Complete Guide 2026",
+      "href": "/blog/seo-services-delhi-ncr-complete-guide-2026-ZsHH/",
+      "category": "SEO",
+      "summary": "If you're looking to dominate the online landscape in India, particularly in the Delhi NCR region, you'll need top-notch SEO services Delhi NCR to…"
+    },
+    {
+      "title": "SEO Agency for D2C Brands in India: What Actually Drives Organic Revenue",
+      "href": "/blog/seo-agency-for-d2c-brands-india-guide/",
+      "category": "SEO",
+      "summary": "How Indian D2C brands should evaluate an SEO agency, prioritize category pages, and turn organic search into repeatable revenue."
     }
   ],
   "google-ads": [
@@ -95,44 +179,6 @@
       "href": "/blog/social-media-management-packages-in-india-whats-included-3BJA/",
       "category": "Social media",
       "summary": "If you’ve typed social media management packages india into Google, you’re probably at the point where you’re ready to hand over the daily grind…"
-    }
-  ],
-  "seo": [
-    {
-      "title": "White-Label SEO from India: How Agencies Abroad Outsource Safely",
-      "href": "/blog/white-label-seo-from-india-how-agencies-abroad-outsource-safely-zN3p/",
-      "category": "SEO",
-      "summary": "In today’s hyper‑connected market, agencies in the US, UK, Australia and the UAE are turning to white label SEO India to keep their billable hours..."
-    },
-    {
-      "title": "How to Choose an SEO Agency: 12 Questions to Ask Before You Sign",
-      "href": "/blog/how-to-choose-an-seo-agency-12-questions-to-ask-before-you-sign-UuD9/",
-      "category": "SEO",
-      "summary": "If you’re reading this, you’re probably at the stage where “how to choose an SEO agency” is the question on everyone’s mind. You’ve compared a…"
-    },
-    {
-      "title": "SEO Agency vs Freelancer: Which Is Right for Your Business?",
-      "href": "/blog/seo-agency-vs-freelancer-which-is-right-for-your-business-7Irw/",
-      "category": "SEO",
-      "summary": "When you sit down to boost your site’s visibility, the first fork in the road is often seo agency vs freelancer. Both promise higher rankings,…"
-    },
-    {
-      "title": "Seo Services Delhi Ncr — Complete Guide 2026",
-      "href": "/blog/seo-services-delhi-ncr-complete-guide-2026-ZsHH/",
-      "category": "SEO",
-      "summary": "If you're looking to dominate the online landscape in India, particularly in the Delhi NCR region, you'll need top-notch SEO services Delhi NCR to…"
-    },
-    {
-      "title": "SEO Agency for D2C Brands in India: What Actually Drives Organic Revenue",
-      "href": "/blog/seo-agency-for-d2c-brands-india-guide/",
-      "category": "SEO",
-      "summary": "How Indian D2C brands should evaluate an SEO agency, prioritize category pages, and turn organic search into repeatable revenue."
-    },
-    {
-      "title": "Best SEO Agency in Laxmi Nagar: How Local Businesses Should Choose in 2026",
-      "href": "/blog/best-seo-agency-in-laxmi-nagar-complete-guide-2026-0TQN/",
-      "category": "SEO",
-      "summary": "A practical guide for East Delhi businesses choosing the best SEO agency in Laxmi Nagar, including budget, red flags, and what results to expect."
     }
   ],
   "local-seo": [
