@@ -4,6 +4,7 @@ import { getAttribution } from "@/lib/attribution";
 import { usePathname } from "next/navigation";
 import { chatbot, leads, type ChatResponse } from "@/lib/api";
 import { trackChatbotLead } from "@/lib/analytics";
+import { chatTextParts } from "@/lib/chat-text";
 import { LEAD_BUDGETS, LEAD_SERVICES } from "@/lib/cta";
 import { LEAD_TIMELINES, conversationSummary, guessLeadService, isQualifiedLead } from "@/lib/chat-qualify";
 
@@ -227,18 +228,6 @@ function buildHistory(msgs: Message[]): { role: "user" | "assistant"; content: s
 
 function isLeadTrigger(t: string): boolean {
   return /(quote|pricing|get started|book|call|start|interested|help me|hire|audit|proposal|work with|sign up|contact)/i.test(t);
-}
-
-function fmtContent(s: string): string {
-  try {
-    return s
-      .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
-      .replace(/\*(.*?)\*/g, "<em>$1</em>")
-      .replace(/`([^`]+)`/g, "<code>$1</code>")
-      .replace(/(\+91[\s\-]?[0-9]{10}|[0-9]{10})/g, '<a href="tel:$1" style="color:#2563EB">$1</a>')
-      .replace(/([a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,})/g, '<a href="mailto:$1" style="color:#2563EB">$1</a>')
-      .replace(/\n/g, "<br/>");
-  } catch { return s; }
 }
 
 // ─── Component ────────────────────────────────────────────────────────────────
@@ -669,12 +658,18 @@ export default function ChatWidget() {
                 <div className="msg-body">
                   <div
                     className={`msg-bubble${msg.isError ? " msg-bubble--err" : ""}${msg.content === "..." ? " msg-bubble--typing" : ""}`}
-                    dangerouslySetInnerHTML={{
-                      __html: msg.content === "..."
-                        ? "<span class='tdots'><span/><span/><span/></span>"
-                        : fmtContent(msg.content)
-                    }}
-                  />
+                  >
+                    {msg.content === "..." ? <span className="tdots" aria-label="Typing"><span /><span /><span /></span> : chatTextParts(msg.content).map((part, index) => {
+                      switch (part.kind) {
+                        case "strong": return <strong key={index}>{part.text}</strong>;
+                        case "emphasis": return <em key={index}>{part.text}</em>;
+                        case "code": return <code key={index}>{part.text}</code>;
+                        case "link": return <a key={index} href={part.href} style={{ color: "#2563EB" }}>{part.text}</a>;
+                        case "break": return <br key={index} />;
+                        default: return part.text;
+                      }
+                    })}
+                  </div>
                   <span className="msg-time">{formatTime(msg.time instanceof Date ? msg.time : new Date(msg.time))}</span>
                   {msg.isError && msg.retryText && (
                     <button className="retry-btn" onClick={() => handleSend(msg.retryText)}>↺ Retry</button>
