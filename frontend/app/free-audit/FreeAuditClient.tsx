@@ -1,17 +1,18 @@
 "use client";
 import { useState } from "react";
+import { hasAuditLeadReceipt } from "@/lib/audit-lead-receipt";
 import { getAttribution } from "@/lib/attribution";
 import Link from "next/link";
 import { trackAuditRequest } from "@/lib/analytics";
 import TurnstileWidget from "@/components/common/TurnstileWidget";
 
 const auditChecks = [
-  { icon: "🔍", title: "SEO Health Score", desc: "Technical SEO, meta tags, schema markup, crawlability" },
-  { icon: "⚡", title: "Page Speed Analysis", desc: "Core Web Vitals, LCP, CLS, FID across desktop & mobile" },
+  { icon: "🔍", title: "SEO Health Score", desc: "Technical SEO, page titles, structured data, and crawlability" },
+  { icon: "⚡", title: "Page Speed Analysis", desc: "Core Web Vitals: loading, responsiveness (INP), and layout stability" },
   { icon: "📱", title: "Mobile Responsiveness", desc: "Mobile UX, touch targets, viewport optimization" },
-  { icon: "🔗", title: "Backlink Profile", desc: "Domain authority, toxic links, competitor gap analysis" },
+  { icon: "🔗", title: "Backlink Profile", desc: "Review of available backlink and competitor signals, where relevant" },
   { icon: "📊", title: "Conversion Audit", desc: "CTA placement, form UX, trust signals, friction points" },
-  { icon: "🤖", title: "AI Opportunity Map", desc: "Where automation and AI can cut costs or grow revenue" },
+  { icon: "🤖", title: "AI Opportunity Map", desc: "Where automation may reduce manual work" },
 ];
 
 const testimonials = [
@@ -45,7 +46,7 @@ export default function FreeAuditClient() {
           turnstile_token: turnstileToken,
         }),
       });
-      if (!res.ok) throw new Error("Submission failed");
+      if (!res.ok || !hasAuditLeadReceipt(await res.json())) throw new Error("Submission not confirmed");
       setStatus("success");
       trackAuditRequest("free_audit_page");
     } catch {
@@ -55,16 +56,16 @@ export default function FreeAuditClient() {
   };
 
   return (
-    <main>
+    <div>
       {/* Hero */}
       <section className="fa-hero">
         <div className="container">
           <div className="fa-hero__inner">
             <div className="fa-hero__content">
               <span className="section-label">Free — No Credit Card Required</span>
-              <h1>Get Your <span className="gradient-text-mint">Free SEO & Website Audit</span> in 24 Hours</h1>
+              <h1>Request a <span className="gradient-text-mint">Free Website SEO Audit</span></h1>
               <p className="fa-hero__sub">
-                Our AI-powered analysis scans your entire website for SEO gaps, speed issues, conversion leaks, and untapped growth opportunities. You get a detailed PDF report — completely free.
+                Tell us which website you want reviewed. We&apos;ll use your details to follow up about the audit and agree what to check. Need a quick result first? <Link href="/free-website-audit/" style={{ textDecoration: "underline" }}>Run the instant website audit tool</Link>.
               </p>
               <div className="fa-checks">
                 {auditChecks.map((c) => (
@@ -84,7 +85,7 @@ export default function FreeAuditClient() {
                 <div className="fa-success">
                   <div className="fa-success__icon">✅</div>
                   <h3>Audit Request Received!</h3>
-                  <p>We&apos;ll have your detailed audit report ready within <strong>24 hours</strong>. Check your inbox — and don&apos;t forget to check spam.</p>
+                  <p>Your request has been saved. We&apos;ll use the email address you entered to follow up about the review.</p>
                   <Link href="/" className="btn btn-primary" style={{ marginTop: "1.5rem" }}>Back to Home</Link>
                 </div>
               ) : (
@@ -92,31 +93,31 @@ export default function FreeAuditClient() {
                   <div className="fa-form-header">
                     <span className="fa-badge">🎯 Free Audit</span>
                     <h2>Tell Us About Your Website</h2>
-                    <p>Takes 60 seconds. Report delivered in 24 hours.</p>
+                    <p>Send your details to request a review. This form does not generate an instant report.</p>
                   </div>
                   <form onSubmit={handleSubmit} className="fa-form">
                     <div className="fa-form__row">
                       <div className="fa-form__group">
-                        <label>Your Name <span>*</span></label>
-                        <input type="text" placeholder="Rahul Mehra" value={form.name} onChange={e => setForm(f => ({...f, name: e.target.value}))} required />
+                        <label htmlFor="audit-name">Your Name <span>*</span></label>
+                        <input id="audit-name" name="name" autoComplete="name" type="text" placeholder="Rahul Mehra" value={form.name} onChange={e => setForm(f => ({...f, name: e.target.value}))} required />
                       </div>
                       <div className="fa-form__group">
-                        <label>Email Address <span>*</span></label>
-                        <input type="email" placeholder="rahul@company.com" value={form.email} onChange={e => setForm(f => ({...f, email: e.target.value}))} required />
+                        <label htmlFor="audit-email">Email Address <span>*</span></label>
+                        <input id="audit-email" name="email" autoComplete="email" type="email" placeholder="rahul@company.com" value={form.email} onChange={e => setForm(f => ({...f, email: e.target.value}))} required />
                       </div>
                     </div>
                     <div className="fa-form__group">
-                      <label>Website URL <span>*</span></label>
-                      <input type="url" placeholder="https://yourwebsite.com" value={form.website} onChange={e => setForm(f => ({...f, website: e.target.value}))} required />
+                      <label htmlFor="audit-website">Website URL <span>*</span></label>
+                      <input id="audit-website" name="website" autoComplete="url" type="url" placeholder="https://yourwebsite.com" value={form.website} onChange={e => setForm(f => ({...f, website: e.target.value}))} required />
                     </div>
                     <div className="fa-form__row">
                       <div className="fa-form__group">
-                        <label>Phone (optional)</label>
-                        <input type="tel" placeholder="+91 98765 43210" value={form.phone} onChange={e => setForm(f => ({...f, phone: e.target.value}))} />
+                        <label htmlFor="audit-phone">Phone (optional)</label>
+                        <input id="audit-phone" name="phone" autoComplete="tel" type="tel" placeholder="+91 98765 43210" value={form.phone} onChange={e => setForm(f => ({...f, phone: e.target.value}))} />
                       </div>
                       <div className="fa-form__group">
-                        <label>Business Type</label>
-                        <select value={form.business} onChange={e => setForm(f => ({...f, business: e.target.value}))}>
+                        <label htmlFor="audit-business">Business Type</label>
+                        <select id="audit-business" name="business" value={form.business} onChange={e => setForm(f => ({...f, business: e.target.value}))}>
                           <option value="">Select type</option>
                           <option>E-Commerce / D2C</option>
                           <option>SaaS / Tech</option>
@@ -129,11 +130,11 @@ export default function FreeAuditClient() {
                       </div>
                     </div>
                     <TurnstileWidget onToken={setTurnstileToken} />
-                    {error && <p className="fa-error">{error}</p>}
+                    {error && <p className="fa-error" role="alert">{error}</p>}
                     <button type="submit" className="btn btn-primary fa-submit" disabled={status === "loading"}>
-                      {status === "loading" ? "Sending..." : "🚀 Get My Free Audit →"}
+                      {status === "loading" ? "Sending..." : "Request My Free Audit →"}
                     </button>
-                    <p className="fa-privacy">🔒 Your data is never sold or shared. Unsubscribe anytime.</p>
+                    <p className="fa-privacy">We use your details to follow up on this request. <Link href="/privacy-policy/">Read our privacy policy.</Link></p>
                   </form>
                 </>
               )}
@@ -235,6 +236,6 @@ export default function FreeAuditClient() {
         .fa-testimonial__author strong { display: block; font-size: 0.9rem; color: var(--color-text-primary); }
         .fa-testimonial__author span { font-size: 0.78rem; color: var(--color-text-secondary); }
       `}</style>
-    </main>
+    </div>
   );
 }

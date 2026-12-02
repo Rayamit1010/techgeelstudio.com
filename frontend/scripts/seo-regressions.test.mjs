@@ -69,3 +69,50 @@ test("hero uses scoped unlayered styling with explicit responsive and focus rule
   assert.match(css, /\.hero a:focus-visible/);
   assert.doesNotMatch(source, /opacity-0|dangerouslySetInnerHTML|gsap|Math\.random/);
 });
+
+test("the Delhi pricing article links to published pricing in Markdown and HTML", () => {
+  const slug = "local-seo-pricing-what-a-delhi-business-should-budget-gA3Z";
+  const data = '[Local plan](https://techgeekstudio.com/local-growth-plan) <a href="/local-growth-plan/">Budget options</a>';
+  const corrected = '[Local plan](https://techgeekstudio.com/pricing/) <a href="https://techgeekstudio.com/pricing/">Budget options</a>';
+  assert.equal(correctedArticleContent(slug, data), corrected);
+  assert.equal(correctedArticleContent(slug, corrected), corrected);
+  assert.equal(correctedArticleContent("unrelated-article", data), data);
+  const similar = "https://another.example/local-growth-plan/ /local-growth-plan/addon /local-growth-plan.xml";
+  assert.equal(correctedArticleContent(slug, similar), similar);
+});
+
+test("the audit journeys cross-link without promising the same deliverable", () => {
+  const source = (p) => readFileSync(new URL("../app/" + p, import.meta.url), "utf8");
+  const requestMeta = source("free-audit/page.tsx");
+  const request = source("free-audit/FreeAuditClient.tsx");
+  const instant = source("free-website-audit/page.tsx");
+  const instantClient = source("free-website-audit/AuditClient.tsx");
+  assert.match(requestMeta, /Request a Free Website SEO Audit/);
+  assert.match(request, /href="\/free-website-audit\/"/);
+  assert.doesNotMatch(requestMeta + request, /24 hours|detailed PDF report/i);
+  assert.match(instant, /Free Instant Website SEO Audit Tool/);
+  assert.match(instant, /href="\/free-audit\/"/);
+  assert.match(instantClient, /Request follow-up/);
+  assert.doesNotMatch(instantClient, /we.ll email (this report|you a copy)/i);
+  for (const html of [request, instantClient]) {
+    assert.match(html, /hasAuditLeadReceipt\(await res.json\(\)\)/);
+    assert.match(html, /TurnstileWidget/);
+  }
+});
+
+test("only a positive numeric backend lead receipt confirms an audit request", async () => {
+  const { hasAuditLeadReceipt } = await import("../lib/audit-lead-receipt.ts");
+  for (const good of [{ lead_id: 120 }, { lead_id: "120" }]) assert.equal(hasAuditLeadReceipt(good), true);
+  for (const bad of [null, {}, "ok", { lead_id: "0" }, { lead_id: true }, { lead_id: 3.1 }, { lead_id: "120oops" }, { lead_id: Number.MAX_SAFE_INTEGER + 1 }]) {
+    assert.equal(hasAuditLeadReceipt(bad), false);
+  }
+});
+
+test("the portfolio describes illustrative case studies without removing either tab", () => {
+  const source = readFileSync(new URL("../app/portfolio/PortfolioClient.tsx", import.meta.url), "utf8");
+  assert.match(source, /Website Showcase/);
+  assert.match(source, /examples are not client results/);
+  assert.match(source, /setTab\("cases"\)/);
+  assert.match(source, /setTab\("websites"\)/);
+  assert.match(source, /Illustrative example — not a client result/);
+});

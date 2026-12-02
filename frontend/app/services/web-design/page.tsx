@@ -4,8 +4,8 @@ import FAQSection from "@/components/sections/FAQSection";
 import HostingerPartnerSection from "@/components/common/HostingerPartner";
 
 export const metadata: Metadata = {
-  title: "Website Design Services India | Conversion-Focused Web Design", // template adds brand
-  description: "Website design services for businesses: conversion-focused, mobile-first websites and landing pages that turn visitors into enquiries. Landing pages from ₹15,000.",
+  title: "Website Design & Redesign Services India", // template adds brand
+  description: "Mobile-first website design and redesign for businesses. Plan your page migration, speed and accessibility checks, and launch. Landing pages from ₹15,000.",
   alternates: { canonical: "https://techgeekstudio.com/services/web-design" },
   openGraph: {
     title: "Website Design Services India | TechGeekStudio",
@@ -53,7 +53,7 @@ export default function WebDesignServicePage() {
         badge="Website Design"
         title="Websites That Convert."
         titleHighlight="Not Just Impress."
-        subtitle="Every pixel has a purpose. We design and build high-performance websites that look stunning and systematically turn visitors into customers."
+        subtitle="We design new websites and redesign existing ones. Start with the pages and enquiries that matter, then agree what to keep, improve, and measure after launch."
         heroStats={[
           { value: "Conversion", label: "Focused Layouts" },
           { value: "Speed", label: "Core Web Vitals Work" },
@@ -61,10 +61,10 @@ export default function WebDesignServicePage() {
         ]}
         services={[
           { title: "Website Design", desc: "Custom, mobile-first website designs focused on clarity, trust and conversion. Need custom features or a new platform? See our website development service." },
-          { title: "Landing Page Design", desc: "High-converting landing pages for PPC campaigns, product launches, and lead generation. A/B tested from day one." },
+          { title: "Landing Page Design", desc: "Landing pages for PPC campaigns, product launches, and lead generation. We agree what to test and whether the page will have enough traffic for a useful test." },
           { title: "E-Commerce Development", desc: "Shopify, WooCommerce, and custom e-commerce builds optimized for product discovery and checkout conversion." },
           { title: "UI/UX Design", desc: "User research, wireframing, prototyping, and design systems that make complex products simple and delightful to use." },
-          { title: "Core Web Vitals Optimization", desc: "Page speed optimization, LCP/CLS/FID improvements, image optimization, and caching strategies for fast, stable pages." },
+          { title: "Core Web Vitals Optimization", desc: "Improve loading (LCP), responsiveness (INP), and visual stability (CLS) through work on images, scripts, and caching." },
           { title: "Conversion Rate Optimization", desc: "Heatmaps, session recordings, A/B testing, and UX improvements to squeeze more conversions from existing traffic." },
           { title: "Website Maintenance", desc: "Monthly maintenance packages covering security updates, backups, content updates, and performance monitoring." },
           { title: "Website SEO Integration", desc: "Technical SEO is baked into every build — schema markup, sitemap, robots.txt, canonical tags, and more." },
@@ -129,10 +129,10 @@ export default function WebDesignServicePage() {
             ],
           },
           {
-            heading: "Redesigns and Migrations Without Losing Rankings",
+            heading: "Website Redesigns and SEO Migration",
             body: [
-              "Redesigning an existing website carries a hidden risk most teams discover too late: a careless migration can wipe out years of accumulated SEO authority overnight. We treat redesigns and replatforming as an SEO-critical exercise — mapping every existing URL, preserving or redirecting it correctly, and carrying over the on-page signals that earn your current rankings. The result is a site that looks and performs better without the traffic collapse that so often follows a rebuild.",
-              "Before launch we benchmark your current performance, and after go-live we monitor rankings and crawl health closely, catching and resolving any issues before they cost you visibility or revenue.",
+              "Before redesigning a website, we map the existing URLs and current enquiry paths. We plan which pages to retain or redirect and which content, internal links, and canonical settings to keep. The goal is to limit avoidable disruption during the rebuild; rankings are not guaranteed.",
+              "The launch checklist covers redirects, mobile layouts, accessibility, and test enquiries. After launch, we monitor crawl issues, search visibility, and qualified enquiries against your starting point.",
             ],
           },
           {
