@@ -242,3 +242,16 @@ body:has(#main-content > div > :is(#hero,.pf-hero,.contact-hero)) .navbar__mobil
 @media (max-width: 540px) {
   #main-content > div:has(> #hero) .sg-card-top::after { width: 24px; flex-basis: 24px; }
 }
+#main-content > div:has(> .pf-hero) .pf-tab {
+  min-height: 44px;
+  border-radius: 8px;
+}
+#main-content > div:has(> .pf-hero) .pf-tab--active {
+  background: #20523e;
+  border-color: #20523e;
+  color: #fff;
+}
+#main-content > div > .contact-hero a[href^="tel:"] {
+  color: #20523e !important;
+  border-color: #92ad9e !important;
+}
