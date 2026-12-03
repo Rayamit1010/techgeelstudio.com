@@ -83,148 +83,23 @@ function StatCounter({ value, label, color }: { value: string; label: string; co
   );
 }
 
-// ─── Hero Graphic — GSAP-powered ─────────────────────────────────────────────
-const PARTICLES = [
-  { style: { top: "22%", left: "12%" } as React.CSSProperties, delay: 0 },
-  { style: { top: "15%", right: "18%" } as React.CSSProperties, delay: 0.7 },
-  { style: { top: "65%", right: "12%" } as React.CSSProperties, delay: 1.2 },
-  { style: { bottom: "20%", left: "18%" } as React.CSSProperties, delay: 0.4 },
-  { style: { top: "45%", left: "8%" } as React.CSSProperties, delay: 1.8 },
-];
-
-function HeroGraphic({ color }: { color: string }) {
-  const graphicRef = useRef<HTMLDivElement>(null);
-
-  useGSAPWithRef(
-    () => {
-      const container = graphicRef.current!;
-
-      // Entrance slide-in
-      gsap.from(container, { opacity: 0, x: 50, duration: 0.8, delay: 0.3, ease: "power3.out" });
-
-      // Center circle pulse (GSAP for dynamic color in box-shadow)
-      const center = container.querySelector<HTMLElement>(".sdt-ring-center");
-      if (center) {
-        gsap.fromTo(
-          center,
-          { scale: 1, boxShadow: `0 0 20px ${color}20` },
-          { scale: 1.06, boxShadow: `0 0 40px ${color}40`, duration: 1.25, repeat: -1, yoyo: true, ease: "sine.inOut" }
-        );
-      }
-
-      // Metric card floats
-      (
-        [
-          [".sdt-metric-card--tl", -6, 3.2, 0.0],
-          [".sdt-metric-card--br",  6, 3.8, 0.0],
-          [".sdt-metric-card--bl", -4, 4.5, 0.0],
-        ] as [string, number, number, number][]
-      ).forEach(([cls, y, dur]) => {
-        const el = container.querySelector<HTMLElement>(cls);
-        if (el) gsap.to(el, { y, duration: dur, repeat: -1, yoyo: true, ease: "sine.inOut" });
-      });
-
-      // Floating particles
-      container.querySelectorAll<HTMLElement>(".sdt-particle").forEach((el, i) => {
-        gsap.fromTo(
-          el,
-          { y: 0, opacity: 0.15 },
-          {
-            y: -16, opacity: 0.8,
-            duration: 2.5 + i * 0.4,
-            repeat: -1, yoyo: true,
-            ease: "sine.inOut",
-            delay: PARTICLES[i]?.delay ?? 0,
-          }
-        );
-      });
-    },
-    graphicRef,
-    [color]
-  );
-
+// Service-specific scope card. No animated placeholder or fabricated results.
+function HeroGraphic({ badge, services }: { badge: string; services: { title: string; desc: string }[] }) {
   return (
-    <div ref={graphicRef} className="sdt-graphic">
-      {/* Dot grid */}
-      <div className="sdt-graphic__grid" />
-
-      {/* Glow backdrop */}
-      <div
-        className="sdt-graphic__glow"
-        style={{ background: `radial-gradient(ellipse at center, ${color}18 0%, transparent 65%)` }}
-      />
-
-      {/* Outer rotating ring — CSS animation */}
-      <div className="sdt-ring sdt-ring--outer" style={{ borderColor: `${color}30` }}>
-        <span className="sdt-orbit-dot sdt-orbit-dot--n" style={{ background: color }} />
-        <span className="sdt-orbit-dot sdt-orbit-dot--e" style={{ background: color }} />
-        <span className="sdt-orbit-dot sdt-orbit-dot--s" style={{ background: color }} />
-        <span className="sdt-orbit-dot sdt-orbit-dot--w" style={{ background: color }} />
-      </div>
-
-      {/* Middle ring — counter-rotate (CSS) */}
-      <div className="sdt-ring sdt-ring--mid" style={{ borderColor: `${color}15` }} />
-
-      {/* Center pulsing circle — GSAP handles scale+glow */}
-      <div
-        className="sdt-ring-center"
-        style={{ borderColor: `${color}60`, background: `rgba(255,255,255,0.9)` }}
-      >
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.8">
-          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-        </svg>
-      </div>
-
-      {/* Floating metric card — top left */}
-      <div className="sdt-metric-card sdt-metric-card--tl">
-        <div className="sdt-metric-icon" style={{ color }}>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
-          </svg>
-        </div>
-        <span className="sdt-metric-val" style={{ color }}>Audit</span>
-        <span className="sdt-metric-lbl">Growth Leaks</span>
-      </div>
-
-      {/* Floating metric card — bottom right */}
-      <div className="sdt-metric-card sdt-metric-card--br">
-        <div className="sdt-metric-icon" style={{ color }}>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-            <polyline points="22 4 12 14.01 9 11.01" />
-          </svg>
-        </div>
-        <span className="sdt-metric-val" style={{ color }}>Weekly</span>
-        <span className="sdt-metric-lbl">Signal Review</span>
-      </div>
-
-      {/* Floating metric card — bottom left */}
-      <div className="sdt-metric-card sdt-metric-card--bl">
-        <div className="sdt-metric-icon" style={{ color }}>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-            <circle cx="9" cy="7" r="4" />
-            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-          </svg>
-        </div>
-        <span className="sdt-metric-val" style={{ color }}>90 Day</span>
-        <span className="sdt-metric-lbl">Roadmap</span>
-      </div>
-
-      {/* Floating particles */}
-      {PARTICLES.map((p, i) => (
-        <span
-          key={i}
-          className="sdt-particle"
-          style={{ ...p.style, background: color }}
-        />
-      ))}
-
-      {/* Corner decorators */}
-      <span className="sdt-corner sdt-corner--tl" style={{ borderColor: `${color}40` }} />
-      <span className="sdt-corner sdt-corner--br" style={{ borderColor: `${color}40` }} />
-    </div>
+    <aside className="service-scope" aria-label={`${badge} scope preview`}>
+      <p className="service-scope__eyebrow">BUILT AROUND YOUR BUSINESS</p>
+      <h2 className="service-scope__title">A clearer plan.<br />A practical next step.</h2>
+      <p className="service-scope__intro">Explore what your {badge.toLowerCase()} project can include.</p>
+      <ol className="service-scope__list">
+        {services.slice(0, 3).map((service, index) => (
+          <li key={service.title}>
+            <span className="service-scope__number" aria-hidden="true">0{index + 1}</span>
+            <span><strong>{service.title}</strong><span>{service.desc}</span></span>
+          </li>
+        ))}
+      </ol>
+      <Link href="#service-included" className="service-scope__link">Explore the full scope <span aria-hidden="true">↗</span></Link>
+    </aside>
   );
 }
 
@@ -285,9 +160,11 @@ function ServiceSchemas({ title, titleHighlight, subtitle, slug }: Pick<ServiceD
 
 // ─── Main Template ────────────────────────────────────────────────────────────
 export default function ServiceDetailTemplate({
-  color, badge, title, titleHighlight, subtitle, heroStats, services, process, faq,
+  badge, title, titleHighlight, subtitle, heroStats, services, process, faq,
   slug, proofItems = [], featuredReads = [], hideSchemas = false, longForm = [],
 }: ServiceDetailProps) {
+  // Retain the per-service API while using the current shared brand accent.
+  const color = "#20523e";
   const heroRef          = useRef<HTMLElement>(null);
   const currentPath      = usePathname();
   const serviceKey       = slug && SERVICE_CTAS[slug] ? slug : serviceSlugFromPath(currentPath) ?? "";
@@ -442,6 +319,11 @@ export default function ServiceDetailTemplate({
           <div className="sdt-hero-grid">
             {/* Left — text content */}
             <div className="sdt-hero-content">
+              <nav aria-label="Breadcrumb" className="service-breadcrumb">
+                <Link href="/">Home</Link><span aria-hidden="true">/</span>
+                <Link href="/services/">Services</Link><span aria-hidden="true">/</span>
+                <span aria-current="page">{badge}</span>
+              </nav>
               {/* The H1 names the service ("SEO Services"). It used to be the
                   slogan, so no service page's main heading contained the
                   keyword it should rank for. Same look: the keyword keeps the
@@ -472,15 +354,25 @@ export default function ServiceDetailTemplate({
               </div>
             </div>
 
-            {/* Right — animated graphic */}
-            <HeroGraphic color={color} />
+            {/* Service-specific scope preview */}
+            <HeroGraphic badge={badge} services={services} />
           </div>
         </div>
       </section>
 
+      <nav className="service-page-nav" aria-label="On this service page">
+        <div className="container">
+          <a href="#service-included">What&apos;s included</a>
+          <a href="#service-process">How we work</a>
+          {pricing && <a href="#service-pricing">Scope & pricing</a>}
+          {faq.length > 0 && <a href="#service-questions">Common questions</a>}
+        </div>
+      </nav>
+
       {/* ── SERVICES GRID ─────────────────────────────────────────────────── */}
       <section
         ref={servicesSectionRef}
+        id="service-included"
         className="section-padding sdt-services-section"
         style={{ background: "var(--color-bg)" }}
       >
@@ -510,6 +402,7 @@ export default function ServiceDetailTemplate({
       {/* ── PROCESS ───────────────────────────────────────────────────────── */}
       <section
         ref={processSectionRef}
+        id="service-process"
         className="section-padding sdt-process-section"
         style={{ background: "var(--color-bg-dark)" }}
       >
@@ -631,7 +524,7 @@ export default function ServiceDetailTemplate({
 
       {/* ── PRICING ─────────────────────────────────────────────────────── */}
       {pricing && cta && (
-        <section className="sdt-pricing section-padding" aria-labelledby="sdt-pricing-title">
+        <section id="service-pricing" className="sdt-pricing section-padding" aria-labelledby="sdt-pricing-title">
           <div className="container">
             <div className="sdt-pricing-card">
               <div className="sdt-pricing-main">
@@ -665,6 +558,7 @@ export default function ServiceDetailTemplate({
       {/* ── FAQ ───────────────────────────────────────────────────────────── */}
       <section
         ref={faqSectionRef}
+        id="service-questions"
         className="section-padding"
         style={{ background: "var(--color-bg)" }}
       >

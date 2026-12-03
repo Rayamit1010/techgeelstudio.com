@@ -33,7 +33,7 @@
  * Do NOT reference them at module scope in a component — that runs at import
  * time, before the load, and will read undefined.
  */
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 
 type GsapApi = typeof import("gsap")["gsap"];
 type ScrollTriggerApi = typeof import("gsap/ScrollTrigger")["ScrollTrigger"];
@@ -73,65 +73,47 @@ type GSAPContext = ReturnType<GsapApi["context"]>;
 type GSAPCleanup = (() => void) | void;
 type GSAPCallback = () => GSAPCleanup;
 
-export function useGSAP(
-  callback: GSAPCallback,
-  deps: React.DependencyList = []
-) {
-  const ctxRef = useRef<GSAPContext | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    loadGsap()
-      .then(() => {
-        // The effect may have been torn down while the chunk was in flight.
-        if (cancelled) return;
-        ctxRef.current = gsap.context(() => callback());
-      })
-      .catch(() => {
-        /* Chunk failed to load: leave the page exactly as rendered. */
-      });
-
-    return () => {
-      cancelled = true;
-      ctxRef.current?.revert();
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, deps);
+/** Rebuild motion when the OS preference changes, with async-load cancellation. */
+function watchMotion(setup: () => GSAPContext) {
+  const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let alive = true;
+  let generation = 0;
+  let context: GSAPContext | null = null;
+  const rebuild = () => {
+    const run = ++generation;
+    context?.revert();
+    context = null;
+    if (preference.matches) return;
+    void loadGsap().then(() => {
+      if (alive && generation === run && !preference.matches) context = setup();
+    }).catch(() => { /* Content remains usable if motion fails to load. */ });
+  };
+  rebuild();
+  preference.addEventListener("change", rebuild);
+  return () => {
+    alive = false;
+    generation += 1;
+    preference.removeEventListener("change", rebuild);
+    context?.revert();
+  };
 }
 
-/**
- * useGSAPWithRef — same as useGSAP but scoped to a specific container.
- * Selectors inside the callback are scoped to `containerRef`.
- */
+export function useGSAP(callback: GSAPCallback, deps: React.DependencyList = []) {
+  useEffect(() => watchMotion(() => gsap.context(() => callback())),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    deps);
+}
+
+/** Scope selectors to the owning container and respect reduced-motion changes. */
 export function useGSAPWithRef<T extends HTMLElement>(
   callback: (ctx: GSAPContext) => GSAPCleanup,
   containerRef: React.RefObject<T | null>,
   deps: React.DependencyList = []
 ) {
-  const ctxRef = useRef<GSAPContext | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    loadGsap()
-      .then(() => {
-        // Re-check the ref here, not before the await: the container can mount
-        // (or unmount) while the chunk is loading.
-        if (cancelled || !containerRef.current) return;
-        ctxRef.current = gsap.context(
-          (ctx: GSAPContext) => callback(ctx),
-          containerRef.current,
-        );
-      })
-      .catch(() => {
-        /* see above */
-      });
-
-    return () => {
-      cancelled = true;
-      ctxRef.current?.revert();
-    };
+  useEffect(() => watchMotion(() => gsap.context(
+    (ctx: GSAPContext) => { if (containerRef.current) return callback(ctx); },
+    containerRef.current ?? undefined,
+  )),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, deps);
+    deps);
 }

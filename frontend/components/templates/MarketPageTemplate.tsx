@@ -79,7 +79,7 @@ export default function MarketPageTemplate({ market: m }: { market: MarketData }
         { name: m.country, url },
       ]} />
 
-      <main className="mk">
+      <div className="mk">
         <section className="mk-hero">
           <div className="container">
             <span className="section-label">{m.country}</span>
@@ -184,7 +184,7 @@ export default function MarketPageTemplate({ market: m }: { market: MarketData }
         </section>
 
         <CtaBanner />
-      </main>
+      </div>
 
       <style>{`
         .mk-hero { padding: clamp(90px, 11vw, 124px) 0 clamp(32px, 5vw, 48px); background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-dark) 100%); border-bottom: 1px solid var(--color-border); }
@@ -225,3 +225,4 @@ export default function MarketPageTemplate({ market: m }: { market: MarketData }
     </>
   );
 }
+
