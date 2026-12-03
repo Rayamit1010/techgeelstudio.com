@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
 import "./studio-polish.css";
+import "./public-experience.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import QuickLinksSection from "@/components/sections/QuickLinksSection";
@@ -13,7 +14,6 @@ import StickyCtaBar from "@/components/common/StickyCtaBar";
 import ProgressBar from "@/components/common/ProgressBar";
 import MobileBottomNav from "@/components/common/MobileBottomNav";
 import { AuthProvider } from "@/contexts/AuthContext";
-import WhatsAppButton from "@/components/common/WhatsAppButton";
 import ScrollTracker from "@/components/common/ScrollTracker";
 import PageViewBeacon from "@/components/common/PageViewBeacon";
 import ConversionTracking from "@/components/common/ConversionTracking";
@@ -228,7 +228,6 @@ export default function RootLayout({
             <ChatWidget />
             <ExitIntentPopup />
             <MobileBottomNav />
-            <WhatsAppButton />
             <ScrollTracker />
             <PageViewBeacon />
             <ConversionTracking />
@@ -265,3 +264,4 @@ export default function RootLayout({
     </html>
   );
 }
+

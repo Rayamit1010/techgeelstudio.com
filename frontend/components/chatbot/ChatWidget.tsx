@@ -304,7 +304,7 @@ export default function ChatWidget() {
 
   // ── Proactive triggers ──
   useEffect(() => {
-    if (isOpen || proactiveFired) return;
+    if (isOpen || proactiveFired || /^\/(contact|free-[^/]+|checkout)(\/|$)/.test(pathname)) return;
     const map: Record<string, string> = {
       "/pricing": "Thinking about our pricing? 💡 Plans start at ₹25,000/month with no setup fees. I can help you find the right fit!",
       "/services": "Exploring our services? 🎯 I can tell you exactly which ones match your business goals.",
@@ -316,7 +316,7 @@ export default function ChatWidget() {
     const t = setTimeout(() => {
       dispatch({ type: "PROACTIVE" });
       dispatch({ type: "ADD", msg: mkMsg("bot", map[key], { quickReplies: ["Tell Me More", "Get a Quote", "View Services"] }) });
-      if (!isOpen) { dispatch({ type: "OPEN", v: true }); dispatch({ type: "UNREAD", v: 1 }); }
+      if (!isOpen) dispatch({ type: "UNREAD", v: 1 });
     }, 7000);
     return () => clearTimeout(t);
   }, [pathname, isOpen, proactiveFired]);
@@ -923,3 +923,4 @@ export default function ChatWidget() {
     </>
   );
 }
+

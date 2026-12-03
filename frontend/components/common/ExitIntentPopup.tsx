@@ -15,11 +15,10 @@ const COOLDOWN_DAYS = 7;
  * visitor, covering the page before anyone had read a word - and on mobile a
  * full-screen interstitial is what Google's intrusive-interstitial guidance
  * penalises. Now: desktop only, on genuine exit intent (pointer leaves toward
- * the tab bar) after MIN_DWELL_MS, or after reading SCROLL_TRIGGER of the page.
+ * the tab bar) after MIN_DWELL_MS, after the visitor has had time to read. Scrolling never opens it.
  * Mobile never auto-opens; buttons can still open it via "open-audit-popup".
  */
-const MIN_DWELL_MS = 15000;
-const SCROLL_TRIGGER = 0.6;
+const MIN_DWELL_MS = 45000;
 /** Pages that already are a form: never interrupt them. */
 const NO_AUTO_OPEN = ["/contact", "/free-audit", "/free-website-audit", "/free-seo-checklist", "/free-ppc-budget-template", "/free-google-ads-audit", "/free-local-seo-audit", "/checkout", "/portal"];
 
@@ -72,7 +71,7 @@ export default function ExitIntentPopup() {
       }
     };
     const path = window.location.pathname;
-    const canAutoOpen = window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    const canAutoOpen = !isDashboard && window.matchMedia("(hover: hover) and (pointer: fine)").matches
       && !NO_AUTO_OPEN.some((p) => path === p || path.startsWith(p + "/"))
       && !recentlyDismissed();
 
@@ -85,23 +84,18 @@ export default function ExitIntentPopup() {
       setShow(true);
     };
     const onLeave = (e: MouseEvent) => {
+      if (document.activeElement?.matches("input,textarea,select,[contenteditable=true]")) return;
       if (e.clientY <= 0 && !e.relatedTarget && Date.now() - landedAt >= MIN_DWELL_MS) open();
-    };
-    const onScroll = () => {
-      const total = document.documentElement.scrollHeight - window.innerHeight;
-      if (total > 0 && window.scrollY / total >= SCROLL_TRIGGER) open();
     };
     if (canAutoOpen) {
       document.addEventListener("mouseout", onLeave);
-      window.addEventListener("scroll", onScroll, { passive: true });
     }
 
     return () => {
       document.removeEventListener("mouseout", onLeave);
-      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("open-audit-popup", handleOpenEvent);
     };
-  }, []);
+  }, [pathname, isDashboard]);
 
   const dismiss = () => {
     try {
@@ -581,3 +575,4 @@ export default function ExitIntentPopup() {
     </>
   );
 }
+

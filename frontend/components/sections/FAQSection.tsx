@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { faqData, type FAQ } from "@/lib/faq-data";
 
 interface FAQSectionProps {
@@ -10,6 +10,7 @@ interface FAQSectionProps {
 }
 
 export default function FAQSection({ pageSlug, title, subtitle, faqs: faqsProp }: FAQSectionProps) {
+  const instanceId = useId();
   const faqs = faqsProp || faqData[pageSlug] || [];
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
@@ -67,6 +68,7 @@ export default function FAQSection({ pageSlug, title, subtitle, faqs: faqsProp }
                     className="faq-question"
                     onClick={() => toggle(idx)}
                     aria-expanded={isOpen}
+                    aria-controls={`${instanceId}-answer-${idx}`}
                   >
                     <span>{faq.question}</span>
                     <span className="faq-icon" aria-hidden="true">
@@ -75,7 +77,7 @@ export default function FAQSection({ pageSlug, title, subtitle, faqs: faqsProp }
                   </button>
                   {/* Always rendered (collapsed via CSS) so the answer text is in the DOM,
                       indexable, and matches the FAQPage schema. */}
-                  <div className={`faq-answer ${isOpen ? "faq-answer--open" : ""}`} aria-hidden={!isOpen}>
+                  <div id={`${instanceId}-answer-${idx}`} className={`faq-answer ${isOpen ? "faq-answer--open" : ""}`} aria-hidden={!isOpen}>
                     <p>{faq.answer}</p>
                   </div>
                 </div>
@@ -94,6 +96,7 @@ export default function FAQSection({ pageSlug, title, subtitle, faqs: faqsProp }
                     className="faq-question"
                     onClick={() => toggle(idx)}
                     aria-expanded={isOpen}
+                    aria-controls={`${instanceId}-answer-${idx}`}
                   >
                     <span>{faq.question}</span>
                     <span className="faq-icon" aria-hidden="true">
@@ -102,7 +105,7 @@ export default function FAQSection({ pageSlug, title, subtitle, faqs: faqsProp }
                   </button>
                   {/* Always rendered (collapsed via CSS) so the answer text is in the DOM,
                       indexable, and matches the FAQPage schema. */}
-                  <div className={`faq-answer ${isOpen ? "faq-answer--open" : ""}`} aria-hidden={!isOpen}>
+                  <div id={`${instanceId}-answer-${idx}`} className={`faq-answer ${isOpen ? "faq-answer--open" : ""}`} aria-hidden={!isOpen}>
                     <p>{faq.answer}</p>
                   </div>
                 </div>

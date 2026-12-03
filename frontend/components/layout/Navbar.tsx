@@ -2,7 +2,7 @@
 import Link from "next/link";
 import BrandLogo from "./BrandLogo";
 import { usePathname } from "next/navigation";
-import { startTransition, useCallback, useEffect, useRef, useState } from "react";
+import { startTransition, useEffect, useRef, useState } from "react";
 import { useNavbarScroll } from "@/hooks/useScrollAnimation";
 
 const digitalServices = [
@@ -31,6 +31,12 @@ const digitalServices = [
   { href: "/services/white-label",         label: "White Label for Agencies", icon: "🤝", desc: "Delivered under your brand" },
 ];
 
+digitalServices.push(
+  { href: "/services/conversion-tracking", label: "Conversion Tracking", icon: "◎", desc: "GA4, events & lead attribution" },
+  { href: "/services/google-shopping", label: "Google Shopping", icon: "◇", desc: "Product feeds & shopping campaigns" },
+  { href: "/services/website-maintenance", label: "Website Maintenance", icon: "↻", desc: "Updates, backups & site care" },
+);
+
 const aiServices = [
   { href: "/services/ai-agents",     label: "AI Agents",      icon: "🤖", desc: "Autonomous AI workers" },
   { href: "/services/ai-automation", label: "AI Automation",  icon: "⚡", desc: "Automate your workflows" },
@@ -57,16 +63,18 @@ export default function Navbar() {
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const servicesButtonRef = useRef<HTMLButtonElement>(null);
+  const currentRoute = pathname.replace(/\/$/, "") || "/";
   const hamburgerRef = useRef<HTMLButtonElement>(null);
-  const megaCloseTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-
-  const openMega  = useCallback(() => {
-    clearTimeout(megaCloseTimer.current);
-    setServicesOpen(true);
-  }, []);
-  const closeMega = useCallback(() => {
-    megaCloseTimer.current = setTimeout(() => setServicesOpen(false), 180);
-  }, []);
+  useEffect(() => {
+    if (!servicesOpen) return;
+    const closeOnOutside = (event: PointerEvent) => {
+      const dropdown = servicesButtonRef.current?.closest("li");
+      if (event.target instanceof Node && !dropdown?.contains(event.target)) setServicesOpen(false);
+    };
+    document.addEventListener("pointerdown", closeOnOutside);
+    return () => document.removeEventListener("pointerdown", closeOnOutside);
+  }, [servicesOpen]);
 
   useEffect(() => {
     startTransition(() => {
@@ -152,13 +160,24 @@ export default function Navbar() {
             {navLinks.map((link) =>
               link.hasDropdown ? (
                 <li key={link.href} className="navbar__item navbar__item--dropdown"
-                  onMouseEnter={openMega}
-                  onMouseLeave={closeMega}
+                  onBlur={(event) => {
+                    if (!event.currentTarget.contains(event.relatedTarget)) setServicesOpen(false);
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key === "Escape") {
+                      event.preventDefault();
+                      setServicesOpen(false);
+                      servicesButtonRef.current?.focus();
+                    }
+                  }}
                 >
                   <button
                     className={`navbar__link navbar__link--btn ${pathname.startsWith("/services") ? "navbar__link--active" : ""}`}
+                    ref={servicesButtonRef}
+                    type="button"
+                    onClick={() => setServicesOpen((open) => !open)}
                     aria-expanded={servicesOpen}
-                    aria-haspopup="true"
+                    aria-controls="desktop-services"
                   >
                     {link.label}
                     <svg className={`nav-chevron ${servicesOpen ? "nav-chevron--up" : ""}`} width="11" height="11" viewBox="0 0 12 12" fill="currentColor">
@@ -167,7 +186,7 @@ export default function Navbar() {
                   </button>
 
                   {servicesOpen && (
-                    <div className="navbar__mega" role="menu" onMouseEnter={openMega} onMouseLeave={closeMega}>
+                    <div id="desktop-services" className="navbar__mega">
                       {/* Digital Marketing */}
                       <div className="navbar__mega-col">
                         <div className="navbar__mega-heading">
@@ -176,7 +195,7 @@ export default function Navbar() {
                         </div>
                         <div className="navbar__mega-grid">
                           {digitalServices.map((s) => (
-                            <Link key={s.href} href={s.href} className="mega-item" role="menuitem">
+                            <Link key={s.href} href={s.href} className="mega-item">
                               <span className="mega-icon">{s.icon}</span>
                               <div>
                                 <div className="mega-label">{s.label}</div>
@@ -197,7 +216,7 @@ export default function Navbar() {
                         </div>
                         <div className="navbar__mega-grid">
                           {aiServices.map((s) => (
-                            <Link key={s.href} href={s.href} className="mega-item mega-item--ai" role="menuitem">
+                            <Link key={s.href} href={s.href} className="mega-item mega-item--ai">
                               <span className="mega-icon">{s.icon}</span>
                               <div>
                                 <div className="mega-label">{s.label}</div>
@@ -216,6 +235,7 @@ export default function Navbar() {
                   {(link as {isContact?: boolean}).isContact ? (
                     <Link
                       href={link.href}
+                      aria-current={currentRoute === link.href ? "page" : undefined}
                       className="btn btn-primary"
                       style={{ fontSize: "0.82rem", padding: "0.45rem 1rem" }}
                     >
@@ -224,7 +244,8 @@ export default function Navbar() {
                   ) : (
                     <Link
                       href={link.href}
-                      className={`navbar__link ${pathname === link.href ? "navbar__link--active" : ""}`}
+                      aria-current={currentRoute === link.href ? "page" : undefined}
+                      className={`navbar__link ${currentRoute === link.href ? "navbar__link--active" : ""}`}
                     >
                       {link.label}
                     </Link>
@@ -298,6 +319,9 @@ export default function Navbar() {
         aria-label="Navigation menu"
       >
         <div className="mobile-menu__inner">
+          <button type="button" className="mobile-menu__close" onClick={() => { setMenuOpen(false); hamburgerRef.current?.focus(); }}>
+            Close menu <span aria-hidden="true">×</span>
+          </button>
           <ul className="mobile-menu__links" role="list">
             {navLinks.map((link, i) => (
               <li key={link.href} className="mm-item" style={{ transitionDelay: `${i * 0.06}s` }}>
@@ -336,7 +360,7 @@ export default function Navbar() {
                     )}
                   </>
                 ) : (
-                  <Link href={link.href} className={`mm-link ${pathname === link.href ? "mm-link--active" : ""}`} onClick={() => setMenuOpen(false)}>
+                  <Link href={link.href} aria-current={currentRoute === link.href ? "page" : undefined} className={`mm-link ${currentRoute === link.href ? "mm-link--active" : ""}`} onClick={() => setMenuOpen(false)}>
                     {link.label}
                   </Link>
                 )}
@@ -453,3 +477,4 @@ export default function Navbar() {
     </>
   );
 }
+
