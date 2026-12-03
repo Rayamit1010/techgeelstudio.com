@@ -9,7 +9,8 @@ const { localDate, collectContext } = require("./editorial");
 const { VERSION: CREATIVE_VERSION } = require("./studio-design");
 const { hasUnconfirmedMetaDelivery } = require("./insights");
 const { platformCaptions, qualityIssues, captionIssues } = require("./content-quality");
-const { IDS, configuredPlatforms, pendingPlatforms, publishPending, postX, postYouTube, PublishError, SkipPlatform } = require("./platform-adapters");
+const { IDS, configuredPlatforms, pendingPlatforms, publishPending, postX, postYouTube, PublishError } = require("./platform-adapters");
+const { describeMetaError, formatMetaDiagnostic } = require("./meta-targets");
 function runtime() {
   return {
     history: require("./history"), ...require("./topics"), ...require("./render"),
@@ -109,12 +110,24 @@ async function runLocked({ env, now, deps }) {
       if (deps.history.save(hist) !== true) throw new Error("Cannot persist posting outcomes; stopped before another platform request.");
     };
     await persist();
-    let targets = null, hosting = null, setupError = null;
-    if (pending.some(p => p === "facebook" || p === "instagram" || p === "threads")) {
-      let stage = "meta_account_lookup";
+    let targets = null, hosting = null, metaError = null, hostingError = null;
+    if (pending.includes("facebook") || pending.includes("instagram")) {
       try {
-        if (pending.includes("facebook") || pending.includes("instagram")) targets = await deps.resolveTargets(env.FB_TOKEN, env.FB_PAGE_NAME || "techgeekstudio");
-        stage = "media_hosting";
+        targets = await deps.resolveTargets(env.FB_TOKEN, env.FB_PAGE_NAME || "techgeekstudio", {
+          pageId: env.FB_PAGE_ID, includeInstagram: pending.includes("instagram"),
+        });
+      } catch (e) {
+        metaError = formatMetaDiagnostic(describeMetaError(e));
+        log("Facebook/Instagram preflight:", metaError);
+      }
+    }
+    const instagramError = targets && !targets.igUserId && pending.includes("instagram")
+      ? (targets.instagramIssue ? formatMetaDiagnostic(targets.instagramIssue) : "No Instagram account linked to the resolved Facebook Page")
+      : null;
+    if (instagramError) log("Instagram preflight:", instagramError);
+    if (pending.includes("threads") ||
+        (targets && (pending.includes("facebook") || (pending.includes("instagram") && !instagramError)))) {
+      try {
         const hostedSlides = [];
         if (slides) for (let i = 0; i < slides.length; i++) hostedSlides.push(await deps.uploadImage(slides[i], `daily-${date}-s${i + 1}.jpg`));
         const hostedImage = await deps.uploadImage(image, `daily-${date}.jpg`);
@@ -125,16 +138,13 @@ async function runLocked({ env, now, deps }) {
         }
         hosting = { image: hostedImage, slides: hostedSlides, reel: hostedReel, cover: hostedCover };
       } catch {
-        setupError = stage === "meta_account_lookup"
-          ? "Meta account lookup failed before publishing"
-          : "Media hosting failed before publishing";
-        // Log only known stages, not provider errors, URLs or credentials.
-        log("Social preflight failed:", stage);
+        hostingError = "Media hosting failed before publishing";
+        log("Social preflight failed: media_hosting");
       }
     }
-    const requireHosted = () => { if (!hosting) throw new PublishError(setupError || "Media hosting unavailable"); };
-    const metaCall = async fn => {
-      requireHosted();
+    const metaCall = async (fn, accountError = null) => {
+      if (accountError) throw new PublishError(accountError);
+      if (!hosting) throw new PublishError(hostingError || "Media hosting unavailable");
       try { return await fn(); } catch { throw new PublishError("Platform request failed; reconcile platform before retry", true); }
     };
     const adapters = {
@@ -145,15 +155,12 @@ async function runLocked({ env, now, deps }) {
         })
         : hosting.slides.length
         ? deps.postFacebookAlbum(targets, hosting.slides, topic.captions.facebook, topic.captions.facebookComment)
-        : deps.postFacebook(targets, hosting.image, topic.captions.facebook, topic.captions.facebookComment)),
-      instagram: () => {
-        if (targets && !targets.igUserId) throw new SkipPlatform("No Instagram account linked to the resolved Facebook page");
-        return metaCall(() => {
-        return hosting.reel ? deps.postInstagramReel(targets, hosting.reel, topic.captions.instagram, hosting.cover)
-          : hosting.slides.length ? deps.postInstagramCarousel(targets, hosting.slides, topic.captions.instagram)
-            : deps.postInstagram(targets, hosting.image, topic.captions.instagram);
-        });
-      },
+        : deps.postFacebook(targets, hosting.image, topic.captions.facebook, topic.captions.facebookComment), metaError),
+      instagram: () => metaCall(() => hosting.reel
+        ? deps.postInstagramReel(targets, hosting.reel, topic.captions.instagram, hosting.cover)
+        : hosting.slides.length
+        ? deps.postInstagramCarousel(targets, hosting.slides, topic.captions.instagram)
+        : deps.postInstagram(targets, hosting.image, topic.captions.instagram), metaError || instagramError),
       threads: () => metaCall(() => deps.postThreads(hosting.image, topic.captions.threads)),
       linkedin: async () => { try { return await deps.postLinkedIn(image, topic.captions.linkedin); } catch { throw new PublishError("LinkedIn request failed; reconcile before retry", true); } },
       twitter: () => (deps.postX || postX)(topic.captions.twitter, { env }),

@@ -3,7 +3,7 @@ const fs = require("fs");
 const IDS = { facebook: "fbId", instagram: "igId", linkedin: "linkedinId", threads: "threadsId", twitter: "xId", youtube: "youtubeId" };
 function configuredPlatforms(env = process.env) {
   const platforms = [];
-  if (env.FB_TOKEN) { platforms.push("facebook"); if (env.SKIP_INSTAGRAM !== "1") platforms.push("instagram"); }
+  if (env.FB_TOKEN || env.REQUIRE_META === "1") { platforms.push("facebook"); if (env.SKIP_INSTAGRAM !== "1") platforms.push("instagram"); }
   if (env.LINKEDIN_TOKEN && env.LINKEDIN_ORG_ID && env.SKIP_LINKEDIN !== "1") platforms.push("linkedin");
   if (env.THREADS_TOKEN && env.SKIP_THREADS !== "1") platforms.push("threads");
   if (env.X_ENABLED === "1") platforms.push("twitter");

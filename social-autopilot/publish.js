@@ -11,6 +11,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const { resolveTargets } = require("./meta-targets");
 
 const GRAPH = "https://graph.facebook.com/v21.0";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -62,28 +63,6 @@ async function graph(pathname, params, method = "GET", attempt = 1) {
     );
   }
   return json;
-}
-
-/** From any token, find the target Page (+ its page token + linked IG account). */
-async function resolveTargets(token, pageNameMatch = "techgeekstudio") {
-  const me = await graph("/me/accounts", { access_token: token, limit: "100" });
-  const pages = me.data || [];
-  if (!pages.length) throw new Error("Token manages no Pages (needs pages_show_list + admin on the Page).");
-
-  let page = pages.find((p) => (p.name || "").toLowerCase().includes(pageNameMatch.toLowerCase()));
-  if (!page && pages.length === 1) page = pages[0];
-  if (!page) throw new Error(`No page matched "${pageNameMatch}". Pages: ${pages.map((p) => p.name).join(", ")}`);
-
-  const pageToken = page.access_token;
-  if (!pageToken) throw new Error("No Page token returned — add pages_manage_posts permission.");
-
-  let igUserId = null;
-  try {
-    const ig = await graph(`/${page.id}`, { fields: "instagram_business_account", access_token: pageToken });
-    igUserId = ig?.instagram_business_account?.id || null;
-  } catch { /* IG optional */ }
-
-  return { pageId: page.id, pageName: page.name, pageToken, igUserId };
 }
 
 /* --------------------------------------------------------------- SFTP ------ */

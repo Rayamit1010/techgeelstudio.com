@@ -15,13 +15,21 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Render + resolve only, do not publish"
+        description: "Render preview only, do not contact Meta or publish"
         type: boolean
-        default: false
+        default: true
       skip_instagram:
-        description: "Post to Facebook only"
+        description: "Skip Instagram"
         type: boolean
         default: false
+
+      check_meta:
+        description: "Check Meta accounts only (GET requests; overrides all publishing)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
 
 concurrency:
   group: daily-social
@@ -38,14 +46,27 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Install Node deps
+      - name: Check Meta connection (read-only)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.check_meta }}
         working-directory: social-autopilot
-        run: npm ci || npm install
+        env:
+          FB_TOKEN: ${{ secrets.FB_TOKEN }}
+          FB_PAGE_ID: ${{ vars.FB_PAGE_ID }}
+          FB_PAGE_NAME: ${{ vars.FB_PAGE_NAME }}
+          SKIP_INSTAGRAM: ${{ inputs.skip_instagram && '1' || '' }}
+        run: node meta-check.js
+
+      - name: Install Node deps
+        if: ${{ !inputs.check_meta }}
+        working-directory: social-autopilot
+        run: npm ci
 
       - name: Install paramiko (reliable SFTP upload)
-        run: python3 -m pip install --user paramiko
+        if: ${{ !inputs.check_meta && !inputs.dry_run }}
+        run: python3 -m pip install --user paramiko==3.5.1
 
       - name: Publish daily post
+        if: ${{ !inputs.check_meta }}
         working-directory: social-autopilot
         env:
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
@@ -72,6 +93,8 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
           FB_PAGE_NAME: ${{ vars.FB_PAGE_NAME }}
+          FB_PAGE_ID: ${{ vars.FB_PAGE_ID }}
+          REQUIRE_META: "1"
           FACEBOOK_REELS_ENABLED: ${{ vars.SOCIAL_FACEBOOK_REELS_ENABLED || '1' }}
           SFTP_HOST: ${{ secrets.SFTP_HOST }}
           SFTP_PORT: ${{ secrets.SFTP_PORT }}
