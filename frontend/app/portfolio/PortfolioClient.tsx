@@ -202,10 +202,10 @@ export default function PortfolioClient({ initialCases }: PortfolioClientProps) 
           <div>
             <span className="section-label">Portfolio</span>
             <h1 className="pf-hero__title">
-              Results That <span className="gradient-text-mint">Speak for Themselves</span>
+              Website Work <span className="gradient-text-mint">and Case Studies</span>
             </h1>
             <p className="pf-hero__sub">
-              Real clients, real campaigns, real results — and a curated showcase of websites we&apos;ve built and inspired.
+              Browse live websites in the Website Showcase. The Case Studies tab includes clearly labelled illustrative examples; those examples are not client results.
             </p>
 
             {/* Tab switcher */}

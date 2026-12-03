@@ -8,19 +8,19 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://techgeekstudio.com
 const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || SITE_URL;
 
 export const metadata: Metadata = {
-  title: "Portfolio & Results | Client Growth Stories",
-  description: "Browse TechGeekStudio's portfolio: live client websites you can open, plus SEO, PPC, social media and web design project stories.",
+  title: "Website Portfolio & Case Studies",
+  description: "Browse TechGeekStudio’s published website showcase, case studies, and clearly labelled examples that explain our approach.",
   alternates: { canonical: "https://techgeekstudio.com/portfolio" },
   openGraph: {
-    title: "Portfolio & Case Studies | TechGeekStudio Results",
-    description: "Selected website, SEO, PPC, and growth work you can inspect without inflated proof claims.",
+    title: "Website Portfolio & Case Studies | TechGeekStudio",
+    description: "Explore live websites and clearly labelled case examples.",
     url: "https://techgeekstudio.com/portfolio",
     images: [{ url: "https://techgeekstudio.com/og/portfolio.png", width: 1200, height: 630, alt: "TechGeekStudio Case Studies" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Portfolio & Case Studies | TechGeekStudio",
-    description: "Selected website, SEO, PPC, and growth work you can inspect.",
+    description: "Explore live websites and clearly labelled case examples.",
     images: ["https://techgeekstudio.com/og/portfolio.png"],
   },
 };
@@ -77,7 +77,7 @@ export default async function PortfolioPage() {
         { name: "Portfolio", url: "https://techgeekstudio.com/portfolio" },
       ]} />
       <PortfolioClient initialCases={initialCases} />
-      <FAQSection pageSlug="portfolio" title="Portfolio FAQs" subtitle="Common questions about our case studies, results, and how we work with clients." />
+      <FAQSection pageSlug="portfolio" title="Portfolio FAQs" subtitle="Common questions about the website showcase, case examples, and client work." />
     </>
   );
 }

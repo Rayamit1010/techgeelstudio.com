@@ -1,4 +1,5 @@
 "use client";
+import { hasAuditLeadReceipt } from "@/lib/audit-lead-receipt";
 import { useEffect, useState } from "react";
 import studyData from "@/lib/research/website-seo-basics-2026.json";
 import { getAttribution } from "@/lib/attribution";
@@ -107,7 +108,7 @@ export default function AuditClient() {
       // ExitIntentPopup (641f2ef) and the PPC template. It also sent no
       // turnstile_token, so enabling Turnstile — still pending on the
       // activation runbook — would have made every capture here a silent 422.
-      if (!res.ok) throw new Error(`lead capture failed (${res.status})`);
+      if (!res.ok || !hasAuditLeadReceipt(await res.json())) throw new Error("Lead capture not confirmed");
       setCaptureFailed(false);
     } catch {
       // Report still unlocks; we just know the lead did not land.
@@ -122,11 +123,11 @@ export default function AuditClient() {
   const hiddenCount = report ? report.checks.length - FREE_CHECKS : 0;
 
   return (
-    <main className="aud-wrap">
+    <div className="aud-wrap">
       <header className="aud-hero">
         <span className="aud-badge">⚡ Free · Instant · AI-Powered</span>
         <h1>Free <span className="aud-grad">AI Website Audit</span></h1>
-        <p className="aud-sub">Paste any website URL and get an instant SEO health score with a prioritised list of fixes — in seconds.</p>
+        <p className="aud-sub">Enter a public webpage URL to get an automated SEO health score and a list of checks you can act on.</p>
 
         <form onSubmit={runAudit} className="aud-form">
           <input
@@ -189,26 +190,25 @@ export default function AuditClient() {
           {/* Gate */}
           {!unlocked && (openReport || hiddenCount > 0) && (
             <div className="aud-gate">
-              <h3>{openReport ? "Want this report by email?" : "Unlock your full report"}</h3>
+              <h3>{openReport ? "Want to discuss the results?" : "Unlock your full report"}</h3>
               <p>
                 {openReport
-                  ? `Every one of the ${report.checks.length} checks is above — nothing is hidden. Leave your details and we'll email this report so you can forward it to whoever fixes the site.`
-                  : `See all ${report.checks.length} checks and exactly how to fix the ${hiddenCount} hidden items. We'll email you a copy.`}
+                  ? `All ${report.checks.length} checks are shown above. Leave your details if you’d like us to follow up on the findings.`
+                  : `See all ${report.checks.length} checks and exactly how to fix the ${hiddenCount} hidden items. You can also leave your details for follow-up.`}
               </p>
               <form onSubmit={unlock} className="aud-gate-form">
                 <input type="text" placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)} required className="aud-input" aria-label="Your name" />
                 <input type="email" placeholder="you@company.com" value={email} onChange={(e) => setEmail(e.target.value)} required className="aud-input" aria-label="Your email" />
                 <TurnstileWidget onToken={setTurnstileToken} />
-                <button type="submit" className="aud-btn" disabled={submitting}>{submitting ? "Sending…" : openReport ? "Email me this report →" : "Unlock full report →"}</button>
+                <button type="submit" className="aud-btn" disabled={submitting}>{submitting ? "Sending…" : openReport ? "Request follow-up →" : "Unlock full report →"}</button>
               </form>
-              <p className="aud-privacy">🔒 No spam. Unsubscribe anytime.</p>
+              <p className="aud-privacy">We use your details to follow up on this enquiry. <a href="/privacy-policy/">Privacy policy</a></p>
             </div>
           )}
 
           {unlocked && captureFailed && (
             <p className="aud-note" style={{ color: "#FF9800", fontSize: ".85rem", marginTop: ".5rem" }}>
-              Your report is unlocked, but we couldn&apos;t save your details. If you&apos;d like the
-              full write-up emailed over, please <a href="/contact/">send it again</a>.
+              Your report is still available, but we couldn&apos;t save your details. If you&apos;d like to discuss the results, <a href="/contact/">contact us</a>.
             </p>
           )}
 
@@ -216,7 +216,7 @@ export default function AuditClient() {
           {unlocked && (
             <div className="aud-cta">
               <h3>Want us to fix these for you?</h3>
-              <p>Our team can implement every fix above and turn your site into a lead-generating machine.</p>
+              <p>We can review the findings with you and agree which fixes to prioritise.</p>
               <a href="/contact" className="aud-btn">Get a free strategy call →</a>
             </div>
           )}
@@ -260,6 +260,6 @@ export default function AuditClient() {
         .aud-gate-form { display: flex; gap: 0.6rem; max-width: 520px; margin: 0 auto; flex-wrap: wrap; }
         .aud-privacy { font-size: 0.75rem; color: var(--color-text-muted); margin: 0.9rem 0 0; }
       `}</style>
-    </main>
+    </div>
   );
 }

@@ -784,11 +784,11 @@ export const faqData: Record<string, FAQ[]> = {
   portfolio: [
     {
       question: "What types of portfolio case studies does TechGeekStudio showcase?",
-      answer: "Our portfolio includes case studies across all our service areas: SEO campaigns showing keyword ranking improvements and traffic growth, PPC campaigns demonstrating ROAS and cost-per-acquisition results, social media campaigns showing engagement and follower growth, web design projects with before/after comparisons, and content marketing campaigns with measurable organic traffic impact."
+      answer: "The Website Showcase links to live sites. The Case Studies tab also includes clearly labelled scenarios that explain our approach to SEO, paid media, design, and other services. An illustrative example is not a client result."
     },
     {
       question: "Can you share references from past clients?",
-      answer: "Yes. We're happy to provide references from satisfied clients upon request, subject to client permission. Many of our case studies include verifiable results and client testimonials. We also encourage potential clients to read our Google Reviews and LinkedIn recommendations, where our clients share their unfiltered feedback."
+      answer: "Ask us for examples relevant to your project. We only share client references and evidence when we have permission to do so."
     },
     {
       question: "Do you sign NDAs with clients?",
@@ -804,7 +804,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "What industries are featured in your portfolio?",
-      answer: "Our portfolio features clients from e-commerce, SaaS, healthcare, real estate, hospitality, education, fintech, manufacturing, legal services, and consumer brands. This breadth of experience means we bring cross-industry insights to every client — what works in fintech often innovates in e-commerce and vice versa."
+      answer: "Browse the Website Showcase for current project examples by industry. Illustrative scenarios use industry contexts to explain the work; they are not a client list."
     },
     {
       question: "What results have you achieved for SEO clients?",
@@ -816,11 +816,11 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "Can you handle campaigns for large enterprise brands?",
-      answer: "Yes. While we love working with SMEs and startups, we also manage large-scale digital marketing for enterprise brands with significant ad budgets and complex multi-market needs. We've managed Google Ads budgets exceeding ₹50 lakhs/month and SEO campaigns for sites with millions of pages."
+      answer: "Share your account size, markets, and reporting needs. We can then confirm whether the work fits our delivery and measurement capabilities."
     },
     {
       question: "Do your case studies show the strategies used?",
-      answer: "Yes. Our detailed case studies include: the client's challenge and initial state, our strategic approach, the specific tactics and tools used, the timeline, key milestones, and measurable results. We believe transparency in methodology — not just final numbers — is what helps potential clients truly understand our capabilities."
+      answer: "The examples explain the starting problem and strategic approach. Verified client results should be read separately from illustrative scenarios; those scenarios do not report a client’s outcomes."
     },
     {
       question: "Do you work with startups that have no existing digital presence?",
@@ -828,11 +828,11 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "How long does a typical campaign run before seeing portfolio-worthy results?",
-      answer: "For SEO campaigns, portfolio-worthy results typically emerge within 6–9 months. For PPC, measurable ROAS improvements appear within 60–90 days. For social media campaigns, significant community growth and engagement metrics appear within 3–6 months. The longer we work with a client, the more compounding and impressive the results become."
+      answer: "The timeframe depends on the starting point, trackable volume, budget, and agreed goal. We define the evaluation window before work begins and avoid promising a specific outcome or date."
     },
     {
       question: "Are the results in your case studies independently verifiable?",
-      answer: "Yes. Case-study claims should be supported by real campaign data. For Google Ads, we can share anonymized performance screenshots where available. For SEO, we can use Google Search Console and analytics data to explain what changed and why."
+      answer: "Illustrative examples are not independently verifiable client results. For real work, ask what first-party evidence is available and can be shared with the client’s permission."
     },
     {
       question: "Do you offer performance SLAs based on project scope?",
@@ -840,7 +840,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "Can I speak with the team that managed a specific case study?",
-      answer: "Yes. We encourage due diligence. If a specific case study resonates with you, we can arrange a call with the account manager or strategist who ran that campaign. They can walk you through the strategic decisions, challenges faced, and what they'd do differently in hindsight. We believe this transparency builds the trust needed for a successful partnership."
+      answer: "Tell us which example you’re evaluating. For a real project, we can confirm whether the relevant team member can speak with you, subject to privacy and any client restrictions."
     },
   ],
 
