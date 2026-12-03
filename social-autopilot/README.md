@@ -120,3 +120,22 @@ token exists, so do one manual `workflow_dispatch` run to confirm on activation.
   Hostinger's SSH; the CI workflow `pip install`s paramiko automatically)
 - `index.js` — daily orchestrator
 
+
+### Diagnose Meta without publishing
+
+In **Actions → Daily Social Post (multi-platform) → Run workflow**, enable
+**Check Meta connection only** (`check_meta`). This performs only Meta account
+GETs, without rendering, uploading, posting, or touching shared history, even if
+the preview checkbox is off. A successful account lookup does not prove write
+permission. Manual runs otherwise default to a creative preview; uncheck
+`dry_run` only for explicitly intended live publishing.
+
+If available, set the verified numeric Facebook Page ID in the repository
+variable `FB_PAGE_ID` and in the Hostinger runner environment. Otherwise the
+resolver requires a unique match against `FB_PAGE_NAME` (case and spacing
+ignored), never a single unrelated Page. For token and permission failures,
+verify the existing Meta credential and Page/app asset assignment. For the
+Instagram-only failure, verify the Page’s linked professional Instagram account.
+Enter any replacement token directly into the authorized secret store, not in
+chat, workflow inputs, or repository files. Deploy Social Runner is a separate
+release; a GitHub workflow change does not by itself update Hostinger cron.

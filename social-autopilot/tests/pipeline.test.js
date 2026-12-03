@@ -93,7 +93,7 @@ test("Meta setup failure cannot suppress an independently configured YouTube upl
   await assert.rejects(run({ env: { FB_TOKEN: "meta", YOUTUBE_ENABLED: "1" }, now: new Date("2026-11-04T05:30:00Z"), deps: f.deps }), /Some platforms/);
   assert.equal(f.hist[0].youtubeId, "yt1");
   assert.equal(f.hist[0].platformResults.facebook.status, "failed");
-  assert.equal(f.hist[0].platformResults.facebook.error, "Meta account lookup failed before publishing");
+  assert.match(f.hist[0].platformResults.facebook.error, /invalid_response/);
 });
 
 test("a media hosting failure is distinguished from account lookup and never calls Meta publishing", async () => {
@@ -112,17 +112,24 @@ test("legacy records never have their old content silently replaced when adding 
   assert.equal(f.hist[0].headline, "The original post"); assert.deepEqual(f.calls, []);
 });
 
-test("an unlinked Instagram account is skipped without an upload or reconciliation hold", async () => {
+test("an unlinked Instagram account stays failed and retryable without blocking Facebook", async () => {
   const f = fixture(); let uploads = 0;
   f.deps.resolveTargets = async () => ({ pageId: "page1", pageToken: "token", igUserId: null });
   f.deps.uploadImage = async () => "https://example.org/cover.jpg";
   f.deps.postFacebook = async () => "fb1";
   f.deps.postInstagram = async () => { uploads++; throw new Error("must not upload"); };
   const env = { FB_TOKEN: "meta" }, now = new Date("2026-11-04T05:30:00Z");
-  const record = await run({ env, now, deps: f.deps });
-  assert.equal(record.fbId, "fb1"); assert.equal(record.platformResults.instagram.status, "skipped");
+  await assert.rejects(run({ env, now, deps: f.deps }), /Some platforms/);
+  const record = f.hist[0];
+  assert.equal(record.fbId, "fb1");
+  assert.equal(record.platformResults.instagram.status, "failed");
   assert.equal(uploads, 0);
-  await run({ env, now, deps: f.deps });
+  f.deps.resolveTargets = async () => ({ pageId: "page1", pageToken: "token", igUserId: "ig1" });
+  f.deps.postFacebook = async () => { throw new Error("already published"); };
+  f.deps.postInstagramReel = async () => "ig-post";
+  const result = await run({ env, now, deps: f.deps });
+  assert.equal(result.fbId, "fb1");
+  assert.equal(result.igId, "ig-post");
   assert.equal(uploads, 0);
 });
 
@@ -178,4 +185,14 @@ test("existing editorial-v3 snapshot retains design on newly enabled platform", 
   const r = await run({ env: { LINKEDIN_TOKEN: "li", LINKEDIN_ORG_ID: "123", YOUTUBE_ENABLED: "1" }, now, deps: f.deps });
   assert.equal(r.creativeVersion, "editorial-v3"); assert.equal(r.topicPayload.designVersion, "editorial-v3");
   assert.equal(r.contentChecks.policy, "content-v5"); assert.equal(r.youtubeId, "yt1");
+});
+
+test("Threads is not blocked by a Facebook account failure", async () => {
+  const f = metaFixture();
+  f.deps.resolveTargets = async () => { throw new Error("Meta Page lookup failed"); };
+  f.deps.postThreads = async () => "thread-post";
+  await assert.rejects(run({ env: { FB_TOKEN: "meta", THREADS_TOKEN: "threads" }, deps: f.deps }), /Some platforms/);
+  assert.equal(f.hist[0].threadsId, "thread-post");
+  assert.equal(f.hist[0].platformResults.facebook.status, "failed");
+  assert.equal(f.hist[0].platformResults.instagram.status, "failed");
 });
