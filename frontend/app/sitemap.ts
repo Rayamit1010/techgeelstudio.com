@@ -1,6 +1,7 @@
 export const dynamic = "force-static";
 
 import type { MetadataRoute } from "next";
+import { customSoftwarePath, technologiesPath, technologyPages } from "@/lib/technology-services";
 import { getAllCitySlugs } from "@/lib/location-data";
 import { getAllIndustrySlugs } from "@/lib/industry-data";
 import { getIndexedProgParams } from "@/lib/programmatic-data";
@@ -250,6 +251,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const all: MetadataRoute.Sitemap = [
     ...staticPages,
     ...servicePages,
+    ...[customSoftwarePath, technologiesPath, ...technologyPages.map(({ slug }) => technologiesPath + slug + "/")].map((path) => ({
+      url: SITE_URL.replace(/\/+$/, "") + path,
+      lastModified: new Date("2026-12-04"),
+    })),
     ...locationPages,
     ...industryPages,
     ...guidePages,

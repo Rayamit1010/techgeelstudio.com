@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import { startTransition, useEffect, useRef, useState } from "react";
 import { useNavbarScroll } from "@/hooks/useScrollAnimation";
 
+import { customSoftwarePath, technologiesPath } from "@/lib/technology-services";
+
 const digitalServices = [
   { href: "/services/seo",                 label: "SEO Services",           icon: "🔍", desc: "Improve search visibility" },
   { href: "/services/google-ads",          label: "Google Ads",             icon: "📣", desc: "Search & Shopping ads management" },
@@ -19,6 +21,8 @@ const digitalServices = [
   { href: "/services/whatsapp-marketing",  label: "WhatsApp Marketing",     icon: "💬", desc: "Broadcasts & automation" },
   { href: "/services/web-design",          label: "Web Design",             icon: "🌐", desc: "Conversion-focused design" },
   { href: "/services/web-development",     label: "Web Development",        icon: "🧩", desc: "Sites, web apps & integrations" },
+  { href: customSoftwarePath, label: "Custom Dashboards, CRMs & CMSs", icon: "📊", desc: "Software built around your workflow" },
+  { href: technologiesPath, label: "Development Technologies", icon: "⚙️", desc: "WordPress, PHP, Laravel and more" },
   { href: "/services/wordpress-development", label: "WordPress Development", icon: "📝", desc: "Custom themes & WooCommerce" },
   { href: "/services/content-marketing",   label: "Content Marketing",      icon: "✍️", desc: "Authority content at scale" },
   { href: "/services/graphic-design",      label: "Graphic Design",         icon: "🎨", desc: "Brand-first visuals" },

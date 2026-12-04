@@ -1,0 +1,49 @@
+.page { background: #f5f7ef; color: #16251c; padding: clamp(6rem, 10vw, 8rem) 0 4rem; }
+.wrap { width: min(100% - 2.5rem, 75rem); margin-inline: auto; }
+.page h1, .page h2, .page h3 { color: inherit; margin: 0; }
+.page :where(a, summary):focus-visible { outline: 3px solid #23714f; outline-offset: 4px; }
+.breadcrumb ol { display: flex; flex-wrap: wrap; gap: .25rem .7rem; list-style: none; margin: 0; padding: 0; font-size: .875rem; color: #46574b; }
+.breadcrumb li + li::before { content: "/"; padding-right: .7rem; color: #58675b; }
+.breadcrumb a, .textLink { color: #165137; text-decoration: underline; text-underline-offset: .25em; }
+.hero, .heroSplit { padding-block: clamp(2.25rem, 6vw, 5rem); }
+.heroSplit { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: clamp(1.5rem, 5vw, 4rem); }
+.eyebrow { color: #18573b; font: 700 .78rem/1.4 ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 1rem; }
+.page h1 { font-size: clamp(2.25rem, 5.3vw, 4.8rem); line-height: 1.02; letter-spacing: -.055em; max-width: 15ch; text-wrap: balance; }
+.intro { font-size: clamp(1rem, 1.5vw, 1.25rem); line-height: 1.65; color: #435548; max-width: 62ch; margin: 1.25rem 0 0; }
+.actions, .jump { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.1rem; margin-top: 1.4rem; }
+.primary { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; padding: .75rem 1.1rem; background: #174730; border: 1px solid #174730; border-radius: .6rem; color: #fff; font-weight: 700; text-decoration: none; width: fit-content; }
+.primary:hover { background: #0d3522; color: #fff; }
+.jump { margin-block: 0 2rem; }
+.jump a { border: 1px solid #a5b7a7; border-radius: 99px; padding: .45rem .8rem; min-height: 44px; display: inline-flex; align-items: center; background: #fff; color: #174730; text-decoration: none; font-size: .9rem; }
+.jump a:hover, .cardLink:hover { background: #e3efe3; }
+.section { padding: 2rem 0; border-top: 1px solid #adbdac; scroll-margin-top: 7rem; }
+.page h2 { font-size: clamp(1.55rem, 3vw, 2.6rem); line-height: 1.15; letter-spacing: -.035em; }
+.page h3 { font-size: 1.2rem; line-height: 1.2; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.15rem; }
+.card, .cardLink { display: flex; flex-direction: column; gap: .7rem; padding: clamp(1rem, 2.4vw, 1.6rem); background: #fff; border: 1px solid #bac9ba; border-radius: .85rem; min-width: 0; color: #16251c; }
+.cardLink { text-decoration: none; }
+.card p, .cardLink p, .section p, .cta p { line-height: 1.55; margin: 0; color: #435548; }
+.card ul, .section ul, .steps { line-height: 1.6; padding-left: 1.25rem; margin: 0; }
+.card li + li, .steps li + li { margin-top: .4rem; }
+.card .textLink { margin-top: auto; }
+.cardLink .textLink { margin-top: auto; }
+.mark { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: .55rem; background: #dcecdf; color: #16412b; font: 700 .9rem/1 ui-monospace, monospace; }
+.workflow { background: #e4efe3; border: 1px solid #abc2ac; border-radius: 1rem; padding: clamp(1rem, 3vw, 1.7rem); }
+.flowLabel { color: #214b34; font: 700 .75rem/1.45 ui-monospace, monospace; letter-spacing: .09em; text-transform: uppercase; margin: 0 0 .8rem; }
+.flowRows { display: grid; gap: .5rem; list-style: none; margin: 0; padding: 0; }
+.flowRows li { display: grid; grid-template-columns: auto 1fr; gap: .7rem; align-items: center; padding: .8rem; border-radius: .6rem; background: #fff; border: 1px solid #b9c9b9; overflow-wrap: anywhere; font-size: .95rem; }
+.flowRows li span { color: #286146; font: 700 .75rem/1 ui-monospace, monospace; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+.faq details { border-bottom: 1px solid #bac9ba; padding: .85rem .15rem; }
+.faq summary { font-weight: 700; cursor: pointer; min-height: 30px; }
+.faq details p { margin: .55rem 0 0; }
+.cta { margin-top: 2rem; background: #e2eee2; border: 1px solid #adbdac; border-radius: 1rem; padding: clamp(1.15rem, 4vw, 2rem); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.cta p { margin-top: .5rem; max-width: 56ch; }
+@media (max-width: 52rem) {
+  .heroSplit { grid-template-columns: minmax(0, 1fr); }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 36rem) {
+  .cards, .split { grid-template-columns: minmax(0, 1fr); }
+  .wrap { width: calc(100% - 2rem); }
+}

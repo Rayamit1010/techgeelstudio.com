@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { customSoftwarePath, technologiesPath } from "@/lib/technology-services";
 import CtaBanner from "@/components/sections/CtaBanner";
 import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 
@@ -383,6 +384,8 @@ export default function ServicesPage() {
             </h2>
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem", marginBottom: "2rem" }}>
+            <Link href={customSoftwarePath} className="btn btn-outline">Custom Dashboards, CRMs &amp; CMSs</Link>
+            <Link href={technologiesPath} className="btn btn-outline">Explore Development Technologies</Link>
             <Link href="/services/ai-search-visibility/" className="btn btn-outline">AI Search Visibility Audit</Link>
             <Link href="/services/white-label/" className="btn btn-outline">White Label SEO &amp; PPC</Link>
           </div>
