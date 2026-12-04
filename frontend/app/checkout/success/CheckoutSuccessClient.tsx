@@ -48,7 +48,7 @@ export default function CheckoutSuccessClient() {
   }, []);
 
   return (
-    <main className="cs-wrap">
+    <div className="cs-wrap">
       <div className="container cs-inner">
         {state === "checking" && (
           <>
@@ -93,6 +93,6 @@ export default function CheckoutSuccessClient() {
         @keyframes cs-spin { to { transform: rotate(360deg); } }
         .cs-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
       `}</style>
-    </main>
+    </div>
   );
 }

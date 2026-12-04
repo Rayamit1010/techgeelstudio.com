@@ -122,7 +122,7 @@ export default function ResourcesClient() {
   };
 
   return (
-    <main>
+    <div>
       {/* Hero */}
       <section className="res-hero">
         <div className="container">
@@ -258,6 +258,6 @@ export default function ResourcesClient() {
         .res-cta h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 0.75rem; }
         .res-cta p { color: var(--color-text-secondary); margin-bottom: 1.75rem; }
       `}</style>
-    </main>
+    </div>
   );
 }

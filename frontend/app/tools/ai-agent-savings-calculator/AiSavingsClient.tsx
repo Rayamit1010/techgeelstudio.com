@@ -35,7 +35,7 @@ export default function AiSavingsClient() {
   ];
 
   return (
-    <main>
+    <div>
       <section className="calc-hero">
         <div className="container">
           <span className="section-label">Free Tool</span>
@@ -88,6 +88,6 @@ export default function AiSavingsClient() {
           <p>This is a planning estimate, not a quote — real automation potential depends on how structured your workflows and data are. Common starting points are support replies, lead qualification and cross-system reporting. Want a realistic scope and number for your operation? Talk to us about AI agents.</p>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

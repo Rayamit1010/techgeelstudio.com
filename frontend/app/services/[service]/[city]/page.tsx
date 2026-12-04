@@ -145,7 +145,7 @@ export default async function ServiceCityPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-      <main className="pg-wrap">
+      <div className="pg-wrap">
         {/* Breadcrumb */}
         <nav className="pg-crumbs" aria-label="Breadcrumb">
           <Link href="/">Home</Link><span>/</span>
@@ -284,7 +284,7 @@ export default async function ServiceCityPage({ params }: Props) {
         </section>
 
         <CtaBanner />
-      </main>
+      </div>
 
       <style>{`
         .pg-wrap { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1.25rem 0; color: var(--color-text-primary); }

@@ -1,4 +1,5 @@
 "use client";
+import styles from "./BlogBrowse.module.css";
 import { contentText } from "@/lib/content-text";
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
@@ -105,9 +106,10 @@ export default function BlogClient({ initialPosts = [] }: BlogClientProps) {
   );
 
   const categories = ["All", ...Array.from(new Set(posts.map((p) => p.category?.name || "General").filter(Boolean)))];
+  const query = search.trim().toLowerCase();
   const filtered = posts.filter((p) => {
-    const matchCat = activeCategory === "All" || p.category?.name === activeCategory;
-    const matchSearch = !search || p.title.toLowerCase().includes(search.toLowerCase()) || p.excerpt.toLowerCase().includes(search.toLowerCase());
+    const matchCat = activeCategory === "All" || (p.category?.name || "General") === activeCategory;
+    const matchSearch = !query || p.title.toLowerCase().includes(query) || p.excerpt.toLowerCase().includes(query);
     return matchCat && matchSearch;
   });
 
@@ -129,60 +131,24 @@ export default function BlogClient({ initialPosts = [] }: BlogClientProps) {
         </div>
       </section>
 
-      <section className="section-padding" style={{ background: "var(--color-bg)" }}>
+      <section className="section-padding" id="browse-articles" style={{ background: "var(--color-bg)" }}>
         <div className="container">
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1.5rem", flexWrap: "wrap", marginBottom: "2.5rem" }}>
-            <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
-              {categories.map((c) => (
-                <button
-                  key={c}
-                  onClick={() => setActiveCategory(c)}
-                  style={{
-                    padding: "0.45rem 1.1rem",
-                    borderRadius: "100px",
-                    border: "1px solid var(--color-border)",
-                    background: c === activeCategory ? "var(--color-mint)" : "transparent",
-                    color: c === activeCategory ? "#000" : "var(--color-text-secondary)",
-                    cursor: "pointer",
-                    fontSize: "0.825rem",
-                    transition: "all 0.2s",
-                    fontFamily: "inherit",
-                    fontWeight: c === activeCategory ? 700 : 500,
-                  }}
-                >
-                  {c}
-                </button>
-              ))}
+          <div className={styles.controls}>
+            <div>
+              <label className={styles.searchLabel} htmlFor="blog-search">Search articles</label>
+              <div className={styles.searchRow}>
+                <input id="blog-search" type="search" value={search} placeholder="Try SEO or Google Ads"
+                  onChange={(e) => setSearch(e.target.value)} />
+                {(search || activeCategory !== "All") && (
+                  <button type="button" className={styles.reset} onClick={() => { setSearch(""); setActiveCategory("All"); document.getElementById("blog-search")?.focus(); }}>Reset filters</button>
+                )}
+              </div>
             </div>
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "0.5rem",
-                background: "var(--color-bg-card)",
-                border: "1px solid var(--color-border)",
-                borderRadius: "var(--radius-md)",
-                padding: "0.5rem 1rem",
-              }}
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <circle cx="11" cy="11" r="8" />
-                <line x1="21" y1="21" x2="16.65" y2="16.65" />
-              </svg>
-              <input
-                placeholder="Search articles..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                style={{
-                  background: "transparent",
-                  border: "none",
-                  outline: "none",
-                  color: "var(--color-text-primary)",
-                  fontSize: "0.875rem",
-                  width: "200px",
-                }}
-              />
+            <div className={styles.filters} role="group" aria-label="Filter articles by topic">
+              {categories.map((c) => <button key={c} type="button" aria-pressed={c === activeCategory}
+                onClick={() => setActiveCategory(c)}>{c}</button>)}
             </div>
+            <p className={styles.count} role="status">{loading ? "Loading articles" : `${filtered.length} ${filtered.length === 1 ? "article" : "articles"} found`}</p>
           </div>
 
           {loading ? (
@@ -201,7 +167,7 @@ export default function BlogClient({ initialPosts = [] }: BlogClientProps) {
           ) : (
             <>
               {featured && (
-                <div style={{ marginTop: "3rem" }}>
+                <div className={styles.featured}>
                   <Link
                     href={`/blog/${featured.slug}`}
                     style={{
@@ -215,9 +181,8 @@ export default function BlogClient({ initialPosts = [] }: BlogClientProps) {
                       transition: "border-color 0.3s, box-shadow 0.3s",
                     }}
                   >
-                    <div
+                    <div className={styles.featuredMedia}
                       style={{
-                        minHeight: "300px",
                         overflow: "hidden",
                         position: "relative",
                         display: "flex",
@@ -232,7 +197,7 @@ export default function BlogClient({ initialPosts = [] }: BlogClientProps) {
                         <div style={{ fontSize: "1.5rem", fontWeight: 700, color: "var(--color-text-muted)", opacity: 0.3 }}>Featured</div>
                       )}
                     </div>
-                    <div style={{ padding: "2.5rem", display: "flex", flexDirection: "column", justifyContent: "center", gap: "1rem" }}>
+                    <div className={styles.featuredBody}>
                       <span
                         style={{
                           fontSize: "0.7rem",

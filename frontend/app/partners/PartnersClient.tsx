@@ -55,7 +55,7 @@ const techStack = [
 
 export default function PartnersClient() {
   return (
-    <main>
+    <div>
       {/* Hero */}
       <section className="pt-hero">
         <div className="container">
@@ -186,6 +186,6 @@ export default function PartnersClient() {
         .pt-join-cta { display: flex; flex-direction: column; min-width: 200px; }
         .pt-join-cta .btn { text-align: center; width: 100%; }
       `}</style>
-    </main>
+    </div>
   );
 }

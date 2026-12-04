@@ -150,3 +150,6 @@ body:has(.navbar) .cta-form-wrap { --color-text-primary: #142e24; --color-text-s
 .quick-navigation__links a span { color: #56724f; }
 @media(max-width:800px) { .quick-navigation__links { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media(max-width:360px) { .quick-navigation__links { grid-template-columns: minmax(0,1fr); } }
+
+/* Visible page index destinations must not sit under the fixed header. */
+body:has(.navbar) :is(.public-section-target,#browse-articles) { scroll-margin-top: 6.5rem; }

@@ -20,7 +20,7 @@ export default function AuthorityGuide({ title, description, eyebrow, slug, sect
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <main className="container" style={{ maxWidth: 840, padding: "7rem 1.25rem 4rem" }}>
+      <div className="container" style={{ maxWidth: 840, padding: "7rem 1.25rem 4rem" }}>
         <nav aria-label="Breadcrumb" style={{ fontSize: ".8rem", color: "var(--color-text-muted)", marginBottom: "2rem" }}>
           <Link href="/">Home</Link> / <Link href="/guides/">Guides</Link> / AI search visibility
         </nav>
@@ -36,7 +36,7 @@ export default function AuthorityGuide({ title, description, eyebrow, slug, sect
           <p style={{ color: "var(--color-text-secondary)", lineHeight: 1.6 }}>Our AI search visibility audit maps what is observable today, what evidence is missing, and which fixes are worth testing first.</p>
           <Link href="/services/ai-search-visibility/" className="btn btn-primary">Explore the audit →</Link>
         </aside>
-      </main>
+      </div>
     </>
   );
 }

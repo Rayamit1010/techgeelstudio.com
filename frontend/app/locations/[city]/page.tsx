@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getCityData, getAllCitySlugs } from "@/lib/location-data";
 import { PROG_SERVICES, isIndexedPair } from "@/lib/programmatic-data";
+import PageSectionLinks from "@/components/sections/PageSectionLinks";
 import FAQSection from "@/components/sections/FAQSection";
 import CtaBanner from "@/components/sections/CtaBanner";
 
@@ -106,14 +107,7 @@ export default async function LocationPage({ params }: Props) {
     url: `https://techgeekstudio.com/locations/${data.slug}`,
   };
 
-  const regionColors: Record<string, string> = {
-    india: "#2563EB",
-    "middle-east": "#4338CA",
-    "usa-canada": "#7C3AED",
-    europe: "#2563EB",
-    "asia-pacific": "#4338CA",
-  };
-  const accentColor = regionColors[data.region] || "#2563EB";
+  const accentColor = "#20523e";
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -179,12 +173,12 @@ export default async function LocationPage({ params }: Props) {
         <div className="container" style={{ position: "relative", zIndex: 1 }}>
           {/* Breadcrumb */}
           <nav style={{ marginBottom: "2rem" }} aria-label="Breadcrumb">
-            <ol style={{ display: "flex", gap: "0.5rem", alignItems: "center", listStyle: "none", fontSize: "0.8rem", color: "var(--color-text-secondary)" }}>
+            <ol style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", alignItems: "center", listStyle: "none", fontSize: "0.8rem", color: "var(--color-text-secondary)" }}>
               <li><Link href="/" style={{ color: "var(--color-text-secondary)", textDecoration: "none" }}>Home</Link></li>
-              <li style={{ opacity: 0.4 }}>›</li>
+              <li aria-hidden="true" style={{ opacity: 0.4 }}>›</li>
               <li><Link href="/locations" style={{ color: "var(--color-text-secondary)", textDecoration: "none" }}>Locations</Link></li>
-              <li style={{ opacity: 0.4 }}>›</li>
-              <li style={{ color: accentColor }}>{data.name}</li>
+              <li aria-hidden="true" style={{ opacity: 0.4 }}>›</li>
+              <li aria-current="page" style={{ color: accentColor }}>{data.name}</li>
             </ol>
           </nav>
 
@@ -264,6 +258,11 @@ export default async function LocationPage({ params }: Props) {
               View Pricing
             </Link>
           </div>
+          <PageSectionLinks sections={[
+            { id: "city-services", label: "Local services" },
+            { id: "city-approach", label: "Our approach" },
+            { id: "city-resources", label: "Free resources" },
+          ]} />
         </div>
       </section>
 
@@ -354,7 +353,7 @@ export default async function LocationPage({ params }: Props) {
                 <div style={{ fontSize: "0.85rem", fontWeight: 700, color: "var(--color-text-primary)", marginBottom: "1rem" }}>
                   Client sites we&apos;ve built in the region
                 </div>
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: "1rem" }}>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 230px), 1fr))", gap: "1rem" }}>
                   {data.localProof.map((p) => (
                     <a
                       key={p.href}
@@ -472,13 +471,13 @@ export default async function LocationPage({ params }: Props) {
       )}
 
       {/* Specialised, city-specific service pages */}
-      <section style={{ padding: "clamp(48px,7vw,72px) 0", borderBottom: "1px solid var(--color-border)" }}>
+      <section id="city-services" className="public-section-target" style={{ padding: "clamp(48px,7vw,72px) 0", borderBottom: "1px solid var(--color-border)" }}>
         <div className="container">
           <span className="section-label">Services in {data.name}</span>
           <h2 style={{ fontSize: "clamp(1.5rem,3vw,2.1rem)", fontWeight: 800, margin: "1rem 0 1.5rem", maxWidth: 620 }}>
             Explore our services for {data.name} businesses
           </h2>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "1rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))", gap: "1rem" }}>
             {PROG_SERVICES.map((svc) => (
               <Link
                 key={svc.slug}
@@ -541,7 +540,7 @@ export default async function LocationPage({ params }: Props) {
       </section>
 
       {/* ─── WHY US ────────────────────────────────────────────────────────────── */}
-      <section
+      <section id="city-approach" className="public-section-target"
         style={{
           background: "var(--color-bg-card)",
           padding: "clamp(60px,8vw,100px) 0",
@@ -658,7 +657,7 @@ export default async function LocationPage({ params }: Props) {
       </section>
 
       {/* ─── FREE TOOLS & GUIDES (planning resources + internal links) ─────────── */}
-      <section style={{ padding: "clamp(48px,7vw,72px) 0", borderBottom: "1px solid var(--color-border)" }}>
+      <section id="city-resources" className="public-section-target" style={{ padding: "clamp(48px,7vw,72px) 0", borderBottom: "1px solid var(--color-border)" }}>
         <div className="container">
           <span className="section-label">Free Resources</span>
           <h2 style={{ fontSize: "clamp(1.5rem,3vw,2.1rem)", fontWeight: 800, margin: "1rem 0 0.5rem", maxWidth: 640 }}>
@@ -667,7 +666,7 @@ export default async function LocationPage({ params }: Props) {
           <p style={{ color: "var(--color-text-secondary)", lineHeight: 1.7, margin: "0 0 1.75rem", maxWidth: 620 }}>
             Practical calculators and guides to size the opportunity before you spend a rupee — no signup required.
           </p>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: "1rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 230px), 1fr))", gap: "1rem" }}>
             {[
               { href: "/tools/seo-roi-calculator", label: "SEO ROI Calculator", note: "Estimate returns on organic search" },
               { href: "/tools/cost-per-lead-calculator", label: "Cost Per Lead Calculator", note: "Your CPL, CAC and ROAS" },
@@ -717,7 +716,7 @@ export default async function LocationPage({ params }: Props) {
       <style>{`
         .loc-services-grid {
           display: grid;
-          grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+          grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
           gap: 1.5rem;
         }
         .loc-svc-card {
@@ -733,7 +732,7 @@ export default async function LocationPage({ params }: Props) {
         }
         .loc-ops-grid {
           display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+          grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
           gap: 1rem;
         }
         .loc-ops-card {

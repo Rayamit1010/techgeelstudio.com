@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getIndustryData, getAllIndustrySlugs } from "@/lib/industry-data";
+import PageSectionLinks from "@/components/sections/PageSectionLinks";
 import FAQSection from "@/components/sections/FAQSection";
 import CtaBanner from "@/components/sections/CtaBanner";
 import { getIndustryExtras } from "@/lib/industry-extras";
@@ -48,7 +49,7 @@ export default async function IndustryPage({ params }: Props) {
   const data = getIndustryData(slug);
   if (!data) notFound();
 
-  const accent = data.color;
+  const accent = "#20523e";
   const url = `https://techgeekstudio.com/industries/${data.slug}`;
   const extras = getIndustryExtras(data.slug);
   const contactHref = extras ? `/contact/?service=${encodeURIComponent(extras.leadService)}` : "/contact/";
@@ -94,12 +95,12 @@ export default async function IndustryPage({ params }: Props) {
 
         <div className="container" style={{ position: "relative", zIndex: 1 }}>
           <nav style={{ marginBottom: "2rem" }} aria-label="Breadcrumb">
-            <ol style={{ display: "flex", gap: "0.5rem", alignItems: "center", listStyle: "none", fontSize: "0.8rem", color: "var(--color-text-secondary)" }}>
+            <ol style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", alignItems: "center", listStyle: "none", fontSize: "0.8rem", color: "var(--color-text-secondary)" }}>
               <li><Link href="/" style={{ color: "var(--color-text-secondary)", textDecoration: "none" }}>Home</Link></li>
-              <li style={{ opacity: 0.4 }}>›</li>
+              <li aria-hidden="true" style={{ opacity: 0.4 }}>›</li>
               <li><Link href="/industries" style={{ color: "var(--color-text-secondary)", textDecoration: "none" }}>Industries</Link></li>
-              <li style={{ opacity: 0.4 }}>›</li>
-              <li style={{ color: accent }}>{data.name}</li>
+              <li aria-hidden="true" style={{ opacity: 0.4 }}>›</li>
+              <li aria-current="page" style={{ color: accent }}>{data.name}</li>
             </ol>
           </nav>
 
@@ -127,6 +128,11 @@ export default async function IndustryPage({ params }: Props) {
               <Link href="/free-audit/" className="btn btn-ghost">Get a Free Audit</Link>
             )}
           </div>
+          <PageSectionLinks sections={[
+            { id: "industry-challenges", label: "Growth challenges" },
+            { id: "industry-services", label: "Services" },
+            { id: "industry-proof", label: "Relevant work" },
+          ]} />
         </div>
       </section>
 
@@ -140,7 +146,7 @@ export default async function IndustryPage({ params }: Props) {
       </section>
 
       {/* ─── CHALLENGES + APPROACH ─────────────────────────────────────────── */}
-      <section style={{ background: "var(--color-bg-dark)", padding: "clamp(60px,8vw,100px) 0" }}>
+      <section id="industry-challenges" className="public-section-target" style={{ background: "var(--color-bg-dark)", padding: "clamp(60px,8vw,100px) 0" }}>
         <div className="container">
           <span className="section-label">The {data.name} Growth Problem</span>
           <h2 style={{ fontSize: "clamp(1.75rem,3.5vw,2.5rem)", fontWeight: 800, margin: "1rem 0 2.5rem", maxWidth: 760 }}>
@@ -170,7 +176,7 @@ export default async function IndustryPage({ params }: Props) {
       </section>
 
       {/* ─── SERVICES ──────────────────────────────────────────────────────── */}
-      <section style={{ background: "var(--color-bg-card)", padding: "clamp(60px,8vw,100px) 0", borderTop: "1px solid var(--color-border)" }}>
+      <section id="industry-services" className="public-section-target" style={{ background: "var(--color-bg-card)", padding: "clamp(60px,8vw,100px) 0", borderTop: "1px solid var(--color-border)" }}>
         <div className="container">
           <span className="section-label">Services for {data.name}</span>
           <h2 style={{ fontSize: "clamp(1.75rem,3.5vw,2.5rem)", fontWeight: 800, margin: "1rem 0 3rem", maxWidth: 640 }}>
@@ -226,7 +232,7 @@ export default async function IndustryPage({ params }: Props) {
 
       {/* ─── PRICING + FREE TOOLS ──────────────────────────────────────────── */}
       {(extras?.pricing || extras?.tools) && (
-        <section id="industry-pricing" className="ind-pricing">
+        <section id="industry-pricing" className="ind-pricing public-section-target">
           <div className="container ind-pricing-grid">
             {extras?.pricing && (
               <div className="ind-price-card">
@@ -257,7 +263,7 @@ export default async function IndustryPage({ params }: Props) {
       )}
 
       {/* ─── PROOF, NOT PROMISES ───────────────────────────────────────────── */}
-      <section style={{ background: "var(--color-bg-card)", padding: "clamp(60px,8vw,100px) 0", borderTop: "1px solid var(--color-border)" }}>
+      <section id="industry-proof" className="public-section-target" style={{ background: "var(--color-bg-card)", padding: "clamp(60px,8vw,100px) 0", borderTop: "1px solid var(--color-border)" }}>
         <div className="container">
           <div style={{ maxWidth: 720 }}>
             <span className="section-label">Proof, Not Promises</span>

@@ -51,7 +51,7 @@ export default function GuidesHubPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
-      <main className="gh-wrap">
+      <div className="gh-wrap">
         <header className="gh-hero">
           <span className="gh-badge">📚 Free Guides</span>
           <h1>Marketing &amp; SEO <span className="gh-grad">Guides</span></h1>
@@ -79,7 +79,7 @@ export default function GuidesHubPage() {
         })}
 
         <CtaBanner />
-      </main>
+      </div>
 
       <style>{`
         .gh-wrap { color: var(--color-text-primary); }

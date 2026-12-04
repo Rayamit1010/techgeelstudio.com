@@ -71,7 +71,7 @@ export default function MarketingRoiClient() {
   const losing = r.roi < 0;
 
   return (
-    <main>
+    <div>
       <section className="calc-hero">
         <div className="container">
           <span className="section-label">Free Tool</span>
@@ -194,6 +194,6 @@ export default function MarketingRoiClient() {
         .mroi-hint { font-weight: 400; color: var(--color-text-secondary); }
         .calc-stat__v { font-variant-numeric: tabular-nums; }
       `}</style>
-    </main>
+    </div>
   );
 }

@@ -132,7 +132,7 @@ export default function CheckoutClient() {
   };
 
   return (
-    <main className="co-wrap">
+    <div className="co-wrap">
       <div className="container">
         <div className="co-grid">
           {/* Summary */}
@@ -220,6 +220,6 @@ export default function CheckoutClient() {
         .co-submit { width: 100%; padding: 14px; font-size: 1rem; margin-top: 0.75rem; }
         .co-note { font-size: 0.75rem; color: var(--color-text-muted); text-align: center; margin: 0.6rem 0 0; }
       `}</style>
-    </main>
+    </div>
   );
 }
