@@ -17,6 +17,14 @@ assert.ok(homeTech, "missing homepage technology section");
 for (const path of [technologiesPath, "/services/wordpress-development/", "/services/shopify/", "/technologies/php/", "/technologies/laravel/", "/technologies/react/", "/technologies/nextjs/"]) {
   assert.ok(homeTech.includes('href="' + path + '"'), "missing homepage technology link: " + path);
 }
+
+const officialLogoNames = ["wordpress.png", "react.svg", "nextjs.svg", "php.svg"];
+for (const file of officialLogoNames) {
+  const asset = "/technologies/marks/" + file;
+  assert.ok(homeTech.includes('src="' + asset + '"'), "missing official logo: " + file);
+  assert.ok((await readFile(join(root, asset))).byteLength > 100, "empty logo: " + file);
+}
+assert.ok(homeTech.includes("Technologies we use"));
 assert.match(home, /<a[^>]+class="navbar__link[^"]*"[^>]*>Technologies<\/a>/, "missing primary Technologies navigation");
 const paths = [customSoftwarePath, dashboardsPath, technologiesPath, ...technologyPages.map((t) => technologiesPath + t.slug + "/")];
 assert.equal(new Set(paths).size, paths.length);
