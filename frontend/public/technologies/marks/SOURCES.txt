@@ -17,3 +17,19 @@ https://github.com/facebook/create-react-app/blob/main/packages/cra-template/tem
 See react-MIT.txt for the repository license. Trademark ownership is separate from the code license.
 
 Shopify and Laravel are represented with ordinary text labels; no logos for those two are distributed.
+
+Technologies directory additional artwork (unmodified):
+
+TypeScript primary logo, ts-logo-128.svg from the official design asset pack
+https://www.typescriptlang.org/branding/
+
+HTML5 Badge (W3C, CC BY 3.0)
+https://www.w3.org/html/logo/
+https://creativecommons.org/licenses/by/3.0/
+
+CSS square logo (CSS Next Community Group, CC0 1.0)
+https://github.com/CSS-Next/logo.css
+
+Python two-snake logo (Python Software Foundation)
+https://www.python.org/community/logos/
+https://www.python.org/psf/trademarks/
