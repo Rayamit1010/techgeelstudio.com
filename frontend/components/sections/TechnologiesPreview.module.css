@@ -5,10 +5,15 @@
 .copy { margin: .8rem 0 0; max-width: 48ch; color: #43594b; line-height: 1.6; }
 .cta { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; margin-top: 1rem; padding: .65rem 1rem; border-radius: .5rem; background: #20523e; color: #fff; font-weight: 700; }
 .cta:hover { background: #153e2d; color: #fff; }
-.grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem; margin: 0; padding: 0; list-style: none; }
-.card { display: flex; flex-direction: column; justify-content: center; gap: .2rem; height: 100%; min-height: 75px; padding: .7rem .85rem; background: #fffefa; border: 1px solid #b9cbb9; border-radius: .55rem; color: #142e24; }
-.card span { color: #43594b; font-size: .875rem; line-height: 1.35; }
+.grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); grid-auto-rows: 1fr; gap: .65rem; margin: 0; padding: 0; list-style: none; }
+.card { display: flex; flex-direction: column; align-items: center; gap: .32rem; height: 100%; min-height: 142px; padding: .8rem .55rem; text-align: center; background: #fffefa; border: 1px solid #b9cbb9; border-radius: .55rem; color: #142e24; }
+.detail { color: #43594b; font-size: .875rem; line-height: 1.35; }
 .card:hover { background: #f1f5ed; border-color: #638e71; }
 .section a:focus-visible { outline: 3px solid #20523e; outline-offset: 3px; }
 @media (max-width: 52rem) { .layout { grid-template-columns: minmax(0,1fr); } }
-@media (max-width: 23rem) { .grid { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 36rem) { .grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+.logoFrame { display: grid; place-items: center; width: min(100%, 112px); height: 64px; flex: 0 0 64px; margin-bottom: .3rem; }
+.logo { display: block; width: 100%; height: 56px; object-fit: contain; }
+.plainMark { font-size: clamp(1rem,2vw,1.24rem); font-weight: 750; letter-spacing: -.02em; color: #425c4e; }
+.credits { margin: 1rem 0 0; color: #43594b; font-size: .75rem; line-height: 1.45; }
+.credits a { text-decoration: underline; text-underline-offset: .14em; }
