@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
 import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
 import { useExperiment } from "@/components/common/Experiment";
 import { trackExperimentClick, trackLeadFormSubmit } from "@/lib/analytics";
@@ -13,6 +13,7 @@ import { BookCallLink } from "@/lib/booking";
 const SERVICES = LEAD_SERVICES;
 
 export default function CtaBanner({ serviceSlug }: { serviceSlug?: string | null } = {}) {
+  const fieldId = useId();
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef  = useRef<HTMLCanvasElement>(null);
 
@@ -206,7 +207,7 @@ export default function CtaBanner({ serviceSlug }: { serviceSlug?: string | null
         </div>
 
         {/* RIGHT — Inline Form */}
-        <div className="cta-form-wrap">
+        <div className="cta-form-wrap tgs-form-card">
           {status === "success" && savedLead && !detailsDone ? (
             <LeadDetailsStep
               leadId={savedLead.id}
@@ -216,96 +217,45 @@ export default function CtaBanner({ serviceSlug }: { serviceSlug?: string | null
               onDone={() => setDetailsDone(true)}
             />
           ) : status === "success" ? (
-            <div className="cta-success">
+            <div className="cta-success" role="status">
               <div className="cta-success__icon">🎉</div>
               <h3>You&apos;re on the list!</h3>
               <p>Our team will reach out within one business day to discuss your goals and next steps.</p>
             </div>
           ) : (
-            <form className="cta-form" onSubmit={handleSubmit} noValidate>
+            <form className="cta-form tgs-form" aria-labelledby={fieldId + "-title"} onSubmit={handleSubmit} noValidate>
               <div className="cta-form__header">
-                <h3>{serviceCta?.formHeading ?? "Get Your Free Audit"}</h3>
-                <p>Takes 30 seconds. No spam, ever.</p>
+                <h3 id={fieldId + "-title"}>{serviceCta?.formHeading ?? "Get Your Free Audit"}</h3>
+                <p>Share a few details so we can follow up about your project.</p>
               </div>
 
-              <div className="cta-form__fields">
-                {/* Name */}
-                <div className="cf-field">
-                  <span className="cf-field__icon">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
-                    </svg>
-                  </span>
-                  <input
-                    className="cf-input"
-                    type="text"
-                    placeholder="Your Name"
-                    value={form.name}
-                    onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    autoComplete="name"
-                  />
+              <div className="cta-form__fields tgs-form-grid">
+                <div className="tgs-field">
+                  <label htmlFor={fieldId + "-name"}>Name *</label>
+                  <input id={fieldId + "-name"} type="text" autoComplete="name" placeholder="Your full name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
                 </div>
-
-                {/* Email */}
-                <div className="cf-field">
-                  <span className="cf-field__icon">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22 4 12 13 2 4"/>
-                    </svg>
-                  </span>
-                  <input
-                    className="cf-input"
-                    type="email"
-                    placeholder="Work Email"
-                    value={form.email}
-                    onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    autoComplete="email"
-                  />
+                <div className="tgs-field">
+                  <label htmlFor={fieldId + "-email"}>Work email *</label>
+                  <input id={fieldId + "-email"} type="email" autoComplete="email" placeholder="you@company.com" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required />
                 </div>
-
-                {/* Phone */}
-                <div className="cf-field">
-                  <span className="cf-field__icon">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.8a16 16 0 0 0 6.29 6.29l.88-.88a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
-                    </svg>
-                  </span>
-                  <input
-                    className="cf-input"
-                    type="tel"
-                    placeholder="Phone Number"
-                    value={form.phone}
-                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                    autoComplete="tel"
-                  />
+                <div className="tgs-field">
+                  <label htmlFor={fieldId + "-phone"}>Phone *</label>
+                  <input id={fieldId + "-phone"} type="tel" autoComplete="tel" placeholder="+91 98765 43210" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} required />
                 </div>
-
-                {/* Service */}
-                <div className="cf-field">
-                  <span className="cf-field__icon">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
-                    </svg>
-                  </span>
-                  <select
-                    className="cf-input cf-select"
-                    aria-label="Select a service"
-                    value={form.service}
-                    onChange={(e) => setForm({ ...form, service: e.target.value })}
-                  >
-                    <option value="">Select a Service</option>
-                    {SERVICES.map((s) => (
-                      <option key={s} value={s}>{s}</option>
-                    ))}
+                <div className="tgs-field">
+                  <label htmlFor={fieldId + "-service"}>Service *</label>
+                  <select id={fieldId + "-service"} value={form.service} onChange={(e) => setForm({ ...form, service: e.target.value })} required>
+                    <option value="">Choose a service</option>
+                    {SERVICES.map((s) => <option key={s} value={s}>{s}</option>)}
                   </select>
                 </div>
               </div>
 
               <TurnstileWidget onToken={setTurnstileToken} />
 
-              {error && <p className="cf-error">{error}</p>}
+              {error && <p className="cf-error" role="alert">{error}</p>}
               {status === "error" && !error && (
-                <p className="cf-error">Something went wrong. Please try again, or email hello@techgeekstudio.com.</p>
+                <p className="cf-error" role="alert">Something went wrong. Please try again, or email hello@techgeekstudio.com.</p>
               )}
 
               <button
@@ -325,9 +275,7 @@ export default function CtaBanner({ serviceSlug }: { serviceSlug?: string | null
                 )}
               </button>
 
-              <p className="cf-disclaimer">
-                🔒 100% confidential. No spam. Unsubscribe any time.
-              </p>
+              <p className="cf-disclaimer">We use your details to respond to this enquiry. <a href="/privacy-policy/">Privacy policy</a>.</p>
               <BookCallLink className="cf-book">Prefer to talk? Book a 20-minute call →</BookCallLink>
             </form>
           )}
@@ -418,35 +366,6 @@ export default function CtaBanner({ serviceSlug }: { serviceSlug?: string | null
         .cta-form__header p { font-size: 0.82rem; color: var(--color-text-muted); }
         .cta-form__fields { display: flex; flex-direction: column; gap: 0.875rem; }
 
-        .cf-field {
-          position: relative;
-          display: flex; align-items: center;
-          background: rgba(15, 23, 42, 0.05);
-          border: 1px solid rgba(15, 23, 42, 0.1);
-          border-radius: 12px;
-          transition: border-color 0.2s, box-shadow 0.2s;
-        }
-        .cf-field:focus-within {
-          border-color: rgba(37,99,235,0.4);
-          box-shadow: 0 0 0 3px rgba(37,99,235,0.08);
-        }
-        .cf-field__icon {
-          display: flex; align-items: center; justify-content: center;
-          width: 44px; flex-shrink: 0;
-          color: rgba(15, 23, 42, 0.3);
-        }
-        .cf-input {
-          flex: 1; background: transparent; border: none; outline: none;
-          padding: 0.875rem 1rem 0.875rem 0;
-          color: var(--color-text-primary);
-          font-size: 0.9rem; font-family: var(--font-body);
-        }
-        .cf-input::placeholder { color: rgba(15, 23, 42, 0.3); }
-        .cf-select {
-          appearance: none; -webkit-appearance: none;
-          cursor: pointer;
-        }
-        .cf-select option { background: #FFFFFF; color: #0F172A; }
         .cf-error { font-size: 0.8rem; color: #7C3AED; padding: 0; margin: -0.5rem 0 0; }
         .cf-submit {
           width: 100%; justify-content: center;

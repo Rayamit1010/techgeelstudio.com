@@ -152,30 +152,30 @@ export default function CheckoutClient() {
           </div>
 
           {/* Form */}
-          <div className="co-card">
-            <form onSubmit={handlePay}>
+          <div className="co-card tgs-form-card">
+            <form onSubmit={handlePay} className="tgs-form">
               <div className="co-field">
-                <label>Your Name *</label>
-                <input value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} placeholder="Rahul Mehra" required />
+                <label htmlFor="checkout-name">Your Name *</label>
+                <input id="checkout-name" autoComplete="name" value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} placeholder="Rahul Mehra" required />
               </div>
               <div className="co-field">
-                <label>Email *</label>
-                <input type="email" value={form.email} onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))} placeholder="rahul@company.com" required />
+                <label htmlFor="checkout-email">Email *</label>
+                <input id="checkout-email" autoComplete="email" type="email" value={form.email} onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))} placeholder="rahul@company.com" required />
               </div>
               <div className="co-field">
-                <label>Phone (optional)</label>
-                <input value={form.phone} onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))} placeholder="+91 98765 43210" />
+                <label htmlFor="checkout-phone">Phone (optional)</label>
+                <input id="checkout-phone" type="tel" autoComplete="tel" value={form.phone} onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))} placeholder="+91 98765 43210" />
               </div>
 
               {!isPackage && (
                 <div className="co-row">
                   <div className="co-field">
-                    <label>Amount *</label>
-                    <input type="number" min={1} value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="15000" required />
+                    <label htmlFor="checkout-amount">Amount *</label>
+                    <input id="checkout-amount" type="number" min={1} value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="15000" required />
                   </div>
                   <div className="co-field">
-                    <label>Currency</label>
-                    <select value={currency} onChange={(e) => setCurrency(e.target.value)}>
+                    <label htmlFor="checkout-currency">Currency</label>
+                    <select id="checkout-currency" value={currency} onChange={(e) => setCurrency(e.target.value)}>
                       <option value="INR">INR ₹</option>
                       <option value="USD">USD $</option>
                       <option value="EUR">EUR €</option>
@@ -186,7 +186,7 @@ export default function CheckoutClient() {
                 </div>
               )}
 
-              {error && <p className="co-error">{error}</p>}
+              {error && <p className="co-error" role="alert">{error}</p>}
 
               <button type="submit" className="btn btn-primary co-submit" disabled={status === "loading"}>
                 {status === "loading" ? "Starting secure payment…" : `Pay ${isPackage ? PACKAGES[pkg].display : summary} →`}

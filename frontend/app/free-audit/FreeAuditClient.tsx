@@ -80,9 +80,9 @@ export default function FreeAuditClient() {
               </div>
             </div>
 
-            <div className="fa-form-card">
+            <div className="fa-form-card tgs-form-card">
               {status === "success" ? (
-                <div className="fa-success">
+                <div className="fa-success" role="status">
                   <div className="fa-success__icon">✅</div>
                   <h3>Audit Request Received!</h3>
                   <p>Your request has been saved. We&apos;ll use the email address you entered to follow up about the review.</p>
@@ -91,11 +91,11 @@ export default function FreeAuditClient() {
               ) : (
                 <>
                   <div className="fa-form-header">
-                    <span className="fa-badge">🎯 Free Audit</span>
-                    <h2>Tell Us About Your Website</h2>
+                    <span className="fa-badge">Free audit request</span>
+                    <h2 id="audit-request-title">Tell Us About Your Website</h2>
                     <p>Send your details to request a review. This form does not generate an instant report.</p>
                   </div>
-                  <form onSubmit={handleSubmit} className="fa-form">
+                  <form onSubmit={handleSubmit} className="fa-form tgs-form" aria-labelledby="audit-request-title">
                     <div className="fa-form__row">
                       <div className="fa-form__group">
                         <label htmlFor="audit-name">Your Name <span>*</span></label>
@@ -116,7 +116,7 @@ export default function FreeAuditClient() {
                         <input id="audit-phone" name="phone" autoComplete="tel" type="tel" placeholder="+91 98765 43210" value={form.phone} onChange={e => setForm(f => ({...f, phone: e.target.value}))} />
                       </div>
                       <div className="fa-form__group">
-                        <label htmlFor="audit-business">Business Type</label>
+                        <label htmlFor="audit-business">Business type <span className="tgs-form-optional">(optional)</span></label>
                         <select id="audit-business" name="business" value={form.business} onChange={e => setForm(f => ({...f, business: e.target.value}))}>
                           <option value="">Select type</option>
                           <option>E-Commerce / D2C</option>

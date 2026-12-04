@@ -222,14 +222,14 @@ export default function WebsiteCostClient() {
             </p>
             <p className="wcc-note">Prefer to talk it through? WhatsApp us on +91 93542 23369.</p>
           </div>
-          <div className="wcc-form-card">
+          <div className="wcc-form-card tgs-form-card">
             {status === "success" ? (
               <div>
                 <h3>Thanks, {form.name.split(" ")[0]}.</h3>
                 <p>We have your scope and will reply within one business day. Meanwhile, see the <Link href="/portfolio/">websites we&apos;ve built</Link>.</p>
               </div>
             ) : (
-              <form onSubmit={submit} className="wcc-form">
+              <form onSubmit={submit} className="wcc-form tgs-form">
                 <label htmlFor="wcc-name">Your name *</label>
                 <input id="wcc-name" autoComplete="name" value={form.name} onChange={(e) => set("name", e.target.value)} required />
                 <label htmlFor="wcc-email">Email *</label>

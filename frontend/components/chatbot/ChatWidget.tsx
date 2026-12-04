@@ -675,7 +675,7 @@ export default function ChatWidget() {
                     <button className="retry-btn" onClick={() => handleSend(msg.retryText)}>↺ Retry</button>
                   )}
                   {msg.form && !formDone && (
-                    <form className="lead-inline" onSubmit={submitInlineLead}>
+                    <form className="lead-inline tgs-form" onSubmit={submitInlineLead}>
                       <label className="lead-inline-label" htmlFor={`lead-service-${msg.id}`}>What do you need?</label>
                       <select id={`lead-service-${msg.id}`} name="service" required
                         defaultValue={guessLeadService(pathname, messages.filter(m => m.role === "user").map(m => m.content))}>
@@ -692,11 +692,15 @@ export default function ChatWidget() {
                         <option value="" disabled>Choose a timeline</option>
                         {LEAD_TIMELINES.map(x => <option key={x} value={x}>{x}</option>)}
                       </select>
-                      <input name="name" placeholder="Your name" required autoComplete="name" />
-                      <input name="email" type="email" placeholder="Email" required autoComplete="email" />
-                      <input name="phone" placeholder="Phone / WhatsApp (optional)" autoComplete="tel" />
-                      <input name="website" placeholder="Website (optional)" autoComplete="url" inputMode="url" />
-                      {formErr && <span className="lead-inline-err">{formErr}</span>}
+                      <label htmlFor={`lead-name-${msg.id}`}>Name *</label>
+                      <input id={`lead-name-${msg.id}`} name="name" placeholder="Your name" required autoComplete="name" />
+                      <label htmlFor={`lead-email-${msg.id}`}>Email address *</label>
+                      <input id={`lead-email-${msg.id}`} name="email" type="email" placeholder="Email" required autoComplete="email" />
+                      <label htmlFor={`lead-phone-${msg.id}`}>Phone / WhatsApp (optional)</label>
+                      <input id={`lead-phone-${msg.id}`} name="phone" placeholder="Phone / WhatsApp (optional)" autoComplete="tel" />
+                      <label htmlFor={`lead-website-${msg.id}`}>Website (optional)</label>
+                      <input id={`lead-website-${msg.id}`} name="website" placeholder="Website (optional)" autoComplete="url" inputMode="url" />
+                      {formErr && <span className="lead-inline-err" role="alert">{formErr}</span>}
                       <button type="submit" disabled={formBusy}>
                         {formBusy ? "Sending…" : "Send it over →"}
                       </button>

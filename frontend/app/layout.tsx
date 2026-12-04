@@ -4,6 +4,7 @@ import Script from "next/script";
 import "./globals.css";
 import "./studio-polish.css";
 import "./public-experience.css";
+import "./public-forms.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import QuickLinksSection from "@/components/sections/QuickLinksSection";

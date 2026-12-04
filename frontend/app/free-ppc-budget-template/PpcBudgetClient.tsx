@@ -137,25 +137,25 @@ export default function PpcBudgetClient() {
 
       {/* Calculator */}
       <section className="container pb-calc">
-        <div className="pb-inputs">
+        <div className="pb-inputs tgs-form">
           <h2>Your numbers</h2>
           <div className="pb-field">
-            <label>Monthly ad budget (₹)</label>
-            <input type="number" min={0} value={budget} onChange={(e) => setBudget(e.target.value)} />
+            <label htmlFor="ppc-monthly-budget">Monthly ad budget (₹)</label>
+            <input id="ppc-monthly-budget" type="number" min={0} value={budget} onChange={(e) => setBudget(e.target.value)} />
           </div>
           <div className="pb-field">
-            <label>Average cost-per-click (₹)</label>
-            <input type="number" min={0} step="0.5" value={cpc} onChange={(e) => setCpc(e.target.value)} />
+            <label htmlFor="ppc-average-cpc">Average cost-per-click (₹)</label>
+            <input id="ppc-average-cpc" type="number" min={0} step="0.5" value={cpc} onChange={(e) => setCpc(e.target.value)} />
             <span className="pb-hint">Typical India range: ₹8–₹60 depending on industry.</span>
           </div>
           <div className="pb-field">
-            <label>Landing-page conversion rate (%)</label>
-            <input type="number" min={0} step="0.1" value={convRate} onChange={(e) => setConvRate(e.target.value)} />
+            <label htmlFor="ppc-conversion-rate">Landing-page conversion rate (%)</label>
+            <input id="ppc-conversion-rate" type="number" min={0} step="0.1" value={convRate} onChange={(e) => setConvRate(e.target.value)} />
             <span className="pb-hint">2–4% is typical; great pages hit 5%+.</span>
           </div>
           <div className="pb-field">
-            <label>Primary goal</label>
-            <div className="pb-toggle">
+            <span id="ppc-goal-label" className="tgs-form-label">Primary goal</span>
+            <div className="pb-toggle" role="group" aria-labelledby="ppc-goal-label">
               <button type="button" className={goal === "leads" ? "active" : ""} onClick={() => setGoal("leads")}>Lead generation</button>
               <button type="button" className={goal === "sales" ? "active" : ""} onClick={() => setGoal("sales")}>Online sales</button>
             </div>
@@ -190,9 +190,9 @@ export default function PpcBudgetClient() {
 
       {/* Lead capture */}
       <section className="container pb-lead">
-        <div className="pb-lead__card">
+        <div className="pb-lead__card tgs-form-card">
           {status === "success" ? (
-            <div className="pb-success">
+            <div className="pb-success" role="status">
               <div className="pb-success__icon">✅</div>
               <h3>Your plan is downloading!</h3>
               <p>We&apos;ll also send a copy plus a free, no-obligation review of your numbers from a PPC specialist.</p>
@@ -202,15 +202,15 @@ export default function PpcBudgetClient() {
             <>
               <h2>Want a specialist to pressure-test this plan?</h2>
               <p>Get this budget plan emailed to you plus a free 1:1 review — we&apos;ll spot wasted spend and quick wins before you launch.</p>
-              <form onSubmit={handleSubmit} className="pb-form">
-                <input type="text" placeholder="Your name" value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} required />
-                <input type="email" placeholder="Your email" value={form.email} onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))} required />
+              <form onSubmit={handleSubmit} className="pb-form tgs-form tgs-form-actions">
+                <div className="tgs-field"><label htmlFor="ppc-lead-name">Name *</label><input id="ppc-lead-name" autoComplete="name" type="text" placeholder="Your name" value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} required /></div>
+                <div className="tgs-field"><label htmlFor="ppc-lead-email">Email address *</label><input id="ppc-lead-email" autoComplete="email" type="email" placeholder="Your email" value={form.email} onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))} required /></div>
                 <TurnstileWidget onToken={setTurnstileToken} />
                 <button type="submit" className="btn btn-primary" disabled={status === "loading"}>
                   {status === "loading" ? "Sending…" : "Email me the plan + free review →"}
                 </button>
               </form>
-              {error && <p className="pb-error">{error}</p>}
+              {error && <p className="pb-error" role="alert">{error}</p>}
               <p className="pb-note">🔒 No spam. We never share your data. Prefer to talk? <Link href="/contact">Contact us</Link>.</p>
             </>
           )}

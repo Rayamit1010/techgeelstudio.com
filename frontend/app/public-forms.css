@@ -1,0 +1,136 @@
+/* Explicitly opted-in public forms; never styles dashboard or account screens. */
+.tgs-form-card.tgs-form-card {
+  box-sizing: border-box;
+  min-width: 0;
+  border: 1px solid #aabdb0;
+  border-radius: 16px;
+  background: #fff;
+  color: #172b20;
+  box-shadow: 0 12px 32px #173b2310;
+}
+.tgs-form.tgs-form {
+  --form-ink: #172b20;
+  --form-muted: #465c50;
+  --form-line: #758e80;
+  --form-action: #174a35;
+  --form-hover: #103b2a;
+  --form-focus: #237653;
+  min-width: 0;
+  scroll-margin-top: 7rem;
+}
+.tgs-form.tgs-form :is(input, select, textarea):not([type="hidden"], [type="checkbox"], [type="radio"], [type="range"]) {
+  box-sizing: border-box;
+  color-scheme: light;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  border: 1px solid var(--form-line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--form-ink);
+  font: 400 1rem/1.35 var(--font-body, system-ui);
+  padding: .7rem .8rem;
+  box-shadow: none;
+}
+.tgs-form.tgs-form select { appearance: auto; }
+.tgs-form.tgs-form textarea { resize: vertical; min-height: 6rem; }
+.tgs-form.tgs-form input::placeholder, .tgs-form.tgs-form textarea::placeholder { color: #51665b; opacity: 1; }
+.tgs-form.tgs-form :is(input, select, textarea):not([type="hidden"]):focus,
+#main-content .tgs-form.tgs-form :is(input, select, textarea):not([type="hidden"]):focus {
+  border-color: var(--form-focus);
+  outline: 2px solid var(--form-focus);
+  outline-offset: 2px;
+}
+.tgs-form.tgs-form :is(label, .tgs-form-label) {
+  display: block;
+  color: var(--form-ink);
+  font-size: .89rem;
+  font-weight: 650;
+  line-height: 1.35;
+  text-transform: none;
+  letter-spacing: normal;
+  text-align: left;
+}
+.tgs-form.tgs-form .tgs-form-optional { color: var(--form-muted); font-weight: 400; }
+.tgs-form.tgs-form :is(button[type="submit"], button.btn[type="submit"]) {
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  max-width: 100%;
+  padding: .75rem 1.1rem;
+  border: 1px solid var(--form-action);
+  border-radius: 8px;
+  background: var(--form-action);
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  box-shadow: none;
+}
+.tgs-form.tgs-form button[type="submit"]:hover:not(:disabled) { background: var(--form-hover); transform: none; }
+.tgs-form.tgs-form button[type="submit"]:disabled { opacity: .75; cursor: wait; }
+.tgs-form.tgs-form :is(button, a):focus-visible { outline: 2px solid var(--form-focus); outline-offset: 3px; }
+.tgs-form.tgs-form :is([role="alert"], .tgs-form-error),
+.tgs-form-card.tgs-form-card > [role="alert"],
+.aud-hero > .aud-error[role="alert"] {
+  margin: .4rem 0 0;
+  padding: .65rem .8rem;
+  border-radius: 8px;
+  border: 1px solid #d6a69e;
+  background: #fff3f1;
+  color: #8b251d;
+  font-size: .9rem;
+  text-align: left;
+}
+.tgs-form.tgs-form .tgs-field { display: grid; min-width: 0; gap: .38rem; align-content: start; }
+.tgs-form.tgs-form .tgs-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem; }
+.tgs-form.tgs-form.tgs-form-inline,
+.tgs-form.tgs-form .tgs-form-inline {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: end;
+  gap: .75rem;
+}
+.tgs-form.tgs-form.tgs-form-actions {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: .85rem;
+  text-align: left;
+}
+.tgs-form.tgs-form.tgs-form-actions > :not(.tgs-field) { grid-column: 1 / -1; }
+.tgs-form.tgs-form.tgs-form-stack { display: grid; gap: .8rem; }
+.tgs-form.tgs-form :is(.aud-btn, .nl-btn) { width: auto; }
+.tgs-form.tgs-form .tgs-form-heading { display: grid; gap: .55rem; margin-bottom: 1.25rem; }
+.tgs-form.tgs-form .tgs-form-heading h2 { margin: 0; }
+.tgs-form.tgs-form .tgs-form-heading p { color: var(--form-muted); margin: 0; line-height: 1.55; }
+.tgs-form-kicker {
+  color: #235a40;
+  font-size: .75rem;
+  font-weight: 750;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.cta-form-wrap.tgs-form-card { overflow: visible; }
+.cta-form.tgs-form .cf-disclaimer { color: var(--form-muted); font-size: .82rem; margin: 0; }
+.cta-form.tgs-form :is(.cf-disclaimer a,.cf-book) { color: var(--form-action); text-underline-offset: .18em; }
+.aud-form.tgs-form { text-align: left; }
+.tgs-form .tgs-field .aud-input, .tgs-form .tgs-field .nl-input { min-width: 0; }
+.tgs-form .lds-skip { min-height: 44px; color: var(--form-action); }
+@media (max-width: 620px) {
+  .tgs-form.tgs-form .tgs-form-grid,
+  .tgs-form.tgs-form.tgs-form-actions,
+  .tgs-form.tgs-form.tgs-form-inline,
+  .tgs-form.tgs-form .tgs-form-inline { grid-template-columns: minmax(0,1fr); }
+  .tgs-form.tgs-form :is(.form-row,.fa-form__row,.co-row,.lds-grid) { grid-template-columns: minmax(0,1fr); }
+  .tgs-form.tgs-form :is(.aud-btn,.nl-btn) { width: 100%; }
+}
+.tgs-turnstile { width: 100%; min-width: 0; margin: .5rem 0; }
+.tgs-form-card.tgs-form-card :is(.fa-badge,.sc-badge) {
+  background: #edf4ec;
+  border-color: #abc3b0;
+  color: #235a40;
+}

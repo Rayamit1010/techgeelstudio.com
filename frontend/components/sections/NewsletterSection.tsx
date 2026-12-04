@@ -38,15 +38,17 @@ export default function NewsletterSection() {
           </div>
           <div className="nl-form-wrap">
             {status === "success" ? (
-              <div className="nl-success">
+              <div className="nl-success" role="status">
                 <span className="nl-success__icon">✅</span>
                 <h3>You&apos;re in!</h3>
                 <p>First email lands in your inbox this Friday. Whitelist <strong>hello@techgeekstudio.com</strong> to make sure it doesn&apos;t go to spam.</p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="nl-form">
-                <div className="nl-form__inner">
-                  <input
+              <form onSubmit={handleSubmit} className="nl-form tgs-form">
+                <div className="nl-form__inner tgs-form-inline">
+                  <div className="tgs-field">
+                  <label htmlFor="newsletter-email">Email address</label>
+                  <input id="newsletter-email" autoComplete="email"
                     type="email"
                     placeholder="your@email.com"
                     value={email}
@@ -54,11 +56,12 @@ export default function NewsletterSection() {
                     required
                     className="nl-input"
                   />
+                  </div>
                   <button type="submit" className="btn btn-primary nl-btn" disabled={status === "loading"}>
                     {status === "loading" ? "Subscribing..." : "Subscribe Free →"}
                   </button>
                 </div>
-                {status === "error" && <p className="nl-error">Something went wrong. Try again or email us directly.</p>}
+                {status === "error" && <p className="nl-error" role="alert">Something went wrong. Try again or email us directly.</p>}
                 <p className="nl-privacy">🔒 No spam, ever. Unsubscribe in one click.</p>
               </form>
             )}

@@ -143,18 +143,22 @@ export default function ContactClient() {
             {/* Form */}
             <div className="contact-form-col">
               {status === "success" && savedLead && !detailsDone ? (
-                <div className="contact-form">
+                <div className="contact-form tgs-form-card">
                   <LeadDetailsStep leadId={savedLead.id} token={savedLead.token} idPrefix="contact-details" onDone={() => setDetailsDone(true)} />
                 </div>
               ) : status === "success" ? (
-                <div className="contact-success">
+                <div className="contact-success" role="status">
                   <div className="success-icon">✅</div>
                   <h3>Got it! We&apos;ll reply within 1 business day.</h3>
                   <p>Check your WhatsApp and email — we&apos;ll confirm your free 30-min strategy session shortly.</p>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="contact-form">
-                  <h2>Get Your Free Strategy Call</h2>
+                <form onSubmit={handleSubmit} className="contact-form tgs-form tgs-form-card" aria-labelledby="contact-form-title">
+                  <div className="tgs-form-heading">
+                    <span className="tgs-form-kicker">Free consultation</span>
+                    <h2 id="contact-form-title">Get Your Free Strategy Call</h2>
+                    <p>Tell us what you want to improve. We’ll review your enquiry before getting in touch.</p>
+                  </div>
                   {selectedPlan && <p className="form-note" style={{ textAlign: "left", color: "#2563EB" }}>Planning for the <strong>{selectedPlan}</strong> plan. We&apos;ll confirm fit on the call.</p>}
                   <div className="form-row">
                     <div className="form-group">
@@ -167,18 +171,18 @@ export default function ContactClient() {
                     </div>
                   </div>
                   <div className="form-group">
-                    <label htmlFor="contact-website">Website URL</label>
+                    <label htmlFor="contact-website">Website URL <span className="tgs-form-optional">(optional)</span></label>
                     <input id="contact-website" type="url" autoComplete="url" name="website" value={form.website} onChange={handleChange} placeholder="https://yourwebsite.com" />
                   </div>
                   <div className="form-group">
-                    <label htmlFor="contact-goal">What should improve first?</label>
+                    <label htmlFor="contact-goal">What should improve first? *</label>
                     <select id="contact-goal" name="goal" value={form.goal} onChange={handleChange} required>
                       <option value="">Choose one goal</option>
                       {LEAD_GOALS.map((goal) => <option key={goal}>{goal}</option>)}
                     </select>
                   </div>
                   <TurnstileWidget onToken={setTurnstileToken} />
-                  {error && <div className="form-error">{error}</div>}
+                  {error && <div className="form-error" role="alert">{error}</div>}
                   <button type="submit" className="btn btn-primary" disabled={status === "sending"} style={{ width: "100%" }}>
                     {status === "sending" ? "Sending..." : "Request My Free Strategy Call →"}
                   </button>

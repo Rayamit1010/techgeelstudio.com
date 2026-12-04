@@ -203,7 +203,7 @@ export default function AuditScorecard({ config }: { config: ScorecardConfig }) 
             )}
           </div>
 
-          <div className="asc-form-card">
+          <div className="asc-form-card tgs-form-card">
             {status === "success" ? (
               <div className="asc-success">
                 <h3>Thanks, {form.name.split(" ")[0]}.</h3>
@@ -211,7 +211,7 @@ export default function AuditScorecard({ config }: { config: ScorecardConfig }) 
                 <p>{config.success.linkPrefix} <Link href={config.success.href}>{config.success.label}</Link>.</p>
               </div>
             ) : (
-              <form onSubmit={submit} className="asc-form">
+              <form onSubmit={submit} className="asc-form tgs-form">
                 <label htmlFor="asc-name">Your name *</label>
                 <input id="asc-name" autoComplete="name" value={form.name} onChange={(e) => set("name", e.target.value)} required />
                 <label htmlFor="asc-email">Email *</label>

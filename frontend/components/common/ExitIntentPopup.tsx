@@ -320,190 +320,35 @@ export default function ExitIntentPopup() {
                 ))}
               </ul>
 
-              <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "0.55rem" }} noValidate>
-                <div style={{ position: "relative", display: "flex", alignItems: "center" }}>
-                  <svg
-                    className="ep-field-icon"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    style={{ position: "absolute", left: "0.85rem", color: "rgba(15, 23, 42, 0.35)", pointerEvents: "none", flexShrink: 0 }}
-                  >
-                    <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
-                    <circle cx="12" cy="7" r="4" />
-                  </svg>
-                  <input
-                    type="text"
-                    placeholder="Name *"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    disabled={loading}
-                    autoComplete="name"
-                    style={{
-                      width: "100%",
-                      padding: "0.78rem 1rem 0.78rem 2.5rem",
-                      boxSizing: "border-box",
-                      background: "rgba(15, 23, 42, 0.05)",
-                      border: "1px solid rgba(15, 23, 42, 0.11)",
-                      borderRadius: "10px",
-                      color: "#0F172A",
-                      fontSize: "0.875rem",
-                      outline: "none",
-                      transition: "border-color 0.2s",
-                    }}
-                    onFocus={(e) => (e.target.style.borderColor = "rgba(37,99,235,0.45)")}
-                    onBlur={(e) => (e.target.style.borderColor = "rgba(15, 23, 42, 0.11)")}
-                  />
+              <form onSubmit={handleSubmit} className="tgs-form tgs-form-stack" noValidate>
+                <div className="tgs-field">
+                  <label htmlFor="ep-name">Name *</label>
+                  <input id="ep-name" type="text" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} disabled={loading} required />
                 </div>
-
-                <div style={{ position: "relative", display: "flex", alignItems: "center" }}>
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    style={{ position: "absolute", left: "0.85rem", color: "rgba(15, 23, 42, 0.35)", pointerEvents: "none", flexShrink: 0 }}
-                  >
-                    <rect x="2" y="4" width="20" height="16" rx="2" />
-                    <path d="M2 7l10 7 10-7" />
-                  </svg>
-                  <input
-                    type="email"
-                    placeholder="Email *"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    disabled={loading}
-                    autoComplete="email"
-                    style={{
-                      width: "100%",
-                      padding: "0.78rem 1rem 0.78rem 2.5rem",
-                      boxSizing: "border-box",
-                      background: "rgba(15, 23, 42, 0.05)",
-                      border: "1px solid rgba(15, 23, 42, 0.11)",
-                      borderRadius: "10px",
-                      color: "#0F172A",
-                      fontSize: "0.875rem",
-                      outline: "none",
-                      transition: "border-color 0.2s",
-                    }}
-                    onFocus={(e) => (e.target.style.borderColor = "rgba(37,99,235,0.45)")}
-                    onBlur={(e) => (e.target.style.borderColor = "rgba(15, 23, 42, 0.11)")}
-                  />
+                <div className="tgs-field">
+                  <label htmlFor="ep-email">Email address *</label>
+                  <input id="ep-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} disabled={loading} required />
                 </div>
-
-                <div style={{ position: "relative", display: "flex", alignItems: "center" }}>
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    style={{ position: "absolute", left: "0.85rem", color: "rgba(15, 23, 42, 0.35)", pointerEvents: "none", flexShrink: 0 }}
-                  >
-                    <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.05 1.18 2 2 0 012 .02h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
-                  </svg>
-                  <input
-                    type="tel"
-                    placeholder="Phone *"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    disabled={loading}
-                    autoComplete="tel"
-                    style={{
-                      width: "100%",
-                      padding: "0.78rem 1rem 0.78rem 2.5rem",
-                      boxSizing: "border-box",
-                      background: "rgba(15, 23, 42, 0.05)",
-                      border: "1px solid rgba(15, 23, 42, 0.11)",
-                      borderRadius: "10px",
-                      color: "#0F172A",
-                      fontSize: "0.875rem",
-                      outline: "none",
-                      transition: "border-color 0.2s",
-                    }}
-                    onFocus={(e) => (e.target.style.borderColor = "rgba(37,99,235,0.45)")}
-                    onBlur={(e) => (e.target.style.borderColor = "rgba(15, 23, 42, 0.11)")}
-                  />
+                <div className="tgs-field">
+                  <label htmlFor="ep-phone">Phone *</label>
+                  <input id="ep-phone" type="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} disabled={loading} required />
                 </div>
-
-                <div style={{ position: "relative", display: "flex", alignItems: "center" }}>
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    style={{ position: "absolute", left: "0.85rem", color: "rgba(15, 23, 42, 0.35)", pointerEvents: "none", flexShrink: 0 }}
-                  >
-                    <rect x="2" y="3" width="20" height="18" rx="2" />
-                    <path d="M8 10h8M8 14h5" />
-                  </svg>
-                  <select
-                    value={service}
-                    onChange={(e) => setService(e.target.value)}
-                    disabled={loading}
-                    style={{
-                      width: "100%",
-                      padding: "0.78rem 1rem 0.78rem 2.5rem",
-                      boxSizing: "border-box",
-                      background: "rgba(15, 23, 42, 0.05)",
-                      border: "1px solid rgba(15, 23, 42, 0.11)",
-                      borderRadius: "10px",
-                      color: "#0F172A",
-                      fontSize: "0.875rem",
-                      outline: "none",
-                      transition: "border-color 0.2s",
-                      appearance: "none",
-                      WebkitAppearance: "none",
-                      backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='rgba(15, 23, 42, 0.4)' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")`,
-                      backgroundRepeat: "no-repeat",
-                      backgroundPosition: "right 0.9rem center",
-                      paddingRight: "2.2rem",
-                    }}
-                    onFocus={(e) => (e.currentTarget.style.borderColor = "rgba(37,99,235,0.45)")}
-                    onBlur={(e) => (e.currentTarget.style.borderColor = "rgba(15, 23, 42, 0.11)")}
-                  >
-                    <option value="">Select Service *</option>
-                    {SERVICES.map((s) => (
-                      <option key={s} value={s}>
-                        {s}
-                      </option>
-                    ))}
+                <div className="tgs-field">
+                  <label htmlFor="ep-service">Service *</label>
+                  <select id="ep-service" value={service} onChange={(e) => setService(e.target.value)} disabled={loading} required>
+                    <option value="">Choose a service</option>
+                    {SERVICES.map((s) => <option key={s} value={s}>{s}</option>)}
                   </select>
                 </div>
-
                 {error && (
-                  <div style={{ fontSize: "0.78rem", color: "#7C3AED", background: "rgba(124,58,237,0.08)", border: "1px solid rgba(124,58,237,0.2)", padding: "0.45rem 0.75rem", borderRadius: "8px" }} role="alert">
+                  <div className="tgs-form-error" role="alert">
                     {error}
                   </div>
                 )}
                 <button
                   type="submit"
                   disabled={loading}
-                  style={{
-                    width: "100%",
-                    padding: "0.9rem 1.5rem",
-                    background: "linear-gradient(135deg, #2563EB 0%, #0AE88A 100%)",
-                    color: "#000",
-                    fontWeight: 800,
-                    fontSize: "0.92rem",
-                    border: "none",
-                    borderRadius: "12px",
-                    cursor: loading ? "not-allowed" : "pointer",
-                    transition: "opacity 0.2s, transform 0.15s",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    gap: "0.3rem",
-                    opacity: loading ? 0.58 : 1,
-                  }}
+
                 >
                   {loading ? (
                     <span style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>

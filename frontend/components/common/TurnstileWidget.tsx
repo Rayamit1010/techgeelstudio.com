@@ -38,7 +38,10 @@ export default function TurnstileWidget({ onToken }: { onToken: (token: string) 
         clearInterval(interval);
         ts.render(containerRef.current, {
           sitekey: SITE_KEY,
-          theme: "dark",
+          // Normal is 300px wide; use Cloudflare’s compact presentation
+          // when the form does not have enough horizontal room.
+          theme: "light",
+          size: containerRef.current.clientWidth < 300 ? "compact" : "normal",
           callback: (token: string) => onTokenRef.current(token),
           "expired-callback": () => onTokenRef.current(""),
           "error-callback": () => onTokenRef.current(""),
@@ -53,7 +56,7 @@ export default function TurnstileWidget({ onToken }: { onToken: (token: string) 
   return (
     <>
       <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="afterInteractive" />
-      <div ref={containerRef} style={{ margin: "0.5rem 0" }} aria-label="Security check" />
+      <div ref={containerRef} className="tgs-turnstile" aria-label="Security check" />
     </>
   );
 }

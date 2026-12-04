@@ -57,7 +57,7 @@ body:has(.navbar) :is(.faq-question,.sdt-faq-q,summary) { min-height: 52px; }
 body:has(.navbar) :is(.faq-item.open,.sdt-faq-item--open) { background: #edf2e6; }
 body:has(.navbar) :is(.faq-question,.sdt-faq-q) { padding-inline: 12px; }
 body:has(.navbar) :is(.faq-answer,.sdt-faq-a) p { padding-inline: 12px; }
-body:has(.navbar) :is(input,select,textarea):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]):not([type=submit]) {
+body:has(.navbar) :is(input,select,textarea):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]):not([type=submit]):not(.tgs-form *) {
   background-color: #fffefa; color: #142e24; border-color: #9fb49b; border-radius: 8px; min-height: 46px;
 }
 body:has(.navbar) :is(input,textarea)::placeholder { color: #68796c; opacity: 1; }

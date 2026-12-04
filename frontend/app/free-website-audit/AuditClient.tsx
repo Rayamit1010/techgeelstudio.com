@@ -129,21 +129,23 @@ export default function AuditClient() {
         <h1>Free <span className="aud-grad">AI Website Audit</span></h1>
         <p className="aud-sub">Enter a public webpage URL to get an automated SEO health score and a list of checks you can act on.</p>
 
-        <form onSubmit={runAudit} className="aud-form">
-          <input
+        <form onSubmit={runAudit} className="aud-form tgs-form tgs-form-inline">
+          <div className="tgs-field">
+          <label htmlFor="instant-audit-url">Website URL</label>
+          <input id="instant-audit-url" autoComplete="url"
             type="text"
             inputMode="url"
             placeholder="yourwebsite.com"
             value={url}
             onChange={(e) => setUrl(e.target.value)}
             className="aud-input"
-            aria-label="Website URL to audit"
           />
+          </div>
           <button type="submit" className="aud-btn" disabled={phase === "loading"}>
             {phase === "loading" ? "Analyzing…" : "Audit my site →"}
           </button>
         </form>
-        {error && <p className="aud-error">{error}</p>}
+        {error && <p className="aud-error" role="alert">{error}</p>}
         {phase === "loading" && <p className="aud-hint">Fetching your page and running checks…</p>}
       </header>
 
@@ -189,16 +191,16 @@ export default function AuditClient() {
 
           {/* Gate */}
           {!unlocked && (openReport || hiddenCount > 0) && (
-            <div className="aud-gate">
+            <div className="aud-gate tgs-form-card">
               <h3>{openReport ? "Want to discuss the results?" : "Unlock your full report"}</h3>
               <p>
                 {openReport
                   ? `All ${report.checks.length} checks are shown above. Leave your details if you’d like us to follow up on the findings.`
                   : `See all ${report.checks.length} checks and exactly how to fix the ${hiddenCount} hidden items. You can also leave your details for follow-up.`}
               </p>
-              <form onSubmit={unlock} className="aud-gate-form">
-                <input type="text" placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)} required className="aud-input" aria-label="Your name" />
-                <input type="email" placeholder="you@company.com" value={email} onChange={(e) => setEmail(e.target.value)} required className="aud-input" aria-label="Your email" />
+              <form onSubmit={unlock} className="aud-gate-form tgs-form tgs-form-actions">
+                <div className="tgs-field"><label htmlFor="audit-gate-name">Name *</label><input id="audit-gate-name" autoComplete="name" type="text" placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)} required className="aud-input" /></div>
+                <div className="tgs-field"><label htmlFor="audit-gate-email">Email address *</label><input id="audit-gate-email" autoComplete="email" type="email" placeholder="you@company.com" value={email} onChange={(e) => setEmail(e.target.value)} required className="aud-input" /></div>
                 <TurnstileWidget onToken={setTurnstileToken} />
                 <button type="submit" className="aud-btn" disabled={submitting}>{submitting ? "Sending…" : openReport ? "Request follow-up →" : "Unlock full report →"}</button>
               </form>
