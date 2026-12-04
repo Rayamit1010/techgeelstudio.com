@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SolutionCTA, SolutionLayout, solutionMetadata } from "@/components/solutions/SolutionLayout";
+import { ActionArrow, SolutionCTA, SolutionLayout, solutionMetadata } from "@/components/solutions/SolutionLayout";
 import styles from "@/components/solutions/solutions.module.css";
 import { customSoftwarePath, existingTechnologies, technologiesPath, technologyGroups, technologyPages } from "@/lib/technology-services";
 
@@ -9,7 +9,7 @@ export const metadata = solutionMetadata("Web Development Technologies & Platfor
 export default function TechnologiesPage() {
   return (
     <SolutionLayout trail={[{ name: "Technologies", path: technologiesPath }]} label="Development technologies" title="Choose a stack that fits the work" intro={description}
-      actions={<><a className={styles.primary} href="#platforms">Explore technologies <span aria-hidden="true">↓</span></a><Link className={styles.textLink} href={customSoftwarePath}>See what we build →</Link></>}>
+      actions={<><a className={styles.primary} href="#platforms">Explore technologies <ActionArrow down /></a><Link className={styles.textLink} href={customSoftwarePath}>See what we build →</Link></>}>
       <nav className={styles.jump} aria-label="Technology categories">
         {technologyGroups.map(({ id, label }) => <a key={id} href={"#" + id}>{label}</a>)}
       </nav>

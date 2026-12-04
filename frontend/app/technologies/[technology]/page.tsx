@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { contactPath, SolutionCTA, SolutionLayout, solutionMetadata } from "@/components/solutions/SolutionLayout";
+import { ActionArrow, contactPath, SolutionCTA, SolutionLayout, solutionMetadata } from "@/components/solutions/SolutionLayout";
 import ProjectEvidence from "@/components/solutions/ProjectEvidence";
 import { technologyWork } from "@/lib/solution-work";
 import styles from "@/components/solutions/solutions.module.css";
@@ -37,7 +37,7 @@ export default async function TechnologyPage({ params }: Props) {
   return (
     <SolutionLayout trail={[{name:"Technologies",path:technologiesPath},{name:t.name,path:technologiesPath + t.slug + "/"}]}
       label={label} title={t.name + " development"} intro={t.summary}
-      actions={<><Link className={styles.primary} href={contactPath}>Discuss your {t.name} project <span aria-hidden="true">↗</span></Link><Link className={styles.textLink} href={technologiesPath}>Compare technologies →</Link></>}
+      actions={<><Link className={styles.primary} href={contactPath}>Discuss your {t.name} project <ActionArrow /></Link><Link className={styles.textLink} href={technologiesPath}>Compare technologies →</Link></>}
       visual={<aside className={styles.workflow} aria-labelledby="tech-project-scope">
         <p className={styles.flowLabel}>Example deliverables</p><h2 id="tech-project-scope">{t.headline}</h2>
         <ul className={styles.flowRows} style={{ marginTop: "1rem" }}>

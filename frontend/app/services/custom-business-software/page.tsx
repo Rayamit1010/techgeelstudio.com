@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { customSoftwarePath, dashboardsPath, technologiesPath } from "@/lib/technology-services";
-import { contactPath, SolutionCTA, SolutionLayout, solutionMetadata } from "@/components/solutions/SolutionLayout";
+import { ActionArrow, contactPath, SolutionCTA, SolutionLayout, solutionMetadata } from "@/components/solutions/SolutionLayout";
 import styles from "@/components/solutions/solutions.module.css";
 
 const title = "Custom Dashboards, CRM & CMS Development";
@@ -16,7 +16,7 @@ const solutions = [
 export default function CustomBusinessSoftware() {
   return (
     <SolutionLayout trail={[{name:"Services",path:"/services/"},{name:"Custom Business Software",path:customSoftwarePath}]} label="Custom business software" title="Custom Dashboards, CRMs & CMSs" intro={description}
-      actions={<><Link className={styles.primary} href={contactPath}>Discuss your workflow <span aria-hidden="true">↗</span></Link><a className={styles.textLink} href="#what-we-build">See what we build</a></>}
+      actions={<><Link className={styles.primary} href={contactPath}>Discuss your workflow <ActionArrow /></Link><a className={styles.textLink} href="#what-we-build">See what we build</a></>}
       visual={<figure className={styles.workflow}>
         <figcaption className={styles.flowLabel}>Example · Lead to follow-up</figcaption>
         <ol className={styles.flowRows}>

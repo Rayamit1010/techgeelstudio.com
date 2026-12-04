@@ -16,6 +16,12 @@ export function solutionMetadata(title: string, description: string, path: strin
   };
 }
 
+export function ActionArrow({ down = false }: { down?: boolean }) {
+  return <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+    <path d={down ? "M10 4v11m-4-4 4 4 4-4" : "M5 15 15 5m-7 0h7v7"} />
+  </svg>;
+}
+
 type Crumb = { name: string; path: string };
 
 export function SolutionLayout({ trail, label, title, intro, visual, actions, children }: {
@@ -53,7 +59,7 @@ export function SolutionCTA({ title, description, label = "Tell us about your pr
   return (
     <section className={styles.cta} aria-labelledby="solution-cta">
       <div><h2 id="solution-cta">{title}</h2><p>{description}</p></div>
-      <Link className={styles.primary} href={contactPath}>{label} <span aria-hidden="true">↗</span></Link>
+      <Link className={styles.primary} href={contactPath}>{label} <ActionArrow /></Link>
     </section>
   );
 }

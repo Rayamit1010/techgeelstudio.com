@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { customSoftwarePath, dashboardsPath, technologiesPath } from "@/lib/technology-services";
 import { studioWork } from "@/lib/solution-work";
-import { contactPath, SolutionCTA, SolutionLayout, solutionMetadata } from "@/components/solutions/SolutionLayout";
+import { ActionArrow, contactPath, SolutionCTA, SolutionLayout, solutionMetadata } from "@/components/solutions/SolutionLayout";
 import ProjectEvidence from "@/components/solutions/ProjectEvidence";
 import styles from "@/components/solutions/solutions.module.css";
 
@@ -16,14 +16,19 @@ const useCases = [
 
 export default function DashboardDevelopmentPage() {
   return (
-    <SolutionLayout trail={[{name:"Services",path:"/services/"},{name:"Custom Business Software",path:customSoftwarePath},{name:"Dashboard Development",path:dashboardsPath}]} label="Custom dashboard development" title="See what needs attention before it becomes a problem" intro={description}
-      actions={<><Link className={styles.primary} href={contactPath}>Discuss your dashboard <span aria-hidden="true">↗</span></Link><a className={styles.textLink} href="#dashboard-options">Explore dashboard types</a></>}
+    <SolutionLayout trail={[{name:"Services",path:"/services/"},{name:"Custom Business Software",path:customSoftwarePath},{name:"Dashboard Development",path:dashboardsPath}]} label="Custom dashboard development" title="Know what needs attention." intro={description}
+      actions={<><Link className={styles.primary} href={contactPath}>Discuss your dashboard <ActionArrow /></Link><a className={styles.textLink} href="#dashboard-options">Explore dashboard types</a></>}
       visual={<figure className={styles.workflow}>
-        <figcaption className={styles.flowLabel}>Example · Operations review</figcaption>
+        <figcaption className={styles.flowLabel}>Illustrative dashboard · Sample data</figcaption>
+        <div className={styles.kpis}>
+          <div><strong>12</strong><span>Open enquiries</span></div>
+          <div><strong>3</strong><span>Need a follow-up</span></div>
+        </div>
+        <p className={styles.flowLabel}>Action queue</p>
         <ul className={styles.flowRows}>
-          <li><span aria-hidden="true">01</span> Which items are overdue?</li>
-          <li><span aria-hidden="true">02</span> Who owns the next action?</li>
-          <li><span aria-hidden="true">03</span> When was each source last updated?</li>
+          <li><span aria-hidden="true">01</span> Review unassigned enquiries</li>
+          <li><span aria-hidden="true">02</span> Follow up with pending proposals</li>
+          <li><span aria-hidden="true">03</span> Check last data refresh</li>
         </ul>
       </figure>}>
       <section id="dashboard-options" className={styles.section} aria-labelledby="dashboard-types">
