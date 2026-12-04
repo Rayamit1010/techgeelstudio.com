@@ -34,13 +34,13 @@
   outline: 3px solid #a76530;
   outline-offset: 3px;
 }
-#main-content > div:has(> :is(#hero,.pf-hero,.contact-hero)) .btn.btn-primary {
+#main-content > div:has(> :is(#hero,.pf-hero,.contact-hero)) .btn.btn-primary:not(.tgs-form *) {
   background: #20523e;
   color: #fff;
   box-shadow: none;
 }
-#main-content > div:has(> :is(#hero,.pf-hero,.contact-hero)) .btn.btn-primary:hover { background: #173e2f; }
-#main-content > div:has(> :is(#hero,.pf-hero,.contact-hero)) :is(.btn,.filter-btn) {
+#main-content > div:has(> :is(#hero,.pf-hero,.contact-hero)) .btn.btn-primary:not(.tgs-form *):hover { background: #173e2f; }
+#main-content > div:has(> :is(#hero,.pf-hero,.contact-hero)) :is(.btn,.filter-btn):not(.tgs-form *) {
   min-block-size: 44px;
   border-radius: 8px;
 }
@@ -113,12 +113,12 @@
   line-height: 1.08;
   text-wrap: balance;
 }
-#main-content > div:has(> .contact-hero) :is(.contact-form,.contact-info-card) {
+#main-content > div:has(> .contact-hero) :is(.contact-form,.contact-info-card):not(.tgs-form-card) {
   border: 1px solid var(--studio-line);
   border-radius: 12px;
   box-shadow: 0 9px 30px #183b2810;
 }
-#main-content > div:has(> .contact-hero) .contact-form :is(input,select,textarea):not([type=checkbox]):not([type=hidden]) {
+#main-content > div:has(> .contact-hero) .contact-form :is(input,select,textarea):not([type=checkbox]):not([type=hidden]):not(.tgs-form *) {
   min-height: 44px;
   border-radius: 7px;
   border-color: #92a89b;

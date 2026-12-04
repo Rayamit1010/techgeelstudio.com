@@ -82,9 +82,9 @@ export default function FreeSeoChecklistClient() {
               </ul>
             </div>
 
-            <div className="sc-form-card">
+            <div className="sc-form-card tgs-form-card">
               {status === "success" ? (
-                <div className="sc-success">
+                <div className="sc-success" role="status">
                   <div className="sc-success__icon">✅</div>
                   <h3>Your checklist is downloading!</h3>
                   <p>If it didn&apos;t start automatically, grab it here:</p>
@@ -103,22 +103,22 @@ export default function FreeSeoChecklistClient() {
                     <h2>Get the Checklist</h2>
                     <p>Enter your details and the PDF is yours instantly.</p>
                   </div>
-                  <form onSubmit={handleSubmit} className="sc-form">
+                  <form onSubmit={handleSubmit} className="sc-form tgs-form">
                     <div className="sc-form__group">
-                      <label>Your Name <span>*</span></label>
-                      <input type="text" placeholder="Rahul Mehra" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} required />
+                      <label htmlFor="seo-checklist-name">Your Name <span>*</span></label>
+                      <input id="seo-checklist-name" autoComplete="name" type="text" placeholder="Rahul Mehra" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} required />
                     </div>
                     <div className="sc-form__group">
-                      <label>Email Address <span>*</span></label>
-                      <input type="email" placeholder="rahul@company.com" value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))} required />
+                      <label htmlFor="seo-checklist-email">Email Address <span>*</span></label>
+                      <input id="seo-checklist-email" autoComplete="email" type="email" placeholder="rahul@company.com" value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))} required />
                     </div>
                     <div className="sc-form__group">
-                      <label>Website (optional)</label>
-                      <input type="url" placeholder="https://yourwebsite.com" value={form.website} onChange={e => setForm(f => ({ ...f, website: e.target.value }))} />
+                      <label htmlFor="seo-checklist-website">Website (optional)</label>
+                      <input id="seo-checklist-website" autoComplete="url" type="url" placeholder="https://yourwebsite.com" value={form.website} onChange={e => setForm(f => ({ ...f, website: e.target.value }))} />
                     </div>
                     <div className="sc-form__group">
-                      <label>Business Type (optional)</label>
-                      <select value={form.business} onChange={e => setForm(f => ({ ...f, business: e.target.value }))}>
+                      <label htmlFor="seo-checklist-business">Business Type (optional)</label>
+                      <select id="seo-checklist-business" value={form.business} onChange={e => setForm(f => ({ ...f, business: e.target.value }))}>
                         <option value="">Select type</option>
                         <option>E-Commerce / D2C</option>
                         <option>SaaS / Tech</option>
@@ -130,7 +130,7 @@ export default function FreeSeoChecklistClient() {
                       </select>
                     </div>
                     <TurnstileWidget onToken={setTurnstileToken} />
-                    {error && <p className="sc-error">{error}</p>}
+                    {error && <p className="sc-error" role="alert">{error}</p>}
                     <button type="submit" className="btn btn-primary sc-submit" disabled={status === "loading"}>
                       {status === "loading" ? "Preparing your download..." : "⬇ Get the Free Checklist"}
                     </button>

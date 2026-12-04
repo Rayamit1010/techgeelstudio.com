@@ -58,9 +58,9 @@ export default function LeadDetailsStep({
   const id = (name: string) => `${idPrefix}-${name}`;
 
   return (
-    <form className={`lds lds--${variant}`} onSubmit={submit} noValidate>
+    <form className={`lds lds--${variant} tgs-form`} onSubmit={submit} noValidate>
       <p className="lds-lead">
-        <strong>Your request is in.</strong> Two quick answers help us prepare something specific for your call. Optional.
+        <strong>Your request is in.</strong> You can add a few details to help us prepare, or skip this step.
       </p>
 
       <div className="lds-grid">
