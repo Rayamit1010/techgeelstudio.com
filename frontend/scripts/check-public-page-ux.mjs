@@ -28,6 +28,19 @@ for (const route of publicRoutes) {
     assert.equal(markup.split('id="' + target + '"').length - 1, 1, "missing/duplicate link target: " + route + "#" + target);
   }
 }
+for (const route of ["/", "/contact/", "/technologies/"]) {
+  const footer = (await html(route)).match(/<footer\b[^>]*id="site-footer"[^>]*>[\s\S]*?<\/footer>/)?.[0];
+  assert.ok(footer, "missing shared footer: " + route);
+  for (const item of [
+    'aria-labelledby="footer-services"', 'aria-labelledby="footer-quick-links"',
+    'aria-labelledby="footer-contact"', 'aria-label="Legal"',
+    'mailto:hello@techgeekstudio.com', 'tel:+919354223369', 'https://wa.me/919354223369',
+    'class="footer__support"', 'Hostinger Partner', '/privacy-policy/', '/company-policies/',
+    '/portal/login/', '/free-website-audit/',
+  ]) assert.ok(footer.includes(item), "missing footer element " + item + " on " + route);
+  assert.ok(!footer.includes(".footer::before"), "footer decoration must not paint over links");
+}
+
 const blog = await html("/blog/");
 assert.ok(blog.includes('id="blog-search"') && blog.includes('for="blog-search"'), "search field label missing");
 assert.ok(blog.includes('aria-label="Filter articles by topic"') && blog.includes('aria-pressed="true"'), "filter state missing");

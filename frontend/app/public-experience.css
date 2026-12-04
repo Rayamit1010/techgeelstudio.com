@@ -93,11 +93,6 @@ body:has(.navbar) .sdt-services-hdr h2 span { color: #37644e !important; }
 .service-scope__list li > span:last-child > span { display: block; margin-top: 6px; font-size: 12px; line-height: 1.6; color: #c2d3c4; }
 .service-scope__link { display: flex; align-items: center; justify-content: space-between; min-height: 46px; gap: 16px; margin-top: 8px; padding: 12px 15px; border-radius: 7px; background: #dfebae; color: #234532; font-size: 13px; font-weight: 700; }
 .service-scope__link:hover { background: #ecf4cd; color: #142e24; }
-body:has(.navbar) .footer { background: #edf0e5; border-top-color: #c3d2bb; }
-body:has(.navbar) .footer::before { background: #c3d2bb; }
-body:has(.navbar) :is(.footer__link,.footer__contact-list a) { color: #435b4d; }
-body:has(.navbar) :is(.footer__link,.footer__contact-list a):hover { color: #1d4934; text-decoration: underline; text-underline-offset: 4px; }
-body:has(.navbar) .footer__social-link { min-height: 44px; min-width: 44px; }
 body:has(.navbar) .mob-nav__cta { background: #20523e; color: #fff; }
 body:has(.navbar) .mob-nav__item--active { color: #20523e; }
 body:has(.navbar) .chat-toggle { background: #20523e; box-shadow: 0 5px 16px #17382c26; }
