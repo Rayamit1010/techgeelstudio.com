@@ -134,3 +134,7 @@
   border-color: #abc3b0;
   color: #235a40;
 }
+#main-content .contact-form.tgs-form-card {
+  padding: clamp(1rem, 3.5vw, 2.25rem);
+}
+.tgs-form .tgs-form-heading + .form-row { margin-top: 0; }
