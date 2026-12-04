@@ -24,6 +24,29 @@ for (const file of officialLogoNames) {
   assert.ok(homeTech.includes('src="' + asset + '"'), "missing official logo: " + file);
   assert.ok((await readFile(join(root, asset))).byteLength > 100, "empty logo: " + file);
 }
+const directoryMarks = {
+  "/services/wordpress-development/": ["wordpress.png"],
+  "/technologies/html-css/": ["html5.svg", "css.svg"],
+  "/technologies/typescript/": ["typescript.svg"],
+  "/technologies/react/": ["react.svg"],
+  "/technologies/nextjs/": ["nextjs.svg"],
+  "/technologies/php/": ["php.svg"],
+  "/technologies/python/": ["python.svg"],
+};
+const directoryCards = [...hub.matchAll(/<a(?=[^>]+aria-label="Explore [^"]+ development")[^>]*href="([^"]+)"[^>]*>[\s\S]*?<\/a>/g)];
+assert.equal(directoryCards.length, technologyPages.length + existingTechnologies.length);
+assert.equal(new Set(directoryCards.map(([, href]) => href)).size, directoryCards.length);
+for (const [card, href] of directoryCards) {
+  const expected = directoryMarks[href] ?? [];
+  const actual = [...card.matchAll(/<img[^>]*src="\/technologies\/marks\/([^"]+)"/g)].map(([, filename]) => filename);
+  assert.deepEqual(actual, expected, "incorrect mark or text fallback for " + href);
+  assert.equal((card.match(/<h3(?:[ >])/g) ?? []).length, 1, "missing visible technology name: " + href);
+  for (const filename of expected) {
+    assert.ok((await readFile(join(root, "technologies", "marks", filename))).byteLength > 100, "missing file: " + filename);
+  }
+}
+assert.ok(hub.includes("https://creativecommons.org/licenses/by/3.0/"));
+assert.ok(hub.includes("https://creativecommons.org/licenses/by-sa/4.0/"));
 assert.ok(homeTech.includes("Technologies we use"));
 assert.match(home, /<a[^>]+class="navbar__link[^"]*"[^>]*>Technologies<\/a>/, "missing primary Technologies navigation");
 const paths = [customSoftwarePath, dashboardsPath, technologiesPath, ...technologyPages.map((t) => technologiesPath + t.slug + "/")];
