@@ -1,3 +1,5 @@
+import ProjectEvidence from "@/components/solutions/ProjectEvidence";
+import { studioWork } from "@/lib/solution-work";
 import type { Metadata } from "next";
 import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate";
 import FAQSection from "@/components/sections/FAQSection";
@@ -178,6 +180,7 @@ export default function CrmPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <ServiceDetailTemplate {...data} />
+      <ProjectEvidence embedded work={[studioWork.crm]} subject="CRM" />
       <FAQSection
         pageSlug="services/crm"
         title="CRM Development FAQs"

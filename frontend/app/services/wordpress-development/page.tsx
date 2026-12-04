@@ -1,3 +1,5 @@
+import ProjectEvidence from "@/components/solutions/ProjectEvidence";
+import { technologyWork } from "@/lib/solution-work";
 import type { Metadata } from "next";
 import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate";
 import FAQSection from "@/components/sections/FAQSection";
@@ -142,6 +144,7 @@ export default function WordPressDevelopmentPage() {
         ]}
       />
       <HostingerPartnerSection service="Website Design & Development" />
+      <ProjectEvidence embedded work={technologyWork("wordpress")} subject="WordPress" />
       <FAQSection pageSlug="services/wordpress-development" title="WordPress Development FAQs" subtitle="Themes, speed, security, WooCommerce, hosting and pricing." />
     </>
   );
