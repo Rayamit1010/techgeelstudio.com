@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { contactPath, SolutionCTA, SolutionLayout, solutionMetadata } from "@/components/solutions/SolutionLayout";
+import ProjectEvidence from "@/components/solutions/ProjectEvidence";
+import { technologyWork } from "@/lib/solution-work";
 import styles from "@/components/solutions/solutions.module.css";
 import { technologiesPath, technologyGroups, technologyPages } from "@/lib/technology-services";
 
@@ -48,6 +50,7 @@ export default async function TechnologyPage({ params }: Props) {
           <div><p>{t.fit}</p><div className={styles.actions}><Link className={styles.textLink} href={"/services/" + t.related + "/"}>Explore {relatedServices[t.related]} →</Link></div></div>
         </div>
       </section>
+      <ProjectEvidence work={technologyWork(t.slug)} subject={t.name} />
       <SolutionCTA title={"Planning a build or upgrade with " + t.name + "?"} description="Tell us what exists today, what you need to change, and what has to keep working during the transition." />
     </SolutionLayout>
   );

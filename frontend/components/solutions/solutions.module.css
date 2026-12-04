@@ -1,7 +1,8 @@
 .page { background: #f5f7ef; color: #16251c; padding: clamp(6rem, 10vw, 8rem) 0 4rem; }
+.embedded { background: #f5f7ef; color: #16251c; padding-block: 2rem; }
 .wrap { width: min(100% - 2.5rem, 75rem); margin-inline: auto; }
-.page h1, .page h2, .page h3 { color: inherit; margin: 0; }
-.page :where(a, summary):focus-visible { outline: 3px solid #23714f; outline-offset: 4px; }
+.page h1, .page h2, .page h3, .embedded h2, .embedded h3 { color: inherit; margin: 0; }
+:is(.page, .embedded) :where(a, summary):focus-visible { outline: 3px solid #23714f; outline-offset: 4px; }
 .breadcrumb ol { display: flex; flex-wrap: wrap; gap: .25rem .7rem; list-style: none; margin: 0; padding: 0; font-size: .875rem; color: #46574b; }
 .breadcrumb li + li::before { content: "/"; padding-right: .7rem; color: #58675b; }
 .breadcrumb a, .textLink { color: #165137; text-decoration: underline; text-underline-offset: .25em; }
@@ -17,8 +18,8 @@
 .jump a { border: 1px solid #a5b7a7; border-radius: 99px; padding: .45rem .8rem; min-height: 44px; display: inline-flex; align-items: center; background: #fff; color: #174730; text-decoration: none; font-size: .9rem; }
 .jump a:hover, .cardLink:hover { background: #e3efe3; }
 .section { padding: 2rem 0; border-top: 1px solid #adbdac; scroll-margin-top: 7rem; }
-.page h2 { font-size: clamp(1.55rem, 3vw, 2.6rem); line-height: 1.15; letter-spacing: -.035em; }
-.page h3 { font-size: 1.2rem; line-height: 1.2; }
+:is(.page, .embedded) h2 { font-size: clamp(1.55rem, 3vw, 2.6rem); line-height: 1.15; letter-spacing: -.035em; }
+:is(.page, .embedded) h3 { font-size: 1.2rem; line-height: 1.2; }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.15rem; }
 .card, .cardLink { display: flex; flex-direction: column; gap: .7rem; padding: clamp(1rem, 2.4vw, 1.6rem); background: #fff; border: 1px solid #bac9ba; border-radius: .85rem; min-width: 0; color: #16251c; }
 .cardLink { text-decoration: none; }

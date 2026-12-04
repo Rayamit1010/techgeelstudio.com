@@ -1,3 +1,5 @@
+import ProjectEvidence from "@/components/solutions/ProjectEvidence";
+import { technologyWork } from "@/lib/solution-work";
 import type { Metadata } from "next";
 import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate";
 import FAQSection from "@/components/sections/FAQSection";
@@ -178,6 +180,7 @@ export default function ShopifyPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <ServiceDetailTemplate {...data} />
+      <ProjectEvidence embedded work={technologyWork("shopify")} subject="Shopify" />
       <FAQSection
         pageSlug="services/shopify"
         title="Shopify Development FAQs"

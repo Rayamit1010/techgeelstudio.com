@@ -2,14 +2,14 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { customSoftwarePath, existingTechnologies, technologiesPath, technologyPages } from "../lib/technology-services.ts";
+import { customSoftwarePath, dashboardsPath, existingTechnologies, technologiesPath, technologyPages } from "../lib/technology-services.ts";
 
 const root = process.argv[2] ?? "out";
 const html = (path) => readFile(join(root, path, "index.html"), "utf8");
 const sitemap = await readFile(join(root, "sitemap.xml"), "utf8");
 const hub = await html(technologiesPath);
 const services = await html("/services/");
-const paths = [customSoftwarePath, technologiesPath, ...technologyPages.map((t) => technologiesPath + t.slug + "/")];
+const paths = [customSoftwarePath, dashboardsPath, technologiesPath, ...technologyPages.map((t) => technologiesPath + t.slug + "/")];
 assert.equal(new Set(paths).size, paths.length);
 const titles = new Set();
 for (const path of paths) {
@@ -39,4 +39,12 @@ const software = await html(customSoftwarePath);
 for (const label of ["Custom dashboards", "Custom CRM development", "Custom CMS development"]) {
   assert.ok(software.includes(label));
 }
+for (const path of [dashboardsPath, "/services/crm/", "/services/cms-development/"]) {
+  assert.ok(software.includes('href="' + path + '"'), "missing software detail link: " + path);
+  assert.ok((await html(path)).includes("Relevant work"), "missing studio work: " + path);
+}
+for (const [path, project] of [["/services/wordpress-development/", "Smartworld India"], ["/services/shopify/", "Opulent Echoes"], ["/technologies/react/", "SkillzRevo"]]) {
+  assert.ok((await html(path)).includes(project), "missing verified project: " + project);
+}
+assert.ok(!(await html("/technologies/elementor/")).includes("Smartworld India"), "a WordPress showcase does not establish Elementor");
 console.log("Verified " + paths.length + " unique routes, titles, canonicals, sitemap entries and internal links.");

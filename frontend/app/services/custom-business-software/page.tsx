@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { customSoftwarePath, technologiesPath } from "@/lib/technology-services";
+import { customSoftwarePath, dashboardsPath, technologiesPath } from "@/lib/technology-services";
 import { contactPath, SolutionCTA, SolutionLayout, solutionMetadata } from "@/components/solutions/SolutionLayout";
 import styles from "@/components/solutions/solutions.module.css";
 
@@ -8,7 +8,7 @@ const description = "TechGeekStudio builds reporting dashboards, lead management
 export const metadata = solutionMetadata(title, description, customSoftwarePath);
 
 const solutions = [
-  { title:"Custom dashboards", mark:"DB", description:"Give operations, finance, or sales teams one place to see the numbers they act on.", features:["Connect approved sources and document how KPIs are calculated","Filter by team, location, date, or client","Set access rules for sensitive reports and exports"] },
+  { title:"Custom dashboards", mark:"DB", description:"Give operations, finance, or sales teams one place to see the numbers they act on.", features:["Connect approved sources and document how KPIs are calculated","Filter by team, location, date, or client","Set access rules for sensitive reports and exports"], href:dashboardsPath, link:"Explore dashboard development" },
   { title:"Custom CRM development", mark:"CRM", description:"Put leads, owners, follow-ups, and sales stages in one place instead of passing spreadsheets around.", features:["Capture and deduplicate leads from agreed sources","Assign owners, tasks, reminders, and pipeline stages","Plan imports and integrations around your existing tools"], href:"/services/crm/", link:"Explore CRM development" },
   { title:"Custom CMS development", mark:"CMS", description:"Give editors control over content, with guardrails for layout, approvals, and publishing.", features:["Model content such as listings, products, and resource libraries","Set contributor, reviewer, and publisher roles","Add previews, scheduled publishing, or a headless API when needed"], href:"/services/cms-development/", link:"Explore CMS development" },
 ];
