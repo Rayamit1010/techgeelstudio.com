@@ -3,6 +3,7 @@ import StudioInteractions from "@/components/sections/StudioInteractions";
 import HeroSection from "@/components/sections/HeroSection";
 import TrustedBySection from "@/components/sections/TrustedBySection";
 import ServicesGrid from "@/components/sections/ServicesGrid";
+import TechnologiesPreview from "@/components/sections/TechnologiesPreview";
 import WhyUsSection from "@/components/sections/WhyUsSection";
 import ProcessSection from "@/components/sections/ProcessSection";
 import StatsSection from "@/components/sections/StatsSection";
@@ -129,6 +130,7 @@ export default async function HomePage() {
       <HeroSection />
       <TrustedBySection />
       <ServicesGrid />
+      <TechnologiesPreview />
       {/* Proof, then price. A buyer asks "can you do this?" before "what does it
           cost?", and the work is the strongest thing we have. One mid-page CTA,
           not three: the page already ends with CtaBanner. */}

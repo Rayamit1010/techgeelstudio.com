@@ -4,11 +4,20 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { customSoftwarePath, dashboardsPath, existingTechnologies, technologiesPath, technologyPages } from "../lib/technology-services.ts";
 
+import { technologySearch } from "../lib/technology-search.ts";
+
 const root = process.argv[2] ?? "out";
 const html = (path) => readFile(join(root, path, "index.html"), "utf8");
 const sitemap = await readFile(join(root, "sitemap.xml"), "utf8");
 const hub = await html(technologiesPath);
 const services = await html("/services/");
+const home = await html("/");
+const homeTech = home.match(/<section[^>]+id="technologies"[\s\S]*?<\/section>/)?.[0];
+assert.ok(homeTech, "missing homepage technology section");
+for (const path of [technologiesPath, "/services/wordpress-development/", "/services/shopify/", "/technologies/php/", "/technologies/laravel/", "/technologies/react/", "/technologies/nextjs/"]) {
+  assert.ok(homeTech.includes('href="' + path + '"'), "missing homepage technology link: " + path);
+}
+assert.match(home, /<a[^>]+class="navbar__link[^"]*"[^>]*>Technologies<\/a>/, "missing primary Technologies navigation");
 const paths = [customSoftwarePath, dashboardsPath, technologiesPath, ...technologyPages.map((t) => technologiesPath + t.slug + "/")];
 assert.equal(new Set(paths).size, paths.length);
 const titles = new Set();
@@ -25,7 +34,10 @@ for (const path of paths) {
 for (const tech of technologyPages) {
   const path = technologiesPath + tech.slug + "/";
   assert.ok(hub.includes('href="' + path + '"'), "unlinked route: " + path);
-  assert.ok((await html(path)).includes('href="/services/' + tech.related + '/"'));
+  const markup = await html(path);
+  assert.ok(markup.includes('href="/services/' + tech.related + '/"'));
+  assert.ok(markup.includes('id="technology-example"') && markup.includes('id="technology-faq"'), "missing unique example or FAQ: " + path);
+  assert.ok(markup.toLowerCase().includes(technologySearch[tech.slug].primary.toLowerCase().replaceAll("&", "&amp;")), "missing primary query: " + path);
   await html("/services/" + tech.related + "/");
 }
 for (const tech of existingTechnologies) {
