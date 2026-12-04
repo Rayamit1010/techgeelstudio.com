@@ -51,6 +51,7 @@ const navLinks = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/services", label: "Services", hasDropdown: true },
+  { href: technologiesPath.replace(/\/$/, ""), label: "Technologies" },
   { href: "/portfolio", label: "Portfolio" },
   { href: "/blog", label: "Blog" },
   { href: "/pricing", label: "Pricing" },
