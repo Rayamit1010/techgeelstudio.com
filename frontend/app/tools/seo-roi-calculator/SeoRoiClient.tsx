@@ -37,7 +37,7 @@ export default function SeoRoiClient() {
   ];
 
   return (
-    <main>
+    <div>
       <section className="calc-hero">
         <div className="container">
           <span className="section-label">Free Tool</span>
@@ -92,6 +92,6 @@ export default function SeoRoiClient() {
           <p>Two honest caveats: SEO builds up over months rather than switching on instantly, and click-through rate falls sharply below position 3. Use conservative inputs — a positive ROI on conservative numbers is the signal worth acting on. For real keyword volumes and ranking difficulty in your niche, request a free audit and we&apos;ll replace these estimates with your actual data.</p>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

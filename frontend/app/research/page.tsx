@@ -34,7 +34,7 @@ export default function ResearchIndex() {
         { name: "Home", url: SITE },
         { name: "Research", url: `${SITE}/research` },
       ]} />
-      <main>
+      <div>
         <section className="rsi-hero">
           <div className="container" style={{ maxWidth: 820 }}>
             <span className="section-label">Research</span>
@@ -55,7 +55,7 @@ export default function ResearchIndex() {
             </Link>
           ))}
         </section>
-      </main>
+      </div>
       <style>{`
         .rsi-hero { padding: clamp(90px, 11vw, 124px) 0 clamp(24px, 4vw, 40px); background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-dark) 100%); }
         .rsi-hero h1 { font-size: clamp(2rem, 4.2vw, 2.9rem); margin: 0.75rem 0 1rem; }

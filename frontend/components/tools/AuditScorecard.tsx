@@ -103,7 +103,7 @@ export default function AuditScorecard({ config }: { config: ScorecardConfig }) 
   const band = config.bands[result.band];
 
   return (
-    <main className="asc">
+    <div className="asc">
       <section className="asc-hero">
         <div className="container">
           <span className="section-label">{config.eyebrow}</span>
@@ -304,6 +304,6 @@ export default function AuditScorecard({ config }: { config: ScorecardConfig }) 
           .asc-result { position: static; order: -1; }
         }
       `}</style>
-    </main>
+    </div>
   );
 }

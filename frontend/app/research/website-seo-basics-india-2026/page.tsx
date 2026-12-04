@@ -106,7 +106,7 @@ export default function ResearchPage() {
         { name: "Research", url: `${SITE}/research` },
         { name: "SEO Basics Study 2026", url: PAGE_URL },
       ]} />
-      <main className="rs">
+      <div className="rs">
         <header className="rs-hero">
           <div className="container rs-narrow">
             <nav className="rs-crumbs" aria-label="Breadcrumb">
@@ -271,7 +271,7 @@ export default function ResearchPage() {
             <p>TechGeekStudio ({new Date(`${s.run_date}T00:00:00Z`).getUTCFullYear()}). <i>{TITLE}</i>. {PAGE_URL}</p>
           </div>
         </section>
-      </main>
+      </div>
       <style>{`
         .rs { padding-bottom: clamp(56px, 8vw, 96px); }
         .rs-narrow { max-width: 820px; }

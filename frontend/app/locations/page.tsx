@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 const locationGroups = [
   {
     region: "🇮🇳 India",
-    color: "#2563EB",
+    color: "#20523e",
     cities: [
       { slug: "mumbai", name: "Mumbai", desc: "India's financial capital" },
       { slug: "delhi", name: "Delhi", desc: "Our home base in East Delhi" },
@@ -75,7 +75,7 @@ export default function LocationsPage() {
               { value: "AI", label: "Workflow Support" },
             ].map((stat) => (
               <div key={stat.label}>
-                <div style={{ fontSize: "1.75rem", fontWeight: 800, color: "#2563EB" }}>{stat.value}</div>
+                <div style={{ fontSize: "1.75rem", fontWeight: 800, color: "#20523e" }}>{stat.value}</div>
                 <div style={{ fontSize: "0.8rem", color: "var(--color-text-secondary)" }}>{stat.label}</div>
               </div>
             ))}
@@ -103,7 +103,7 @@ export default function LocationsPage() {
               <div
                 style={{
                   display: "grid",
-                  gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",
+                  gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 200px), 1fr))",
                   gap: "1rem",
                 }}
               >
@@ -146,7 +146,7 @@ export default function LocationsPage() {
             We work with businesses outside India remotely, from our office in Delhi. These pages cover how the hours
             overlap, data protection and who owns your accounts.
           </p>
-          <div style={{ display: "grid", gap: "1rem", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}>
+          <div style={{ display: "grid", gap: "1rem", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))" }}>
             {REMOTE_MARKETS.map((m) => (
               <Link
                 key={m.href}
@@ -160,7 +160,7 @@ export default function LocationsPage() {
               >
                 <span style={{ fontWeight: 700 }}>{m.name}</span>
                 <span style={{ fontSize: "0.9rem", color: "var(--color-text-secondary)", lineHeight: 1.6 }}>{m.desc}</span>
-                <span style={{ fontSize: "0.85rem", color: "#2563EB", fontWeight: 600 }}>Open →</span>
+                <span style={{ fontSize: "0.85rem", color: "#20523e", fontWeight: 600 }}>Open →</span>
               </Link>
             ))}
           </div>

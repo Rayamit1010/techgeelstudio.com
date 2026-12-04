@@ -26,7 +26,7 @@ const principles = [
 
 export default function TestimonialsClient() {
   return (
-    <main>
+    <div>
       {/* Hero */}
       <section className="tm-hero">
         <div className="container">
@@ -141,6 +141,6 @@ export default function TestimonialsClient() {
         .tm-cta p { color: var(--color-text-secondary); font-size: 1rem; margin-bottom: 2rem; line-height: 1.6; }
         .tm-cta__btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
       `}</style>
-    </main>
+    </div>
   );
 }

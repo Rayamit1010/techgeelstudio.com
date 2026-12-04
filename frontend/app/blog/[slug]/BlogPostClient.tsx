@@ -839,7 +839,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
         .blog-article { min-width: 0; }
 
         /* ── Content typography ── */
-        .blog-post-content { line-height: 1.9; color: var(--color-text-secondary); font-size: 1rem; }
+        .blog-post-content { line-height: 1.8; color: var(--color-text-secondary); font-size: 1rem; overflow-wrap: anywhere; }
         .blog-post-content h2 { font-size: 1.5rem; font-weight: 700; color: var(--color-text-primary); margin: 2.5rem 0 1rem; padding-top: .25rem; }
         .blog-post-content h3 { font-size: 1.2rem; font-weight: 700; color: var(--color-text-primary); margin: 2rem 0 .75rem; }
         .blog-post-content p { margin-bottom: 1.5rem; }
@@ -849,7 +849,8 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
         .blog-post-content blockquote { border-left: 3px solid var(--color-mint); padding: 1rem 1.5rem; margin: 2rem 0; background: rgba(37,99,235,.05); border-radius: 0 var(--radius-md) var(--radius-md) 0; font-style: italic; }
         .blog-post-content code { background: var(--color-bg-card); padding: .2em .4em; border-radius: 4px; font-family: var(--font-mono); font-size: .875em; }
         .blog-post-content pre { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 1.5rem; overflow-x: auto; margin: 1.5rem 0; }
-        .blog-post-content img { max-width: 100%; border-radius: var(--radius-md); margin: 1.5rem 0; }
+        .blog-post-content table { max-inline-size: 100%; overflow-wrap: anywhere; }
+        .blog-post-content img { max-width: 100%; height: auto; border-radius: var(--radius-md); margin: 1.5rem 0; }
         .blog-post-content strong { color: var(--color-text-primary); font-weight: 700; }
         /* Visual content block helpers — use these class names in your editor HTML */
         .blog-post-content .tip-box { background: rgba(37,99,235,.06); border: 1px solid rgba(37,99,235,.25); border-radius: var(--radius-md); padding: 1rem 1.25rem; margin: 1.5rem 0; }

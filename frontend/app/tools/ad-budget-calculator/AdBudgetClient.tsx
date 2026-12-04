@@ -40,7 +40,7 @@ export default function AdBudgetClient() {
   ];
 
   return (
-    <main>
+    <div>
       <section className="calc-hero">
         <div className="container">
           <span className="section-label">Free Tool</span>
@@ -120,6 +120,6 @@ export default function AdBudgetClient() {
         .abc-rows b { color: var(--color-text-primary); font-weight: 700; }
         @media (max-width: 420px) { .abc-channels { grid-template-columns: 1fr; } }
       `}</style>
-    </main>
+    </div>
   );
 }

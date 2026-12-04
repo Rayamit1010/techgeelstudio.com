@@ -123,7 +123,7 @@ export default function PpcBudgetClient() {
   };
 
   return (
-    <main className="pb-wrap">
+    <div className="pb-wrap">
       {/* Hero */}
       <section className="container pb-hero">
         <span className="section-label">Free Tool · No Cost</span>
@@ -261,6 +261,6 @@ export default function PpcBudgetClient() {
         .pb-success__icon { font-size: 3rem; }
         .pb-success h3 { font-size: 1.4rem; margin: 0.75rem 0; color: #2563EB; }
       `}</style>
-    </main>
+    </div>
   );
 }

@@ -17,7 +17,7 @@ const tools = [
 
 export default function ToolsClient() {
   return (
-    <main>
+    <div>
       <section className="thub-hero">
         <div className="container">
           <span className="section-label">Free Tools &amp; Resources</span>
@@ -33,7 +33,7 @@ export default function ToolsClient() {
             {tools.map((t) => (
               <Link key={t.href} href={t.href} className="thub-card">
                 <span className="thub-card__icon" style={{ background: `${t.accent}14`, color: t.accent }}>{t.icon}</span>
-                <span className="thub-card__tag" style={{ color: t.accent }}>{t.tag}</span>
+                <span className="thub-card__tag">{t.tag}</span>
                 <h2 className="thub-card__title">{t.title}</h2>
                 <p className="thub-card__desc">{t.desc}</p>
                 <span className="thub-card__cta">Open →</span>
@@ -60,24 +60,24 @@ export default function ToolsClient() {
         .thub-hero h1 { font-size: clamp(2.1rem, 4vw, 3.1rem); margin: 0.6rem 0 1rem; }
         .thub-sub { color: var(--color-text-secondary); max-width: 600px; margin: 0 auto; font-size: 1.05rem; line-height: 1.7; }
         .thub-section { padding: clamp(36px, 5vw, 56px) 0 clamp(56px, 8vw, 88px); }
-        .thub-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
-        @media (max-width: 860px) { .thub-grid { grid-template-columns: repeat(2, 1fr); } }
+        .thub-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+        @media (max-width: 860px) { .thub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
         @media (max-width: 560px) { .thub-grid { grid-template-columns: 1fr; } }
         .thub-card { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: 16px; padding: 1.6rem; text-decoration: none; transition: border-color 0.25s, transform 0.25s; }
-        .thub-card:hover { transform: translateY(-4px); border-color: rgba(37,99,235,0.25); }
+        .thub-card:hover, .thub-card:focus-visible { border-color: #789580; background: #f1f5ed; }
         .thub-card__icon { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.35rem; }
-        .thub-card__tag { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+        .thub-card__tag { color: #20523e; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
         .thub-card__title { font-size: 1.1rem; font-weight: 700; color: var(--color-text-primary); margin: 0; }
         .thub-card__desc { font-size: 0.88rem; color: var(--color-text-secondary); line-height: 1.6; margin: 0; flex: 1; }
-        .thub-card__cta { font-size: 0.85rem; font-weight: 700; color: #2563EB; margin-top: 0.25rem; }
+        .thub-card__cta { font-size: 0.85rem; font-weight: 700; color: #20523e; margin-top: 0.25rem; }
         .thub-bottom { text-align: center; margin-top: clamp(48px, 7vw, 72px); max-width: 560px; margin-left: auto; margin-right: auto; }
         .thub-bottom h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin-bottom: 0.75rem; }
         .thub-bottom p { color: var(--color-text-secondary); margin-bottom: 1.75rem; line-height: 1.6; }
         .thub-bottom__btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
         .thub-bottom__more { margin-top: 1.25rem; font-size: 0.88rem; color: var(--color-text-secondary); }
-        .thub-bottom__more a { color: #2563EB; font-weight: 600; text-decoration: none; }
+        .thub-bottom__more a { color: #20523e; font-weight: 600; text-decoration: none; }
         .thub-bottom__more a:hover { text-decoration: underline; }
       `}</style>
-    </main>
+    </div>
   );
 }

@@ -35,7 +35,7 @@ export default function CplClient() {
   ];
 
   return (
-    <main>
+    <div>
       <section className="calc-hero">
         <div className="container">
           <span className="section-label">Free Tool</span>
@@ -90,6 +90,6 @@ export default function CplClient() {
           <p>The two biggest levers on CPL are landing-page conversion rate and click quality — doubling conversion rate halves your cost per lead without spending a rupee more. If your CAC is higher than your customer value, the campaign loses money on the first sale and needs repeat purchases or better targeting to work. To see where your own account may be losing money, take the free Google Ads audit scorecard.</p>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

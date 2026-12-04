@@ -61,7 +61,7 @@ export default function FreeSeoChecklistClient() {
   };
 
   return (
-    <main>
+    <div>
       {/* Hero + form */}
       <section className="sc-hero">
         <div className="container">
@@ -168,9 +168,10 @@ export default function FreeSeoChecklistClient() {
 
       <style>{`
         .sc-hero { padding: clamp(80px, 10vw, 100px) 0 clamp(44px, 6vw, 70px); background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-dark) 100%); }
-        .sc-hero__inner { display: grid; grid-template-columns: 1fr 420px; gap: 4rem; align-items: start; }
-        @media (max-width: 960px) { .sc-hero__inner { grid-template-columns: 1fr; } }
-        .sc-hero__content h1 { font-size: clamp(2rem, 4vw, 3rem); margin: 0.75rem 0 1.25rem; line-height: 1.15; }
+        .sc-hero__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 4rem; align-items: start; }
+        @media (max-width: 960px) { .sc-hero__inner { grid-template-columns: minmax(0, 1fr); } }
+        .sc-hero__inner > * { min-width: 0; }
+        .sc-hero__content h1 { overflow-wrap: anywhere; font-size: clamp(2rem, 4vw, 3rem); margin: 0.75rem 0 1.25rem; line-height: 1.15; }
         .sc-hero__sub { font-size: 1.05rem; color: var(--color-text-secondary); line-height: 1.75; margin-bottom: 1.75rem; max-width: 540px; }
         .sc-bullets { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.6rem; }
         .sc-bullets li { font-size: 0.92rem; color: var(--color-text-secondary); }
@@ -196,7 +197,7 @@ export default function FreeSeoChecklistClient() {
         .sc-success__next { margin-top: 1.5rem; font-size: 0.9rem; }
         .sc-inside { padding: clamp(48px, 7vw, 70px) 0; }
         .sc-inside__title { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0.5rem 0 2.5rem; }
-        .sc-inside__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
+        .sc-inside__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.25rem; }
         .sc-inside__card { display: flex; align-items: flex-start; gap: 1rem; background: rgba(15, 23, 42, 0.03); border: 1px solid rgba(15, 23, 42, 0.07); border-radius: 16px; padding: 1.5rem; }
         .sc-inside__icon { font-size: 1.6rem; flex-shrink: 0; }
         .sc-inside__card strong { display: block; font-size: 1rem; color: var(--color-text-primary); margin-bottom: 4px; }
@@ -204,6 +205,6 @@ export default function FreeSeoChecklistClient() {
         .sc-inside__cta { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--color-border); }
         .sc-inside__cta p { color: var(--color-text-secondary); margin: 0; font-size: 0.95rem; }
       `}</style>
-    </main>
+    </div>
   );
 }

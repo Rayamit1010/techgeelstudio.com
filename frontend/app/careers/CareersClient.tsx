@@ -75,7 +75,7 @@ const perks = [
 
 export default function CareersClient() {
   return (
-    <main>
+    <div>
       {/* Hero */}
       <section className="car-hero">
         <div className="container">
@@ -197,6 +197,6 @@ export default function CareersClient() {
         .car-open-card .btn { flex-shrink: 0; margin-left: auto; }
         @media (max-width: 640px) { .car-open-card { flex-direction: column; } .car-open-card .btn { margin-left: 0; } }
       `}</style>
-    </main>
+    </div>
   );
 }

@@ -1,0 +1,6 @@
+.index { margin-top: 1.45rem; display: flex; flex-wrap: wrap; gap: .5rem .85rem; align-items: center; }
+.label { color: #43594b; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+.index ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; max-width: 100%; }
+.index a { display: inline-flex; align-items: center; min-height: 44px; padding: .35rem .75rem; background: #fffefa; border: 1px solid #8ea591; border-radius: .55rem; color: #20523e; font-size: .85rem; line-height: 1.4; font-weight: 650; text-decoration: none; }
+.index a:hover { background: #e5efe1; }
+.index a:focus-visible { outline: 3px solid #20523e; outline-offset: 3px; }

@@ -86,7 +86,7 @@ export default function WebsiteCostClient() {
   };
 
   return (
-    <main>
+    <div>
       <section className="calc-hero">
         <div className="container">
           <span className="section-label">Free Tool</span>
@@ -319,7 +319,7 @@ export default function WebsiteCostClient() {
         .wcc-form button { margin-top: 0.8rem; }
         .wcc-error { color: #B91C1C; font-size: 0.9rem; margin: 0.25rem 0 0; }
       `}</style>
-    </main>
+    </div>
   );
 }
 

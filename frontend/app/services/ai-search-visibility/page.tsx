@@ -15,7 +15,7 @@ const guides = [
 
 export default function AiSearchVisibilityPage() {
   return (
-    <main>
+    <div>
       <section className="section-padding" style={{ background: "var(--color-bg-dark)" }}>
         <div className="container">
           <span className="section-label">AI SEO Services</span>
@@ -54,6 +54,6 @@ export default function AiSearchVisibilityPage() {
           <div style={{ display: "grid", gap: ".75rem", marginTop: "1rem" }}>{guides.map(([label, href]) => <Link key={href} href={href} className="card" style={{ padding: "1rem 1.25rem", textDecoration: "none" }}>{label} →</Link>)}</div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

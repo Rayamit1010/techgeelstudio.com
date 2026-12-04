@@ -94,7 +94,7 @@ export default async function GuidePage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-      <main className="gd-wrap">
+      <div className="gd-wrap">
         <nav className="gd-crumbs" aria-label="Breadcrumb">
           <Link href="/">Home</Link><span>/</span>
           <Link href="/guides">Guides</Link><span>/</span>
@@ -179,7 +179,7 @@ export default async function GuidePage({ params }: Props) {
         )}
 
         <CtaBanner />
-      </main>
+      </div>
 
       <style>{`
         .gd-wrap { color: var(--color-text-primary); }
