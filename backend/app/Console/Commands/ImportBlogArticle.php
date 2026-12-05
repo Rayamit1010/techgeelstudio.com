@@ -53,7 +53,7 @@ class ImportBlogArticle extends Command
         }
 
         $blog = $autopilot->publishPrepared($result, $userId);
-        $this->info("Published #{$blog->id} /blog/{$blog->slug}/ ({$blog->status}).");
+        $this->info("Article result #{$blog->id} ({$blog->status}) /blog/{$blog->slug}/ ({$blog->status}).");
 
         return self::SUCCESS;
     }

@@ -23,7 +23,7 @@ const resources: ResourceItem[] = [
     type: "PDF Checklist",
     pages: "2 pages",
     cta: "Get it free",
-    href: "/free-seo-checklist",
+    href: "/free-seo-checklist/",
   },
   {
     category: "PPC",
@@ -34,7 +34,7 @@ const resources: ResourceItem[] = [
     type: "Free Tool",
     pages: "Instant",
     cta: "Use the tool",
-    href: "/free-ppc-budget-template",
+    href: "/free-ppc-budget-template/",
   },
   {
     category: "AI & Automation",

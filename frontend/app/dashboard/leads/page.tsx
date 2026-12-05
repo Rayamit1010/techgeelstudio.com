@@ -3,7 +3,6 @@ import { useEffect, useState, useCallback, useRef } from "react";
 import Link from "next/link";
 import { useAuth } from "@/contexts/AuthContext";
 import MetaPilotPanel from "@/components/dashboard/MetaPilotPanel";
-import { LeadImportModal } from "@/components/dashboard/LeadImportModal";
 
 interface Lead {
   id: number;
@@ -47,6 +46,7 @@ const SOURCE_LABELS: Record<string, string> = {
   contact_form: "Contact Form", chatbot: "Chatbot", audit_form: "Audit Form",
   whatsapp: "WhatsApp", referral: "Referral",
 };
+type CrmSummary = { total: number; conversion_rate: number; by_status: Record<string, number> };
 const STATUS_OPTIONS = ["new", "contacted", "qualified", "meeting_booked", "proposal_sent", "negotiation", "won", "lost"] as const;
 
 export default function LeadsPage() {
@@ -64,35 +64,63 @@ export default function LeadsPage() {
   const [deletingId, setDeletingId] = useState<number | null>(null);
   const [toast, setToast] = useState<{ msg: string; ok: boolean } | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<Lead | null>(null);
-  const [importOpen, setImportOpen] = useState(false);
-  const searchTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [page, setPage] = useState(1);
+  const [pagination, setPagination] = useState<{ total: number; current_page: number; last_page: number } | null>(null);
+  const [summary, setSummary] = useState<CrmSummary | null>(null);
+  const [listError, setListError] = useState(false);
+  const leadRequest = useRef<AbortController | null>(null);
   const showToast = (msg: string, ok = true) => { setToast({ msg, ok }); setTimeout(() => setToast(null), 3500); };
+
+  const fetchSummary = useCallback(async (signal?: AbortSignal) => {
+    if (!token) return;
+    try {
+      const res = await fetch(`${BACKEND}/api/dashboard/leads/stats`, { headers: { Authorization: `Bearer ${token}` }, signal });
+      if (!res.ok) throw new Error("Lead stats unavailable");
+      const data = await res.json();
+      if (typeof data.total !== "number" || typeof data.conversion_rate !== "number" || !data.by_status) throw new Error("Invalid lead stats");
+      if (!signal?.aborted) setSummary(data);
+    } catch { if (!signal?.aborted) setSummary(null); }
+  }, [BACKEND, token]);
 
   const fetchLeads = useCallback(async () => {
     if (!token) return;
+    leadRequest.current?.abort();
+    const controller = new AbortController();
+    const { signal } = controller;
+    leadRequest.current = controller;
     setLoading(true);
+    setListError(false);
     try {
-      const params = new URLSearchParams({ limit: "100" });
+      const params = new URLSearchParams({ limit: "50", page: String(page) });
       if (statusFilter !== "all") params.set("status", statusFilter);
       if (search) params.set("search", search);
       const res = await fetch(`${BACKEND}/api/dashboard/leads?${params}`, {
-        headers: { Authorization: `Bearer ${token}` },
+        headers: { Authorization: `Bearer ${token}` }, signal,
       });
       if (!res.ok) throw new Error("Unable to load CRM records");
       const data = await res.json();
-      setLeads(data?.data || data || []);
+      if (!Array.isArray(data?.data) || ![data.total, data.current_page, data.last_page].every(Number.isInteger)) throw new Error("Invalid lead list");
+      if (!signal.aborted && data.current_page > data.last_page) { setPage(data.last_page); return; }
+      if (!signal.aborted) {
+        setLeads(data.data);
+        setPagination({ current_page: data.current_page, last_page: data.last_page, total: data.total });
+      }
     } catch {
-      setToast({ msg: "Couldn't load CRM records — please sign in again or retry", ok: false });
+      if (!signal.aborted) { setListError(true); setPagination(null); }
     } finally {
-      setLoading(false);
+      if (!signal.aborted) setLoading(false);
     }
-  }, [token, statusFilter, search, BACKEND]);
+  }, [token, statusFilter, search, page, BACKEND]);
 
   useEffect(() => {
-    if (searchTimeout.current) clearTimeout(searchTimeout.current);
-    searchTimeout.current = setTimeout(fetchLeads, 350);
-    return () => { if (searchTimeout.current) clearTimeout(searchTimeout.current); };
+    const timeout = setTimeout(() => { void fetchLeads(); }, 350);
+    return () => { clearTimeout(timeout); leadRequest.current?.abort(); };
   }, [fetchLeads]);
+  useEffect(() => {
+    const controller = new AbortController();
+    void fetchSummary(controller.signal);
+    return () => controller.abort();
+  }, [fetchSummary]);
 
   const handleStatusChange = async (lead: Lead, newStatus: string) => {
     // Only move the UI once the server has actually accepted it. This used to
@@ -107,9 +135,12 @@ export default function LeadsPage() {
       });
       if (!res.ok) throw new Error(String(res.status));
 
-      const updated = { ...lead, status: newStatus as Lead["status"] };
+      const saved: Lead = await res.json();
+      const updated = { ...lead, ...saved };
       setLeads(prev => prev.map(l => l.id === lead.id ? updated : l));
       if (selected?.id === lead.id) setSelected(updated);
+      void fetchSummary();
+      if (statusFilter !== "all") void fetchLeads();
     } catch {
       showToast("Couldn't update status — please try again", false);
     }
@@ -159,6 +190,7 @@ export default function LeadsPage() {
         return;
       }
 
+      void fetchSummary();
       setLeads(prev => prev.filter(l => l.id !== lead.id));
       if (selected?.id === lead.id) setSelected(null);
       showToast(`${lead.name} deleted`);
@@ -199,6 +231,7 @@ export default function LeadsPage() {
       const updated: Lead = await res.json();
       setLeads(previous => previous.map(item => item.id === updated.id ? updated : item));
       setSelected(previous => previous?.id === updated.id ? updated : previous);
+      void fetchSummary();
       showToast(isTest ? "Test record excluded from automations and reports" : "Record restored as a prospect");
     } catch {
       showToast("Couldn't update test status — please retry", false);
@@ -207,13 +240,12 @@ export default function LeadsPage() {
     }
   };
 
-  const prospects = leads.filter(lead => !lead.is_test);
   const stats = {
-    total: prospects.length,
-    new: prospects.filter(l => l.status === "new").length,
-    qualified: prospects.filter(l => l.status === "qualified").length,
-    converted: prospects.filter(l => l.status === "won").length,
-    convRate: prospects.length > 0 ? Math.round((prospects.filter(l => l.status === "won").length / prospects.length) * 100) : 0,
+    total: summary?.total ?? "—",
+    new: summary?.by_status.new ?? "—",
+    qualified: summary?.by_status.qualified ?? "—",
+    converted: summary?.by_status.won ?? "—",
+    convRate: summary ? `${summary.conversion_rate}%` : "—",
   };
 
   return (
@@ -246,25 +278,13 @@ export default function LeadsPage() {
         </div>
       )}
 
-      {/* Lead Import Modal */}
-      <LeadImportModal
-        open={importOpen}
-        onClose={() => setImportOpen(false)}
-        token={token}
-        backendUrl={BACKEND}
-        onSuccess={(count) => { showToast(`${count} lead${count !== 1 ? "s" : ""} imported successfully`); fetchLeads(); }}
-      />
-
       <div className="lcrm-header">
         <div>
           <h1 className="page-title">Leads &amp; CRM</h1>
-          <p className="page-subtitle">{stats.total} total leads &mdash; {stats.convRate}% conversion rate</p>
+          <p className="page-subtitle">{summary ? `${stats.total} prospects · ${stats.convRate} overall conversion rate` : "Overall lead totals unavailable"}</p>
         </div>
         <div style={{ display: "flex", gap: "0.5rem" }}>
-          <button className="btn btn-outline" onClick={() => setImportOpen(true)} style={{ display: "flex", alignItems: "center", gap: "0.4rem", fontSize: "0.85rem" }}>
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Import CSV
-          </button>
+          <span className="page-subtitle" title="Import will return once a validated review step is available.">CSV import unavailable</span>
           <button className="btn btn-outline" onClick={handleExportCsv} style={{ display: "flex", alignItems: "center", gap: "0.4rem", fontSize: "0.85rem" }}>
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 14 12 9 7 14"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
             Export CSV
@@ -303,20 +323,20 @@ export default function LeadsPage() {
             <button
               key={s}
               className={`filter-btn ${statusFilter === s ? "active" : ""}`}
-              onClick={() => setStatusFilter(s)}
+              onClick={() => { setPage(1); setStatusFilter(s); }}
               style={statusFilter === s && s !== "all"
                 ? { background: STATUS_COLORS[s], color: s === "lost" ? "#fff" : "#000", borderColor: STATUS_COLORS[s] }
                 : {}}
             >
               {s === "all" ? "All Leads" : statusLabel(s)}
-              {s !== "all" && <span className="filter-count">{leads.filter(l => l.status === s).length}</span>}
+              {s !== "all" && <span className="filter-count">{summary?.by_status[s] ?? "—"}</span>}
             </button>
           ))}
         </div>
         <div className="dash-search">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input placeholder="Search name, email, company..." value={search} onChange={e => setSearch(e.target.value)} />
-          {search && <button className="search-clear" onClick={() => setSearch("")}>x</button>}
+          <input placeholder="Search name, email, company..." value={search} onChange={e => { setPage(1); setSearch(e.target.value); }} />
+          {search && <button className="search-clear" onClick={() => { setPage(1); setSearch(""); }}>x</button>}
         </div>
       </div>
 
@@ -341,6 +361,8 @@ export default function LeadsPage() {
                 Array.from({ length: 8 }).map((_, i) => (
                   <tr key={i}>{Array.from({ length: 8 }).map((_, j) => <td key={j}><div className="tbl-skel" /></td>)}</tr>
                 ))
+              ) : listError ? (
+                <tr><td colSpan={8}><div role="status">CRM records unavailable. <button type="button" onClick={() => { void fetchLeads(); void fetchSummary(); }}>Retry</button></div></td></tr>
               ) : leads.length === 0 ? (
                 <tr>
                   <td colSpan={8}>
@@ -403,6 +425,13 @@ export default function LeadsPage() {
               )}
             </tbody>
           </table>
+          {pagination && !loading && !listError && (
+            <nav aria-label="CRM page navigation" style={{ display: "flex", gap: "1rem", alignItems: "center", padding: "1rem" }}>
+              <button type="button" className="btn btn-outline" disabled={page <= 1} onClick={() => setPage(p => Math.max(1, p - 1))}>Previous</button>
+              <span>Page {pagination.current_page} of {pagination.last_page} · {pagination.total} matching records</span>
+              <button type="button" className="btn btn-outline" disabled={page >= pagination.last_page} onClick={() => setPage(p => p + 1)}>Next</button>
+            </nav>
+          )}
         </div>
 
         {/* Detail Panel */}

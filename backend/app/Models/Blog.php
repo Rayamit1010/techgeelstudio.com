@@ -40,6 +40,29 @@ class Blog extends Model
             }
         };
 
+        static::saving(function (self $blog): void {
+            if (! $blog->ai_generated) {
+                return;
+            }
+            $meta = is_array($blog->schema_markup) ? $blog->schema_markup : [];
+            $reviewed = ($meta['quality_passed'] ?? null) === true
+                && is_string($meta['quality_revision'] ?? null)
+                && hash_equals($meta['quality_revision'], $blog->editorialRevision());
+            if ($blog->status === 'ai_review' && ! $reviewed && isset($meta['quality_revision'])) {
+                unset($meta['quality_revision'], $meta['quality_passed']);
+                $blog->schema_markup = $meta;
+            }
+            if (! $blog->isDirty('status') || ! in_array($blog->status, ['scheduled', 'published'], true)) {
+                return;
+            }
+            if (! $reviewed) {
+                throw \Illuminate\Validation\ValidationException::withMessages(['status' => 'Editorial QA must pass for this exact article revision before scheduling or publishing.']);
+            }
+            if (! app(\App\Services\ImageGenerationService::class)->hasPublicCover((string) $blog->featured_image)) {
+                throw \Illuminate\Validation\ValidationException::withMessages(['featured_image' => 'A publicly accessible featured image is required before scheduling or publishing.']);
+            }
+        });
+
         static::created($announce);
         static::updated(function (self $blog) use ($announce) {
             if ($blog->wasChanged('status')) {
@@ -91,6 +114,13 @@ class Blog extends Model
         'scheduled_at'  => 'datetime',
         'published_at'  => 'datetime',
     ];
+
+    public function editorialRevision(): string
+    {
+        return hash('sha256', serialize(array_map(fn (string $field): string => (string) $this->{$field}, [
+            'slug', 'title', 'content', 'excerpt', 'target_keyword', 'seo_title', 'seo_description', 'featured_image',
+        ])));
+    }
 
     public function author(): BelongsTo
     {

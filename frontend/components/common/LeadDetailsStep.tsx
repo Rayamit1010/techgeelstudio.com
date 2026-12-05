@@ -44,9 +44,14 @@ export default function LeadDetailsStep({
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({ ...form, details_token: token }),
       });
-      if (!res.ok) {
-        const body = await res.json().catch(() => null);
-        throw new Error(body?.message || "Those details could not be saved.");
+      const result = await res.json().catch(() => null);
+      if (!res.ok || !Array.isArray(result?.updated)) {
+        throw new Error("Could not confirm those details were saved.");
+      }
+      if (result.updated.length === 0) {
+        setStatus("idle");
+        setError("Those details were already provided. Nothing was changed; you can skip this step.");
+        return;
       }
       onDone(true);
     } catch (err) {

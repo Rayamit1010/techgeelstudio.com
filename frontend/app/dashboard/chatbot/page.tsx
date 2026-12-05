@@ -114,72 +114,105 @@ export default function ChatbotInboxPage() {
   const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "";
 
   const [convs, setConvs] = useState<Conversation[]>([]);
-  const [total, setTotal] = useState(0);
+  const [total, setTotal] = useState<number | null>(null);
   const [page, setPage] = useState(1);
   const [lastPage, setLastPage] = useState(1);
   const [loading, setLoading] = useState(true);
   const [selected, setSelected] = useState<Conversation | null>(null);
 
-  // Quick stats derived from current page
-  const statsTotal = total;
-  const statsLeads = convs.filter(c => c.lead_captured).length;
+  const [listError, setListError] = useState(false);
+  const [detailError, setDetailError] = useState(false);
+  const [reload, setReload] = useState(0);
+  const [crmEnquiries, setCrmEnquiries] = useState<number | null>(null);
 
-  const fetchConvs = useCallback(async (p = 1) => {
+  const fetchConvs = useCallback(async (p: number, signal: AbortSignal, active: () => boolean) => {
     if (!token) return;
     setLoading(true);
+    setListError(false);
     try {
       const res = await fetch(`${BACKEND}/api/dashboard/chatbot/conversations?page=${p}`, {
-        headers: { Authorization: `Bearer ${token}` },
+        headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
+        signal, cache: "no-store",
       });
+      if (!res.ok) throw new Error("Conversation list unavailable");
       const json: PaginatedResponse = await res.json();
-      setConvs(json.data ?? []);
-      setTotal(json.total ?? 0);
-      setLastPage(json.last_page ?? 1);
-    } finally {
-      setLoading(false);
-    }
+      if (!Array.isArray(json.data) || typeof json.total !== "number") throw new Error("Invalid response");
+      if (active()) {
+        setConvs(json.data);
+        setTotal(json.total);
+        setLastPage(json.last_page ?? 1);
+      }
+    } catch {
+      if (active()) {
+        setConvs([]);
+        setTotal(null);
+        setLastPage(1);
+        setListError(true);
+      }
+    } finally { if (active()) setLoading(false); }
   }, [token, BACKEND]);
 
-  useEffect(() => { fetchConvs(page); }, [fetchConvs, page]);
+  useEffect(() => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10000);
+    let active = true;
+    void fetchConvs(page, controller.signal, () => active).finally(() => clearTimeout(timer));
+    return () => { active = false; clearTimeout(timer); controller.abort(); };
+  }, [fetchConvs, page, reload]);
+
+  useEffect(() => {
+    if (!token) return;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10000);
+    fetch(`${BACKEND}/api/dashboard/analytics/chatbot?days=30`, {
+      headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
+      signal: controller.signal, cache: "no-store",
+    }).then(async res => {
+      if (!res.ok) throw new Error("CRM count unavailable");
+      const { data } = await res.json();
+      if (!controller.signal.aborted) setCrmEnquiries(typeof data?.crm_enquiries === "number" ? data.crm_enquiries : null);
+    }).catch(() => { if (!controller.signal.aborted) setCrmEnquiries(null); }).finally(() => clearTimeout(timer));
+    return () => { clearTimeout(timer); controller.abort(); };
+  }, [BACKEND, token, reload]);
 
   const openConv = async (conv: Conversation) => {
-    // If messages not loaded (paginated list may not include them), fetch full record
+    if (!token) return;
+    setDetailError(false);
     if (!conv.messages || conv.messages.length === 0) {
       try {
         const res = await fetch(`${BACKEND}/api/dashboard/chatbot/conversations/${conv.id}`, {
-          headers: { Authorization: `Bearer ${token}` },
+          headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
+          cache: "no-store",
         });
+        if (!res.ok) throw new Error("Conversation unavailable");
         const full: Conversation = await res.json();
+        if (full.id !== conv.id) throw new Error("Invalid conversation");
         setSelected(full);
         return;
-      } catch { /* fall through to show what we have */ }
+      } catch { setDetailError(true); }
     }
     setSelected(conv);
   };
-
-  // Summary stats
-  const captured = convs.filter(c => c.lead_captured).length;
-  const captureRate = convs.length > 0 ? Math.round((captured / convs.length) * 100) : 0;
 
   return (
     <div className="dash-page cb-root">
       <div className="cb-header">
         <div>
           <h1 className="page-title">Chatbot Inbox</h1>
-          <p className="page-subtitle">{statsTotal} total conversations logged by the AI chat widget</p>
+          <p className="page-subtitle">{total === null ? "Server-logged conversation total unavailable" : `${total} server-logged conversations · all time`}</p>
         </div>
       </div>
 
       {/* Stats */}
       <div className="cb-stats">
         {[
-          { label: "Total Conversations", value: statsTotal, color: "#0F172A", bg: "rgba(15,23,42,0.03)",
+          { label: "Total Conversations", value: total ?? "—", color: "#0F172A", bg: "rgba(15,23,42,0.03)",
             icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> },
-          { label: "Leads Captured", value: convs.filter(c => c.lead_captured).length, color: "#2563EB", bg: "rgba(37,99,235,0.1)",
+          { label: "Chatbot CRM Enquiries (30 days)", value: crmEnquiries ?? "—", color: "#2563EB", bg: "rgba(37,99,235,0.1)",
             icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg> },
-          { label: "Capture Rate (this page)", value: `${captureRate}%`, color: "#4338CA", bg: "rgba(67,56,202,0.1)",
+          { label: "Legacy capture flags (this page)", value: listError || loading ? "—" : convs.filter(c => c.lead_captured).length, color: "#4338CA", bg: "rgba(67,56,202,0.1)",
             icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg> },
-          { label: "Avg. Messages / Session", value: convs.length > 0 ? (convs.reduce((s, c) => s + (c.messages?.length ?? 0), 0) / convs.length).toFixed(1) : "—", color: "#FFB800", bg: "rgba(255,184,0,0.1)",
+          { label: "Avg. Messages / Session (this page)", value: convs.length > 0 ? (convs.reduce((s, c) => s + (c.messages?.length ?? 0), 0) / convs.length).toFixed(1) : "—", color: "#FFB800", bg: "rgba(255,184,0,0.1)",
             icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg> },
         ].map(s => (
           <div key={s.label} className="cb-stat-card card">
@@ -192,6 +225,7 @@ export default function ChatbotInboxPage() {
         ))}
       </div>
 
+      {detailError && <p role="alert">Conversation details could not be loaded.</p>}
       <div className="cb-layout">
         {/* Table */}
         <div className="cb-table-wrap card">
@@ -202,7 +236,7 @@ export default function ChatbotInboxPage() {
                 <th>Session</th>
                 <th>Page</th>
                 <th>Messages</th>
-                <th>Lead</th>
+                <th>Legacy capture flag</th>
                 <th>Started</th>
                 <th>Last Active</th>
               </tr>
@@ -212,6 +246,8 @@ export default function ChatbotInboxPage() {
                 Array.from({ length: 10 }).map((_, i) => (
                   <tr key={i}>{Array.from({ length: 7 }).map((_, j) => <td key={j}><div className="cb-skel" /></td>)}</tr>
                 ))
+              ) : listError ? (
+                <tr><td colSpan={7}><div className="cb-empty" role="alert"><p>Conversations are unavailable.</p><button type="button" className="btn btn-outline" onClick={() => setReload(r => r + 1)}>Retry</button></div></td></tr>
               ) : convs.length === 0 ? (
                 <tr>
                   <td colSpan={7}>

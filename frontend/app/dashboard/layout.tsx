@@ -109,7 +109,7 @@ const MOBILE_NAV = [
 ];
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
-  const { user, loading, isAuthenticated, logout, token } = useAuth() as { user: { name: string; role?: string }; loading: boolean; isAuthenticated: boolean; logout: () => Promise<void>; token: string | null };
+  const { user, loading, isAuthenticated, logout, token, sessionUnavailable, retrySession } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -120,8 +120,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   });
   const [showNotifs, setShowNotifs] = useState(false);
   const notifsRef = useRef<HTMLDivElement>(null);
-  const [notifications, setNotifications] = useState<{ id: number; text: string; time: string; unread: boolean }[]>([]);
-  const [notifsLoaded, setNotifsLoaded] = useState(false);
+  const [notifications, setNotifications] = useState<{ id: string; text: string; time: string; unread: boolean }[]>([]);
+  const [notifsStatus, setNotifsStatus] = useState<"loading" | "ready" | "partial" | "error">("loading");
+  const lastNotifsFetch = useRef<{ token: string; at: number } | null>(null);
+  const readNotifs = useRef(new Set<string>());
   const [cmdOpen, setCmdOpen] = useState(false);
 
   const unreadCount = notifications.filter((n) => n.unread).length;
@@ -132,7 +134,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   }, [theme]);
 
   useEffect(() => {
-    if (loading || isAuthenticated) return;
+    if (loading || isAuthenticated || sessionUnavailable) return;
 
     // Hard navigation, not router.push().
     //
@@ -150,7 +152,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     // stale client state from the session that just expired. replace() keeps
     // /dashboard out of history so Back does not bounce off the guard.
     window.location.replace("/login/");
-  }, [loading, isAuthenticated]);
+  }, [loading, isAuthenticated, sessionUnavailable]);
 
   useEffect(() => {
     const saved = localStorage.getItem("dash-sidebar-collapsed");
@@ -167,57 +169,54 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // ── Fetch real notifications from API ─────────────────────────────────────
+  // Notifications are refreshed on open, at most once every 30 seconds.
   useEffect(() => {
-    if (!isAuthenticated || !token || notifsLoaded) return;
+    if (!isAuthenticated || !token) return;
+    const previous = lastNotifsFetch.current;
+    if (previous?.token === token && (!showNotifs || Date.now() - previous.at < 30000)) return;
     const B = process.env.NEXT_PUBLIC_BACKEND_URL || "";
-    const authHeader = { Authorization: `Bearer ${token}` };
+    const headers = { Authorization: `Bearer ${token}`, Accept: "application/json" };
+    const controller = new AbortController();
+    let current = true;
+    const timer = setTimeout(() => controller.abort(), 8000);
+    queueMicrotask(() => { if (current) setNotifsStatus("loading"); });
+    if (previous && previous.token !== token) {
+      readNotifs.current.clear();
+      queueMicrotask(() => { if (current) setNotifications([]); });
+    }
 
-    Promise.allSettled([
-      fetch(`${B}/api/dashboard/leads?limit=10&sort=newest`, { headers: authHeader }).then(r => r.json()),
-      fetch(`${B}/api/dashboard/blogs?limit=5&sort=newest`, { headers: authHeader }).then(r => r.json()),
-    ]).then(([leadsRes, blogsRes]) => {
-      const items: { id: number; text: string; time: string; unread: boolean }[] = [];
-      let idCounter = 1;
+    async function list<T>(path: string): Promise<T[] | null> {
+      try {
+        const res = await fetch(`${B}${path}`, { headers, signal: controller.signal, cache: "no-store" });
+        if (!res.ok) return null;
+        const json = await res.json();
+        return Array.isArray(json?.data) ? json.data : null;
+      } catch { return null; }
+    }
+    function ago(date: string) {
+      const mins = Math.max(0, Math.floor((Date.now() - new Date(date).getTime()) / 60000));
+      if (!Number.isFinite(mins)) return "";
+      return mins < 60 ? `${mins}m ago` : mins < 1440 ? `${Math.floor(mins / 60)}h ago` : `${Math.floor(mins / 1440)}d ago`;
+    }
 
-      // Real leads as notifications
-      if (leadsRes.status === "fulfilled") {
-        const leadsData = leadsRes.value;
-        const leads: { id: number; name: string; source_type: string; status: string; created_at: string }[] =
-          Array.isArray(leadsData?.data) ? leadsData.data : (Array.isArray(leadsData) ? leadsData : []);
-
-        leads.slice(0, 4).forEach((lead) => {
-          const isNew = lead.status === "new";
-          const diff = Date.now() - new Date(lead.created_at).getTime();
-          const mins = Math.floor(diff / 60000);
-          const timeStr = mins < 60 ? `${mins}m ago` : mins < 1440 ? `${Math.floor(mins / 60)}h ago` : `${Math.floor(mins / 1440)}d ago`;
-          const source = lead.source_type === "contact_form" ? "Contact Form" : lead.source_type === "chatbot" ? "Chatbot" : lead.source_type === "exit_intent_popup" ? "Exit Popup" : "Website";
-          items.push({ id: idCounter++, text: `New lead from ${source}: ${lead.name}`, time: timeStr, unread: isNew });
-        });
-      }
-
-      // Recent published blogs
-      if (blogsRes.status === "fulfilled") {
-        const blogsData = blogsRes.value;
-        const blogs: { id: number; title: string; status: string; created_at: string }[] =
-          Array.isArray(blogsData?.data) ? blogsData.data : (Array.isArray(blogsData) ? blogsData : []);
-
-        blogs.filter(b => b.status === "published").slice(0, 2).forEach((blog) => {
-          const diff = Date.now() - new Date(blog.created_at).getTime();
-          const mins = Math.floor(diff / 60000);
-          const timeStr = mins < 60 ? `${mins}m ago` : mins < 1440 ? `${Math.floor(mins / 60)}h ago` : `${Math.floor(mins / 1440)}d ago`;
-          items.push({ id: idCounter++, text: `Blog published: "${blog.title.slice(0, 40)}${blog.title.length > 40 ? "…" : ""}"`, time: timeStr, unread: false });
-        });
-      }
-
-      if (items.length === 0) {
-        items.push({ id: 1, text: "Welcome to TechGeekStudio Dashboard!", time: "now", unread: false });
-      }
-
+    void Promise.all([
+      list<{ id: number; name: string; source_type: string; status: string; created_at: string }>("/api/dashboard/leads?limit=10"),
+      list<{ id: number; title: string; status: string; created_at: string }>("/api/dashboard/blogs?limit=5"),
+    ]).then(([leads, blogs]) => {
+      if (!current) return;
+      const items = (leads ?? []).slice(0, 4).map(lead => {
+        const id = `lead:${lead.id}`;
+        const source = lead.source_type === "contact_form" ? "Contact Form" : lead.source_type === "chatbot" ? "Chatbot" : lead.source_type === "exit_intent_popup" ? "Exit Popup" : "Website";
+        return { id, text: `Lead from ${source}: ${lead.name}`, time: ago(lead.created_at), unread: lead.status === "new" && !readNotifs.current.has(id) };
+      }).concat((blogs ?? []).filter(b => b.status === "published").slice(0, 2).map(blog => ({
+        id: `blog:${blog.id}`, text: `Blog published: "${blog.title.slice(0, 40)}${blog.title.length > 40 ? "…" : ""}"`, time: ago(blog.created_at), unread: false,
+      })));
+      lastNotifsFetch.current = { token, at: leads === null || blogs === null ? 0 : Date.now() };
       setNotifications(items);
-      setNotifsLoaded(true);
-    }).catch(() => setNotifsLoaded(true));
-  }, [isAuthenticated, token, notifsLoaded]);
+      setNotifsStatus(leads === null && blogs === null ? "error" : leads === null || blogs === null ? "partial" : "ready");
+    }).finally(() => clearTimeout(timer));
+    return () => { current = false; clearTimeout(timer); controller.abort(); };
+  }, [isAuthenticated, showNotifs, token]);
 
   // ── Global Cmd+K / Ctrl+K shortcut ───────────────────────────────────────
   useEffect(() => {
@@ -247,6 +246,15 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     );
   }
 
+  if (sessionUnavailable && !isAuthenticated) {
+    return (
+      <main className="dash-page" style={{ padding: "2rem" }}>
+        <h1>Couldn’t verify your session</h1>
+        <p>Dashboard access is temporarily unavailable. Your saved session wasn’t cleared.</p>
+        <button type="button" className="btn btn-primary" onClick={retrySession}>Try again</button>
+      </main>
+    );
+  }
   if (!isAuthenticated) return null;
 
   const isActive = (href: string, exact: boolean) => {
@@ -401,6 +409,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                     <button onClick={() => setShowNotifs(false)}>✕</button>
                   </div>
                   <div className="notifs-list">
+                    {notifsStatus === "loading" && <p role="status">Loading recent notifications…</p>}
+                    {(notifsStatus === "error" || notifsStatus === "partial") && <p role="status">Some notification sources are unavailable.</p>}
+                    {notifsStatus === "ready" && notifications.length === 0 && <p>No recent notifications.</p>}
                     {notifications.map((n) => (
                       <div key={n.id} className={`notif-item${n.unread ? " unread" : ""}`}>
                         {n.unread && <span className="notif-dot" />}
@@ -412,7 +423,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                     ))}
                   </div>
                   <div className="notifs-footer">
-                    <button onClick={() => setShowNotifs(false)}>Mark all as read</button>
+                    <button type="button" disabled={unreadCount === 0} onClick={() => {
+                      for (const notification of notifications) readNotifs.current.add(notification.id);
+                      setNotifications(items => items.map(item => ({ ...item, unread: false })));
+                    }}>Mark all as read for this session</button>
                   </div>
                 </div>
               )}

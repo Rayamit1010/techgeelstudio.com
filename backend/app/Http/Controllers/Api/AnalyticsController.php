@@ -20,16 +20,25 @@ class AnalyticsController extends Controller
     /** OAuth state tokens live 10 minutes, matching GoogleOAuthController. */
     private const STATE_CACHE_TTL = 600;
 
-    // GET /api/dashboard/analytics/overview
-    public function overview()
+    /** Inclusive calendar-day bounds in the app's reporting timezone. */
+    private function reportingBounds(Request $request, int $default = 30): array
     {
-        $today     = Carbon::today();
+        $days = max(1, min(90, (int) $request->get('days', $default)));
+        $today = Carbon::today();
+
+        return [$today->copy()->subDays($days - 1), $today, $today->copy()->addDay()];
+    }
+
+    // GET /api/dashboard/analytics/overview
+    public function overview(Request $request)
+    {
+        [$from, $today, $until] = $this->reportingBounds($request);
         $thisMonth = Carbon::now()->startOfMonth();
         $lastMonth = Carbon::now()->subMonth()->startOfMonth();
 
         $totalLeads      = Lead::prospects()->count();
         $leadsThisMonth  = Lead::prospects()->where('created_at', '>=', $thisMonth)->count();
-        $leadsLastMonth  = Lead::prospects()->whereBetween('created_at', [$lastMonth, $thisMonth])->count();
+        $leadsLastMonth  = Lead::prospects()->where('created_at', '>=', $lastMonth)->where('created_at', '<', $thisMonth)->count();
         $leadsToday      = Lead::prospects()->where('created_at', '>=', $today)->count();
 
         $totalBlogs     = Blog::count();
@@ -38,7 +47,7 @@ class AnalyticsController extends Controller
 
         $totalPortfolio = PortfolioItem::count();
         $chatSessions   = ChatbotConversation::count();
-        $newLeadSources = Lead::prospects()->select('source_type', DB::raw('count(*) as total'))
+        $newLeadSources = Lead::prospects()->where('created_at', '>=', $from)->where('created_at', '<', $until)->select('source_type', DB::raw('count(*) as total'))
             ->groupBy('source_type')
             ->get()
             ->pluck('total', 'source_type');
@@ -51,7 +60,7 @@ class AnalyticsController extends Controller
             DB::raw('DATE(created_at) as date'),
             DB::raw('count(*) as total')
         )
-            ->where('created_at', '>=', Carbon::now()->subDays(30))
+            ->where('created_at', '>=', $from)->where('created_at', '<', $until)
             ->groupBy('date')
             ->orderBy('date')
             ->get();
@@ -65,7 +74,8 @@ class AnalyticsController extends Controller
                     'today'           => $leadsToday,
                     'conversion_rate' => $conversionRate,
                     'by_source'       => $newLeadSources,
-                    'trend_30d'       => $leadTrend,
+                    'trend_30d'       => $leadTrend, // Legacy alias; honors days when present.
+                    'trend'           => $leadTrend,
                 ],
                 'content' => [
                     'total_blogs'      => $totalBlogs,
@@ -76,6 +86,7 @@ class AnalyticsController extends Controller
                 'engagement' => [
                     'chat_sessions' => $chatSessions,
                 ],
+                'period' => ['from' => $from->toDateString(), 'to' => $today->toDateString()],
             ],
         ]);
     }
@@ -83,25 +94,25 @@ class AnalyticsController extends Controller
     // GET /api/dashboard/analytics/leads
     public function leadAnalytics(Request $request)
     {
-        $days = (int) $request->get('days', 30);
+        [$from, , $until] = $this->reportingBounds($request);
+        $withinPeriod = Lead::prospects()->where('created_at', '>=', $from)->where('created_at', '<', $until);
 
-        $trend = Lead::prospects()->select(
+        $trend = (clone $withinPeriod)->select(
             DB::raw('DATE(created_at) as date'),
             DB::raw('count(*) as total'),
             'status'
         )
-            ->where('created_at', '>=', Carbon::now()->subDays($days))
             ->groupBy('date', 'status')
             ->orderBy('date')
             ->get();
 
-        $byService = Lead::prospects()->select('service_interest', DB::raw('count(*) as total'))
+        $byService = (clone $withinPeriod)->select('service_interest', DB::raw('count(*) as total'))
             ->whereNotNull('service_interest')
             ->groupBy('service_interest')
             ->orderByDesc('total')
             ->get();
 
-        $byBudget = Lead::prospects()->select('budget_range', DB::raw('count(*) as total'))
+        $byBudget = (clone $withinPeriod)->select('budget_range', DB::raw('count(*) as total'))
             ->whereNotNull('budget_range')
             ->groupBy('budget_range')
             ->orderByDesc('total')
@@ -146,8 +157,10 @@ class AnalyticsController extends Controller
     // GET /api/dashboard/analytics/gsc
     public function gscData(Request $request)
     {
-        $from = $request->get('from', Carbon::now()->subDays(28)->toDateString());
-        $to   = $request->get('to', Carbon::now()->toDateString());
+        [$defaultFrom, $today] = $this->reportingBounds($request, 28);
+        $range = $request->validate(['from' => 'sometimes|date_format:Y-m-d', 'to' => 'sometimes|date_format:Y-m-d']);
+        $from = $range['from'] ?? $defaultFrom->toDateString();
+        $to = $range['to'] ?? $today->toDateString();
 
         $cacheKey = "gsc_trend_{$from}_{$to}";
         $cached   = Cache::get($cacheKey);
@@ -206,9 +219,12 @@ class AnalyticsController extends Controller
     }
 
     // GET /api/dashboard/analytics/top-pages
-    public function topPages()
+    public function topPages(Request $request)
     {
-        $cacheKey = 'gsc_top_pages_28d';
+        [$earliest, $today] = $this->reportingBounds($request, 28);
+        $from = $earliest->toDateString();
+        $to = $today->toDateString();
+        $cacheKey = "gsc_top_pages_{$from}_{$to}";
         $cached   = Cache::get($cacheKey);
         if ($cached !== null) {
             return response()->json(['data' => $cached, 'source' => 'cache']);
@@ -239,8 +255,6 @@ class AnalyticsController extends Controller
         }
 
         $siteUrl = config('services.google.gsc_site');
-        $from    = Carbon::now()->subDays(28)->toDateString();
-        $to      = Carbon::now()->toDateString();
 
         try {
             $response = Http::withToken($token)
@@ -490,18 +504,22 @@ class AnalyticsController extends Controller
     }
 
     // GET /api/dashboard/analytics/chatbot
-    public function chatbotAnalytics()
+    public function chatbotAnalytics(Request $request)
     {
-        $sessions     = ChatbotConversation::count();
-        $leadsCapt    = ChatbotConversation::where('lead_captured', true)->count();
+        [$from, , $until] = $this->reportingBounds($request);
+        $conversations = ChatbotConversation::where('started_at', '>=', $from)->where('started_at', '<', $until);
+        $sessions = (clone $conversations)->count();
+        $leadsCapt = (clone $conversations)->where('lead_captured', true)->count();
+        $crmEnquiries = Lead::prospects()->where('source_type', 'chatbot')->where('created_at', '>=', $from)->where('created_at', '<', $until)->count();
         $captureRate  = $sessions > 0 ? round(($leadsCapt / $sessions) * 100, 1) : 0;
 
-        $recent = ChatbotConversation::orderByDesc('started_at')->take(20)->get(['id', 'session_id', 'lead_captured', 'started_at']);
+        $recent = (clone $conversations)->orderByDesc('started_at')->take(20)->get(['id', 'session_id', 'lead_captured', 'started_at']);
 
         return response()->json([
             'data' => [
                 'total_sessions'  => $sessions,
-                'leads_captured'  => $leadsCapt,
+                'leads_captured'  => $leadsCapt, // Legacy session flags; not all chatbot enquiries.
+                'crm_enquiries'   => $crmEnquiries,
                 'capture_rate'    => $captureRate,
                 'recent_sessions' => $recent,
             ],
@@ -515,8 +533,10 @@ class AnalyticsController extends Controller
     // ─────────────────────────────────────────────────────────────────────────
     public function ga4Data(Request $request)
     {
-        $days     = max(1, min(90, (int) $request->get('days', 28)));
-        $cacheKey = "ga4_overview_{$days}d";
+        [$earliest, $today] = $this->reportingBounds($request, 28);
+        $from = $earliest->toDateString();
+        $to = $today->toDateString();
+        $cacheKey = "ga4_overview_{$from}_{$to}";
 
         $cached = Cache::get($cacheKey);
         if ($cached !== null) {
@@ -541,8 +561,6 @@ class AnalyticsController extends Controller
             ]);
         }
 
-        $from = Carbon::now()->subDays($days)->toDateString();
-        $to   = Carbon::now()->toDateString();
 
         try {
             $response = Http::withToken($token)

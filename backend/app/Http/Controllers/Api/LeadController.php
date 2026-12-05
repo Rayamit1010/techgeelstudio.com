@@ -8,6 +8,7 @@ use App\Services\LeadScoringService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 
 class LeadController extends Controller
@@ -26,12 +27,35 @@ class LeadController extends Controller
             'website'          => 'nullable|string|max:500',
             'goal'             => 'nullable|string|max:100',
             'turnstile_token'  => 'nullable|string',
+            'quote_currency'    => 'nullable|in:USD,INR',
+            'submission_key'   => 'nullable|uuid',
         ] + \App\Support\LeadAttribution::rules());
 
         // Strip HTML/script tags from free-text fields to prevent stored XSS
         foreach (array_merge(['name', 'company', 'message', 'website', 'goal'], \App\Support\LeadAttribution::FIELDS) as $field) {
             if (isset($data[$field])) {
                 $data[$field] = strip_tags($data[$field]);
+            }
+        }
+
+        // Unrecognised values fall back to 'contact_form', so a surface missing
+        // from this list is not rejected — it is silently misattributed.
+        $data['source_type'] = in_array($request->input('source_type'), ['contact_form','chatbot','audit_form','free_audit','whatsapp','referral','landing_page','organic','seo_checklist','lead_magnet','ppc_budget_template','website_audit','exit_intent_popup','cta_banner','google_ads_audit','local_seo_audit','website_cost_calculator'])
+            ? $request->input('source_type')
+            : 'contact_form';
+        $submissionKey = $data['submission_key'] ?? null;
+        unset($data['submission_key']);
+        $submissionFingerprint = null;
+        if ($submissionKey !== null) {
+            $identityFields = ['name', 'email', 'phone', 'company', 'service_interest', 'budget_range', 'message', 'website', 'goal', 'quote_currency', 'source_type'];
+            $identity = [];
+            foreach ($identityFields as $field) {
+                $identity[$field] = $data[$field] ?? null;
+            }
+            $submissionFingerprint = hash_hmac('sha256', json_encode($identity, JSON_THROW_ON_ERROR), (string) config('app.key'));
+            $accepted = Lead::where('submission_key', $submissionKey)->first();
+            if ($accepted !== null) {
+                return $this->replayIntakeReceipt($accepted, $submissionFingerprint);
             }
         }
 
@@ -43,17 +67,20 @@ class LeadController extends Controller
                 return response()->json(['message' => 'CAPTCHA verification required.'], 422);
             }
             try {
-                $response = Http::asForm()->post('https://challenges.cloudflare.com/turnstile/v0/siteverify', [
+                $response = Http::asForm()->connectTimeout(3)->timeout(7)->post('https://challenges.cloudflare.com/turnstile/v0/siteverify', [
                     'secret'   => $turnstileSecret,
                     'response' => $data['turnstile_token'],
                     'remoteip' => $request->ip(),
                 ]);
-                if (!$response->json('success')) {
+                if (! $response->successful()) {
+                    return response()->json(['message' => 'Verification is temporarily unavailable. Please try again.'], 503);
+                }
+                if (! $response->json('success')) {
                     return response()->json(['message' => 'CAPTCHA verification failed. Please try again.'], 422);
                 }
             } catch (\Throwable $e) {
                 \Illuminate\Support\Facades\Log::warning('Turnstile verification failed', ['error' => $e->getMessage()]);
-                // Don't block submission if Turnstile service is temporarily down
+                return response()->json(['message' => 'Verification is temporarily unavailable. Please try again.'], 503);
             }
         }
 
@@ -63,18 +90,18 @@ class LeadController extends Controller
         $referer = $request->header('Referer', '');
         $referer = filter_var($referer, FILTER_SANITIZE_URL) ?: '';
         $data['source_page'] = substr($referer, 0, 500);
-        // Unrecognised values fall back to 'contact_form', so a surface missing
-        // from this list is not rejected — it is silently misattributed.
-        $data['source_type'] = in_array($request->input('source_type'), ['contact_form','chatbot','audit_form','free_audit','whatsapp','referral','landing_page','organic','seo_checklist','lead_magnet','ppc_budget_template','website_audit','exit_intent_popup','cta_banner','google_ads_audit','local_seo_audit','website_cost_calculator'])
-            ? $request->input('source_type')
-            : 'contact_form';
         $data['status']      = 'new';
 
         // Which channel produced this lead. Every lead before 2026-09-14 was
         // stored without one, which made "revenue per channel" unanswerable.
         $data['channel'] = \App\Support\LeadAttribution::channel($data);
 
-        $lead = Lead::create($data);
+        $lead = $submissionKey === null
+            ? Lead::create($data)
+            : Lead::firstOrCreate(['submission_key' => $submissionKey], $data + ['submission_fingerprint' => $submissionFingerprint]);
+        if ($submissionKey !== null && ! $lead->wasRecentlyCreated) {
+            return $this->replayIntakeReceipt($lead, $submissionFingerprint);
+        }
 
         // Auto-score the lead immediately so the dashboard always shows priority/score
         try {
@@ -180,7 +207,23 @@ class LeadController extends Controller
             // Lets step 2 of the form add qualification details to THIS lead
             // without an account. See details().
             'details_token' => \App\Support\LeadAttribution::detailsToken($lead),
+            'replayed' => false,
         ], 201);
+    }
+
+    private function replayIntakeReceipt(Lead $lead, string $fingerprint): JsonResponse
+    {
+        if (! hash_equals((string) $lead->submission_fingerprint, $fingerprint)) {
+            return response()->json(['message' => 'This enquiry reference belongs to a different submission.'], 409);
+        }
+
+        return response()->json([
+            'message' => 'We already received this enquiry.',
+            'is_test' => (bool) $lead->is_test,
+            'lead_id' => $lead->id,
+            'details_token' => \App\Support\LeadAttribution::detailsToken($lead),
+            'replayed' => true,
+        ]);
     }
 
     /**
@@ -207,17 +250,23 @@ class LeadController extends Controller
             return response()->json(['message' => 'This form has expired. Please send a new enquiry.'], 403);
         }
 
-        $updates = [];
-        foreach (['company', 'website', 'goal', 'budget_range', 'message'] as $field) {
-            $value = trim(strip_tags((string) ($data[$field] ?? '')));
-            if ($value !== '' && blank($lead->{$field})) {
-                $updates[$field] = $value;
+        $updates = DB::transaction(function () use ($lead, $data): array {
+            $current = Lead::query()->whereKey($lead->id)->lockForUpdate()->firstOrFail();
+            $updates = [];
+            foreach (['company', 'website', 'goal', 'budget_range', 'message'] as $field) {
+                $column = $field === 'message' ? 'customer_notes' : $field;
+                $value = trim(strip_tags((string) ($data[$field] ?? '')));
+                if ($value !== '' && blank($current->{$column})) {
+                    $updates[$column] = $value;
+                }
             }
-        }
+            if ($updates) {
+                $current->update($updates);
+            }
+            return $updates;
+        });
 
         if ($updates) {
-            $lead->update($updates);
-
             try {
                 app(LeadScoringService::class)->scoreAndSave($lead->fresh());
             } catch (\Throwable $e) {
@@ -364,8 +413,13 @@ HTML;
             'total'           => $total,
             // 'converted' kept as an alias of won for older dashboard builds.
             'by_status'       => $pipeline + ['converted' => $won],
-            'revenue_won'     => (float) Lead::prospects()->where('status', 'won')->sum('deal_value'),
-            'by_channel'      => Lead::prospects()->selectRaw("COALESCE(channel, 'unknown') as channel, COUNT(*) as leads, SUM(CASE WHEN status = 'won' THEN 1 ELSE 0 END) as won, SUM(CASE WHEN status = 'won' THEN COALESCE(deal_value, 0) ELSE 0 END) as revenue")
+            // Deprecated INR-facing alias. Never add explicit USD amounts to it.
+            'revenue_won'     => (float) Lead::prospects()->where('status', 'won')
+                ->where(fn ($q) => $q->where('deal_currency', 'INR')->orWhereNull('deal_currency'))->sum('deal_value'),
+            'revenue_won_by_currency' => Lead::prospects()->where('status', 'won')->whereNotNull('deal_value')
+                ->selectRaw("COALESCE(deal_currency, 'unclassified') as currency, SUM(deal_value) as total")
+                ->groupBy('deal_currency')->get(),
+            'by_channel'      => Lead::prospects()->selectRaw("COALESCE(channel, 'unknown') as channel, COUNT(*) as leads, SUM(CASE WHEN status = 'won' THEN 1 ELSE 0 END) as won, SUM(CASE WHEN status = 'won' AND (deal_currency = 'INR' OR deal_currency IS NULL) THEN COALESCE(deal_value, 0) ELSE 0 END) as revenue")
                 ->groupBy('channel')->orderByDesc('leads')->get(),
             'today'           => $today,
             'this_week'       => $thisWeek,
@@ -435,7 +489,7 @@ HTML;
             });
         }
 
-        $limit = min((int) $request->get('limit', 50), 200);
+        $limit = max(1, min((int) $request->get('limit', 50), 200));
         return response()->json($query->paginate($limit));
     }
 
@@ -483,7 +537,8 @@ HTML;
         $data = $request->validate([
             'is_test'     => 'sometimes|boolean',
             'status'      => 'sometimes|in:' . implode(',', Lead::STATUSES) . ',converted',
-            'deal_value'  => 'sometimes|nullable|numeric|min:0',
+            'deal_value'  => 'sometimes|nullable|numeric|min:0|max:9999999999.99',
+            'deal_currency' => 'sometimes|nullable|in:USD,INR',
             'notes'       => 'sometimes|nullable|string',
             'priority'    => 'sometimes|in:urgent,high,normal,low',
             'follow_up_at'=> 'sometimes|nullable|date',
@@ -500,7 +555,19 @@ HTML;
             $data['won_at'] = now();
         }
 
-        $lead->update($data);
+        $lead = DB::transaction(function () use ($lead, $data): Lead {
+            $current = Lead::query()->whereKey($lead->id)->lockForUpdate()->firstOrFail();
+            $current->fill($data);
+            if (array_key_exists('deal_value', $data) && $current->deal_value === null) {
+                $current->deal_currency = null;
+            }
+            if ($current->isDirty('status')) {
+                // Refresh score but preserve any operator-selected priority.
+                $current->score = app(LeadScoringService::class)->score($current);
+            }
+            $current->save();
+            return $current;
+        });
         return response()->json($lead);
     }
 
@@ -521,9 +588,9 @@ HTML;
 
         return response()->stream(function () {
             $fp = fopen('php://output', 'w');
-            fputcsv($fp, ['ID', 'Name', 'Email', 'Phone', 'Company', 'Service', 'Budget', 'Status', 'Date']);
+            fputcsv($fp, ['ID', 'Name', 'Email', 'Phone', 'Company', 'Service', 'Budget', 'Status', 'Date', 'Channel', 'Campaign', 'Variant', 'Notification issue']);
 
-            Lead::query()
+            Lead::prospects()
                 ->latest('id')
                 ->limit(10000) // Cap at 10K rows to prevent memory exhaustion
                 ->cursor()
@@ -538,6 +605,10 @@ HTML;
                     $this->csvSafe($lead->budget_range),
                     $lead->status,
                     $lead->created_at->format('Y-m-d H:i'),
+                    $this->csvSafe($lead->channel),
+                    $this->csvSafe($lead->utm_campaign),
+                    $this->csvSafe($lead->utm_content),
+                    str_contains((string) $lead->notes, '[notify-failed:') ? 'yes' : 'no',
                 ]);
                 });
 

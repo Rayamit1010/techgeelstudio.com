@@ -9,10 +9,10 @@ const tools = [
   { href: "/tools/ai-agent-savings-calculator", icon: "🤖", tag: "Calculator", title: "AI Automation Savings Calculator", desc: "See the net savings, payback and ROI of automating repetitive work with an AI agent.", accent: "#7C3AED" },
   { href: "/tools/ad-budget-calculator", icon: "💸", tag: "Calculator", title: "Ad Budget Split Calculator", desc: "Split a monthly budget between Google and Meta and compare the leads and cost per lead each returns.", accent: "#2563EB" },
   { href: "/free-website-audit", icon: "🔍", tag: "Instant tool", title: "AI Website Audit", desc: "Get an instant, automated audit of any website's SEO, speed and technical health.", accent: "#2563EB" },
-  { href: "/free-seo-checklist", icon: "✅", tag: "Download", title: "50-Point SEO Checklist", desc: "The exact printable framework our team uses before every client engagement.", accent: "#4338CA" },
+  { href: "/free-seo-checklist/", icon: "✅", tag: "Download", title: "50-Point SEO Checklist", desc: "The exact printable framework our team uses before every client engagement.", accent: "#4338CA" },
   { href: "/free-google-ads-audit", icon: "📋", tag: "Instant tool", title: "Google Ads Audit Scorecard", desc: "Answer 16 questions about your Google Ads account and get a score and a prioritised fix list.", accent: "#4338CA" },
   { href: "/free-local-seo-audit", icon: "📍", tag: "Instant tool", title: "Local SEO Audit Scorecard", desc: "Answer 16 questions about your Google Business Profile, reviews and listings and get a score and a fix list.", accent: "#2563EB" },
-  { href: "/free-ppc-budget-template", icon: "📊", tag: "Download", title: "PPC Budget Template", desc: "Plan and split your paid-ad budget across channels with a ready-made template.", accent: "#7C3AED" },
+  { href: "/free-ppc-budget-template/", icon: "📊", tag: "Download", title: "PPC Budget Template", desc: "Plan and split your paid-ad budget across channels with a ready-made template.", accent: "#7C3AED" },
 ];
 
 export default function ToolsClient() {

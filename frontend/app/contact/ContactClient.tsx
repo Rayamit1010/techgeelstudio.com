@@ -2,12 +2,13 @@
 import { useEffect, useRef, useState } from "react";
 import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
 import { trackLeadFormSubmit } from "@/lib/analytics";
-import TurnstileWidget from "@/components/common/TurnstileWidget";
+import TurnstileWidget, { TURNSTILE_ENABLED } from "@/components/common/TurnstileWidget";
 import LeadDetailsStep from "@/components/common/LeadDetailsStep";
 import { isUsdQuoteRequest, usLeadContext, usLeadTimeZone, US_TIME_ZONES } from "@/lib/us-lead-context";
 import { getAttribution } from "@/lib/attribution";
 import { hasAuditLeadReceipt } from "@/lib/audit-lead-receipt";
 import { LEAD_GOALS, leadServiceFromParam } from "@/lib/cta";
+import { leadSubmissionKey } from "@/lib/lead-intake-key";
 import { BookCallLink } from "@/lib/booking";
 
 interface FormData {
@@ -28,6 +29,9 @@ export default function ContactClient() {
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [error, setError] = useState("");
   const [turnstileToken, setTurnstileToken] = useState("");
+  const [challengeAttempt, setChallengeAttempt] = useState(0);
+  const submitLock = useRef(false);
+  const attempt = useRef<{ signature: string; key: string } | null>(null);
   const [savedLead, setSavedLead] = useState<{ id: number; token: string } | null>(null);
   const [detailsDone, setDetailsDone] = useState(false);
 
@@ -79,6 +83,13 @@ export default function ContactClient() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitLock.current || status === "success") return;
+    if (TURNSTILE_ENABLED && !turnstileToken) {
+      setError("Complete the verification above the Send button before submitting.");
+      setStatus("error");
+      return;
+    }
+    submitLock.current = true;
     setStatus("sending");
     setError("");
     try {
@@ -88,10 +99,12 @@ export default function ContactClient() {
       const marketTimeZone = marketContext ? usLeadTimeZone(timeZone) : "";
       const requestsQuote = marketContext && isUsdQuoteRequest(params.get("request"));
       const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "";
+      const enquiry = { source_type: "contact_form", quote_currency: requestsQuote ? "USD" : undefined, name: form.name, email: form.email, website: form.website || undefined, goal: form.goal, service_interest: form.service_interest || "Not sure yet", message: [`Website: ${form.website}`, `Primary goal: ${form.goal}`, selectedPlan ? `Plan of interest: ${selectedPlan}` : "", marketContext ? `Landing-page interest: ${marketContext}` : "", marketTimeZone ? `Preferred U.S. time zone: ${marketTimeZone}` : "", requestsQuote ? "Quote requested: USD" : ""].filter(Boolean).join("\n") };
       const res = await fetch(`${BACKEND}/api/leads`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ source_type: "contact_form", turnstile_token: turnstileToken, name: form.name, email: form.email, website: form.website || undefined, goal: form.goal, service_interest: form.service_interest || "Not sure yet", message: [`Website: ${form.website}`, `Primary goal: ${form.goal}`, selectedPlan ? `Plan of interest: ${selectedPlan}` : "", marketContext ? `Landing-page interest: ${marketContext}` : "", marketTimeZone ? `Preferred U.S. time zone: ${marketTimeZone}` : "", requestsQuote ? "Quote requested: USD" : ""].filter(Boolean).join("\n"), ...getAttribution() }),
+        signal: AbortSignal.timeout(25000),
+        body: JSON.stringify({ ...getAttribution(), ...enquiry, turnstile_token: turnstileToken || undefined, submission_key: leadSubmissionKey(attempt, enquiry) }),
       });
       if (!res.ok) {
         const body = await res.json().catch(() => null);
@@ -108,18 +121,24 @@ export default function ContactClient() {
       setStatus("success");
       // Only the validated U.S. topics become reporting labels; test quotes
       // must not count in analytics or configured ad conversions.
-      if (!saved.is_test) {
-        trackLeadFormSubmit(
-          requestsQuote ? `contact_page:${marketTopic}` : "contact_page",
-          form.service_interest,
-          undefined,
-          requestsQuote ? "quote_request" : undefined,
-        );
+      if (saved.is_test === false && saved.replayed !== true) {
+        try {
+          trackLeadFormSubmit(
+            requestsQuote ? `contact_page:${marketTopic}` : "contact_page",
+            form.service_interest,
+            undefined,
+            requestsQuote ? "quote_request" : undefined,
+          );
+        } catch { /* An analytics failure cannot undo the CRM receipt. */ }
       }
     } catch (err) {
       setStatus("error");
+      setTurnstileToken("");
+      setChallengeAttempt(n => n + 1);
       const reason = err instanceof Error && err.message !== "Failed to submit" ? err.message : "";
       setError(reason || "Something went wrong. Please try again, WhatsApp us, or email hello@techgeekstudio.com.");
+    } finally {
+      submitLock.current = false;
     }
   };
 
@@ -147,7 +166,7 @@ export default function ContactClient() {
               <a
                 href="https://wa.me/919354223369?text=Hi%20Amit%2C%20I%20want%20to%20book%20a%20free%20strategy%20call%20for%20my%20business."
                 target="_blank" rel="noopener noreferrer"
-                style={{ display:"inline-flex", alignItems:"center", gap:"8px", background:"#25D366", color:"#fff", padding:"12px 20px", borderRadius:"8px", textDecoration:"none", fontWeight:600, fontSize:"0.95rem" }}
+                style={{ display:"inline-flex", alignItems:"center", gap:"8px", background:"#14663E", color:"#fff", padding:"12px 20px", borderRadius:"8px", textDecoration:"none", fontWeight:600, fontSize:"0.95rem" }}
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
                 Message us on WhatsApp
@@ -214,9 +233,10 @@ export default function ContactClient() {
                       {US_TIME_ZONES.map(([value, label]) => <option value={value} key={value}>{label}</option>)}
                     </select>
                   </div>}
-                  <TurnstileWidget onToken={setTurnstileToken} />
+                  <TurnstileWidget key={challengeAttempt} onToken={setTurnstileToken} />
+                  {TURNSTILE_ENABLED && !turnstileToken && <p role="status">Complete the verification to send your enquiry.</p>}
                   {error && <div className="form-error" role="alert">{error}</div>}
-                  <button type="submit" className="btn btn-primary" disabled={status === "sending"} style={{ width: "100%" }}>
+                  <button type="submit" className="btn btn-primary" disabled={status === "sending" || (TURNSTILE_ENABLED && !turnstileToken)} style={{ width: "100%" }}>
                     {status === "sending" ? "Sending..." : usdQuote ? "Request My USD Quote →" : "Request My Strategy Call →"}
                   </button>
                   <BookCallLink className="btn btn-ghost">Check calendar availability</BookCallLink>

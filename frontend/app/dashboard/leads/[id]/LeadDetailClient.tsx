@@ -19,6 +19,7 @@ interface TimelineEvent {
 }
 
 interface LeadDetail {
+  customer_notes?: string | null;
   id: number;
   is_test?: boolean;
   name: string;
@@ -42,6 +43,8 @@ interface LeadDetail {
   first_landing_page?: string | null;
   referrer?: string | null;
   deal_value?: string | number | null;
+  quote_currency?: "USD" | "INR" | null;
+  deal_currency?: "USD" | "INR" | null;
   won_at?: string | null;
   notes: string | null;
   score: number;
@@ -209,6 +212,8 @@ export default function LeadDetailClient() {
   const [notes, setNotes] = useState("");
   const [priority, setPriority] = useState<string>("normal");
   const [followUp, setFollowUp] = useState("");
+  const [dealAmount, setDealAmount] = useState("");
+  const [dealCurrency, setDealCurrency] = useState("");
   const [savingField, setSavingField] = useState<string | null>(null);
   const [toast, setToast] = useState<{ msg: string; ok: boolean } | null>(null);
   const [deleting, setDeleting] = useState(false);
@@ -236,6 +241,8 @@ export default function LeadDetailClient() {
       setNotes(l.notes ?? "");
       setPriority(l.priority ?? "normal");
       setFollowUp(l.follow_up_at ? l.follow_up_at.split("T")[0] : "");
+      setDealAmount(l.deal_value == null ? "" : String(l.deal_value));
+      setDealCurrency(l.deal_currency ?? l.quote_currency ?? "");
     }).catch(() => {
       if (!signal?.aborted) setLoadError(true);
     }).finally(() => {
@@ -284,10 +291,33 @@ export default function LeadDetailClient() {
         return;
       }
 
-      setLead(prev => prev ? { ...prev, status: s as LeadDetail["status"] } : prev);
+      const updated: LeadDetail = await res.json();
+      setLead(prev => prev ? { ...prev, ...updated, timeline: prev.timeline } : prev);
       showToast(`Status → ${s}`);
     } catch {
       showToast("Couldn't update status — please try again", false);
+    } finally {
+      setSavingField(null);
+    }
+  };
+
+  const saveDeal = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!lead || savingField || (dealCurrency !== "USD" && dealCurrency !== "INR")) return;
+    const amount = Number(dealAmount);
+    if (!dealAmount.trim() || !Number.isFinite(amount) || amount < 0) return;
+    setSavingField("deal");
+    try {
+      const res = await fetch(`${BACKEND}/api/dashboard/leads/${lead.id}`, {
+        method: "PUT", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ deal_value: amount, deal_currency: dealCurrency }),
+      });
+      if (!res.ok) throw new Error("Deal value not saved");
+      const updated: LeadDetail = await res.json();
+      setLead(prev => prev ? { ...prev, ...updated, timeline: prev.timeline } : prev);
+      showToast("Deal amount and currency saved.");
+    } catch {
+      showToast("Could not confirm the deal value was saved.", false);
     } finally {
       setSavingField(null);
     }
@@ -433,9 +463,10 @@ export default function LeadDetailClient() {
                 { label: "Campaign", value: [lead.utm_source, lead.utm_medium, lead.utm_campaign].filter(Boolean).join(" / ") || "—" },
                 { label: "Ad variant", value: lead.utm_content || "—" },
                 { label: "First Landing Page", value: lead.first_landing_page ?? "—" },
-                { label: "Converting Page", value: lead.landing_page ?? "—" },
+                { label: "Campaign Landing Page", value: lead.landing_page ?? "—" },
                 { label: "Referrer", value: lead.referrer ?? "—" },
-                { label: "Deal Value (₹)", value: lead.deal_value != null ? Number(lead.deal_value).toLocaleString("en-IN") : "—" },
+                { label: "Requested Quote Currency", value: lead.quote_currency ?? "—" },
+                { label: "Deal Value", value: lead.deal_value != null ? `${Number(lead.deal_value).toLocaleString("en-IN")} ${lead.deal_currency ?? "(currency unconfirmed)"}` : "—" },
                 { label: "Source Page", value: lead.source_page ?? "—" },
                 { label: "Created", value: fmtDate(lead.created_at) },
               ].map(({ label, value, href }) => (
@@ -449,6 +480,19 @@ export default function LeadDetailClient() {
             </div>
           </div>
 
+          <form className="ld-card card" onSubmit={saveDeal}>
+            <h3 className="ld-card-title">Record a deal amount</h3>
+            <label htmlFor="ld-deal-amount">Amount</label>{" "}
+            <input id="ld-deal-amount" type="number" min="0" step="0.01" max="9999999999.99" required value={dealAmount} onChange={e => setDealAmount(e.target.value)} />{" "}
+            <label htmlFor="ld-deal-currency">Currency</label>{" "}
+            <select id="ld-deal-currency" required value={dealCurrency} onChange={e => setDealCurrency(e.target.value)}>
+              <option value="">Choose currency</option>
+              <option value="USD">USD</option>
+              <option value="INR">INR</option>
+            </select>{" "}
+            <button type="submit" className="btn btn-outline" disabled={!!savingField}>Save amount</button>
+          </form>
+
           {/* Pipeline Status */}
           <div className="ld-card card">
             <h3 className="ld-card-title">Pipeline Status</h3>
@@ -460,6 +504,12 @@ export default function LeadDetailClient() {
           </div>
 
           {/* Message */}
+          {lead.customer_notes && (
+            <div className="ld-card">
+              <h3>Customer notes</h3>
+              <p className="ld-message" style={{ whiteSpace: "pre-wrap" }}>{lead.customer_notes}</p>
+            </div>
+          )}
           {lead.message && (
             <div className="ld-card card">
               <h3 className="ld-card-title">Lead Message</h3>
@@ -523,7 +573,7 @@ export default function LeadDetailClient() {
             </div>
             <div className="ld-score-hints">
               {[
-                { label: "Budget", done: !!lead.budget_range, pts: "+30" },
+                { label: "Budget", done: !!lead.budget_range, pts: "Varies" },
                 { label: "Phone", done: !!lead.phone, pts: "+15" },
                 { label: "Company", done: !!lead.company, pts: "+10" },
                 { label: "High-value service", done: ["ai agent","ai automation","app development","crm","shopify"].some(s => (lead.service_interest ?? "").toLowerCase().includes(s)), pts: "+15" },

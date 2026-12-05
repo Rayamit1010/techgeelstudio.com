@@ -1,3 +1,4 @@
+import { opulentEchoesCasePath } from "@/lib/proof-data";
 import { elPasoCasePath } from "@/lib/el-paso-case";
 export const dynamic = "force-static";
 
@@ -91,6 +92,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    { url: SITE_URL.replace(/\/$/, "") + opulentEchoesCasePath, lastModified: new Date("2026-12-05"), changeFrequency: "monthly", priority: 0.65 },
     { url: SITE_URL.replace(/\/$/, "") + elPasoCasePath, lastModified: new Date("2026-12-05"), changeFrequency: "monthly", priority: 0.8 },
     {
       url: `${SITE_URL}/pricing`,
@@ -240,7 +242,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       const data = await res.json();
       const items = Array.isArray(data) ? data : (data?.data ?? []);
       portfolioPages = items
-        .filter((i: { slug?: string }) => !!i.slug)
+        .filter((i: { slug?: string }) => !!i.slug && ![opulentEchoesCasePath, elPasoCasePath].includes(`/portfolio/${i.slug}/`))
         .map((item: { slug: string; updated_at?: string }) => ({
           url: `${SITE_URL}/portfolio/${item.slug}`,
           lastModified: item.updated_at ? new Date(item.updated_at) : STATIC_DATES.portfolio,

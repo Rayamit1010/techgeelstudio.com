@@ -48,7 +48,7 @@ class SeoAutopilotServiceTest extends TestCase
         );
     }
 
-    public function test_daily_pipeline_refreshes_existing_url_instead_of_creating_duplicate_post(): void
+    public function test_daily_pipeline_preserves_existing_published_content_even_with_auto_publish_on(): void
     {
         $this->withoutTopicResearch();
 
@@ -70,7 +70,7 @@ class SeoAutopilotServiceTest extends TestCase
             'status' => 'tracking',
         ]);
 
-        $existing = Blog::create([
+        $existing = Blog::withoutEvents(fn () => Blog::create([
             'slug' => 'existing-seo-services-india',
             'title' => 'Old SEO Services India Guide',
             'excerpt' => 'Old excerpt',
@@ -87,27 +87,13 @@ class SeoAutopilotServiceTest extends TestCase
             'status' => 'published',
             'author_id' => $user->id,
             'published_at' => now()->subDays(20),
-        ]);
+        ]));
 
         $ai = Mockery::mock(AiProviderService::class);
         $content = Mockery::mock(HumanToneContentService::class);
         $imageService = Mockery::mock(ImageGenerationService::class);
         $imageService->shouldReceive('generateForBlog')->andReturn(null);
-        $content->shouldReceive('generateArticle')
-            ->once()
-            ->with('seo services india', [], 'technical', [])
-            ->andReturn([
-                'title' => 'SEO Services India That Actually Rank',
-                'content' => 'Updated content for SEO services India.',
-                'meta_title' => 'SEO Services India | Fresh Guide',
-                'meta_description' => 'Updated SEO services India guide for businesses ready to rank.',
-                'schema_markup' => ['article' => ['headline' => 'SEO Services India That Actually Rank']],
-                'tags' => ['seo services india', 'agency seo'],
-                'reading_time' => 11,
-                'word_count' => 2200,
-                'ai_tone_score' => 4.5,
-                'target_keyword' => 'seo services india',
-            ]);
+        $content->shouldNotReceive('generateArticle');
 
         $service = new SeoAutopilotService($ai, $content, $imageService);
 
@@ -124,15 +110,15 @@ class SeoAutopilotServiceTest extends TestCase
 
         $this->assertSame(1, Blog::count(), $context('unexpected blog count'));
         $this->assertSame(0, $result['blogs_created'], $context('expected no new post'));
-        $this->assertSame(1, $result['blogs_refreshed'], $context('expected the existing URL to be refreshed'));
+        $this->assertSame(0, $result['blogs_refreshed'], $context('published article must stay untouched'));
 
         $existing->refresh();
 
         $this->assertSame('existing-seo-services-india', $existing->slug);
-        $this->assertSame('SEO Services India That Actually Rank', $existing->title);
+        $this->assertSame('Old SEO Services India Guide', $existing->title);
         $this->assertSame('published', $existing->status);
         $this->assertSame('seo services india', $existing->target_keyword);
-        $this->assertSame(2200, $existing->word_count);
+        $this->assertSame(900, $existing->word_count);
         $this->assertNotNull($existing->published_at);
     }
 
@@ -158,7 +144,7 @@ class SeoAutopilotServiceTest extends TestCase
             'status' => 'tracking',
         ]);
 
-        $existing = Blog::create([
+        $existing = Blog::withoutEvents(fn () => Blog::create([
             'slug' => 'existing-seo-services-india',
             'title' => 'Old SEO Services India Guide',
             'excerpt' => 'Old excerpt',
@@ -175,7 +161,7 @@ class SeoAutopilotServiceTest extends TestCase
             'status' => 'published',
             'author_id' => $user->id,
             'published_at' => now()->subDays(20),
-        ]);
+        ]));
 
         $ai = Mockery::mock(AiProviderService::class);
         $content = Mockery::mock(HumanToneContentService::class);

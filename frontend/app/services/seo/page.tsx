@@ -183,7 +183,7 @@ export default function SeoServicePage() {
           <span className="section-label">Free Tool</span>
           <h2 style={{ fontSize: "clamp(1.4rem,3vw,2rem)", fontWeight: 800, margin: "0.75rem 0" }}>Grab the free 50-Point SEO Audit Checklist</h2>
           <p style={{ color: "var(--color-text-secondary)", margin: "0 auto 1.5rem", maxWidth: 520, lineHeight: 1.7 }}>The exact framework our team runs before any engagement — tick off what you have and your gaps become your roadmap. No cost.</p>
-          <a href="/free-seo-checklist" className="btn btn-primary">Get the SEO Checklist →</a>
+          <a href="/free-seo-checklist/" className="btn btn-primary">Get the SEO Checklist →</a>
         </div>
       </section>
       <FAQSection pageSlug="services/seo" title="SEO Services FAQs" subtitle="Detailed answers about our AI-powered SEO services, timelines, and what to expect." />

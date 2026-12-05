@@ -13,12 +13,13 @@ class Lead extends Model
         'unsubscribed_at', 'is_test',
         'ai_potential', 'ai_urgency', 'ai_assessed_at',
         // Qualification (two-step form)
-        'website', 'goal',
+        'website', 'goal', 'customer_notes',
+        'submission_key', 'submission_fingerprint',
         // Attribution: where the lead came from. See App\Support\LeadAttribution.
         'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content',
         'gclid', 'fbclid', 'referrer', 'landing_page', 'first_landing_page', 'channel',
         // Deal outcome, so revenue can be reported per channel.
-        'deal_value', 'won_at',
+        'deal_value', 'quote_currency', 'deal_currency', 'won_at',
     ];
 
     /** The sales pipeline, in order. 'lost' can follow any stage. */
@@ -26,6 +27,8 @@ class Lead extends Model
 
     /** Stages where the lead is still being worked. */
     public const ACTIVE_STATUSES = ['new', 'contacted', 'qualified', 'meeting_booked', 'proposal_sent', 'negotiation'];
+
+    protected $hidden = ['submission_key', 'submission_fingerprint'];
 
     protected $casts = [
         'is_test'         => 'boolean',

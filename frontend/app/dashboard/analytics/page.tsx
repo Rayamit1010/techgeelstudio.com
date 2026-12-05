@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
@@ -9,7 +9,7 @@ interface OverviewData {
   leads: {
     total: number; this_month: number; last_month: number; today: number;
     conversion_rate: number; by_source: Record<string, number>;
-    trend_30d: TrendPoint[];
+    trend: TrendPoint[];
   };
   content: { total_blogs: number; published_blogs: number; draft_blogs: number; portfolio_items: number };
   engagement: { chat_sessions: number };
@@ -18,7 +18,7 @@ interface LeadAnalytics {
   by_service: { service_interest: string; total: number }[];
   by_budget: { budget_range: string; total: number }[];
 }
-interface ChatbotData { total_sessions: number; leads_captured: number; capture_rate: number }
+interface ChatbotData { total_sessions: number; leads_captured: number; capture_rate: number; crm_enquiries: number }
 interface ContentData { top_blogs: { id: number; title: string; slug: string; reading_time: number | null; ai_tone_score: number | null }[]; avg_tone_score: number }
 interface GscPoint { date: string; clicks: number; impressions: number; ctr: number; avg_position: number }
 interface TopPage { url: string; title: string; clicks: number | null; impressions: number | null; ctr: number | null; position: number | null }
@@ -415,6 +415,13 @@ function PageSpeedSection({ data, source, message }: { data: PageSpeedData | nul
 
 // ─── Main Page ────────────────────────────────────────────────────────────────
 
+async function readReport<T>(url: string, headers: HeadersInit, signal: AbortSignal): Promise<T | null> {
+  try {
+    const res = await fetch(url, { headers, signal, cache: "no-store" });
+    return res.ok ? await res.json() as T : null;
+  } catch { return null; }
+}
+
 export default function AnalyticsPage() {
   const { token } = useAuth();
   const B = process.env.NEXT_PUBLIC_BACKEND_URL || "";
@@ -429,7 +436,7 @@ export default function AnalyticsPage() {
   const [gscSource, setGscSource] = useState<string>("loading");
   const [gscMsg, setGscMsg]     = useState<string | undefined>();
   const [topPages, setTopPages] = useState<TopPage[]>([]);
-  const [pipeline, setPipeline] = useState<PipelineCount>({ new: 0, contacted: 0, qualified: 0, converted: 0, lost: 0 });
+  const [pipeline, setPipeline] = useState<PipelineCount | null>(null);
   const [loading, setLoading]   = useState(true);
   const [gscLoading, setGscLoading] = useState(true);
   const [ga4Data, setGa4Data]   = useState<Ga4Data | null>(null);
@@ -439,70 +446,84 @@ export default function AnalyticsPage() {
   const [psSource, setPsSource] = useState<string>("loading");
   const [psMsg, setPsMsg]       = useState<string | undefined>();
 
+  const coreRequest = useRef<AbortController | null>(null);
+  const gscRequest = useRef<AbortController | null>(null);
+  const googleRequest = useRef<AbortController | null>(null);
+  const [topPagesUnavailable, setTopPagesUnavailable] = useState(false);
+
   const loadCore = useCallback(async () => {
     if (!token) return;
+    coreRequest.current?.abort();
+    const controller = new AbortController();
+    coreRequest.current = controller;
+    const timeout = setTimeout(() => controller.abort(), 15000);
     setLoading(true);
     try {
-      const [ovRes, chatRes, leadRes, contentRes, pipeRes] = await Promise.allSettled([
-        fetch(`${B}/api/dashboard/analytics/overview?days=${days}`, { headers }).then(r => r.json()),
-        fetch(`${B}/api/dashboard/analytics/chatbot?days=${days}`, { headers }).then(r => r.json()),
-        fetch(`${B}/api/dashboard/analytics/leads?days=${days}`, { headers }).then(r => r.json()),
-        fetch(`${B}/api/dashboard/analytics/content`, { headers }).then(r => r.json()),
-        fetch(`${B}/api/dashboard/leads/stats`, { headers }).then(r => r.json()),
+      const [overview, chat, lead, content, stats] = await Promise.all([
+        readReport<{ data: OverviewData }>(`${B}/api/dashboard/analytics/overview?days=${days}`, headers, controller.signal),
+        readReport<{ data: ChatbotData }>(`${B}/api/dashboard/analytics/chatbot?days=${days}`, headers, controller.signal),
+        readReport<{ data: LeadAnalytics }>(`${B}/api/dashboard/analytics/leads?days=${days}`, headers, controller.signal),
+        readReport<{ data: ContentData }>(`${B}/api/dashboard/analytics/content`, headers, controller.signal),
+        readReport<{ by_status: Partial<PipelineCount> }>(`${B}/api/dashboard/leads/stats`, headers, controller.signal),
       ]);
-      if (ovRes.status === "fulfilled") setOverview(ovRes.value?.data ?? null);
-      if (chatRes.status === "fulfilled") setChatData(chatRes.value?.data ?? null);
-      if (leadRes.status === "fulfilled") setLeadData(leadRes.value?.data ?? null);
-      if (contentRes.status === "fulfilled") setContentData(contentRes.value?.data ?? null);
-      if (pipeRes.status === "fulfilled") {
-        const s = pipeRes.value?.by_status;
-        if (s) setPipeline({ new: s.new ?? 0, contacted: s.contacted ?? 0, qualified: s.qualified ?? 0, converted: s.converted ?? 0, lost: s.lost ?? 0 });
-      }
+      if (coreRequest.current !== controller) return;
+      setOverview(overview?.data ?? null);
+      setChatData(chat?.data ?? null);
+      setLeadData(lead?.data ?? null);
+      setContentData(content?.data ?? null);
+      const s = stats?.by_status;
+      setPipeline(s ? { new: s.new ?? 0, contacted: s.contacted ?? 0, qualified: s.qualified ?? 0, converted: s.converted ?? 0, lost: s.lost ?? 0 } : null);
     } finally {
-      setLoading(false);
+      clearTimeout(timeout);
+      if (coreRequest.current === controller) setLoading(false);
     }
   }, [token, B, headers, days]);
 
   const loadGsc = useCallback(async () => {
     if (!token) return;
+    gscRequest.current?.abort();
+    const controller = new AbortController();
+    gscRequest.current = controller;
+    const timeout = setTimeout(() => controller.abort(), 25000);
     setGscLoading(true);
     try {
-      const [gscRes, pagesRes] = await Promise.allSettled([
-        fetch(`${B}/api/dashboard/analytics/gsc?days=${days}`, { headers }).then(r => r.json()),
-        fetch(`${B}/api/dashboard/analytics/top-pages?days=${days}`, { headers }).then(r => r.json()),
+      const [gsc, pages] = await Promise.all([
+        readReport<{ data?: GscPoint[]; source?: string }>(`${B}/api/dashboard/analytics/gsc?days=${days}`, headers, controller.signal),
+        readReport<{ data?: TopPage[]; source?: string }>(`${B}/api/dashboard/analytics/top-pages?days=${days}`, headers, controller.signal),
       ]);
-      if (gscRes.status === "fulfilled") {
-        setGscData(gscRes.value?.data ?? []);
-        setGscSource(gscRes.value?.source ?? "error");
-        setGscMsg(gscRes.value?.message);
-      }
-      if (pagesRes.status === "fulfilled") setTopPages(pagesRes.value?.data ?? []);
+      if (gscRequest.current !== controller) return;
+      setGscData(gsc?.data ?? []);
+      setGscSource(gsc?.source ?? "error");
+      setGscMsg(gsc ? undefined : "Search Console request unavailable.");
+      setTopPages(pages?.data ?? []);
+      setTopPagesUnavailable(pages === null);
     } finally {
-      setGscLoading(false);
+      clearTimeout(timeout);
+      if (gscRequest.current === controller) setGscLoading(false);
     }
   }, [token, B, headers, days]);
 
   const loadGa4AndPs = useCallback(async () => {
     if (!token) return;
-    setGa4Source("loading"); setPsSource("loading");
+    googleRequest.current?.abort();
+    const controller = new AbortController();
+    googleRequest.current = controller;
+    const timeout = setTimeout(() => controller.abort(), 25000);
+    setGa4Source("loading");
+    setPsSource("loading");
     try {
-      const [ga4Res, psRes] = await Promise.allSettled([
-        fetch(`${B}/api/dashboard/analytics/ga4?days=${days}`, { headers }).then(r => r.json()),
-        fetch(`${B}/api/dashboard/analytics/pagespeed-summary`, { headers }).then(r => r.json()),
+      const [ga4, ps] = await Promise.all([
+        readReport<{ data?: Ga4Data; source?: string }>(`${B}/api/dashboard/analytics/ga4?days=${days}`, headers, controller.signal),
+        readReport<{ data?: PageSpeedData; source?: string }>(`${B}/api/dashboard/analytics/pagespeed-summary`, headers, controller.signal),
       ]);
-      if (ga4Res.status === "fulfilled") {
-        setGa4Data(ga4Res.value?.data ?? null);
-        setGa4Source(ga4Res.value?.source ?? "error");
-        setGa4Msg(ga4Res.value?.message);
-      } else { setGa4Source("error"); }
-      if (psRes.status === "fulfilled") {
-        setPsData(psRes.value?.data ?? null);
-        setPsSource(psRes.value?.source ?? "error");
-        setPsMsg(psRes.value?.message);
-      } else { setPsSource("error"); }
-    } catch {
-      setGa4Source("error"); setPsSource("error");
-    }
+      if (googleRequest.current !== controller) return;
+      setGa4Data(ga4?.data ?? null);
+      setGa4Source(ga4?.source ?? "error");
+      setGa4Msg(ga4 ? undefined : "Google Analytics request unavailable.");
+      setPsData(ps?.data ?? null);
+      setPsSource(ps?.source ?? "error");
+      setPsMsg(ps ? undefined : "PageSpeed request unavailable.");
+    } finally { clearTimeout(timeout); }
   }, [token, B, headers, days]);
 
   const connectGa4 = useCallback(async () => {
@@ -523,19 +544,12 @@ export default function AnalyticsPage() {
     } catch { /* silent */ }
   }, [token, B, headers, loadGa4AndPs]);
 
-  useEffect(() => { loadCore(); }, [loadCore]);
-  useEffect(() => { loadGsc(); }, [loadGsc]);
-  useEffect(() => { loadGa4AndPs(); }, [loadGa4AndPs]);
+  useEffect(() => { void loadCore(); return () => { const old = coreRequest.current; coreRequest.current = null; old?.abort(); }; }, [loadCore]);
+  useEffect(() => { void loadGsc(); return () => { const old = gscRequest.current; gscRequest.current = null; old?.abort(); }; }, [loadGsc]);
+  useEffect(() => { void loadGa4AndPs(); return () => { const old = googleRequest.current; googleRequest.current = null; old?.abort(); }; }, [loadGa4AndPs]);
 
   // ── Derived values ─────────────────────────────────────────────────────────
-  const monthDelta = useMemo(() => {
-    const curr = overview?.leads.this_month ?? 0;
-    const prev = overview?.leads.last_month ?? 0;
-    if (prev === 0) return undefined;
-    return Math.round(((curr - prev) / prev) * 100);
-  }, [overview]);
-
-  const trend = overview?.leads.trend_30d ?? [];
+  const trend = overview?.leads.trend ?? [];
   const bySource = overview?.leads.by_source ?? {};
   const totalSource = Object.values(bySource).reduce((a, b) => a + b, 0);
 
@@ -546,7 +560,7 @@ export default function AnalyticsPage() {
       <div className="an-header">
         <div>
           <h1 className="page-title an-title-grad">Analytics</h1>
-          <p className="page-subtitle">Business performance — last {days} days</p>
+          <p className="page-subtitle">Last {days} calendar days for trends; all-time totals and snapshots are labeled</p>
         </div>
         <div className="an-header-right">
           <DateRangePill days={days} setDays={setDays} />
@@ -574,20 +588,19 @@ export default function AnalyticsPage() {
 
           {/* ── KPI Row ──────────────────────────────────────────────────── */}
           <div className="an-kpi-grid">
-            <StatCard label="Total Leads" value={overview?.leads.total ?? 0} color="#0F172A"
-              delta={monthDelta}
+            <StatCard label="Total Leads (all time)" value={overview?.leads.total ?? "—"} color="#0F172A"
               icon={<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>} />
-            <StatCard label="This Month" value={overview?.leads.this_month ?? 0} color="#2563EB"
-              sub={`${overview?.leads.last_month ?? 0} last month`}
+            <StatCard label="This Month" value={overview?.leads.this_month ?? "—"} color="#2563EB"
+              sub={overview ? `${overview.leads.last_month} last month` : "Unavailable"}
               icon={<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>} />
-            <StatCard label="Today" value={overview?.leads.today ?? 0} color="#7C3AED"
+            <StatCard label="Today" value={overview?.leads.today ?? "—"} color="#7C3AED"
               icon={<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>} />
-            <StatCard label="Conversion Rate" value={`${overview?.leads.conversion_rate ?? 0}%`} color="#FFB800"
+            <StatCard label="Conversion Rate (all time)" value={overview ? `${overview.leads.conversion_rate}%` : "—"} color="#FFB800"
               icon={<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>} />
-            <StatCard label="Chat Sessions" value={chatData?.total_sessions ?? 0} color="#4338CA"
+            <StatCard label="Chat Sessions" value={chatData?.total_sessions ?? "—"} color="#4338CA"
               icon={<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>} />
-            <StatCard label="Chat-to-Lead" value={`${chatData?.capture_rate ?? 0}%`} color="#00BFFF"
-              sub={`${chatData?.leads_captured ?? 0} leads captured`}
+            <StatCard label="Chatbot CRM Enquiries" value={chatData?.crm_enquiries ?? "—"}
+              sub="Recorded in the selected period"
               icon={<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>} />
           </div>
 
@@ -596,9 +609,9 @@ export default function AnalyticsPage() {
             <div className="an-card card">
               <div className="an-card-head">
                 <h3 className="an-card-title">Lead Trend</h3>
-                <span className="an-card-badge">{trend.length} active days</span>
+                <span className="an-card-badge">{days} calendar days</span>
               </div>
-              <BarChart data={trend} color="#2563EB" height={130} />
+              {overview ? <BarChart data={trend} color="#2563EB" height={130} /> : <p className="an-empty-chart" role="status">Lead trend unavailable</p>}
               <div className="an-trend-footer">
                 {trend.length >= 2 && (
                   <span style={{ fontSize: "0.72rem", color: "var(--color-text-muted)" }}>
@@ -609,13 +622,13 @@ export default function AnalyticsPage() {
             </div>
             <div className="an-card card">
               <div className="an-card-head">
-                <h3 className="an-card-title">Conversion Funnel</h3>
-                <span className="an-card-badge">Pipeline</span>
+                <h3 className="an-card-title">Current Lead Stages</h3>
+                <span className="an-card-badge">All time</span>
               </div>
-              <Funnel pipeline={pipeline} />
+              {pipeline ? <Funnel pipeline={pipeline} /> : <p className="an-empty-chart" role="status">Pipeline unavailable</p>}
               <div className="an-funnel-total">
                 <span style={{ fontSize: "0.72rem", color: "var(--color-text-muted)" }}>
-                  {pipeline.lost > 0 && `${pipeline.lost} marked lost`}
+                  {pipeline && pipeline.lost > 0 && `${pipeline.lost} marked lost`}
                 </span>
               </div>
             </div>
@@ -628,7 +641,7 @@ export default function AnalyticsPage() {
                 <h3 className="an-card-title">Leads by Source</h3>
               </div>
               {Object.keys(bySource).length === 0
-                ? <p className="an-empty-chart">No source data yet</p>
+                ? <p className="an-empty-chart">{overview ? "No source data in this period" : "Lead sources unavailable"}</p>
                 : Object.entries(bySource).map(([src, count], i) => (
                     <HBar
                       key={src}
@@ -643,14 +656,14 @@ export default function AnalyticsPage() {
 
             <div className="an-card card">
               <div className="an-card-head">
-                <h3 className="an-card-title">Chatbot Performance</h3>
+                <h3 className="an-card-title">Chatbot Session Flags</h3>
               </div>
               <div className="an-scores-row">
-                <ScoreMeter value={chatData?.capture_rate ?? 0} label="Capture Rate" color="#2563EB" size={72} />
+                {chatData ? <ScoreMeter value={chatData.capture_rate} label="Flagged Sessions" color="#2563EB" size={72} /> : <p>Unavailable</p>}
                 <div className="an-chat-stats">
                   {[
-                    { label: "Sessions", value: chatData?.total_sessions ?? 0, color: "#4338CA" },
-                    { label: "Leads Captured", value: chatData?.leads_captured ?? 0, color: "#2563EB" },
+                    { label: "Sessions", value: chatData?.total_sessions ?? "—", color: "#4338CA" },
+                    { label: "Legacy capture flags", value: chatData?.leads_captured ?? "—", color: "#2563EB" },
                   ].map(s => (
                     <div key={s.label} className="an-chat-stat-row">
                       <span className="an-chat-stat-lbl">{s.label}</span>
@@ -663,13 +676,13 @@ export default function AnalyticsPage() {
 
             <div className="an-card card">
               <div className="an-card-head">
-                <h3 className="an-card-title">Content Overview</h3>
+                <h3 className="an-card-title">Content Overview (all time)</h3>
               </div>
               <div className="an-content-grid">
                 {[
-                  { label: "Published", value: overview?.content.published_blogs ?? 0, color: "#2563EB", icon: "✓" },
-                  { label: "Drafts", value: overview?.content.draft_blogs ?? 0, color: "#8888AA", icon: "✎" },
-                  { label: "Portfolio", value: overview?.content.portfolio_items ?? 0, color: "#4338CA", icon: "◈" },
+                  { label: "Published", value: overview?.content.published_blogs ?? "—", color: "#2563EB", icon: "✓" },
+                  { label: "Drafts", value: overview?.content.draft_blogs ?? "—", color: "#8888AA", icon: "✎" },
+                  { label: "Portfolio", value: overview?.content.portfolio_items ?? "—", color: "#4338CA", icon: "◈" },
                   { label: "Avg AI Tone", value: contentData?.avg_tone_score ? `${(contentData.avg_tone_score * 100).toFixed(0)}%` : "—", color: "#FFB800", icon: "✦" },
                 ].map(item => (
                   <div key={item.label} className="an-content-item" style={{ borderTop: `2px solid ${item.color}40` }}>
@@ -754,8 +767,10 @@ export default function AnalyticsPage() {
                 <span className="an-card-badge">From DB — connect GSC for live traffic</span>
               )}
             </div>
-            {topPages.length === 0
-              ? <p className="an-empty-chart">No page data available</p>
+            {gscLoading ? <p className="an-empty-chart">Loading top pages…</p>
+              : topPagesUnavailable ? <p className="an-empty-chart" role="status">Top pages unavailable</p>
+              : topPages.length === 0
+              ? <p className="an-empty-chart">No page data in this period</p>
               : (
                 <div className="an-pages-table-wrap">
                   <table className="an-pages-table">

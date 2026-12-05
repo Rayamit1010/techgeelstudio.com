@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { opulentEchoesCasePath } from "@/lib/proof-data";
+import { elPasoCasePath } from "@/lib/el-paso-case";
 import PortfolioDetailClient, { type PortfolioItem } from "./PortfolioDetailClient";
 import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 
@@ -14,7 +16,8 @@ export async function generateStaticParams() {
     const data = await res.json();
     const items = data?.data || data?.items || [];
     if (!items.length) return [{ slug: "_placeholder" }];
-    return items.map((p: { slug: string }) => ({ slug: p.slug }));
+    const dynamic = items.filter((p: { slug: string }) => ![opulentEchoesCasePath, elPasoCasePath].includes(`/portfolio/${p.slug}/`));
+    return dynamic.length ? dynamic.map((p: { slug: string }) => ({ slug: p.slug })) : [{ slug: "_placeholder" }];
   } catch {
     return [{ slug: "_placeholder" }];
   }

@@ -24,10 +24,10 @@ interface BlogClientProps {
 }
 
 const categoryColors: Record<string, string> = {
-  SEO: "#2563EB",
+  SEO: "#1747BC",
   PPC: "#4338CA",
-  "Social Media": "#7C3AED",
-  "Web Design": "#2563EB",
+  "Social Media": "#6126C2",
+  "Web Design": "#1747BC",
   "Content Marketing": "#4338CA",
 };
 
@@ -188,7 +188,7 @@ export default function BlogClient({ initialPosts = [] }: BlogClientProps) {
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
-                        background: `linear-gradient(135deg, ${categoryColors[featured.category?.name || ""] || "#2563EB"}20, var(--color-bg-card))`,
+                        background: `linear-gradient(135deg, ${categoryColors[featured.category?.name || ""] || "#1747BC"}20, var(--color-bg-card))`,
                       }}
                     >
                       <BlogCover post={featured} alt="" width={800} height={420} sizes="(max-width: 768px) 100vw, 50vw" style={{ objectFit: "cover", width: "100%", height: "100%" }} />
@@ -215,8 +215,8 @@ export default function BlogClient({ initialPosts = [] }: BlogClientProps) {
                             fontSize: "0.7rem",
                             fontWeight: 700,
                             textTransform: "uppercase",
-                            color: categoryColors[featured.category?.name || ""] || "#2563EB",
-                            background: `${categoryColors[featured.category?.name || ""] || "#2563EB"}18`,
+                            color: categoryColors[featured.category?.name || ""] || "#1747BC",
+                            background: `${categoryColors[featured.category?.name || ""] || "#1747BC"}18`,
                             padding: "0.2rem 0.6rem",
                             borderRadius: "100px",
                           }}
@@ -235,7 +235,7 @@ export default function BlogClient({ initialPosts = [] }: BlogClientProps) {
                         <span style={{ fontSize: "0.75rem", color: "var(--color-text-muted)" }}>
                           {formatDate(featured.published_at)}
                         </span>
-                        <span style={{ fontSize: "0.8rem", fontWeight: 600, color: categoryColors[featured.category?.name || ""] || "#2563EB" }}>
+                        <span style={{ fontSize: "0.8rem", fontWeight: 600, color: categoryColors[featured.category?.name || ""] || "#1747BC" }}>
                           Read Article →
                         </span>
                       </div>
@@ -247,7 +247,7 @@ export default function BlogClient({ initialPosts = [] }: BlogClientProps) {
               {rest.length > 0 && (
                 <div ref={gridRef} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "1.5rem", marginTop: "3rem" }}>
                   {rest.map((post) => {
-                    const color = categoryColors[post.category?.name || ""] || "#2563EB";
+                    const color = categoryColors[post.category?.name || ""] || "#1747BC";
                     return (
                       <Link
                         key={post.id}

@@ -9,6 +9,9 @@ import { OPEN_SITE_CHAT, WHATSAPP_URL as WA_LINK } from "@/lib/site-support";
 import { getAttribution } from "@/lib/attribution";
 import { usePathname } from "next/navigation";
 import { chatbot } from "@/lib/api";
+import TurnstileWidget, { TURNSTILE_ENABLED } from "@/components/common/TurnstileWidget";
+import { hasAuditLeadReceipt } from "@/lib/audit-lead-receipt";
+import { leadSubmissionKey } from "@/lib/lead-intake-key";
 import { trackChatbotLead } from "@/lib/analytics";
 import { chatTextParts } from "@/lib/chat-text";
 import { LEAD_BUDGETS, LEAD_SERVICES } from "@/lib/cta";
@@ -176,6 +179,9 @@ export default function ChatWidget() {
   const [formShown, setFormShown] = useState(false);
   const [formBusy, setFormBusy] = useState(false);
   const [formErr, setFormErr] = useState("");
+  const [leadTurnstileToken, setLeadTurnstileToken] = useState("");
+  const [leadChallengeAttempt, setLeadChallengeAttempt] = useState(0);
+  const leadAttempt = useRef<{ signature: string; key: string } | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -201,6 +207,7 @@ export default function ChatWidget() {
   }, [pathname]);
 
   function closeChat() {
+    setLeadTurnstileToken("");
     isOpenRef.current = false;
     dispatch({ type: "OPEN", v: false });
     (footerChatTrigger.current ?? launcherRef.current)?.focus({ preventScroll: true });
@@ -362,6 +369,10 @@ export default function ChatWidget() {
   const submitInlineLead = useCallback(async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (formSubmitLock.current || formDone) return;
+    if (TURNSTILE_ENABLED && !leadTurnstileToken) {
+      setFormErr("Complete the verification before sending.");
+      return;
+    }
     const fd = new FormData(e.currentTarget);
     const name = String(fd.get("name") || "").trim();
     const email = String(fd.get("email") || "").trim();
@@ -380,10 +391,7 @@ export default function ChatWidget() {
     setFormErr("");
     try {
       const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "https://techgeekstudio.com";
-      const res = await fetch(`${BACKEND}/api/leads`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...getAttribution(),
+      const enquiry = {
           name, email, phone,
           // Field names must match LeadController's validate() keys, or Laravel
           // silently drops them and the lead loses its attribution.
@@ -399,26 +407,36 @@ export default function ChatWidget() {
             projectBrief ? "Visitor-approved project brief:\n" + monicaProjectSummary(projectBrief) : "",
             `Session: ${sessionId}`,
           ].filter(Boolean).join("\n"),
-        }),
+        };
+      const res = await fetch(`${BACKEND}/api/leads`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        signal: AbortSignal.timeout(25000),
+        body: JSON.stringify({ ...getAttribution(), ...enquiry, turnstile_token: leadTurnstileToken || undefined, submission_key: leadSubmissionKey(leadAttempt, enquiry) }),
       });
       // Check the response. Reporting success on a 422 is how the exit-intent
       // popup quietly lost leads for weeks.
-      if (!res.ok) throw new Error(`lead submit failed: ${res.status}`);
+      const receipt = await res.json().catch(() => null);
+      if (!res.ok || !hasAuditLeadReceipt(receipt)) throw new Error("Unconfirmed enquiry receipt");
 
       dispatch({ type: "FORM_DONE" });
       requestAnimationFrame(() => inputRef.current?.focus({ preventScroll: true }));
-      try { trackChatbotLead(qualified); } catch { /* analytics cannot undo a saved lead */ }
+      if (receipt.is_test === false && receipt.replayed !== true) {
+        try { trackChatbotLead(qualified); } catch { /* analytics cannot undo a saved lead */ }
+      }
       dispatch({ type: "ADD", msg: mkMsg("bot",
         `Thanks, ${name.split(" ")[0]}. Your enquiry was sent to TechGeekStudio. You can keep chatting here while the team reviews it.`,
         { quickReplies: ["What do you charge?", "How long does SEO take?", "See your work"] },
       )});
     } catch {
-      setFormErr("Could not send — email hello@techgeekstudio.com and we'll pick it up.");
+      setLeadTurnstileToken("");
+      setLeadChallengeAttempt(n => n + 1);
+      setFormErr("Could not confirm your enquiry. You can retry it or email hello@techgeekstudio.com.");
     } finally {
       formSubmitLock.current = false;
       setFormBusy(false);
     }
-  }, [sessionId, messages, pathname, formDone, projectBrief]);
+  }, [sessionId, messages, pathname, formDone, projectBrief, leadTurnstileToken]);
 
   function handleSend(text?: string) {
     const msg = (text ?? input).trim();
@@ -459,6 +477,8 @@ export default function ChatWidget() {
     setPlannerOpen(false);
     setProjectBrief(null);
     setPlannerDraft(null);
+    setLeadTurnstileToken("");
+    leadAttempt.current = null;
     setFormShown(false);
     setFormErr("");
     setInput("");
@@ -621,6 +641,7 @@ export default function ChatWidget() {
             {formShown && !formDone && (
                     <form ref={formRef} className="lead-inline tgs-form" aria-label="Enquiry for TechGeekStudio" onSubmit={submitInlineLead}>
                       <div className="monica-form-title"><strong>Ask our team</strong><button type="button" aria-label="Hide enquiry form" disabled={formBusy} onClick={() => {
+                        setLeadTurnstileToken("");
                         setFormShown(false);
                         requestAnimationFrame(() => panelRef.current?.querySelector<HTMLElement>(".monica-team")?.focus({ preventScroll: true }));
                       }}>Close</button></div>
@@ -654,8 +675,10 @@ export default function ChatWidget() {
                       <input id={`lead-phone-${panelId}`} name="phone" placeholder="Phone / WhatsApp (optional)" autoComplete="tel" />
                       <label htmlFor={`lead-website-${panelId}`}>Website (optional)</label>
                       <input id={`lead-website-${panelId}`} name="website" placeholder="Website (optional)" autoComplete="url" inputMode="url" />
+                      <TurnstileWidget key={leadChallengeAttempt} onToken={setLeadTurnstileToken} />
+                      {TURNSTILE_ENABLED && !leadTurnstileToken && <span role="status">Complete the verification to send your enquiry.</span>}
                       {formErr && <span className="lead-inline-err" role="alert">{formErr}</span>}
-                      <button type="submit" disabled={formBusy}>
+                      <button type="submit" disabled={formBusy || (TURNSTILE_ENABLED && !leadTurnstileToken)}>
                         {formBusy ? "Sending…" : "Send enquiry"}
                       </button>
                     </form>

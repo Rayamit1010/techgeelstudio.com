@@ -61,11 +61,11 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "Do you use AI in your digital marketing services?",
-      answer: "Yes, AI is part of our workflow. We use configured AI models for content research, SEO analysis, keyword clustering, and campaign planning. Our AI SEO Autopilot helps generate monthly SEO strategy drafts, and our chatbot Alex supports lead qualification."
+      answer: "Yes, AI is part of our workflow. We use configured AI models for content research, SEO analysis, keyword clustering, and campaign planning. Our AI SEO Autopilot helps generate monthly SEO strategy drafts, and our website assistant Monica AI helps visitors find the right service and contact the team."
     },
     {
       question: "How much does digital marketing cost with TechGeekStudio?",
-      answer: "Plans start at ₹25,000/month (₹20,000/month billed annually). We offer three plans: Starter (₹25,000/month), Growth (₹55,000/month) and Scale (₹1,20,000/month), with no setup fees and month-to-month terms. Websites, apps, CRM and AI automation projects are quoted after a free scoping call. Visit our Pricing page for what each plan includes."
+      answer: "India plans start at ₹25,000/month (₹20,000/month billed annually). We offer three plans: Starter (₹25,000/month), Growth (₹55,000/month) and Scale (₹1,20,000/month), with no setup fees and month-to-month terms. Websites, apps, CRM and AI automation projects are quoted after a free scoping call. Visit our Pricing page for what each plan includes. We scope U.S. projects separately and can quote in USD."
     },
     {
       question: "How long does it take to see digital marketing results?",

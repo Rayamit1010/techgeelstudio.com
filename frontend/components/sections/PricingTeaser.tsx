@@ -93,7 +93,13 @@ export default function PricingTeaser() {
             Plans That <span className="gradient-text-mint">Grow With You</span>
           </h2>
           <p className="pt-subtitle">
-            Monthly plans have no setup fee. Prices exclude GST and ad spend. Reporting follows your selected plan.
+            These monthly plans are for businesses in India, with no setup fee. Prices exclude GST and ad spend. Reporting follows your selected plan.
+          </p>
+          <p className="pt-market-note">
+            Based in the U.S.?{" "}
+            <Link href="/contact/?topic=us-business&request=usd-quote">
+              Request a scoped quote in USD
+            </Link>.
           </p>
         </div>
 
@@ -154,6 +160,18 @@ export default function PricingTeaser() {
         .pt-subtitle {
           color: var(--color-text-secondary); font-size: 0.95rem;
           max-width: 560px; margin: 0.9rem auto 0; line-height: 1.7;
+        }
+
+        .pt-market-note {
+          color: var(--color-text-secondary); font-size: 0.95rem;
+          margin: 0.75rem auto 0; line-height: 1.7;
+        }
+        .pt-market-note a {
+          color: #1747bc; font-weight: 650;
+          text-decoration: underline; text-underline-offset: 0.16em;
+        }
+        .pt-market-note a:focus-visible {
+          outline: 2px solid #1747bc; outline-offset: 3px; border-radius: 2px;
         }
 
         .pt-grid {

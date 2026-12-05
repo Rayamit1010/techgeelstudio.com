@@ -41,6 +41,10 @@ async function runLocked({ env, now, deps }) {
   const pending = pendingPlatforms(record, platforms);
   if (!dry && !pending.length) {
     if (platforms.every(p => record?.[IDS[p]] || record?.platformResults?.[p]?.status === "skipped")) { log("Already completed or explicitly skipped every configured platform."); return record; }
+    for (const platform of platforms) {
+      const state = record?.[IDS[platform]] ? "posted" : record?.platformResults?.[platform]?.status;
+      log(`Prior ${platform} state: ${["posted","skipped","unconfirmed","failed"].includes(state) ? state : "not attempted"}`);
+    }
     throw new Error("Unconfirmed publishing attempt: reconcile platform history before retry.");
   }
   if (!dry && record && !record.topicPayload && Object.values(IDS).some(key => record[key])) {

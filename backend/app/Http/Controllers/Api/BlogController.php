@@ -218,7 +218,7 @@ class BlogController extends Controller
         $updates = ['status' => 'published', 'published_at' => now()];
 
         // Auto-generate featured image if not already set — failure is non-fatal
-        if (empty($blog->featured_image)) {
+        if (! $blog->ai_generated && empty($blog->featured_image)) {
             try {
                 $imageUrl = $this->imageService->generateForBlog(
                     $blog->title,
