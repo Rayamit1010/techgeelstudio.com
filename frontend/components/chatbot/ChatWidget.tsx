@@ -2,6 +2,7 @@
 import { useReducer, useId, useEffect, useRef, useCallback, useState } from "react";
 import Image from "next/image";
 import ProjectPlanner from "./ProjectPlanner";
+import { MONICA_RESOURCE_PATHS, monicaFallbackAnswer, monicaInstantAnswer } from "@/lib/monica-answers.mjs";
 import { monicaProjectSummary, type ProjectPlan } from "@/lib/monica-project-plan";
 import { wardrobeForSession, type ActiveWardrobe, type MonicaOutfit } from "@/lib/chat-wardrobe";
 import { OPEN_SITE_CHAT, WHATSAPP_URL as WA_LINK } from "@/lib/site-support";
@@ -19,7 +20,6 @@ const MAX_STORED = 40;
 const REQUEST_TIMEOUT_MS = 15000;
 const SOUND_KEY = "tgs_chat_sound_v1";
 const CONTACT_TEXT = /[^\s@]+@[^\s@]+\.[^\s@]+/;
-const RESOURCE_PATHS = ["/pricing/", "/industries/property-management/", "/free-google-ads-audit/", "/free-website-audit/", "/contact/"];
 const STARTERS = [
   { label: "Get more leads", prompt: "How can I get more qualified leads for my business?" },
   { label: "Improve my website", prompt: "Where should I start with improving my website?" },
@@ -57,23 +57,6 @@ function playBeep(): void {
     osc.start(); osc.stop(ctx.currentTime + 0.3);
     setTimeout(() => { try { ctx.close(); } catch { /* ok */ } }, 600);
   } catch { /* no audio */ }
-}
-
-// Keep the local guide useful without presenting it as a live answer.
-function localGuide(input: string): Pick<Message, "content" | "resource"> {
-  if (/\b(pric(?:e|es|ing)|cost|budget|quote|how much|fees?)\b/i.test(input)) {
-    return { content: "Pricing depends on the scope and market. Compare the published services or use Ask our team for a quote in your currency.", resource: { href: "/pricing/", label: "See published pricing" } };
-  }
-  if (/\b(property management|property maintenance|owner leads|owner inquiries)\b/i.test(input)) {
-    return { content: "One useful first step: separate owner inquiries from tenant requests, then check where each one enters your website and how it’s tracked.", resource: { href: "/industries/property-management/", label: "Explore property management marketing" } };
-  }
-  if (/\b(google ads|meta ads|ppc|paid ads|campaign)\b/i.test(input)) {
-    return { content: "Before changing bids or targeting, check that calls and form submissions are being counted correctly. That gives you a better read on which campaigns deserve the budget.", resource: { href: "/free-google-ads-audit/", label: "Explore the Google Ads audit" } };
-  }
-  if (/\b(seo|web|website|search|traffic|audit|rankings)\b/i.test(input)) {
-    return { content: "Start with the page that should bring in enquiries. Check that people can find it, understand what you offer, and reach you quickly on mobile.", resource: { href: "/free-website-audit/", label: "Open the website audit" } };
-  }
-  return { content: "I can’t give you a tailored answer right now. Tell our team what you’re trying to improve and they can help you choose a first step.", resource: { href: "/contact/", label: "Open the contact page" } };
 }
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -139,7 +122,7 @@ function reducer(s: State, a: Action): State {
 function buildHistory(msgs: Message[]): { role: "user" | "assistant"; content: string }[] {
   return msgs.filter(m => (m.role === "user" || m.role === "bot") && !m.basic && m.content !== "..." && !CONTACT_TEXT.test(m.content))
     .slice(-12)
-    .map(m => ({ role: (m.role === "bot" ? "assistant" : "user") as "user" | "assistant", content: m.content }));
+    .map(m => ({ role: (m.role === "bot" ? "assistant" : "user") as "user" | "assistant", content: m.content.slice(0, 1900) }));
 }
 
 // ─── Component ────────────────────────────────────────────────────────────────
@@ -236,7 +219,7 @@ export default function ChatWidget() {
             return { ...mkMsg(m.role as Message["role"], m.role === "bot" && m.content === LEGACY_WELCOME ? WELCOME.content : m.content as string),
               id: m.id || genId(), time: Number.isNaN(time.valueOf()) ? new Date() : time,
               quickReplies: Array.isArray(m.quickReplies) ? m.quickReplies.filter(q => typeof q === "string") : undefined, basic: m.basic === true,
-              resource: m.resource && RESOURCE_PATHS.includes(m.resource.href) && typeof m.resource.label === "string" ? m.resource : undefined };
+              resource: m.resource && MONICA_RESOURCE_PATHS.includes(m.resource.href) && typeof m.resource.label === "string" ? m.resource : undefined };
           })
           .slice(-MAX_STORED);
         if (loaded.length > 0) dispatch({ type: "LOAD", msgs: loaded, sessionId: saved.sessionId, formDone: saved.formDone === true });
@@ -327,9 +310,15 @@ export default function ChatWidget() {
   // Send one request per turn and never automatically replay it.
   const sendToAI = useCallback(async (text: string) => {
     if (abortCtrl.current) return;
+    const instant = monicaInstantAnswer(text);
+    if (instant) {
+      dispatch({ type: "ADD", msg: mkMsg("bot", instant.content, instant) });
+      if (soundOn && isOpenRef.current) playBeep();
+      return;
+    }
     const guide = () => {
-      const { content, resource } = localGuide(text);
-      dispatch({ type: "ADD", msg: mkMsg("bot", content, { resource, basic: true }) });
+      const reply = monicaFallbackAnswer(text, messages.filter(m => m.role === "user").map(m => m.content));
+      dispatch({ type: "ADD", msg: mkMsg("bot", reply.content, { ...reply, basic: true }) });
     };
     if (!online) { guide(); return; }
     const controller = new AbortController();
@@ -339,13 +328,13 @@ export default function ChatWidget() {
     try {
       const data = await chatbot.message({
         message: text, session_id: sessionId,
-        page_url: window.location.origin + (pathname || "/"),
+        page_url: (window.location.origin + (pathname || "/")).slice(0, 500),
         history: buildHistory(messages),
       }, controller.signal);
       if (abortCtrl.current !== controller) return;
       if (controller.signal.aborted) { guide(); return; }
       const reply = typeof data?.reply === "string" ? data.reply.trim() : "";
-      if (!reply || /having a little hiccup|credit balance/i.test(reply)) { guide(); return; }
+      if (!reply || /having a little hiccup|credit balance|service (?:is )?unavailable|providers? (?:are |is )?unavailable/i.test(reply)) { guide(); return; }
       const quickReplies = Array.isArray(data?.quick_replies)
         ? [...new Set(data.quick_replies.filter(q => typeof q === "string").map(q => q.trim()).filter(Boolean))]
           .filter(q => q.length <= 90).slice(0, 3)
@@ -598,7 +587,7 @@ export default function ChatWidget() {
                 <div className="msg-body">
                   <div className="msg-bubble">
                     <span className="monica-sr">{msg.role === "user" ? "You: " : "Monica AI: "}</span>
-                    {msg.basic && <span className="monica-basic">Basic guidance · Live reply unavailable</span>}
+                    {msg.basic && <span className="monica-basic">Studio guidance · Live reply unavailable</span>}
                     {chatTextParts(msg.content).map((part, index) => {
                       switch (part.kind) {
                         case "strong": return <strong key={index}>{part.text}</strong>;
