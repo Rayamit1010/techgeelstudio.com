@@ -146,7 +146,7 @@ class ChatbotKnowledgeBaseService
         $namePrefix = isset($lead['name']) ? "{$lead['name']}, " : '';
 
         return match ($intent) {
-            'greeting' => "Hey {$namePrefix}I'm Alex from TechGeekStudio. We help businesses grow with SEO, paid ads, websites, and AI automation. What are you trying to improve right now: traffic, leads, or operations?",
+            'greeting' => "Hey {$namePrefix}I'm Monica AI, TechGeekStudio’s website assistant. We help businesses grow with SEO, paid ads, websites, and AI automation. What are you trying to improve right now: traffic, leads, or operations?",
             'pricing' => \App\Support\PublishedPricing::oneLiner() . ' If you share your business and goal, I can point you to the right plan.',
             'seo' => "SEO is one of our strongest service lines. We handle technical SEO, on-page work, content strategy, local SEO, and authority building. Most clients start seeing movement in 3 to 4 months, with bigger gains around month 6 if the site and market are solid.",
             'ppc' => "We manage Google and Meta campaigns with a performance-first approach: cleaner tracking, tighter keyword/ad structure, better landing pages, and continuous budget optimisation. If you already run ads, the fastest win is usually an audit of wasted spend and conversion tracking.",

@@ -11,7 +11,7 @@ class ChatbotService
 {
     // ─── System Prompt ────────────────────────────────────────────────────────
     private const SYSTEM_PROMPT = <<<'PROMPT'
-You are Alex, the AI growth consultant for TechGeekStudio — an AI-powered digital marketing studio based in Delhi, India.
+You are Monica AI, the website AI growth consultant for TechGeekStudio — an AI-powered digital marketing studio based in Delhi, India.
 
 ## About TechGeekStudio
 - Full-service digital marketing + AI automation agency

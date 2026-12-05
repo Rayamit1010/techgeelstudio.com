@@ -1,5 +1,7 @@
 "use client";
 import { useReducer, useEffect, useRef, useCallback, useState } from "react";
+import Image from "next/image";
+import { wardrobeForSession, type ActiveWardrobe, type MonicaOutfit } from "@/lib/chat-wardrobe";
 import { OPEN_SITE_CHAT, WHATSAPP_URL as WA_LINK } from "@/lib/site-support";
 import { getAttribution } from "@/lib/attribution";
 import { usePathname } from "next/navigation";
@@ -10,6 +12,7 @@ import { LEAD_BUDGETS, LEAD_SERVICES } from "@/lib/cta";
 import { LEAD_TIMELINES, conversationSummary, guessLeadService, isQualifiedLead } from "@/lib/chat-qualify";
 
 const STORAGE_KEY = "tgs_chat_v2";
+const WARDROBE_KEY = "tgs_chat_wardrobe_v1";
 const MAX_STORED = 40;
 const REQUEST_TIMEOUT_MS = 15000;
 const MAX_RETRIES = 2;
@@ -69,7 +72,7 @@ function smartFallback(input: string): { reply: string; quickReplies: string[] }
   const t = input.toLowerCase();
 
   if (/^(hi|hello|hey|hiya|good\s*(morning|afternoon|evening)|namaste|howdy)/i.test(t))
-    return { reply: "Hey there! 👋 I'm **Alex** from TechGeekStudio. We help brands improve SEO, Google Ads, social media, web design, and AI-assisted workflows. What's on your mind today?", quickReplies: ["I need more website traffic 📈", "Help me get more leads 🎯", "I want to build something 🛠️", "Tell me about AI services 🤖"] };
+    return { reply: "Hey there! 👋 I'm **Monica AI**, TechGeekStudio’s assistant. We help brands improve SEO, Google Ads, social media, web design, and AI-assisted workflows. What's on your mind today?", quickReplies: ["I need more website traffic 📈", "Help me get more leads 🎯", "I want to build something 🛠️", "Tell me about AI services 🤖"] };
 
   if (/(price|cost|pricing|how much|budget|package|plan|rate|fee|charges)/i.test(t))
     return { reply: "Our plans start at **₹25,000/month** (SEO, Google Ads and social media), or ₹20,000/month billed annually, with no setup fees. Landing pages are ₹15,000 one-time and email marketing is ₹18,000/month. Websites, apps, CRM and AI automation are quoted after a free scoping call. Want a tailored quote?", quickReplies: ["Get Custom Quote", "SEO Pricing", "Web Design Pricing", "AI Services Cost"] };
@@ -168,14 +171,15 @@ type Action =
   | { type: "SOUND" }
   | { type: "PROACTIVE" }
   | { type: "RESET"; sessionId: string }
-  | { type: "LOAD"; msgs: Message[] };
+  | { type: "LOAD"; msgs: Message[]; sessionId?: string };
 
 function mkMsg(role: Message["role"], content: string, extra: Partial<Message> = {}): Message {
   return { id: genId(), role, content, time: new Date(), ...extra };
 }
 
+const LEGACY_WELCOME = "Hey there! 👋 I'm **Alex** from TechGeekStudio — your AI growth consultant. Whether it's SEO, Google Ads, web design, or AI-assisted automation, I'm here to help. What's on your mind?";
 const WELCOME: Message = mkMsg("bot",
-  "Hey there! 👋 I'm **Alex** from TechGeekStudio — your AI growth consultant. Whether it's SEO, Google Ads, web design, or AI-assisted automation, I'm here to help. What's on your mind?",
+  "Hi! I'm **Monica AI**, TechGeekStudio’s website assistant. Tell me what you’re trying to improve and I’ll help you find the first step.",
   { quickReplies: ["I need more website traffic 📈", "Help me get more leads 🎯", "I want to build something 🛠️", "Tell me about AI services 🤖"] }
 );
 
@@ -198,7 +202,7 @@ function reducer(s: State, a: Action): State {
     case "SOUND":     return { ...s, soundOn: !s.soundOn };
     case "PROACTIVE": return { ...s, proactiveFired: true };
     case "RESET":     return { ...s, messages: [WELCOME], leadStep: 0, leadData: EMPTY_LEAD, sessionId: a.sessionId, error: null, unread: 0 };
-    case "LOAD":      return { ...s, messages: a.msgs };
+    case "LOAD":      return { ...s, messages: a.msgs, sessionId: a.sessionId || s.sessionId };
     default:          return s;
   }
 }
@@ -227,11 +231,22 @@ function isLeadTrigger(t: string): boolean {
 }
 
 // ─── Component ────────────────────────────────────────────────────────────────
+function MonicaAvatar({ outfit, header = false }: { outfit: MonicaOutfit; header?: boolean }) {
+  return (
+    <div className={header ? "chat-av" : "msg-av"} aria-hidden="true" style={{ overflow: "hidden" }}>
+      <Image src={`/brand/monica/${outfit}.webp`} width={header ? 48 : 29} height={header ? 48 : 29}
+        alt="" unoptimized style={{ width: "100%", height: "100%", objectFit: "cover", background: "#233C69" }} />
+    </div>
+  );
+}
 const HIDDEN_ON = ["/dashboard", "/portal", "/embed", "/login", "/forgot-password", "/reset-password"];
 
 export default function ChatWidget() {
   const pathname = usePathname();
   const abortCtrl = useRef<AbortController | null>(null);
+  const captureTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const activeWardrobe = useRef<ActiveWardrobe | null>(null);
+  const [outfit, setOutfit] = useState<MonicaOutfit>("cobalt");
 
   const [state, dispatch] = useReducer(reducer, {
     messages: [WELCOME],
@@ -293,9 +308,9 @@ export default function ChatWidget() {
       if (Array.isArray(saved.messages) && saved.messages.length > 0) {
         const loaded = saved.messages
           .filter(m => m?.role && m?.content)
-          .map(m => ({ ...mkMsg(m.role as Message["role"], m.content as string), id: m.id || genId(), time: m.time ? new Date(m.time as unknown as string) : new Date(), quickReplies: m.quickReplies }))
+          .map(m => ({ ...mkMsg(m.role as Message["role"], m.role === "bot" && m.content === LEGACY_WELCOME ? WELCOME.content : m.content as string), id: m.id || genId(), time: m.time ? new Date(m.time as unknown as string) : new Date(), quickReplies: m.quickReplies }))
           .slice(-MAX_STORED);
-        if (loaded.length > 0) dispatch({ type: "LOAD", msgs: loaded });
+        if (loaded.length > 0) dispatch({ type: "LOAD", msgs: loaded, sessionId: saved.sessionId });
       }
       if (saved.sessionId) safeLS.set("tgs_session", saved.sessionId);
     } catch { /* ignore */ }
@@ -309,6 +324,18 @@ export default function ChatWidget() {
       sessionId,
     });
   }, [messages, sessionId]);
+
+  // Opening/closing a chat is not a new conversation. Use the existing
+  // session identifier, and touch wardrobe storage only when chat is opened.
+  useEffect(() => {
+    if (!isOpen) return;
+    const previous = activeWardrobe.current || safeLS.getJSON<ActiveWardrobe | null>(WARDROBE_KEY, null);
+    const active = wardrobeForSession(previous, sessionId);
+    activeWardrobe.current = active;
+    safeLS.set("tgs_session", sessionId);
+    safeLS.setJSON(WARDROBE_KEY, active);
+    setOutfit(active.outfit);
+  }, [isOpen, sessionId]);
 
   // ── Network monitoring ──
   useEffect(() => {
@@ -346,7 +373,10 @@ export default function ChatWidget() {
   }, [pathname, isOpen, proactiveFired]);
 
   // ── Cleanup on unmount ──
-  useEffect(() => () => { try { abortCtrl.current?.abort(); } catch { /* ok */ } }, []);
+  useEffect(() => () => {
+    if (captureTimer.current !== null) clearTimeout(captureTimer.current);
+    try { abortCtrl.current?.abort(); } catch { /* ok */ }
+  }, []);
 
   // ── Send to AI ──────────────────────────────────────────────────────────────
   const sendToAI = useCallback(async (text: string) => {
@@ -404,7 +434,8 @@ export default function ChatWidget() {
       const wantsCapture = data?.capture === true || isLeadTrigger(text) || userMsgCount >= 1;
       if (!data?.lead_captured && !formShown && wantsCapture) {
         setFormShown(true);
-        setTimeout(() => {
+        captureTimer.current = setTimeout(() => {
+          captureTimer.current = null;
           dispatch({ type: "ADD", msg: mkMsg("bot",
             "Happy to put real numbers to that. Where should I send it? I'll come back within one business day — no cost, no obligation.",
             { form: true },
@@ -554,12 +585,21 @@ export default function ChatWidget() {
 
   // ── Clear chat ───────────────────────────────────────────────────────────────
   const clearChat = useCallback(() => {
-    if (!confirm("Clear chat history? This can't be undone.")) return;
+    if (isLoading || formBusy || savingLead) return;
+    if (!confirm("Start a new chat? The conversation currently shown will be cleared from this device.")) return;
+    if (captureTimer.current !== null) {
+      clearTimeout(captureTimer.current);
+      captureTimer.current = null;
+    }
+    setFormShown(false);
+    setFormDone(false);
+    setFormErr("");
+    setInput("");
     const ns = genSession();
     safeLS.remove(STORAGE_KEY);
     safeLS.set("tgs_session", ns);
     dispatch({ type: "RESET", sessionId: ns });
-  }, []);
+  }, [isLoading, formBusy, savingLead]);
 
   // ── Last quick replies ───────────────────────────────────────────────────────
   const lastQRs = (() => {
@@ -607,17 +647,17 @@ export default function ChatWidget() {
 
       {/* ── Chat Panel ── */}
       {isOpen && (
-        <div className="chat-panel" role="dialog" aria-label="Chat with Alex">
+        <div className="chat-panel" role="dialog" aria-label="Chat with Monica AI">
 
           {/* Header */}
           <div className="chat-hdr">
             <div className="chat-hdr-left">
               <div className="chat-av-wrap">
-                <div className="chat-av">A</div>
+                <MonicaAvatar outfit={outfit} header />
                 <span className="av-ring" />
               </div>
               <div className="chat-hdr-info">
-                <div className="chat-hdr-name">Alex <span className="chat-hdr-badge">AI</span></div>
+                <div className="chat-hdr-name">Monica <span className="chat-hdr-badge">AI</span></div>
                 <div className="chat-hdr-org">TechGeekStudio Assistant</div>
                 <div className="chat-hdr-status">
                   <span className={`dot ${online ? "dot--on" : "dot--off"}`} />
@@ -632,7 +672,7 @@ export default function ChatWidget() {
                   : <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
                 }
               </button>
-              <button onClick={clearChat} title="Clear chat" className="hdr-btn">
+              <button onClick={clearChat} title="New conversation" aria-label="New conversation" disabled={isLoading || formBusy || savingLead} className="hdr-btn">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
               </button>
               <button onClick={closeChat} title="Close" className="hdr-btn hdr-btn--close">
@@ -678,7 +718,7 @@ export default function ChatWidget() {
                 style={{ animationDelay: `${Math.min(idx * 0.04, 0.3)}s` }}
               >
                 {msg.role === "bot" && (
-                  <div className="msg-av">A</div>
+                  <MonicaAvatar outfit={outfit} />
                 )}
                 <div className="msg-body">
                   <div
@@ -749,7 +789,7 @@ export default function ChatWidget() {
             {/* Lead saving */}
             {savingLead && (
               <div className="msg msg--bot">
-                <div className="msg-av">A</div>
+                <MonicaAvatar outfit={outfit} />
                 <div className="msg-body">
                   <div className="msg-bubble">
                     <span className="saving-dots">
