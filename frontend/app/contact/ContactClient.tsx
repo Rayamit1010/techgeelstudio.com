@@ -4,7 +4,7 @@ import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
 import { trackLeadFormSubmit } from "@/lib/analytics";
 import TurnstileWidget from "@/components/common/TurnstileWidget";
 import LeadDetailsStep from "@/components/common/LeadDetailsStep";
-import { usLeadContext } from "@/lib/us-lead-context";
+import { isUsdQuoteRequest, usLeadContext, usLeadTimeZone, US_TIME_ZONES } from "@/lib/us-lead-context";
 import { getAttribution } from "@/lib/attribution";
 import { LEAD_GOALS, leadServiceFromParam } from "@/lib/cta";
 import { BookCallLink } from "@/lib/booking";
@@ -21,6 +21,9 @@ export default function ContactClient() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [form, setForm] = useState<FormData>({ name: "", email: "", website: "", goal: "", service_interest: "" });
   const [selectedPlan, setSelectedPlan] = useState("");
+  const [usTopic, setUsTopic] = useState("");
+  const [usdQuote, setUsdQuote] = useState(false);
+  const [timeZone, setTimeZone] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [error, setError] = useState("");
   const [turnstileToken, setTurnstileToken] = useState("");
@@ -64,6 +67,9 @@ export default function ContactClient() {
       setForm((f) => ({ ...f, service_interest: f.service_interest || preset }));
     }
     if (plan) setSelectedPlan(plan);
+    const context = usLeadContext(params.get("topic"));
+    setUsTopic(context);
+    setUsdQuote(Boolean(context) && isUsdQuoteRequest(params.get("request")));
   }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -75,12 +81,15 @@ export default function ContactClient() {
     setStatus("sending");
     setError("");
     try {
-      const marketContext = usLeadContext(new URLSearchParams(window.location.search).get("topic"));
+      const params = new URLSearchParams(window.location.search);
+      const marketContext = usLeadContext(params.get("topic"));
+      const marketTimeZone = marketContext ? usLeadTimeZone(timeZone) : "";
+      const requestsQuote = marketContext && isUsdQuoteRequest(params.get("request"));
       const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "";
       const res = await fetch(`${BACKEND}/api/leads`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ source_type: "contact_form", turnstile_token: turnstileToken, name: form.name, email: form.email, service_interest: form.service_interest || "Not sure yet", message: [`Website: ${form.website}`, `Primary goal: ${form.goal}`, selectedPlan ? `Plan of interest: ${selectedPlan}` : "", marketContext ? `Landing-page interest: ${marketContext}` : ""].filter(Boolean).join("\n"), ...getAttribution() }),
+        body: JSON.stringify({ source_type: "contact_form", turnstile_token: turnstileToken, name: form.name, email: form.email, service_interest: form.service_interest || "Not sure yet", message: [`Website: ${form.website}`, `Primary goal: ${form.goal}`, selectedPlan ? `Plan of interest: ${selectedPlan}` : "", marketContext ? `Landing-page interest: ${marketContext}` : "", marketTimeZone ? `Preferred U.S. time zone: ${marketTimeZone}` : "", requestsQuote ? "Quote requested: USD" : ""].filter(Boolean).join("\n"), ...getAttribution() }),
       });
       if (!res.ok) {
         const body = await res.json().catch(() => null);
@@ -116,17 +125,19 @@ export default function ContactClient() {
             <span className="section-label">Get in Touch</span>
             <h1>Let&apos;s Grow Your <span className="gradient-text-mint">Business</span></h1>
             <p className="contact-lead">
-              Fill the form for a free 30-minute strategy session — or WhatsApp us directly if you prefer a chat.
+              Request a strategy call or write to us by email. For U.S. projects, we coordinate in your time zone and can scope your quote in USD. Our team works remotely from Delhi, India.
             </p>
-            {/* Instant booking strip */}
+            {/* The form is always available; a scheduler appears only when configured. */}
             <div style={{ display:"flex", gap:"12px", flexWrap:"wrap", marginTop:"24px" }}>
+              <a href="#strategy-call" className="btn btn-primary">Request a call</a>
+              <BookCallLink className="btn btn-outline">Check calendar availability</BookCallLink>
               <a
                 href="https://wa.me/919354223369?text=Hi%20Amit%2C%20I%20want%20to%20book%20a%20free%20strategy%20call%20for%20my%20business."
                 target="_blank" rel="noopener noreferrer"
                 style={{ display:"inline-flex", alignItems:"center", gap:"8px", background:"#25D366", color:"#fff", padding:"12px 20px", borderRadius:"8px", textDecoration:"none", fontWeight:600, fontSize:"0.95rem" }}
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                WhatsApp — Instant Reply
+                Message us on WhatsApp
               </a>
               <a
                 href="tel:+919354223369"
@@ -139,7 +150,7 @@ export default function ContactClient() {
         </div>
       </section>
 
-      <section className="section-padding" ref={sectionRef} style={{ background: "var(--color-bg)" }}>
+      <section id="strategy-call" className="section-padding" ref={sectionRef} style={{ background: "var(--color-bg)" }}>
         <div className="container">
           <div className="contact-grid">
             {/* Form */}
@@ -152,24 +163,24 @@ export default function ContactClient() {
                 <div className="contact-success" role="status">
                   <div className="success-icon">✅</div>
                   <h3>Got it! We&apos;ll reply within 1 business day.</h3>
-                  <p>Check your WhatsApp and email — we&apos;ll confirm your free 30-min strategy session shortly.</p>
+                  <p>We&apos;ll email you about the next step and confirm a time with you.</p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="contact-form tgs-form tgs-form-card" aria-labelledby="contact-form-title">
                   <div className="tgs-form-heading">
                     <span className="tgs-form-kicker">Free consultation</span>
-                    <h2 id="contact-form-title">Get Your Free Strategy Call</h2>
-                    <p>Tell us what you want to improve. We’ll review your enquiry before getting in touch.</p>
+                    <h2 id="contact-form-title">{usdQuote ? "Request a USD Quote" : "Request Your Strategy Call"}</h2>
+                    <p>Tell us what you want to improve. We’ll review your inquiry before getting in touch.</p>
                   </div>
                   {selectedPlan && <p className="form-note" style={{ textAlign: "left", color: "#2563EB" }}>Planning for the <strong>{selectedPlan}</strong> plan. We&apos;ll confirm fit on the call.</p>}
                   <div className="form-row">
                     <div className="form-group">
                       <label htmlFor="contact-name">Your Name *</label>
-                      <input id="contact-name" autoComplete="name" name="name" value={form.name} onChange={handleChange} required placeholder="Rahul Sharma" />
+                      <input id="contact-name" autoComplete="name" name="name" value={form.name} onChange={handleChange} required placeholder="Your name" />
                     </div>
                     <div className="form-group">
                       <label htmlFor="contact-email">Email Address *</label>
-                      <input id="contact-email" autoComplete="email" name="email" type="email" value={form.email} onChange={handleChange} required placeholder="rahul@mybusiness.com" />
+                      <input id="contact-email" autoComplete="email" name="email" type="email" value={form.email} onChange={handleChange} required placeholder="you@company.com" />
                     </div>
                   </div>
                   <div className="form-group">
@@ -183,12 +194,19 @@ export default function ContactClient() {
                       {LEAD_GOALS.map((goal) => <option key={goal}>{goal}</option>)}
                     </select>
                   </div>
+                  {usTopic && <div className="form-group">
+                    <label htmlFor="contact-time-zone">Preferred U.S. time zone <span className="tgs-form-optional">(optional)</span></label>
+                    <select id="contact-time-zone" value={timeZone} onChange={(e) => setTimeZone(e.target.value)}>
+                      <option value="">Select a time zone</option>
+                      {US_TIME_ZONES.map(([value, label]) => <option value={value} key={value}>{label}</option>)}
+                    </select>
+                  </div>}
                   <TurnstileWidget onToken={setTurnstileToken} />
                   {error && <div className="form-error" role="alert">{error}</div>}
                   <button type="submit" className="btn btn-primary" disabled={status === "sending"} style={{ width: "100%" }}>
-                    {status === "sending" ? "Sending..." : "Request My Free Strategy Call →"}
+                    {status === "sending" ? "Sending..." : usdQuote ? "Request My USD Quote →" : "Request My Strategy Call →"}
                   </button>
-                  <BookCallLink className="btn btn-ghost" >Or book a 20-minute call directly</BookCallLink>
+                  <BookCallLink className="btn btn-ghost">Check calendar availability</BookCallLink>
                   <p className="form-note">🔒 Your information is secure. We never share or sell your data.</p>
                 </form>
               )}
@@ -199,7 +217,7 @@ export default function ContactClient() {
               <div className="info-card card">
                 <h3>What Happens Next?</h3>
                 <div className="steps">
-                  {["We review your submission within 1 business day", "A senior strategist contacts you to schedule a call", "Free 30-min strategy session — we audit your presence", "You get a custom 90-day growth roadmap"].map((step, i) => (
+                  {["We review your submission within 1 business day", "A senior strategist contacts you to schedule a call", "We review your lead pipeline and agree on next steps", "You get a custom 90-day growth roadmap"].map((step, i) => (
                     <div key={i} className="step">
                       <div className="step-num">{i + 1}</div>
                       <div className="step-text">{step}</div>
@@ -236,13 +254,10 @@ export default function ContactClient() {
                       <span>Response target — within 1 business day</span>
                     </div>
                   </a>
-                  <a href="https://calendly.com/techgeekstudio/strategy-call" target="_blank" rel="noopener noreferrer" className="quick-link quick-link--calendly">
-                    <span>📅</span>
-                    <div>
-                      <strong>Book a Call</strong>
-                      <span>30-min free strategy session</span>
-                    </div>
-                  </a>
+                  <BookCallLink className="quick-link quick-link--calendly">
+                    <span aria-hidden="true">📅</span>
+                    <div><strong>Check calendar availability</strong><span>Choose your local time zone in the scheduler</span></div>
+                  </BookCallLink>
                 </div>
               </div>
             </div>
@@ -251,6 +266,7 @@ export default function ContactClient() {
       </section>
 
       <style>{`
+        #strategy-call { scroll-margin-top: 7rem; }
         .contact-hero { padding-bottom: 4rem; }
         .contact-hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; margin: 1rem 0; }
         .contact-lead { font-size: 1.1rem; color: var(--color-text-secondary); max-width: 600px; line-height: 1.7; }

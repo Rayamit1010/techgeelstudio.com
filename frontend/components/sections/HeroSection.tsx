@@ -31,14 +31,14 @@ export default function HeroSection() {
               Grow your business.<br className={styles.desktopBreak} /> <span>Not just your traffic.</span>
             </h1>
             <p className={styles.intro}>
-              Turn search, clicks and website visits into business opportunities. We bring SEO, Google Ads, conversion-focused websites and AI automation together in one strategy.
+              Get more qualified leads from local search, Google Ads and a better website. We help U.S. businesses see which calls and inquiries turn into real opportunities.
             </p>
             <div className={styles.actions}>
               <Link href="/free-website-audit/" onClick={() => trackExperimentClick("hero_redesign_20261201", "growth", "cta_click")} className={styles.primary}>
                 Get a free website audit <Arrow />
               </Link>
               <Link href="/contact/" onClick={() => trackBookCall("home_hero")} className={styles.secondary}>
-                Book a strategy call <Arrow diagonal />
+                Request a strategy call <Arrow diagonal />
               </Link>
             </div>
             <p className={styles.reassurance}>
@@ -97,8 +97,8 @@ export default function HeroSection() {
 
         <div className={styles.proof} aria-label="Explore TechGeekStudio">
           <Link href="/portfolio/" className={styles.proofLink}><span><strong>Real client websites</strong><small>Explore our selected work</small></span><Arrow diagonal /></Link>
-          <Link href="/pricing/" className={styles.proofLink}><span><strong>From ₹25,000 / month</strong><small>Transparent published plans</small></span><Arrow diagonal /></Link>
-          <Link href="/about/" className={styles.proofLink}><span><strong>Delhi-based. Global outlook.</strong><small>Meet the team behind the work</small></span><Arrow diagonal /></Link>
+          <Link href="/us/" className={styles.proofLink}><span><strong>For U.S. businesses</strong><small>Explore property and local lead generation</small></span><Arrow diagonal /></Link>
+          <Link href="/about/" className={styles.proofLink}><span><strong>Serving the U.S. from Delhi</strong><small>Meet the team behind the work</small></span><Arrow diagonal /></Link>
         </div>
       </div>
     </section>

@@ -128,7 +128,7 @@ export function CommandPalette({
     }
     for (const b of blogs) {
       const statusLabel = b.status === "published" ? "Published" : "Draft";
-      items.push({ id: `blog-${b.id}`, icon: "📝", label: b.title, sub: statusLabel, href: `/dashboard/blogs/${b.id}/edit`, section: "Blogs", globalIdx: idx++ });
+      items.push({ id: `blog-${b.id}`, icon: "📝", label: b.title, sub: statusLabel, href: `/dashboard/blogs/edit/?id=${b.id}`, section: "Blogs", globalIdx: idx++ });
     }
     return items;
   }, [filteredActions, leads, blogs, query]);

@@ -7,7 +7,7 @@ export default function NewBlogPage() {
   return (
     <BlogEditor
       mode="create"
-      onSuccess={(id) => router.push(`/dashboard/blogs/${id}/edit`)}
+      onSuccess={(id) => router.push(`/dashboard/blogs/edit/?id=${id}`)}
     />
   );
 }
