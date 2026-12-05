@@ -1,4 +1,5 @@
 "use client";
+import { elPasoCasePath } from "@/lib/el-paso-case";
 import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -156,6 +157,9 @@ export default function PortfolioClient({ initialCases }: PortfolioClientProps) 
             </h1>
             <p className="pf-hero__sub">
               Browse live websites in the Website Showcase. The Case Studies tab includes clearly labelled illustrative examples; those examples are not client results.
+            </p>
+            <p style={{ margin: "1rem 0 0" }}>
+              <Link className="btn btn-outline" href={elPasoCasePath}>Read the 5 Star Property Management case study</Link>
             </p>
 
             {/* Tab switcher */}
@@ -364,96 +368,7 @@ export default function PortfolioClient({ initialCases }: PortfolioClientProps) 
 
               {/* Modal header — browser chrome */}
               <div className="preview-modal__chrome">
-                <div className="site-card__dots">
-                  <span style={{ background: "#FF5F57" }} onClick={closePreview} title="Close" />
-                  <span style={{ background: "#FEBC2E" }} />
-                  <span style={{ background: "#28C840" }} />
-                </div>
-                <div className="preview-modal__url">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                  {preview.url}
-                </div>
-                <div className="preview-modal__actions">
-                  <a href={preview.url} target="_blank" rel="noopener noreferrer" className="preview-modal__goto" style={{ color: getCategoryColor(preview.category) }}>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                    Go to Website
-                  </a>
-                  <button className="preview-modal__close" onClick={closePreview}>✕</button>
-                </div>
-              </div>
-
-              {/* Iframe content */}
-              <div className="preview-modal__body">
-                {!iframeLoaded && !iframeError && (
-                    <div className="preview-modal__loading">
-                      <div className="preview-spinner" />
-                      <p>Loading {preview.name}…</p>
-                      <span>Some websites restrict embedding. Click &quot;Go to Website&quot; to view fully.</span>
-                    </div>
-                )}
-                {iframeError && (
-                  <div className="preview-modal__blocked">
-                    <div style={{ fontSize: "3rem" }}>🔒</div>
-                    <h3>{preview.name} restricts embedding</h3>
-                    <p>This website has security settings that prevent previewing in an iframe.</p>
-                    <a href={preview.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary" style={{ marginTop: "1.25rem" }}>
-                      Open {preview.name} →
-                    </a>
-                  </div>
-                )}
-                <iframe
-                  src={preview.url}
-                  title={preview.name}
-                  className={`preview-iframe ${iframeLoaded && !iframeError ? "preview-iframe--loaded" : ""}`}
-                  onLoad={() => setIframeLoaded(true)}
-                  onError={() => setIframeError(true)}
-                  sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-                />
-              </div>
-
-              {/* Modal footer */}
-              <div className="preview-modal__footer">
-                <div>
-                  <span className="site-cat-badge" style={{ color: getCategoryColor(preview.category), background: `${getCategoryColor(preview.category)}15`, borderColor: `${getCategoryColor(preview.category)}30` }}>
-                    {getCategoryIcon(preview.category)} {preview.category}
-                  </span>
-                  <span className="preview-modal__site-name">{preview.name}</span>
-                </div>
-                <a href={preview.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary" style={{ fontSize: "0.85rem", padding: "0.5rem 1.25rem" }}>
-                  Go to Website ↗
-                </a>
-              </div>
-            </div>
-          </div>
-        )}
-      </>
-
-      <style>{`
-        /* ── Hero ── */
-        .pf-hero { background: var(--color-bg-dark); }
-        .pf-hero__title { font-size: clamp(2rem,4vw,3.25rem); font-weight:800; margin:1rem 0; }
-        .pf-hero__sub { color:var(--color-text-secondary); font-size:1.05rem; max-width:620px; line-height:1.7; margin-bottom:2rem; }
-
-        /* ── Tabs ── */
-        .pf-tabs { display:flex; gap:0.5rem; flex-wrap:wrap; }
-        .pf-tab { padding:0.6rem 1.4rem; border-radius:100px; border:1px solid var(--color-border); background:transparent; color:var(--color-text-secondary); cursor:pointer; font-size:0.9rem; font-weight:500; transition:all 0.2s; font-family:inherit; }
-        .pf-tab--active { background:var(--color-mint); color:#000; border-color:var(--color-mint); font-weight:700; }
-        .pf-tab:not(.pf-tab--active):hover { color:#0F172A; border-color:rgba(15, 23, 42, 0.2); }
-
-        /* ── Filters ── */
-        .pf-filters { display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:2.5rem; }
-        .filter-btn { padding:0.45rem 1.1rem; border-radius:100px; border:1px solid var(--color-border); background:transparent; color:var(--color-text-secondary); cursor:pointer; font-size:0.825rem; transition:all 0.2s; font-family:inherit; }
-        .filter-btn.active { background:var(--color-mint); color:#000; border-color:var(--color-mint); font-weight:700; }
-        .filter-btn:hover:not(.active) { color:#0F172A; border-color:rgba(15, 23, 42, 0.2); }
-
-        /* ── Case studies grid ── */
-        .case-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
-        .case-card { background:var(--color-bg-card); border:1px solid var(--color-border); border-radius:var(--radius-lg); overflow:hidden; transition:all 0.3s; cursor:pointer; }
-        .case-card:hover { border-color:var(--color-border-glow); transform:translateY(-5px); box-shadow:0 6px 16px rgba(15,23,42,0.06), 0 18px 44px rgba(15,23,42,0.10); }
-        .case-card__img { height:180px; position:relative; display:flex; align-items:center; justify-content:center; overflow:hidden; }
-        .case-card__img img { width:100%; height:100%; object-fit:cover; }
-        .case-card__icon { font-size:2.5rem; opacity:0.4; }
-        .case-card__cat-badge { position:absolute; top:12px; left:12px; font-size:0.65rem; font-weight:700; text-transform:uppercase; padding:0.2rem 0.6rem; border-radius:100px; border:1px solid; }
+                <div…1555 tokens truncated…ase; padding:0.2rem 0.6rem; border-radius:100px; border:1px solid; }
         .case-card__body { padding:1.25rem; display:flex; flex-direction:column; gap:0.625rem; }
         .case-card__tags { display:flex; gap:0.35rem; flex-wrap:wrap; }
         .case-card__title { font-size:0.95rem; font-weight:700; color:var(--color-text-primary); line-height:1.4; }

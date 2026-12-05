@@ -65,6 +65,29 @@ for (const route of ["/", "/locations/", "/services/", "/industries/", "/service
   for (const target of targets) assert.ok(main.includes('href="' + target + '"') || main.includes('href="' + target.slice(0, -1) + '"'), "missing " + target + " contextual link on " + route);
 }
 
+const casePath = "/portfolio/5-star-property-management-el-paso/";
+const caseMarkup = (await html(casePath)).replace(/<script\b[\s\S]*?<\/script>/g, "");
+assert.ok(caseMarkup.includes('rel="canonical" href="https://techgeekstudio.com' + casePath + '"'), "5 Star case study needs a self-canonical");
+assert.ok(caseMarkup.includes('id="case-title"') && caseMarkup.includes("Google Search impressions"), "5 Star case study content missing");
+assert.ok(map.includes("<loc>" + sitemapOrigin + casePath + "</loc>"), "5 Star case missing from the sitemap");
+for (const route of ["/portfolio/", "/industries/property-management/"]) {
+  assert.ok((await html(route)).includes('href="' + casePath + '"'), "missing 5 Star case link on " + route);
+}
+for (const route of ["/", "/contact/", casePath]) {
+  const markup = await html(route);
+  const icons = [...markup.matchAll(/<link[^>]+rel="icon"[^>]+href="([^"]+)"/g)].map(match => match[1]).sort();
+  assert.deepEqual(icons, ["/brand/favicon-v1-48.png", "/brand/favicon-v1.svg"], "competing favicon or absent brand icon on " + route);
+  const apple = [...markup.matchAll(/<link[^>]+rel="apple-touch-icon"[^>]+href="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(apple, ["/brand/apple-touch-icon-v1.png"], "wrong Apple icon on " + route);
+}
+for (const [versioned, fallback] of [
+  ["brand/favicon-v1-48.png", "favicon-48x48.png"],
+  ["brand/favicon-v1.svg", "favicon.svg"],
+  ["brand/apple-touch-icon-v1.png", "apple-touch-icon.png"],
+]) {
+  assert.ok((await readFile(join(root, versioned))).equals(await readFile(join(root, fallback))), "brand icon differs from fallback: " + versioned);
+}
+
 const blog = await html("/blog/");
 assert.ok(blog.includes('id="blog-search"') && blog.includes('for="blog-search"'), "search field label missing");
 assert.ok(blog.includes('aria-label="Filter articles by topic"') && blog.includes('aria-pressed="true"'), "filter state missing");

@@ -25,6 +25,11 @@ DirectoryIndex index.html
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
 
+  # Previously published, unversioned icon URLs can change; let clients revalidate.
+  <FilesMatch "^(favicon\.(ico|svg)|favicon-[0-9]+x[0-9]+\.png|apple-touch-icon\.png)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+
   # No-cache HTML (always revalidate)
   <FilesMatch "\.html$">
     Header set Cache-Control "public, max-age=0, must-revalidate"

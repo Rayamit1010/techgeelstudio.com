@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { elPasoCasePath } from "@/lib/el-paso-case";
 import USMarketLanding, { marketMetadata } from "@/components/sections/USMarketLanding";
 import { propertyManagement } from "@/lib/us-market";
 
@@ -16,7 +18,7 @@ export default function Page() {
             from June 2025 to July 2026, including monthly SEO reports and an annual review.
           </p>
           <p style={{ marginTop: ".65rem" }}>
-            <a className="btn btn-outline" href="/contact/?topic=us-property-management">Discuss your owner lead strategy</a>
+            <Link className="btn btn-outline" href={elPasoCasePath}>Read the 5 Star case study</Link>
           </p>
         </div>
       </section>
