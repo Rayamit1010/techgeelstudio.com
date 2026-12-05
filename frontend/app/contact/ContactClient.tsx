@@ -6,6 +6,7 @@ import TurnstileWidget from "@/components/common/TurnstileWidget";
 import LeadDetailsStep from "@/components/common/LeadDetailsStep";
 import { isUsdQuoteRequest, usLeadContext, usLeadTimeZone, US_TIME_ZONES } from "@/lib/us-lead-context";
 import { getAttribution } from "@/lib/attribution";
+import { hasAuditLeadReceipt } from "@/lib/audit-lead-receipt";
 import { LEAD_GOALS, leadServiceFromParam } from "@/lib/cta";
 import { BookCallLink } from "@/lib/booking";
 
@@ -82,14 +83,15 @@ export default function ContactClient() {
     setError("");
     try {
       const params = new URLSearchParams(window.location.search);
-      const marketContext = usLeadContext(params.get("topic"));
+      const marketTopic = params.get("topic");
+      const marketContext = usLeadContext(marketTopic);
       const marketTimeZone = marketContext ? usLeadTimeZone(timeZone) : "";
       const requestsQuote = marketContext && isUsdQuoteRequest(params.get("request"));
       const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "";
       const res = await fetch(`${BACKEND}/api/leads`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ source_type: "contact_form", turnstile_token: turnstileToken, name: form.name, email: form.email, service_interest: form.service_interest || "Not sure yet", message: [`Website: ${form.website}`, `Primary goal: ${form.goal}`, selectedPlan ? `Plan of interest: ${selectedPlan}` : "", marketContext ? `Landing-page interest: ${marketContext}` : "", marketTimeZone ? `Preferred U.S. time zone: ${marketTimeZone}` : "", requestsQuote ? "Quote requested: USD" : ""].filter(Boolean).join("\n"), ...getAttribution() }),
+        body: JSON.stringify({ source_type: "contact_form", turnstile_token: turnstileToken, name: form.name, email: form.email, website: form.website || undefined, goal: form.goal, service_interest: form.service_interest || "Not sure yet", message: [`Website: ${form.website}`, `Primary goal: ${form.goal}`, selectedPlan ? `Plan of interest: ${selectedPlan}` : "", marketContext ? `Landing-page interest: ${marketContext}` : "", marketTimeZone ? `Preferred U.S. time zone: ${marketTimeZone}` : "", requestsQuote ? "Quote requested: USD" : ""].filter(Boolean).join("\n"), ...getAttribution() }),
       });
       if (!res.ok) {
         const body = await res.json().catch(() => null);
@@ -97,12 +99,23 @@ export default function ContactClient() {
         throw new Error(fieldError || body?.message || "Failed to submit");
       }
       const saved = await res.json().catch(() => null);
-      if (saved?.lead_id && saved?.details_token) {
+      if (!hasAuditLeadReceipt(saved)) {
+        throw new Error("We couldn’t confirm receipt. Please email hello@techgeekstudio.com so we can check before you resubmit.");
+      }
+      if (saved.details_token) {
         setSavedLead({ id: saved.lead_id, token: saved.details_token });
       }
       setStatus("success");
-      // Track conversion in GA4
-      trackLeadFormSubmit("contact_page", form.service_interest);
+      // Only the validated U.S. topics become reporting labels; test quotes
+      // must not count in analytics or configured ad conversions.
+      if (!saved.is_test) {
+        trackLeadFormSubmit(
+          requestsQuote ? `contact_page:${marketTopic}` : "contact_page",
+          form.service_interest,
+          undefined,
+          requestsQuote ? "quote_request" : undefined,
+        );
+      }
     } catch (err) {
       setStatus("error");
       const reason = err instanceof Error && err.message !== "Failed to submit" ? err.message : "";

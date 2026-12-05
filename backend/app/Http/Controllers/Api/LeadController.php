@@ -103,7 +103,7 @@ class LeadController extends Controller
             $service    = $lead->service_interest ? " [{$lead->service_interest}]" : '';
             $subject    = "New Lead: {$lead->name}{$service}";
 
-            Mail::send(
+            $notification = Mail::send(
                 ['html' => 'emails.new-lead', 'text' => 'emails.new-lead-text'],
                 ['lead' => $lead],
                 function ($mail) use ($lead, $adminEmail, $ccEmail, $subject) {
@@ -115,6 +115,9 @@ class LeadController extends Controller
                     }
                 }
             );
+            if ($notification === null) {
+                throw new \RuntimeException('Lead notification was not submitted to the mail transport.');
+            }
         } catch (\Throwable $e) {
             // Don't fail the request if email fails — the lead is already saved.
             \Illuminate\Support\Facades\Log::error('Lead email failed', ['error' => $e->getMessage()]);
@@ -150,25 +153,28 @@ class LeadController extends Controller
             }
         }
 
-        // Server-side Meta "Lead" conversion (no-ops unless CAPI is configured).
-        try {
-            app(\App\Services\MetaCapiService::class)->track('Lead', [
-                'email'            => $lead->email,
-                'phone'            => $lead->phone,
-                'ip'               => $request->ip(),
-                'user_agent'       => $request->userAgent(),
-                'event_source_url' => $lead->source_page ?? null,
-                'custom_data'      => ['content_name' => $lead->service_interest ?? 'lead'],
-            ]);
-        } catch (\Throwable $e) {
-            \Illuminate\Support\Facades\Log::warning('Meta CAPI lead failed', [
-                'lead_id' => $lead->id,
-                'error'   => $e->getMessage(),
-            ]);
+        // Operator tests exercise CRM and owner mail without inflating ad reporting.
+        if (! $lead->is_test) {
+            try {
+                app(\App\Services\MetaCapiService::class)->track('Lead', [
+                    'email'            => $lead->email,
+                    'phone'            => $lead->phone,
+                    'ip'               => $request->ip(),
+                    'user_agent'       => $request->userAgent(),
+                    'event_source_url' => $lead->source_page ?? null,
+                    'custom_data'      => ['content_name' => $lead->service_interest ?? 'lead'],
+                ]);
+            } catch (\Throwable $e) {
+                \Illuminate\Support\Facades\Log::warning('Meta CAPI lead failed', [
+                    'lead_id' => $lead->id,
+                    'error'   => $e->getMessage(),
+                ]);
+            }
         }
 
         return response()->json([
-            'message'       => 'Thank you! We will reach out within 2 hours.',
+            'message'       => 'Thank you! We will reply within 1 business day.',
+            'is_test'       => (bool) $lead->is_test,
             'lead_id'       => $lead->id,
             // Lets step 2 of the form add qualification details to THIS lead
             // without an account. See details().
