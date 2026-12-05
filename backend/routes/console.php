@@ -50,3 +50,6 @@ Schedule::command('agents:health')->hourly()->withoutOverlapping(5);
 // info because "how long has this been broken?" is a question that actually
 // gets asked, and it is only answerable if the old rows are still there.
 Schedule::command('agents:prune-logs')->dailyAt('04:20')->withoutOverlapping(10);
+
+// Public verification and provider receipts are separate from editorial publishing.
+Schedule::command('seo:indexnow-verified')->hourlyAt(35)->withoutOverlapping(10);

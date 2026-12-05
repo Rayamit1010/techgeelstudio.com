@@ -148,8 +148,8 @@ jobs:
       # This replaces pings to google.com/ping?sitemap= and bing.com/ping?sitemap=,
       # BOTH of which are retired endpoints (Google removed its in 2023; Bing
       # dropped its in favour of IndexNow) — they had been reporting "OK" while
-      # notifying nobody. Publish-time IndexNow submission already happens
-      # server-side in SeoAutopilotService::pingSearchEngines().
+      # notifying nobody. The separate IndexNow reconciler submits only verified public versions
+      # and stores the provider receipt. Deployment itself does not claim submission.
       - name: Verify site is serving the new build
         run: |
           set -e
