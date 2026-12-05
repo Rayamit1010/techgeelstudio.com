@@ -1,5 +1,6 @@
 import Script from "next/script";
 import MetaMeasurement from "./MetaMeasurement";
+import { resolveStudioMetaPixel } from "@/lib/meta-pixel-binding";
 
 /**
  * Marketing / conversion pixels — each is env-gated and renders nothing until
@@ -16,7 +17,9 @@ import MetaMeasurement from "./MetaMeasurement";
  * Conversion events for these pixels are fired from lib/analytics.ts on the
  * same actions that already report to GA4 (lead form, audit request, etc.).
  */
-const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || "";
+const META_PIXEL_ID = resolveStudioMetaPixel(
+  process.env.NEXT_PUBLIC_SITE_URL ?? "", process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "",
+);
 const GOOGLE_ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || "";
 const LINKEDIN_PARTNER_ID = process.env.NEXT_PUBLIC_LINKEDIN_PARTNER_ID || "";
 // Public Clarity project id (safe to commit — it ships in the page source

@@ -4,6 +4,7 @@ import "./MetaMeasurement.css";
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { isStudioWebsiteHost } from "@/lib/meta-pixel-binding";
 import {
   allowMetaQuery, createMetaPageViewTracker, metaPublicPath, readMetaConsent, writeMetaConsent, type MetaConsent,
 } from "@/lib/meta-measurement";
@@ -57,13 +58,15 @@ export default function MetaMeasurement({ pixelId }: { pixelId: string }) {
   }, []);
 
   useEffect(() => {
-    const enabled = choice === "yes" && Boolean(visiblePath) && allowMetaQuery(window.location.search);
+    const enabled = isStudioWebsiteHost(window.location.hostname)
+      && choice === "yes" && Boolean(visiblePath) && allowMetaQuery(window.location.search);
     if (enabled) activatePixel(pixelId);
     else if (initialized) pixelWindow().fbq?.("consent", "revoke");
     dispatch.current(path, enabled, () => pixelWindow().fbq?.("trackSingle", pixelId, "PageView"));
   }, [choice, path, pixelId, visiblePath]);
 
-  if ((!visiblePath && !/^\/privacy-policy\/?$/.test(path)) || choice === undefined) return null;
+  if (choice === undefined || !isStudioWebsiteHost(window.location.hostname)
+      || (!visiblePath && !/^\/privacy-policy\/?$/.test(path))) return null;
   const pick = (value: "yes" | "no") => {
     writeMetaConsent(value);
     setChoice(readMetaConsent());
