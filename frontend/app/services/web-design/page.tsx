@@ -1,3 +1,4 @@
+import USServiceLinks from "@/components/sections/USServiceLinks";
 import type { Metadata } from "next";
 import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate";
 import FAQSection from "@/components/sections/FAQSection";
@@ -153,6 +154,7 @@ export default function WebDesignServicePage() {
       />
       <HostingerPartnerSection service="Website Design & Development" />
       <FAQSection pageSlug="services/web-design" title="Website Design FAQs" subtitle="Answers about our web development process, technologies, timelines, and pricing." />
+      <USServiceLinks type="website" />
     </>
   );
 }

@@ -62,11 +62,11 @@ const GA_ID = "G-2EWTKRB03K";
 
 export const metadata: Metadata = {
   title: {
-    default: "TechGeekStudio — AI-Powered Digital Marketing Agency India",
+    default: "TechGeekStudio | Digital Marketing & Web Development",
     template: "%s | TechGeekStudio",
   },
   description:
-    "AI-assisted SEO, PPC, content, and conversion strategy for Indian brands that want cleaner pipeline, sharper reporting, and measurable growth experiments.",
+    "SEO, paid media, web development and conversion tracking for U.S. businesses, delivered remotely from Delhi.",
   authors: [{ name: "TechGeekStudio" }],
   creator: "TechGeekStudio",
   metadataBase: new URL(
@@ -79,7 +79,7 @@ export const metadata: Metadata = {
     siteName: "TechGeekStudio",
     title: "TechGeekStudio — AI-Powered Digital Marketing Agency",
     description:
-      "AI-assisted SEO, PPC, content, and conversion strategy for growing Indian brands.",
+      "SEO, paid media, websites and automation for U.S. businesses and other markets.",
     images: [
       {
         url: "https://techgeekstudio.com/og/home.png",
@@ -129,7 +129,7 @@ const ORGANISATION_SCHEMA = {
         "height": 192,
       },
       "image": "https://techgeekstudio.com/og/home.png",
-      "description": "Delhi-based digital marketing agency specialising in SEO, Google Ads, social media, conversion-focused websites and AI automation for businesses in India, the US, the UK, the Middle East and Australia.",
+      "description": "Delhi-based digital marketing agency specialising in SEO, Google Ads, social media, conversion-focused websites and AI automation for businesses in the US, India, the UK, the Middle East and Australia.",
       "telephone": "+919354223369",
       "email": "hello@techgeekstudio.com",
       "address": {
@@ -156,7 +156,7 @@ const ORGANISATION_SCHEMA = {
       "priceRange": "₹₹",
       "currenciesAccepted": "INR",
       "paymentAccepted": "Cash, Credit Card, UPI, Bank Transfer",
-      "areaServed": ["India", "United States", "United Kingdom", "United Arab Emirates", "Saudi Arabia", "Australia"],
+      "areaServed": ["United States", "India", "United Kingdom", "United Arab Emirates", "Saudi Arabia", "Australia"],
       "knowsAbout": [
         "Search engine optimization", "Local SEO", "Google Ads", "Pay-per-click advertising",
         "Social media marketing", "Content marketing", "Email marketing", "WhatsApp marketing",
@@ -182,7 +182,7 @@ const ORGANISATION_SCHEMA = {
       "@id": "https://techgeekstudio.com/#website",
       "url": "https://techgeekstudio.com",
       "name": "TechGeekStudio",
-      "description": "India's AI-Powered Digital Marketing Agency",
+      "description": "Digital Marketing & Web Development",
       "publisher": { "@id": "https://techgeekstudio.com/#organization" },
       "potentialAction": {
         "@type": "SearchAction",

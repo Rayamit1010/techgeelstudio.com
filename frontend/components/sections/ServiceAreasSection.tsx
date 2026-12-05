@@ -1,39 +1,34 @@
-const markets = [
-  { name: "India", note: "Primary market", flag: "IN" },
-  { name: "United Kingdom", note: "Remote support", flag: "UK" },
-  { name: "United Arab Emirates", note: "Remote support", flag: "AE" },
-  { name: "Australia", note: "Remote support", flag: "AU" },
-];
+import Link from "next/link";
 
-const localBusinessSchema = {
-  "@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://techgeekstudio.com/#organization",
-  name: "TechGeekStudio", description: "Digital marketing support for teams in India, the United Kingdom, the United Arab Emirates, and Australia.", url: "https://techgeekstudio.com",
-  telephone: "+91-93542-23369", email: "hello@techgeekstudio.com", address: { "@type": "PostalAddress", addressCountry: "IN" },
-  areaServed: markets.map((market) => ({ "@type": "Country", name: market.name })),
-};
+const markets = [
+  { name: "United States", note: "Primary market", flag: "US", href: "/us/" },
+  { name: "India", note: "Studio based in Delhi", flag: "IN", href: "/locations/" },
+  { name: "United Kingdom", note: "Remote support", flag: "UK", href: "/uk/" },
+  { name: "United Arab Emirates", note: "Remote support", flag: "AE", href: "/uae/" },
+  { name: "Australia", note: "Remote support", flag: "AU", href: "/australia/" },
+];
 
 export default function ServiceAreasSection() {
   return (
     <section className="areas-section section" id="service-areas" aria-labelledby="areas-heading">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
       <div className="container">
         <div className="section-label">Global Reach</div>
-        <h2 className="section-title" id="areas-heading">Serving Clients <span className="gradient-text">Across Four Markets</span></h2>
-        <p className="section-subtitle">India-first digital marketing support for teams in India, the United Kingdom, the United Arab Emirates, and Australia. We work remotely and scope each engagement around the market and evidence available.</p>
+        <h2 className="section-title" id="areas-heading">Serving Clients <span className="gradient-text">Across Five Markets</span></h2>
+        <p className="section-subtitle">The United States is our primary market, with delivery from Delhi. We also work with teams in India, the UK, the UAE, and Australia.</p>
         <div className="areas-stats">
-          {[{ value: "India", label: "Primary Market" }, { value: "Remote", label: "Delivery Model" }, { value: "4", label: "Markets Listed" }, { value: "B2B + D2C", label: "Best Fit" }].map((stat) => (
+          {[{ value: "U.S.", label: "Primary Market" }, { value: "Remote", label: "Delivery Model" }, { value: String(markets.length), label: "Markets Listed" }, { value: "B2B + D2C", label: "Best Fit" }].map((stat) => (
             <div key={stat.label} className="areas-stat"><div className="areas-stat__value">{stat.value}</div><div className="areas-stat__label">{stat.label}</div></div>
           ))}
         </div>
         <div className="areas-regions">
           {markets.map((market) => (
-            <div key={market.name} className="areas-region">
+            <Link key={market.name} href={market.href} className="areas-region">
               <div className="areas-region__header"><span className="areas-region__icon" aria-hidden="true">{market.flag}</span><span className="areas-region__label">{market.name}</span></div>
               <div className="city-chip"><div><div className="city-name">{market.name}</div><div className="city-country">{market.note}</div></div></div>
-            </div>
+            </Link>
           ))}
         </div>
-        <div className="areas-seo-text"><p><strong>Where we work:</strong> We provide SEO, paid media, social media, website, and automation support across these four markets. We do not publish city-specific service claims without evidence.</p></div>
+        <div className="areas-seo-text"><p><strong>Where we work:</strong> Explore U.S. lead generation for <Link href="/industries/property-management/">property management companies</Link> and <Link href="/industries/property-maintenance/">property maintenance contractors</Link>.</p></div>
         <div className="areas-cta"><p className="areas-cta__text">Have a different market in mind? Tell us what you need and we&apos;ll confirm fit.</p><a href="/contact" className="btn btn-primary">Get a Free Audit →</a></div>
       </div>
       <style>{`
@@ -42,8 +37,10 @@ export default function ServiceAreasSection() {
         .areas-stat { padding:1.5rem; background:var(--color-bg-card); text-align:center; }
         .areas-stat__value { font-size:clamp(1.5rem,3vw,2rem); font-weight:800; font-family:var(--font-display); color:#2563EB; margin-bottom:.25rem; }
         .areas-stat__label { font-size:.8rem; color:var(--color-text-muted); font-weight:500; }
-        .areas-regions { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; margin-bottom:2rem; }
+        .areas-regions { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr)); gap:1rem; margin-bottom:2rem; }
         .areas-region { background:var(--color-bg-card); border:1px solid var(--color-border); border-radius:var(--radius-xl); padding:1.5rem; }
+        .areas-region:focus-visible { outline: 2px solid #20523e; outline-offset: 3px; }
+        .areas-region:hover .areas-region__label, .areas-seo-text a { text-decoration: underline; text-underline-offset: 3px; }
         .areas-region__header { display:flex; align-items:center; gap:.625rem; margin-bottom:1.25rem; padding-bottom:.875rem; border-bottom:1px solid var(--color-border); }
         .areas-region__icon { font-size:.75rem; font-weight:800; color:#2563EB; border:1px solid rgba(37,99,235,.3); border-radius:4px; padding:2px 4px; }
         .areas-region__label { font-size:.9rem; font-weight:700; color:var(--color-text-primary); }

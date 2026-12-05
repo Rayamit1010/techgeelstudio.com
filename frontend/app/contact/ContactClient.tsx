@@ -4,6 +4,7 @@ import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
 import { trackLeadFormSubmit } from "@/lib/analytics";
 import TurnstileWidget from "@/components/common/TurnstileWidget";
 import LeadDetailsStep from "@/components/common/LeadDetailsStep";
+import { usLeadContext } from "@/lib/us-lead-context";
 import { getAttribution } from "@/lib/attribution";
 import { LEAD_GOALS, leadServiceFromParam } from "@/lib/cta";
 import { BookCallLink } from "@/lib/booking";
@@ -74,11 +75,12 @@ export default function ContactClient() {
     setStatus("sending");
     setError("");
     try {
+      const marketContext = usLeadContext(new URLSearchParams(window.location.search).get("topic"));
       const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "";
       const res = await fetch(`${BACKEND}/api/leads`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ source_type: "contact_form", turnstile_token: turnstileToken, name: form.name, email: form.email, service_interest: form.service_interest || "Not sure yet", message: [`Website: ${form.website}`, `Primary goal: ${form.goal}`, selectedPlan ? `Plan of interest: ${selectedPlan}` : ""].filter(Boolean).join("\n"), ...getAttribution() }),
+        body: JSON.stringify({ source_type: "contact_form", turnstile_token: turnstileToken, name: form.name, email: form.email, service_interest: form.service_interest || "Not sure yet", message: [`Website: ${form.website}`, `Primary goal: ${form.goal}`, selectedPlan ? `Plan of interest: ${selectedPlan}` : "", marketContext ? `Landing-page interest: ${marketContext}` : ""].filter(Boolean).join("\n"), ...getAttribution() }),
       });
       if (!res.ok) {
         const body = await res.json().catch(() => null);

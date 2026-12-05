@@ -20,14 +20,14 @@ import MidPageCta from "@/components/sections/MidPageCta";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "AI-Powered Digital Marketing Agency India | TechGeekStudio",
+    absolute: "Digital Marketing Agency & Web Development | TechGeekStudio",
   },
   description:
-    "SEO, Google Ads, websites and lead tracking from a Delhi-based team. Published prices from ₹25,000/month, with clear scope and practical next steps.",
+    "TechGeekStudio provides SEO, Google Ads, web development and lead tracking for U.S. businesses, with remote delivery from Delhi and support for other markets.",
   alternates: { canonical: "https://techgeekstudio.com" },
   openGraph: {
-    title: "AI-Powered Digital Marketing Agency India | TechGeekStudio",
-    description: "SEO, Google Ads, websites and lead tracking from a Delhi-based team. Published prices from ₹25,000/month, with selected websites you can inspect.",
+    title: "Digital Marketing Agency & Web Development | TechGeekStudio",
+    description: "SEO, Google Ads, websites and lead tracking for U.S. businesses, delivered remotely by our Delhi-based team.",
     type: "website",
     images: [
       {
@@ -67,6 +67,7 @@ const localBusinessSchema = {
   url: "https://techgeekstudio.com",
   telephone: "+91-93542-23369",
   email: "hello@techgeekstudio.com",
+  areaServed: ["United States", "India", "United Kingdom", "United Arab Emirates", "Australia"],
   priceRange: "₹₹",
   currenciesAccepted: "INR",
   paymentAccepted: "Cash, Credit Card, Bank Transfer, UPI",

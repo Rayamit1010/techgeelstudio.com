@@ -1,3 +1,4 @@
+import USServiceLinks from "@/components/sections/USServiceLinks";
 import ProjectEvidence from "@/components/solutions/ProjectEvidence";
 import { studioWork } from "@/lib/solution-work";
 import type { Metadata } from "next";
@@ -6,19 +7,19 @@ import FAQSection from "@/components/sections/FAQSection";
 import { serviceProofContent } from "@/lib/proof-data";
 
 export const metadata: Metadata = {
-  title: "CRM Development & Integration Services India", // template adds brand
+  title: "Custom CRM Development & Integrations", // template adds brand
   description: "Custom CRM builds and integrations with HubSpot, Zoho, Salesforce & more. Automate your lead pipeline, track every touchpoint, and close faster.",
   keywords: ["CRM development India", "custom CRM solutions", "Salesforce integration", "HubSpot development", "CRM automation India"],
   alternates: { canonical: "https://techgeekstudio.com/services/crm" },
   openGraph: {
-    title: "CRM Development & Integration Services India | TechGeekStudio",
+    title: "Custom CRM Development & Integrations | TechGeekStudio",
     description: "Custom CRM builds and integrations with HubSpot, Zoho, Salesforce & more. Automate your lead pipeline, track every touchpoint, close faster.",
     url: "https://techgeekstudio.com/services/crm",
     images: [{ url: "https://techgeekstudio.com/og/crm.png", width: 1200, height: 630, alt: "TechGeekStudio CRM Development" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "CRM Development & Integration Services India | TechGeekStudio",
+    title: "Custom CRM Development & Integrations | TechGeekStudio",
     description: "Custom CRM builds and integrations with HubSpot, Zoho, Salesforce & more. Automate your lead pipeline.",
     images: ["https://techgeekstudio.com/og/crm.png"],
   },
@@ -157,7 +158,7 @@ const data = {
 const serviceJsonLd = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: "CRM Development & Integration Services India",
+  name: "Custom CRM Development & Integrations",
   description: "Custom CRM development and CRM integration services. Salesforce, HubSpot, Zoho, or fully custom CRM systems to automate your sales pipeline and customer management.",
   url: "https://techgeekstudio.com/services/crm",
   provider: { "@type": "Organization", "@id": "https://techgeekstudio.com/#organization", name: "TechGeekStudio" },
@@ -186,6 +187,7 @@ export default function CrmPage() {
         title="CRM Development FAQs"
         subtitle="Questions about our CRM development services, platforms, integrations, and timelines."
       />
+      <USServiceLinks type="lead" />
     </>
   );
 }

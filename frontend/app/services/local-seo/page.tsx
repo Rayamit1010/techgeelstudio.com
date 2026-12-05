@@ -1,22 +1,23 @@
+import USServiceLinks from "@/components/sections/USServiceLinks";
 import type { Metadata } from "next";
 import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate";
 import FAQSection from "@/components/sections/FAQSection";
 import { serviceProofContent } from "@/lib/proof-data";
 
 export const metadata: Metadata = {
-  title: "Local SEO Services India | Rank on Google Maps",
-  description: "Local SEO services that get your business ranking on Google Maps, Google My Business, and 'near me' searches across India. More walk-ins, more calls, more bookings.",
+  title: "Local SEO Services | Maps & Service-Area Search",
+  description: "Local SEO services for U.S. and Indian businesses: Google Business Profile, service-area pages, local listings, and tracking for calls and bookings.",
   alternates: { canonical: "https://techgeekstudio.com/services/local-seo" },
   keywords: "local seo services india, local seo agency india, google my business optimization india, local search optimization, near me seo india",
   openGraph: {
-    title: "Local SEO Services India | TechGeekStudio",
-    description: "Rank on Google Maps and 'near me' searches. Local SEO for Indian businesses — more calls, walk-ins, and bookings.",
+    title: "Local SEO Services | TechGeekStudio",
+    description: "Optimize your Google Business Profile and service-area pages for local calls and bookings in the markets you serve.",
     url: "https://techgeekstudio.com/services/local-seo",
     images: [{ url: "https://techgeekstudio.com/og/seo.png", width: 1200, height: 630, alt: "Local SEO Services India" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Local SEO Services India | TechGeekStudio",
+    title: "Local SEO Services | TechGeekStudio",
     description: "Rank on Google Maps. More calls, walk-ins, and local bookings for your business.",
     images: ["https://techgeekstudio.com/og/seo.png"],
   },
@@ -26,10 +27,10 @@ const serviceJsonLd = {
   "@context": "https://schema.org",
   "@type": "Service",
   name: "Local SEO Services India",
-  description: "Local SEO services in India — Google My Business optimization, local citations, map rankings, and near me search visibility for Indian businesses.",
+  description: "Local SEO services for U.S. and Indian businesses: Google Business Profile optimization, citations, and local search visibility.",
   url: "https://techgeekstudio.com/services/local-seo",
   provider: { "@type": "Organization", "@id": "https://techgeekstudio.com/#organization", name: "TechGeekStudio" },
-  areaServed: { "@type": "Country", name: "India" },
+  areaServed: ["United States", "India"].map((name) => ({ "@type": "Country", name })),
 };
 
 const breadcrumbJsonLd = {
@@ -61,7 +62,7 @@ export default function LocalSeoPage() {
         ]}
         services={[
           { title: "Google Business Profile (GMB) Optimisation", desc: "Complete GMB profile setup and optimisation — categories, attributes, photos, posts, Q&A, and review management to dominate local search." },
-          { title: "Local Keyword Research", desc: "Find exactly what your local customers are searching — 'plumber near me in Andheri', 'best dentist Koramangala' — and map each to a page." },
+          { title: "Local Keyword Research", desc: "Find exactly what your local customers are searching — 'rental turnover services in El Paso', 'plumber near me in Andheri' — and map each to a page." },
           { title: "Local On-Page SEO", desc: "NAP consistency, local schema markup (LocalBusiness), city landing pages, and localised content that ranks for area-specific searches." },
           { title: "Citation Building", desc: "Submit your business to 50+ Indian and global directories (JustDial, Sulekha, IndiaMART, Yelp, etc.) with consistent NAP data." },
           { title: "Review Generation Strategy", desc: "A repeatable system to get more genuine Google reviews from real customers, one of the most visible signals in local search." },
@@ -93,6 +94,7 @@ export default function LocalSeoPage() {
         title="Local SEO FAQs"
         subtitle="Common questions about local SEO, Google Maps rankings, and how long it takes to see results in India."
       />
+      <USServiceLinks type="search" />
     </>
   );
 }

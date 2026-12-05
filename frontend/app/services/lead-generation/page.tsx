@@ -1,16 +1,17 @@
+import USServiceLinks from "@/components/sections/USServiceLinks";
 import type { Metadata } from "next";
 import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate";
 import FAQSection from "@/components/sections/FAQSection";
 
 export const metadata: Metadata = {
-  title: "Lead Generation Services India | Qualified Leads, Tracked to Source", // template adds brand
+  title: "Lead Generation Services | Track Qualified Leads", // template adds brand
   description:
     "Lead generation services for Indian businesses: Google and Meta Ads, SEO, landing pages, lead qualification and fast follow-up, with every enquiry tracked back to the channel that produced it.",
   alternates: { canonical: "https://techgeekstudio.com/services/lead-generation" },
   keywords:
     "lead generation services india, lead generation agency india, b2b lead generation india, lead generation company delhi, qualified leads",
   openGraph: {
-    title: "Lead Generation Services India | TechGeekStudio",
+    title: "Lead Generation Services | TechGeekStudio",
     description:
       "Google and Meta Ads, SEO, landing pages and lead follow-up, with every enquiry tracked back to the channel that produced it.",
     url: "https://techgeekstudio.com/services/lead-generation",
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Lead Generation Services India | TechGeekStudio",
+    title: "Lead Generation Services | TechGeekStudio",
     description: "Qualified leads from Google, Meta and search, tracked to the channel that produced them.",
     images: ["https://techgeekstudio.com/og/lead-generation.png"],
   },
@@ -153,6 +154,7 @@ export default function LeadGenerationServicePage() {
         title="Lead Generation FAQs"
         subtitle="How our lead generation works, what it costs, and what to expect in the first months."
       />
+      <USServiceLinks type="lead" />
     </>
   );
 }

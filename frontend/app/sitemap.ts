@@ -2,6 +2,7 @@ export const dynamic = "force-static";
 
 import type { MetadataRoute } from "next";
 import { customSoftwarePath, dashboardsPath, technologiesPath, technologyPages } from "@/lib/technology-services";
+import { propertyMaintenance, propertyManagement, usMarket } from "@/lib/us-market";
 import { getAllCitySlugs } from "@/lib/location-data";
 import { getAllIndustrySlugs } from "@/lib/industry-data";
 import { getIndexedProgParams } from "@/lib/programmatic-data";
@@ -120,6 +121,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/tools/cost-per-lead-calculator`, lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/tools/ai-agent-savings-calculator`, lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/tools/ad-budget-calculator`, lastModified: STATIC_DATES.newPages, changeFrequency: "monthly", priority: 0.8 },
+    ...[usMarket, propertyManagement, propertyMaintenance].map(({ path }) => ({ url: SITE_URL.replace(/\/$/, "") + path, lastModified: new Date("2026-12-05"), changeFrequency: "monthly" as const, priority: 0.85 })),
     { url: `${SITE_URL}/uae`, lastModified: new Date("2026-09-18"), changeFrequency: "monthly", priority: 0.85 },
     { url: `${SITE_URL}/uk`, lastModified: new Date("2026-09-18"), changeFrequency: "monthly", priority: 0.85 },
     { url: `${SITE_URL}/australia`, lastModified: new Date("2026-09-18"), changeFrequency: "monthly", priority: 0.85 },
