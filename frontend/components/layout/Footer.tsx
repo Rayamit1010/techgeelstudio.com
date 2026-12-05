@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { OPEN_SITE_CHAT, WHATSAPP_URL } from "@/lib/site-support";
 import BrandLogo from "./BrandLogo";
 import { usePathname } from "next/navigation";
 import { HostingerPartnerBadge } from "@/components/common/HostingerPartner";
@@ -22,35 +23,35 @@ const services = [
   { href: "/services/shopify", label: "Shopify Development" },
   { href: "/services/app-development", label: "App Development" },
   { href: "/services/crm", label: "CRM Development" },
-  { href: "/services/ai-agents", label: "AI Agents 🤖" },
-  { href: "/services/ai-automation", label: "AI Automation ⚡" },
-  { href: "/services/ai-marketing", label: "AI Marketing 🧠" },
+  { href: "/services/ai-agents", label: "AI Agents" },
+  { href: "/services/ai-automation", label: "AI Automation" },
+  { href: "/services/ai-marketing", label: "AI Marketing" },
 ];
 
 const quickLinks = [
   { href: "/about", label: "About Us" },
   { href: "/portfolio", label: "Our Portfolio" },
   { href: "/blog", label: "Blog & Insights" },
-  { href: "/guides", label: "Guides 📚" },
-  { href: "/research", label: "Research 📊" },
-  { href: "/uk", label: "For UK Businesses 🇬🇧" },
-  { href: "/australia", label: "For Australian Businesses 🇦🇺" },
-  { href: "/uae", label: "For UAE Businesses 🇦🇪" },
+  { href: "/guides", label: "Guides" },
+  { href: "/research", label: "Research" },
+  { href: "/uk", label: "For UK Businesses" },
+  { href: "/australia", label: "For Australian Businesses" },
+  { href: "/uae", label: "For UAE Businesses" },
   { href: "/pricing", label: "Pricing" },
-  { href: "/free-audit", label: "Free Website Audit 🎯" },
-  { href: "/free-website-audit", label: "Instant Audit Tool ⚡" },
-  { href: "/free-seo-checklist", label: "Free SEO Checklist 📋" },
-  { href: "/free-ppc-budget-template", label: "Free PPC Calculator 🧮" },
-  { href: "/free-google-ads-audit", label: "Free Google Ads Audit 📋" },
-  { href: "/free-local-seo-audit", label: "Free Local SEO Audit 📍" },
-  { href: "/tools/website-cost-calculator", label: "Website Cost Calculator 🧱" },
-  { href: "/tools/marketing-roi-calculator", label: "Marketing ROI Calculator 💹" },
-  { href: "/tools", label: "Free Tools & Calculators 🧰" },
+  { href: "/free-audit", label: "Free Website Audit" },
+  { href: "/free-website-audit", label: "Instant Audit Tool" },
+  { href: "/free-seo-checklist", label: "Free SEO Checklist" },
+  { href: "/free-ppc-budget-template", label: "Free PPC Calculator" },
+  { href: "/free-google-ads-audit", label: "Free Google Ads Audit" },
+  { href: "/free-local-seo-audit", label: "Free Local SEO Audit" },
+  { href: "/tools/website-cost-calculator", label: "Website Cost Calculator" },
+  { href: "/tools/marketing-roi-calculator", label: "Marketing ROI Calculator" },
+  { href: "/tools", label: "Free Tools & Calculators" },
   { href: "/resources", label: "Free Resources" },
   { href: "/industries", label: "Industries We Serve" },
   { href: "/careers", label: "Careers" },
   { href: "/partners", label: "Partner Program" },
-  { href: "/portal/login", label: "Client Login 🔐" },
+  { href: "/portal/login", label: "Client Login" },
   { href: "/contact", label: "Contact Us" },
 ];
 
@@ -100,17 +101,19 @@ export default function Footer() {
   if (HIDDEN_ON.some((p) => pathname === p || pathname.startsWith(p + "/"))) return null;
 
   return (
-    <footer className="footer">
+    <footer className="footer" id="site-footer">
       <div className="container">
-        <div className="footer__grid">
-          {/* Column 1: Brand */}
-          <div className="footer__col footer__col--brand">
+        <div className="footer__mast">
+          <div className="footer__brand">
             <Link href="/" className="footer__logo" aria-label="TechGeekStudio Home">
               <BrandLogo className="footer__logo-image" />
             </Link>
             <p className="footer__desc">
-              AI-assisted SEO, PPC, content, and conversion support for Indian brands that need cleaner pipeline and sharper reporting.
+              Web development, digital marketing and AI automation for businesses that need a better website and a clearer view of what works.
             </p>
+          </div>
+          <div className="footer__connect">
+            <span className="footer__eyebrow">Follow the studio</span>
             <div className="footer__social">
               {social.map((s) => (
                 <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="footer__social-link">
@@ -119,173 +122,60 @@ export default function Footer() {
               ))}
             </div>
           </div>
+        </div>
 
-          {/* Column 2: Services */}
-          <div className="footer__col">
-            <h4 className="footer__heading">Services</h4>
+        <div className="footer__grid">
+          <nav aria-labelledby="footer-services">
+            <h2 id="footer-services" className="footer__heading">Services</h2>
             <ul className="footer__links">
               {services.map((s) => (
                 <li key={s.href}><Link href={s.href} className="footer__link">{s.label}</Link></li>
               ))}
             </ul>
-          </div>
+          </nav>
 
-          {/* Column 3: Quick Links */}
-          <div className="footer__col">
-            <h4 className="footer__heading">Quick Links</h4>
+          <nav aria-labelledby="footer-quick-links">
+            <h2 id="footer-quick-links" className="footer__heading">Quick links</h2>
             <ul className="footer__links">
               {quickLinks.map((l) => (
                 <li key={l.href}><Link href={l.href} className="footer__link">{l.label}</Link></li>
               ))}
             </ul>
-          </div>
+          </nav>
 
-          {/* Column 4: Contact */}
-          <div className="footer__col">
-            <h4 className="footer__heading">Contact</h4>
+          <section className="footer__contact" aria-labelledby="footer-contact">
+            <span className="footer__eyebrow">Talk to the team</span>
+            <h2 id="footer-contact" className="footer__contact-title">Have a project in mind?</h2>
+            <p className="footer__response">Strategy response within 1 business day.</p>
             <ul className="footer__contact-list">
-              <li>
-                <span className="footer__contact-icon">📍</span>
-                <span>E-23, Harijan Basti, Delhi 110096, India</span>
-              </li>
-              <li>
-                <span className="footer__contact-icon">✉️</span>
-                <a href="mailto:hello@techgeekstudio.com" className="footer__link">hello@techgeekstudio.com</a>
-              </li>
-              <li>
-                <span className="footer__contact-icon">📞</span>
-                <a href="tel:+919354223369" className="footer__link">+91 93542 23369</a>
-              </li>
+              <li><span>Office</span><span>E-23, Harijan Basti, Delhi 110096, India</span></li>
+              <li><span>Email</span><a href="mailto:hello@techgeekstudio.com" className="footer__link">hello@techgeekstudio.com</a></li>
+              <li><span>Phone</span><a href="tel:+919354223369" className="footer__link">+91 93542 23369</a></li>
             </ul>
-            <div className="footer__badge" style={{ marginTop: "1.5rem" }}>
-              <span className="badge badge-mint">Strategy response within 1 business day</span>
+            <Link href="/contact" className="footer__action footer__action--primary">
+              Talk about your project
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+            </Link>
+            <div className="footer__support">
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="footer__action">WhatsApp</a>
+              <button type="button" className="footer__action" onClick={() => window.dispatchEvent(new Event(OPEN_SITE_CHAT))}>Open chat</button>
             </div>
-            <div style={{ marginTop: "1.25rem" }}>
-              <HostingerPartnerBadge width={144} />
-            </div>
-          </div>
+            <div className="footer__partner"><HostingerPartnerBadge width={144} /></div>
+          </section>
         </div>
 
         <div className="footer__bottom">
-          <p className="footer__copy">
-            © {new Date().getFullYear()} TechGeekStudio. All rights reserved.<br />
-            <span style={{ opacity: 0.65, fontSize: "0.82em" }}>
-              Registered Office: E-23, Harijan Basti, Delhi 110096, India
-            </span>
-          </p>
-          <div className="footer__legal">
+          <div className="footer__copy">
+            <p>© {new Date().getFullYear()} TechGeekStudio. All rights reserved.</p>
+            <p>Registered office: E-23, Harijan Basti, Delhi 110096, India</p>
+          </div>
+          <nav className="footer__legal" aria-label="Legal">
             <Link href="/privacy-policy" className="footer__link">Privacy Policy</Link>
             <Link href="/terms" className="footer__link">Terms of Service</Link>
             <Link href="/company-policies" className="footer__link">Company Policies</Link>
-          </div>
+          </nav>
         </div>
       </div>
-
-      <style>{`
-        .footer {
-          background: #FFFFFF;
-          border-top: 1px solid rgba(67,56,202,0.2);
-          padding: 80px 0 0;
-          position: relative;
-          overflow: hidden;
-        }
-        .footer::before {
-          content: '';
-          position: absolute;
-          bottom: 0; left: -20%;
-          width: 600px; height: 400px;
-          background: radial-gradient(circle, rgba(67,56,202,0.08), transparent 70%);
-          pointer-events: none;
-        }
-        .footer__grid {
-          display: grid;
-          grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
-          gap: 2.5rem;
-          padding-bottom: 3rem;
-        }
-        @media (max-width: 900px) {
-          .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        }
-        @media (max-width: 560px) {
-          .footer__grid { grid-template-columns: minmax(0, 1fr); }
-        }
-        .footer__logo {
-          display: flex;
-          align-items: center;
-          max-width: 216px;
-          text-decoration: none;
-          margin-bottom: 1rem;
-        }
-        .footer__logo-image { display: block; width: 100%; height: auto; }
-        .footer__desc {
-          font-size: 0.875rem;
-          line-height: 1.7;
-          color: #475569;
-          margin-bottom: 1.5rem;
-        }
-        .footer__social { display: flex; gap: 12px; }
-        .footer__social-link {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          width: 36px; height: 36px;
-          border-radius: 8px;
-          background: rgba(15,23,42,0.03);
-          border: 1px solid rgba(67,56,202,0.2);
-          color: #475569;
-          transition: all 0.2s;
-          text-decoration: none;
-        }
-        .footer__social-link:hover { color: #2563EB; border-color: #2563EB; background: rgba(37,99,235,0.05); }
-        .footer__heading {
-          font-size: 0.75rem;
-          font-weight: 700;
-          letter-spacing: 0.1em;
-          text-transform: uppercase;
-          color: #0F172A;
-          margin-bottom: 1.25rem;
-          font-family: 'JetBrains Mono', monospace;
-        }
-        .footer__links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-        .footer__link {
-          color: #475569;
-          text-decoration: none;
-          font-size: 0.875rem;
-          transition: color 0.2s;
-        }
-        .footer__link:hover { color: #2563EB; }
-        .footer__contact-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-        .footer__contact-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 0.875rem; color: #475569; }
-        .footer__contact-icon { flex-shrink: 0; }
-        .footer__bottom {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          border-top: 1px solid rgba(67,56,202,0.1);
-          padding: 1.5rem 0;
-          gap: 1rem;
-          flex-wrap: wrap;
-        }
-        .footer__copy { font-size: 0.8rem; color: #475569; }
-        .footer__legal { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
-        .footer__col { min-width: 0; }
-        .footer__social { flex-wrap: wrap; }
-        .footer__contact-list li > :last-child { min-width:0; overflow-wrap:anywhere; }
-        @media (max-width: 900px) {
-          .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-          .footer__col--brand { grid-column: 1 / -1; }
-        }
-        @media (max-width: 600px) {
-          .footer { padding: 3rem 0 0; }
-          .footer__grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
-          .footer__bottom { flex-direction: column; text-align: center; }
-          .footer__legal { justify-content: center; }
-        }
-        @media (max-width: 480px) {
-          .footer { padding: 2.5rem 0 0; }
-          .footer__grid { gap: 1.75rem; }
-        }
-      `}</style>
     </footer>
   );
 }
