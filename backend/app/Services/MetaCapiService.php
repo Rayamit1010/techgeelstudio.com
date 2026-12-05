@@ -27,7 +27,7 @@ class MetaCapiService
     /**
      * @param array{
      *   email?:?string, phone?:?string, ip?:?string, user_agent?:?string,
-     *   consent?:bool, event_id?:?string, event_source_url?:?string, custom_data?:array
+     *   consent?:bool, fbc?:?string, fbp?:?string, event_id?:?string, event_source_url?:?string, custom_data?:array
      * } $opts
      */
     public function track(string $eventName, array $opts = []): void
@@ -51,6 +51,10 @@ class MetaCapiService
         }
         if (!empty($opts['ip']))         $userData['client_ip_address'] = $opts['ip'];
         if (!empty($opts['user_agent'])) $userData['client_user_agent'] = $opts['user_agent'];
+
+        foreach (['fbc', 'fbp'] as $key) {
+            if (isset($opts[$key])) $userData[$key] = $opts[$key];
+        }
 
         $event = [
             'event_name'    => $eventName,

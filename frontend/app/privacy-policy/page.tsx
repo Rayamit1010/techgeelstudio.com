@@ -28,7 +28,7 @@ const sections = [
   },
   {
     title: "5. Third-Party Services",
-    content: `We use Cloudflare (security and CDN), Google Analytics (website analytics), and email service providers to operate our business. When you allow Meta measurement, Meta can receive public page visits and successful contact, newsletter or payment events for ad measurement. Submitted contact details used to match these events are hashed before sending. These services have their own privacy policies. We ensure any third party we engage with maintains adequate data protection standards.`,
+    content: `We use Cloudflare (security and CDN), Google Analytics (website analytics), and email service providers to operate our business. When you allow Meta measurement, Meta can receive public page visits and successful contact, newsletter or payment events for ad measurement. Submitted contact details used to match these events are hashed before sending. An opted-in inquiry may also include existing Meta browser or ad-click identifiers when available. These services have their own privacy policies. We ensure any third party we engage with maintains adequate data protection standards.`,
   },
   {
     title: "6. Your Rights",
