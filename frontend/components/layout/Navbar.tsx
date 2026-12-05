@@ -241,8 +241,7 @@ export default function Navbar() {
                     <Link
                       href={link.href}
                       aria-current={currentRoute === link.href ? "page" : undefined}
-                      className="btn btn-primary"
-                      style={{ fontSize: "0.82rem", padding: "0.45rem 1rem" }}
+                      className="btn btn-primary navbar__contact-button"
                     >
                       {link.label}
                     </Link>
@@ -395,7 +394,8 @@ export default function Navbar() {
         .navbar__logo-image { display:block; width:clamp(158px,14vw,190px); height:auto; }
         /* Desktop links */
         .navbar__links { display:flex; align-items:center; gap:0.1rem; list-style:none; margin:0 auto; flex:1; justify-content:center; }
-        .navbar__item { position:relative; }
+        .navbar__item { position:relative; flex-shrink:0; }
+        .navbar .navbar__contact-button.btn { font-size:0.82rem; padding:0.45rem 1rem; white-space:nowrap; word-break:normal; overflow-wrap:normal; }
         .navbar__link,.navbar__link--btn { display:flex; align-items:center; gap:4px; padding:7px 12px; color:#475569; font-size:0.875rem; font-weight:500; text-decoration:none; border-radius:8px; transition:color 0.2s,background 0.2s; background:none; border:none; cursor:pointer; font-family:inherit; white-space:nowrap; }
         .navbar__link:hover,.navbar__link--btn:hover { color:#0F172A; background:rgba(15, 23, 42, 0.06); }
         .navbar__link--active { color:#2563EB !important; }
@@ -407,7 +407,8 @@ export default function Navbar() {
         .navbar__contact-link:hover { color:#0F172A; background:rgba(15,23,42,0.06); }
         .navbar__contact-link--wa { color:#25D366; }
         .navbar__contact-link--wa:hover { color:#1eb356; background:rgba(37,211,102,0.1); }
-        @media (max-width:1240px) { .navbar__contact-text { display:none; } }
+        @media (max-width:1320px) { .navbar__contact-text { display:none; } }
+        @media (min-width:1101px) and (max-width:1240px) { .navbar__inner { gap:0.9rem; } .navbar__link,.navbar__link--btn { padding-inline:9px; } }
         @media (max-width:1024px) { .navbar__contact { display:none; } }
         /* Mobile CTA pill — hidden on desktop, shown on mobile */
         .navbar__mobile-cta { display:none; font-size:0.75rem; font-weight:700; color:#2563EB; background:rgba(37,99,235,0.1); border:1px solid rgba(37,99,235,0.3); border-radius:100px; padding:7px 14px; cursor:pointer; white-space:nowrap; flex-shrink:0; font-family:inherit; letter-spacing:0.01em; transition:all 0.2s; }

@@ -94,6 +94,14 @@ export default function PricingPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <section className="section-padding" aria-labelledby="usd-quotes">
+        <div className="container" style={{ maxWidth: 850 }}>
+          <span className="section-label">U.S. clients</span>
+          <h2 id="usd-quotes">Get a quote in USD</h2>
+          <p>We scope U.S. work in USD. Your proposal separates management fees, optional work, and ad spend paid directly to the platforms. The published INR plans below are for India.</p>
+          <Link href="/contact/?topic=us-business&request=usd-quote" className="btn btn-primary">Request a USD quote</Link>
+        </div>
+      </section>
       <PricingClient />
       <section className="section-padding" aria-labelledby="seo-and-ads-pricing">
         <div className="container" style={{ maxWidth: 850 }}>

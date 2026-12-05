@@ -12,3 +12,19 @@ export function usLeadContext(value: string | null): string {
   if (!value || !Object.hasOwn(topics, value)) return "";
   return topics[value as USLeadTopic];
 }
+
+const timeZones = {
+  et: "Eastern (ET)",
+  ct: "Central (CT)",
+  mt: "Mountain (MT)",
+  pt: "Pacific (PT)",
+  ak: "Alaska (AKT)",
+  hi: "Hawaii (HST)",
+} as const;
+export const US_TIME_ZONES = Object.entries(timeZones);
+export function usLeadTimeZone(value: string): string {
+  return Object.hasOwn(timeZones, value) ? timeZones[value as keyof typeof timeZones] : "";
+}
+export function isUsdQuoteRequest(value: string | null): boolean {
+  return value === "usd-quote";
+}

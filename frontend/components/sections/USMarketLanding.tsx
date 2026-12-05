@@ -19,6 +19,7 @@ export function marketMetadata(data: USLanding): Metadata {
 const sections = [{ id: "market-services", label: "Services" }, { id: "market-plan", label: "How we work" }, { id: "market-questions", label: "Common questions" }];
 export default function USMarketLanding({ data }: { data: USLanding }) {
   const contactHref = "/contact/?topic=" + data.leadTopic;
+  const quoteHref = contactHref + "&request=usd-quote";
   const market = data.path === usMarket.path;
   const siblings = [usMarket, propertyManagement, propertyMaintenance].filter((page) => page.path !== data.path);
   const parent = market ? { text: "Locations", href: "/locations/" } : { text: "Industries", href: "/industries/" };
@@ -35,10 +36,27 @@ export default function USMarketLanding({ data }: { data: USLanding }) {
           <span className="section-label">{data.kicker}</span>
           <h1>{data.heading}</h1>
           <p>{data.intro}</p>
-          <Link href={contactHref} className={styles.action}>{data.cta} <span aria-hidden="true">→</span></Link>
-          <PageSectionLinks sections={sections} />
+          <div className={styles.actions}>
+            <Link href={contactHref} className={styles.action}>{data.cta} <span aria-hidden="true">→</span></Link>
+            <Link href={quoteHref} className={styles.quote}>Request a scoped quote in USD</Link>
+          </div>
+          <p>Work with our team in Delhi. We coordinate calls in your U.S. time zone.</p>
+          <PageSectionLinks sections={data.offer || market ? [{ id: "market-audit", label: "Start with an audit" }, ...sections] : sections} />
         </div>
       </header>
+      {(data.offer || market) && <section id="market-audit" className={styles.section}><div className="container">
+        {data.offer ? <>
+          <h2>{data.offer.name}</h2>
+          <p>{data.offer.review}</p>
+          <p>{data.offer.outcome}</p>
+          <Link href={contactHref} className={styles.action}>{data.cta} <span aria-hidden="true">→</span></Link>
+        </> : <>
+          <h2>Start with the audit that fits your business</h2>
+          <div className={styles.grid}>{[propertyManagement, propertyMaintenance].map(({ path, offer }) => (
+            <div key={path} className={styles.card}><h3>{offer?.name}</h3><p>{offer?.review}</p><Link href={path + "#market-audit"}>Explore this audit <span aria-hidden="true">→</span></Link></div>
+          ))}</div>
+        </>}
+      </div></section>}
       <section id="market-services" className={styles.section}><div className="container">
         <h2>Services we can scope</h2>
         <div className={styles.grid}>
