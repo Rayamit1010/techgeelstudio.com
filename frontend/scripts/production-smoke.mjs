@@ -1,7 +1,34 @@
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 
-export const paths = ['/', '/sitemap.xml', '/api/health', '/services/ai-search-visibility/'];
+const pageMarkers = new Map([
+  ['/us/', 'market-services'],
+  ['/industries/property-management/', 'market-services'],
+  ['/industries/property-maintenance/', 'market-services'],
+  ['/contact/', 'contact-form-title'],
+]);
+export const paths = ['/', '/sitemap.xml', '/api/health', '/services/ai-search-visibility/', ...pageMarkers.keys()];
+const marketPaths = [...pageMarkers.keys()].slice(0, 3);
+
+function bodyProblem(path, body, baseUrl) {
+  if (path === '/api/health') {
+    try { return JSON.parse(body)?.status === 'ok' ? '' : 'invalid_health_payload'; }
+    catch { return 'invalid_health_payload'; }
+  }
+  if (path === '/sitemap.xml') {
+    return /<urlset\b/.test(body) && marketPaths.every(p => body.includes('<loc>' + baseUrl + p + '</loc>'))
+      ? '' : 'missing_market_sitemap_entries';
+  }
+  const marker = pageMarkers.get(path);
+  if (marker) {
+    if (!/<h1\b/.test(body) || !body.includes('id="' + marker + '"')
+        || /<title>[^<]*(?:404|Page Not Found)/i.test(body)) return 'missing_page_content';
+    if (marketPaths.includes(path) && !body.includes('rel="canonical" href="' + baseUrl + path + '"')) {
+      return 'wrong_page_canonical';
+    }
+  }
+  return '';
+}
 
 export async function probe(path, { baseUrl, maxMs, fetchImpl = fetch, pause = ms => new Promise(r => setTimeout(r, ms)) }) {
   for (let attempt = 1; attempt <= 2; attempt++) {
@@ -10,20 +37,16 @@ export async function probe(path, { baseUrl, maxMs, fetchImpl = fetch, pause = m
     let retry = false;
     try {
       const response = await fetchImpl(`${baseUrl}${path}`, {
-        headers: { 'user-agent': 'TechGeekStudio-production-smoke/1.1' },
+        headers: { 'user-agent': 'TechGeekStudio-production-smoke/1.2', 'cache-control': 'no-cache' },
         redirect: 'manual',
         signal: AbortSignal.timeout(maxMs),
       });
       const body = await response.text();
       const elapsed = Math.round(performance.now() - started);
-      let validBody = true;
-      if (path === '/api/health') {
-        try { validBody = JSON.parse(body)?.status === 'ok'; }
-        catch { validBody = false; }
-      }
-      const ok = response.status === 200 && validBody && elapsed <= maxMs;
+      const problem = response.status === 200 ? bodyProblem(path, body, baseUrl) : 'http_status';
+      const ok = !problem && elapsed <= maxMs;
       result = { path, ok, status: response.status, elapsedMs: elapsed, attempts: attempt,
-        reason: ok ? 'ok' : response.status !== 200 ? 'http_status' : !validBody ? 'invalid_health_payload' : 'deadline_exceeded' };
+        reason: ok ? 'ok' : problem || 'deadline_exceeded' };
       retry = response.status === 429 || response.status >= 500;
     } catch (error) {
       result = { path, ok: false, attempts: attempt,

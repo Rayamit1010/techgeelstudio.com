@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 from deploy_backend import backend_files, deploy as deploy_backend
-from deploy_ci import frontend_files, deploy as deploy_frontend
+from deploy_ci import BUYER_FILES, BUYER_PATHS, frontend_files, deploy as deploy_frontend
 from scripts.deploy_common import Release
 
 
@@ -18,7 +18,8 @@ class ReleaseTests(unittest.TestCase):
     def fixture(self, directory):
         root = Path(directory)
         for name in ['scripts/release_guard.php', 'backend/app/Example.php', '.htaccess',
-                     'frontend/out/index.html', 'frontend/out/_next/static/app.js', 'frontend/out/index.txt']:
+                     'frontend/out/index.html', 'frontend/out/_next/static/app.js', 'frontend/out/index.txt',
+                     'frontend/out/sitemap.xml', *('frontend/out/' + path for path in BUYER_FILES)]:
             path = root / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text('fixture')
@@ -111,6 +112,28 @@ class ReleaseTests(unittest.TestCase):
             self.assertIn('index.txt', paths)
             self.assertEqual('.htaccess', paths[-1])
             self.assertEqual(root / '.htaccess', files[-1][0])
+
+    def test_missing_buyer_page_stops_before_upload(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root, release = self.fixture(directory)
+            (root / 'frontend/out/us/index.html').unlink()
+            with self.assertRaisesRegex(RuntimeError, 'us/index.html'):
+                deploy_frontend(release, root / 'frontend/out', root)
+            release.acquire.assert_not_called()
+            release.upload.assert_not_called()
+
+    def test_buyer_routes_upload_before_indexes_and_are_checked_before_release_marker(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root, release = self.fixture(directory)
+            paths = [relative for _, relative in frontend_files(root / 'frontend/out', root)]
+            for relative in BUYER_FILES:
+                self.assertLess(paths.index(relative), paths.index('index.html'))
+                self.assertLess(paths.index(relative), paths.index('sitemap.xml'))
+            deploy_frontend(release, root / 'frontend/out', root)
+            calls = release.mock_calls
+            marker = next(i for i, call in enumerate(calls) if call[0] == 'write_json')
+            for path in BUYER_PATHS:
+                self.assertLess(calls.index(unittest.mock.call.health(path)), marker)
 
     def test_frontend_failure_restores_only_frontend(self):
         with tempfile.TemporaryDirectory() as directory:
