@@ -44,6 +44,7 @@ class MetaMeasurementTest extends TestCase
             ->postJson('/api/leads', [
                 'name' => 'Example Lead', 'email' => 'case@example.com', 'source_type' => 'contact_form',
                 'service_interest' => 'Private free text', 'meta_consent' => true, 'meta_path' => '/contact',
+                'meta_fbc' => 'fb.1.1764936000000.click_a', 'meta_fbp' => 'arbitrary@email.example',
             ])->assertCreated();
         Http::assertSentCount(1);
         Http::assertSent(function (Request $req) use ($r) {
@@ -54,6 +55,8 @@ class MetaMeasurementTest extends TestCase
                 && $event['event_id'] === 'tgs-lead-' . $r->json('lead_id')
                 && $event['event_source_url'] === 'https://techgeekstudio.com/contact'
                 && $event['custom_data']['content_name'] === 'contact_form'
+                && $event['user_data']['fbc'] === 'fb.1.1764936000000.click_a'
+                && ! isset($event['user_data']['fbp'])
                 && $event['user_data']['em'] === [hash('sha256', 'case@example.com')];
         });
     }

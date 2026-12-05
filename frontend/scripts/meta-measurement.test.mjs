@@ -46,3 +46,15 @@ test("SDK will not be enabled on URLs with arbitrary query values", () => {
   assert.equal(allowMetaQuery("?email=private"), false);
   assert.equal(allowMetaQuery("?utm_content=personal%40example.com"), false);
 });
+
+test("matching cookies are only used for opted-in lead submissions", () => {
+  const state = new Map();
+  globalThis.window = {localStorage: { getItem: (k) => state.get(k), setItem: (k,v) => state.set(k,v) },location:{pathname:"/contact"}};
+  globalThis.document = {cookie: "_fbc=fb.1.1764936000000.click_a; _fbp=arbitrary@email.example"};
+  try {
+    assert.deepEqual(metaMeasurementPayload(true), {});
+    writeMetaConsent("yes");
+    assert.deepEqual(metaMeasurementPayload(), {meta_consent:true,meta_path:"/contact"});
+    assert.deepEqual(metaMeasurementPayload(true), {meta_consent:true,meta_path:"/contact",meta_fbc:"fb.1.1764936000000.click_a"});
+  } finally { delete globalThis.window; delete globalThis.document; }
+});

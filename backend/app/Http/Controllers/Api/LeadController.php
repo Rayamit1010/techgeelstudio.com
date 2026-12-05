@@ -154,7 +154,7 @@ class LeadController extends Controller
         }
 
         // Operator tests exercise CRM and owner mail without inflating ad reporting.
-        $meta = \App\Support\MetaMeasurement::fromRequest($request);
+        $meta = \App\Support\MetaMeasurement::fromRequest($request, includeAdIds: true);
         if (! $lead->is_test && $meta !== []) {
             try {
                 app(\App\Services\MetaCapiService::class)->track('Lead', [
@@ -371,6 +371,50 @@ HTML;
             'this_week'       => $thisWeek,
             'conversion_rate' => $conversionRate,
             'trend'           => $trend,
+        ]);
+    }
+
+    /** CRM-side evidence for this exact pilot; no ad spend or delivery is inferred. */
+    public function metaPilot(Request $request): JsonResponse
+    {
+        $window = $request->validate([
+            'from' => 'required_with:to|date_format:Y-m-d',
+            'to' => 'required_with:from|date_format:Y-m-d|after_or_equal:from',
+        ]);
+        $to = isset($window['to'])
+            ? \Illuminate\Support\Carbon::parse($window['to'], 'UTC')->startOfDay()
+            : now('UTC')->startOfDay();
+        $from = isset($window['from'])
+            ? \Illuminate\Support\Carbon::parse($window['from'], 'UTC')->startOfDay()
+            : $to->copy()->subDays(6);
+        if ($from->diffInDays($to) > 30) {
+            return response()->json(['message' => 'Choose a range of up to 31 calendar days.'], 422);
+        }
+
+        $cohort = "CASE WHEN utm_content IN ('proof', 'audit') THEN utm_content ELSE 'unassigned' END";
+        $rows = Lead::prospects()
+            ->where('source_type', 'contact_form')
+            ->where('channel', 'meta_ads')
+            ->where('utm_campaign', 'tx_pm_ab')
+            ->where('created_at', '>=', $from)
+            ->where('created_at', '<', $to->copy()->addDay())
+            ->selectRaw("$cohort AS variant, COUNT(*) AS inquiries,
+                SUM(CASE WHEN status IN ('qualified', 'meeting_booked', 'proposal_sent', 'negotiation', 'won') THEN 1 ELSE 0 END) AS qualified_or_later,
+                SUM(CASE WHEN status = 'won' THEN 1 ELSE 0 END) AS won")
+            ->groupByRaw($cohort)
+            ->get()->keyBy('variant');
+
+        return response()->json([
+            'campaign' => 'tx_pm_ab',
+            'timezone' => 'UTC',
+            'from' => $from->toDateString(),
+            'to' => $to->toDateString(),
+            'variants' => array_map(static fn ($variant) => [
+                'variant' => $variant,
+                'inquiries' => (int) ($rows[$variant]->inquiries ?? 0),
+                'qualified_or_later' => (int) ($rows[$variant]->qualified_or_later ?? 0),
+                'won' => (int) ($rows[$variant]->won ?? 0),
+            ], ['proof', 'audit', 'unassigned']),
         ]);
     }
 

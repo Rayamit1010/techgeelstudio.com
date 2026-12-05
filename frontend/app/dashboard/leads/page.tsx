@@ -2,6 +2,7 @@
 import { useEffect, useState, useCallback, useRef } from "react";
 import Link from "next/link";
 import { useAuth } from "@/contexts/AuthContext";
+import MetaPilotPanel from "@/components/dashboard/MetaPilotPanel";
 import { LeadImportModal } from "@/components/dashboard/LeadImportModal";
 
 interface Lead {
@@ -270,6 +271,8 @@ export default function LeadsPage() {
           </button>
         </div>
       </div>
+
+      <MetaPilotPanel backend={BACKEND} token={token} />
 
       {/* Stat Cards */}
       <div className="lcrm-stats">

@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 
 final class MetaMeasurement
 {
-    public static function fromRequest(Request $request): array
+    public static function fromRequest(Request $request, bool $includeAdIds = false): array
     {
         if ($request->input('meta_consent') !== true) {
             return [];
@@ -28,10 +28,19 @@ final class MetaMeasurement
             return [];
         }
 
-        return [
+        $metadata = [
             'consent' => true,
             'event_source_url' => 'https://techgeekstudio.com' . $path,
             'user_agent' => substr((string) $request->userAgent(), 0, 500),
         ];
+        if ($includeAdIds) {
+            foreach (['fbc', 'fbp'] as $key) {
+                $value = $request->input('meta_' . $key);
+                if (is_string($value) && preg_match('/^fb\.[0-9]{1,3}\.[0-9]{13}\.[a-zA-Z0-9_-]{1,240}$/D', $value)) {
+                    $metadata[$key] = $value;
+                }
+            }
+        }
+        return $metadata;
     }
 }

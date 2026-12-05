@@ -37,6 +37,7 @@ interface LeadDetail {
   utm_source?: string | null;
   utm_medium?: string | null;
   utm_campaign?: string | null;
+  utm_content?: string | null;
   landing_page?: string | null;
   first_landing_page?: string | null;
   referrer?: string | null;
@@ -430,6 +431,7 @@ export default function LeadDetailClient() {
                 { label: "Goal", value: lead.goal ?? "—" },
                 { label: "Channel", value: (lead.channel ?? "unknown").replace(/_/g, " ") },
                 { label: "Campaign", value: [lead.utm_source, lead.utm_medium, lead.utm_campaign].filter(Boolean).join(" / ") || "—" },
+                { label: "Ad variant", value: lead.utm_content || "—" },
                 { label: "First Landing Page", value: lead.first_landing_page ?? "—" },
                 { label: "Converting Page", value: lead.landing_page ?? "—" },
                 { label: "Referrer", value: lead.referrer ?? "—" },

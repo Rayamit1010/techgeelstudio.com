@@ -36,12 +36,29 @@ export function writeMetaConsent(choice: Exclude<MetaConsent, null>): void {
   try { window.localStorage.setItem(KEY, choice); } catch { /* blocked storage fails closed */ }
 }
 
-export function metaMeasurementPayload(): { meta_consent?: true; meta_path?: string } {
+type MetaPayload = { meta_consent?: true; meta_path?: string; meta_fbc?: string; meta_fbp?: string };
+
+function readMetaCookie(key: "_fbc" | "_fbp"): string | undefined {
+  try {
+    const raw = document.cookie.split(";").map((entry) => entry.trim()).find((entry) => entry.startsWith(key + "="));
+    const value = raw?.slice(key.length + 1);
+    return value && /^fb\.[0-9]{1,3}\.[0-9]{13}\.[a-zA-Z0-9_-]{1,240}$/.test(value) ? value : undefined;
+  } catch { return undefined; }
+}
+
+export function metaMeasurementPayload(includeAdIds = false): MetaPayload {
   if (readMetaConsent() !== "yes") return {};
   const path = window.location.pathname;
   // Payment conversion comes from the confirmed backend payment, not a page view.
   const safe = /^\/checkout\/?$/.test(path) ? "/checkout" : metaPublicPath(path);
-  return safe ? { meta_consent: true, meta_path: safe } : {};
+  if (!safe) return {};
+  const result: MetaPayload = { meta_consent: true, meta_path: safe };
+  // Only existing identifiers set by the allowed Pixel; never fabricate click matches.
+  if (!includeAdIds) return result;
+  const fbc = readMetaCookie("_fbc"), fbp = readMetaCookie("_fbp");
+  if (fbc) result.meta_fbc = fbc;
+  if (fbp) result.meta_fbp = fbp;
+  return result;
 }
 
 export function createMetaPageViewTracker() {
