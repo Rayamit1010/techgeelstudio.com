@@ -75,6 +75,7 @@ class PaymentController extends Controller
             'customer_name'  => strip_tags($data['name']),
             'customer_email' => $data['email'],
             'customer_phone' => $data['phone'] ?? null,
+            'meta'           => ['meta_measurement' => \App\Support\MetaMeasurement::fromRequest($request)],
         ]);
 
         return $provider === 'razorpay'
@@ -294,11 +295,12 @@ class PaymentController extends Controller
             app(\App\Services\MetaCapiService::class)->track('Purchase', [
                 'email'       => $payment->customer_email,
                 'phone'       => $payment->customer_phone,
+                'event_id'    => 'tgs-purchase-' . $payment->id,
                 'custom_data' => [
                     'value'    => round($payment->amount / 100, 2),
                     'currency' => $payment->currency,
                 ],
-            ]);
+            ] + ($payment->meta['meta_measurement'] ?? []));
         } catch (\Throwable $e) {
             Log::warning('Meta CAPI purchase failed', ['payment_id' => $payment->id, 'error' => $e->getMessage()]);
         }

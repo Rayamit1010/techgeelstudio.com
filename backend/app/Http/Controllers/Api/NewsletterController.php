@@ -75,14 +75,17 @@ class NewsletterController extends Controller
             Log::error('[Newsletter] Welcome email failed', ['email' => $email, 'error' => $e->getMessage()]);
         }
 
-        // Server-side Meta "Subscribe" conversion (no-ops unless CAPI is configured).
+        // Server-side Meta Subscribe; newsletter opt-in alone is not ad consent.
+        $meta = \App\Support\MetaMeasurement::fromRequest($request);
         try {
-            app(\App\Services\MetaCapiService::class)->track('Subscribe', [
-                'email'            => $email,
-                'ip'               => $request->ip(),
-                'user_agent'       => $request->userAgent(),
-                'event_source_url' => $lead->source_page ?: null,
-            ]);
+            if ($meta !== []) {
+                app(\App\Services\MetaCapiService::class)->track('Subscribe', [
+                    'email'      => $email,
+                    'ip'         => $request->ip(),
+                    'user_agent' => $request->userAgent(),
+                    'event_id'   => 'tgs-subscribe-' . $lead->id,
+                ] + $meta);
+            }
         } catch (\Throwable $e) {
             Log::warning('[Newsletter] Meta CAPI subscribe failed', ['error' => $e->getMessage()]);
         }

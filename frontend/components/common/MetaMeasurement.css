@@ -1,0 +1,23 @@
+/* Meta opt-in is separate from site forms and first-party analytics. */
+.tgs-meta-choice, .tgs-meta-preferences {
+  position: fixed;
+  z-index: 80;
+  inset-inline-start: max(12px, env(safe-area-inset-left));
+  inset-block-end: calc(14px + env(safe-area-inset-bottom));
+  background: #fff;
+  color: #101828;
+  border: 1px solid #a5b2c1;
+  border-radius: 12px;
+  box-shadow: 0 6px 24px #10182824;
+}
+.tgs-meta-choice { width: min(355px, calc(100vw - 24px)); padding: 14px; font-size: .875rem; line-height: 1.35; }
+.tgs-meta-choice p { margin: 5px 0; color: #475467; }
+.tgs-meta-choice a { color: #1747bc; text-decoration: underline; }
+.tgs-meta-choice-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.tgs-meta-choice button, .tgs-meta-preferences { font: inherit; cursor: pointer; color: #1747bc; padding: 7px 10px; }
+.tgs-meta-choice button { min-height: 40px; border: 1px solid #1747bc; border-radius: 8px; background: #fff; }
+.tgs-meta-choice button:last-child { background: #1747bc; color: #fff; }
+.tgs-meta-preferences { font-size: .75rem; }
+@media (max-width: 700px) {
+  .tgs-meta-choice, .tgs-meta-preferences { inset-block-end: calc(72px + env(safe-area-inset-bottom)); }
+}

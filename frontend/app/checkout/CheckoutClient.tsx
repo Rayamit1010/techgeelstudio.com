@@ -1,5 +1,6 @@
 "use client";
 
+import { metaMeasurementPayload } from "@/lib/meta-measurement";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { trackLeadFormSubmit } from "@/lib/analytics";
@@ -76,6 +77,7 @@ export default function CheckoutClient() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          ...metaMeasurementPayload(),
           package: isPackage ? pkg : undefined,
           amount: isPackage ? undefined : Number(amount),
           currency: isPackage ? undefined : currency,
