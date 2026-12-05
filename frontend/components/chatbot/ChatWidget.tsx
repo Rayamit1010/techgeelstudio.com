@@ -1,6 +1,8 @@
 "use client";
 import { useReducer, useId, useEffect, useRef, useCallback, useState } from "react";
 import Image from "next/image";
+import ProjectPlanner from "./ProjectPlanner";
+import { monicaProjectSummary, type ProjectPlan } from "@/lib/monica-project-plan";
 import { wardrobeForSession, type ActiveWardrobe, type MonicaOutfit } from "@/lib/chat-wardrobe";
 import { OPEN_SITE_CHAT, WHATSAPP_URL as WA_LINK } from "@/lib/site-support";
 import { getAttribution } from "@/lib/attribution";
@@ -180,6 +182,11 @@ export default function ChatWidget() {
   const [footerVisible, setFooterVisible] = useState(false);
   const footerChatTrigger = useRef<HTMLElement | null>(null);
   const [suggestContact, setSuggestContact] = useState(false);
+  const [plannerOpen, setPlannerOpen] = useState(false);
+  const [projectBrief, setProjectBrief] = useState<ProjectPlan | null>(null);
+  const [plannerDraft, setPlannerDraft] = useState<ProjectPlan | null>(null);
+  const plannerButton = useRef<HTMLButtonElement>(null);
+  const plannerSlot = useRef<HTMLDivElement>(null);
   const [input, setInput] = useState("");
 
   // One-shot inline capture form (replaces the 3-turn conversational capture).
@@ -276,8 +283,8 @@ export default function ChatWidget() {
   }, [isOpen]);
   useEffect(() => {
     const area = bottomRef.current?.parentElement;
-    if (area && isOpen) area.scrollTop = area.scrollHeight;
-  }, [messages, isLoading, isOpen]);
+    if (area && isOpen && !plannerOpen) area.scrollTop = area.scrollHeight;
+  }, [messages, isLoading, isOpen, plannerOpen]);
 
   useEffect(() => () => abortCtrl.current?.abort(), []);
 
@@ -286,7 +293,18 @@ export default function ChatWidget() {
     dispatch({ type: "SOUND", v: !soundOn });
   }
 
+  function showPlanner() {
+    setPlannerOpen(true);
+    requestAnimationFrame(() => plannerSlot.current?.scrollIntoView?.({ block: "start" }));
+  }
+
+  function closePlanner() {
+    setPlannerOpen(false);
+    requestAnimationFrame(() => plannerButton.current?.focus({ preventScroll: true }));
+  }
+
   function openContact() {
+    setPlannerOpen(false);
     setFormShown(true);
     setFormErr("");
     requestAnimationFrame(() => {
@@ -389,8 +407,9 @@ export default function ChatWidget() {
             `Timeline: ${timeline}.`,
             `Page: ${pathname || "/"}.`,
             `Visitor said: ${conversationSummary(userWords) || "(used the form straight away)"}`,
+            projectBrief ? "Visitor-approved project brief:\n" + monicaProjectSummary(projectBrief) : "",
             `Session: ${sessionId}`,
-          ].join("\n"),
+          ].filter(Boolean).join("\n"),
         }),
       });
       // Check the response. Reporting success on a 422 is how the exit-intent
@@ -410,7 +429,7 @@ export default function ChatWidget() {
       formSubmitLock.current = false;
       setFormBusy(false);
     }
-  }, [sessionId, messages, pathname, formDone]);
+  }, [sessionId, messages, pathname, formDone, projectBrief]);
 
   function handleSend(text?: string) {
     const msg = (text ?? input).trim();
@@ -445,9 +464,12 @@ export default function ChatWidget() {
   // ── Clear chat ───────────────────────────────────────────────────────────────
   const clearChat = useCallback(() => {
     if (isLoading || formBusy) return;
-    if ((messages.length > 1 || formShown || input.trim()) &&
+    if ((messages.length > 1 || formShown || plannerOpen || plannerDraft || input.trim()) &&
       !confirm("Start a new chat? This clears the conversation shown on this device.")) return;
     setSuggestContact(false);
+    setPlannerOpen(false);
+    setProjectBrief(null);
+    setPlannerDraft(null);
     setFormShown(false);
     setFormErr("");
     setInput("");
@@ -455,12 +477,12 @@ export default function ChatWidget() {
     safeLS.remove(STORAGE_KEY);
     safeLS.set("tgs_session", ns);
     dispatch({ type: "RESET", sessionId: ns });
-  }, [isLoading, formBusy, messages.length, formShown, input]);
+  }, [isLoading, formBusy, messages.length, formShown, plannerOpen, plannerDraft, input]);
 
   // ── Last quick replies ───────────────────────────────────────────────────────
   const last = messages[messages.length - 1];
   const lastQRs = !isLoading && last?.role === "bot" ? last.quickReplies ?? [] : [];
-  const welcomeOnly = messages.length === 1 && !isLoading && !formShown;
+  const welcomeOnly = messages.length === 1 && !isLoading && !formShown && !plannerOpen;
   const isProperty = /property-(management|maintenance)/.test(pathname ?? "");
   const isMaintenance = (pathname ?? "").includes("property-maintenance");
   const usdTopic = isProperty ? (isMaintenance ? "us-property-maintenance" : "us-property-management") : "us-business";
@@ -564,7 +586,7 @@ export default function ChatWidget() {
           {/* Messages */}
           <div className="chat-msgs">
             {welcomeOnly && <div className="monica-intro"><span>THE STUDIO DESK</span><strong>What are we working on?</strong></div>}
-            <div className="chat-transcript" role="log" aria-label="Conversation" aria-live="polite">
+            <div className="chat-transcript" hidden={plannerOpen} role="log" aria-label="Conversation" aria-live="polite">
             {messages.map(msg => (
               <div
                 key={msg.id}
@@ -595,14 +617,18 @@ export default function ChatWidget() {
             ))}
             </div>
 
-            {isLoading && <div className="monica-wait" role="status"><span className="tdots" aria-hidden="true"><span/><span/><span/></span> Monica is working on a reply…</div>}
+            {isLoading && !plannerOpen && <div className="monica-wait" role="status"><span className="tdots" aria-hidden="true"><span/><span/><span/></span> Monica is working on a reply…</div>}
             {welcomeOnly && <div className="monica-starters" aria-label="Suggested questions">
               {starters.map(({ label, prompt }) => <button key={label} className="qr" onClick={() => handleSend(prompt)}>{label}<span aria-hidden="true">↗</span></button>)}
             </div>}
-            {!welcomeOnly && lastQRs.length > 0 && <div className="qrs" aria-label="Suggested follow-ups">
+            {!plannerOpen && !welcomeOnly && lastQRs.length > 0 && <div className="qrs" aria-label="Suggested follow-ups">
               {lastQRs.map(qr => <button key={qr} className="qr" onClick={() => handleSend(qr)}>{qr}</button>)}
             </div>}
-            {suggestContact && !formShown && !formDone && <p className="monica-handoff">Want a tailored recommendation? Choose <strong>Ask our team</strong>.</p>}
+            {suggestContact && !plannerOpen && !formShown && !formDone && <p className="monica-handoff">Want a tailored recommendation? Choose <strong>Ask our team</strong>.</p>}
+            {plannerOpen && <div ref={plannerSlot}>
+              <ProjectPlanner pathname={pathname || "/"} previous={plannerDraft} canAttach={!formDone} onReview={setPlannerDraft}
+                onClose={closePlanner} onAttach={brief => { setProjectBrief(brief); openContact(); }} />
+            </div>}
             {formShown && !formDone && (
                     <form ref={formRef} className="lead-inline tgs-form" aria-label="Enquiry for TechGeekStudio" onSubmit={submitInlineLead}>
                       <div className="monica-form-title"><strong>Ask our team</strong><button type="button" aria-label="Hide enquiry form" disabled={formBusy} onClick={() => {
@@ -611,9 +637,13 @@ export default function ChatWidget() {
                       }}>Close</button></div>
                       <p>We’ll send your details and a short summary of this chat to TechGeekStudio.</p>
                       <a className="monica-resource" href={`/contact/?topic=${usdTopic}&request=usd-quote`}>Request a quote in USD <span aria-hidden="true">↗</span></a>
+                      {projectBrief && <div className="monica-brief-attached">
+                        <span><strong>Brief attached:</strong> {projectBrief.title}</span>
+                        <button className="monica-plan-secondary" type="button" onClick={() => setProjectBrief(null)}>Remove brief</button>
+                      </div>}
                       <label className="lead-inline-label" htmlFor={`lead-service-${panelId}`}>What do you need?</label>
                       <select id={`lead-service-${panelId}`} name="service" required
-                        defaultValue={guessLeadService(pathname, messages.filter(m => m.role === "user").map(m => m.content))}>
+                        defaultValue={projectBrief?.service || guessLeadService(pathname, messages.filter(m => m.role === "user").map(m => m.content))}>
                         <option value="" disabled>Choose a service</option>
                         {LEAD_SERVICES.map(s => <option key={s} value={s}>{s}</option>)}
                       </select>
@@ -623,7 +653,7 @@ export default function ChatWidget() {
                         {LEAD_BUDGETS.map(b => <option key={b.value} value={b.value}>{b.label}</option>)}
                       </select>
                       <label className="lead-inline-label" htmlFor={`lead-timeline-${panelId}`}>When do you want to start?</label>
-                      <select id={`lead-timeline-${panelId}`} name="timeline" required defaultValue="">
+                      <select id={`lead-timeline-${panelId}`} name="timeline" required defaultValue={projectBrief?.timeline || ""}>
                         <option value="" disabled>Choose a timeline</option>
                         {LEAD_TIMELINES.map(x => <option key={x} value={x}>{x}</option>)}
                       </select>
@@ -646,7 +676,7 @@ export default function ChatWidget() {
 
           {/* Input + Footer */}
           <div className="chat-footer-wrap">
-            <div className="chat-input-pill">
+            <div className="chat-input-pill" hidden={plannerOpen}>
               <input
                 ref={inputRef}
                 className="chat-input"
@@ -679,6 +709,8 @@ export default function ChatWidget() {
             <div className="chat-foot">
               {formDone ? <span className="monica-sent">Enquiry sent</span>
                 : <button className="monica-team" type="button" onClick={openContact}>Ask our team</button>}
+              {(!formShown || formDone) && <button ref={plannerButton} className="monica-team" type="button"
+                aria-expanded={plannerOpen} onClick={plannerOpen ? closePlanner : showPlanner}>Plan a project</button>}
               <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="chat-foot-wa">
                 <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
                 WhatsApp Us
@@ -813,6 +845,29 @@ export default function ChatWidget() {
         .monica-chat .lead-inline input::placeholder{color:#566379;}
         .monica-chat .lead-inline button[type=submit]{min-height:44px;background:#1747BC;}
         .monica-chat .lead-inline button[type=submit]:hover:not(:disabled){background:#103896;}
+        .monica-chat :is(.chat-transcript,.chat-input-pill)[hidden]{display:none;}
+        .monica-plan{background:#fff;border:1px solid #D2DCEC;border-radius:12px;padding:12px;display:grid;gap:10px;scroll-margin:10px;overflow-wrap:anywhere;}
+        .monica-plan-top{display:flex;align-items:center;justify-content:space-between;gap:7px;}
+        .monica-plan-top span{font-size:10px;letter-spacing:.11em;color:#1747BC;font-weight:750;}
+        .monica-plan h3{font-size:17px;line-height:1.25;margin:0;letter-spacing:-.02em;}
+        .monica-plan h3:focus{outline:none;}
+        .monica-plan p{font-size:13px;line-height:1.45;color:#344054;margin:0;}
+        .monica-plan label{font-size:12px;color:#344054;font-weight:700;}
+        .monica-plan .monica-plan-note,[role=status].monica-plan-status{font-size:12px;color:#475467;}
+        .monica-plan-choices{display:grid;gap:6px;}
+        .monica-plan-choices button{display:flex;align-items:center;gap:9px;text-align:left;color:#1747BC;background:#F3F6FD;border:1px solid #C2D1EC;border-radius:8px;min-height:44px;padding:8px;font-size:13px;font-weight:680;cursor:pointer;}
+        .monica-plan-choices button span{display:grid;place-items:center;width:23px;height:23px;background:#E1EAFE;color:#1747BC;border-radius:5px;flex-shrink:0;font-size:10px;}
+        .monica-plan-choices button:hover,.monica-plan-secondary:hover,.monica-plan-close:hover{background:#E9EFFD;}
+        .monica-plan-close,.monica-plan-secondary{background:transparent;border:0;color:#1747BC;min-height:44px;padding:6px;border-radius:7px;cursor:pointer;font-size:12px;font-weight:700;}
+        .monica-plan-links{display:grid;gap:3px;}
+        .monica-plan-links a{display:flex;align-items:center;min-height:42px;border-bottom:1px solid #E0E7F1;color:#1747BC;font-size:13px;font-weight:650;text-underline-offset:3px;}
+        .monica-plan textarea{width:100%;min-width:0;border:1px solid #77869B;border-radius:7px;font:inherit;color:#172338;background:#F6F8FC;padding:8px;resize:vertical;}
+        .monica-plan-actions{display:flex;flex-wrap:wrap;align-items:center;gap:5px;}
+        .monica-plan-submit{background:#1747BC;border:0;color:#fff;min-height:44px;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:680;}
+        .monica-plan-submit:hover{background:#103896;}
+        .monica-brief-attached{background:#EDF3FF;border-radius:8px;padding:6px 8px;color:#344054;display:flex;align-items:center;gap:7px;justify-content:space-between;font-size:12px;}
+        .monica-chat .monica-brief-attached button{padding:3px 4px;min-height:44px;min-width:72px;background:transparent;color:#1747BC;}
+        .monica-chat .monica-brief-attached button:hover{background:#E0EAFF;}
         @media(max-width:960px){
           .chat-toggle{right:14px;bottom:calc(80px + env(safe-area-inset-bottom,0px));width:52px;height:52px;}
           .wa-float{bottom:calc(144px + env(safe-area-inset-bottom,0px));right:14px;max-width:44px;}
