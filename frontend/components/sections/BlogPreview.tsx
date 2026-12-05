@@ -2,7 +2,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { contentText } from "@/lib/content-text";
-import Image from "next/image";
+import BlogCover from "@/components/BlogCover";
 import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
 
 interface BlogPost {
@@ -139,17 +139,7 @@ export default function BlogPreview({ initialPosts = [] }: BlogPreviewProps) {
                   <div key={post.id}>
                     <Link href={`/blog/${post.slug}`} className="blog-card">
                       <div className="blog-card__img" style={{ background: `linear-gradient(135deg, ${catColor}20, var(--color-bg-card))` }}>
-                        {post.featured_image
-                          ? <Image src={post.featured_image} alt={post.title} width={400} height={225} sizes="(max-width: 768px) 100vw, 33vw" style={{ objectFit: "cover", width: "100%", height: "100%" }} unoptimized />
-                          : (
-                            <div className="blog-card__img-placeholder" style={{ color: catColor }}>
-                              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
-                                <polyline points="14 2 14 8 20 8"/>
-                              </svg>
-                            </div>
-                          )
-                        }
+                        <BlogCover post={post} alt="" width={400} height={225} sizes="(max-width: 768px) 100vw, 33vw" style={{ objectFit: "cover", width: "100%", height: "100%" }} />
                       </div>
                       <div className="blog-card__body">
                         <div className="blog-card__meta">

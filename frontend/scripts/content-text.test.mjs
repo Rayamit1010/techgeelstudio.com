@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { contentText, summaryPoints, hasArticleFaq, tocLabel } from '../lib/content-text.ts';
 import { correctedArticleAnchorLinks } from '../lib/editorial-corrections.ts';
 import { chatTextParts } from '../lib/chat-text.ts';
+import './blog-cover.test.mjs';
 
 test('legacy API strings become readable card text without injecting HTML', () => {
   assert.equal(contentText('## **Revenue** of \\u20b980L from [campaigns](https://example.com)'), 'Revenue of ₹80L from campaigns');
