@@ -22,12 +22,13 @@ type RequestOptions = {
   method?: "GET" | "POST" | "PUT" | "DELETE" | "PATCH";
   body?: Record<string, unknown> | FormData;
   token?: string;
+  signal?: AbortSignal;
   tags?: string[];
   revalidate?: number;
 };
 
 async function request<T>(endpoint: string, options: RequestOptions = {}): Promise<T> {
-  const { method = "GET", body, token, tags, revalidate } = options;
+  const { method = "GET", body, token, signal, tags, revalidate } = options;
 
   const headers: HeadersInit = {};
   if (token) headers["Authorization"] = `Bearer ${token}`;
@@ -47,6 +48,7 @@ async function request<T>(endpoint: string, options: RequestOptions = {}): Promi
     method,
     headers,
     body: bodyPayload,
+    signal,
   };
 
   // Next.js ISR cache tags
@@ -160,8 +162,8 @@ export const leads = {
 // =============================================
 
 export const chatbot = {
-  message: (data: ChatMessage) =>
-    request<ChatResponse>("/chatbot/message", { method: "POST", body: data as unknown as Record<string, unknown> }),
+  message: (data: ChatMessage, signal?: AbortSignal) =>
+    request<ChatResponse>("/chatbot/message", { method: "POST", body: data as unknown as Record<string, unknown>, signal }),
 };
 
 // =============================================
