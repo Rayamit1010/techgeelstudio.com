@@ -1,3 +1,4 @@
+import { blogCanonicalUrl } from "@/lib/blog-canonical";
 import { blogShareImage } from "@/lib/blog-cover";
 import { correctedArticleContent } from "@/lib/editorial-corrections";
 import type { Metadata } from "next";
@@ -246,11 +247,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     // This was previously hardcoded to the post's own slug, which silently made
     // the canonical_url column dead weight.
     alternates: {
-      canonical: post.canonical_url
-        ? (post.canonical_url.startsWith("http")
-            ? post.canonical_url
-            : `https://techgeekstudio.com${post.canonical_url.startsWith("/") ? "" : "/"}${post.canonical_url}`)
-        : `https://techgeekstudio.com/blog/${slug}/`,
+      canonical: blogCanonicalUrl(slug, post.canonical_url),
     },
   };
 }
