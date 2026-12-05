@@ -89,7 +89,7 @@ PROMPT;
         $leadCaptured = false;
 
         // Get AI-powered reply (falls back to rule-based if AI unavailable)
-        [$reply, $quickReplies] = $this->getAiReply($message, $pageUrl, $history, $context);
+        [$reply, $quickReplies] = $this->getAiReply($message, $pageUrl, $history);
 
         // Save lead if email was captured
         if (!empty($leadData['email'])) {
@@ -135,7 +135,7 @@ PROMPT;
     }
 
     // ─── AI Response ──────────────────────────────────────────────────────────
-    private function getAiReply(string $message, string $pageUrl, array $history, string $context): array
+    private function getAiReply(string $message, string $pageUrl, array $history): array
     {
         $systemPrompt = self::systemPrompt();
 
@@ -144,14 +144,14 @@ PROMPT;
         }
 
         // Format history for AI (last 12 turns)
-        $aiHistory = $this->formatHistory($history);
+        $aiHistory = ChatbotFollowUpService::formatHistory($history);
+        $quickReplies = ChatbotFollowUpService::suggest($message, $aiHistory);
 
         try {
             $rawReply = $this->ai->chat($message, $systemPrompt, $aiHistory, 350);
             $reply    = trim($rawReply);
 
             if ($reply && strlen($reply) > 5) {
-                $quickReplies = $this->suggestQuickReplies($message, $context);
                 return [$reply, $quickReplies];
             }
         } catch (\Throwable $e) {
@@ -165,52 +165,8 @@ PROMPT;
         $fallback = $this->knowledgeBase->respond($message, $pageUrl, $history);
         return [
             $fallback['reply']         ?? "I'd love to help! Tell me about your business and what you're looking to improve.",
-            $fallback['quick_replies'] ?? ['Get a Free Quote', 'View Services', 'Book Free Call'],
+            $quickReplies,
         ];
-    }
-
-    private function formatHistory(array $history): array
-    {
-        return collect($history)
-            ->filter(fn($h) => !empty($h['role']) && !empty($h['content']))
-            ->map(fn($h) => [
-                'role'    => $h['role'] === 'bot' ? 'assistant' : 'user',
-                'content' => (string) $h['content'],
-            ])
-            ->slice(-12)   // last 12 turns keeps context tight
-            ->values()
-            ->toArray();
-    }
-
-    private function suggestQuickReplies(string $message, string $context): array
-    {
-        $t = strtolower($message . ' ' . $context);
-
-        if (preg_match('/\b(seo|rank|organic|keyword|backlink)\b/', $t))
-            return ['Free SEO Audit', 'How long does SEO take?', 'SEO Pricing', 'Book a Call'];
-
-        if (preg_match('/\b(google ads|ppc|meta ads|facebook ads|roas)\b/', $t))
-            return ['Audit My Ads', 'PPC Pricing', 'Improve My ROAS', 'Book Strategy Call'];
-
-        if (preg_match('/\b(social media|instagram|linkedin|content)\b/', $t))
-            return ['Social Media Pricing', 'Content Strategy', 'Grow My Following', 'Book a Call'];
-
-        if (preg_match('/\b(web|website|landing page|shopify|ecommerce)\b/', $t))
-            return ['Landing Page Quote', 'Corporate Website', 'E-commerce Setup', 'Book Discovery Call'];
-
-        if (preg_match('/\b(ai|automat|chatbot|bot|crm|software|app)\b/', $t))
-            return ['AI Agent Demo', 'Workflow Automation', 'Custom CRM', 'Book Discovery Call'];
-
-        if (preg_match('/\b(price|cost|budget|quote|package)\b/', $t))
-            return ['Get Custom Quote', 'SEO Pricing', 'Web Design Cost', 'Book Free Call'];
-
-        if (preg_match('/\b(contact|call|book|whatsapp|meet|demo)\b/', $t))
-            return ['WhatsApp Now', 'Request Callback', 'Email Team', 'Book Free Demo'];
-
-        if (preg_match('/\b(audit|review|analyse|analyze|check)\b/', $t))
-            return ['Free SEO Audit', 'Free Ads Audit', 'Website Review', 'Get Report in 24h'];
-
-        return ['Get a Free Audit', 'View Our Services', 'See Case Studies', 'Book Free Strategy Call'];
     }
 
     // ─── Lead Capture ─────────────────────────────────────────────────────────
