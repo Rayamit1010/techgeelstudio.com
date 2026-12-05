@@ -118,7 +118,7 @@ class ContentCalendarTest extends TestCase
         $this->assertSame('SEO Agency vs Freelancer: Which Is Right for Your Business?', $result['title']);
     }
 
-    public function test_an_imported_article_is_published_through_the_pipeline(): void
+    public function test_an_imported_article_is_held_for_editorial_review(): void
     {
         Http::fake();
         $user = $this->autopilotUser();
@@ -136,7 +136,8 @@ class ContentCalendarTest extends TestCase
         $this->artisan('blog:import-article', ['file' => $file])->assertSuccessful();
 
         $blog = Blog::firstOrFail();
-        $this->assertSame('published', $blog->status);
+        $this->assertSame('ai_review', $blog->status);
+        $this->assertNull($blog->published_at);
         $this->assertSame($user->id, $blog->author_id);
         $this->assertSame('digital marketing agency cost india', $blog->target_keyword);
         $this->assertStringContainsString('Is there a setup fee?', $blog->content);

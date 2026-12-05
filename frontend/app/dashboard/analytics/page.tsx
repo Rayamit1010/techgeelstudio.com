@@ -544,9 +544,9 @@ export default function AnalyticsPage() {
     } catch { /* silent */ }
   }, [token, B, headers, loadGa4AndPs]);
 
-  useEffect(() => { void loadCore(); return () => { const old = coreRequest.current; coreRequest.current = null; old?.abort(); }; }, [loadCore]);
-  useEffect(() => { void loadGsc(); return () => { const old = gscRequest.current; gscRequest.current = null; old?.abort(); }; }, [loadGsc]);
-  useEffect(() => { void loadGa4AndPs(); return () => { const old = googleRequest.current; googleRequest.current = null; old?.abort(); }; }, [loadGa4AndPs]);
+  useEffect(() => { const start = window.setTimeout(() => { void loadCore(); }, 0); return () => { window.clearTimeout(start); const old = coreRequest.current; coreRequest.current = null; old?.abort(); }; }, [loadCore]);
+  useEffect(() => { const start = window.setTimeout(() => { void loadGsc(); }, 0); return () => { window.clearTimeout(start); const old = gscRequest.current; gscRequest.current = null; old?.abort(); }; }, [loadGsc]);
+  useEffect(() => { const start = window.setTimeout(() => { void loadGa4AndPs(); }, 0); return () => { window.clearTimeout(start); const old = googleRequest.current; googleRequest.current = null; old?.abort(); }; }, [loadGa4AndPs]);
 
   // ── Derived values ─────────────────────────────────────────────────────────
   const trend = overview?.leads.trend ?? [];

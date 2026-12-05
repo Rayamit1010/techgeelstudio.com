@@ -156,8 +156,8 @@ export default function ChatbotInboxPage() {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 10000);
     let active = true;
-    void fetchConvs(page, controller.signal, () => active).finally(() => clearTimeout(timer));
-    return () => { active = false; clearTimeout(timer); controller.abort(); };
+    const start = window.setTimeout(() => { void fetchConvs(page, controller.signal, () => active).finally(() => clearTimeout(timer)); }, 0);
+    return () => { active = false; window.clearTimeout(start); clearTimeout(timer); controller.abort(); };
   }, [fetchConvs, page, reload]);
 
   useEffect(() => {

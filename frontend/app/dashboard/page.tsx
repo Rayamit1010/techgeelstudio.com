@@ -310,7 +310,7 @@ export default function DashboardPage() {
         });
       })
       .catch(() => { /* agents are non-critical */ });
-  }, [token]); // eslint-disable-line
+  }, [token]);
 
   const weeklyData = week?.map(day => day.total) ?? [];
   const weekMax = Math.max(...weeklyData, 1);

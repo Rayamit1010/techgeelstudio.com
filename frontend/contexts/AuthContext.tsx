@@ -95,8 +95,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [loadUser]);
 
   useEffect(() => {
-    retrySession();
+    const start = window.setTimeout(retrySession, 0);
     return () => {
+      window.clearTimeout(start);
       const pending = inFlight.current;
       inFlight.current = null;
       pending?.abort();

@@ -118,8 +118,8 @@ export default function LeadsPage() {
   }, [fetchLeads]);
   useEffect(() => {
     const controller = new AbortController();
-    void fetchSummary(controller.signal);
-    return () => controller.abort();
+    const start = window.setTimeout(() => { void fetchSummary(controller.signal); }, 0);
+    return () => { window.clearTimeout(start); controller.abort(); };
   }, [fetchSummary]);
 
   const handleStatusChange = async (lead: Lead, newStatus: string) => {

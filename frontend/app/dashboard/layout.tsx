@@ -155,8 +155,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   }, [loading, isAuthenticated, sessionUnavailable]);
 
   useEffect(() => {
-    const saved = localStorage.getItem("dash-sidebar-collapsed");
-    if (saved === "true") setCollapsed(true);
+    const start = window.setTimeout(() => {
+      if (localStorage.getItem("dash-sidebar-collapsed") === "true") setCollapsed(true);
+    }, 0);
+    return () => window.clearTimeout(start);
   }, []);
 
   useEffect(() => {
