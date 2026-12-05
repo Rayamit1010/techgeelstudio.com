@@ -1,3 +1,4 @@
+import { isCanonicalBlogArticle } from "@/lib/blog-canonical";
 import { opulentEchoesCasePath } from "@/lib/proof-data";
 import { elPasoCasePath } from "@/lib/el-paso-case";
 export const dynamic = "force-static";
@@ -208,17 +209,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       // there. Listing it anyway told Google "index this" while the page said
       // "index that one instead": 48 of 142 posts sent that contradiction,
       // which Search Console reports as "Alternate page with proper canonical".
-      const isOwnCanonical = (p: SitemapPost) => {
-        if (!p.canonical_url) return true;
-        const own = `/blog/${p.slug}`;
-        const target = p.canonical_url.replace(/^https?:\/\/(www\.)?techgeekstudio\.com/, "");
-        return target.replace(/\/+$/, "") === own;
-      };
-
       blogPages = posts
         // Exclude category pages, placeholders, and slugs without the 4-char suffix
         .filter((p: { slug?: string }) => !!p.slug && !p.slug.startsWith('category/') && !p.slug.startsWith('_'))
-        .filter(isOwnCanonical)
+        .filter((post) => Boolean(post.slug && isCanonicalBlogArticle(post.slug, post.canonical_url)))
         .map((post: SitemapPost) => ({
           url: `${SITE_URL}/blog/${post.slug}`,
           lastModified: post.updated_at

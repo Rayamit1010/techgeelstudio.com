@@ -1,4 +1,5 @@
 "use client";
+import { blogCanonicalUrl } from "@/lib/blog-canonical";
 import { blogShareImage } from "@/lib/blog-cover";
 import { correctedArticleAnchorLinks, correctedArticleContent } from "@/lib/editorial-corrections";
 import { contentText, summaryPoints, hasArticleFaq, tocLabel } from "@/lib/content-text";
@@ -581,7 +582,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
       canonical.rel = "canonical";
       document.head.appendChild(canonical);
     }
-    canonical.href = `https://techgeekstudio.com/blog/${realSlug}/`;
+    canonical.href = blogCanonicalUrl(realSlug, post.canonical_url);
     // Allow indexing now that we have real content
     const robots = document.querySelector('meta[name="robots"]') as HTMLMetaElement | null;
     if (robots) robots.content = "index, follow";

@@ -1,3 +1,4 @@
+import './blog-canonical.test.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { contentText, summaryPoints, hasArticleFaq, tocLabel } from '../lib/content-text.ts';
