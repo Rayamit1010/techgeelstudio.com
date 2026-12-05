@@ -230,6 +230,39 @@ class ImageGenerationService
         return trim($topic) . ' business professional';
     }
 
+    public function hasPublicCover(string $url): bool
+    {
+        $parts = parse_url($url);
+        if (! $parts || ($parts['scheme'] ?? null) !== 'https'
+            || ! in_array(strtolower($parts['host'] ?? ''), ['techgeekstudio.com', 'api.techgeekstudio.com'], true)
+            || isset($parts['user']) || isset($parts['pass']) || isset($parts['port'])
+            || ! preg_match('~^/storage/blog-images/[a-zA-Z0-9_.-]+\.(?:jpe?g|png|webp)$~iD', $parts['path'] ?? '')) {
+            return false;
+        }
+        try {
+            $r = Http::withOptions(['allow_redirects' => false, 'stream' => true])
+                ->connectTimeout(3)->timeout(6)->withHeaders(['Range' => 'bytes=0-11'])->get($url);
+            $stream = $r->toPsrResponse()->getBody();
+            try {
+                if (! in_array($r->status(), [200, 206], true)) {
+                    return false;
+                }
+                $bytes = $stream->read(12);
+            } finally {
+                $stream->close();
+            }
+            $contentType = strtolower(trim(explode(';', (string) $r->header('Content-Type'), 2)[0]));
+            return match ($contentType) {
+                'image/jpeg' => str_starts_with($bytes, "\xff\xd8\xff"),
+                'image/png' => str_starts_with($bytes, "\x89PNG\r\n\x1a\n"),
+                'image/webp' => substr($bytes, 0, 4) === 'RIFF' && substr($bytes, 8, 4) === 'WEBP',
+                default => false,
+            };
+        } catch (\Throwable) {
+            return false;
+        }
+    }
+
     /**
      * Download an image from a URL and save it to public storage.
      * Returns the storage URL or null on failure.
@@ -246,12 +279,30 @@ class ImageGenerationService
                 return null;
             }
 
-            $extension = 'jpg';
+            $format = @getimagesizefromstring($response->body())[2] ?? 0;
+            $extension = match ($format) {
+                IMAGETYPE_JPEG => 'jpg',
+                IMAGETYPE_PNG => 'png',
+                IMAGETYPE_WEBP => 'webp',
+                default => null,
+            };
+            if ($extension === null) {
+                Log::warning('ImageGenerationService: Response was not a supported image.');
+                return null;
+            }
             $filename  = 'blog-images/' . Str::slug($title) . '-' . Str::random(8) . '.' . $extension;
 
-            Storage::disk('public')->put($filename, $response->body());
+            if (! Storage::disk('public')->put($filename, $response->body())) {
+                Log::warning('ImageGenerationService: Public storage write failed.');
+                return null;
+            }
 
             $storedUrl = Storage::disk('public')->url($filename);
+
+            if (! $this->hasPublicCover($storedUrl)) {
+                Log::warning('ImageGenerationService: Stored image did not pass public delivery verification.', ['path' => $filename]);
+                return null;
+            }
 
             Log::info('ImageGenerationService: Image stored', ['path' => $filename]);
             return $storedUrl;

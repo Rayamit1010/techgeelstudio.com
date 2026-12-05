@@ -13,6 +13,7 @@ import Script from "next/script";
  * configured.
  */
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
+export const TURNSTILE_ENABLED = Boolean(SITE_KEY);
 
 interface TurnstileApi {
   render: (el: HTMLElement, opts: Record<string, unknown>) => string;

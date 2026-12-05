@@ -4,20 +4,20 @@ import Link from "next/link";
 import { useAuth } from "@/contexts/AuthContext";
 
 interface DashStats {
-  totalLeads: number;
-  newLeadsToday: number;
-  totalBlogs: number;
-  publishedBlogs: number;
-  totalPortfolio: number;
-  chatSessions: number;
+  totalLeads: number | null;
+  newLeadsToday: number | null;
+  totalBlogs: number | null;
+  publishedBlogs: number | null;
+  totalPortfolio: number | null;
+  chatSessions: number | null;
 }
 
 interface SystemStatus {
-  api: { ok: boolean; label: string };
-  db: { ok: boolean; label: string };
-  ai: { ok: boolean; label: string };
-  chatbot: { ok: boolean; label: string };
-  seoAutopilot: { ok: boolean; label: string };
+  api: { ok: boolean | null; label: string };
+  db: { ok: boolean | null; label: string };
+  ai: { ok: boolean | null; label: string };
+  chatbot: { ok: boolean | null; label: string };
+  seoAutopilot: { ok: boolean | null; label: string };
 }
 
 interface PipelineStage {
@@ -107,24 +107,16 @@ function Sparkline({ data, color, height = 40 }: { data: number[]; color: string
 
 // ─── Stat Card ────────────────────────────────────────────────────────────────
 function StatCard({
-  label, value, sub, color, href, trend, sparkData, icon, loading,
+  label, value, sub, color, href, sparkData, icon, loading,
 }: {
   label: string; value: number | null; sub: string; color: string; href: string;
-  trend?: { value: number; positive: boolean }; sparkData?: number[]; icon: React.ReactNode;
+  sparkData?: number[]; icon: React.ReactNode;
   loading?: boolean;
 }) {
   return (
     <Link href={href} className="stat-card" style={{ "--sc": color } as React.CSSProperties}>
       <div className="stat-card__top">
         <div className="stat-card__icon" style={{ background: `${color}18`, color }}>{icon}</div>
-        {trend && (
-          <span className={`stat-trend ${trend.positive ? "up" : "down"}`}>
-            {trend.positive
-              ? <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="18 15 12 9 6 15" /></svg>
-              : <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="6 9 12 15 18 9" /></svg>}
-            {Math.abs(trend.value)}%
-          </span>
-        )}
       </div>
       <div className="stat-card__value" style={{ color }}>
         {loading || value === null
@@ -206,49 +198,39 @@ function avatarColor(name: string): string {
   return AVATAR_COLORS[h];
 }
 
-/** Build a 7-day bar chart array from trend data (Mon → Today) */
-function buildWeeklyBars(trend: { date: string; total: number }[], todayExtra = 0): number[] {
-  const bars: number[] = [];
-  const now = new Date();
-  for (let i = 6; i >= 0; i--) {
-    const d = new Date(now);
-    d.setDate(now.getDate() - i);
-    const iso = d.toISOString().split("T")[0];
-    const found = trend.filter(t => t.date === iso).reduce((acc, t) => acc + (t.total || 0), 0);
-    bars.push(i === 0 ? Math.max(found, todayExtra) : found);
-  }
-  return bars;
+type LeadTotals = { total: number; today: number; by_status: Record<string, number>; trend: { date: string; total: number }[] };
+type Overview = { data: { content: { total_blogs: number; published_blogs: number; portfolio_items: number }; engagement: { chat_sessions: number } } };
+type LoggedHealth = { status?: string; db?: string };
+
+async function readJson<T>(path: string, headers: HeadersInit, signal: AbortSignal): Promise<T | null> {
+  try {
+    const res = await fetch(path, { headers, signal, cache: "no-store" });
+    return res.ok ? await res.json() as T : null;
+  } catch { return null; }
 }
 
-/** Compute pipeline percentages from all leads */
-function computePipeline(allLeads: { status?: string }[]): PipelineStage[] {
-  const total = allLeads.length || 1;
-  const stages: { label: string; color: string; key: string }[] = [
-    { label: "New", color: "#2563EB", key: "new" },
-    { label: "Contacted", color: "#4338CA", key: "contacted" },
-    { label: "Qualified", color: "#B45309", key: "qualified" },
-    { label: "Meeting", color: "#0E7490", key: "meeting_booked" },
-    { label: "Proposal", color: "#7C3AED", key: "proposal_sent" },
-    { label: "Negotiation", color: "#C2410C", key: "negotiation" },
-    { label: "Won", color: "#047857", key: "won" },
-    { label: "Lost", color: "#555577", key: "lost" },
-  ];
-  return stages.map(s => {
-    const count = allLeads.filter(l => (l.status || "new").toLowerCase() === s.key).length;
-    return { ...s, count, pct: Math.round((count / total) * 100) };
-  });
-}
+const countValue = (value: unknown) => typeof value === "number" && Number.isFinite(value) && value >= 0 ? value : null;
+const stages = [
+  { label: "New", color: "#2563EB", key: "new" },
+  { label: "Contacted", color: "#4338CA", key: "contacted" },
+  { label: "Qualified", color: "#B45309", key: "qualified" },
+  { label: "Meeting", color: "#0E7490", key: "meeting_booked" },
+  { label: "Proposal", color: "#7C3AED", key: "proposal_sent" },
+  { label: "Negotiation", color: "#C2410C", key: "negotiation" },
+  { label: "Won", color: "#047857", key: "won" },
+  { label: "Lost", color: "#555577", key: "lost" },
+];
 
 // ─── Page Component ───────────────────────────────────────────────────────────
 export default function DashboardPage() {
   const { user, token } = useAuth();
   const [stats, setStats] = useState<DashStats | null>(null);
   const [statsLoading, setStatsLoading] = useState(true);
-  const [recentLeads, setRecentLeads] = useState<RecentLead[]>([]);
-  const [recentBlogs, setRecentBlogs] = useState<RecentBlog[]>([]);
+  const [recentLeads, setRecentLeads] = useState<RecentLead[] | null>(null);
+  const [recentBlogs, setRecentBlogs] = useState<RecentBlog[] | null>(null);
   const [systemStatus, setSystemStatus] = useState<SystemStatus | null>(null);
-  const [pipeline, setPipeline] = useState<PipelineStage[]>([]);
-  const [weeklyData, setWeeklyData] = useState<number[]>([0, 0, 0, 0, 0, 0, 0]);
+  const [pipeline, setPipeline] = useState<PipelineStage[] | null>(null);
+  const [week, setWeek] = useState<LeadTotals['trend'] | null>(null);
   const [agentSummary, setAgentSummary] = useState<AgentSummary | null>(null);
   const [now] = useState(new Date());
 
@@ -258,87 +240,52 @@ export default function DashboardPage() {
   useEffect(() => {
     if (!token) return;
     const B = process.env.NEXT_PUBLIC_BACKEND_URL || "";
-    const headers = { Authorization: `Bearer ${token}` };
+    const headers = { Authorization: `Bearer ${token}`, Accept: "application/json" };
+    const controller = new AbortController();
+    const { signal } = controller;
+    const timeout = setTimeout(() => controller.abort(), 10000);
+    const load = <T,>(path: string, auth = true) => readJson<T>(`${B}${path}`, auth ? headers : { Accept: "application/json" }, signal);
+    let current = true;
 
-    queueMicrotask(() => setStatsLoading(true));
-
-    Promise.allSettled([
-      // [0] Recent leads (5)
-      fetch(`${B}/api/dashboard/leads?limit=5&sort=newest`, { headers }).then(r => r.json()),
-      // [1] Recent blogs (3)
-      fetch(`${B}/api/dashboard/blogs?limit=3&sort=newest`, { headers }).then(r => r.json()),
-      // [2] Portfolio count
-      fetch(`${B}/api/dashboard/portfolio?limit=1`, { headers }).then(r => r.json()),
-      // [3] Chatbot conversations — real chat session count
-      fetch(`${B}/api/dashboard/chatbot/conversations?limit=500`, { headers }).then(r => r.json()),
-      // [4] Health check — real system status
-      fetch(`${B}/api/health`).then(r => r.json()),
-      // [5] Analytics / lead trend — real weekly chart
-      fetch(`${B}/api/dashboard/analytics/leads`, { headers }).then(r => r.json()),
-      // [6] All leads — real pipeline percentages
-      fetch(`${B}/api/dashboard/leads?limit=500`, { headers }).then(r => r.json()),
-      // [7] SEO autopilot status
-      fetch(`${B}/api/dashboard/seo/autopilot/status`, { headers }).then(r => r.json()),
-    ]).then(([leadsRes, blogsRes, portfolioRes, chatRes, healthRes, analyticsRes, allLeadsRes, seoRes]) => {
-      // ── Stats ────────────────────────────────────────────────────────────
-      const leadsData   = leadsRes.status   === "fulfilled" ? leadsRes.value   : null;
-      const blogsData   = blogsRes.status   === "fulfilled" ? blogsRes.value   : null;
-      const portfolioData = portfolioRes.status === "fulfilled" ? portfolioRes.value : null;
-      const chatData    = chatRes.status    === "fulfilled" ? chatRes.value    : null;
-      const healthData  = healthRes.status  === "fulfilled" ? healthRes.value  : null;
-      const analyticsData = analyticsRes.status === "fulfilled" ? analyticsRes.value : null;
-      const allLeadsData  = allLeadsRes.status  === "fulfilled" ? allLeadsRes.value  : null;
-      const seoData     = seoRes.status     === "fulfilled" ? seoRes.value     : null;
-
-      // Chat sessions: total pages * per_page OR total items
-      const chatSessions = chatData?.total
-        || chatData?.meta?.total
-        || (Array.isArray(chatData?.data) ? chatData.data.length : 0)
-        || (Array.isArray(chatData) ? chatData.length : 0)
-        || 0;
-
+    queueMicrotask(() => { if (current) setStatsLoading(true); });
+    void Promise.all([
+      load<{ data: RecentLead[] }>("/api/dashboard/leads?limit=5"),
+      load<{ data: RecentBlog[] }>("/api/dashboard/blogs?limit=3"),
+      load<LeadTotals>("/api/dashboard/leads/stats"),
+      load<Overview>("/api/dashboard/analytics/overview"),
+      load<LoggedHealth>("/api/health", false),
+    ]).then(([leads, blogs, totals, overview, health]) => {
+      if (!current) return;
+      const content = overview?.data?.content;
+      const chatSessions = countValue(overview?.data?.engagement?.chat_sessions);
+      const total = countValue(totals?.total);
       setStats({
-        totalLeads:     leadsData?.total     || leadsData?.meta?.total     || 0,
-        newLeadsToday:  leadsData?.today      || 0,
-        totalBlogs:     blogsData?.total      || blogsData?.meta?.total     || 0,
-        publishedBlogs: blogsData?.published  || 0,
-        totalPortfolio: portfolioData?.total  || portfolioData?.meta?.total || 0,
+        totalLeads: total,
+        newLeadsToday: countValue(totals?.today),
+        totalBlogs: countValue(content?.total_blogs),
+        publishedBlogs: countValue(content?.published_blogs),
+        totalPortfolio: countValue(content?.portfolio_items),
         chatSessions,
       });
-
-      if (Array.isArray(leadsData?.data))   setRecentLeads(leadsData.data.slice(0, 5));
-      if (Array.isArray(blogsData?.data))   setRecentBlogs(blogsData.data.slice(0, 4));
-
-      // ── System Status ─────────────────────────────────────────────────────
-      const dbOk  = healthData?.db === "connected" || healthData?.status === "ok" || healthData?.status === "online";
-      const apiOk = !!healthData && (healthData.status === "ok" || healthData.status === "online");
-      const aiOk  = true; // If this request resolved, API is alive; AI key status from settings
-      const seoEnabled = seoData?.data?.enabled === true || seoData?.enabled === true;
-
+      setRecentLeads(Array.isArray(leads?.data) ? leads.data.slice(0, 5) : null);
+      setRecentBlogs(Array.isArray(blogs?.data) ? blogs.data.slice(0, 4) : null);
+      setWeek(Array.isArray(totals?.trend) && totals.trend.length > 0 ? totals.trend : null);
+      setPipeline(total !== null && totals?.by_status && typeof totals.by_status === "object" ? stages.map(stage => {
+        const count = countValue(totals.by_status[stage.key]) ?? 0;
+        return { ...stage, count, pct: total > 0 ? Math.round(count / total * 100) : 0 };
+      }) : null);
+      const apiOk = health?.status === "ok";
+      const dbOk = health?.db === "connected";
       setSystemStatus({
-        api:         { ok: apiOk, label: apiOk ? "Laravel / Online" : "Unreachable" },
-        db:          { ok: dbOk,  label: dbOk  ? "MySQL / Connected" : "MySQL / Error" },
-        ai:          { ok: aiOk,  label: "AI Provider / Active" },
-        chatbot:     { ok: chatSessions >= 0, label: `${chatSessions} session${chatSessions !== 1 ? "s" : ""} logged` },
-        seoAutopilot: { ok: seoEnabled, label: seoEnabled ? "Running" : "Paused" },
+        api: { ok: apiOk, label: apiOk ? "Laravel / Online" : "Health check unavailable" },
+        db: { ok: dbOk ? true : health?.db === "disconnected" ? false : null, label: dbOk ? "Connected" : health?.db === "disconnected" ? "Disconnected" : "Not verified" },
+        ai: { ok: null, label: "Provider health is not probed here" },
+        chatbot: { ok: null, label: chatSessions === null ? "Session count unavailable" : `${chatSessions} server-logged sessions; reply health not checked` },
+        seoAutopilot: { ok: null, label: "Check actual runs in the agent dashboard" },
       });
-
-      // ── Weekly bar chart ──────────────────────────────────────────────────
-      const trend: { date: string; total: number }[] = analyticsData?.data?.trend || [];
-      setWeeklyData(buildWeeklyBars(trend, leadsData?.today || 0));
-
-      // ── Pipeline ──────────────────────────────────────────────────────────
-      const allLeads: { status?: string }[] =
-        (Array.isArray(allLeadsData?.data) ? allLeadsData.data : null) ||
-        (Array.isArray(allLeadsData) ? allLeadsData : []);
-      if (allLeads.length > 0) {
-        setPipeline(computePipeline(allLeads));
-      } else if (leadsData?.data?.length > 0) {
-        // Fallback to the 5 recent leads if bulk fetch failed
-        setPipeline(computePipeline(leadsData.data));
-      }
-
-    }).finally(() => setStatsLoading(false));
+      setStatsLoading(false);
+    }).finally(() => clearTimeout(timeout));
+    return () => { current = false; clearTimeout(timeout); controller.abort(); };
   }, [token]);
 
   // ── Agents summary (separate fetch — non-blocking) ────────────────────────
@@ -363,17 +310,9 @@ export default function DashboardPage() {
         });
       })
       .catch(() => { /* agents are non-critical */ });
-  }, [token]); // eslint-disable-line
+  }, [token]);
 
-  // Default pipeline (shown while loading)
-  const displayPipeline: PipelineStage[] = pipeline.length > 0 ? pipeline : [
-    { label: "New",       color: "#2563EB", count: 0, pct: 0 },
-    { label: "Contacted", color: "#4338CA", count: 0, pct: 0 },
-    { label: "Qualified", color: "#FFB800", count: 0, pct: 0 },
-    { label: "Converted", color: "#2563EB", count: 0, pct: 0 },
-    { label: "Lost",      color: "#555577", count: 0, pct: 0 },
-  ];
-
+  const weeklyData = week?.map(day => day.total) ?? [];
   const weekMax = Math.max(...weeklyData, 1);
 
   return (
@@ -399,17 +338,14 @@ export default function DashboardPage() {
 
       {/* Stat Cards */}
       <div className="dp-stats-grid">
-        <StatCard loading={statsLoading} label="Total Leads" value={stats?.totalLeads ?? null} sub={`+${stats?.newLeadsToday ?? 0} today`} color="#2563EB" href="/dashboard/leads"
-          trend={{ value: 12, positive: true }} sparkData={weeklyData}
+        <StatCard loading={statsLoading} label="Total Leads" value={stats?.totalLeads ?? null} sub={stats?.newLeadsToday == null ? "Today unavailable" : `+${stats.newLeadsToday} today`} color="#2563EB" href="/dashboard/leads"
+          sparkData={weeklyData}
           icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>} />
-        <StatCard loading={statsLoading} label="Blog Posts" value={stats?.totalBlogs ?? null} sub={`${stats?.publishedBlogs ?? 0} published`} color="#4338CA" href="/dashboard/blogs"
-          trend={{ value: 8, positive: true }}
+        <StatCard loading={statsLoading} label="Blog Posts" value={stats?.totalBlogs ?? null} sub={stats?.publishedBlogs == null ? "Published count unavailable" : `${stats.publishedBlogs} published`} color="#4338CA" href="/dashboard/blogs"
           icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>} />
-        <StatCard loading={statsLoading} label="Portfolio Items" value={stats?.totalPortfolio ?? null} sub="Active case studies" color="#7C3AED" href="/dashboard/portfolio"
-          trend={{ value: 5, positive: true }}
+        <StatCard loading={statsLoading} label="Portfolio Items" value={stats?.totalPortfolio ?? null} sub="Portfolio records" color="#7C3AED" href="/dashboard/portfolio"
           icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>} />
-        <StatCard loading={statsLoading} label="Chat Sessions" value={stats?.chatSessions ?? null} sub="Chatbot interactions" color="#FFB800" href="/dashboard/leads"
-          trend={{ value: 3, positive: true }}
+        <StatCard loading={statsLoading} label="Chat Sessions" value={stats?.chatSessions ?? null} sub="Server-logged conversations" color="#FFB800" href="/dashboard/chatbot"
           icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>} />
       </div>
 
@@ -425,9 +361,10 @@ export default function DashboardPage() {
           </div>
           <div className="dp-chart-area">
             <div className="dp-chart-labels">
-              {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Today"].map((d) => <span key={d}>{d}</span>)}
+              {week?.map((day) => <span key={day.date}>{day.date.slice(5)}</span>)}
             </div>
             <div className="dp-bar-wrap">
+              {!week && <span role="status">{statsLoading ? "Loading lead activity…" : "Lead activity unavailable"}</span>}
               {weeklyData.map((v, i) => {
                 const pct = (v / weekMax) * 100;
                 const isToday = i === weeklyData.length - 1;
@@ -441,8 +378,8 @@ export default function DashboardPage() {
             </div>
           </div>
           <div className="dp-chart-footer">
-            <span className="dp-metric"><span className="dp-metric-dot" style={{ background: "#2563EB" }} />New today: <b>{stats?.newLeadsToday ?? 0}</b></span>
-            <span className="dp-metric"><span className="dp-metric-dot" style={{ background: "#4338CA" }} />Total: <b>{stats?.totalLeads ?? 0}</b></span>
+            <span className="dp-metric"><span className="dp-metric-dot" style={{ background: "#2563EB" }} />New today: <b>{stats?.newLeadsToday ?? "—"}</b></span>
+            <span className="dp-metric"><span className="dp-metric-dot" style={{ background: "#4338CA" }} />Total: <b>{stats?.totalLeads ?? "—"}</b></span>
           </div>
         </div>
 
@@ -479,7 +416,9 @@ export default function DashboardPage() {
             <Link href="/dashboard/leads" className="dp-view-all">View all →</Link>
           </div>
 
-          {recentLeads.length === 0 && !statsLoading ? (
+          {!statsLoading && recentLeads === null ? (
+            <p className="dp-empty" role="status">Recent leads unavailable.</p>
+          ) : recentLeads?.length === 0 && !statsLoading ? (
             <div className="dp-empty">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" style={{ opacity: 0.3 }}><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
               <span>No leads yet — share your site to start getting enquiries!</span>
@@ -490,7 +429,7 @@ export default function DashboardPage() {
             </div>
           ) : (
             <div className="dp-leads-list">
-              {recentLeads.map((lead) => {
+              {(recentLeads ?? []).map((lead) => {
                 const color = avatarColor(lead.name || "?");
                 return (
                   <div key={lead.id} className="dp-lead-row">
@@ -528,7 +467,9 @@ export default function DashboardPage() {
             <Link href="/dashboard/blogs" className="dp-view-all">View all →</Link>
           </div>
 
-          {recentBlogs.length === 0 && !statsLoading ? (
+          {!statsLoading && recentBlogs === null ? (
+            <p className="dp-empty" role="status">Recent posts unavailable.</p>
+          ) : recentBlogs?.length === 0 && !statsLoading ? (
             <div className="dp-empty">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" style={{ opacity: 0.3 }}><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/></svg>
               <span>No posts yet — use AI Studio to generate your first blog post!</span>
@@ -539,7 +480,7 @@ export default function DashboardPage() {
             </div>
           ) : (
             <div className="dp-blogs-list">
-              {recentBlogs.map((blog) => (
+              {(recentBlogs ?? []).map((blog) => (
                 <Link key={blog.id} href={`/dashboard/blogs/edit/?id=${blog.id}`} className="dp-blog-row">
                   <div className="dp-blog-icon">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
@@ -620,9 +561,11 @@ export default function DashboardPage() {
             <div className="dp-pipeline">
               {[1,2,3,4,5].map(i => <div key={i} className="dp-pipeline-skeleton" />)}
             </div>
+          ) : pipeline === null ? (
+            <p className="dp-pipeline-empty" role="status">Pipeline unavailable.</p>
           ) : (
             <div className="dp-pipeline">
-              {displayPipeline.map((s) => (
+              {pipeline.map((s) => (
                 <div key={s.label} className="dp-pipeline-row">
                   <span className="dp-pipeline-label">{s.label}</span>
                   <div className="dp-pipeline-bar-bg">
@@ -632,7 +575,7 @@ export default function DashboardPage() {
                   <span className="dp-pipeline-pct">{s.pct}%</span>
                 </div>
               ))}
-              {displayPipeline.every(s => s.count === 0) && (
+              {pipeline.every(s => s.count === 0) && (
                 <p className="dp-pipeline-empty">No leads yet — pipeline will populate as leads come in.</p>
               )}
             </div>
@@ -645,7 +588,7 @@ export default function DashboardPage() {
             <h2 className="dp-section-title">System Status</h2>
             {systemStatus && (
               <span className={`dp-status-overall ${Object.values(systemStatus).every(s => s.ok) ? "ok" : "warn"}`}>
-                {Object.values(systemStatus).every(s => s.ok) ? "All Systems Go" : "Issues Detected"}
+                {Object.values(systemStatus).some(s => s.ok === false) ? "Check connections" : Object.values(systemStatus).some(s => s.ok === null) ? "Checks incomplete" : "Checks passed"}
               </span>
             )}
           </div>
@@ -667,7 +610,7 @@ export default function DashboardPage() {
                       <div className="dp-status-label">{s.name}</div>
                       <div className="dp-status-value">{s.detail}</div>
                     </div>
-                    <span className={`dp-status-badge ${s.ok ? "ok" : "err"}`}>{s.ok ? "Healthy" : "Error"}</span>
+                    <span className={`dp-status-badge ${s.ok ? "ok" : "err"}`}>{s.ok === true ? "Healthy" : s.ok === false ? "Error" : "Not checked"}</span>
                   </div>
                 ))}
               </>

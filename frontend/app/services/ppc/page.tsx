@@ -116,7 +116,7 @@ export default function PpcServicePage() {
           <h2 style={{ fontSize: "clamp(1.4rem,3vw,2rem)", fontWeight: 800, margin: "0.75rem 0" }}>Plan your ad budget with our free PPC calculator</h2>
           <p style={{ color: "var(--color-text-secondary)", margin: "0 auto 1.5rem", maxWidth: 520, lineHeight: 1.7 }}>See your recommended channel split, estimated leads, and cost per lead in seconds — then download the plan. Free and instant.</p>
           <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
-            <a href="/free-ppc-budget-template" className="btn btn-primary">Open the PPC Calculator →</a>
+            <a href="/free-ppc-budget-template/" className="btn btn-primary">Open the PPC Calculator →</a>
             <a href="/free-google-ads-audit/" className="btn btn-outline">Audit My Google Ads</a>
           </div>
         </div>

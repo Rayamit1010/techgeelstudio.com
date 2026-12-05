@@ -117,6 +117,7 @@
 .cta-form-wrap.tgs-form-card { overflow: visible; }
 .cta-form.tgs-form .cf-disclaimer { color: var(--form-muted); font-size: .82rem; margin: 0; }
 .cta-form.tgs-form :is(.cf-disclaimer a,.cf-book) { color: var(--form-action); text-underline-offset: .18em; }
+.cta-form.tgs-form .cf-disclaimer a { text-decoration: underline; }
 .aud-form.tgs-form { text-align: left; }
 .tgs-form .tgs-field .aud-input, .tgs-form .tgs-field .nl-input { min-width: 0; }
 .tgs-form .lds-skip { min-height: 44px; color: var(--form-action); }

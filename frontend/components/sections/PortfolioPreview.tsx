@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { homeSelectedWork } from "@/lib/proof-data";
+import { homeSelectedWork, opulentEchoesCasePath } from "@/lib/proof-data";
 
 const projectCovers: Record<string, string> = {
   "Opulent Echoes": "/clients/opulent-echoes.webp",
@@ -65,12 +65,16 @@ export default function PortfolioPreview() {
                 </div>
                 <span className="case-cta" style={{ color: item.accent }}>Visit Live Site →</span>
               </a>
+              {item.name === "Opulent Echoes" && (
+                <Link href={opulentEchoesCasePath} className="case-detail-link">Read the Opulent Echoes project</Link>
+              )}
             </div>
           ))}
         </div>
       </div>
 
       <style>{`
+        .case-detail-link { display: inline-block; margin-top: .75rem; color: #1747BC; font-weight: 650; text-decoration: underline; text-underline-offset: .16em; }
         .portfolio-header {
           display: flex;
           justify-content: space-between;

@@ -4,7 +4,7 @@ import { useState } from "react";
 
 type Row = {variant: "proof" | "audit" | "unassigned"; inquiries: number; qualified_or_later: number; won: number};
 type Report = {from: string; to: string; variants: Row[]};
-const labels = {proof: "A · El Paso proof", audit: "B · Owner Lead Audit", unassigned: "No variant tag"};
+const labels = {proof: "A · Owner inquiries", audit: "B · Tenant inquiries", unassigned: "No variant tag"};
 
 export default function MetaPilotPanel({ backend, token }: {backend: string; token?: string | null}) {
   const [from, setFrom] = useState("");

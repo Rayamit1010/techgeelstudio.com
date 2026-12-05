@@ -99,7 +99,7 @@ export const GUIDES: Guide[] = [
     related: [
       { label: "SEO Services", href: "/services/seo" },
       { label: "Free Website Audit Tool", href: "/free-website-audit" },
-      { label: "Free SEO Checklist", href: "/free-seo-checklist" },
+      { label: "Free SEO Checklist", href: "/free-seo-checklist/" },
     ],
     relatedGuides: ["content-marketing-strategy", "improve-website-conversion-rate"],
   },
@@ -170,7 +170,7 @@ export const GUIDES: Guide[] = [
     ],
     related: [
       { label: "PPC & Google Ads Management", href: "/services/ppc" },
-      { label: "Free PPC Budget Calculator", href: "/free-ppc-budget-template" },
+      { label: "Free PPC Budget Calculator", href: "/free-ppc-budget-template/" },
       { label: "Free Website Audit Tool", href: "/free-website-audit" },
     ],
     relatedGuides: ["how-to-do-keyword-research", "improve-website-conversion-rate"],
@@ -236,7 +236,7 @@ export const GUIDES: Guide[] = [
     related: [
       { label: "Content Marketing Services", href: "/services/content-marketing" },
       { label: "SEO Services", href: "/services/seo" },
-      { label: "Free SEO Checklist", href: "/free-seo-checklist" },
+      { label: "Free SEO Checklist", href: "/free-seo-checklist/" },
     ],
     relatedGuides: ["how-to-do-keyword-research", "improve-website-conversion-rate"],
   },
@@ -430,7 +430,7 @@ export const GUIDES: Guide[] = [
     ],
     related: [
       { label: "Content Marketing Services", href: "/services/content-marketing" },
-      { label: "Free SEO Checklist", href: "/free-seo-checklist" },
+      { label: "Free SEO Checklist", href: "/free-seo-checklist/" },
       { label: "Talk to Us", href: "/contact" },
     ],
     relatedGuides: ["ai-automation-for-small-business", "content-marketing-strategy", "high-converting-landing-page"],
@@ -561,7 +561,7 @@ export const GUIDES: Guide[] = [
     related: [
       { label: "SEO Services", href: "/services/seo" },
       { label: "Free Website Audit Tool", href: "/free-website-audit" },
-      { label: "Free SEO Checklist", href: "/free-seo-checklist" },
+      { label: "Free SEO Checklist", href: "/free-seo-checklist/" },
     ],
     relatedGuides: ["how-to-do-keyword-research", "improve-website-conversion-rate"],
   },
@@ -617,7 +617,7 @@ export const GUIDES: Guide[] = [
     ],
     related: [
       { label: "PPC & Google Ads Management", href: "/services/ppc" },
-      { label: "Free PPC Budget Calculator", href: "/free-ppc-budget-template" },
+      { label: "Free PPC Budget Calculator", href: "/free-ppc-budget-template/" },
       { label: "Social Media Marketing", href: "/services/social-media" },
     ],
     relatedGuides: ["google-ads-vs-meta-ads", "google-ads-for-beginners", "reduce-cost-per-click"],
@@ -669,7 +669,7 @@ export const GUIDES: Guide[] = [
     ],
     related: [
       { label: "PPC & Google Ads Management", href: "/services/ppc" },
-      { label: "Free PPC Budget Calculator", href: "/free-ppc-budget-template" },
+      { label: "Free PPC Budget Calculator", href: "/free-ppc-budget-template/" },
       { label: "Free Website Audit Tool", href: "/free-website-audit" },
     ],
     relatedGuides: ["google-ads-vs-meta-ads", "google-ads-for-beginners", "high-converting-landing-page"],
@@ -888,7 +888,7 @@ export const GUIDES: Guide[] = [
     related: [
       { label: "PPC & Google Ads Management", href: "/services/ppc" },
       { label: "Cost Per Lead Calculator", href: "/tools/cost-per-lead-calculator" },
-      { label: "PPC Budget Template", href: "/free-ppc-budget-template" },
+      { label: "PPC Budget Template", href: "/free-ppc-budget-template/" },
     ],
     relatedGuides: ["google-ads-for-beginners", "seo-vs-ppc"],
   },

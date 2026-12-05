@@ -158,8 +158,8 @@ class SeoAutopilotService
                     ? $this->findRefreshTarget($userId, $kw->keyword)
                     : null;
 
-                if ($refreshTarget && !$config->auto_publish) {
-                    $details = "Skipped refresh for '{$kw->keyword}' because draft revisions are not supported yet. Enable auto-publish or add new keywords to create draft content safely.";
+                if ($refreshTarget) {
+                    $details = "Skipped refresh for '{$kw->keyword}': current article preserved until a reviewable revision workflow is available.";
                     $contentMessages[] = $details;
                     $contentSkips++;
                     $this->log($userId, 'daily', 'generate_blog', 'skipped', $details, [
@@ -181,8 +181,8 @@ class SeoAutopilotService
                     $details = "AI generation failed for '{$kw->keyword}'; nothing published (fallback text is never published).";
                     Log::warning('[SeoAutopilot] ' . $details);
                     $contentMessages[] = $details;
-                    $contentSkips++;
-                    $this->log($userId, 'daily', 'generate_blog', 'skipped', $details, ['keyword' => $kw->keyword]);
+                    $contentFailures++;
+                    $this->log($userId, 'daily', 'generate_blog', 'failed', $details, ['keyword' => $kw->keyword]);
                     continue;
                 }
 
@@ -264,8 +264,9 @@ class SeoAutopilotService
         }
 
         $contentStatus = match (true) {
-            ($blogsCreated + $blogsRefreshed) > 0 => 'success',
+            $contentFailures > 0 && ($blogsCreated + $blogsRefreshed) > 0 => 'degraded',
             $contentFailures > 0 => 'failed',
+            ($blogsCreated + $blogsRefreshed) > 0 => 'success',
             default => 'skipped',
         };
 
@@ -288,6 +289,9 @@ class SeoAutopilotService
             'ran_at' => now()->toIso8601String(),
         ];
 
+        $failed = array_filter($steps, static fn (array $step): bool => in_array($step['status'] ?? null, ['failed', 'degraded'], true));
+        $result['success'] = $failed === [];
+        $result['outcome'] = $failed === [] ? 'success' : (count($failed) < count($steps) ? 'degraded' : 'failed');
         $config->update([
             'last_daily_run_at' => now(),
             'last_run_result' => $result,
@@ -295,7 +299,7 @@ class SeoAutopilotService
 
         Log::info("[SeoAutopilot] Daily pipeline complete for user #{$userId}: {$blogsCreated} created, {$blogsRefreshed} refreshed.");
 
-        return array_merge(['success' => true], $result);
+        return $result;
     }
 
     // =============================================
@@ -339,6 +343,9 @@ class SeoAutopilotService
             'ran_at' => now()->toIso8601String(),
         ];
 
+        $failed = array_filter($steps, static fn (array $step): bool => in_array($step['status'] ?? null, ['failed', 'degraded'], true));
+        $result['success'] = $failed === [];
+        $result['outcome'] = $failed === [] ? 'success' : (count($failed) < count($steps) ? 'degraded' : 'failed');
         $config->update([
             'last_weekly_run_at' => now(),
             'last_run_result' => $result,
@@ -346,7 +353,7 @@ class SeoAutopilotService
 
         Log::info("[SeoAutopilot] Weekly pipeline complete for user #{$userId}.");
 
-        return array_merge(['success' => true], $result);
+        return $result;
     }
 
     // =============================================
@@ -644,7 +651,6 @@ PROMPT;
     public function publishPrepared(array $result, int $userId): Blog
     {
         $config = SeoAutopilotConfig::where('user_id', $userId)->first() ?? new SeoAutopilotConfig(['user_id' => $userId]);
-        $config->auto_publish = true; // an imported article is finished; not saved
 
         return $this->persistGeneratedBlog($result, $userId, $config);
     }
@@ -680,18 +686,14 @@ PROMPT;
             'target_keyword' => $result['target_keyword'],
             'seo_title' => HumanToneContentService::truncateSeoTitle((string) ($result['meta_title'] ?? '')),
             'seo_description' => mb_substr((string) ($result['meta_description'] ?? ''), 0, 155),
-            'schema_markup' => $result['schema_markup'] ?? [],
+            'schema_markup' => array_filter((array) ($result['schema_markup'] ?? []), static fn ($key): bool => ! str_starts_with((string) $key, 'quality_'), ARRAY_FILTER_USE_KEY),
             'tags' => $result['tags'] ?? [],
             'reading_time' => $result['reading_time'],
             'word_count' => $result['word_count'],
             'ai_generated' => true,
             'ai_tone_score' => $result['ai_tone_score'] ?? 0,
-            'status' => $existingBlog
-                ? 'published'
-                : ($config->auto_publish ? 'published' : 'ai_review'),
-            'published_at' => $config->auto_publish
-                ? now()
-                : $existingBlog?->published_at,
+            'status' => 'ai_review',
+            'published_at' => null,
             'author_id' => $userId,
         ];
 
@@ -763,44 +765,8 @@ PROMPT;
             Log::warning("[SeoAutopilot] Internal linking skipped for '{$blog->slug}': " . $e->getMessage());
         }
 
-        // Ping search engines for fast indexing — failure is non-fatal
-        if ($blog->status === 'published' && $blog->slug) {
-            $this->pingSearchEngines($blog->slug);
-        }
-
+        // Do not submit a private or not-yet-deployed article to IndexNow.
         return $blog;
-    }
-
-    private function pingSearchEngines(string $slug): void
-    {
-        $siteUrl  = config('services.frontend.url', 'https://techgeekstudio.com');
-        $pageUrl  = rtrim($siteUrl, '/') . '/blog/' . $slug . '/';
-        $sitemapUrl = rtrim($siteUrl, '/') . '/sitemap.xml';
-
-        // IndexNow — instant notification to Bing, Yandex, others
-        $indexNowKey = config('services.indexnow.key');
-        if ($indexNowKey) {
-            try {
-                \Illuminate\Support\Facades\Http::timeout(10)
-                    ->post('https://api.indexnow.org/indexnow', [
-                        'host'    => parse_url($siteUrl, PHP_URL_HOST),
-                        'key'     => $indexNowKey,
-                        'keyLocation' => rtrim($siteUrl, '/') . '/' . $indexNowKey . '.txt',
-                        'urlList' => [$pageUrl],
-                    ]);
-                Log::info("[SeoAutopilot] IndexNow pinged for {$pageUrl}");
-            } catch (\Throwable $e) {
-                Log::warning("[SeoAutopilot] IndexNow ping failed: " . $e->getMessage());
-            }
-        } else {
-            Log::warning('[SeoAutopilot] INDEXNOW_KEY not set — published post was not submitted for indexing.');
-        }
-
-        // NOTE: the old Google/Bing "?ping?sitemap=" calls were removed. Google
-        // retired that endpoint in 2023 (it now 404s) and Bing deprecated its
-        // own in favour of IndexNow, so both were silently doing nothing.
-        // Google discovery is handled by the sitemap + Search Console instead.
-        unset($sitemapUrl);
     }
 
     private function runDailyOnPageCheck(int $userId): array

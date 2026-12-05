@@ -138,14 +138,14 @@ export default function MobileBottomNav() {
           gap: 3px;
           flex: 1;
           padding: 8px 4px;
-          color: rgba(15, 23, 42, 0.55);
+          color: #475467;
           text-decoration: none;
           transition: color 0.2s;
           min-width: 0;
         }
         .mob-nav__item:hover,
         .mob-nav__item--active {
-          color: #2563EB;
+          color: #1747BC;
         }
         .mob-nav__item--active .mob-nav__icon {
           position: relative;

@@ -461,16 +461,16 @@ abstract class BaseAgent
             $this->record->increment('run_count');
             $msg = $e->getMessage();
 
-            // Detect AI provider outages (quota, billing, auth) — skip gracefully
-            // rather than counting as a hard failure.
             if ($this->isAiProviderUnavailable($msg)) {
-                $this->warning('AI provider unavailable — skipped: ' . $msg);
+                $this->warning('AI provider unavailable; check provider health.');
+                $this->record->increment('fail_count');
                 $this->record->update([
                     'last_run_at'  => now(),
-                    'last_status'  => 'skipped',
-                    'last_summary' => 'AI provider unavailable: ' . $msg,
+                    'last_status'  => 'failed',
+                    'last_summary' => 'AI provider unavailable; retry when a provider is healthy.',
+                    'fail_streak'  => (int) $this->record->fail_streak + 1,
                 ]);
-                return AgentResult::skipped('AI provider unavailable — add billing or switch provider');
+                return AgentResult::failure('AI provider unavailable');
             }
 
             $this->record->increment('fail_count');

@@ -36,14 +36,15 @@ class KpiExportController extends Controller
             abort(404);
         }
 
+        $currencyExport = $request->query('schema') === '2';
         $days = max(1, min(730, (int) $request->query('days', 365)));
         $tz   = 'Asia/Kolkata';
         $from = Carbon::now($tz)->subDays($days - 1)->startOfDay();
 
         $rows = [];
-        Lead::query()
+        Lead::prospects()
             ->where('created_at', '>=', $from->copy()->utc())
-            ->select(['created_at', 'channel', 'status', 'score', 'deal_value'])
+            ->select(['created_at', 'channel', 'status', 'score', 'deal_value', 'deal_currency'])
             ->orderBy('created_at')
             ->chunk(500, function ($leads) use (&$rows, $tz) {
                 foreach ($leads as $lead) {
@@ -52,7 +53,7 @@ class KpiExportController extends Controller
                     $key     = "{$date}|{$channel}";
                     $row     = &$rows[$key];
                     $row ??= ['date' => $date, 'channel' => $channel, 'leads' => 0, 'qualified' => 0, 'meetings' => 0,
-                              'proposals' => 0, 'won' => 0, 'lost' => 0, 'revenue_won' => 0.0, 'score_total' => 0];
+                              'proposals' => 0, 'won' => 0, 'lost' => 0, 'inr' => 0.0, 'usd' => 0.0, 'unclassified' => 0.0, 'score_total' => 0];
                     $status = $lead->status === 'converted' ? 'won' : $lead->status;
                     $row['leads']++;
                     $row['qualified'] += (int) in_array($status, self::QUALIFIED, true);
@@ -60,7 +61,14 @@ class KpiExportController extends Controller
                     $row['proposals'] += (int) in_array($status, self::PROPOSAL, true);
                     $row['won']       += (int) ($status === 'won');
                     $row['lost']      += (int) ($status === 'lost');
-                    $row['revenue_won'] += $status === 'won' ? (float) $lead->deal_value : 0;
+                    if ($status === 'won' && $lead->deal_value !== null) {
+                        $bucket = match ($lead->deal_currency) {
+                            'INR' => 'inr',
+                            'USD' => 'usd',
+                            default => 'unclassified',
+                        };
+                        $row[$bucket] += (float) $lead->deal_value;
+                    }
                     $row['score_total'] += (int) $lead->score;
                     unset($row);
                 }
@@ -70,12 +78,13 @@ class KpiExportController extends Controller
         // ?header=0 omits the header row, for a Google Sheet that keeps fixed
         // headers in row 1 so Looker Studio can read the fields before any data.
         if ($request->query('header') !== '0') {
-            fputcsv($out, self::COLUMNS);
+            fputcsv($out, $currencyExport ? [...self::COLUMNS, 'revenue_won_usd', 'revenue_won_unclassified'] : self::COLUMNS);
         }
         foreach ($rows as $r) {
             fputcsv($out, [
                 $r['date'], $r['channel'], $r['leads'], $r['qualified'], $r['meetings'], $r['proposals'],
-                $r['won'], $r['lost'], round($r['revenue_won'], 2), round($r['score_total'] / max(1, $r['leads']), 1),
+                $r['won'], $r['lost'], round($r['inr'] + ($currencyExport ? 0 : $r['unclassified']), 2), round($r['score_total'] / max(1, $r['leads']), 1),
+                ...($currencyExport ? [round($r['usd'], 2), round($r['unclassified'], 2)] : []),
             ]);
         }
         rewind($out);

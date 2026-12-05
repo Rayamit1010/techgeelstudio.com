@@ -23,16 +23,22 @@ class PublishScheduledBlogs extends Command
             return self::SUCCESS;
         }
 
+        $published = $blocked = 0;
         foreach ($blogs as $blog) {
-            $blog->update([
-                'status'       => 'published',
-                'published_at' => $blog->scheduled_at,
-            ]);
-            $this->info("Published: {$blog->title}");
-            Log::info("[BlogScheduler] Published blog #{$blog->id}: {$blog->title}");
+            try {
+                $blog->update([
+                    'status'       => 'published',
+                    'published_at' => $blog->scheduled_at,
+                ]);
+                $published++;
+                $this->info("Published: {$blog->title}");
+                Log::info("[BlogScheduler] Published blog #{$blog->id}: {$blog->title}");
+            } catch (\Illuminate\Validation\ValidationException) {
+                $blocked++;
+                $this->warn("Blog #{$blog->id} is blocked pending editorial or image verification.");
+            }
         }
-
-        $this->info("Published {$blogs->count()} blog(s).");
-        return self::SUCCESS;
+        $this->info("Published {$published} blog(s); {$blocked} blocked.");
+        return $blocked > 0 ? self::FAILURE : self::SUCCESS;
     }
 }

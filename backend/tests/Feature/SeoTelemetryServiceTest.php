@@ -78,7 +78,7 @@ class SeoTelemetryServiceTest extends TestCase
 
         $user = User::factory()->create();
 
-        Blog::create([
+        Blog::withoutEvents(fn () => Blog::create([
             'slug' => 'thin-blog-post',
             'title' => 'Thin Blog Post',
             'excerpt' => 'Short excerpt',
@@ -95,7 +95,7 @@ class SeoTelemetryServiceTest extends TestCase
             'status' => 'published',
             'author_id' => $user->id,
             'published_at' => now()->subDay(),
-        ]);
+        ]));
 
         $audit = app(SeoTelemetryService::class)->getAuditSnapshotForUser($user->id);
 

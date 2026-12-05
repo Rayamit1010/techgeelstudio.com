@@ -39,6 +39,7 @@ class SeoAutopilotCommand extends Command
 
         $this->info("Running {$phase} SEO pipeline for {$users->count()} user(s)...");
 
+        $failed = false;
         foreach ($users as $user) {
             $this->info("  → User #{$user->id} ({$user->email})");
 
@@ -47,7 +48,10 @@ class SeoAutopilotCommand extends Command
                     ? $service->runWeeklyPipeline($user->id)
                     : $service->runDailyPipeline($user->id);
 
-                if (!empty($result['skipped'])) {
+                if (($result['success'] ?? false) !== true) {
+                    $failed = true;
+                    $this->error('SEO pipeline did not complete successfully.');
+                } elseif (!empty($result['skipped'])) {
                     $this->line("    Skipped (already ran recently).");
                 } else {
                     $blogs = $result['blogs_created'] ?? 0;
@@ -57,6 +61,7 @@ class SeoAutopilotCommand extends Command
                 Log::info("[SeoAutopilot] {$phase} pipeline complete for user #{$user->id}", $result);
 
             } catch (\Throwable $e) {
+                $failed = true;
                 $this->error("    Failed: " . $e->getMessage());
                 Log::error("[SeoAutopilot] Pipeline failed for user #{$user->id}: " . $e->getMessage(), [
                     'exception' => $e,
@@ -70,6 +75,6 @@ class SeoAutopilotCommand extends Command
         }
 
         $this->info("SEO autopilot {$phase} run complete.");
-        return self::SUCCESS;
+        return $failed ? self::FAILURE : self::SUCCESS;
     }
 }

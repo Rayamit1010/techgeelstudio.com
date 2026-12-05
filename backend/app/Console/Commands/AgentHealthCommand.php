@@ -139,9 +139,8 @@ class AgentHealthCommand extends Command
             return self::SUCCESS;
         }
 
-        $this->notify($problem, $fleetDown, $report, count($overdue), count($failing));
-
-        return self::SUCCESS;
+        return $this->notify($problem, $fleetDown, $report, count($overdue), count($failing))
+            ? self::SUCCESS : self::FAILURE;
     }
 
 
@@ -169,11 +168,10 @@ class AgentHealthCommand extends Command
         if (is_file($key) && (time() - (int) filemtime($key)) < self::REALERT_HOURS * 3600) {
             return true;
         }
-        @touch($key);
         return false;
     }
 
-    private function notify(bool $problem, bool $fleetDown, string $report, int $overdue, int $failing): void
+    private function notify(bool $problem, bool $fleetDown, string $report, int $overdue, int $failing): bool
     {
         $subject = $fleetDown
             ? 'CRITICAL: every TechGeekStudio agent is overdue'
@@ -193,12 +191,17 @@ class AgentHealthCommand extends Command
                 $mail->cc($cc);
             }
             $mail->send(new AgentHealthAlertMail($subject, $report, $dashboardUrl));
+            if ($problem) {
+                @touch(storage_path('app/agent-health-last-alert'));
+            }
             $this->info("Alert sent to {$to}");
+            return true;
         } catch (\Throwable $e) {
             // If mail is down the alert must still survive somewhere findable —
             // production SMTP was silently misconfigured for weeks.
             Log::error('[agents:health] alert email failed', ['error' => $e->getMessage(), 'report' => $report]);
             $this->error('Email failed (logged): ' . $e->getMessage());
+            return false;
         }
     }
 

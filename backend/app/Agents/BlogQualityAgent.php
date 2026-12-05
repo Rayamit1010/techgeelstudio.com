@@ -92,7 +92,7 @@ class BlogQualityAgent extends BaseAgent
         $blogs = Blog::where('status', 'ai_review')
             ->where(function ($q) {
                 $q->whereNull('schema_markup')
-                  ->orWhereRaw("JSON_EXTRACT(schema_markup, '$.quality_score') IS NULL");
+                  ->orWhereRaw("JSON_EXTRACT(schema_markup, '$.quality_revision') IS NULL");
             })
             ->limit($maxPerRun)
             ->get();
@@ -112,6 +112,8 @@ class BlogQualityAgent extends BaseAgent
                 $updates = [];
                 if ($autoFix) {
                     $updates = $this->autoFixIssues($ai, $blog, $issues);
+                    $blog->fill($updates);
+                    [$score, $breakdown, $issues] = $this->scoreBlog($blog);
                 }
 
                 // Store quality report in schema_markup
@@ -121,6 +123,7 @@ class BlogQualityAgent extends BaseAgent
                 $markup['quality_issues']    = $issues;
                 $markup['quality_checked_at']= now()->toIso8601String();
                 $markup['quality_passed']    = $score >= $passThreshold;
+                $markup['quality_revision']  = $blog->editorialRevision();
 
                 $updates['schema_markup'] = $markup;
 
@@ -154,7 +157,7 @@ class BlogQualityAgent extends BaseAgent
         }
 
         $summary = "Blog quality — passed:{$passed} blocked:{$blocked} failed:{$failed}";
-        return AgentResult::success($summary, compact('passed', 'blocked', 'failed'));
+        return $failed > 0 ? AgentResult::failure($summary, compact('passed', 'blocked', 'failed')) : AgentResult::success($summary, compact('passed', 'blocked', 'failed'));
     }
 
     /**

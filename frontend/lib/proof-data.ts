@@ -1,3 +1,5 @@
+export const opulentEchoesCasePath = "/portfolio/opulent-echoes/";
+
 export interface SelectedWorkCard {
   name: string;
   sector: string;

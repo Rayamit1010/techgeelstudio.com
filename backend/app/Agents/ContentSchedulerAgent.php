@@ -57,7 +57,7 @@ class ContentSchedulerAgent extends BaseAgent
         }
 
         $summary = "Published {$published} scheduled post(s)" . ($skipped ? ", {$skipped} failed" : '');
-        return $published > 0
+        return $skipped === 0 && $published > 0
             ? AgentResult::success($summary, ['published' => $published, 'skipped' => $skipped])
             : AgentResult::failure($summary, ['skipped' => $skipped]);
     }

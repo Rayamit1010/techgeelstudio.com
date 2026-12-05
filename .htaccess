@@ -281,6 +281,9 @@ RewriteRule ^blog/automate-digital-marketing-complete-guide-2026/?$ /services/ai
   # slugs), so slug-preserving redirects landed on a noindexed placeholder, and
   # /blogs/category/* wasn't caught at all → 404. Consolidate every old blog URL
   # — index, posts, and categories — straight to the blog hub.
+  # Verified retired posts have no topical replacement. Return the real 404
+  # (with the existing custom error page), not a redirect to an unrelated hub.
+  RewriteRule ^blogs/(swot-analysis-for-students-growth-strategy-with-examples|search-google-or-type-a-url-what-it-means-when-to-use-each|top-social-media-project-ideas-for-students-in-2025)/?$ - [R=404,L]
   RewriteRule ^blogs(/.*)?$      /blog/ [R=301,L]
 
   # ── Blog duplicate → canonical (301): consolidate orphaned duplicate pages ──
