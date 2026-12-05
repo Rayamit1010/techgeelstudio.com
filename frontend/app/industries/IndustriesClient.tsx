@@ -3,6 +3,18 @@ import Link from "next/link";
 
 const industries = [
   {
+    slug: "property-management", icon: "▤", title: "Property Management",
+    subtitle: "Win more property-owner inquiries", color: "#20523e",
+    desc: "SEO, Google Ads and property management website design for U.S. companies looking for landlord and owner leads.",
+    services: ["Owner Lead Generation", "Local SEO", "Google Ads", "Website Design"],
+  },
+  {
+    slug: "property-maintenance", icon: "◇", title: "Property Maintenance",
+    subtitle: "Get service calls and requests for bids", color: "#20523e",
+    desc: "Marketing for U.S. maintenance contractors, handyman companies and rental turnover teams that want work in their actual service areas.",
+    services: ["Local SEO", "Google Ads", "Estimate Requests", "CRM Follow-Up"],
+  },
+  {
     slug: "real-estate",
     icon: "🏢",
     title: "Real Estate",
@@ -97,7 +109,7 @@ export default function IndustriesClient() {
             Generic marketing doesn&apos;t work. We build strategies that understand your sector&apos;s unique buyer journey, competition, and conversion dynamics.
           </p>
           <div className="ind-hero__stats">
-            <div><span>8</span><label>Core Sectors</label></div>
+            <div><span>{industries.length}</span><label>Core Sectors</label></div>
             <div><span>20+</span><label>Projects Delivered</label></div>
             <div><span>16</span><label>Cities Served</label></div>
           </div>

@@ -41,6 +41,28 @@ for (const route of ["/", "/contact/", "/technologies/"]) {
   assert.ok(!footer.includes(".footer::before"), "footer decoration must not paint over links");
 }
 
+const usRoutes = ["/us/", "/industries/property-management/", "/industries/property-maintenance/"];
+const map = await readFile(join(root, "sitemap.xml"), "utf8");
+const titles = new Set();
+for (const target of usRoutes) {
+  const markup = (await html(target)).replace(/<script\b[\s\S]*?<\/script>/g, "");
+  const canonical = 'https://techgeekstudio.com' + target;
+  assert.ok(markup.includes('rel="canonical" href="' + canonical + '"'), "missing self-canonical: " + target);
+  assert.ok(map.includes("<loc>" + canonical + "</loc>"), "missing sitemap entry: " + target);
+  assert.equal((markup.match(/<h1\b/g) ?? []).length, 1, "expected one market page H1: " + target);
+  assert.ok(markup.includes('lang="en-US"'), "missing locale for " + target);
+  assert.ok(markup.includes('href="/contact/?topic=us-'), "missing market inquiry context: " + target);
+  const title = markup.match(/<title>([^<]+)<\/title>/)?.[1];
+  assert.ok(title && !titles.has(title), "missing or duplicate page title: " + target);
+  titles.add(title);
+}
+for (const route of ["/", "/locations/", "/services/", "/industries/", "/services/google-ads/", "/services/web-design/", "/services/lead-generation/"]) {
+  const markup = (await html(route)).replace(/<script\b[\s\S]*?<\/script>/g, "");
+  const main = markup.match(/<main[^>]*>[\s\S]*?<\/main>/)?.[0] ?? "";
+  const targets = route === "/industries/" ? usRoutes.slice(1) : ["/", "/services/google-ads/", "/services/web-design/", "/services/lead-generation/"].includes(route) ? usRoutes : usRoutes.slice(0, 1);
+  for (const target of targets) assert.ok(main.includes('href="' + target + '"') || main.includes('href="' + target.slice(0, -1) + '"'), "missing " + target + " contextual link on " + route);
+}
+
 const blog = await html("/blog/");
 assert.ok(blog.includes('id="blog-search"') && blog.includes('for="blog-search"'), "search field label missing");
 assert.ok(blog.includes('aria-label="Filter articles by topic"') && blog.includes('aria-pressed="true"'), "filter state missing");

@@ -44,6 +44,7 @@ const locationGroups = [
 // Countries we serve remotely from Delhi. Separate from the India city pages
 // because there is no office in these markets — see lib/markets.ts.
 const REMOTE_MARKETS = [
+  { href: "/us/", name: "United States", desc: "Our primary market for remote SEO, Google Ads, and web development" },
   { href: "/uk", name: "United Kingdom", desc: "SEO, ads and websites for UK businesses" },
   { href: "/australia", name: "Australia", desc: "SEO, ads and Shopify for Australian businesses" },
   { href: "/uae", name: "United Arab Emirates", desc: "Dubai and Abu Dhabi, 1½ hours apart from us" },

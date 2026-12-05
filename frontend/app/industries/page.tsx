@@ -4,7 +4,7 @@ import IndustriesClient from "./IndustriesClient";
 
 export const metadata: Metadata = {
   title: "Industries We Serve | Digital Marketing",
-  description: "TechGeekStudio delivers AI-powered digital marketing and technology solutions tailored for real estate, e-commerce, healthcare, SaaS, education, and more.",
+  description: "TechGeekStudio delivers AI-powered digital marketing and technology solutions tailored for property management, property maintenance, real estate, e-commerce, healthcare, SaaS, and more.",
   alternates: { canonical: "https://techgeekstudio.com/industries" },
   openGraph: {
     title: "Industries We Serve — TechGeekStudio",

@@ -6,18 +6,18 @@ import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 
 export const metadata: Metadata = {
   title: "Digital Marketing Services | SEO, PPC & AI",
-  description: "Explore full-stack digital marketing services — SEO, Google Ads, social media, content, AI automation, and web design. Built for Indian businesses ready to scale.",
+  description: "Explore full-stack digital marketing services — SEO, Google Ads, social media, content, AI automation, and web design. For U.S. businesses and other markets, with remote delivery from Delhi.",
   alternates: { canonical: "https://techgeekstudio.com/services" },
   openGraph: {
-    title: "Digital Marketing Services India | TechGeekStudio",
-    description: "SEO, PPC, Social Media, Web Design, AI Automation & AI Agents for Indian businesses ready to scale.",
+    title: "Digital Marketing Services | TechGeekStudio",
+    description: "SEO, PPC, Social Media, Web Design, AI Automation & AI Agents for U.S. businesses and other markets.",
     url: "https://techgeekstudio.com/services",
     images: [{ url: "https://techgeekstudio.com/og/home.png", width: 1200, height: 630, alt: "TechGeekStudio Services" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Digital Marketing Services India | TechGeekStudio",
-    description: "SEO, PPC, Social Media, Web Design, and AI Automation for Indian businesses.",
+    title: "Digital Marketing Services | TechGeekStudio",
+    description: "SEO, PPC, Social Media, Web Design, and AI Automation for U.S. businesses and other markets.",
     images: ["https://techgeekstudio.com/og/home.png"],
   },
 };
@@ -45,7 +45,7 @@ const services = [
       </svg>
     ),
     title: "Pay-Per-Click Advertising",
-    headline: "Every Rupee Working Harder.",
+    headline: "Make Your Ad Budget Work Harder.",
     desc: "Google Ads, Meta Ads, and programmatic advertising managed by certified experts. We don't just spend your budget — we engineer ROAS you can take to your board.",
     results: ["Budget waste audit", "Conversion tracking cleanup", "Creative testing plan"],
   },
@@ -388,6 +388,7 @@ export default function ServicesPage() {
             <Link href={technologiesPath} className="btn btn-outline">Explore Development Technologies</Link>
             <Link href="/services/ai-search-visibility/" className="btn btn-outline">AI Search Visibility Audit</Link>
             <Link href="/services/white-label/" className="btn btn-outline">White Label SEO &amp; PPC</Link>
+            <Link href="/us/" className="btn btn-outline">Marketing for U.S. Businesses</Link>
           </div>
           <div className="services-full-list">
             {services.map((svc, i) => (

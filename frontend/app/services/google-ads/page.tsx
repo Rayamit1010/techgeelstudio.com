@@ -1,22 +1,23 @@
+import USServiceLinks from "@/components/sections/USServiceLinks";
 import type { Metadata } from "next";
 import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate";
 import FAQSection from "@/components/sections/FAQSection";
 import { serviceProofContent } from "@/lib/proof-data";
 
 export const metadata: Metadata = {
-  title: "Google Ads Management Agency in India",
-  description: "Google Search, Shopping, Performance Max and YouTube campaign management, with account reviews, conversion tracking and search-term optimization.",
+  title: "Google Ads Management Agency",
+  description: "Google Search, Shopping, Performance Max and YouTube campaign management, with account reviews, conversion tracking and search-term optimization for U.S. businesses and other markets.",
   alternates: { canonical: "https://techgeekstudio.com/services/google-ads" },
   keywords: "google ads management india, google ads agency india, google adwords management, google ads expert india, google ads services",
   openGraph: {
-    title: "Google Ads Management India | TechGeekStudio",
+    title: "Google Ads Management Agency | TechGeekStudio",
     description: "Google Ads management that stops wasted budget — we fix tracking, restructure campaigns, and scale what converts.",
     url: "https://techgeekstudio.com/services/google-ads",
     images: [{ url: "https://techgeekstudio.com/og/ppc.png", width: 1200, height: 630, alt: "Google Ads Management India" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Google Ads Management India | TechGeekStudio",
+    title: "Google Ads Management Agency | TechGeekStudio",
     description: "Google Ads management: fix tracking, cut waste, scale leads.",
     images: ["https://techgeekstudio.com/og/ppc.png"],
   },
@@ -26,10 +27,10 @@ const serviceJsonLd = {
   "@context": "https://schema.org",
   "@type": "Service",
   name: "Google Ads Management India",
-  description: "Professional Google Ads management services in India. Google Search, Shopping, Display, and YouTube campaign management for Indian businesses.",
+  description: "Google Ads management for U.S. businesses and other markets, covering Search, Shopping, Display, and YouTube.",
   url: "https://techgeekstudio.com/services/google-ads",
   provider: { "@type": "Organization", "@id": "https://techgeekstudio.com/#organization", name: "TechGeekStudio" },
-  areaServed: { "@type": "Country", name: "India" },
+  areaServed: ["United States", "India"].map((name) => ({ "@type": "Country", name })),
   offers: { "@type": "Offer", price: "25000", priceCurrency: "INR", availability: "https://schema.org/InStock" },
 };
 
@@ -94,6 +95,7 @@ export default function GoogleAdsServicePage() {
         title="Google Ads FAQs"
         subtitle="Common questions about Google Ads management costs, timelines, and results for Indian businesses."
       />
+      <USServiceLinks type="search" />
     </>
   );
 }

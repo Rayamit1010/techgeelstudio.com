@@ -1,3 +1,4 @@
+import USServiceLinks from "@/components/sections/USServiceLinks";
 import type { Metadata } from "next";
 import Link from "next/link";
 import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate";
@@ -5,18 +6,18 @@ import FAQSection from "@/components/sections/FAQSection";
 import { serviceProofContent } from "@/lib/proof-data";
 
 export const metadata: Metadata = {
-  title: "SEO Services India | Rank Higher, Drive More Leads", // template adds brand
-  description: "Data-driven SEO services across technical audits, keyword strategy, on-page optimization, link building, and local SEO. Clients see ranking results within 90 days.",
+  title: "SEO Agency | Technical, Local & Content SEO", // template adds brand
+  description: "SEO services for businesses targeting the U.S. and other markets: technical audits, content, keyword strategy, and local search.",
   alternates: { canonical: "https://techgeekstudio.com/services/seo" },
   openGraph: {
-    title: "SEO Services India | Rank Higher, Drive More Leads | TechGeekStudio",
-    description: "Data-driven SEO services across technical audits, keyword strategy, on-page optimization, and local SEO. Ranking results within 90 days.",
+    title: "SEO Agency | Technical, Local & Content SEO | TechGeekStudio",
+    description: "Technical audits, keyword strategy, content and local SEO for U.S. businesses and other markets.",
     url: "https://techgeekstudio.com/services/seo",
     images: [{ url: "https://techgeekstudio.com/og/seo.png", width: 1200, height: 630, alt: "TechGeekStudio SEO Services" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "SEO Services India | Technical SEO, Content & Local SEO | TechGeekStudio",
+    title: "SEO Agency | Technical, Local & Content SEO | TechGeekStudio",
     description: "AI-assisted SEO for technical cleanup, content strategy, internal links, and local SEO.",
     images: ["https://techgeekstudio.com/og/seo.png"],
   },
@@ -186,6 +187,7 @@ export default function SeoServicePage() {
         </div>
       </section>
       <FAQSection pageSlug="services/seo" title="SEO Services FAQs" subtitle="Detailed answers about our AI-powered SEO services, timelines, and what to expect." />
+      <USServiceLinks type="search" />
     </>
   );
 }

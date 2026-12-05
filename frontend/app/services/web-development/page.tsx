@@ -1,17 +1,18 @@
+import USServiceLinks from "@/components/sections/USServiceLinks";
 import type { Metadata } from "next";
 import ServiceDetailTemplate from "@/components/templates/ServiceDetailTemplate";
 import FAQSection from "@/components/sections/FAQSection";
 import HostingerPartnerSection from "@/components/common/HostingerPartner";
 
 export const metadata: Metadata = {
-  title: "Website Development Company India | Next.js, WordPress & Laravel", // template adds brand
+  title: "Website Development Company | Next.js, WordPress & Laravel", // template adds brand
   description:
     "Website development services for businesses: fast Next.js and WordPress websites, Laravel back ends, web applications, payment and CRM integrations, and migrations that keep your rankings.",
   alternates: { canonical: "https://techgeekstudio.com/services/web-development" },
   keywords:
     "website development company india, web development services india, website development company delhi, wordpress development, next.js development, custom web application development",
   openGraph: {
-    title: "Website Development Company India | TechGeekStudio",
+    title: "Website Development Company | TechGeekStudio",
     description:
       "Next.js and WordPress websites, Laravel back ends, web apps, integrations and migrations that keep your rankings.",
     url: "https://techgeekstudio.com/services/web-development",
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Website Development Company India | TechGeekStudio",
+    title: "Website Development Company | TechGeekStudio",
     description: "Fast websites, web apps and integrations built on Next.js, WordPress and Laravel.",
     images: ["https://techgeekstudio.com/og/web-development.png"],
   },
@@ -154,6 +155,7 @@ export default function WebDevelopmentServicePage() {
         title="Website Development FAQs"
         subtitle="Platforms, timelines, ownership and what a website development project costs."
       />
+      <USServiceLinks type="website" />
     </>
   );
 }
