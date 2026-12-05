@@ -1,3 +1,4 @@
+import { blogShareImage } from "@/lib/blog-cover";
 import { correctedArticleContent } from "@/lib/editorial-corrections";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -225,7 +226,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
   const title = stripBrandSuffix(post.seo_title || post.title);
   const description = post.seo_description || post.excerpt;
-  const image = post.featured_image || "/og/blog.png";
+  const image = blogShareImage(post);
   return {
     title, description,
     keywords: post.target_keyword,
@@ -264,7 +265,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const articleSchema = post ? {
     "@context": "https://schema.org", "@type": "BlogPosting",
     headline: post.title, description: post.excerpt,
-    image: post.featured_image || "https://techgeekstudio.com/og/blog.png",
+    image: blogShareImage(post),
     author: { "@type": "Person", name: post.author?.name || "TechGeekStudio" },
     publisher: { "@type": "Organization", name: "TechGeekStudio", logo: { "@type": "ImageObject", url: "https://techgeekstudio.com/logo.png" } },
     datePublished: post.published_at,

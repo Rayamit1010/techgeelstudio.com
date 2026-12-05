@@ -1,9 +1,10 @@
 "use client";
+import { blogShareImage } from "@/lib/blog-cover";
 import { correctedArticleAnchorLinks, correctedArticleContent } from "@/lib/editorial-corrections";
 import { contentText, summaryPoints, hasArticleFaq, tocLabel } from "@/lib/content-text";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import BlogCover from "@/components/BlogCover";
 import { marked } from "marked";
 import DOMPurify from "isomorphic-dompurify";
 import CtaBanner from "@/components/sections/CtaBanner";
@@ -375,11 +376,9 @@ function RelatedPosts({ posts, color }: { posts: RelatedPost[]; color: string })
         <div className="related-grid">
           {posts.map(post => (
             <Link key={post.id} href={`/blog/${post.slug}`} className="related-card card">
-              {post.featured_image && (
-                <div className="related-card-img">
-                  <Image src={post.featured_image} alt={post.title} width={400} height={220} unoptimized style={{ objectFit: "cover", width: "100%", height: "100%" }} />
+              <div className="related-card-img">
+                  <BlogCover post={post} alt="" width={400} height={220} style={{ objectFit: "cover", width: "100%", height: "100%" }} />
                 </div>
-              )}
               <div className="related-card-body">
                 {post.category && <span className="related-cat" style={{ color }}>{post.category.name}</span>}
                 <h3 className="related-card-title">{post.title}</h3>
@@ -571,10 +570,9 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
     }
     setMeta('meta[property="og:title"]', post.title);
     setMeta('meta[name="twitter:title"]', post.title);
-    if (post.featured_image) {
-      setMeta('meta[property="og:image"]', post.featured_image);
-      setMeta('meta[name="twitter:image"]', post.featured_image);
-    }
+    const shareImage = blogShareImage(post);
+    setMeta('meta[property="og:image"]', shareImage);
+    setMeta('meta[name="twitter:image"]', shareImage);
     setMeta('meta[property="og:url"]', `https://techgeekstudio.com/blog/${realSlug}/`);
     // Canonical link
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
@@ -650,13 +648,11 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
 
         {/* ── Hero ── */}
         <section className="blog-hero">
-          {post.featured_image && (
-            <div className="blog-hero-img">
-              <Image src={post.featured_image} alt={post.title} width={1200} height={630} priority sizes="100vw" style={{ objectFit: "cover", width: "100%", height: "100%" }} unoptimized />
+          <div className="blog-hero-img">
+              <BlogCover post={post} alt="" width={1200} height={630} priority sizes="100vw" style={{ objectFit: "cover", width: "100%", height: "100%" }} />
               <div className="blog-hero-img__overlay" />
             </div>
-          )}
-          <div className={`blog-hero-content container${post.featured_image ? " blog-hero-content--over-img" : ""}`}>
+          <div className="blog-hero-content container blog-hero-content--over-img">
             <div style={{ marginBottom: "1.25rem" }}>
               <Link href="/blog" className="back-link">← Back to Blog</Link>
             </div>

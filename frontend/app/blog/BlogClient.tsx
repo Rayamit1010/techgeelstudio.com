@@ -3,7 +3,7 @@ import styles from "./BlogBrowse.module.css";
 import { contentText } from "@/lib/content-text";
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import BlogCover from "@/components/BlogCover";
 import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
 
 interface BlogPost {
@@ -191,11 +191,7 @@ export default function BlogClient({ initialPosts = [] }: BlogClientProps) {
                         background: `linear-gradient(135deg, ${categoryColors[featured.category?.name || ""] || "#2563EB"}20, var(--color-bg-card))`,
                       }}
                     >
-                      {featured.featured_image ? (
-                        <Image src={featured.featured_image} alt={featured.title} width={800} height={420} sizes="(max-width: 768px) 100vw, 50vw" style={{ objectFit: "cover", width: "100%", height: "100%" }} unoptimized />
-                      ) : (
-                        <div style={{ fontSize: "1.5rem", fontWeight: 700, color: "var(--color-text-muted)", opacity: 0.3 }}>Featured</div>
-                      )}
+                      <BlogCover post={featured} alt="" width={800} height={420} sizes="(max-width: 768px) 100vw, 50vw" style={{ objectFit: "cover", width: "100%", height: "100%" }} />
                     </div>
                     <div className={styles.featuredBody}>
                       <span
@@ -278,13 +274,7 @@ export default function BlogClient({ initialPosts = [] }: BlogClientProps) {
                             background: `linear-gradient(135deg, ${color}20, var(--color-bg-card))`,
                           }}
                         >
-                          {post.featured_image ? (
-                            <Image src={post.featured_image} alt={post.title} width={400} height={225} sizes="(max-width: 768px) 100vw, 33vw" style={{ objectFit: "cover", width: "100%", height: "100%" }} unoptimized />
-                          ) : (
-                            <div style={{ fontSize: "2.5rem", fontWeight: 800, opacity: 0.25, color }}>
-                              {post.category?.name?.[0] || "B"}
-                            </div>
-                          )}
+                          <BlogCover post={post} alt="" width={400} height={225} sizes="(max-width: 768px) 100vw, 33vw" style={{ objectFit: "cover", width: "100%", height: "100%" }} />
                         </div>
                         <div style={{ padding: "1.25rem", display: "flex", flexDirection: "column", gap: "0.6rem", flex: 1 }}>
                           <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
