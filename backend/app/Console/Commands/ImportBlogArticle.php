@@ -11,7 +11,7 @@ use Illuminate\Console\Command;
  * Publish an article written outside the autopilot (by a person, or drafted
  * and checked elsewhere) through the same pipeline the autopilot uses:
  * FAQ block and schema, featured and section images, internal links,
- * backlinks from older posts, and IndexNow.
+ * and backlinks from older posts. Search notification is verified later.
  *
  * The file is JSON: keyword, title, meta_title, meta_description, tags[],
  * faqs[{question, answer}], content (markdown).

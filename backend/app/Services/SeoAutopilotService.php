@@ -646,7 +646,7 @@ PROMPT;
 
     /**
      * Publish an article prepared outside the daily run (blog:import-article)
-     * through the same pipeline: dedup guard, images, internal links, IndexNow.
+     * through the same pipeline: dedup guard, images and internal links.
      */
     public function publishPrepared(array $result, int $userId): Blog
     {
