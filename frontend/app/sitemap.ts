@@ -1,3 +1,4 @@
+import { elPasoCasePath } from "@/lib/el-paso-case";
 export const dynamic = "force-static";
 
 import type { MetadataRoute } from "next";
@@ -90,6 +91,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    { url: SITE_URL.replace(/\/$/, "") + elPasoCasePath, lastModified: new Date("2026-12-05"), changeFrequency: "monthly", priority: 0.8 },
     {
       url: `${SITE_URL}/pricing`,
       lastModified: STATIC_DATES.pricing,
