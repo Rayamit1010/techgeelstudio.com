@@ -20,7 +20,7 @@ const sections = [
   },
   {
     title: "3. Cookies",
-    content: `Our website uses essential cookies to ensure basic functionality. We may use analytics cookies (with your consent) to understand how visitors interact with our site. You can control cookie preferences through your browser settings.`,
+    content: `Our website uses essential cookies to ensure basic functionality. We may use analytics cookies (with your consent) to understand how visitors interact with our site. You can control cookie preferences through your browser settings. Where our optional Meta measurement is available, use Meta privacy settings to allow or decline it. Your choice does not affect your ability to submit a form or complete a payment.`,
   },
   {
     title: "4. Data Storage & Security",
@@ -28,7 +28,7 @@ const sections = [
   },
   {
     title: "5. Third-Party Services",
-    content: `We use Cloudflare (security and CDN), Google Analytics (website analytics), and email service providers to operate our business. These services have their own privacy policies. We ensure any third party we engage with maintains adequate data protection standards.`,
+    content: `We use Cloudflare (security and CDN), Google Analytics (website analytics), and email service providers to operate our business. When you allow Meta measurement, Meta can receive public page visits and successful contact, newsletter or payment events for ad measurement. Submitted contact details used to match these events are hashed before sending. These services have their own privacy policies. We ensure any third party we engage with maintains adequate data protection standards.`,
   },
   {
     title: "6. Your Rights",

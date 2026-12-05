@@ -8,9 +8,8 @@ use Illuminate\Support\Facades\Log;
 /**
  * Meta (Facebook) Conversions API — server-side events.
  *
- * Sends conversion events directly to Meta with hashed PII, so they survive
- * ad-blockers, iOS ITP, and missing browser pixels. Env-gated: no-ops (and
- * never throws) unless META_PIXEL_ID + META_CAPI_TOKEN are configured.
+ * Sends consented conversion events directly to Meta. No-ops unless
+ * META_PIXEL_ID and META_CAPI_TOKEN are configured.
  *
  * This is the single source of truth for Meta CONVERSIONS (Lead, Purchase).
  * The browser Pixel (MarketingTags.tsx) still handles PageView/reach.
@@ -21,18 +20,19 @@ class MetaCapiService
 
     public function configured(): bool
     {
-        return (bool) config('services.meta.pixel_id') && (bool) config('services.meta.capi_token');
+        return preg_match('/^[0-9]{8,22}$/D', (string) config('services.meta.pixel_id')) === 1
+            && (bool) config('services.meta.capi_token');
     }
 
     /**
      * @param array{
      *   email?:?string, phone?:?string, ip?:?string, user_agent?:?string,
-     *   event_id?:?string, event_source_url?:?string, custom_data?:array
+     *   consent?:bool, event_id?:?string, event_source_url?:?string, custom_data?:array
      * } $opts
      */
     public function track(string $eventName, array $opts = []): void
     {
-        if (!$this->configured()) {
+        if (($opts['consent'] ?? false) !== true || ! $this->configured()) {
             return;
         }
 
@@ -63,19 +63,18 @@ class MetaCapiService
         if (!empty($opts['custom_data']))      $event['custom_data']      = $opts['custom_data'];
 
         try {
-            $resp = Http::asJson()->post(
-                'https://graph.facebook.com/' . self::GRAPH_VERSION . "/{$pixelId}/events?access_token={$token}",
+            $resp = Http::asJson()->withToken($token)->connectTimeout(2)->timeout(4)->post(
+                'https://graph.facebook.com/' . self::GRAPH_VERSION . "/{$pixelId}/events",
                 ['data' => [$event]]
             );
             if (!$resp->successful()) {
                 Log::warning('Meta CAPI event failed', [
                     'event'  => $eventName,
                     'status' => $resp->status(),
-                    'body'   => $resp->body(),
                 ]);
             }
         } catch (\Throwable $e) {
-            Log::warning('Meta CAPI error', ['event' => $eventName, 'error' => $e->getMessage()]);
+            Log::warning('Meta CAPI error', ['event' => $eventName, 'exception' => $e::class]);
         }
     }
 }

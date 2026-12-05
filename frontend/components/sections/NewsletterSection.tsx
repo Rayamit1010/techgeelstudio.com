@@ -1,4 +1,5 @@
 "use client";
+import { metaMeasurementPayload } from "@/lib/meta-measurement";
 import { useState } from "react";
 
 export default function NewsletterSection() {
@@ -13,7 +14,7 @@ export default function NewsletterSection() {
       const res = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL || ""}/api/subscribe`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ ...metaMeasurementPayload(), email }),
       });
       // 201 (new) and 200 (already subscribed / re-subscribed) both count as success.
       setStatus(res.ok ? "success" : "error");

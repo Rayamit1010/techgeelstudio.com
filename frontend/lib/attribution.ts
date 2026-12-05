@@ -1,3 +1,5 @@
+import { metaMeasurementPayload } from "./meta-measurement";
+
 /**
  * Lead attribution: where a visitor came from, recorded in the browser and
  * sent with every lead.
@@ -19,7 +21,7 @@ const PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_con
 
 type Touch = Partial<Record<(typeof PARAMS)[number] | "referrer" | "landing_page", string>>;
 
-export type Attribution = Touch & { first_landing_page?: string };
+export type Attribution = Touch & { first_landing_page?: string } & ReturnType<typeof metaMeasurementPayload>;
 
 function read(storage: Storage, key: string): Touch | null {
   try {
@@ -84,5 +86,5 @@ export function getAttribution(): Attribution {
   const out: Attribution = { ...touch, first_landing_page: first.landing_page };
 
   // Drop empty values so the backend receives only what was observed.
-  return Object.fromEntries(Object.entries(out).filter(([, v]) => typeof v === "string" && v !== "")) as Attribution;
+  return { ...Object.fromEntries(Object.entries(out).filter(([, v]) => typeof v === "string" && v !== "")), ...metaMeasurementPayload() };
 }

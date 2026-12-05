@@ -154,16 +154,17 @@ class LeadController extends Controller
         }
 
         // Operator tests exercise CRM and owner mail without inflating ad reporting.
-        if (! $lead->is_test) {
+        $meta = \App\Support\MetaMeasurement::fromRequest($request);
+        if (! $lead->is_test && $meta !== []) {
             try {
                 app(\App\Services\MetaCapiService::class)->track('Lead', [
                     'email'            => $lead->email,
                     'phone'            => $lead->phone,
                     'ip'               => $request->ip(),
                     'user_agent'       => $request->userAgent(),
-                    'event_source_url' => $lead->source_page ?? null,
-                    'custom_data'      => ['content_name' => $lead->service_interest ?? 'lead'],
-                ]);
+                    'event_id'         => 'tgs-lead-' . $lead->id,
+                    'custom_data'      => ['content_name' => $lead->source_type],
+                ] + $meta);
             } catch (\Throwable $e) {
                 \Illuminate\Support\Facades\Log::warning('Meta CAPI lead failed', [
                     'lead_id' => $lead->id,

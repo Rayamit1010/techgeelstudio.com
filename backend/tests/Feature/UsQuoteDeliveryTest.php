@@ -35,6 +35,8 @@ class UsQuoteDeliveryTest extends TestCase
             'website' => 'https://example.com',
             'goal' => 'More calls / leads',
             'source_type' => 'contact_form',
+            'meta_consent' => true,
+            'meta_path' => '/contact',
             'service_interest' => 'SEO',
             'message' => "Landing-page interest: U.S. property {$market} marketing\nPreferred U.S. time zone: Central Time\nQuote requested: USD",
         ];
