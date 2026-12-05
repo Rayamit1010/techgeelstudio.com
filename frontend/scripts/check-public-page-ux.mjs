@@ -43,12 +43,14 @@ for (const route of ["/", "/contact/", "/technologies/"]) {
 
 const usRoutes = ["/us/", "/industries/property-management/", "/industries/property-maintenance/"];
 const map = await readFile(join(root, "sitemap.xml"), "utf8");
+// The build sets this origin (localhost in hosted CI). Page canonicals remain public.
+const sitemapOrigin = (process.env.NEXT_PUBLIC_SITE_URL || "https://techgeekstudio.com").replace(/\/+$/, "");
 const titles = new Set();
 for (const target of usRoutes) {
   const markup = (await html(target)).replace(/<script\b[\s\S]*?<\/script>/g, "");
   const canonical = 'https://techgeekstudio.com' + target;
   assert.ok(markup.includes('rel="canonical" href="' + canonical + '"'), "missing self-canonical: " + target);
-  assert.ok(map.includes("<loc>" + canonical + "</loc>"), "missing sitemap entry: " + target);
+  assert.ok(map.includes("<loc>" + sitemapOrigin + target + "</loc>"), "missing sitemap entry: " + target);
   assert.equal((markup.match(/<h1\b/g) ?? []).length, 1, "expected one market page H1: " + target);
   assert.ok(markup.includes('lang="en-US"'), "missing locale for " + target);
   assert.ok(markup.includes('href="/contact/?topic=us-'), "missing market inquiry context: " + target);
