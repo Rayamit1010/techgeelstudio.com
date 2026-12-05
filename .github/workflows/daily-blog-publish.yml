@@ -194,7 +194,16 @@ jobs:
             fi
             echo "  newest post /blog/$slug/ OK"
           fi
-          echo "Deploy verified."
+          echo "Checking the U.S. buyer and contact paths ..."
+          for attempt in 1 2 3; do
+            if SMOKE_MAX_MS=12000 node frontend/scripts/production-smoke.mjs; then
+              echo "Deploy verified."
+              exit 0
+            fi
+            [ "$attempt" -lt 3 ] && sleep 10
+          done
+          echo "::error::Public routes or sitemap did not match the release checks"
+          exit 1
 
       # ── 9. Summary ───────────────────────────────────────────────────────────
       - name: Deployment summary

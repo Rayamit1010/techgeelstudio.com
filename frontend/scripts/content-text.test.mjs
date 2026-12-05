@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { contentText, summaryPoints, hasArticleFaq, tocLabel } from '../lib/content-text.ts';
+import { correctedArticleAnchorLinks } from '../lib/editorial-corrections.ts';
 import { chatTextParts } from '../lib/chat-text.ts';
 
 test('legacy API strings become readable card text without injecting HTML', () => {
@@ -46,4 +47,15 @@ test('chat generates contact links from recognized addresses and phone numbers o
 test('very long chat messages stay plain text rather than running the formatter', () => {
   const value = 'a'.repeat(20_001) + '**no formatting**';
   assert.deepEqual(chatTextParts(value), [{ kind: 'text', text: value }]);
+});
+
+test('legacy links in the two audited articles land on their actual article sections', () => {
+  const vital = 'technical-seo-audit-checklist-for-growing-websites-Fv7V';
+  const flutter = 'flutter-app-development-company-india-complete-guide-2026-4jWn';
+  const sample = '<a href="/#why-audit">Why audit</a><a href="/#faq">FAQ</a><a href="/contact/#cta">Other page</a>';
+  assert.equal(correctedArticleAnchorLinks(vital, sample), '<a href="#why-a-technical-seo-audit-matters-now-why-audit">Why audit</a><a href="#common-questions-faq">FAQ</a><a href="/contact/#cta">Other page</a>');
+  assert.equal(correctedArticleAnchorLinks('unrelated', sample),sample);
+  const old = "<a href='#pricing-models--typical-cost-ranges-%E2%82%B9'>Price</a>";
+  assert.equal(correctedArticleAnchorLinks(flutter, old), "<a href='#pricing-models-amp-typical-cost-ranges-'>Price</a>");
+  assert.equal(correctedArticleAnchorLinks(vital,'<a data-href="/#faq" href="/contact/">Other</a>'), '<a data-href="/#faq" href="/contact/">Other</a>');
 });

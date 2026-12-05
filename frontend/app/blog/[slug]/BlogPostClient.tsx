@@ -1,5 +1,5 @@
 "use client";
-import { correctedArticleContent } from "@/lib/editorial-corrections";
+import { correctedArticleAnchorLinks, correctedArticleContent } from "@/lib/editorial-corrections";
 import { contentText, summaryPoints, hasArticleFaq, tocLabel } from "@/lib/content-text";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -117,8 +117,10 @@ function processContent(html: string): { processed: string; toc: TocItem[] } {
     let id = text.toLowerCase().replace(/[^\w\s-]/g, "").replace(/\s+/g, "-").replace(/-+/g, "-").slice(0, 64);
     if (!id) id = `section-${toc.length + 1}`;
     if (seen[id] !== undefined) { seen[id]++; id = `${id}-${seen[id]}`; } else { seen[id] = 0; }
-    toc.push({ id, text, level });
-    return `<${tag}${attrs} id="${id}">${inner}</${tag}>`;
+    // Keep existing IDs for inbound anchors, but don’t show author-supplied anchor syntax.
+    const title = inner.replace(/\s*\{#[a-z0-9-]+\}\s*$/i, "");
+    toc.push({ id, text: title.replace(/<[^>]+>/g, "").trim(), level });
+    return `<${tag}${attrs} id="${id}">${title}</${tag}>`;
   });
   return { processed, toc };
 }
@@ -627,7 +629,7 @@ export default function BlogPostClient({ slug, initialPost }: { slug: string; in
   // next step; before, all posts showed the same generic "Book Free Call".
   const postServiceSlug = serviceSlugForPost(post.title, post.target_keyword);
   const postService = postServiceSlug ? SERVICE_CTAS[postServiceSlug] : null;
-  const { processed, toc } = processContent(post.content || `<p>${contentText(post.excerpt)}</p>`);
+  const { processed, toc } = processContent(correctedArticleAnchorLinks(post.slug, post.content || `<p>${contentText(post.excerpt)}</p>`));
   const [part1, part2] = splitAtMidpoint(processed);
   const tldrPoints = extractTldr(post.excerpt, post.tldr, post.title);
   const schemaFaqs = extractFaqsFromSchema(post.schema_markup);

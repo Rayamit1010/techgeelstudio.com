@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { probe, runSmoke } from './production-smoke.mjs';
+import { paths, probe, runSmoke } from './production-smoke.mjs';
 
 const base = { baseUrl: 'https://example.invalid', maxMs: 5000, pause: async () => {} };
 const response = (status, body = '') => ({ status, text: async () => body });
@@ -46,8 +46,15 @@ test('a stalled request is aborted rather than hanging the monitor', async () =>
   assert.equal(result.reason, 'deadline_exceeded'); assert.equal(result.attempts, 2);
 });
 test('whole monitor fails if any required endpoint fails', async () => {
-  const result = await runSmoke({ ...base, fetchImpl: async url => response(url.endsWith('sitemap.xml') ? 503 : 200, '{"status":"ok"}') });
-  assert.equal(result.healthy, false); assert.equal(result.results.length, 4);
+  const result = await runSmoke({ ...base, fetchImpl: async url => {
+    const path = new URL(url).pathname;
+    if (path === '/sitemap.xml') return response(503);
+    if (path === '/api/health') return response(200, '{"status":"ok"}');
+    return response(200, `<title>Live page</title><link rel="canonical" href="${url}"/><h1>Live page</h1><section id="market-services"></section><h2 id="contact-form-title">Contact</h2>`);
+  } });
+  assert.equal(result.healthy, false);
+  assert.equal(result.results.length, paths.length);
+  assert.deepEqual(result.results.filter(r => !r.ok).map(r => r.path), ['/sitemap.xml']);
 });
 test('unsafe or unbounded configuration fails before requests', async () => {
   for (const options of [{ maxMs: NaN }, { maxMs: 0 }, { maxMs: 45001 }, { baseUrl: 'https://user:pass@example.invalid' }]) {
@@ -59,4 +66,20 @@ test('smoke URL must be an origin, not a path prefix', async () => {
   let calls = 0;
   await assert.rejects(runSmoke({ ...base, baseUrl: 'https://example.invalid/prefix', fetchImpl: async () => { calls++; return response(200); } }), /Invalid smoke origin/);
   assert.equal(calls, 0);
+});
+
+test('market routes require real content and the correct canonical, not an unrelated 200', async () => {
+  const body = path => `<title>Property marketing</title><link rel="canonical" href="${base.baseUrl}${path}"/><h1>Property marketing</h1><section id="market-services"></section>`;
+  for (const path of ['/us/', '/industries/property-management/', '/industries/property-maintenance/']) {
+    assert.equal((await probe(path, { ...base, fetchImpl: async () => response(200, body(path)) })).ok, true);
+    assert.equal((await probe(path, { ...base, fetchImpl: async () => response(200, '<title>404 — Page Not Found</title>') })).reason, 'missing_page_content');
+  }
+  assert.equal((await probe('/us/', { ...base, fetchImpl: async () => response(200, body('/industries/property-management/')) })).reason, 'wrong_page_canonical');
+});
+
+test('sitemap must list all three market pages and contact must serve the real form', async () => {
+  const sitemap = '<urlset>' + ['/us/', '/industries/property-management/', '/industries/property-maintenance/'].map(p => '<url><loc>' + base.baseUrl + p + '</loc></url>').join('') + '</urlset>';
+  assert.equal((await probe('/sitemap.xml', { ...base, fetchImpl: async () => response(200, sitemap) })).ok, true);
+  assert.equal((await probe('/sitemap.xml', { ...base, fetchImpl: async () => response(200, '<urlset></urlset>') })).reason, 'missing_market_sitemap_entries');
+  assert.equal((await probe('/contact/', { ...base, fetchImpl: async () => response(200, '<h1>Contact</h1><h2 id="contact-form-title">Contact us</h2>') })).ok, true);
 });
