@@ -83,3 +83,31 @@ test('sitemap must list all three market pages and contact must serve the real f
   assert.equal((await probe('/sitemap.xml', { ...base, fetchImpl: async () => response(200, '<urlset></urlset>') })).reason, 'missing_market_sitemap_entries');
   assert.equal((await probe('/contact/', { ...base, fetchImpl: async () => response(200, '<h1>Contact</h1><h2 id="contact-form-title">Contact us</h2>') })).ok, true);
 });
+
+test('heartbeat requires the explicit signal and rejects stale or degraded passes', async () => {
+  const { heartbeatPath } = await import('./production-smoke.mjs');
+  const payload = status => JSON.stringify({ signal: 'scheduled_agent_pass', status });
+  assert.equal((await probe(heartbeatPath, { ...base, fetchImpl: async () => response(200, payload('ok')) })).ok, true);
+  assert.equal((await probe(heartbeatPath, { ...base, fetchImpl: async () => response(200, '{"status":"ok"}') })).reason, 'invalid_heartbeat_payload');
+  for (const state of ['missing', 'stale', 'degraded', 'unavailable']) {
+    const report = await probe(heartbeatPath, { ...base, fetchImpl: async () => response(503, payload(state)) });
+    assert.equal(report.ok, false);
+    assert.equal(report.attempts, 2);
+    assert.equal(report.reason, 'heartbeat_' + state);
+  }
+});
+
+test('external smoke includes heartbeat only when enabled for the live deployment', async () => {
+  const { heartbeatPath } = await import('./production-smoke.mjs');
+  const fetchImpl = async url => {
+    const p = new URL(url).pathname;
+    if (p === heartbeatPath) return response(503, '{"signal":"scheduled_agent_pass","status":"stale"}');
+    if (p === '/api/health') return response(200, '{"status":"ok"}');
+    if (p === '/sitemap.xml') return response(200, '<urlset>' + ['/us/', '/industries/property-management/', '/industries/property-maintenance/'].map(path => '<loc>' + base.baseUrl + path + '</loc>').join('') + '</urlset>');
+    return response(200, '<h1>Live</h1><meta content="safe"><link rel="canonical" href="' + url + '"><main id="market-services"></main><div id="contact-form-title"></div>');
+  };
+  assert.equal((await runSmoke({ ...base, fetchImpl })).healthy, true);
+  const result = await runSmoke({ ...base, fetchImpl, includeAgentHeartbeat: true });
+  assert.equal(result.healthy, false);
+  assert.deepEqual(result.results.filter(x => !x.ok).map(x => x.path), [heartbeatPath]);
+});
