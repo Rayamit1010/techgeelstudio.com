@@ -35,11 +35,12 @@ Schedule::command('seo:autopilot --phase=weekly')->weeklyOn(1, '07:00')->without
 // Single entry point — agents self-regulate via their own cooldown/isDue() logic.
 // Run every 5 minutes so ContentSchedulerAgent (every_5min) gets a timely slot.
 // All other agents (30min/hourly/daily/weekly) will simply be skipped when not due.
-Schedule::command('agents:run')->everyFiveMinutes()->withoutOverlapping(4);
+$agentPass = Schedule::command('agents:run')->everyFiveMinutes()->withoutOverlapping(4);
+$agentPass->after(fn () => \App\Support\ScheduledAgentHeartbeat::record($agentPass->exitCode === 0));
 
-// Independent health monitor: it must not share the runner it watches. It is
-// read-only and stays quiet when healthy; failures and overdue/skip streaks
-// are emailed with a 12-hour suppression window.
+// Per-agent monitor stays on the local scheduler. The external smoke monitor
+// checks the scheduled-pass heartbeat, so a stopped scheduler does not also
+// silence the only check. The heartbeat does not replace per-agent checks.
 Schedule::command('agents:health')->hourly()->withoutOverlapping(5);
 
 // ── Housekeeping ──────────────────────────────────────────────────────────────

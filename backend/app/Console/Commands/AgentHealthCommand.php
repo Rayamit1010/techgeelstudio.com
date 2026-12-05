@@ -22,8 +22,8 @@ use Illuminate\Support\Facades\Mail;
  * whether anything threw.
  *
  * Deliberately:
- *  - runs on its OWN cron entry, never inside agents:run. A monitor that
- *    shares a runner with the thing it watches dies with it, silently.
+ *  - reports per-agent failures and overdue runs. The external scheduled-pass
+ *    heartbeat covers scheduler silence; neither signal replaces the other.
  *  - is strictly READ-ONLY. It never enables, disables, or restarts an agent.
  *    Waking dormant agents that message real clients is a human decision.
  *  - separates "the whole fleet is down" (infrastructure/cron) from "one agent

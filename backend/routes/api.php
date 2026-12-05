@@ -57,6 +57,8 @@ Route::get('/health', function () {
     }
 });
 
+Route::get('/health/scheduled-agents', \App\Http\Controllers\Api\ScheduledAgentHealthController::class)->middleware('throttle:20,1');
+
 // Auth — rate-limited to 5 attempts/minute per IP
 Route::post('/auth/login',          [AuthController::class, 'login'])->middleware('throttle:5,1');
 Route::post('/auth/forgot-password', [AuthController::class, 'forgotPassword'])->middleware('throttle:3,1');
