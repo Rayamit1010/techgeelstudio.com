@@ -230,6 +230,9 @@ Route::middleware(['auth:sanctum', \App\Http\Middleware\EnsureAdmin::class, \App
 
     // Dashboard — Leads & CRM
     Route::prefix('dashboard/leads')->group(function () {
+        Route::get('/csv-import', [\App\Http\Controllers\Api\CrmCsvImportController::class, 'index']);
+        Route::post('/csv-import/preview', [\App\Http\Controllers\Api\CrmCsvImportController::class, 'preview'])->middleware('throttle:8,1');
+        Route::post('/csv-import/commit', [\App\Http\Controllers\Api\CrmCsvImportController::class, 'commit'])->middleware('throttle:4,1');
         // Specific routes BEFORE the /{lead} wildcard so they don't get swallowed
         Route::get('/export',    [LeadController::class, 'export']);
         Route::get('/stats',     [LeadController::class, 'stats']);

@@ -40,7 +40,8 @@ class AuditDashboardActions
         $response = $next($request);
 
         // Only audit mutating methods on successful responses
-        if (!in_array($request->method(), ['POST', 'PUT', 'PATCH', 'DELETE'], true)) {
+        if ($request->is('api/dashboard/leads/csv-import/preview') ||
+            !in_array($request->method(), ['POST', 'PUT', 'PATCH', 'DELETE'], true)) {
             return $response;
         }
 
@@ -82,7 +83,7 @@ class AuditDashboardActions
         }
 
         // Sanitize request body — strip secrets before storing
-        $body = $this->sanitizeBody($request->except(['password', 'new_password', 'html_body', 'text_body']));
+        $body = $request->is('api/dashboard/leads/csv-import/commit') ? [] : $this->sanitizeBody($request->except(['password', 'new_password', 'html_body', 'text_body']));
 
         try {
             AuditLog::create([

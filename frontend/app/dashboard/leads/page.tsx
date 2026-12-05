@@ -2,6 +2,7 @@
 import { useEffect, useState, useCallback, useRef } from "react";
 import Link from "next/link";
 import { useAuth } from "@/contexts/AuthContext";
+import CrmCsvImport from "@/components/dashboard/CrmCsvImport";
 import MetaPilotPanel from "@/components/dashboard/MetaPilotPanel";
 
 interface Lead {
@@ -284,7 +285,6 @@ export default function LeadsPage() {
           <p className="page-subtitle">{summary ? `${stats.total} prospects · ${stats.convRate} overall conversion rate` : "Overall lead totals unavailable"}</p>
         </div>
         <div style={{ display: "flex", gap: "0.5rem" }}>
-          <span className="page-subtitle" title="Import will return once a validated review step is available.">CSV import unavailable</span>
           <button className="btn btn-outline" onClick={handleExportCsv} style={{ display: "flex", alignItems: "center", gap: "0.4rem", fontSize: "0.85rem" }}>
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 14 12 9 7 14"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
             Export CSV
@@ -292,6 +292,7 @@ export default function LeadsPage() {
         </div>
       </div>
 
+      <CrmCsvImport backend={BACKEND} token={token} />
       <MetaPilotPanel backend={BACKEND} token={token} />
 
       {/* Stat Cards */}
