@@ -1,6 +1,7 @@
 import io
 import errno
 import json
+import re
 from pathlib import Path
 import tempfile
 import unittest
@@ -112,6 +113,47 @@ class ReleaseTests(unittest.TestCase):
             self.assertIn('index.txt', paths)
             self.assertEqual('.htaccess', paths[-1])
             self.assertEqual(root / '.htaccess', files[-1][0])
+
+    def test_deployed_apache_rules_retire_only_illustrative_portfolio_details(self):
+        checkout = Path(__file__).resolve().parents[1]
+        expected_slugs = (
+            'ai-automation-lead-nurturing', 'content-marketing-b2b-saas-pipeline',
+            'ecommerce-seo-340-percent-traffic', 'local-seo-restaurant-chain',
+            'ppc-roas-8x-real-estate', 'shopify-d2c-beauty-brand',
+            'social-media-growth-edtech', 'web-design-conversion-rate-saas',
+        )
+        retirement = re.compile(r'^  RewriteRule (\^portfolio/\S+) - \[G,L\]$', re.MULTILINE)
+
+        with tempfile.TemporaryDirectory() as directory:
+            root, _ = self.fixture(directory)
+            output = root / 'frontend/out'
+            (root / '.htaccess').write_text((checkout / '.htaccess').read_text())
+            exported_rules = (checkout / 'frontend/public/.htaccess').read_text()
+            (output / '.htaccess').write_text(exported_rules)
+            retired_rules = [(path, relative) for path, relative in frontend_files(output, root)
+                             if relative == '.htaccess']
+            self.assertEqual([(root / '.htaccess', '.htaccess')], retired_rules)
+            rules = retired_rules[0][0].read_text()
+
+        active_rule = retirement.search(rules)
+        self.assertIsNotNone(active_rule, 'The routing file actually deployed must retire these URLs')
+        export_rule = retirement.search(exported_rules)
+        self.assertIsNotNone(export_rule)
+        self.assertEqual(export_rule.group(1), active_rule.group(1))
+        for following in ('# ── Canonical trailing slash', '# Serve existing files directly',
+                          '# ── Removed/renamed portfolio detail slugs'):
+            self.assertLess(active_rule.start(), rules.index(following))
+
+        pattern = re.compile(active_rule.group(1))
+        for slug in expected_slugs:
+            for suffix in ('', '/', '/index.html', '.html'):
+                with self.subTest(slug=slug, suffix=suffix):
+                    self.assertIsNotNone(pattern.fullmatch(f'portfolio/{slug}{suffix}'))
+            self.assertIsNone(pattern.fullmatch(f'portfolio/{slug}-new/'))
+        for path in ('portfolio/', 'portfolio/5-star-property-management-el-paso/',
+                     'portfolio/opulent-echoes/', 'portfolio/real-client/index.html',
+                     'blog/local-seo-restaurant-chain/'):
+            self.assertIsNone(pattern.fullmatch(path), path)
 
     def test_missing_buyer_page_stops_before_upload(self):
         with tempfile.TemporaryDirectory() as directory:
