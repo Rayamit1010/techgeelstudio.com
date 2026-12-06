@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { elPasoCasePath } from "@/lib/el-paso-case";
 import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 import PageSectionLinks from "@/components/sections/PageSectionLinks";
 import { propertyMaintenance, propertyManagement, usMarket, type USLanding } from "@/lib/us-market";
@@ -23,6 +24,7 @@ export default function USMarketLanding({ data }: { data: USLanding }) {
   const quoteHref = contactHref + "&request=usd-quote";
   const primaryHref = data.offer ? `${contactHref}&request=${US_INDUSTRY_AUDIT_REQUEST}#strategy-call` : contactHref;
   const market = data.path === usMarket.path;
+  const showElPasoProof = market || data.path === propertyManagement.path;
   const siblings = [usMarket, propertyManagement, propertyMaintenance].filter((page) => page.path !== data.path);
   const parent = market ? { text: "Locations", href: "/locations/" } : { text: "Industries", href: "/industries/" };
   return (
@@ -42,6 +44,11 @@ export default function USMarketLanding({ data }: { data: USLanding }) {
             <Link href={primaryHref} className={styles.action}>{data.cta} <span aria-hidden="true">→</span></Link>
             <Link href={quoteHref} className={styles.quote}>Request a scoped quote in USD</Link>
           </div>
+          {showElPasoProof && <aside className={styles.proof} aria-label="Property management case study">
+            <p><strong>El Paso, Texas: 3 to 47 indexed pages</strong><br />
+              Search indexing for 5 Star Property Management, June 2025 to June 2026. This measures visibility, not leads.</p>
+            <Link href={elPasoCasePath}>Read the El Paso SEO case study <span aria-hidden="true">→</span></Link>
+          </aside>}
           <p>Work with our team in Delhi. We coordinate calls in your U.S. time zone.</p>
           <PageSectionLinks sections={data.offer || market ? [{ id: "market-audit", label: "Start with an audit" }, ...sections] : sections} />
         </div>
@@ -51,6 +58,7 @@ export default function USMarketLanding({ data }: { data: USLanding }) {
           <h2>{data.offer.name}</h2>
           <p>{data.offer.review}</p>
           <p>{data.offer.outcome}</p>
+          <ul className={styles.auditOutputs}>{data.offer.deliverables.map((item) => <li key={item}>{item}</li>)}</ul>
           <Link href={primaryHref} className={styles.action}>{data.cta} <span aria-hidden="true">→</span></Link>
         </> : <>
           <h2>Start with the audit that fits your business</h2>

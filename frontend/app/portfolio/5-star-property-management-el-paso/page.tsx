@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 import { elPasoCasePath, elPasoCaseSummary, elPasoCaseTitle } from "@/lib/el-paso-case";
+import { US_INDUSTRY_AUDIT_REQUEST } from "@/lib/us-lead-context";
 import styles from "./case-study.module.css";
 
 const site = "https://techgeekstudio.com";
@@ -65,8 +66,8 @@ export default function ElPasoCaseStudy() {
           <h2 id="case-next">What we’d check on another property management site</h2>
           <p>Start with the pages owners use to decide whether to hire you. Check that Google can find them, that service areas and contact details are accurate, and that a request for a management proposal is measured separately from a resident support request.</p>
           <div className={styles.actions}>
-            <Link className="btn btn-primary" href="/industries/property-management/">Explore property management marketing</Link>
-            <Link className="btn btn-outline" href="/contact/?topic=us-property-management">Discuss your owner inquiry process</Link>
+            <Link className="btn btn-primary" href={`/contact/?topic=us-property-management&request=${US_INDUSTRY_AUDIT_REQUEST}#strategy-call`}>Request an Owner Lead Audit</Link>
+            <Link className="btn btn-outline" href="/industries/property-management/">Explore property management marketing</Link>
           </div>
         </div>
       </section>

@@ -9,7 +9,7 @@ export type USLanding = {
   intro: string;
   cta: string;
   leadTopic: USLeadTopic;
-  offer?: { name: string; review: string; outcome: string };
+  offer?: { name: string; review: string; outcome: string; deliverables: readonly string[] };
   services: readonly { title: string; body: string; href: string; label: string }[];
   planTitle: string;
   plan: readonly { title: string; body: string }[];
@@ -52,7 +52,11 @@ export const propertyManagement: USLanding = {
   kicker: "U.S. property management",
   intro: "More traffic won’t help if it all comes from tenants looking for a rental or a maintenance portal. We help property management companies attract owners and landlords who need a manager, and track those inquiries separately from resident and leasing activity.",
   cta: "Request an Owner Lead Audit",
-  offer: { name: US_INDUSTRY_AUDITS["us-property-management"], review: "We review how owners find you, where inquiries land, and whether tenant or resident activity is counted as acquisition.", outcome: "Get a prioritized list of gaps and one measurable test to run next, with a scoped implementation quote if you want help." },
+  offer: { name: US_INDUSTRY_AUDITS["us-property-management"], review: "We review how owners find you, where inquiries land, and whether tenant or resident activity is counted as acquisition.", outcome: "Get a prioritized list of gaps and one measurable test to run next, with a scoped implementation quote if you want help.", deliverables: [
+    "A review of the pages owners use to decide whether to hire you.",
+    "A way to count owner inquiries separately from leasing and resident requests.",
+    "One change to test first, with a metric such as qualified owner inquiries or booked consultations.",
+  ] },
   leadTopic: "us-property-management",
   services: [
     { title: "SEO for property management companies", body: "Build owner-focused pages for the property types and markets you actually manage. Give owners useful answers on leasing, fees, owner reporting, and onboarding before asking them to book a call.", href: "/services/local-seo/", label: "Explore local SEO" },
@@ -81,7 +85,11 @@ export const propertyMaintenance: USLanding = {
   kicker: "U.S. property maintenance",
   intro: "Reach property managers, landlords, apartment operators and facilities teams looking for a reliable maintenance contractor. We help U.S. maintenance and handyman businesses show what they do, where they work, and how to request a quote.",
   cta: "Request a Quote & Contract Pipeline Audit",
-  offer: { name: US_INDUSTRY_AUDITS["us-property-maintenance"], review: "We review service-area pages, incoming calls, quote forms, and the follow-up process. We separate one-off repairs from recurring contract opportunities.", outcome: "Get a prioritized list of gaps and one measurable test to run next, with a scoped implementation quote if you want help." },
+  offer: { name: US_INDUSTRY_AUDITS["us-property-maintenance"], review: "We review service-area pages, incoming calls, quote forms, and the follow-up process. We separate one-off repairs from recurring contract opportunities.", outcome: "Get a prioritized list of gaps and one measurable test to run next, with a scoped implementation quote if you want help.", deliverables: [
+    "A review of which service pages show your coverage and how to request a quote.",
+    "A way to separate one-off repair calls from recurring contract opportunities.",
+    "One change to test first, with a metric such as in-area quote requests or bids issued.",
+  ] },
   leadTopic: "us-property-maintenance",
   services: [
     { title: "Local SEO for maintenance and handyman businesses", body: "Build accurate service-area pages around work you actually do, like rental turnovers, preventive maintenance, or repair calls. Make coverage, work examples and quote options easy to find.", href: "/services/local-seo/", label: "Explore local SEO services" },
