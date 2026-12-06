@@ -65,7 +65,7 @@ export default function CheckoutSuccessClient() {
             <p>Thank you — your payment is confirmed and a receipt is on its way to your inbox. Our team will reach out shortly to get you started.</p>
             <div className="cs-actions">
               <Link href="/" className="btn btn-primary">Back to Home</Link>
-              <a href="https://wa.me/919354223369" className="btn btn-ghost">WhatsApp Us</a>
+              <Link href="/contact/" className="btn btn-ghost">Contact our team</Link>
             </div>
           </>
         )}

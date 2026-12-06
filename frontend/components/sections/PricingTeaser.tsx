@@ -22,7 +22,7 @@ const plans = [
     tagline: "Most popular for scaling brands",
     highlight: true,
     accent: "#4338CA",
-    features: ["SEO + Google & Meta Ads", "Social media (3 platforms, 20 posts)", "4 content blogs/month", "Bi-weekly strategy calls", "Live performance dashboard", "Priority WhatsApp support"],
+    features: ["SEO + Google & Meta Ads", "Social media (3 platforms, 20 posts)", "4 content blogs/month", "Bi-weekly strategy calls", "Live performance dashboard", "Priority email support"],
     cta: "Scale My Business",
     href: "/pricing",
   },

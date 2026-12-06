@@ -153,7 +153,6 @@ export default async function HomePage() {
         sub="Run the free audit on your own website. It checks the basics in about a minute, on screen, with no signup."
         primaryLabel="Audit my website"
         primaryHref="/free-website-audit/"
-        waText="Hi, I want a free audit of my website."
       />
       {/* Real Google reviews — renders nothing until the GBP has reviews */}
       <GoogleReviews />

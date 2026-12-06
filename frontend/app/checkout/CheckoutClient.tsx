@@ -148,8 +148,7 @@ export default function CheckoutClient() {
               <li>🧾 Instant receipt by email</li>
             </ul>
             <p className="co-help">
-              Questions before paying? <Link href="/contact">Talk to us</Link> or WhatsApp{" "}
-              <a href="https://wa.me/919354223369">+91 93542 23369</a>.
+              Questions before paying? <Link href="/contact/">Talk to us</Link>.
             </p>
           </div>
 

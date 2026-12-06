@@ -259,22 +259,11 @@ export default function Navbar() {
             )}
           </ul>
 
-          {/* Phone and WhatsApp in the nav itself: buyers on agency sites look for
-               them in the header, and a separate top bar would be a third fixed
-               bar under the promo strip. */}
+          {/* Keep the phone option in the header. */}
           <div className="navbar__contact">
             <a href="tel:+919354223369" className="navbar__contact-link" aria-label="Call TechGeekStudio">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
               <span className="navbar__contact-text">+91 93542 23369</span>
-            </a>
-            <a
-              href="https://wa.me/919354223369?text=Hi%2C%20I%27d%20like%20to%20talk%20about%20my%20website."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="navbar__contact-link navbar__contact-link--wa"
-              aria-label="Chat on WhatsApp"
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.528 5.855L.057 23.857a.5.5 0 0 0 .614.614l6.004-1.471A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.82 9.82 0 0 1-5.032-1.387l-.36-.214-3.733.914.933-3.636-.234-.374A9.818 9.818 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
             </a>
           </div>
 
@@ -405,8 +394,6 @@ export default function Navbar() {
         .navbar__contact { display:flex; align-items:center; gap:0.5rem; flex-shrink:0; margin-right:0.35rem; }
         .navbar__contact-link { display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius:9px; color:#475569; font-size:0.82rem; font-weight:600; text-decoration:none; white-space:nowrap; transition:color .2s, background .2s; }
         .navbar__contact-link:hover { color:#0F172A; background:rgba(15,23,42,0.06); }
-        .navbar__contact-link--wa { color:#25D366; }
-        .navbar__contact-link--wa:hover { color:#1eb356; background:rgba(37,211,102,0.1); }
         @media (max-width:1320px) { .navbar__contact-text { display:none; } }
         @media (min-width:1101px) and (max-width:1240px) { .navbar__inner { gap:0.9rem; } .navbar__link,.navbar__link--btn { padding-inline:9px; } }
         @media (max-width:1024px) { .navbar__contact { display:none; } }

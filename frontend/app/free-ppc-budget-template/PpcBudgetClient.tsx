@@ -119,7 +119,7 @@ export default function PpcBudgetClient() {
       setTimeout(downloadCsv, 400);
     } catch {
       setStatus("error");
-      setError("Your download has started, but we couldn't save your details — please try again or WhatsApp us so we can send the review.");
+      setError("Your download has started, but we couldn't save your details — please try again or email hello@techgeekstudio.com so we can send the review.");
     }
   };
 

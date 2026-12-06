@@ -82,7 +82,7 @@ export default function WebsiteCostClient() {
       trackLeadFormSubmit(receipt, "website_cost_calculator", SERVICE, form.budget || undefined, "quote_request");
     } catch {
       setStatus("error");
-      setError("Something went wrong. Please try again, or WhatsApp us on +91 93542 23369.");
+      setError("Something went wrong. Please try again, or email hello@techgeekstudio.com.");
     }
   };
 
@@ -221,7 +221,7 @@ export default function WebsiteCostClient() {
               We&apos;ll read your scope, ask anything that&apos;s unclear and send a quote within one business day. Your
               answers above are included automatically.
             </p>
-            <p className="wcc-note">Prefer to talk it through? WhatsApp us on +91 93542 23369.</p>
+            <p className="wcc-note">Prefer to talk it through? <a href="mailto:hello@techgeekstudio.com">Email us</a>.</p>
           </div>
           <div className="wcc-form-card tgs-form-card">
             {status === "success" ? (
@@ -235,7 +235,7 @@ export default function WebsiteCostClient() {
                 <input id="wcc-name" autoComplete="name" value={form.name} onChange={(e) => set("name", e.target.value)} required />
                 <label htmlFor="wcc-email">Email *</label>
                 <input id="wcc-email" type="email" autoComplete="email" value={form.email} onChange={(e) => set("email", e.target.value)} required />
-                <label htmlFor="wcc-phone">Phone / WhatsApp</label>
+                <label htmlFor="wcc-phone">Phone</label>
                 <input id="wcc-phone" type="tel" autoComplete="tel" value={form.phone} onChange={(e) => set("phone", e.target.value)} />
                 <label htmlFor="wcc-website">Current website, if any</label>
                 <input id="wcc-website" inputMode="url" autoComplete="url" placeholder="yourbusiness.com" value={form.website} onChange={(e) => set("website", e.target.value)} />

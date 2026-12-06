@@ -57,7 +57,7 @@ export default function FreeSeoChecklistClient() {
       setTimeout(triggerDownload, 300);
     } catch {
       setStatus("error");
-      setError("Something went wrong. Please try again or WhatsApp us directly.");
+      setError("Something went wrong. Please try again or email hello@techgeekstudio.com.");
     }
   };
 
