@@ -2,6 +2,7 @@
 
 namespace App\Agents;
 
+use App\Http\Controllers\Api\NewsletterController;
 use App\Models\Lead;
 use App\Services\AiProviderService;
 use App\Services\WhatsappService;
@@ -54,14 +55,18 @@ class FollowUpSequencerAgent extends BaseAgent
         // Cursor through held rows without letting them exhaust the work limit.
         foreach ($leads->lazyById(100) as $lead) {
             try {
-                $step = $this->determineNextStep($lead, $useWhatsApp);
+                // Consent is channel-specific. An opted-out WhatsApp contact can
+                // still have an independent, eligible email step.
+                $whatsAppEligible = $wa && $lead->phone && $lead->created_at->lte(now()->subDays(3))
+                    && ! $wa->hasOptedOut($lead->phone);
+                $step = $this->determineNextStep($lead, $whatsAppEligible);
                 if (!$step) { $skipped++; continue; }
                 if ($processed >= $maxPerRun) { break; }
                 $processed++;
 
                 [$day, $tag] = $step;
                 $waTag = $tag . '-wa';
-                if ($wa && $lead->phone && $day >= 3) {
+                if ($whatsAppEligible && $day >= 3) {
                     // Persist intent before either submission. A failed WhatsApp
                     // send remains due even if email approval arrives first.
                     LeadContactDelivery::requested($lead, $waTag . '-required');
@@ -84,7 +89,7 @@ class FollowUpSequencerAgent extends BaseAgent
 
                 // Channel approval/failure is independent: holding email must
                 // never prevent the configured WhatsApp draft from being made.
-                if ($wa && $lead->phone && $day >= 3
+                if ($whatsAppEligible && $day >= 3
                     && ! LeadContactDelivery::completed($lead, $waTag)
                     && ! LeadContactDelivery::blocked($lead, $waTag, 'whatsapp')) {
                     try {
@@ -93,7 +98,9 @@ class FollowUpSequencerAgent extends BaseAgent
                             $whatsapped++;
                         } elseif (LeadContactDelivery::blocked($lead, $waTag, 'whatsapp')) {
                             $held++;
-                        } else {
+                        } elseif (! $wa->hasOptedOut($lead->phone)) {
+                            // The service rechecks consent before sending. A late
+                            // opt-out is still an intentional block, not a failure.
                             $failed++;
                         }
                     } catch (\Throwable $e) {
@@ -179,18 +186,12 @@ PROMPT;
 
         $body = $ai->generate($prompt, 'You are a master of warm, effective follow-up emails.', 500);
 
-        return $this->wrapEmail($name, $body, $day);
+        return $this->wrapEmail($body, NewsletterController::unsubscribeUrl($lead->email));
     }
 
-    private function wrapEmail(string $name, string $body, int $day): string
+    private function wrapEmail(string $body, string $unsubscribeUrl): string
     {
-        $dayLabel  = match ($day) {
-            1  => 'Following up',
-            3  => 'A quick insight for you',
-            7  => 'Real results for businesses like yours',
-            14 => 'Still thinking it over?',
-            30 => 'One last thought',
-        };
+        $unsubscribeHref = e($unsubscribeUrl);
 
         return <<<HTML
 <!DOCTYPE html><html>
@@ -219,7 +220,7 @@ PROMPT;
   </div>
   <p style="text-align:center;color:#444;font-size:.74rem;margin-top:16px">
     TechGeekStudio · <a href="https://techgeekstudio.com" style="color:#0AFF9D">techgeekstudio.com</a> ·
-    <a href="https://techgeekstudio.com/unsubscribe" style="color:#555">Unsubscribe</a>
+    <a href="{$unsubscribeHref}" style="color:#555">Unsubscribe</a>
   </p>
 </div></body></html>
 HTML;

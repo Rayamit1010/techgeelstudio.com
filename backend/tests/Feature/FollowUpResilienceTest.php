@@ -6,6 +6,7 @@ use App\Agents\FollowUpSequencerAgent;
 use App\Agents\LeadNurtureAgent;
 use App\Agents\ProposalGeneratorAgent;
 use App\Agents\StaleLeadReactivationAgent;
+use App\Http\Controllers\Api\NewsletterController;
 use App\Models\AgentOutbox;
 use App\Models\AgentRun;
 use App\Models\Lead;
@@ -188,6 +189,31 @@ class FollowUpResilienceTest extends TestCase
         $this->assertSame($lead->id, (int) $draft->lead_id);
         $this->assertSame('new', $lead->fresh()->status);
         Http::assertNothingSent();
+    }
+
+    public function test_whatsapp_opt_out_does_not_fail_or_draft_the_channel_and_email_contains_signed_link(): void
+    {
+        $this->agent('follow_up_sequencer');
+        $lead = $this->lead('new', ['created_at' => now()->subDays(3), 'phone' => '12025550100',
+            'source_type' => 'whatsapp', 'notes' => '[seq-d1:done] [wa-opted-out]']);
+        $this->mock(AiProviderService::class)->shouldReceive('generate')->once()->andReturn('<p>Hello</p>');
+
+        $result = (new FollowUpSequencerAgent())->execute(true);
+
+        $this->assertTrue($result->success, $result->summary);
+        $this->assertSame(0, $result->metrics['failed']);
+        $this->assertSame(1, $result->metrics['held']);
+        $this->assertFalse(LeadContactDelivery::completed($lead->fresh(), 'seq-d3-wa-required'));
+        $draft = AgentOutbox::sole();
+        $this->assertSame('email', $draft->channel);
+        $this->assertSame('pending', $draft->status);
+        $signed = NewsletterController::unsubscribeUrl($lead->email);
+        $this->assertStringContainsString('href="' . e($signed) . '"', $draft->html_body);
+        $this->assertStringNotContainsString('href="https://techgeekstudio.com/unsubscribe"', $draft->html_body);
+        $this->get(parse_url($signed, PHP_URL_PATH) . '?' . parse_url($signed, PHP_URL_QUERY))->assertOk();
+        $this->assertNotNull($lead->fresh()->unsubscribed_at);
+        Http::assertNothingSent();
+        $this->assertCount(0, app('mailer')->getSymfonyTransport()->messages());
     }
 
     public function test_failed_whatsapp_is_retried_without_resending_successful_email(): void

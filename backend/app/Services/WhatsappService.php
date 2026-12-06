@@ -33,14 +33,8 @@ class WhatsappService
             return false;
         }
 
-        // Respect WhatsApp opt-outs across every agent, not just the inbound
-        // webhook. This is the final safety gate before an outbound request.
-        $optedOut = $phone !== '' && Lead::where('source_type', 'whatsapp')
-            ->where('phone', $phone)
-            ->get(['notes'])
-            ->contains(fn (Lead $lead): bool => str_contains((string) $lead->notes, '[wa-opted-out'));
-
-        if ($optedOut) {
+        // Final consent check stays in the outbound service for every caller.
+        if ($this->hasOptedOut($to)) {
             Log::info('[WhatsApp] Outbound suppressed for opted-out contact', [
                 'phone' => substr($phone, -4),
             ]);
@@ -79,6 +73,16 @@ class WhatsappService
             Log::error('[WhatsApp] sendText error: ' . $e->getMessage());
             return false;
         }
+    }
+
+    public function hasOptedOut(string $to): bool
+    {
+        $phone = $this->normalizePhone($to);
+
+        return $phone !== '' && Lead::where('source_type', 'whatsapp')
+            ->where('phone', $phone)
+            ->get(['notes'])
+            ->contains(fn (Lead $lead): bool => str_contains((string) $lead->notes, '[wa-opted-out'));
     }
 
     public function sendWelcome(string $to, string $name): bool
