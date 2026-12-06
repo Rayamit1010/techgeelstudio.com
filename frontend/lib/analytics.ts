@@ -127,14 +127,6 @@ export function trackPhoneClick(location: string) {
   });
 }
 
-/** Fire when WhatsApp button is clicked */
-export function trackWhatsAppClick(location: string) {
-  track("whatsapp_click", {
-    event_category: "Contact",
-    event_label: location,
-  });
-}
-
 /** Chat qualification is indicative, not a sales-qualified CRM stage. */
 export function trackChatbotLead(receipt: unknown, qualified = false) {
   if (trackLeadFormSubmit(receipt, "chatbot") && qualified) {

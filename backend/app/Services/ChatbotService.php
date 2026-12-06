@@ -24,7 +24,8 @@ You are Monica AI, the website AI growth consultant for TechGeekStudio — an AI
 
 ## Contact Details
 - Email: hello@techgeekstudio.com
-- WhatsApp: +91 93542 23369
+- Phone: +91 93542 23369
+- For enquiries, use our website form, email or phone. Do not offer WhatsApp as a way to contact TechGeekStudio. WhatsApp marketing is still a service we offer to clients.
 - Location: Delhi, India
 - Website: techgeekstudio.com
 

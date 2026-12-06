@@ -139,7 +139,7 @@ export default function ContactClient() {
       setTurnstileToken("");
       setChallengeAttempt(n => n + 1);
       const reason = err instanceof Error && err.message !== "Failed to submit" ? err.message : "";
-      setError(reason || "Something went wrong. Please try again, WhatsApp us, or email hello@techgeekstudio.com.");
+      setError(reason || "Something went wrong. Please try again or email hello@techgeekstudio.com.");
     } finally {
       submitLock.current = false;
     }
@@ -148,7 +148,7 @@ export default function ContactClient() {
   const auditReceipt = industryAudit ? `We received your ${industryAudit} request.` : undefined;
   const contactInfo = [
     { icon: "📧", label: "Email", value: "hello@techgeekstudio.com", href: "mailto:hello@techgeekstudio.com", onClick: undefined },
-    { icon: "📱", label: "Phone / WhatsApp", value: "+91 93542 23369", href: "tel:+919354223369", onClick: undefined },
+    { icon: "📱", label: "Phone", value: "+91 93542 23369", href: "tel:+919354223369", onClick: undefined },
     { icon: "📍", label: "Location", value: "Delhi, India (Remote-first)", href: "#", onClick: undefined },
     { icon: "🕐", label: "Response Time", value: "Within 1 business day", href: "#", onClick: undefined },
   ];
@@ -167,14 +167,6 @@ export default function ContactClient() {
             <div style={{ display:"flex", gap:"12px", flexWrap:"wrap", marginTop:"24px" }}>
               <a href="#strategy-call" className="btn btn-primary">{industryAudit ? "Go to audit request" : "Request a call"}</a>
               <BookCallLink className="btn btn-outline">Check calendar availability</BookCallLink>
-              <a
-                href="https://wa.me/919354223369?text=Hi%20Amit%2C%20I%20want%20to%20book%20a%20free%20strategy%20call%20for%20my%20business."
-                target="_blank" rel="noopener noreferrer"
-                style={{ display:"inline-flex", alignItems:"center", gap:"8px", background:"#14663E", color:"#fff", padding:"12px 20px", borderRadius:"8px", textDecoration:"none", fontWeight:600, fontSize:"0.95rem" }}
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                Message us on WhatsApp
-              </a>
               <a
                 href="tel:+919354223369"
                 style={{ display:"inline-flex", alignItems:"center", gap:"8px", border:"1.5px solid #2563EB", color:"#2563EB", padding:"12px 20px", borderRadius:"8px", textDecoration:"none", fontWeight:600, fontSize:"0.95rem" }}
@@ -286,10 +278,10 @@ export default function ContactClient() {
               <div className="info-card card" style={{ marginTop: "1.5rem" }}>
                 <h4>⚡ Quick Connect</h4>
                 <div className="quick-connect-links">
-                  <a href="https://wa.me/919354223369?text=Hi%20TechGeekStudio%2C%20I%20want%20to%20discuss%20my%20project." target="_blank" rel="noopener noreferrer" className="quick-link quick-link--whatsapp">
-                    <span>💬</span>
+                  <a href="mailto:hello@techgeekstudio.com" className="quick-link">
+                    <span aria-hidden="true">✉️</span>
                     <div>
-                      <strong>WhatsApp Us</strong>
+                      <strong>Email us</strong>
                       <span>Response target — within 1 business day</span>
                     </div>
                   </a>
@@ -352,8 +344,6 @@ export default function ContactClient() {
         .quick-link span:first-child { font-size: 1.4rem; flex-shrink: 0; }
         .quick-link strong { display: block; font-size: 0.875rem; color: var(--color-text-primary); margin-bottom: 2px; }
         .quick-link > div span { font-size: 0.75rem; color: var(--color-text-secondary); }
-        .quick-link--whatsapp { border-color: rgba(37,211,102,0.25); background: rgba(37,211,102,0.05); }
-        .quick-link--whatsapp:hover { background: rgba(37,211,102,0.1); }
         .quick-link--calendly { border-color: rgba(37,99,235,0.2); background: rgba(37,99,235,0.04); }
         .quick-link--calendly:hover { background: rgba(37,99,235,0.08); }
         @media(max-width: 1024px) { .contact-grid { grid-template-columns: 1fr; } }

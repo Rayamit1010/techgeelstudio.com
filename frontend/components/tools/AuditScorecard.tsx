@@ -97,7 +97,7 @@ export default function AuditScorecard({ config }: { config: ScorecardConfig }) 
       trackAuditRequest(receipt, config.lead.sourceType);
     } catch {
       setStatus("error");
-      setError("Something went wrong. Please try again, or WhatsApp us on +91 93542 23369.");
+      setError("Something went wrong. Please try again, or email hello@techgeekstudio.com.");
     }
   };
 
@@ -217,7 +217,7 @@ export default function AuditScorecard({ config }: { config: ScorecardConfig }) 
                 <input id="asc-name" autoComplete="name" value={form.name} onChange={(e) => set("name", e.target.value)} required />
                 <label htmlFor="asc-email">Email *</label>
                 <input id="asc-email" type="email" autoComplete="email" value={form.email} onChange={(e) => set("email", e.target.value)} required />
-                <label htmlFor="asc-phone">Phone / WhatsApp</label>
+                <label htmlFor="asc-phone">Phone</label>
                 <input id="asc-phone" type="tel" autoComplete="tel" value={form.phone} onChange={(e) => set("phone", e.target.value)} />
                 <label htmlFor="asc-website">Website{config.lead.websiteRequired ? " *" : ""}</label>
                 <input id="asc-website" inputMode="url" autoComplete="url" placeholder="yourbusiness.com" value={form.website} onChange={(e) => set("website", e.target.value)} required={config.lead.websiteRequired} />

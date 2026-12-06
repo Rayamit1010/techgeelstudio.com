@@ -135,7 +135,7 @@ class ChatbotKnowledgeBaseService
             !empty($this->extractLeadData($context)['email']) && preg_match('/\b(seo|ppc|website|crm|automation|ads)\b/', $context) === 1 => [
                 'intent' => 'qualification',
                 'reply' => "Thanks, I’ve understood the requirement and captured your contact details. Based on what you shared, the next useful step is a quick discovery call so we can recommend the right scope and timeline for your business.",
-                'quick_replies' => ['Book a call', 'Get pricing', 'WhatsApp now', 'See services'],
+                'quick_replies' => ['Book a call', 'Get pricing', 'See services'],
             ],
             default => null,
         };
@@ -156,7 +156,7 @@ class ChatbotKnowledgeBaseService
             'ai' => "Yes, we can build AI systems without making your business dependent on third-party chat behavior. We handle AI agents, workflow automation, support bots, lead qualification, and internal tools. The best starting point is identifying one repetitive process that costs your team time every week.",
             'software' => "We also build custom software: CRMs, portals, mobile apps, dashboards, and process automation tools. If you describe the workflow you want to replace or improve, I can suggest the simplest product shape instead of overengineering it.",
             'ux' => "Our UI/UX work covers user flows, wireframes, prototypes, design systems, and product audits. The fastest improvements usually come from reducing friction in core journeys like enquiry, checkout, or onboarding.",
-            'contact' => "You can reach the team at hello@techgeekstudio.com or WhatsApp +91 93542 23369. If you’d prefer us to follow up, choose **Ask our team** below and use the enquiry form.",
+            'contact' => "You can reach the team at hello@techgeekstudio.com or by phone at +91 93542 23369. If you’d prefer us to follow up, choose **Ask our team** below and use the enquiry form.",
             'audit' => "If your goal is more enquiries, start by checking whether website forms and calls are tracked. For an SEO or Google Ads audit, choose **Ask our team** and tell us what you want to improve.",
             'proof' => "You can review work on the portfolio section, and the patterns are consistent: traffic growth, better lead quality, stronger conversion tracking, and cleaner digital funnels. If you tell me your industry, I can point you to the most relevant kind of case study.",
             'education' => $this->educationalAnswer($message),
@@ -192,7 +192,7 @@ class ChatbotKnowledgeBaseService
             'ux' => ['UX audit', 'Design system', 'Prototype a product', 'Talk to team'],
             'audit' => ['Share my website', 'SEO audit', 'Ads audit', 'Website review'],
             'proof' => ['Show portfolio', 'SEO results', 'Lead gen examples', 'Talk to expert'],
-            'contact' => ['WhatsApp now', 'Request callback', 'Email the team', 'Book a call'],
+            'contact' => ['Request callback', 'Email the team', 'Book a call'],
             'qualification' => ['I need more leads', 'I need more traffic', 'I want automation', 'I need a website'],
             default => ['SEO help', 'Get more leads', 'Website project', 'AI automation'],
         };

@@ -5,7 +5,7 @@ import ProjectPlanner from "./ProjectPlanner";
 import { MONICA_RESOURCE_PATHS, monicaFallbackAnswer, monicaInstantAnswer } from "@/lib/monica-answers.mjs";
 import { monicaProjectSummary, type ProjectPlan } from "@/lib/monica-project-plan";
 import { wardrobeForSession, type ActiveWardrobe, type MonicaOutfit } from "@/lib/chat-wardrobe";
-import { OPEN_SITE_CHAT, WHATSAPP_URL as WA_LINK } from "@/lib/site-support";
+import { OPEN_SITE_CHAT } from "@/lib/site-support";
 import { getAttribution } from "@/lib/attribution";
 import { usePathname } from "next/navigation";
 import { chatbot } from "@/lib/api";
@@ -459,7 +459,8 @@ export default function ChatWidget() {
       return;
     }
     if (/^(whatsapp now|open whatsapp)[.!?]?$/i.test(msg)) {
-      window.open(WA_LINK, "_blank", "noopener,noreferrer");
+      if (!formDone) openContact();
+      else dispatch({ type: "ERROR", v: "Your enquiry has already been sent." });
       return;
     }
     dispatch({ type: "ADD", msg: mkMsg("user", msg) });
@@ -501,23 +502,11 @@ export default function ChatWidget() {
 
   const charsLeft = 500 - input.length;
 
-  // The admin dashboard and auth screens are ours, not a prospect's. Every
-  // other floating element (navbar, WhatsApp button, CTA bar, exit popup)
-  // already hides there; this one did not, and on narrow screens its WhatsApp
-  // button sat on top of dashboard controls - a click on "All agents" in the
-  // automation panel opened WhatsApp instead. Checked here, after every hook,
-  // so the hook order never changes between routes.
+  // Keep the public chat launcher out of admin and account screens.
   if (HIDDEN_ON.some((p) => pathname === p || pathname?.startsWith(p + "/"))) return null;
 
   return (
     <>
-      {/* ── WhatsApp Float ── */}
-      <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="wa-float" data-footer-visible={footerVisible || isOpen} hidden={isOpen} aria-label="Chat on WhatsApp">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-        </svg>
-        <span className="wa-label">WhatsApp Us</span>
-      </a>
 
       {/* ── Chat Toggle Button ── */}
       <button
@@ -669,8 +658,8 @@ export default function ChatWidget() {
                       <input id={`lead-name-${panelId}`} name="name" placeholder="Your name" required autoComplete="name" />
                       <label htmlFor={`lead-email-${panelId}`}>Email address *</label>
                       <input id={`lead-email-${panelId}`} name="email" type="email" placeholder="Email" required autoComplete="email" />
-                      <label htmlFor={`lead-phone-${panelId}`}>Phone / WhatsApp (optional)</label>
-                      <input id={`lead-phone-${panelId}`} name="phone" placeholder="Phone / WhatsApp (optional)" autoComplete="tel" />
+                      <label htmlFor={`lead-phone-${panelId}`}>Phone (optional)</label>
+                      <input id={`lead-phone-${panelId}`} name="phone" placeholder="Phone (optional)" autoComplete="tel" />
                       <label htmlFor={`lead-website-${panelId}`}>Website (optional)</label>
                       <input id={`lead-website-${panelId}`} name="website" placeholder="Website (optional)" autoComplete="url" inputMode="url" />
                       <TurnstileWidget key={leadChallengeAttempt} onToken={setLeadTurnstileToken} />
@@ -721,10 +710,6 @@ export default function ChatWidget() {
                 : <button className="monica-team" type="button" onClick={openContact}>Ask our team</button>}
               {(!formShown || formDone) && <button ref={plannerButton} className="monica-team" type="button"
                 aria-expanded={plannerOpen} onClick={plannerOpen ? closePlanner : showPlanner}>Plan a project</button>}
-              <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="chat-foot-wa">
-                <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                WhatsApp Us
-              </a>
             </div>
           </div>
         </div>
@@ -748,12 +733,6 @@ export default function ChatWidget() {
         .lead-inline button:disabled { opacity: .6; cursor: default; }
         .lead-inline-err { color: #B91C1C; font-size: 12px; }
 
-        /* ─── WhatsApp Float ─────────────────────────────────────────────── */
-        .wa-float{position:fixed;bottom:96px;right:24px;z-index:9998;display:flex;align-items:center;gap:8px;background:#25D366;color:#fff;border-radius:50px;padding:11px 14px;text-decoration:none;font-size:.8rem;font-weight:600;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:all .3s cubic-bezier(.34,1.56,.64,1);overflow:hidden;max-width:44px;}
-        .wa-float[hidden]{display:none;}
-        .wa-float:hover{max-width:180px;box-shadow:0 6px 28px rgba(37,211,102,.5);}
-        .wa-label{white-space:nowrap;opacity:0;transition:opacity .2s .1s;font-size:.78rem;}
-        .wa-float:hover .wa-label{opacity:1;}
 
         /* ─── Chat Toggle ────────────────────────────────────────────────── */
         .chat-toggle{position:fixed;bottom:24px;right:24px;z-index:9999;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#4338CA,#2563EB);border:none;cursor:pointer;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(67,56,202,.55),0 0 0 0 rgba(37,99,235,.4);transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s;}
@@ -840,10 +819,9 @@ export default function ChatWidget() {
         .chat-send:disabled{background:#E6EBF5;color:#566379;cursor:default;}
         .monica-stop{width:12px;height:12px;border-radius:2px;background:currentColor;}
         .chat-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;}
-        .monica-team,.chat-foot-wa,.monica-sent{display:inline-flex;align-items:center;gap:5px;min-height:44px;font-size:12px;font-weight:700;}
+        .monica-team,.monica-sent{display:inline-flex;align-items:center;gap:5px;min-height:44px;font-size:12px;font-weight:700;}
         .monica-team{border:0;background:none;color:#1747BC;padding:0 2px;cursor:pointer;}
-        .chat-foot-wa{color:#13623B;text-decoration:none;padding:0 2px;}
-        .chat-foot-wa:hover,.monica-team:hover{text-decoration:underline;}
+        .monica-team:hover{text-decoration:underline;}
         .monica-sent{color:#13623B;}
         .monica-form-title{display:flex;align-items:center;justify-content:space-between;gap:8px;}
         .monica-chat .monica-form-title button{margin:0;padding:0 4px;background:transparent;color:#1747BC;min-height:44px;}
@@ -880,8 +858,6 @@ export default function ChatWidget() {
         .monica-chat .monica-brief-attached button:hover{background:#E0EAFF;}
         @media(max-width:960px){
           .chat-toggle{right:14px;bottom:calc(80px + env(safe-area-inset-bottom,0px));width:52px;height:52px;}
-          .wa-float{bottom:calc(144px + env(safe-area-inset-bottom,0px));right:14px;max-width:44px;}
-          .wa-label{display:none;}
           .monica-chat{width:min(424px,calc(100vw - 16px));right:8px;bottom:calc(142px + env(safe-area-inset-bottom,0px));
             height:min(605px,calc(100dvh - 152px - env(safe-area-inset-bottom,0px)));max-height:none;border-radius:17px;}
         }
@@ -892,7 +868,7 @@ export default function ChatWidget() {
         @media(max-height:480px){
           .monica-chat{bottom:0;height:100dvh;max-height:none;z-index:10000;}
           .chat-hdr{padding-block:4px;}
-          .monica-team,.chat-foot-wa,.monica-sent{min-height:36px;}
+          .monica-team,.monica-sent{min-height:36px;}
         }
         @media(prefers-reduced-motion:reduce){
           .monica-chat,.monica-chat *,.chat-toggle,.chat-badge{animation:none!important;transition:none!important;scroll-behavior:auto!important;}

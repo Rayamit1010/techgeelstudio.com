@@ -32,7 +32,7 @@ final class ChatbotFollowUpService
         'automation' => ['Which workflow should we automate first?', 'Can you automate lead follow-up?', 'What affects automation project cost?'],
         'website' => ['What pages should our new website include?', 'How can we improve website enquiries?', 'What affects website development cost?'],
         'pricing' => ['What is included in the price?', 'Can I request a quote in USD?', 'How do I ask for a project quote?'],
-        'contact' => ['How do I request a callback?', 'How can I reach the team on WhatsApp?'],
+        'contact' => ['How do I request a callback?', 'How can I email the team?'],
         'start' => ['How can I get more qualified leads?', 'Can you improve my website?', 'Which workflows can I automate?'],
     ];
 
@@ -49,7 +49,7 @@ final class ChatbotFollowUpService
         'automation' => ['Pehle kaunsa workflow automate karein?', 'Lead follow-up automate kar sakte hain?', 'Automation ki cost kis par depend karti hai?'],
         'website' => ['Nayi website mein kaunse pages rakhein?', 'Website enquiries kaise improve karein?', 'Website development ki cost kis par depend karti hai?'],
         'pricing' => ['Price mein kya include hai?', 'USD mein quote mil sakta hai?', 'Project quote kaise request karein?'],
-        'contact' => ['Callback kaise request karein?', 'Team se WhatsApp par kaise baat karein?'],
+        'contact' => ['Callback kaise request karein?', 'Team ko email kaise karein?'],
         'start' => ['Zyada qualified leads kaise milengi?', 'Website improve kaise karein?', 'Kaunse workflows automate kar sakte hain?'],
     ];
 

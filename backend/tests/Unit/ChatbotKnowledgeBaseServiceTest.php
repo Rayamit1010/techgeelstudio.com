@@ -18,6 +18,18 @@ class ChatbotKnowledgeBaseServiceTest extends TestCase
         $this->assertNotEmpty($response['quick_replies']);
     }
 
+    public function test_whatsapp_enquiries_are_directed_to_existing_contact_options(): void
+    {
+        $response = (new ChatbotKnowledgeBaseService())->respond('How can I reach you on WhatsApp?', '/contact/');
+
+        $this->assertSame('contact', $response['intent']);
+        $this->assertStringContainsString('hello@techgeekstudio.com', $response['reply']);
+        $this->assertStringContainsString('enquiry form', $response['reply']);
+        $this->assertStringNotContainsString('WhatsApp', $response['reply']);
+        $this->assertNotContains('WhatsApp now', $response['quick_replies']);
+        $this->assertContains('Email the team', $response['quick_replies']);
+    }
+
     public function test_extracts_lead_data_from_message_context(): void
     {
         $service = new ChatbotKnowledgeBaseService();

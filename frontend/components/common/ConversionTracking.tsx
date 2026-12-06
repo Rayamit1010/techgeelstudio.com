@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { captureAttribution } from "@/lib/attribution";
-import { trackBookCall, trackEmailClick, trackPhoneClick, trackWhatsAppClick } from "@/lib/analytics";
+import { trackBookCall, trackEmailClick, trackPhoneClick } from "@/lib/analytics";
 import { BOOKING_URL } from "@/lib/booking";
 
 /**
@@ -11,9 +11,7 @@ import { BOOKING_URL } from "@/lib/booking";
  *
  * 1. Records lead attribution on every route change (lib/attribution.ts).
  * 2. Tracks contact clicks with ONE delegated listener instead of per-button
- *    onClick handlers. Only 3 of the site's many WhatsApp and phone links were
- *    tracked before, so the numbers GA4 showed described three buttons, not
- *    the site. Any link added later is tracked without extra code.
+ *    handlers. Phone, email and booking links share the same tracking path.
  */
 export default function ConversionTracking() {
   const pathname = usePathname();
@@ -45,8 +43,6 @@ export default function ConversionTracking() {
         trackPhoneClick(location);
       } else if (href.startsWith("mailto:")) {
         trackEmailClick(location);
-      } else if (/^https?:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\//.test(href)) {
-        trackWhatsAppClick(location);
       } else if (bookingHost && href.includes(bookingHost)) {
         trackBookCall(location);
       }

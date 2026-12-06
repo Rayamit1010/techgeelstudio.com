@@ -20,6 +20,8 @@ assert.ok(publicRoutes.length > 100, "incomplete public export");
 for (const route of publicRoutes) {
   const markup = (await html(route)).replace(/<script\b[\s\S]*?<\/script>/g, "");
   assert.equal((markup.match(/<main(?:\s|>)/g) ?? []).length, 1, "expected one main landmark: " + route);
+  assert.doesNotMatch(markup, /href\s*=\s*["'](?:https?:)?\/\/(?:wa\.me|(?:api|web)\.whatsapp\.com)(?:[/:?#]|["'])/i, "unexpected public WhatsApp link: " + route);
+  assert.doesNotMatch(markup, /\b(?:Chat on WhatsApp|WhatsApp Us|Share on WhatsApp|Phone \/ WhatsApp|Message us on WhatsApp)\b/i, "unexpected public WhatsApp contact or share control: " + route);
   const nav = markup.match(/<nav[^>]+aria-label="On this page"[\s\S]*?<\/nav>/)?.[0];
   if (route.startsWith("/industries/") && route !== "/industries/" || route.startsWith("/locations/") && route !== "/locations/") {
     assert.ok(nav, "missing page section index: " + route);
@@ -34,7 +36,7 @@ for (const route of ["/", "/contact/", "/technologies/"]) {
   for (const item of [
     'aria-labelledby="footer-services"', 'aria-labelledby="footer-quick-links"',
     'aria-labelledby="footer-contact"', 'aria-label="Legal"',
-    'mailto:hello@techgeekstudio.com', 'tel:+919354223369', 'https://wa.me/919354223369',
+    'mailto:hello@techgeekstudio.com', 'tel:+919354223369',
     'class="footer__support"', 'Hostinger Partner', '/privacy-policy/', '/company-policies/',
     '/portal/login/', '/free-website-audit/',
   ]) assert.ok(footer.includes(item), "missing footer element " + item + " on " + route);

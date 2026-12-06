@@ -875,7 +875,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "Can I share TechGeekStudio blog content on social media?",
-      answer: "Absolutely! We encourage sharing. All blog posts have social sharing buttons for LinkedIn, Twitter/X, Facebook, and WhatsApp. If you quote or reference our content in your own writing, please link back to the original article. For commercial republishing, please contact us for permission."
+      answer: "Absolutely! We encourage sharing. All blog posts have social sharing buttons for LinkedIn, X, and Facebook, plus a copy-link option. If you quote or reference our content in your own writing, please link back to the original article. For commercial republishing, please contact us for permission."
     },
     {
       question: "Do blog posts include actionable takeaways?",
@@ -918,11 +918,11 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "What is included in the Growth plan?",
-      answer: "The Growth plan is for businesses ready to scale. It includes SEO for 30 keywords plus content, Google and Meta Ads (up to ₹1L ad spend), social media on 3 platforms (20 posts/month), 4 blog posts/month, conversion rate optimization, bi-weekly strategy calls, a real-time dashboard and priority email and WhatsApp support. It costs ₹55,000/month, or ₹45,000/month billed annually."
+      answer: "The Growth plan is for businesses ready to scale. It includes SEO for 30 keywords plus content, Google and Meta Ads (up to ₹1L ad spend), social media on 3 platforms (20 posts/month), 4 blog posts/month, conversion rate optimization, bi-weekly strategy calls, a real-time dashboard and priority email support. It costs ₹55,000/month, or ₹45,000/month billed annually."
     },
     {
       question: "What does the Scale plan include?",
-      answer: "The Scale plan includes a full SEO suite, all relevant paid platforms, social media content systems, 12 blog posts/month, web design updates, AI SEO Autopilot, weekly strategy calls, custom dashboards, a dedicated senior strategist, priority WhatsApp support and custom roadmap and SLA options. It costs ₹1,20,000/month, or ₹99,000/month billed annually."
+      answer: "The Scale plan includes a full SEO suite, all relevant paid platforms, social media content systems, 12 blog posts/month, web design updates, AI SEO Autopilot, weekly strategy calls, custom dashboards, a dedicated senior strategist, priority email support and custom roadmap and SLA options. It costs ₹1,20,000/month, or ₹99,000/month billed annually."
     },
     {
       question: "Do you offer monthly billing or annual contracts?",
@@ -973,7 +973,7 @@ export const faqData: Record<string, FAQ[]> = {
   contact: [
     {
       question: "How can I contact TechGeekStudio?",
-      answer: "You can reach us through multiple channels: our contact form on this page, email at hello@techgeekstudio.com, WhatsApp at +91 93542 23369, or phone at +91 93542 23369. Monica, our website assistant, can answer initial questions. Use the contact form to request a consultation; our team will confirm the time. Our enquiry response target is one business day."
+      answer: "You can reach us through multiple channels: our contact form on this page, email at hello@techgeekstudio.com, or phone at +91 93542 23369. Monica, our website assistant, can answer initial questions. Use the contact form to request a consultation; our team will confirm the time. Our enquiry response target is one business day."
     },
     {
       question: "What are TechGeekStudio's working hours?",
@@ -993,11 +993,11 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "How do I get a quote for digital marketing services?",
-      answer: "Fill out our contact form with details about your business, your goals, and your budget range. We'll review your website and current digital presence and come back with a tailored proposal within 24–48 business hours. For faster quotes, you can call or WhatsApp us directly."
+      answer: "Fill out our contact form with details about your business, your goals, and your budget range. We'll review your website and current digital presence and come back with a tailored proposal within 24–48 business hours. For faster quotes, you can call or email us directly."
     },
     {
-      question: "Do you have a WhatsApp business number for enquiries?",
-      answer: "Yes. You can reach us on WhatsApp at +91 93542 23369. We handle all types of enquiries via WhatsApp — new service enquiries, support for existing clients, quick questions, and consultation scheduling. WhatsApp is our fastest response channel during business hours."
+      question: "Can I email the team instead of completing the form?",
+      answer: "Yes. Email hello@techgeekstudio.com with your question and any relevant context, or call +91 93542 23369."
     },
     {
       question: "What information should I include in my enquiry?",
@@ -1102,7 +1102,7 @@ export const faqData: Record<string, FAQ[]> = {
     { question: "How much does CRM development cost?", answer: "CRM costs vary significantly. HubSpot setup and customization starts from ₹30,000. Zoho CRM implementation starts from ₹25,000. Custom CRM development starts from ₹2,00,000+. Salesforce implementations depend heavily on scope. We provide a detailed quote after a discovery call." },
     { question: "What is the difference between CRM and ERP?", answer: "CRM (Customer Relationship Management) focuses on managing customer interactions, sales pipelines, and marketing activities. ERP (Enterprise Resource Planning) manages internal business processes like inventory, finance, and HR. Many businesses use both, integrated together for a complete view of the business." },
     { question: "Can CRM help with WhatsApp marketing?", answer: "Yes, modern CRMs integrate with WhatsApp Business API. We set up WhatsApp-based lead capture, automated WhatsApp follow-up sequences, click-to-WhatsApp ad integration with your CRM, and WhatsApp message tracking within the CRM contact timeline." },
-    { question: "Do you offer ongoing CRM maintenance and support?", answer: "Yes, we offer CRM maintenance retainers covering monthly data audits, workflow optimization, user addition/removal, report updates, integration troubleshooting, and minor customization requests. Support is available via email, WhatsApp, and video calls." },
+    { question: "Do you offer ongoing CRM maintenance and support?", answer: "Yes, we offer CRM maintenance retainers covering monthly data audits, workflow optimization, user addition/removal, report updates, integration troubleshooting, and minor customization requests. Support is available via email and video calls." },
   ],
 
   "services/cms-development": [

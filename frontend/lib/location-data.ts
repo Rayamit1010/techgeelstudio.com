@@ -212,7 +212,7 @@ const CITIES: Record<string, CityData> = {
       },
       {
         question: "Where is your office, and can we meet in person?",
-        answer: "We're at E-23, Harijan Basti, Delhi 110096, in East Delhi near the Noida border. Clients anywhere in Delhi NCR can meet us in person by appointment. Call or WhatsApp +91 93542 23369 to arrange a time.",
+        answer: "We're at E-23, Harijan Basti, Delhi 110096, in East Delhi near the Noida border. Clients anywhere in Delhi NCR can meet us in person by appointment. Call +91 93542 23369 to arrange a time.",
       },
       {
         question: "How much does digital marketing cost for a Delhi business?",
@@ -851,7 +851,7 @@ const CITIES: Record<string, CityData> = {
       },
       {
         question: "Can we meet you in person in Noida?",
-        answer: "Yes. Our office is in East Delhi, near the Noida border, so meetings in Noida or at our office are easy to arrange. Call or WhatsApp +91 93542 23369 to set a time.",
+        answer: "Yes. Our office is in East Delhi, near the Noida border, so meetings in Noida or at our office are easy to arrange. Call +91 93542 23369 to set a time.",
       },
       {
         question: "How much does digital marketing cost for a Noida business?",
@@ -889,7 +889,7 @@ const CITIES: Record<string, CityData> = {
     whyUs:
       "We've designed and built websites for Gurugram real estate developers and service businesses, and we work from East Delhi, so a meeting in Gurugram is a normal part of a project rather than a special trip.",
     officeNote:
-      "We work from East Delhi and meet Gurugram clients in person when a project needs it. Day-to-day work runs on shared reports, calls and WhatsApp, the same way it does for our clients elsewhere.",
+      "We work from East Delhi and meet Gurugram clients in person when a project needs it. Day-to-day work runs on shared reports, calls and email, the same way it does for our clients elsewhere.",
     localProof: [
       { name: "Ganga Developers", href: "https://gangadevelopers.in", note: "Website for a Gurugram residential developer" },
       { name: "ROF Gurugram", href: "https://rofgurugram.in", note: "Search-ready project site for a Gurugram real estate group" },
@@ -949,7 +949,7 @@ const CITIES: Record<string, CityData> = {
       },
       {
         question: "Can we meet you in Gurugram?",
-        answer: "Yes. We work from East Delhi and meet Gurugram clients in person when a project needs it, for example at kickoff or for a strategy review. Everyday work runs on calls, shared reports and WhatsApp.",
+        answer: "Yes. We work from East Delhi and meet Gurugram clients in person when a project needs it, for example at kickoff or for a strategy review. Everyday work runs on calls, shared reports and email.",
       },
       {
         question: "Do you run Google Ads for real estate projects in Gurugram?",
