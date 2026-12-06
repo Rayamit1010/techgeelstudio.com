@@ -973,11 +973,11 @@ export const faqData: Record<string, FAQ[]> = {
   contact: [
     {
       question: "How can I contact TechGeekStudio?",
-      answer: "You can reach us through multiple channels: our contact form on this page, email at hello@techgeekstudio.com, WhatsApp at +91 93542 23369, or phone at +91 93542 23369. Our AI chatbot Alex is available 24/7 on our website to answer initial questions and schedule consultations. Our enquiry response target is one business day."
+      answer: "You can reach us through multiple channels: our contact form on this page, email at hello@techgeekstudio.com, WhatsApp at +91 93542 23369, or phone at +91 93542 23369. Monica, our website assistant, can answer initial questions. Use the contact form to request a consultation; our team will confirm the time. Our enquiry response target is one business day."
     },
     {
       question: "What are TechGeekStudio's working hours?",
-      answer: "Our team is available Monday to Saturday, 9 AM to 7 PM IST. For enterprise clients, we offer extended support including Sundays and after-hours emergency contact. Outside of business hours, our AI chatbot Alex can answer questions and capture your requirements, ensuring no enquiry is ever missed."
+      answer: "Our team is available Monday to Saturday, 9 AM to 7 PM IST. For enterprise clients, we offer extended support including Sundays and after-hours emergency contact. Outside business hours, you can ask Monica a question or send an enquiry for our team to review."
     },
     {
       question: "How quickly do you respond to enquiries?",
@@ -985,7 +985,7 @@ export const faqData: Record<string, FAQ[]> = {
     },
     {
       question: "Do you offer a free consultation before I commit?",
-      answer: "Yes — always. We offer a free 30-minute strategy consultation call for all prospective clients. During this call, we review your current digital presence, understand your goals, and outline how we'd approach growing your business. There's no pitch, no pressure — just a genuine strategic conversation. Book directly through our contact form."
+      answer: "Yes — always. We offer a free 30-minute strategy consultation call for all prospective clients. During this call, we review your current digital presence, understand your goals, and outline how we'd approach growing your business. There's no pitch, no pressure — just a genuine strategic conversation. Request a call through our contact form. Our team will confirm the time with you."
     },
     {
       question: "Can I visit your office in person?",
@@ -1016,8 +1016,8 @@ export const faqData: Record<string, FAQ[]> = {
       answer: "We maintain a maximum of 2–3 clients in the same niche and geography to avoid direct competitive conflicts. For industries where this matters most (local services, law firms, clinics), we maintain a stricter one-client-per-market policy. If you're concerned about a potential conflict, bring it up during the consultation and we'll address it transparently."
     },
     {
-      question: "What is Alex — TechGeekStudio's AI chatbot?",
-      answer: "Alex is our AI-powered website assistant, available 24/7 on our website. Alex can answer questions about our services, pricing, and processes; help you understand which services are right for your goals; collect your enquiry details and pass them to our human team; and schedule consultation calls. Alex is powered by Claude (Anthropic) and trained on our complete service knowledge base."
+      question: "What can Monica, TechGeekStudio's website assistant, do?",
+      answer: "Monica can answer questions about our services, point you to useful pages, and pass your enquiry to our team if you choose to share your details. She does not confirm bookings; our team confirms consultation times."
     },
     {
       question: "Can I request a custom proposal for my company?",

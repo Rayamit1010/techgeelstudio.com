@@ -133,6 +133,7 @@ jobs:
       - name: Deploy to Hostinger
         run: python deploy_ci.py
         env:
+          TGS_FRONTEND_SKIP_UNCHANGED: ${{ vars.TGS_FRONTEND_SKIP_UNCHANGED }}
           SFTP_HOST: ${{ secrets.SFTP_HOST }}
           SFTP_PORT: ${{ secrets.SFTP_PORT }}
           SFTP_USER: ${{ secrets.SFTP_USER }}

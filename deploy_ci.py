@@ -1,5 +1,7 @@
 """Publish a verified static export after its matching backend release."""
 from pathlib import Path
+import hashlib
+import re
 import os
 import sys
 from scripts.deploy_common import connect
@@ -46,7 +48,30 @@ def frontend_files(output, repository_root=ROOT):
     return pairs
 
 
-def deploy(release, output, repository_root=ROOT):
+def unchanged_frontend(release, files):
+    """Fail back to a full upload if inventory cannot be trusted."""
+    candidates = [(source, relative) for source, relative in files
+                  if relative != '.htaccess' and relative.split('/')[0] not in ('api', '.well-known')
+                  and re.fullmatch(r'[A-Za-z0-9_.@%+/-]{1,240}', relative)]
+    try:
+        remote = {}
+        for start in range(0, len(candidates), 128):
+            remote.update(release.frontend_checksums(
+                [relative for _, relative in candidates[start:start + 128]]
+            ))
+        unchanged = set()
+        for source, relative in candidates:
+            if relative in remote:
+                with source.open('rb') as stream:
+                    if hashlib.file_digest(stream, 'sha256').hexdigest() == remote[relative]:
+                        unchanged.add(relative)
+        return unchanged
+    except (OSError, RuntimeError, ValueError):
+        print('Frontend checksum inventory unavailable; uploading the complete export.', flush=True)
+        return set()
+
+
+def deploy(release, output, repository_root=ROOT, *, skip_unchanged=False):
     files = frontend_files(output, repository_root)
     release.prepare()
     release.acquire()
@@ -56,10 +81,16 @@ def deploy(release, output, repository_root=ROOT):
         release.verify_backend_marker()
         release.archive('frontend.tar.gz', release.root, ('./api',))
         backed_up = True
-        for index, (source, relative) in enumerate(files, 1):
+        unchanged = unchanged_frontend(release, files) if skip_unchanged else set()
+        uploaded = 0
+        for source, relative in files:
+            if relative in unchanged:
+                continue
             release.upload(source, release.root + '/' + relative)
-            if index % 100 == 0:
-                print(f'Uploaded {index}/{len(files)} frontend files')
+            uploaded += 1
+            if uploaded % 100 == 0:
+                print(f'Uploaded {uploaded}/{len(files) - len(unchanged)} frontend files')
+        print(f'Frontend transfer: {uploaded} uploaded; {len(unchanged)} verified unchanged.', flush=True)
         for path in ['/', '/sitemap.xml', '/api/health', '/dashboard/leads/50/', *BUYER_PATHS]:
             release.health(path)
         release.write_json(release.root + '/.well-known/tgs-release.json',
@@ -80,7 +111,8 @@ def deploy(release, output, repository_root=ROOT):
 def main():
     release = connect()
     try:
-        deploy(release, Path(os.environ.get('LOCAL_OUT', ROOT / 'frontend/out')))
+        deploy(release, Path(os.environ.get('LOCAL_OUT', ROOT / 'frontend/out')),
+               skip_unchanged=os.environ.get('TGS_FRONTEND_SKIP_UNCHANGED') == '1')
     finally:
         release.close()
 

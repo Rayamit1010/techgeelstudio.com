@@ -15,12 +15,14 @@ export default function LeadDetailsStep({
   onDone,
   idPrefix,
   variant = "light",
+  receiptLabel = "Your request is in.",
 }: {
   leadId: number;
   token: string;
   onDone: (sent: boolean) => void;
   idPrefix: string;
   variant?: "light" | "compact";
+  receiptLabel?: string;
 }) {
   const [form, setForm] = useState({ company: "", website: "", goal: "", budget_range: "", message: "" });
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
@@ -65,7 +67,7 @@ export default function LeadDetailsStep({
   return (
     <form className={`lds lds--${variant} tgs-form`} onSubmit={submit} noValidate>
       <p className="lds-lead">
-        <strong>Your request is in.</strong> You can add a few details to help us prepare, or skip this step.
+        <strong>{receiptLabel}</strong> You can add a few details to help us prepare, or skip this step.
       </p>
 
       <div className="lds-grid">

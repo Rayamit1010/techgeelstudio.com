@@ -4,7 +4,7 @@ import { useGSAPWithRef, gsap } from "@/hooks/useGSAP";
 import { trackLeadFormSubmit } from "@/lib/analytics";
 import TurnstileWidget, { TURNSTILE_ENABLED } from "@/components/common/TurnstileWidget";
 import LeadDetailsStep from "@/components/common/LeadDetailsStep";
-import { isUsdQuoteRequest, usLeadContext, usLeadTimeZone, US_TIME_ZONES } from "@/lib/us-lead-context";
+import { isUsdQuoteRequest, usIndustryAudit, usLeadContext, usLeadTimeZone, US_TIME_ZONES } from "@/lib/us-lead-context";
 import { getAttribution } from "@/lib/attribution";
 import { hasAuditLeadReceipt } from "@/lib/audit-lead-receipt";
 import { LEAD_GOALS, leadServiceFromParam } from "@/lib/cta";
@@ -25,6 +25,7 @@ export default function ContactClient() {
   const [selectedPlan, setSelectedPlan] = useState("");
   const [usTopic, setUsTopic] = useState("");
   const [usdQuote, setUsdQuote] = useState(false);
+  const [industryAudit, setIndustryAudit] = useState("");
   const [timeZone, setTimeZone] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [error, setError] = useState("");
@@ -75,6 +76,7 @@ export default function ContactClient() {
     const context = usLeadContext(params.get("topic"));
     setUsTopic(context);
     setUsdQuote(Boolean(context) && isUsdQuoteRequest(params.get("request")));
+    setIndustryAudit(usIndustryAudit(params.get("topic"), params.get("request")));
   }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -96,10 +98,11 @@ export default function ContactClient() {
       const params = new URLSearchParams(window.location.search);
       const marketTopic = params.get("topic");
       const marketContext = usLeadContext(marketTopic);
+      const requestedAudit = usIndustryAudit(marketTopic, params.get("request"));
       const marketTimeZone = marketContext ? usLeadTimeZone(timeZone) : "";
       const requestsQuote = marketContext && isUsdQuoteRequest(params.get("request"));
       const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "";
-      const enquiry = { source_type: "contact_form", quote_currency: requestsQuote ? "USD" : undefined, name: form.name, email: form.email, website: form.website || undefined, goal: form.goal, service_interest: form.service_interest || "Not sure yet", message: [`Website: ${form.website}`, `Primary goal: ${form.goal}`, selectedPlan ? `Plan of interest: ${selectedPlan}` : "", marketContext ? `Landing-page interest: ${marketContext}` : "", marketTimeZone ? `Preferred U.S. time zone: ${marketTimeZone}` : "", requestsQuote ? "Quote requested: USD" : ""].filter(Boolean).join("\n") };
+      const enquiry = { source_type: "contact_form", quote_currency: requestsQuote ? "USD" : undefined, name: form.name, email: form.email, website: form.website || undefined, goal: form.goal, service_interest: form.service_interest || "Not sure yet", message: [`Website: ${form.website}`, `Primary goal: ${form.goal}`, selectedPlan ? `Plan of interest: ${selectedPlan}` : "", marketContext ? `Landing-page interest: ${marketContext}` : "", requestedAudit ? `Audit requested: ${requestedAudit}` : "", marketTimeZone ? `Preferred U.S. time zone: ${marketTimeZone}` : "", requestsQuote ? "Quote requested: USD" : ""].filter(Boolean).join("\n") };
       const res = await fetch(`${BACKEND}/api/leads`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -142,6 +145,7 @@ export default function ContactClient() {
     }
   };
 
+  const auditReceipt = industryAudit ? `We received your ${industryAudit} request.` : undefined;
   const contactInfo = [
     { icon: "📧", label: "Email", value: "hello@techgeekstudio.com", href: "mailto:hello@techgeekstudio.com", onClick: undefined },
     { icon: "📱", label: "Phone / WhatsApp", value: "+91 93542 23369", href: "tel:+919354223369", onClick: undefined },
@@ -161,7 +165,7 @@ export default function ContactClient() {
             </p>
             {/* The form is always available; a scheduler appears only when configured. */}
             <div style={{ display:"flex", gap:"12px", flexWrap:"wrap", marginTop:"24px" }}>
-              <a href="#strategy-call" className="btn btn-primary">Request a call</a>
+              <a href="#strategy-call" className="btn btn-primary">{industryAudit ? "Go to audit request" : "Request a call"}</a>
               <BookCallLink className="btn btn-outline">Check calendar availability</BookCallLink>
               <a
                 href="https://wa.me/919354223369?text=Hi%20Amit%2C%20I%20want%20to%20book%20a%20free%20strategy%20call%20for%20my%20business."
@@ -189,20 +193,20 @@ export default function ContactClient() {
             <div className="contact-form-col">
               {status === "success" && savedLead && !detailsDone ? (
                 <div className="contact-form tgs-form-card">
-                  <LeadDetailsStep leadId={savedLead.id} token={savedLead.token} idPrefix="contact-details" onDone={() => setDetailsDone(true)} />
+                  <LeadDetailsStep leadId={savedLead.id} token={savedLead.token} idPrefix="contact-details" receiptLabel={auditReceipt} onDone={() => setDetailsDone(true)} />
                 </div>
               ) : status === "success" ? (
                 <div className="contact-success" role="status">
                   <div className="success-icon">✅</div>
-                  <h3>Got it! We&apos;ll reply within 1 business day.</h3>
-                  <p>We&apos;ll email you about the next step and confirm a time with you.</p>
+                  <h3>{auditReceipt || "Got it! We’ll reply within 1 business day."}</h3>
+                  <p>{industryAudit ? "Our team aims to reply by email within one business day to confirm scope and next steps." : "We’ll email you about the next step and confirm a time with you."}</p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="contact-form tgs-form tgs-form-card" aria-labelledby="contact-form-title">
                   <div className="tgs-form-heading">
-                    <span className="tgs-form-kicker">Free consultation</span>
-                    <h2 id="contact-form-title">{usdQuote ? "Request a USD Quote" : "Request Your Strategy Call"}</h2>
-                    <p>Tell us what you want to improve. We’ll review your inquiry before getting in touch.</p>
+                    <span className="tgs-form-kicker">{industryAudit ? "U.S. industry audit" : "Free consultation"}</span>
+                    <h2 id="contact-form-title">{industryAudit ? `Request the ${industryAudit}` : usdQuote ? "Request a USD Quote" : "Request Your Strategy Call"}</h2>
+                    <p>{industryAudit ? "Tell us what you want to improve. Our team will review your request and follow up by email to confirm what we can audit." : "Tell us what you want to improve. We’ll review your inquiry before getting in touch."}</p>
                   </div>
                   {selectedPlan && <p className="form-note" style={{ textAlign: "left", color: "#2563EB" }}>Planning for the <strong>{selectedPlan}</strong> plan. We&apos;ll confirm fit on the call.</p>}
                   <div className="form-row">
@@ -237,7 +241,7 @@ export default function ContactClient() {
                   {TURNSTILE_ENABLED && !turnstileToken && <p role="status">Complete the verification to send your enquiry.</p>}
                   {error && <div className="form-error" role="alert">{error}</div>}
                   <button type="submit" className="btn btn-primary" disabled={status === "sending" || (TURNSTILE_ENABLED && !turnstileToken)} style={{ width: "100%" }}>
-                    {status === "sending" ? "Sending..." : usdQuote ? "Request My USD Quote →" : "Request My Strategy Call →"}
+                    {status === "sending" ? "Sending..." : industryAudit ? "Send My Audit Request →" : usdQuote ? "Request My USD Quote →" : "Request My Strategy Call →"}
                   </button>
                   <BookCallLink className="btn btn-ghost">Check calendar availability</BookCallLink>
                   <p className="form-note">🔒 Your information is secure. We never share or sell your data.</p>
@@ -250,7 +254,9 @@ export default function ContactClient() {
               <div className="info-card card">
                 <h3>What Happens Next?</h3>
                 <div className="steps">
-                  {["We review your submission within 1 business day", "A senior strategist contacts you to schedule a call", "We review your lead pipeline and agree on next steps", "You get a custom 90-day growth roadmap"].map((step, i) => (
+                  {(industryAudit
+                    ? ["We review your audit request", "We follow up by email to confirm the audit scope", "We agree on next steps and timing"]
+                    : ["We review your submission within 1 business day", "A senior strategist contacts you to schedule a call", "We review your lead pipeline and agree on next steps", "You get a custom 90-day growth roadmap"]).map((step, i) => (
                     <div key={i} className="step">
                       <div className="step-num">{i + 1}</div>
                       <div className="step-text">{step}</div>

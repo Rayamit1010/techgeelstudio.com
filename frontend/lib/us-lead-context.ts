@@ -6,6 +6,18 @@ const topics = {
 
 export type USLeadTopic = keyof typeof topics;
 
+export const US_INDUSTRY_AUDITS = {
+  "us-property-management": "Owner Lead Audit",
+  "us-property-maintenance": "Quote & Contract Pipeline Audit",
+} as const satisfies Partial<Record<USLeadTopic, string>>;
+
+export const US_INDUSTRY_AUDIT_REQUEST = "industry-audit";
+
+export function usIndustryAudit(topic: string | null, request: string | null): string {
+  if (request !== US_INDUSTRY_AUDIT_REQUEST || !topic || !Object.hasOwn(US_INDUSTRY_AUDITS, topic)) return "";
+  return US_INDUSTRY_AUDITS[topic as keyof typeof US_INDUSTRY_AUDITS];
+}
+
 // This describes the page a prospect came from, not their verified country.
 // Keep it separate from campaign attribution; don't use UTMs for internal links.
 export function usLeadContext(value: string | null): string {

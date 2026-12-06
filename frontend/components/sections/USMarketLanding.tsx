@@ -3,6 +3,7 @@ import Link from "next/link";
 import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 import PageSectionLinks from "@/components/sections/PageSectionLinks";
 import { propertyMaintenance, propertyManagement, usMarket, type USLanding } from "@/lib/us-market";
+import { US_INDUSTRY_AUDIT_REQUEST } from "@/lib/us-lead-context";
 import styles from "./USMarketLanding.module.css";
 
 const site = "https://techgeekstudio.com";
@@ -20,6 +21,7 @@ const sections = [{ id: "market-services", label: "Services" }, { id: "market-pl
 export default function USMarketLanding({ data }: { data: USLanding }) {
   const contactHref = "/contact/?topic=" + data.leadTopic;
   const quoteHref = contactHref + "&request=usd-quote";
+  const primaryHref = data.offer ? `${contactHref}&request=${US_INDUSTRY_AUDIT_REQUEST}#strategy-call` : contactHref;
   const market = data.path === usMarket.path;
   const siblings = [usMarket, propertyManagement, propertyMaintenance].filter((page) => page.path !== data.path);
   const parent = market ? { text: "Locations", href: "/locations/" } : { text: "Industries", href: "/industries/" };
@@ -37,7 +39,7 @@ export default function USMarketLanding({ data }: { data: USLanding }) {
           <h1>{data.heading}</h1>
           <p>{data.intro}</p>
           <div className={styles.actions}>
-            <Link href={contactHref} className={styles.action}>{data.cta} <span aria-hidden="true">→</span></Link>
+            <Link href={primaryHref} className={styles.action}>{data.cta} <span aria-hidden="true">→</span></Link>
             <Link href={quoteHref} className={styles.quote}>Request a scoped quote in USD</Link>
           </div>
           <p>Work with our team in Delhi. We coordinate calls in your U.S. time zone.</p>
@@ -49,7 +51,7 @@ export default function USMarketLanding({ data }: { data: USLanding }) {
           <h2>{data.offer.name}</h2>
           <p>{data.offer.review}</p>
           <p>{data.offer.outcome}</p>
-          <Link href={contactHref} className={styles.action}>{data.cta} <span aria-hidden="true">→</span></Link>
+          <Link href={primaryHref} className={styles.action}>{data.cta} <span aria-hidden="true">→</span></Link>
         </> : <>
           <h2>Start with the audit that fits your business</h2>
           <div className={styles.grid}>{[propertyManagement, propertyMaintenance].map(({ path, offer }) => (
@@ -74,7 +76,7 @@ export default function USMarketLanding({ data }: { data: USLanding }) {
       <section className={styles.section}><div className="container">
         <h2>{market ? "Explore our U.S. property industry services" : "Explore related U.S. services"}</h2>
         <ul className={styles.related}>{siblings.map((page) => <li key={page.path}><Link href={page.path}>{page.title} <span aria-hidden="true">→</span></Link></li>)}</ul>
-        <Link href={contactHref} className={styles.action}>{data.cta} <span aria-hidden="true">→</span></Link>
+        <Link href={primaryHref} className={styles.action}>{data.cta} <span aria-hidden="true">→</span></Link>
       </div></section>
     </article>
   );
