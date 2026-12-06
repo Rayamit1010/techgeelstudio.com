@@ -85,5 +85,3 @@
   .footer__link { min-height: 42px; }
   .footer__bottom { align-items: flex-start; }
 }
-.wa-float[data-footer-visible="true"]:not(:focus),
-.chat-toggle[data-footer-visible="true"]:not(:focus) { display: none; }
