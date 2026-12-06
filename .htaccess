@@ -344,6 +344,10 @@ RewriteRule ^blog/automate-digital-marketing-complete-guide-2026/?$ /services/ai
   RewriteCond %{REQUEST_URI} ^/api(/.*)?$
   RewriteRule ^api(/.*)?$ api/public/index.php [L,QSA]
 
+  # Retired illustrative portfolio URLs: this root file is the one the
+  # production deploy uploads. Match before redirects and stale static files.
+  RewriteRule ^portfolio/(ai-automation-lead-nurturing|content-marketing-b2b-saas-pipeline|ecommerce-seo-340-percent-traffic|local-seo-restaurant-chain|ppc-roas-8x-real-estate|shopify-d2c-beauty-brand|social-media-growth-edtech|web-design-conversion-rate-saas)(?:/?|/index\.html|\.html)$ - [G,L]
+
   # ── Canonical trailing slash: 301 non-slash → slash (SEO) ────────────────
   # The site is built with Next.js trailingSlash:true, so every page's canonical
   # is the slash URL (e.g. /contact/). Without this, the non-slash URL /contact
