@@ -95,7 +95,8 @@ test("the audit journeys cross-link without promising the same deliverable", () 
   assert.match(instantClient, /Request follow-up/);
   assert.doesNotMatch(instantClient, /we.ll email (this report|you a copy)/i);
   for (const html of [request, instantClient]) {
-    assert.match(html, /hasAuditLeadReceipt\(await res.json\(\)\)/);
+    assert.match(html, /const receipt = res\.ok \? await res\.json\(\)\.catch\(\(\) => null\) : null;/);
+    assert.match(html, /if \(!hasAuditLeadReceipt\(receipt\)\) throw new Error[^\n]+;[\s\S]*?trackAuditRequest\(receipt,/);
     assert.match(html, /TurnstileWidget/);
   }
 });
