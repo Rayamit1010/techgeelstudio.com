@@ -43,15 +43,7 @@ Rows are cohorts: a lead stays on the day it arrived and its stage columns updat
 
 ## 2. Mark GA4 key events (one-time, 5 minutes)
 
-In GA4 → Admin → Events, mark these as **key events** (they are already sent by the site):
-
-- `generate_lead` — any lead form submitted (the main conversion)
-- `book_call` — booking link clicked
-- `audit_request` and `quote_request` — service-specific forms
-- `whatsapp_click`, `phone_click`, `email_click` — contact clicks
-- `ai_qualified_lead` — the website assistant qualified a lead
-
-Leave `form_submit` as a normal event, since it duplicates `generate_lead`.
+Use `generate_lead` as the one primary enquiry key event. It represents a newly saved, non-test CRM receipt from website forms. Booking/WhatsApp/phone/email clicks, audit/quote intent, `form_submit`, and AI qualification are diagnostics, not extra enquiries. Enhanced measurement may also send `form_submit`. Count sales-qualified leads from the CRM. See [GA4 enquiry measurement](ga4-lead-measurement.md) for U.S. offer reporting and acceptance checks.
 
 ## 3. Bring the export into Google Sheets
 

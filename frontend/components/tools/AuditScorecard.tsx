@@ -92,8 +92,9 @@ export default function AuditScorecard({ config }: { config: ScorecardConfig }) 
         }),
       });
       if (!res.ok) throw new Error(`lead submit failed: ${res.status}`);
+      const receipt = await res.json().catch(() => null);
       setStatus("success");
-      trackAuditRequest(config.lead.sourceType);
+      trackAuditRequest(receipt, config.lead.sourceType);
     } catch {
       setStatus("error");
       setError("Something went wrong. Please try again, or WhatsApp us on +91 93542 23369.");

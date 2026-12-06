@@ -114,7 +114,8 @@ export default function PpcBudgetClient() {
       }
 
       setStatus("success");
-      trackLeadFormSubmit("ppc_budget_template", "PPC");
+      const receipt = await res.json().catch(() => null);
+      trackLeadFormSubmit(receipt, "ppc_budget_template", "PPC");
       setTimeout(downloadCsv, 400);
     } catch {
       setStatus("error");

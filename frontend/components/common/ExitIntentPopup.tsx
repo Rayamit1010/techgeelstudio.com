@@ -116,6 +116,7 @@ export default function ExitIntentPopup() {
     }
     setLoading(true);
     setError("");
+    let receipt: unknown;
     try {
       const apiBase = (process.env.NEXT_PUBLIC_BACKEND_URL || "https://techgeekstudio.com") + "/api";
       const res = await fetch(`${apiBase}/leads`, {
@@ -135,6 +136,7 @@ export default function ExitIntentPopup() {
         }),
       });
       if (!res.ok) throw new Error(`lead submit failed: ${res.status}`);
+      receipt = await res.json().catch(() => null);
     } catch {
       // Previously `catch {}` then an unconditional success screen: a dropped
       // request or a 422 showed the visitor "success", lost the lead, AND set
@@ -144,7 +146,7 @@ export default function ExitIntentPopup() {
       return;
     }
     // This form never reported a conversion, so its leads were invisible in GA4.
-    trackLeadFormSubmit("exit_intent_popup", service, undefined, "audit_request");
+    trackLeadFormSubmit(receipt, "exit_intent_popup", service, undefined, "audit_request");
     setStep("success");
     setLoading(false);
     // Only suppress the popup once the lead is actually recorded.

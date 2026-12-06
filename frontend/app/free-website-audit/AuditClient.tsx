@@ -1,4 +1,5 @@
 "use client";
+import { trackAuditRequest } from "@/lib/analytics";
 import { hasAuditLeadReceipt } from "@/lib/audit-lead-receipt";
 import { useEffect, useState } from "react";
 import studyData from "@/lib/research/website-seo-basics-2026.json";
@@ -108,8 +109,10 @@ export default function AuditClient() {
       // ExitIntentPopup (641f2ef) and the PPC template. It also sent no
       // turnstile_token, so enabling Turnstile — still pending on the
       // activation runbook — would have made every capture here a silent 422.
-      if (!res.ok || !hasAuditLeadReceipt(await res.json())) throw new Error("Lead capture not confirmed");
+      const receipt = res.ok ? await res.json().catch(() => null) : null;
+      if (!hasAuditLeadReceipt(receipt)) throw new Error("Lead capture not confirmed");
       setCaptureFailed(false);
+      trackAuditRequest(receipt, "website_audit");
     } catch {
       // Report still unlocks; we just know the lead did not land.
       setCaptureFailed(true);

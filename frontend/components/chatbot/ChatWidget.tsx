@@ -421,9 +421,7 @@ export default function ChatWidget() {
 
       dispatch({ type: "FORM_DONE" });
       requestAnimationFrame(() => inputRef.current?.focus({ preventScroll: true }));
-      if (receipt.is_test === false && receipt.replayed !== true) {
-        try { trackChatbotLead(qualified); } catch { /* analytics cannot undo a saved lead */ }
-      }
+      trackChatbotLead(receipt, qualified);
       dispatch({ type: "ADD", msg: mkMsg("bot",
         `Thanks, ${name.split(" ")[0]}. Your enquiry was sent to TechGeekStudio. You can keep chatting here while the team reviews it.`,
         { quickReplies: ["What do you charge?", "How long does SEO take?", "See your work"] },

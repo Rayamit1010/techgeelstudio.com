@@ -139,8 +139,9 @@ export default function CtaBanner({ serviceSlug }: { serviceSlug?: string | null
         }
         setStatus("success");
         setForm({ name: "", email: "", phone: "", service: serviceCta?.service ?? "" });
-        trackExperimentClick("cta_banner_cta", ctaBtn, "lead_submit");
-        trackLeadFormSubmit("cta_banner", form.service, undefined, serviceCta?.intent === "book_call" ? undefined : serviceCta?.intent);
+        if (trackLeadFormSubmit(saved, "cta_banner", form.service, undefined, serviceCta?.intent === "book_call" ? undefined : serviceCta?.intent)) {
+          trackExperimentClick("cta_banner_cta", ctaBtn, "lead_submit");
+        }
       } else {
         // Show the server's reason (a mistyped email, a failed CAPTCHA)
         // instead of a generic failure the visitor cannot act on.

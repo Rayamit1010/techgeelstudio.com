@@ -3,7 +3,7 @@
 import { metaMeasurementPayload } from "@/lib/meta-measurement";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { trackLeadFormSubmit } from "@/lib/analytics";
+import { trackCheckoutStart } from "@/lib/analytics";
 
 const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "";
 
@@ -89,7 +89,7 @@ export default function CheckoutClient() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.message || "Could not start the payment.");
 
-      trackLeadFormSubmit("checkout", isPackage ? PACKAGES[pkg].label : "custom");
+      trackCheckoutStart();
 
       if (data.provider === "stripe" && data.checkout_url) {
         window.location.href = data.checkout_url; // Stripe hosted checkout

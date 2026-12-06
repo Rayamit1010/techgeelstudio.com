@@ -4,6 +4,8 @@
  * All calls are safe — they no-op if gtag isn't loaded.
  */
 
+import { hasAuditLeadReceipt } from "./audit-lead-receipt";
+
 declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void;
@@ -15,7 +17,7 @@ declare global {
 
 function track(eventName: string, params?: Record<string, string | number | boolean>) {
   if (typeof window !== "undefined" && typeof window.gtag === "function") {
-    window.gtag("event", eventName, params ?? {});
+    try { window.gtag("event", eventName, params ?? {}); } catch { /* Measurement must never change a form outcome. */ }
   }
 }
 
@@ -53,37 +55,53 @@ function fireLeadConversions(value = 1): void {
   }
 }
 
-/**
- * Fire when a lead form is successfully submitted.
- *
- * Event names follow the brief's standard set: generate_lead (the conversion),
- * form_submit (which form), and optionally the intent the CTA represented
- * (audit_request / quote_request). Mark generate_lead, audit_request,
- * quote_request, book_call, whatsapp_click and phone_click as key events in
- * GA4 Admin > Events.
- */
+type LeadIntent = "audit_request" | "quote_request";
+type LeadOffer = "us_owner_lead_audit" | "us_maintenance_pipeline_audit" | "us_scoped_quote";
+const trackedLeadIds = new Set<string>();
+
+/** Only a newly saved, explicitly non-test CRM lead counts. The ID stays local. */
+function claimLead(receipt: unknown): boolean {
+  if (typeof window === "undefined" || !hasAuditLeadReceipt(receipt)
+    || receipt.is_test !== false || receipt.replayed !== false) return false;
+  const id = String(receipt.lead_id);
+  if (trackedLeadIds.has(id)) return false;
+  trackedLeadIds.add(id);
+  return true;
+}
+
+/** Count generate_lead as the one primary enquiry key event, not intent events or CTA clicks. */
 export function trackLeadFormSubmit(
+  receipt: unknown,
   source: string,
   service?: string,
   budget?: string,
-  intent?: "audit_request" | "quote_request",
-) {
+  intent?: LeadIntent,
+  offer?: LeadOffer,
+): boolean {
+  if (!claimLead(receipt)) return false;
+  const offerParams: Record<string, string> = offer ? { lead_offer: offer } : {};
   track("generate_lead", {
     event_category: "Lead",
     event_label: source,
     service_interest: service ?? "unknown",
     budget_range: budget ?? "unknown",
-    value: 1,
-    currency: "INR",
+    ...offerParams,
   });
   track("form_submit", {
     form: source,
     service_interest: service ?? "unknown",
+    ...offerParams,
   });
   if (intent) {
-    track(intent, { event_category: "Lead", event_label: source, service_interest: service ?? "unknown" });
+    track(intent, { event_category: "Lead", event_label: source, service_interest: service ?? "unknown", ...offerParams });
   }
-  fireLeadConversions();
+  try { fireLeadConversions(); } catch { /* Ad pixels cannot undo the receipt. */ }
+  return true;
+}
+
+/** A payment link opening is not a confirmed lead or purchase. */
+export function trackCheckoutStart() {
+  track("begin_checkout");
 }
 
 /** Fire when an email address link is clicked */
@@ -117,35 +135,15 @@ export function trackWhatsAppClick(location: string) {
   });
 }
 
-/**
- * Fire when the chatbot captures a lead.
- *
- * This was a custom "chatbot_lead" event that GA4 did not count as a lead and
- * that fired no ad conversion. It now reports as generate_lead like every
- * other lead source; pass qualified=true when the visitor answered the
- * qualification questions.
- */
-export function trackChatbotLead(qualified = false) {
-  track("generate_lead", { event_category: "Lead", event_label: "chatbot", value: 1, currency: "INR" });
-  if (qualified) {
+/** Chat qualification is indicative, not a sales-qualified CRM stage. */
+export function trackChatbotLead(receipt: unknown, qualified = false) {
+  if (trackLeadFormSubmit(receipt, "chatbot") && qualified) {
     track("ai_qualified_lead", { event_category: "Lead", event_label: "chatbot" });
   }
-  fireLeadConversions();
 }
 
-/** Fire when Free Audit form is submitted */
-export function trackAuditRequest(source: string) {
-  track("audit_request", {
-    event_category: "Lead",
-    event_label: source,
-  });
-  track("generate_lead", {
-    event_category: "Lead",
-    event_label: "free_audit",
-    value: 1,
-    currency: "INR",
-  });
-  fireLeadConversions();
+export function trackAuditRequest(receipt: unknown, source: string) {
+  trackLeadFormSubmit(receipt, source, undefined, undefined, "audit_request");
 }
 
 /** Fire once per page view when someone starts using a calculator */

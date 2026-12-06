@@ -46,9 +46,10 @@ export default function FreeAuditClient() {
           turnstile_token: turnstileToken,
         }),
       });
-      if (!res.ok || !hasAuditLeadReceipt(await res.json())) throw new Error("Submission not confirmed");
+      const receipt = res.ok ? await res.json().catch(() => null) : null;
+      if (!hasAuditLeadReceipt(receipt)) throw new Error("Submission not confirmed");
       setStatus("success");
-      trackAuditRequest("free_audit_page");
+      trackAuditRequest(receipt, "free_audit_page");
     } catch {
       setStatus("error");
       setError("Something went wrong. Please try again or WhatsApp us directly.");
