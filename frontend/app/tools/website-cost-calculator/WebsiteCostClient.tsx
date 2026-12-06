@@ -77,8 +77,9 @@ export default function WebsiteCostClient() {
         }),
       });
       if (!res.ok) throw new Error(`lead submit failed: ${res.status}`);
+      const receipt = await res.json().catch(() => null);
       setStatus("success");
-      trackLeadFormSubmit("website_cost_calculator", SERVICE, form.budget || undefined, "quote_request");
+      trackLeadFormSubmit(receipt, "website_cost_calculator", SERVICE, form.budget || undefined, "quote_request");
     } catch {
       setStatus("error");
       setError("Something went wrong. Please try again, or WhatsApp us on +91 93542 23369.");

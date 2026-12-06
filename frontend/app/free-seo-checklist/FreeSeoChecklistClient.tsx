@@ -50,8 +50,9 @@ export default function FreeSeoChecklistClient() {
         }),
       });
       if (!res.ok) throw new Error("Submission failed");
+      const receipt = await res.json().catch(() => null);
       setStatus("success");
-      trackLeadFormSubmit("seo_checklist", form.business || "unknown");
+      trackLeadFormSubmit(receipt, "seo_checklist", "SEO Checklist");
       // Deliver the asset immediately
       setTimeout(triggerDownload, 300);
     } catch {

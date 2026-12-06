@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { opulentEchoesCasePath } from "@/lib/proof-data";
 import { elPasoCasePath } from "@/lib/el-paso-case";
+import { hasPublicPortfolioDetail } from "@/lib/portfolio-public-detail";
 import PortfolioDetailClient, { type PortfolioItem } from "./PortfolioDetailClient";
 import BreadcrumbSchema from "@/components/common/BreadcrumbSchema";
 
 const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:8000";
 
-// Allow dynamic rendering for slugs not pre-generated at build time.
+// Only pre-generated public detail routes are served by the static export.
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
@@ -16,7 +17,9 @@ export async function generateStaticParams() {
     const data = await res.json();
     const items = data?.data || data?.items || [];
     if (!items.length) return [{ slug: "_placeholder" }];
-    const dynamic = items.filter((p: { slug: string }) => ![opulentEchoesCasePath, elPasoCasePath].includes(`/portfolio/${p.slug}/`));
+    const dynamic = items.filter((p: { slug?: string; is_illustrative?: boolean }) =>
+      hasPublicPortfolioDetail(p) && ![opulentEchoesCasePath, elPasoCasePath].includes(`/portfolio/${p.slug}/`)
+    );
     return dynamic.length ? dynamic.map((p: { slug: string }) => ({ slug: p.slug })) : [{ slug: "_placeholder" }];
   } catch {
     return [{ slug: "_placeholder" }];

@@ -536,7 +536,7 @@ class AnalyticsController extends Controller
         [$earliest, $today] = $this->reportingBounds($request, 28);
         $from = $earliest->toDateString();
         $to = $today->toDateString();
-        $cacheKey = "ga4_overview_{$from}_{$to}";
+        $cacheKey = "ga4_overview_v2_{$from}_{$to}";
 
         $cached = Cache::get($cacheKey);
         if ($cached !== null) {
@@ -563,50 +563,66 @@ class AnalyticsController extends Controller
 
 
         try {
+            $metrics = ['screenPageViews', 'sessions', 'totalUsers', 'bounceRate', 'averageSessionDuration'];
+            $period = [
+                'dateRanges' => [['startDate' => $from, 'endDate' => $to]],
+                'metrics' => array_map(static fn (string $name): array => ['name' => $name], $metrics),
+            ];
+
+            // A dimensionless report counts users once across the whole period and computes
+            // the rates at period scope. Daily rows are only for drawing the trend.
             $response = Http::withToken($token)
                 ->timeout(20)
                 ->acceptJson()
-                ->post("https://analyticsdata.googleapis.com/v1beta/properties/{$propertyId}:runReport", [
-                    'dateRanges' => [['startDate' => $from, 'endDate' => $to]],
-                    'metrics'    => [
-                        ['name' => 'screenPageViews'],
-                        ['name' => 'sessions'],
-                        ['name' => 'totalUsers'],
-                        ['name' => 'bounceRate'],
-                        ['name' => 'averageSessionDuration'],
-                    ],
-                    'dimensions' => [['name' => 'date']],
-                    'orderBys'   => [['dimension' => ['dimensionName' => 'date'], 'desc' => false]],
+                ->post("https://analyticsdata.googleapis.com/v1beta/properties/{$propertyId}:batchRunReports", [
+                    'requests' => [$period, $period + [
+                        'dimensions' => [['name' => 'date']],
+                        'orderBys' => [['dimension' => ['dimensionName' => 'date'], 'desc' => false]],
+                    ]],
                 ]);
 
             $response->throw();
-            $rows = $response->json('rows') ?? [];
+            $aggregate = $response->json('reports.0');
+            $daily = $response->json('reports.1');
+            if (!is_array($aggregate) || !is_array($daily)
+                || array_column($aggregate['metricHeaders'] ?? [], 'name') !== $metrics
+                || array_column($daily['metricHeaders'] ?? [], 'name') !== $metrics) {
+                throw new \UnexpectedValueException('GA4 did not return both reports with the expected metrics.');
+            }
 
-            $trend = collect($rows)->map(function (array $row) {
-                $dims    = $row['dimensionValues'] ?? [];
-                $metrics = $row['metricValues']    ?? [];
-                $d       = $dims[0]['value'] ?? null;
-                // GA4 returns dates as YYYYMMDD — convert to YYYY-MM-DD
-                if ($d && strlen($d) === 8) {
-                    $d = substr($d, 0, 4) . '-' . substr($d, 4, 2) . '-' . substr($d, 6, 2);
+            $formatMetrics = static function (array $row): array {
+                $values = array_column($row['metricValues'] ?? [], 'value');
+                if (count($values) !== 5 || count(array_filter($values, 'is_numeric')) !== 5) {
+                    throw new \UnexpectedValueException('GA4 returned incomplete metrics.');
                 }
-                return [
-                    'date'        => $d,
-                    'page_views'  => (int)   ($metrics[0]['value'] ?? 0),
-                    'sessions'    => (int)   ($metrics[1]['value'] ?? 0),
-                    'users'       => (int)   ($metrics[2]['value'] ?? 0),
-                    'bounce_rate' => round((float) ($metrics[3]['value'] ?? 0) * 100, 1),
-                    'avg_session' => (int)  round((float) ($metrics[4]['value'] ?? 0)),
-                ];
-            })->values()->all();
 
-            $totals = [
-                'page_views'  => array_sum(array_column($trend, 'page_views')),
-                'sessions'    => array_sum(array_column($trend, 'sessions')),
-                'users'       => array_sum(array_column($trend, 'users')),
-                'bounce_rate' => count($trend) ? round(array_sum(array_column($trend, 'bounce_rate')) / count($trend), 1) : 0,
-                'avg_session' => count($trend) ? (int) round(array_sum(array_column($trend, 'avg_session')) / count($trend)) : 0,
-            ];
+                return [
+                    'page_views' => (int) $values[0],
+                    'sessions' => (int) $values[1],
+                    'users' => (int) $values[2],
+                    'bounce_rate' => round((float) $values[3] * 100, 1),
+                    'avg_session' => (int) round((float) $values[4]),
+                ];
+            };
+            $summaryRows = $aggregate['rows'] ?? [];
+            $rows = $daily['rows'] ?? [];
+            if (count($summaryRows) === 1) {
+                $totals = $formatMetrics($summaryRows[0]);
+            } elseif ($summaryRows === [] && $rows === [] && !($aggregate['metadata']['subjectToThresholding'] ?? false)) {
+                // A valid, empty report is different from a missing or suppressed aggregate.
+                $totals = ['page_views' => 0, 'sessions' => 0, 'users' => 0, 'bounce_rate' => 0, 'avg_session' => 0];
+            } else {
+                throw new \UnexpectedValueException('GA4 period totals are unavailable.');
+            }
+
+            $trend = array_map(static function (array $row) use ($formatMetrics): array {
+                $date = $row['dimensionValues'][0]['value'] ?? '';
+                if (!is_string($date) || !preg_match('/^\d{8}$/D', $date)) {
+                    throw new \UnexpectedValueException('GA4 returned an invalid trend date.');
+                }
+
+                return ['date' => substr($date, 0, 4).'-'.substr($date, 4, 2).'-'.substr($date, 6, 2)] + $formatMetrics($row);
+            }, $rows);
 
             $data = compact('trend', 'totals');
             Cache::put($cacheKey, $data, now()->addMinutes(30));

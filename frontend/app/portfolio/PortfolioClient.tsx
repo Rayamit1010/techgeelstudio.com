@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { portfolioWebsites, type WebsiteShowcase } from "@/lib/portfolio-websites";
 import { contentText } from "@/lib/content-text";
+import { isIllustrativePortfolioCase } from "@/lib/portfolio-public-detail";
 import CtaBanner from "@/components/sections/CtaBanner";
 
 /* ── Types ── */
@@ -195,8 +196,9 @@ export default function PortfolioClient({ initialCases }: PortfolioClientProps) 
                   const color = getCategoryColor(item.category);
                   const icon  = getCategoryIcon(item.category);
                   const catSafe = item.category || "?";
-                  return (
-                    <Link key={item.id} href={`/portfolio/${item.slug}/`} className="case-card" style={{ display: "block", textDecoration: "none", color: "inherit" }}>
+                  const illustrative = isIllustrativePortfolioCase(item);
+                  const cardContent = (
+                    <>
                         <div className="case-card__img" style={{ background: `linear-gradient(135deg, ${color}20, var(--color-bg-card))` }}>
                           {item.featured_image
                             ? <Image src={item.featured_image} alt={item.title} width={400} height={300} sizes="(max-width: 768px) 100vw, 33vw" style={{ objectFit: "cover", width: "100%", height: "100%" }} unoptimized />
@@ -212,7 +214,7 @@ export default function PortfolioClient({ initialCases }: PortfolioClientProps) 
                               <span key={t} className="pf-tag">{t}</span>
                             ))}
                           </div>
-                          {item.is_illustrative && <p className="badge badge-mint">Illustrative example — not a client result</p>}
+                          {illustrative && <p className="badge badge-mint">Illustrative example — not a client result</p>}
                           <h3 className="case-card__title">{contentText(item.title)}</h3>
                           <p className="case-card__desc">{item.short_description}</p>
                           {item.results_summary && (
@@ -221,13 +223,18 @@ export default function PortfolioClient({ initialCases }: PortfolioClientProps) 
                               <span>{item.results_summary}</span>
                             </div>
                           )}
-                          <div className="case-card__cta" style={{ color }}>
-                            View Case Study
-                            <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                          </div>
+                          {!illustrative && (
+                            <div className="case-card__cta" style={{ color }}>
+                              View Case Study
+                              <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                            </div>
+                          )}
                         </div>
-                    </Link>
+                    </>
                   );
+                  return illustrative
+                    ? <article key={item.id} className="case-card">{cardContent}</article>
+                    : <Link key={item.id} href={`/portfolio/${item.slug}/`} className="case-card case-card--link" style={{ display: "block", textDecoration: "none", color: "inherit" }}>{cardContent}</Link>;
                 })}
               </>
               {filteredCases.length === 0 && (
@@ -452,8 +459,9 @@ export default function PortfolioClient({ initialCases }: PortfolioClientProps) 
 
         /* ── Case studies grid ── */
         .case-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
-        .case-card { background:var(--color-bg-card); border:1px solid var(--color-border); border-radius:var(--radius-lg); overflow:hidden; transition:all 0.3s; cursor:pointer; }
-        .case-card:hover { border-color:var(--color-border-glow); transform:translateY(-5px); box-shadow:0 6px 16px rgba(15,23,42,0.06), 0 18px 44px rgba(15,23,42,0.10); }
+        .case-card { background:var(--color-bg-card); border:1px solid var(--color-border); border-radius:var(--radius-lg); overflow:hidden; }
+        .case-card--link { transition:all 0.3s; cursor:pointer; }
+        .case-card--link:hover { border-color:var(--color-border-glow); transform:translateY(-5px); box-shadow:0 6px 16px rgba(15,23,42,0.06), 0 18px 44px rgba(15,23,42,0.10); }
         .case-card__img { height:180px; position:relative; display:flex; align-items:center; justify-content:center; overflow:hidden; }
         .case-card__img img { width:100%; height:100%; object-fit:cover; }
         .case-card__icon { font-size:2.5rem; opacity:0.4; }

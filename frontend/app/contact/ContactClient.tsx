@@ -118,22 +118,22 @@ export default function ContactClient() {
       if (!hasAuditLeadReceipt(saved)) {
         throw new Error("We couldn’t confirm receipt. Please email hello@techgeekstudio.com so we can check before you resubmit.");
       }
-      if (saved.details_token) {
-        setSavedLead({ id: saved.lead_id, token: saved.details_token });
+      if ("details_token" in saved && typeof saved.details_token === "string" && saved.details_token) {
+        setSavedLead({ id: Number(saved.lead_id), token: saved.details_token });
       }
       setStatus("success");
-      // Only the validated U.S. topics become reporting labels; test quotes
-      // must not count in analytics or configured ad conversions.
-      if (saved.is_test === false && saved.replayed !== true) {
-        try {
-          trackLeadFormSubmit(
-            requestsQuote ? `contact_page:${marketTopic}` : "contact_page",
-            form.service_interest,
-            undefined,
-            requestsQuote ? "quote_request" : undefined,
-          );
-        } catch { /* An analytics failure cannot undo the CRM receipt. */ }
-      }
+      // Offer describes the inbound request, not the visitor's actual country.
+      trackLeadFormSubmit(
+        saved,
+        requestsQuote || requestedAudit ? `contact_page:${marketTopic}` : "contact_page",
+        form.service_interest,
+        undefined,
+        requestsQuote ? "quote_request" : requestedAudit ? "audit_request" : undefined,
+        requestsQuote ? "us_scoped_quote"
+          : requestedAudit && marketTopic === "us-property-management" ? "us_owner_lead_audit"
+          : requestedAudit && marketTopic === "us-property-maintenance" ? "us_maintenance_pipeline_audit"
+          : undefined,
+      );
     } catch (err) {
       setStatus("error");
       setTurnstileToken("");

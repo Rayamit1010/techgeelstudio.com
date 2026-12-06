@@ -1,6 +1,7 @@
 import { isCanonicalBlogArticle } from "@/lib/blog-canonical";
 import { opulentEchoesCasePath } from "@/lib/proof-data";
 import { elPasoCasePath } from "@/lib/el-paso-case";
+import { hasPublicPortfolioDetail } from "@/lib/portfolio-public-detail";
 export const dynamic = "force-static";
 
 import type { MetadataRoute } from "next";
@@ -236,7 +237,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       const data = await res.json();
       const items = Array.isArray(data) ? data : (data?.data ?? []);
       portfolioPages = items
-        .filter((i: { slug?: string }) => !!i.slug && ![opulentEchoesCasePath, elPasoCasePath].includes(`/portfolio/${i.slug}/`))
+        .filter((i: { slug?: string; is_illustrative?: boolean }) =>
+          hasPublicPortfolioDetail(i) && ![opulentEchoesCasePath, elPasoCasePath].includes(`/portfolio/${i.slug}/`)
+        )
         .map((item: { slug: string; updated_at?: string }) => ({
           url: `${SITE_URL}/portfolio/${item.slug}`,
           lastModified: item.updated_at ? new Date(item.updated_at) : STATIC_DATES.portfolio,
