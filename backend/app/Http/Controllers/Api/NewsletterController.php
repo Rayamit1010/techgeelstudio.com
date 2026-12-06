@@ -109,17 +109,20 @@ class NewsletterController extends Controller
 
         $valid = $email !== '' && hash_equals(self::token($email), $token);
 
+        $status = $valid ? 200 : 400;
         if ($valid) {
             try {
                 Lead::where('email', $email)
                     ->whereNull('unsubscribed_at')
                     ->update(['unsubscribed_at' => now()]);
             } catch (\Throwable $e) {
-                Log::error('[Newsletter] Unsubscribe failed', ['email' => $email, 'error' => $e->getMessage()]);
+                $status = 503;
+                Log::error('[Newsletter] Unsubscribe write failed', ['exception_type' => $e::class]);
             }
         }
 
-        return response($this->resultPage($valid), $valid ? 200 : 400)
+        return response($this->resultPage($status), $status)
+            ->header('Cache-Control', 'no-store')
             ->header('Content-Type', 'text/html; charset=utf-8');
     }
 
@@ -276,18 +279,19 @@ HTML;
     }
 
     /** Minimal branded confirmation page shown after clicking an unsubscribe link. */
-    private function resultPage(bool $ok): string
+    private function resultPage(int $status): string
     {
-        $title = $ok ? 'You have been unsubscribed' : 'Invalid unsubscribe link';
-        $body  = $ok
-            ? "You won't receive any more newsletter emails from us. Changed your mind? You can re-subscribe any time at techgeekstudio.com."
-            : 'This unsubscribe link is invalid or has expired. If you keep receiving emails, reply to any of them and we will remove you manually.';
-        $color = $ok ? '#0AFF9D' : '#FF3CAC';
+        [$title, $body, $color] = match ($status) {
+            200 => ['You have been unsubscribed', "You won't receive any more newsletter or follow-up emails from us. Changed your mind? You can re-subscribe any time at techgeekstudio.com.", '#0AFF9D'],
+            503 => ['Unsubscribe could not be saved', 'Please try this link again later. You can also reply to the original email and ask our team to remove you.', '#FF3CAC'],
+            default => ['Invalid unsubscribe link', 'This unsubscribe link is invalid or has expired. If you keep receiving emails, reply to any of them and we will remove you manually.', '#FF3CAC'],
+        };
 
         return <<<HTML
 <!DOCTYPE html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
 <title>{$title} · TechGeekStudio</title></head>
 <body style="margin:0;background:#0D0D1F;font-family:'Segoe UI',Arial,sans-serif;color:#C0C0DC;display:flex;min-height:100vh;align-items:center;justify-content:center;">
   <div style="max-width:480px;text-align:center;padding:40px 24px;">
