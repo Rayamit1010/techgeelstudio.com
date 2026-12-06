@@ -130,6 +130,40 @@ class Release:
             raise RuntimeError(f'Incomplete upload: {destination}')
         self.sftp.posix_rename(temporary, destination)
 
+    def frontend_checksums(self, relatives):
+        """Hash candidate public files only, never the API tree or symlink targets."""
+        if len(relatives) > 128 or any(not re.fullmatch(
+            r"[A-Za-z0-9_.@%+/-]{1,240}", path
+        ) or any(part in ('', '.', '..') for part in path.split('/'))
+            or path.split('/')[0] in ('api', '.well-known')
+            for path in relatives):
+            raise ValueError('Invalid frontend checksum candidate')
+        if not relatives:
+            return {}
+        # Never follow a symlink outside or within the release root. Missing,
+        # unreadable or redirected files produce no trusted hash and are not skipped.
+        runner = """
+set -eu
+cd -- "$1"
+shift
+root=$(pwd -P)
+for rel do
+    target=$(realpath -e -- "$rel" 2>/dev/null) || continue
+    [ "$target" = "$root/$rel" ] && [ -f "$rel" ] && [ ! -L "$rel" ] || continue
+    result=$(sha256sum -- "$rel") || exit 1
+    printf '%s\n' "$result"
+done
+"""
+        command = 'timeout 25s sh -c ' + quote(runner) + ' tgs-checksums ' + quote(self.root)
+        command += ' ' + ' '.join(quote(path) for path in relatives)
+        hashes = {}
+        for line in self.run(command).splitlines():
+            digest, separator, path = line.partition('  ')
+            if not separator or not re.fullmatch(r'[a-f0-9]{64}', digest) or path not in relatives or path in hashes:
+                raise RuntimeError('Unexpected frontend checksum output')
+            hashes[path] = digest
+        return hashes
+
     def write_json(self, path, data):
         self.mkdir(str(Path(path).parent))
         temporary = self.backup + '/staging/' + hashlib.sha256(path.encode()).hexdigest()

@@ -59,6 +59,54 @@ class LeadReceiptRemediationTest extends TestCase
         $this->assertDatabaseHas('leads', ['id'=>$id, 'message'=>'Original intake facts', 'customer_notes'=>'Optional customer details']);
     }
 
+    public function test_crm_keeps_the_selected_us_audit_when_optional_details_are_added(): void
+    {
+        config(['services.turnstile.secret' => 'fixture-secret', 'mail.default' => 'array']);
+        Http::preventStrayRequests();
+        Http::fake(['https://challenges.cloudflare.com/*' => Http::response(['success' => true])]);
+        $cases = [
+            ['Owner Lead Audit', 'U.S. property management marketing'],
+            ['Quote & Contract Pipeline Audit', 'U.S. property maintenance marketing'],
+        ];
+        $payloads = [];
+        foreach ($cases as [$audit, $market]) {
+            $payloads[] = ['audit' => $audit, 'payload' => [
+                'name' => 'TGS CONTACT HEALTH CHECK AUDIT QA',
+                'email' => 'fixture@example.test',
+                'source_type' => 'contact_form',
+                'message' => "Landing-page interest: {$market}\nAudit requested: {$audit}",
+                'turnstile_token' => 'fixture-token',
+                'submission_key' => (string) Str::uuid(),
+            ]];
+        }
+        if ($capture = getenv('AUDIT_CAPTURE')) {
+            $payloads = json_decode(file_get_contents($capture), true, flags: JSON_THROW_ON_ERROR);
+        }
+
+        $this->assertNotEmpty($payloads);
+        $ids = [];
+        foreach ($payloads as ['audit' => $audit, 'payload' => $payload]) {
+            $created = $this->postJson('/api/leads', $payload)->assertCreated();
+            $id = $created->json('lead_id');
+            $ids[$id] = $audit;
+            $this->postJson("/api/leads/{$id}/details", [
+                'details_token' => $created->json('details_token'),
+                'message' => 'Additional qualification details',
+            ])->assertOk();
+            $this->assertDatabaseHas('leads', [
+                'id' => $id, 'message' => $payload['message'],
+                'customer_notes' => 'Additional qualification details',
+                'source_type' => 'contact_form', 'quote_currency' => null,
+            ]);
+        }
+
+        \Laravel\Sanctum\Sanctum::actingAs(\App\Models\User::factory()->create());
+        foreach ($ids as $id => $audit) {
+            $detail = $this->getJson("/api/dashboard/leads/{$id}")->assertOk();
+            $this->assertStringContainsString("Audit requested: {$audit}", $detail->json('data.message'));
+        }
+    }
+
     public function test_crm_keeps_usd_inr_and_unclassified_deals_separate(): void
     {
         \Laravel\Sanctum\Sanctum::actingAs(\App\Models\User::factory()->create());

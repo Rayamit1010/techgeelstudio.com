@@ -27,6 +27,10 @@ on:
         description: "Check Meta accounts only (GET requests; overrides all publishing)"
         type: boolean
         default: false
+      check_linkedin:
+        description: "Check LinkedIn Page post read access only (overrides all publishing)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -47,7 +51,7 @@ jobs:
           node-version: "20"
 
       - name: Check Meta connection (read-only)
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.check_meta }}
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.check_meta && !inputs.check_linkedin }}
         working-directory: social-autopilot
         env:
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
@@ -56,17 +60,26 @@ jobs:
           SKIP_INSTAGRAM: ${{ inputs.skip_instagram && '1' || '' }}
         run: node meta-check.js
 
+      - name: Check LinkedIn Page (read-only)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.check_linkedin }}
+        working-directory: social-autopilot
+        env:
+          LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+          LINKEDIN_ORG_ID: ${{ vars.LINKEDIN_ORG_ID }}
+          LINKEDIN_VERSION: ${{ vars.LINKEDIN_VERSION }}
+        run: node linkedin-check.js
+
       - name: Install Node deps
-        if: ${{ !inputs.check_meta }}
+        if: ${{ !inputs.check_meta && !inputs.check_linkedin }}
         working-directory: social-autopilot
         run: npm ci
 
       - name: Install paramiko (reliable SFTP upload)
-        if: ${{ !inputs.check_meta && !inputs.dry_run }}
+        if: ${{ !inputs.check_meta && !inputs.check_linkedin && !inputs.dry_run }}
         run: python3 -m pip install --user paramiko==3.5.1
 
       - name: Publish daily post
-        if: ${{ !inputs.check_meta }}
+        if: ${{ !inputs.check_meta && !inputs.check_linkedin }}
         working-directory: social-autopilot
         env:
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
@@ -74,6 +87,7 @@ jobs:
           THREADS_USER_ID: ${{ vars.THREADS_USER_ID }}
           LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
           LINKEDIN_ORG_ID: ${{ vars.LINKEDIN_ORG_ID }}
+          LINKEDIN_VERSION: ${{ vars.LINKEDIN_VERSION }}
           X_ENABLED: ${{ vars.SOCIAL_X_ENABLED }}
           X_USER_ACCESS_TOKEN: ${{ secrets.X_USER_ACCESS_TOKEN }}
           YOUTUBE_ENABLED: ${{ vars.SOCIAL_YOUTUBE_ENABLED }}
