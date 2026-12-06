@@ -165,7 +165,6 @@ export default function ChatWidget() {
   });
 
   const { messages, isOpen, isLoading, error, online, sessionId, unread, soundOn, formDone } = state;
-  const [footerVisible, setFooterVisible] = useState(false);
   const footerChatTrigger = useRef<HTMLElement | null>(null);
   const [suggestContact, setSuggestContact] = useState(false);
   const [plannerOpen, setPlannerOpen] = useState(false);
@@ -185,15 +184,8 @@ export default function ChatWidget() {
   const bottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // The footer supplies in-flow support controls so the floating
-  // launchers do not cover contact and policy links while the footer is visible.
+  // The footer offers a second entry point to the same chat.
   useEffect(() => {
-    const footer = document.getElementById("site-footer");
-    const observer = footer && typeof IntersectionObserver !== "undefined"
-      ? new IntersectionObserver(([entry]) => setFooterVisible(entry.isIntersecting))
-      : null;
-    if (footer) observer?.observe(footer);
-
     function openFromFooter() {
       footerChatTrigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       isOpenRef.current = true;
@@ -201,7 +193,6 @@ export default function ChatWidget() {
     }
     window.addEventListener(OPEN_SITE_CHAT, openFromFooter);
     return () => {
-      observer?.disconnect();
       window.removeEventListener(OPEN_SITE_CHAT, openFromFooter);
     };
   }, [pathname]);
@@ -512,20 +503,20 @@ export default function ChatWidget() {
       <button
         ref={launcherRef}
         className="chat-toggle"
-        data-footer-visible={footerVisible && !isOpen}
         onClick={() => {
           if (isOpen) closeChat();
           else { isOpenRef.current = true; dispatch({ type: "OPEN", v: true }); }
         }}
         aria-expanded={isOpen}
         aria-controls={isOpen ? panelId : undefined}
-        aria-label={isOpen ? "Close chat" : "Open chat"}
+        aria-label={isOpen ? "Close chat" : "Open chat with Monica AI"}
       >
         {!isOpen && unread > 0 && <span className="chat-badge">{unread > 9 ? "9+" : unread}</span>}
         {isOpen
           ? <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-          : <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          : <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         }
+        {!isOpen && <span className="chat-toggle-label">Monica AI</span>}
       </button>
 
       {/* ── Chat Panel ── */}
@@ -752,6 +743,8 @@ export default function ChatWidget() {
           outline:2px solid #1747BC;outline-offset:2px;}
         .monica-chat button{font-family:inherit;}
         .chat-toggle{background:#1747BC;border:2px solid #fff;box-shadow:0 6px 20px rgba(16,24,40,.26);}
+        .chat-toggle[aria-expanded="false"]{width:auto;padding-inline:14px;gap:8px;border-radius:999px;}
+        .chat-toggle-label{font-size:13px;font-weight:700;white-space:nowrap;}
         .chat-toggle:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(16,24,40,.3);}
         .chat-toggle .chat-av{width:44px;height:44px;border:0;}
         .chat-hdr{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:12px 12px 12px 16px;
